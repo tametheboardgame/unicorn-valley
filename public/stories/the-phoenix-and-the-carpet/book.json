@@ -1,0 +1,1960 @@
+{
+  "schemaVersion": 2,
+  "id": "the-phoenix-and-the-carpet",
+  "title": "The Phoenix and the Carpet",
+  "description": "Cyril, Anthea, Robert and Jane discover a golden phoenix and a magic carpet with three wishes a day. Adventures take them across the world, bring them surprising new friends and teach them about kindness, promises and saying goodbye. A modern illustrated retelling and complete historical Classic text of E. Nesbit’s sequel to Five Children and It.",
+  "catalogueBlurb": "Four children, a golden phoenix and a carpet with three wishes a day.",
+  "cover": {
+    "path": "illustrations/generated/the-phoenix-and-the-carpet-03-flight-to-france.webp",
+    "alt": "The four children fly above the sea and France on their magic carpet, accompanied by the phoenix."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/strand-title.webp",
+        "alt": "Original Strand illustrated title header: siblings riding the carpet with the phoenix flying above; original title lettering."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "H. R. Millar (1869–1942), original illustrations from The Strand Magazine serialization, 1903–04",
+        "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+        "notes": "Restored selected images from actual complete 104-leaf contemporary serial scan; source illustration edition is distinct from the named PG836 novel transcription, not a first bound-book facsimile. Source drawings signed 1903/04, UK and U.S. public domain. Caption-matched to actual narrative blocks; historical title header used as cover."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-phoenix-and-the-carpet-03-flight-to-france.webp",
+        "alt": "The four children fly above the sea and France on their magic carpet, accompanied by the phoenix."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New original artwork for Everhorn Story House",
+        "notes": "24 generated original illustrations produced with continuity reference to the previous Five Children and It book; no film or modern publisher designs. All selected source images visually inspected by producer; exact staged and materialised checksums recorded in B03 art ledger."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "magic",
+    "adventure",
+    "family",
+    "kindness",
+    "friendship",
+    "fantasy"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Classics",
+      "Family"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "E. Nesbit, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New original age-seven-friendly retelling of E. Nesbit's 1904 The Phoenix and the Carpet",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/836",
+          "notes": "All twelve principal chapter arcs retained. Sensitive treatment of historical cultural depictions and adult supervision, theatre fire and burglary, with no imitable dangerous method; no magical medical cure. Retelling not the complete historical prose."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New original artwork for Everhorn Story House",
+          "notes": "24 generated original illustrations produced with continuity reference to the previous Five Children and It book; no film or modern publisher designs. All selected source images visually inspected by producer; exact staged and materialised checksums recorded in B03 art ledger."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1904,
+        "curatorNotes": "Modern child-first language, with respectful treatment of the island community, careful handling of dangerous situations and gentle farewell."
+      },
+      "chapters": [
+        {
+          "id": "the-egg",
+          "title": "The Egg",
+          "path": "chapters/01-the-egg.md"
+        },
+        {
+          "id": "the-topless-tower",
+          "title": "The Topless Tower",
+          "path": "chapters/02-the-topless-tower.md"
+        },
+        {
+          "id": "the-queen-cook",
+          "title": "The Queen Cook",
+          "path": "chapters/03-the-queen-cook.md"
+        },
+        {
+          "id": "two-bazaars",
+          "title": "Two Bazaars",
+          "path": "chapters/04-two-bazaars.md"
+        },
+        {
+          "id": "the-temple",
+          "title": "The Temple",
+          "path": "chapters/05-the-temple.md"
+        },
+        {
+          "id": "doing-good",
+          "title": "Doing Good",
+          "path": "chapters/06-doing-good.md"
+        },
+        {
+          "id": "mews-from-persia",
+          "title": "Mews from Persia",
+          "path": "chapters/07-mews-from-persia.md"
+        },
+        {
+          "id": "the-cats-the-cow-and-the-burglar",
+          "title": "The Cats, the Cow and the Burglar",
+          "path": "chapters/08-the-cats-the-cow-and-the-burglar.md"
+        },
+        {
+          "id": "the-burglars-bride",
+          "title": "The Burglar's Bride",
+          "path": "chapters/09-the-burglars-bride.md"
+        },
+        {
+          "id": "the-hole-in-the-carpet",
+          "title": "The Hole in the Carpet",
+          "path": "chapters/10-the-hole-in-the-carpet.md"
+        },
+        {
+          "id": "the-beginning-of-the-end",
+          "title": "The Beginning of the End",
+          "path": "chapters/11-the-beginning-of-the-end.md"
+        },
+        {
+          "id": "the-end-of-the-end",
+          "title": "The End of the End",
+          "path": "chapters/12-the-end-of-the-end.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "H. R. Millar (1869–1942), original illustrations from The Strand Magazine serialization, 1903–04",
+            "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+            "notes": "Restored selected images from actual complete 104-leaf contemporary serial scan; source illustration edition is distinct from the named PG836 novel transcription, not a first bound-book facsimile. Source drawings signed 1903/04, UK and U.S. public domain. Caption-matched to actual narrative blocks; historical title header used as cover."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-egg",
+              "illustrations": [
+                {
+                  "id": "strand-egg-retelling",
+                  "blockId": "01-egg-discovery",
+                  "path": "illustrations/historic/strand-egg.webp",
+                  "alt": "The four children scramble to catch the glowing egg on their newly unfolded carpet.",
+                  "width": 950,
+                  "height": 680,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-hatching-retelling",
+                  "blockId": "02-phoenix-hatches",
+                  "path": "illustrations/historic/strand-hatching.webp",
+                  "alt": "The children gather around the fireplace as the phoenix spreads its wings.",
+                  "width": 700,
+                  "height": 864,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-portrait-retelling",
+                  "blockId": "02-phoenix-hatches-follow-up",
+                  "path": "illustrations/historic/strand-portrait.webp",
+                  "alt": "Robert and Anthea show the phoenix a portrait by the hearth.",
+                  "width": 892,
+                  "height": 560,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-topless-tower",
+              "illustrations": [
+                {
+                  "id": "strand-tower-retelling",
+                  "blockId": "03-flight-to-france",
+                  "path": "illustrations/historic/strand-tower.webp",
+                  "alt": "The magic carpet hovers above the open battlements of a square stone tower.",
+                  "width": 708,
+                  "height": 1028,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-chestnuts-retelling",
+                  "blockId": "04-tower-rescue",
+                  "path": "illustrations/historic/strand-chestnuts.webp",
+                  "alt": "The phoenix flutters down into the tower carrying food for the waiting children.",
+                  "width": 780,
+                  "height": 878,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-queen-cook",
+              "illustrations": [
+                {
+                  "id": "strand-shore-retelling",
+                  "blockId": "05-sunny-shore",
+                  "path": "illustrations/historic/strand-shore.webp",
+                  "alt": "The cook and the children arrive on the carpet beside a sunny shore and lush trees.",
+                  "width": 1050,
+                  "height": 874,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-temple",
+              "illustrations": [
+                {
+                  "id": "strand-office-retelling",
+                  "blockId": "09-fire-office",
+                  "path": "illustrations/historic/strand-office.webp",
+                  "alt": "Four children stand outside a grand fire insurance office with a phoenix emblem.",
+                  "width": 550,
+                  "height": 960,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-song-retelling",
+                  "blockId": "10-boardroom-song",
+                  "path": "illustrations/historic/strand-song.webp",
+                  "alt": "A group of office staff gather around the mantelpiece and sing to the phoenix.",
+                  "width": 810,
+                  "height": 754,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "doing-good",
+              "illustrations": [
+                {
+                  "id": "strand-tree-retelling",
+                  "blockId": "12-french-family",
+                  "path": "illustrations/historic/strand-tree.webp",
+                  "alt": "Henri and his mother admire the phoenix on their little Christmas tree.",
+                  "width": 810,
+                  "height": 626,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "mews-from-persia",
+              "illustrations": [
+                {
+                  "id": "strand-written-wish-retelling",
+                  "blockId": "13-mysterious-delivery",
+                  "path": "illustrations/historic/strand-written-wish.webp",
+                  "alt": "Cyril writes a request with Jane and Robert beside him and the phoenix on the carpet.",
+                  "width": 676,
+                  "height": 802,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-cats-retelling",
+                  "blockId": "14-sea-of-cats",
+                  "path": "illustrations/historic/strand-cats.webp",
+                  "alt": "A child peers through an open door at the unexpected crowd of fluffy Persian cats.",
+                  "width": 992,
+                  "height": 794,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-burglars-bride",
+              "illustrations": [
+                {
+                  "id": "strand-torn-carpet-retelling",
+                  "blockId": "17-darning-the-carpet",
+                  "path": "illustrations/historic/strand-torn-carpet.webp",
+                  "alt": "The four children hold their damaged carpet up to the light while the phoenix watches.",
+                  "width": 868,
+                  "height": 728,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-darning-retelling",
+                  "blockId": "17-darning-the-carpet",
+                  "path": "illustrations/historic/strand-darning.webp",
+                  "alt": "Anthea and Jane carefully darn the magic carpet while the phoenix perches nearby.",
+                  "width": 776,
+                  "height": 724,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-hole-in-the-carpet",
+              "illustrations": [
+                {
+                  "id": "strand-aunts-retelling",
+                  "blockId": "20-home-and-presents-setup",
+                  "path": "illustrations/historic/strand-aunts.webp",
+                  "alt": "Robert and Jane face the two suspicious aunts as the clergyman enters the room.",
+                  "width": 852,
+                  "height": 848,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-beginning-of-the-end",
+              "illustrations": [
+                {
+                  "id": "strand-tired-retelling",
+                  "blockId": "21-tired-phoenix",
+                  "path": "illustrations/historic/strand-tired.webp",
+                  "alt": "Two children tend the tired phoenix beside the fireplace.",
+                  "width": 470,
+                  "height": 778,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-theatre-retelling",
+                  "blockId": "22-theatre-rescue",
+                  "path": "illustrations/historic/strand-theatre.webp",
+                  "alt": "The four children stand together near the theatre box door amid the smoke.",
+                  "width": 624,
+                  "height": 932,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-end-of-the-end",
+              "illustrations": [
+                {
+                  "id": "strand-lamb-retelling",
+                  "blockId": "23-baby-safe-again",
+                  "path": "illustrations/historic/strand-lamb.webp",
+                  "alt": "The safely returned Lamb sits on the carpet surrounded by his siblings and the phoenix.",
+                  "width": 850,
+                  "height": 820,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-last-carpet-retelling",
+                  "blockId": "23-baby-safe-again",
+                  "path": "illustrations/historic/strand-last-carpet.webp",
+                  "alt": "The siblings gently spread out what is left of their threadbare carpet as the phoenix watches.",
+                  "width": 1056,
+                  "height": 766,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-gift-box-retelling",
+                  "blockId": "24-farewell-and-gifts-follow-up",
+                  "path": "illustrations/historic/strand-gift-box.webp",
+                  "alt": "Mother, Father and the children gather around the wonderful box of unexpected presents.",
+                  "width": 918,
+                  "height": 728,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "24 generated original illustrations produced with continuity reference to the previous Five Children and It book; no film or modern publisher designs. All selected source images visually inspected by producer; exact staged and materialised checksums recorded in B03 art ledger."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-egg",
+              "illustrations": [
+                {
+                  "id": "01-egg-discovery",
+                  "blockId": "01-egg-discovery",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-01-egg-discovery.webp",
+                  "alt": "Four children discover a golden egg which has rolled from their new patterned carpet.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "02-phoenix-hatches",
+                  "blockId": "02-phoenix-hatches",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-02-phoenix-hatches.webp",
+                  "alt": "A small golden phoenix rises from the hearth while Cyril, Anthea, Robert and Jane watch in amazement.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-topless-tower",
+              "illustrations": [
+                {
+                  "id": "03-flight-to-france",
+                  "blockId": "03-flight-to-france",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-03-flight-to-france.webp",
+                  "alt": "The four children fly above the sea and France on their magic carpet, accompanied by the phoenix.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "04-tower-rescue",
+                  "blockId": "04-tower-rescue",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-04-tower-rescue.webp",
+                  "alt": "The phoenix brings a basket of chestnuts to the children inside the roofless tower.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-queen-cook",
+              "illustrations": [
+                {
+                  "id": "05-sunny-shore",
+                  "blockId": "05-sunny-shore",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-05-sunny-shore.webp",
+                  "alt": "The children, baby and cook arrive beside a sunny shore on their magic carpet.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "06-flower-crown",
+                  "blockId": "06-flower-crown-setup",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-06-flower-crown.webp",
+                  "alt": "The delighted cook accepts a crown of white flowers from her new friends on the island.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "two-bazaars",
+              "illustrations": [
+                {
+                  "id": "07-rani-gifts",
+                  "blockId": "07-rani-gifts",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-07-rani-gifts.webp",
+                  "alt": "A generous rani offers the children crafted gifts for their mother's charity bazaar.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "08-bazaar-kindness",
+                  "blockId": "08-bazaar-kindness",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-08-bazaar-kindness.webp",
+                  "alt": "Mrs Biddle smiles as she helps the children roll up their recovered carpet.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-temple",
+              "illustrations": [
+                {
+                  "id": "09-fire-office",
+                  "blockId": "09-fire-office",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-09-fire-office.webp",
+                  "alt": "The children look up at the phoenix emblem outside a London fire insurance office.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "10-boardroom-song",
+                  "blockId": "10-boardroom-song",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-10-boardroom-song.webp",
+                  "alt": "The staff gather around the phoenix and sing a song in its honour.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "doing-good",
+              "illustrations": [
+                {
+                  "id": "11-secret-passage",
+                  "blockId": "11-secret-passage",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-11-secret-passage.webp",
+                  "alt": "The children and the phoenix discover old coins inside a stone passage.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "12-french-family",
+                  "blockId": "12-french-family",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-12-french-family.webp",
+                  "alt": "Henri and his mother admire the golden phoenix perched on their little Christmas tree.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "mews-from-persia",
+              "illustrations": [
+                {
+                  "id": "13-mysterious-delivery",
+                  "blockId": "13-mysterious-delivery",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-13-mysterious-delivery.webp",
+                  "alt": "Cyril writes a wish on paper as the other children and the phoenix watch.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "14-sea-of-cats",
+                  "blockId": "14-sea-of-cats",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-14-sea-of-cats.webp",
+                  "alt": "The children peer through the nursery door at an extraordinary number of fluffy Persian cats.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-cats-the-cow-and-the-burglar",
+              "illustrations": [
+                {
+                  "id": "15-unexpected-cow",
+                  "blockId": "15-unexpected-cow",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-15-unexpected-cow.webp",
+                  "alt": "A large brown cow stands among the surprised Persian cats while the children keep a safe distance.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "16-burglar-milks-cow",
+                  "blockId": "16-burglar-milks-cow",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-16-burglar-milks-cow.webp",
+                  "alt": "A former farm worker helps the children care for the cow and the cats.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-burglars-bride",
+              "illustrations": [
+                {
+                  "id": "17-darning-the-carpet",
+                  "blockId": "17-darning-the-carpet",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-17-darning-the-carpet.webp",
+                  "alt": "Anthea and Jane use ordinary wool to mend their worn magical carpet as the phoenix watches.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "18-flower-wedding",
+                  "blockId": "18-flower-wedding",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-18-flower-wedding.webp",
+                  "alt": "The cook and gardener celebrate their wedding with the children and a magically translucent clergyman.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-hole-in-the-carpet",
+              "illustrations": [
+                {
+                  "id": "19-rooftop-separation",
+                  "blockId": "19-rooftop-separation",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-19-rooftop-separation.webp",
+                  "alt": "Robert and Jane sit safely on a rooftop while Cyril and Anthea fly past on the damaged carpet.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "20-home-and-presents",
+                  "blockId": "20-home-and-presents",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-20-home-and-presents.webp",
+                  "alt": "All four children arrange small presents for Mother's welcome home.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-beginning-of-the-end",
+              "illustrations": [
+                {
+                  "id": "21-tired-phoenix",
+                  "blockId": "21-tired-phoenix",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-21-tired-phoenix.webp",
+                  "alt": "Robert comforts the tired phoenix beside the hearth.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "22-theatre-rescue",
+                  "blockId": "22-theatre-rescue",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-22-theatre-rescue.webp",
+                  "alt": "The phoenix brings the carpet to help the children leave the theatre safely.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-end-of-the-end",
+              "illustrations": [
+                {
+                  "id": "23-baby-safe-again",
+                  "blockId": "23-baby-safe-again",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-23-baby-safe-again.webp",
+                  "alt": "The Lamb is safely back in the nursery with his brothers and sisters.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                },
+                {
+                  "id": "24-farewell-and-gifts",
+                  "blockId": "24-farewell-and-gifts",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-24-farewell-and-gifts.webp",
+                  "alt": "The phoenix rests on Robert's shoulder and bids the children a tender farewell.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "modern"
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "E. Nesbit",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "E. Nesbit, The Phoenix and the Carpet (1904), complete named Project Gutenberg eBook #836 transcription",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/836",
+          "notes": "Complete dedication and twelve chapters, 149 reader pages, 1,931 original blocks, exactly 64,018 lexical narrative tokens preserved. Narrative independently corroborated against the actual 1903–04 Strand serial; magazine differs from the expanded book. Exact printed bound-book impression behind PG836 not identified; not claimed as first-edition facsimile."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "H. R. Millar (1869–1942), original illustrations from The Strand Magazine serialization, 1903–04",
+          "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+          "notes": "Restored selected images from actual complete 104-leaf contemporary serial scan; source illustration edition is distinct from the named PG836 novel transcription, not a first bound-book facsimile. Source drawings signed 1903/04, UK and U.S. public domain. Caption-matched to actual narrative blocks; historical title header used as cover."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn reading arrangement of the complete PG836 novel transcription, with selected original Strand serial art"
+        },
+        "originalPublicationYear": 1904,
+        "curatorNotes": "Original historical text unchanged, including dated and discriminatory cultural language, unsafe period practices and difficult moments; read alongside a trusted adult if helpful. Modern retelling adapts these for child safety and dignity."
+      },
+      "chapters": [
+        {
+          "id": "dedication",
+          "title": "Dedication",
+          "path": "editions/full-classic/pages/dedication.md"
+        },
+        {
+          "id": "chapter-01-page-01",
+          "title": "1. The Egg",
+          "path": "editions/full-classic/pages/chapter-01-page-01.md"
+        },
+        {
+          "id": "chapter-01-page-02",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-02.md"
+        },
+        {
+          "id": "chapter-01-page-03",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-03.md"
+        },
+        {
+          "id": "chapter-01-page-04",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-04.md"
+        },
+        {
+          "id": "chapter-01-page-05",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-05.md"
+        },
+        {
+          "id": "chapter-01-page-06",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-06.md"
+        },
+        {
+          "id": "chapter-01-page-07",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-07.md"
+        },
+        {
+          "id": "chapter-01-page-08",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-08.md"
+        },
+        {
+          "id": "chapter-01-page-09",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-09.md"
+        },
+        {
+          "id": "chapter-01-page-10",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-10.md"
+        },
+        {
+          "id": "chapter-01-page-11",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-11.md"
+        },
+        {
+          "id": "chapter-01-page-12",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-12.md"
+        },
+        {
+          "id": "chapter-01-page-13",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-13.md"
+        },
+        {
+          "id": "chapter-01-page-14",
+          "title": "1. The Egg (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-14.md"
+        },
+        {
+          "id": "chapter-02-page-01",
+          "title": "2. The Topless Tower",
+          "path": "editions/full-classic/pages/chapter-02-page-01.md"
+        },
+        {
+          "id": "chapter-02-page-02",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-02.md"
+        },
+        {
+          "id": "chapter-02-page-03",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-03.md"
+        },
+        {
+          "id": "chapter-02-page-04",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-04.md"
+        },
+        {
+          "id": "chapter-02-page-05",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-05.md"
+        },
+        {
+          "id": "chapter-02-page-06",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-06.md"
+        },
+        {
+          "id": "chapter-02-page-07",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-07.md"
+        },
+        {
+          "id": "chapter-02-page-08",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-08.md"
+        },
+        {
+          "id": "chapter-02-page-09",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-09.md"
+        },
+        {
+          "id": "chapter-02-page-10",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-10.md"
+        },
+        {
+          "id": "chapter-02-page-11",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-11.md"
+        },
+        {
+          "id": "chapter-02-page-12",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-12.md"
+        },
+        {
+          "id": "chapter-02-page-13",
+          "title": "2. The Topless Tower (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-13.md"
+        },
+        {
+          "id": "chapter-03-page-01",
+          "title": "3. The Queen Cook",
+          "path": "editions/full-classic/pages/chapter-03-page-01.md"
+        },
+        {
+          "id": "chapter-03-page-02",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-02.md"
+        },
+        {
+          "id": "chapter-03-page-03",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-03.md"
+        },
+        {
+          "id": "chapter-03-page-04",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-04.md"
+        },
+        {
+          "id": "chapter-03-page-05",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-05.md"
+        },
+        {
+          "id": "chapter-03-page-06",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-06.md"
+        },
+        {
+          "id": "chapter-03-page-07",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-07.md"
+        },
+        {
+          "id": "chapter-03-page-08",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-08.md"
+        },
+        {
+          "id": "chapter-03-page-09",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-09.md"
+        },
+        {
+          "id": "chapter-03-page-10",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-10.md"
+        },
+        {
+          "id": "chapter-03-page-11",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-11.md"
+        },
+        {
+          "id": "chapter-03-page-12",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-12.md"
+        },
+        {
+          "id": "chapter-03-page-13",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-13.md"
+        },
+        {
+          "id": "chapter-03-page-14",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-14.md"
+        },
+        {
+          "id": "chapter-03-page-15",
+          "title": "3. The Queen Cook (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-15.md"
+        },
+        {
+          "id": "chapter-04-page-01",
+          "title": "4. Two Bazaars",
+          "path": "editions/full-classic/pages/chapter-04-page-01.md"
+        },
+        {
+          "id": "chapter-04-page-02",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-02.md"
+        },
+        {
+          "id": "chapter-04-page-03",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-03.md"
+        },
+        {
+          "id": "chapter-04-page-04",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-04.md"
+        },
+        {
+          "id": "chapter-04-page-05",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-05.md"
+        },
+        {
+          "id": "chapter-04-page-06",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-06.md"
+        },
+        {
+          "id": "chapter-04-page-07",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-07.md"
+        },
+        {
+          "id": "chapter-04-page-08",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-08.md"
+        },
+        {
+          "id": "chapter-04-page-09",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-09.md"
+        },
+        {
+          "id": "chapter-04-page-10",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-10.md"
+        },
+        {
+          "id": "chapter-04-page-11",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-11.md"
+        },
+        {
+          "id": "chapter-04-page-12",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-12.md"
+        },
+        {
+          "id": "chapter-04-page-13",
+          "title": "4. Two Bazaars (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-13.md"
+        },
+        {
+          "id": "chapter-05-page-01",
+          "title": "5. The Temple",
+          "path": "editions/full-classic/pages/chapter-05-page-01.md"
+        },
+        {
+          "id": "chapter-05-page-02",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-02.md"
+        },
+        {
+          "id": "chapter-05-page-03",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-03.md"
+        },
+        {
+          "id": "chapter-05-page-04",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-04.md"
+        },
+        {
+          "id": "chapter-05-page-05",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-05.md"
+        },
+        {
+          "id": "chapter-05-page-06",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-06.md"
+        },
+        {
+          "id": "chapter-05-page-07",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-07.md"
+        },
+        {
+          "id": "chapter-05-page-08",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-08.md"
+        },
+        {
+          "id": "chapter-05-page-09",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-09.md"
+        },
+        {
+          "id": "chapter-05-page-10",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-10.md"
+        },
+        {
+          "id": "chapter-05-page-11",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-11.md"
+        },
+        {
+          "id": "chapter-05-page-12",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-12.md"
+        },
+        {
+          "id": "chapter-05-page-13",
+          "title": "5. The Temple (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-13.md"
+        },
+        {
+          "id": "chapter-06-page-01",
+          "title": "6. Doing Good",
+          "path": "editions/full-classic/pages/chapter-06-page-01.md"
+        },
+        {
+          "id": "chapter-06-page-02",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-02.md"
+        },
+        {
+          "id": "chapter-06-page-03",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-03.md"
+        },
+        {
+          "id": "chapter-06-page-04",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-04.md"
+        },
+        {
+          "id": "chapter-06-page-05",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-05.md"
+        },
+        {
+          "id": "chapter-06-page-06",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-06.md"
+        },
+        {
+          "id": "chapter-06-page-07",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-07.md"
+        },
+        {
+          "id": "chapter-06-page-08",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-08.md"
+        },
+        {
+          "id": "chapter-06-page-09",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-09.md"
+        },
+        {
+          "id": "chapter-06-page-10",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-10.md"
+        },
+        {
+          "id": "chapter-06-page-11",
+          "title": "6. Doing Good (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-11.md"
+        },
+        {
+          "id": "chapter-07-page-01",
+          "title": "7. Mews from Persia",
+          "path": "editions/full-classic/pages/chapter-07-page-01.md"
+        },
+        {
+          "id": "chapter-07-page-02",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-02.md"
+        },
+        {
+          "id": "chapter-07-page-03",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-03.md"
+        },
+        {
+          "id": "chapter-07-page-04",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-04.md"
+        },
+        {
+          "id": "chapter-07-page-05",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-05.md"
+        },
+        {
+          "id": "chapter-07-page-06",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-06.md"
+        },
+        {
+          "id": "chapter-07-page-07",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-07.md"
+        },
+        {
+          "id": "chapter-07-page-08",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-08.md"
+        },
+        {
+          "id": "chapter-07-page-09",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-09.md"
+        },
+        {
+          "id": "chapter-07-page-10",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-10.md"
+        },
+        {
+          "id": "chapter-07-page-11",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-11.md"
+        },
+        {
+          "id": "chapter-07-page-12",
+          "title": "7. Mews from Persia (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-12.md"
+        },
+        {
+          "id": "chapter-08-page-01",
+          "title": "8. The Cats, the Cow, and the Burglar",
+          "path": "editions/full-classic/pages/chapter-08-page-01.md"
+        },
+        {
+          "id": "chapter-08-page-02",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-02.md"
+        },
+        {
+          "id": "chapter-08-page-03",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-03.md"
+        },
+        {
+          "id": "chapter-08-page-04",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-04.md"
+        },
+        {
+          "id": "chapter-08-page-05",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-05.md"
+        },
+        {
+          "id": "chapter-08-page-06",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-06.md"
+        },
+        {
+          "id": "chapter-08-page-07",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-07.md"
+        },
+        {
+          "id": "chapter-08-page-08",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-08.md"
+        },
+        {
+          "id": "chapter-08-page-09",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-09.md"
+        },
+        {
+          "id": "chapter-08-page-10",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-10.md"
+        },
+        {
+          "id": "chapter-08-page-11",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-11.md"
+        },
+        {
+          "id": "chapter-08-page-12",
+          "title": "8. The Cats, the Cow, and the Burglar (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-12.md"
+        },
+        {
+          "id": "chapter-09-page-01",
+          "title": "9. The Burglar’s Bride",
+          "path": "editions/full-classic/pages/chapter-09-page-01.md"
+        },
+        {
+          "id": "chapter-09-page-02",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-02.md"
+        },
+        {
+          "id": "chapter-09-page-03",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-03.md"
+        },
+        {
+          "id": "chapter-09-page-04",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-04.md"
+        },
+        {
+          "id": "chapter-09-page-05",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-05.md"
+        },
+        {
+          "id": "chapter-09-page-06",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-06.md"
+        },
+        {
+          "id": "chapter-09-page-07",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-07.md"
+        },
+        {
+          "id": "chapter-09-page-08",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-08.md"
+        },
+        {
+          "id": "chapter-09-page-09",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-09.md"
+        },
+        {
+          "id": "chapter-09-page-10",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-10.md"
+        },
+        {
+          "id": "chapter-09-page-11",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-11.md"
+        },
+        {
+          "id": "chapter-09-page-12",
+          "title": "9. The Burglar’s Bride (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-12.md"
+        },
+        {
+          "id": "chapter-10-page-01",
+          "title": "10. The Hole in the Carpet",
+          "path": "editions/full-classic/pages/chapter-10-page-01.md"
+        },
+        {
+          "id": "chapter-10-page-02",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-02.md"
+        },
+        {
+          "id": "chapter-10-page-03",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-03.md"
+        },
+        {
+          "id": "chapter-10-page-04",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-04.md"
+        },
+        {
+          "id": "chapter-10-page-05",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-05.md"
+        },
+        {
+          "id": "chapter-10-page-06",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-06.md"
+        },
+        {
+          "id": "chapter-10-page-07",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-07.md"
+        },
+        {
+          "id": "chapter-10-page-08",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-08.md"
+        },
+        {
+          "id": "chapter-10-page-09",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-09.md"
+        },
+        {
+          "id": "chapter-10-page-10",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-10.md"
+        },
+        {
+          "id": "chapter-10-page-11",
+          "title": "10. The Hole in the Carpet (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-11.md"
+        },
+        {
+          "id": "chapter-11-page-01",
+          "title": "11. The Beginning of the End",
+          "path": "editions/full-classic/pages/chapter-11-page-01.md"
+        },
+        {
+          "id": "chapter-11-page-02",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-02.md"
+        },
+        {
+          "id": "chapter-11-page-03",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-03.md"
+        },
+        {
+          "id": "chapter-11-page-04",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-04.md"
+        },
+        {
+          "id": "chapter-11-page-05",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-05.md"
+        },
+        {
+          "id": "chapter-11-page-06",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-06.md"
+        },
+        {
+          "id": "chapter-11-page-07",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-07.md"
+        },
+        {
+          "id": "chapter-11-page-08",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-08.md"
+        },
+        {
+          "id": "chapter-11-page-09",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-09.md"
+        },
+        {
+          "id": "chapter-11-page-10",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-10.md"
+        },
+        {
+          "id": "chapter-11-page-11",
+          "title": "11. The Beginning of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-11.md"
+        },
+        {
+          "id": "chapter-12-page-01",
+          "title": "12. The End of the End",
+          "path": "editions/full-classic/pages/chapter-12-page-01.md"
+        },
+        {
+          "id": "chapter-12-page-02",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-02.md"
+        },
+        {
+          "id": "chapter-12-page-03",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-03.md"
+        },
+        {
+          "id": "chapter-12-page-04",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-04.md"
+        },
+        {
+          "id": "chapter-12-page-05",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-05.md"
+        },
+        {
+          "id": "chapter-12-page-06",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-06.md"
+        },
+        {
+          "id": "chapter-12-page-07",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-07.md"
+        },
+        {
+          "id": "chapter-12-page-08",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-08.md"
+        },
+        {
+          "id": "chapter-12-page-09",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-09.md"
+        },
+        {
+          "id": "chapter-12-page-10",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-10.md"
+        },
+        {
+          "id": "chapter-12-page-11",
+          "title": "12. The End of the End (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-11.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "H. R. Millar (1869–1942), original illustrations from The Strand Magazine serialization, 1903–04",
+            "sourceUrl": "https://archive.org/details/nesbittheenchantedcastle190607",
+            "notes": "Restored selected images from actual complete 104-leaf contemporary serial scan; source illustration edition is distinct from the named PG836 novel transcription, not a first bound-book facsimile. Source drawings signed 1903/04, UK and U.S. public domain. Caption-matched to actual narrative blocks; historical title header used as cover."
+          },
+          "chapters": [
+            {
+              "chapterId": "chapter-01-page-04",
+              "illustrations": [
+                {
+                  "id": "strand-egg",
+                  "blockId": "c01-p039",
+                  "path": "illustrations/historic/strand-egg.webp",
+                  "alt": "The four children scramble to catch the glowing egg on their newly unfolded carpet.",
+                  "width": 950,
+                  "height": 680,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-01-page-09",
+              "illustrations": [
+                {
+                  "id": "strand-hatching",
+                  "blockId": "c01-p091",
+                  "path": "illustrations/historic/strand-hatching.webp",
+                  "alt": "The children gather around the fireplace as the phoenix spreads its wings.",
+                  "width": 700,
+                  "height": 864,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                },
+                {
+                  "id": "strand-portrait",
+                  "blockId": "c01-p103",
+                  "path": "illustrations/historic/strand-portrait.webp",
+                  "alt": "Robert and Anthea show the phoenix a portrait by the hearth.",
+                  "width": 892,
+                  "height": 560,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-06",
+              "illustrations": [
+                {
+                  "id": "strand-tower",
+                  "blockId": "c02-p065",
+                  "path": "illustrations/historic/strand-tower.webp",
+                  "alt": "The magic carpet hovers above the open battlements of a square stone tower.",
+                  "width": 708,
+                  "height": 1028,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-09",
+              "illustrations": [
+                {
+                  "id": "strand-chestnuts",
+                  "blockId": "c02-p112",
+                  "path": "illustrations/historic/strand-chestnuts.webp",
+                  "alt": "The phoenix flutters down into the tower carrying food for the waiting children.",
+                  "width": 780,
+                  "height": 878,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-07",
+              "illustrations": [
+                {
+                  "id": "strand-shore",
+                  "blockId": "c03-p073",
+                  "path": "illustrations/historic/strand-shore.webp",
+                  "alt": "The cook and the children arrive on the carpet beside a sunny shore and lush trees.",
+                  "width": 1050,
+                  "height": 874,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-06",
+              "illustrations": [
+                {
+                  "id": "strand-office",
+                  "blockId": "c05-p103",
+                  "path": "illustrations/historic/strand-office.webp",
+                  "alt": "Four children stand outside a grand fire insurance office with a phoenix emblem.",
+                  "width": 550,
+                  "height": 960,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-11",
+              "illustrations": [
+                {
+                  "id": "strand-song",
+                  "blockId": "c05-p184",
+                  "path": "illustrations/historic/strand-song.webp",
+                  "alt": "A group of office staff gather around the mantelpiece and sing to the phoenix.",
+                  "width": 810,
+                  "height": 754,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-06-page-08",
+              "illustrations": [
+                {
+                  "id": "strand-tree",
+                  "blockId": "c06-p101",
+                  "path": "illustrations/historic/strand-tree.webp",
+                  "alt": "Henri and his mother admire the phoenix on their little Christmas tree.",
+                  "width": 810,
+                  "height": 626,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-07-page-08",
+              "illustrations": [
+                {
+                  "id": "strand-written-wish",
+                  "blockId": "c07-p070",
+                  "path": "illustrations/historic/strand-written-wish.webp",
+                  "alt": "Cyril writes a request with Jane and Robert beside him and the phoenix on the carpet.",
+                  "width": 676,
+                  "height": 802,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-07-page-10",
+              "illustrations": [
+                {
+                  "id": "strand-cats",
+                  "blockId": "c07-p093",
+                  "path": "illustrations/historic/strand-cats.webp",
+                  "alt": "A child peers through an open door at the unexpected crowd of fluffy Persian cats.",
+                  "width": 992,
+                  "height": 794,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-08-page-03",
+              "illustrations": [
+                {
+                  "id": "strand-cow",
+                  "blockId": "c08-p042",
+                  "path": "illustrations/historic/strand-cow.webp",
+                  "alt": "The children surround the surprised cow among the Persian cats in the nursery.",
+                  "width": 840,
+                  "height": 894,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-03",
+              "illustrations": [
+                {
+                  "id": "strand-torn-carpet",
+                  "blockId": "c09-p027",
+                  "path": "illustrations/historic/strand-torn-carpet.webp",
+                  "alt": "The four children hold their damaged carpet up to the light while the phoenix watches.",
+                  "width": 868,
+                  "height": 728,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-06",
+              "illustrations": [
+                {
+                  "id": "strand-darning",
+                  "blockId": "c09-p065",
+                  "path": "illustrations/historic/strand-darning.webp",
+                  "alt": "Anthea and Jane carefully darn the magic carpet while the phoenix perches nearby.",
+                  "width": 776,
+                  "height": 724,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-10-page-08",
+              "illustrations": [
+                {
+                  "id": "strand-aunts",
+                  "blockId": "c10-p125",
+                  "path": "illustrations/historic/strand-aunts.webp",
+                  "alt": "Robert and Jane face the two suspicious aunts as the clergyman enters the room.",
+                  "width": 852,
+                  "height": 848,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-11-page-04",
+              "illustrations": [
+                {
+                  "id": "strand-tired",
+                  "blockId": "c11-p046",
+                  "path": "illustrations/historic/strand-tired.webp",
+                  "alt": "Two children tend the tired phoenix beside the fireplace.",
+                  "width": 470,
+                  "height": 778,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-11-page-08",
+              "illustrations": [
+                {
+                  "id": "strand-theatre",
+                  "blockId": "c11-p092",
+                  "path": "illustrations/historic/strand-theatre.webp",
+                  "alt": "The four children stand together near the theatre box door amid the smoke.",
+                  "width": 624,
+                  "height": 932,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-12-page-06",
+              "illustrations": [
+                {
+                  "id": "strand-lamb",
+                  "blockId": "c12-p100",
+                  "path": "illustrations/historic/strand-lamb.webp",
+                  "alt": "The safely returned Lamb sits on the carpet surrounded by his siblings and the phoenix.",
+                  "width": 850,
+                  "height": 820,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-12-page-08",
+              "illustrations": [
+                {
+                  "id": "strand-last-carpet",
+                  "blockId": "c12-p135",
+                  "path": "illustrations/historic/strand-last-carpet.webp",
+                  "alt": "The siblings gently spread out what is left of their threadbare carpet as the phoenix watches.",
+                  "width": 1056,
+                  "height": 766,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-12-page-11",
+              "illustrations": [
+                {
+                  "id": "strand-gift-box",
+                  "blockId": "c12-p173",
+                  "path": "illustrations/historic/strand-gift-box.webp",
+                  "alt": "Mother, Father and the children gather around the wonderful box of unexpected presents.",
+                  "width": 918,
+                  "height": 728,
+                  "placement": "full-width",
+                  "caption": "Original serial illustration by H. R. Millar, 1903–04."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "Selected scene-compatible modern art only; deliberately sparse where adapted actions or appearance differ from historical narrative."
+          },
+          "chapters": [
+            {
+              "chapterId": "chapter-01-page-04",
+              "illustrations": [
+                {
+                  "id": "01-egg-discovery-classic",
+                  "blockId": "c01-p039",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-01-egg-discovery.webp",
+                  "alt": "Four children discover a golden egg which has rolled from their new patterned carpet.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-01-page-09",
+              "illustrations": [
+                {
+                  "id": "02-phoenix-hatches-classic",
+                  "blockId": "c01-p091",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-02-phoenix-hatches.webp",
+                  "alt": "A small golden phoenix rises from the hearth while Cyril, Anthea, Robert and Jane watch in amazement.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-05",
+              "illustrations": [
+                {
+                  "id": "03-flight-to-france-classic",
+                  "blockId": "c02-p057",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-03-flight-to-france.webp",
+                  "alt": "The four children fly above the sea and France on their magic carpet, accompanied by the phoenix.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-09",
+              "illustrations": [
+                {
+                  "id": "04-tower-rescue-classic",
+                  "blockId": "c02-p112",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-04-tower-rescue.webp",
+                  "alt": "The phoenix brings a basket of chestnuts to the children inside the roofless tower.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-06",
+              "illustrations": [
+                {
+                  "id": "09-fire-office-classic",
+                  "blockId": "c05-p103",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-09-fire-office.webp",
+                  "alt": "The children look up at the phoenix emblem outside a London fire insurance office.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-11",
+              "illustrations": [
+                {
+                  "id": "10-boardroom-song-classic",
+                  "blockId": "c05-p184",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-10-boardroom-song.webp",
+                  "alt": "The staff gather around the phoenix and sing a song in its honour.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-06-page-08",
+              "illustrations": [
+                {
+                  "id": "12-french-family-classic",
+                  "blockId": "c06-p101",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-12-french-family.webp",
+                  "alt": "Henri and his mother admire the golden phoenix perched on their little Christmas tree.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-07-page-08",
+              "illustrations": [
+                {
+                  "id": "13-mysterious-delivery-classic",
+                  "blockId": "c07-p070",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-13-mysterious-delivery.webp",
+                  "alt": "Cyril writes a wish on paper as the other children and the phoenix watch.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-07-page-10",
+              "illustrations": [
+                {
+                  "id": "14-sea-of-cats-classic",
+                  "blockId": "c07-p093",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-14-sea-of-cats.webp",
+                  "alt": "The children peer through the nursery door at an extraordinary number of fluffy Persian cats.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-06",
+              "illustrations": [
+                {
+                  "id": "17-darning-the-carpet-classic",
+                  "blockId": "c09-p065",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-17-darning-the-carpet.webp",
+                  "alt": "Anthea and Jane use ordinary wool to mend their worn magical carpet as the phoenix watches.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-10-page-10",
+              "illustrations": [
+                {
+                  "id": "20-home-and-presents-classic",
+                  "blockId": "c10-p168",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-20-home-and-presents.webp",
+                  "alt": "All four children arrange small presents for Mother's welcome home.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-12-page-10",
+              "illustrations": [
+                {
+                  "id": "24-farewell-and-gifts-classic",
+                  "blockId": "c12-p160",
+                  "path": "illustrations/generated/the-phoenix-and-the-carpet-24-farewell-and-gifts.webp",
+                  "alt": "The phoenix rests on Robert's shoulder and bids the children a tender farewell.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "classic"
+    }
+  ]
+}
