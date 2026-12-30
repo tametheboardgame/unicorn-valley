@@ -2,7 +2,7 @@
   "title": "black-beauty",
   "state": "partial",
   "planned": 24,
-  "staged": 1,
+  "staged": 4,
   "selected": [
     {
       "id": "03-birtwick",
@@ -15,7 +15,107 @@
       "revision": 1,
       "actualVisualReview": "PASS: Black adult horse with small star, one white right hind sock and back patch visibly exact; correct anatomy; John and Squire Gordon distinct and consistent, centre-safe composition.",
       "sourceDriveVerified": true
+    },
+    {
+      "id": "09-doctor",
+      "filename": "sh2-b03-black-beauty-09-doctor-v01.png",
+      "driveId": "1eAQuao1C735YrGK9CAi6QX7oqRxVNCXW",
+      "sourceSha256": "db4c244022e19d941d2b0899753962b25a47db170785ed4f761d54b75a422bd7",
+      "sourceBytes": 3299685,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Moonlit doctor's house and John with tired but unharmed Beauty, exact forehead star, one white right hind sock, correctly dark feet and same stable anchor anatomy.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [
+        18,
+        9
+      ],
+      "actualAlt": "John Manly gently strokes Black Beauty outside the doctor’s warmly lit house at night."
+    },
+    {
+      "id": "17-polly",
+      "filename": "sh2-b03-black-beauty-17-polly-v01.png",
+      "driveId": "1B-Nop4QzmG2qv63nf-gP7ePYyj8YGybK",
+      "sourceSha256": "40b74673dfe6f316ec071e5401fdb44c4a1eeec295f9b91b59646d83e920847a",
+      "sourceBytes": 3311215,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Jerry distinct moustache, navy coat and ochre vest, Polly mauve apron dress; modest London brick home, warm evening; Beauty exact adult black/star/single white right hind sock.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [
+        37,
+        1
+      ]
+    },
+    {
+      "id": "19-ginger-london",
+      "filename": "sh2-b03-black-beauty-19-ginger-london-v01.png",
+      "driveId": "1m5OSWskccPF6cNL6tro40zeNVJQVeMNH",
+      "sourceSha256": "d84b81e43d6e05934b00efc80817c2a9d0ec56aeb78aa92ff74faaccdaa8159a",
+      "sourceBytes": 3280096,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Beauty and Ginger recognise one another in quiet cab stand; solid chestnut mare distinct, kind dignified eyes, slightly subdued coat; Beauty markings exact. No graphic suffering.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [
+        40,
+        2
+      ]
     }
   ],
-  "remaining": 23
+  "remaining": 20,
+  "rejectedV1": [
+    {
+      "id": "01-meadow",
+      "reason": "mirrored sock side"
+    },
+    {
+      "id": "04-friends",
+      "reason": "floating heart icons"
+    },
+    {
+      "id": "07-inn",
+      "reason": "broad Ginger blaze and warm season"
+    },
+    {
+      "id": "08-rescue",
+      "reason": "wrong daylight setting"
+    },
+    {
+      "id": "12-ginger",
+      "reason": "former Birtwick staff identities repeated"
+    },
+    {
+      "id": "13-fall",
+      "reason": "accident depicted carriage and prior groom"
+    },
+    {
+      "id": "14-hired-horse",
+      "reason": "prior groom copied"
+    },
+    {
+      "id": "15-horse-fair",
+      "reason": "duplicated Jerry"
+    },
+    {
+      "id": "16-london-cab",
+      "reason": "driver used earlier groom face and beard"
+    },
+    {
+      "id": "18-dolly",
+      "reason": "unrelated gentleman resembled Squire"
+    },
+    {
+      "id": "20-kindness",
+      "reason": "Squire substituted for Jerry"
+    },
+    {
+      "id": "22-hard-times",
+      "reason": "Jakes visually copied John"
+    }
+  ],
+  "active": "Remaining modern scene direct transfer and revisions after reset; no publish, no WIF until complete"
 }
