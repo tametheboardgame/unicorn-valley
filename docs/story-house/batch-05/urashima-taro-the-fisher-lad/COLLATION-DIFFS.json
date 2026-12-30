@@ -1,0 +1,196 @@
+{
+  "blocks": 102,
+  "readerPages": 16,
+  "narrativeLexicalTokens": 4234,
+  "rawOCRTokensAfterCorrections": 146,
+  "lexicalRatioAfterCorrections": 1.0,
+  "appliedChanges": [
+    {
+      "before": "skillful fisher",
+      "after": "skilful fisher",
+      "occurrences": 1
+    },
+    {
+      "before": "Bonito and Tai",
+      "after": "*bonito* and *tai*",
+      "occurrences": 1
+    },
+    {
+      "before": "at the end of a day’s fishing",
+      "after": "at the end ot a day’s fishing",
+      "occurrences": 1
+    },
+    {
+      "before": "hole in the center",
+      "after": "hole in the centre",
+      "occurrences": 1
+    },
+    {
+      "before": "your honorable shadow (o kage sama de)",
+      "after": "your honourable shadow (*o kage sama de*)",
+      "occurrences": 1
+    },
+    {
+      "before": "several times and said",
+      "after": "several times, and said",
+      "occurrences": 1
+    },
+    {
+      "before": "“He-he-he-he!”",
+      "after": "“He—he—he—he!”",
+      "occurrences": 1
+    },
+    {
+      "before": "“sake (rice wine) is my favorite refreshment",
+      "after": "“*sake* (rice wine) is my favourite refreshment",
+      "occurrences": 1
+    },
+    {
+      "before": "no “sake” in my boat",
+      "after": "no ‘*sake*’ in my boat",
+      "occurrences": 1
+    },
+    {
+      "before": "replied; “No;",
+      "after": "replied: “No;",
+      "occurrences": 1
+    },
+    {
+      "before": "“then. Mr. Tortoise",
+      "after": "“then, Mr. Tortoise",
+      "occurrences": 1
+    },
+    {
+      "before": "Dokoisho!”[2]",
+      "after": "*Dokoisho!*”[1]",
+      "occurrences": 1
+    },
+    {
+      "before": "[2] “All right”",
+      "after": "[1] “All right”",
+      "occurrences": 1
+    },
+    {
+      "before": "“Ya,” exclaimed Urashima. “That looks",
+      "after": "“Ya,” exclaimed Urashima, “that looks",
+      "occurrences": 1
+    },
+    {
+      "before": "the Rin Gin Palace, the large roof",
+      "after": "the Rin Gin Palace. The large roof",
+      "occurrences": 1
+    },
+    {
+      "before": "the honor of bringing",
+      "after": "the honour of bringing",
+      "occurrences": 1
+    },
+    {
+      "before": "strange though it was all to him",
+      "after": "strange though it all was to him",
+      "occurrences": 1
+    },
+    {
+      "before": "the seat of honor",
+      "after": "the seat of honour",
+      "occurrences": 1
+    },
+    {
+      "before": "Now if you like you shall live here forever",
+      "after": "Now it you like you shall live here for ever",
+      "occurrences": 1
+    },
+    {
+      "before": "happily forever afterwards",
+      "after": "happily for ever afterwards",
+      "occurrences": 1
+    },
+    {
+      "before": "dazzling splendor",
+      "after": "dazzling splendour",
+      "occurrences": 1
+    },
+    {
+      "before": "a marvelous feast",
+      "after": "a marvellous feast",
+      "occurrences": 1
+    },
+    {
+      "before": "the Princes asked",
+      "after": "the Princess asked",
+      "occurrences": 1
+    },
+    {
+      "before": "the fullness of summer",
+      "after": "the fulness of summer",
+      "occurrences": 1
+    },
+    {
+      "before": "say good-by.",
+      "after": "say good-bye.",
+      "occurrences": 1
+    },
+    {
+      "before": "many favors",
+      "after": "many favours",
+      "occurrences": 1
+    },
+    {
+      "before": "tamate-bako (Box",
+      "after": "*Tamate-Bako* (Box",
+      "occurrences": 1
+    },
+    {
+      "before": "never, never open",
+      "after": "never, *never* open",
+      "occurrences": 1
+    },
+    {
+      "before": "bidding good-by to",
+      "after": "bidding good-bye to",
+      "occurrences": 1
+    },
+    {
+      "before": "joke with me, I am",
+      "after": "joke with me, for I am",
+      "occurrences": 1
+    },
+    {
+      "before": "spirit come to revisit",
+      "after": "spirit come to re-visit",
+      "occurrences": 1
+    },
+    {
+      "before": "see my feet;”",
+      "after": "see my feet”;",
+      "occurrences": 1
+    },
+    {
+      "before": "had not been days at all:",
+      "after": "had not been days at all;",
+      "occurrences": 1
+    },
+    {
+      "before": "the box, the tamate-bako.",
+      "after": "the box, the *Tamate-Bako*.",
+      "occurrences": 1
+    },
+    {
+      "before": "as if loath to go",
+      "after": "as if loth to go",
+      "occurrences": 1
+    },
+    {
+      "before": "like vapor over the sea",
+      "after": "like vapour over the sea",
+      "occurrences": 1
+    },
+    {
+      "before": "wiser than you for",
+      "after": "wiser than you, for",
+      "occurrences": 1
+    }
+  ],
+  "remainingOCRDiffs": [],
+  "note": "PG is later edition finding aid, 1903 text verified page images. Includes printed note, typography and running-head normalization."
+}

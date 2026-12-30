@@ -1,0 +1,19 @@
+{
+  "titleId": "urashima-taro-the-fisher-lad",
+  "status": "blocked_imagegen_429",
+  "selected": [],
+  "pendingScenes": [
+    "01-kindness",
+    "02-turtle-returns",
+    "03-underwater-journey",
+    "04-palace",
+    "05-celebration",
+    "06-four-seasons",
+    "07-farewell",
+    "08-changed-village",
+    "09-purple-mist"
+  ],
+  "resetUtc": "2026-12-31T00:49:37Z",
+  "resetEpoch": 1798678177,
+  "reason": "First actual built-in image generation returned hard HTTP429; no generated assets exist; do not retry before reset; no alternative provider or paid spend. All rights and manuscript-local qualification documented."
+}
