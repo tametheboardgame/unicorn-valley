@@ -9,6 +9,7 @@ import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeS
 import { getBrowserMagicalWeatherService } from '../atmosphere/MagicalWeatherService';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
+import { getWalkableWorldPlayer } from '../player/PlayerEntity';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getGrottoGateAccess } from '../minigames/crystalarium/CrystalariumGrottoGate';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
@@ -302,13 +303,19 @@ export class CrystalBrookDepthWorldManager {
       case 'reflection-pool':
         this.activateReflectionPool(state);
         return;
-      case 'shallow-ripple':
+      case 'shallow-ripple': {
         state.scene.cameras.main.flash(70, 196, 241, 246, false);
+        // Pick the free bank once. The presenter floats the panel above its
+        // anchor, so allow room for the horn and name on a southern approach.
+        const { x, y } = definition.position;
+        const hooves = getWalkableWorldPlayer(state.scene)?.sprite.y ?? y;
+        const bank = hooves < y + 36 ? y + 180 : y - 72;
         getWorldFeedbackPresenter(state.scene).showReaction(
           'Splish! Follow the pale stones through the shallows to find little treasures.',
-          definition.position,
+          { x, y: bank },
         );
         return;
+      }
       case 'singing-crystals':
         state.scene.cameras.main.flash(75, 211, 248, 255, false);
         this.showFeedback(

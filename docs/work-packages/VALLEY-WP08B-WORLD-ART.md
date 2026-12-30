@@ -73,6 +73,12 @@ On the #457 Everhorn preview open `?diagnostics=1&visit=brook` and choose **Ripp
 - All 16 selected Chromium journeys passed across runs. They included the nameplate tap, Woods sign, walking through the arch, immediate and portrait returns, resident portraits, bakery, lantern and all three homes and the lookout. A Windmill reload exceeded the 45-second test during concurrent checks. It finished in 23.4 seconds on the isolated repeat.
 - Keep transition qualification open. Local software runs varied across both builds. The previous Brook missed settled p95 (138.8 ms against 120). The new build missed the Glade baseline on one run (186.2 ms against 180) and the Village transition on another (1,053.9 ms against 1,000). Do not change any thresholds. Check CI, repeated movement and real tablet pacing before production approval.
 
+### Hosted touch review and Splash
+
+The [0a56e973](https://github.com/tametheboardgame/unicorn-valley/commit/0a56e9737c0e6117d8ea14cf0f8223f6d4aef0f0) preview passed real touch events on simulated 1024 × 768, 768 × 1024 and 915 × 412 screens. Taps on Ripple’s face, name and body from both banks opened the painted portrait. Walking around her, stopping at the Woods sign, routing around it and entering the Woods kept the local save sentinel unchanged. A separate ordinary Continue and reload with reduced motion migrated a synthetic version 2 save to version 13, retaining Starlight, Crystal Brook and 18 Shimmers.
+
+The Splash panel briefly obscured Starlight when tapping from upstream. Place the clue on the clear side of the water at activation and leave it anchored there. Check its edges against the player, name and viewport, including repeat taps. In alternating Canvas runs the transition test passed once on the integrated build, then missed the Village entry limit. Both comparison runs on 7f821018 missed the Glade baseline. Keep the performance gate open.
+
 ## Water and waymarks
 
 David flagged the joins and the walk-through Whispering Woods sign after [dd537656](https://github.com/tametheboardgame/unicorn-valley/commit/dd53765688f57b5d6e45685216888a4df67a760d). On the Everhorn Pages preview for #457 use `?diagnostics=1&visit=brook`. Try **Woods path** first. Walk into the sign from above and below, tap beyond it and check the shell on its left. Try **Upper spring**, **River fork**, **Reflection Pool** and **Meadow outflow**. Tap the middle of Reflection Pool from dry ground to look in. Use **Sunset** to check reflections under evening light.
