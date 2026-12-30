@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B04",
-  "status": "qualified_candidate_pending_protected_ci",
+  "status": "released_verified",
   "reviewBatchSize": 10,
   "releasePolicy": "approved_programme_autonomous_visual_editorial_source_reader_and_protected_CI_gates",
   "baseline": {
@@ -40,7 +40,7 @@
       },
       "editorialNote": "1903",
       "kind": "short-form/poetry",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     },
     {
       "order": 2,
@@ -57,7 +57,7 @@
       },
       "editorialNote": "1906",
       "kind": "short-form/poetry",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     },
     {
       "order": 3,
@@ -74,7 +74,7 @@
       },
       "editorialNote": "Hansel and Grethel",
       "kind": "short-form/poetry",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     },
     {
       "order": 4,
@@ -91,7 +91,7 @@
       },
       "editorialNote": "Snow-white (not Snow-White and Rose-Red)",
       "kind": "short-form/poetry",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     },
     {
       "order": 5,
@@ -108,7 +108,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     },
     {
       "order": 6,
@@ -125,7 +125,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     },
     {
       "order": 7,
@@ -142,7 +142,7 @@
       },
       "editorialNote": "The Tinder-box",
       "kind": "short-form/poetry",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     },
     {
       "order": 8,
@@ -159,7 +159,7 @@
       },
       "editorialNote": "The Three Billy-goats Gruff",
       "kind": "short-form/poetry",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     },
     {
       "order": 9,
@@ -176,7 +176,7 @@
       },
       "editorialNote": "The Little Old Woman and Her Pig",
       "kind": "short-form/poetry",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     },
     {
       "order": 10,
@@ -192,7 +192,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "long-form/collection",
-      "stage": "qualified_candidate_pending_protected_ci"
+      "stage": "released_verified"
     }
   ],
   "productionCheckpoint": {
@@ -319,7 +319,8 @@
       "Seven hidden titles complete; 62 original exact WIF output root checks. Tailor all 10 and final modern manuscript independently verified. Anne 28 selected exact and source visual reviewed, combined WIF run active. Snow 09 glass cover continuity correction requested; 10 final transfer. Reader main final CI had aggregate bookmark test budget timeout (all actual actions/assertions eventually passed trace), targeted retry shard5 in progress; no B04 remote grouped integration before main green.",
       "All ten title drafts complete with actual root review of 109 new selected PNGs and 109 WIF-matching WebPs; 76 historic source/output preflight passed. Scoped exact remote tree list 812 paths includes 185 WebPs and 109 manifests; excluded legacy Snow-White and Rose-Red manifests, used separate Jeremy selected paths, six Norse prefix manifests, excluded inherited Goose from Grimm.",
       "Disposable local fixture only reconstructed all 10 public title paths from exact Git blobs. Publication validator surfaced three >80-character blurbs and Norse incorrect picture-book mode with multiple stable blocks; root shortened blurbs and switched Norse modern to paged-prose preserving all chapter/anchor text. Actual local catalogue now 57, all 47 old entries byte-equivalent. No remote product change before reader release qualification.",
-      "Reader #466 exact main 97cd9627 fully qualified on CI 52830348486 attempt 2; local both-entrance sweep complete, 535 visits / 353 decoded placements each, no browser errors or Adventure change. All 20 cover choices physically viewed; refined Hansel cover scene 07 and both routes passed, old Tom Kitten full 26 visits /68 placements and dark portrait-to-landscape bookmark return verified. No story text/placement changes from the exact qualified local fixture."
+      "Reader #466 exact main 97cd9627 fully qualified on CI 52830348486 attempt 2; local both-entrance sweep complete, 535 visits / 353 decoded placements each, no browser errors or Adventure change. All 20 cover choices physically viewed; refined Hansel cover scene 07 and both routes passed, old Tom Kitten full 26 visits /68 placements and dark portrait-to-landscape bookmark return verified. No story text/placement changes from the exact qualified local fixture.",
+      "Final exact protected and production gates passed; merged product 88ef7df3c32e7f15e5e4aaaa88d9f25857c26331; 57 titles/105 editions/2152 pages live, verified 2026-12-30T22:54:22Z."
     ],
     "completedOriginals": 109,
     "rootReview": {
@@ -334,7 +335,27 @@
       "candidateCatalogueTitles": 57,
       "candidateEditions": 105,
       "candidatePages": 2152,
-      "status": "local_pass_pending_exact_remote_protected_ci"
+      "status": "released_verified"
     }
+  },
+  "release": {
+    "pullRequest": 467,
+    "candidateCommit": "00c3fb858d46f9a5dd8af42b6245793017992146",
+    "productCommit": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
+    "tree": "91f14137986a25e3afeb0ada6a878bf67d5493da",
+    "candidateCI": 52844634274,
+    "assetVerification": 52844627000,
+    "immutableSmoke": 52844634265,
+    "productionSmoke": 52850690374,
+    "mainCI": 52850690342,
+    "verifiedAt": "2026-12-30T22:54:22Z",
+    "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
+    "titles": 57,
+    "editions": 105,
+    "pages": 2152,
+    "modernIllustrations": 109,
+    "historicIllustrations": 76,
+    "readerPageVisits": 1070,
+    "decodedPlacements": 706
   }
 }
