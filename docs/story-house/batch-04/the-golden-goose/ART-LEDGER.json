@@ -1,7 +1,10 @@
 {
   "titleId": "the-golden-goose",
-  "status": "staged-exact; awaiting WIF",
-  "selected": [
+  "status": "title-assets-qualified-hidden",
+  "selectedCount": 10,
+  "retiredCount": 1,
+  "allSelectedExact": true,
+  "assets": [
     {
       "scene": "01-grey-man",
       "sourceName": "sh2-b04-the-golden-goose-01-grey-man-v01.png",
@@ -25,11 +28,13 @@
       "chapterId": "grey-man",
       "blockId": "grey-man",
       "classicPlacement": {
-        "chapterId": "page-02",
-        "blockId": "p008"
+        "chapterId": "page-01",
+        "blockId": "p004"
       },
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "visualReview": "Initial actual PNG independently accepted by root and producer; actual WIF image decoded and visually viewed.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52832355332,
+      "wifBotHead": "0dd733ee9c239cba9aba1c3f707e53dd2e91cfd7"
     },
     {
       "scene": "02-shared-lunch",
@@ -57,8 +62,10 @@
         "chapterId": "page-02",
         "blockId": "p015"
       },
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "visualReview": "Initial actual PNG independently accepted by root and producer; actual WIF image decoded and visually viewed.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52832355332,
+      "wifBotHead": "0dd733ee9c239cba9aba1c3f707e53dd2e91cfd7"
     },
     {
       "scene": "03-discovery",
@@ -82,12 +89,11 @@
       "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-03-discovery.webp",
       "chapterId": "discovery",
       "blockId": "discovery",
-      "classicPlacement": {
-        "chapterId": "page-03",
-        "blockId": "p017"
-      },
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "classicPlacement": null,
+      "visualReview": "Initial actual PNG independently accepted by root and producer; actual WIF image decoded and visually viewed.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52832355332,
+      "wifBotHead": "0dd733ee9c239cba9aba1c3f707e53dd2e91cfd7"
     },
     {
       "scene": "04-sticky-sisters",
@@ -115,27 +121,29 @@
         "chapterId": "page-03",
         "blockId": "p019"
       },
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "visualReview": "Initial actual PNG independently accepted by root and producer; actual WIF image decoded and visually viewed.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52832355332,
+      "wifBotHead": "0dd733ee9c239cba9aba1c3f707e53dd2e91cfd7"
     },
     {
       "scene": "05-procession",
-      "sourceName": "sh2-b04-the-golden-goose-05-procession-v01.png",
+      "sourceName": "sh2-b04-the-golden-goose-05-procession-v02.png",
       "sourceWidth": 1536,
       "sourceHeight": 1024,
-      "sourceBytes": 3929840,
-      "sourceSHA256": "1e2588f13403c2048cd7ebf1aef4b299e0d3c13ef66773acd80c5219ac5d08f4",
-      "sourceMD5": "e48811707373511f102c9d9d4ed70625",
+      "sourceBytes": 3708792,
+      "sourceSHA256": "40620b079de1d40636826e68b713bf7fa78e2c45a659794ffda89f0890d0c05b",
+      "sourceMD5": "d875bc9b64a8aa2e53dc60b984066138",
       "outputWidth": 1536,
       "outputHeight": 1024,
-      "outputBytes": 651546,
-      "outputSHA256": "276feb3bda2b1237e3ba20edececc9e06938b6192d050fa1fdb7adb4662b5a95",
-      "outputGitBlobSHA": "07d03f0c4ea1490111162a12eb5781965f7cabdf",
-      "revision": 1,
-      "driveFileId": "1P8X_Ae2jXRkJY-je8QtwjREYYWThFwik",
-      "driveSHA256": "1e2588f13403c2048cd7ebf1aef4b299e0d3c13ef66773acd80c5219ac5d08f4",
-      "driveMD5": "e48811707373511f102c9d9d4ed70625",
-      "driveBytes": 3929840,
+      "outputBytes": 590680,
+      "outputSHA256": "6ce830b586290ae8042d9b7743ccea358c0687e76f56dd1b86295cb616a3bd63",
+      "outputGitBlobSHA": "1035e5062bfcae6699f20f8c367a141480b48014",
+      "revision": 2,
+      "driveFileId": "1MmuVf7EcuEaZHp-Yg5jrS-iLm0W21RHM",
+      "driveSHA256": "40620b079de1d40636826e68b713bf7fa78e2c45a659794ffda89f0890d0c05b",
+      "driveMD5": "d875bc9b64a8aa2e53dc60b984066138",
+      "driveBytes": 3708792,
       "manifest": "generated-assets/manifests/sh2-b04-the-golden-goose-05-procession.json",
       "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-05-procession.webp",
       "chapterId": "procession",
@@ -144,8 +152,10 @@
         "chapterId": "page-04",
         "blockId": "p021"
       },
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "visualReview": "Selected after independent root and producer visual review; red sister visibly touches exposed golden goose wing, exactly eight adults in correct order.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52833175778,
+      "wifBotHead": "59117ed721a040a86bf5fb60f594b8c0169adc99"
     },
     {
       "scene": "06-princess-laughs",
@@ -170,8 +180,10 @@
       "chapterId": "princess-laughs",
       "blockId": "princess-laughs",
       "classicPlacement": null,
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "visualReview": "Initial actual PNG independently accepted by root and producer; actual WIF image decoded and visually viewed.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52832355332,
+      "wifBotHead": "0dd733ee9c239cba9aba1c3f707e53dd2e91cfd7"
     },
     {
       "scene": "07-magical-thirst",
@@ -196,8 +208,10 @@
       "chapterId": "magical-thirst",
       "blockId": "magical-thirst",
       "classicPlacement": null,
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "visualReview": "Initial actual PNG independently accepted by root and producer; actual WIF image decoded and visually viewed.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52832355332,
+      "wifBotHead": "0dd733ee9c239cba9aba1c3f707e53dd2e91cfd7"
     },
     {
       "scene": "08-bread-mountain",
@@ -222,8 +236,10 @@
       "chapterId": "bread-mountain",
       "blockId": "bread-mountain",
       "classicPlacement": null,
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "visualReview": "Initial actual PNG independently accepted by root and producer; actual WIF image decoded and visually viewed.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52832355332,
+      "wifBotHead": "0dd733ee9c239cba9aba1c3f707e53dd2e91cfd7"
     },
     {
       "scene": "09-ship",
@@ -251,8 +267,10 @@
         "chapterId": "page-07",
         "blockId": "p035"
       },
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "visualReview": "Initial actual PNG independently accepted by root and producer; actual WIF image decoded and visually viewed.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52832355332,
+      "wifBotHead": "0dd733ee9c239cba9aba1c3f707e53dd2e91cfd7"
     },
     {
       "scene": "10-kindness",
@@ -277,10 +295,42 @@
       "chapterId": "kindness",
       "blockId": "kindness",
       "classicPlacement": null,
-      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
-      "materialisation": "pending WIF"
+      "visualReview": "Initial actual PNG independently accepted by root and producer; actual WIF image decoded and visually viewed.",
+      "materialisation": "Exact byte-for-byte independently calculated WebP equals immutable WIF output; decoded visual continuity passed",
+      "wifRun": 52832355332,
+      "wifBotHead": "0dd733ee9c239cba9aba1c3f707e53dd2e91cfd7"
     }
   ],
-  "rejected": [],
-  "procession": "exactly eight visible adult humans, hero with goose followed by three sisters, parson, sexton and two farmers; linked chain and no crowd"
+  "retiredAssets": [
+    {
+      "scene": "05-procession",
+      "sourceName": "sh2-b04-the-golden-goose-05-procession-v01.png",
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "sourceBytes": 3929840,
+      "sourceSHA256": "1e2588f13403c2048cd7ebf1aef4b299e0d3c13ef66773acd80c5219ac5d08f4",
+      "sourceMD5": "e48811707373511f102c9d9d4ed70625",
+      "outputWidth": 1536,
+      "outputHeight": 1024,
+      "outputBytes": 651546,
+      "outputSHA256": "276feb3bda2b1237e3ba20edececc9e06938b6192d050fa1fdb7adb4662b5a95",
+      "outputGitBlobSHA": "07d03f0c4ea1490111162a12eb5781965f7cabdf",
+      "revision": 1,
+      "driveFileId": "1P8X_Ae2jXRkJY-je8QtwjREYYWThFwik",
+      "driveSHA256": "1e2588f13403c2048cd7ebf1aef4b299e0d3c13ef66773acd80c5219ac5d08f4",
+      "driveMD5": "e48811707373511f102c9d9d4ed70625",
+      "driveBytes": 3929840,
+      "manifest": "generated-assets/manifests/sh2-b04-the-golden-goose-05-procession.json",
+      "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-05-procession.webp",
+      "chapterId": "procession",
+      "blockId": "procession",
+      "classicPlacement": {
+        "chapterId": "page-04",
+        "blockId": "p021"
+      },
+      "visualReview": "Actual original source individually viewed; selected first draft; consistent characters and scene actions. Scene05 exact 8 ordered adults plus goose.",
+      "materialisation": "pending WIF",
+      "retirementReason": "Red sister appeared to hold clothing/elbow rather than directly touching goose wing; superseded by v02, not selected or released."
+    }
+  ]
 }

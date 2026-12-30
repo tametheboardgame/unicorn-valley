@@ -1,6 +1,6 @@
 {
   "titleId": "the-golden-goose",
-  "status": "pending_imagegen_quota_reset",
+  "status": "generation_complete_selected_actual_sources",
   "imagegenResetEpoch": 1798660149,
   "imagegenResetUtc": "2026-12-30T19:49:09Z",
   "plannedModernImages": 10,
@@ -29,10 +29,10 @@
       "sourceName": "sh2-b04-the-golden-goose-01-grey-man-v01.png",
       "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-01-grey-man.webp",
       "classicPlacement": {
-        "chapterId": "page-02",
-        "blockId": "p008"
+        "chapterId": "page-01",
+        "blockId": "p004"
       },
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "selected",
       "coverCandidate": false
     },
     {
@@ -48,7 +48,7 @@
         "chapterId": "page-02",
         "blockId": "p015"
       },
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "selected",
       "coverCandidate": false
     },
     {
@@ -60,11 +60,8 @@
       "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: hero gently lifting golden goose from ancient tree roots, no tools in motion, face and goose center-safe. p017.",
       "sourceName": "sh2-b04-the-golden-goose-03-discovery-v01.png",
       "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-03-discovery.webp",
-      "classicPlacement": {
-        "chapterId": "page-03",
-        "blockId": "p017"
-      },
-      "stage": "pending_imagegen_quota_reset",
+      "classicPlacement": null,
+      "stage": "selected",
       "coverCandidate": true
     },
     {
@@ -80,7 +77,7 @@
         "chapterId": "page-03",
         "blockId": "p019"
       },
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "selected",
       "coverCandidate": false
     },
     {
@@ -90,14 +87,16 @@
       "title": "A Very Peculiar Parade",
       "alt": "Wide landscape exact ordered eight adults total: hero holding goose → three distinct sisters → parson → sexton → two farmers, connected single-file hands or clothing; no extra people, no doubled heads.",
       "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Continuity bible**: youngest adult son dark wavy hair, warm tan complexion, mustard linen shirt moss vest royal-blue trousers, brown boots, kind expression, no royal regalia until ending. Other characters call him Simpleton unkindly; narrator calls youngest son. Goose solid shining metallic golden feathers, natural one beak/two feet. Little old grey man gray beard, grey cap and slate cloak, warm eyes. Distinct older brothers (red and brown clothes). Three innkeeper daughters adults, pastel scarlet/blue/cream aprons, distinct hairstyles. Parson plain black gown/cap, sexton charcoal tunic, two farmers moss and rust. Whole procession exactly seven attached followers plus hero, goose. Princess dark curls lavender/gold dress, king grey beard navy robe and crown. Magic helpers related to grey man; apple/berry cordial rather than alcohol, magical impossible eating/drinking not encouraged as imitation, no axe injuries or coercive romance. Scene: wide landscape exact ordered eight adults total: hero holding goose → three distinct sisters → parson → sexton → two farmers, connected single-file hands or clothing; no extra people, no doubled heads. Historic art partial chain original only five as described earlier in paragraph. p021.",
-      "sourceName": "sh2-b04-the-golden-goose-05-procession-v01.png",
+      "sourceName": "sh2-b04-the-golden-goose-05-procession-v02.png",
       "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-05-procession.webp",
       "classicPlacement": {
         "chapterId": "page-04",
         "blockId": "p021"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "selected",
+      "coverCandidate": false,
+      "revision": 2,
+      "correction": "Keep exact eight ordered adults; living goose wing extends behind arm, red sister visibly touches exposed feathers."
     },
     {
       "scene": "06-princess-laughs",
@@ -109,7 +108,7 @@
       "sourceName": "sh2-b04-the-golden-goose-06-princess-laughs-v01.png",
       "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-06-princess-laughs.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "selected",
       "coverCandidate": false
     },
     {
@@ -122,7 +121,7 @@
       "sourceName": "sh2-b04-the-golden-goose-07-magical-thirst-v01.png",
       "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-07-magical-thirst.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "selected",
       "coverCandidate": false
     },
     {
@@ -135,7 +134,7 @@
       "sourceName": "sh2-b04-the-golden-goose-08-bread-mountain-v01.png",
       "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-08-bread-mountain.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "selected",
       "coverCandidate": false
     },
     {
@@ -151,7 +150,7 @@
         "chapterId": "page-07",
         "blockId": "p035"
       },
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "selected",
       "coverCandidate": false
     },
     {
@@ -164,9 +163,9 @@
       "sourceName": "sh2-b04-the-golden-goose-10-kindness-v01.png",
       "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-10-kindness.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "selected",
       "coverCandidate": false
     }
   ],
-  "notes": "All original scenes generated only after quota reset, visually inspect and independently verify actual originals; planned dimensions provisional. No dummy image. Full Classic Modern mapping only compatible scenes. Snow-white explicitly a child in historic text, so adult Modern scenes are not mapped to Classic."
+  "notes": "All ten original scenes generated after quota reset; individually examined and root independently accepted. Scene 05 v01 rejected; v02 touches wing. Actual WIF exact proof recorded separately. Full Classic modern mapping only text-compatible scenes."
 }

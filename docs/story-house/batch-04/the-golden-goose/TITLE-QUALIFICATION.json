@@ -1,0 +1,29 @@
+{
+  "titleId": "the-golden-goose",
+  "status": "title-local-qualified-hidden-awaiting-integrated-reader",
+  "classic": {
+    "pages": 7,
+    "blocks": 35,
+    "lexicalTokens": 1629,
+    "correctedScanLexicalMatch": 1
+  },
+  "modern": {
+    "pages": 10,
+    "words": 661,
+    "notes": "Original age-seven retelling, respectful agency and non-imitable magic."
+  },
+  "generatedAssets": 10,
+  "historicAssets": 3,
+  "placementsBySet": {
+    "story-house/modern": 10,
+    "story-house/historic-companion": 10,
+    "full-classic/classic": 3,
+    "full-classic/modern": 5
+  },
+  "placementTotal": 28,
+  "cover": "03-discovery",
+  "historicCover": "crane-magic-ship",
+  "visualQA": "Actual selected 10 PNG and 10 WIF WebP images inspected. Revised procession precisely eight adults in order with red sister touching living goose wing. Historical companion identifies first five before farmers. Root independently verified source imagery. Classic mapping only compatible scenes; hero discovers goose at standing tree in modern, not mapped to Classic felled tree. Modern-only food feats, princess and conclusion retain distinct editorial changes.",
+  "validation": "All chapters, anchors, cover and asset paths resolve; actual dimensions and SHA checked; historical SHA unchanged; 10 exact outputs same as independently computed transform.",
+  "readerGate": "Root integrated both entrances/editions/cover/art/bookmark testing still required; no catalogue/publish/deploy change."
+}

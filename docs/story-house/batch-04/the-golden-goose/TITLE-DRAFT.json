@@ -6,7 +6,7 @@
   "catalogueBlurb": "A kind youngest son finds a golden goose, makes a princess laugh and receives magical help to complete impossible tasks.",
   "cover": {
     "path": "illustrations/generated/the-golden-goose-03-discovery.webp",
-    "alt": "Hero gently lifting golden goose from ancient tree roots, no tools in motion, face and goose center-safe."
+    "alt": "The young man gently holds a living golden goose among the mossy roots of an ancient tree."
   },
   "coverSets": [
     {
@@ -28,12 +28,12 @@
       "label": "Modern Covers",
       "cover": {
         "path": "illustrations/generated/the-golden-goose-03-discovery.webp",
-        "alt": "Hero gently lifting golden goose from ancient tree roots, no tools in motion, face and goose center-safe."
+        "alt": "The young man gently holds a living golden goose among the mossy roots of an ancient tree."
       },
       "rights": {
         "status": "original",
-        "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-        "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Ten selected original scenes individually visually reviewed; precise continuity of young man, old grey man, three sisters, princess, and living golden goose. Procession scene depicts exactly eight ordered adults (hero plus seven followers), no extras. All source Drive checksums and actual materialised WebP exact-byte evidence recorded in title ledger. No modern publisher or protected adaptation designs."
       }
     }
   ],
@@ -78,8 +78,8 @@
         },
         "illustrations": {
           "status": "original",
-          "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-          "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Ten selected original scenes individually visually reviewed; precise continuity of young man, old grey man, three sisters, princess, and living golden goose. Procession scene depicts exactly eight ordered adults (hero plus seven followers), no extras. All source Drive checksums and actual materialised WebP exact-byte evidence recorded in title ledger. No modern publisher or protected adaptation designs."
         },
         "edition": {
           "status": "original",
@@ -147,8 +147,8 @@
           "label": "Modern",
           "rights": {
             "status": "original",
-            "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-            "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Ten selected original scenes individually visually reviewed; precise continuity of young man, old grey man, three sisters, princess, and living golden goose. Procession scene depicts exactly eight ordered adults (hero plus seven followers), no extras. All source Drive checksums and actual materialised WebP exact-byte evidence recorded in title ledger. No modern publisher or protected adaptation designs."
           },
           "chapters": [
             {
@@ -158,7 +158,7 @@
                   "id": "generated-01-grey-man",
                   "blockId": "grey-man",
                   "path": "illustrations/generated/the-golden-goose-01-grey-man.webp",
-                  "alt": "Little grey man asking eldest for food, older son turning away with small basket; forest, no axe in motion.",
+                  "alt": "An older brother turns away as the little grey man asks him to share food in the forest.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -173,7 +173,7 @@
                   "id": "generated-02-shared-lunch",
                   "blockId": "shared-lunch",
                   "path": "illustrations/generated/the-golden-goose-02-shared-lunch.webp",
-                  "alt": "Young man and old grey man sharing cake and juice on woodland log, warm sunlight, no extra characters.",
+                  "alt": "The kind youngest son offers cake to the little grey man while holding his flask of juice.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -188,7 +188,7 @@
                   "id": "generated-03-discovery",
                   "blockId": "discovery",
                   "path": "illustrations/generated/the-golden-goose-03-discovery.webp",
-                  "alt": "Hero gently lifting golden goose from ancient tree roots, no tools in motion, face and goose center-safe.",
+                  "alt": "The young man gently holds a living golden goose among the mossy roots of an ancient tree.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -203,7 +203,7 @@
                   "id": "generated-04-sticky-sisters",
                   "blockId": "sticky-sisters",
                   "path": "illustrations/generated/the-golden-goose-04-sticky-sisters.webp",
-                  "alt": "Exactly three adult sisters gently stuck by hands, eldest touches goose, two linked behind, hero sleeps elsewhere/offscreen.",
+                  "alt": "Three adult sisters are gently stuck together by magic after the eldest touches the golden goose’s feathers.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -218,7 +218,7 @@
                   "id": "generated-05-procession",
                   "blockId": "procession",
                   "path": "illustrations/generated/the-golden-goose-05-procession.webp",
-                  "alt": "Wide landscape exact ordered eight adults total: hero holding goose → three distinct sisters → parson → sexton → two farmers, connected single-file hands or clothing; no extra people, no doubled heads.",
+                  "alt": "The young man carries the golden goose, followed by the red sister touching the goose’s exposed golden wing, the blue and cream sisters, a parson, a sexton and two farmers.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -233,7 +233,7 @@
                   "id": "generated-06-princess-laughs",
                   "blockId": "princess-laughs",
                   "path": "illustrations/generated/the-golden-goose-06-princess-laughs.webp",
-                  "alt": "Adult princess laughter at palace balcony, hero/goose visible, chain now released people dispersed or off-camera, no implied exact number.",
+                  "alt": "The princess laughs from her palace balcony as the young man stands below holding the golden goose.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -248,7 +248,7 @@
                   "id": "generated-07-magical-thirst",
                   "blockId": "magical-thirst",
                   "path": "illustrations/generated/the-golden-goose-07-magical-thirst.webp",
-                  "alt": "Fantastical magical swirling ruby cordial vanishing from wooden barrels at respectful distance, glowing magical helper and hero; no drinking excess depicted.",
+                  "alt": "Ruby droplets of berry cordial vanish in golden sparkles above barrels as a magical helper and the young man watch.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -263,7 +263,7 @@
                   "id": "generated-08-bread-mountain",
                   "blockId": "bread-mountain",
                   "path": "illustrations/generated/the-golden-goose-08-bread-mountain.webp",
-                  "alt": "Huge mountain of bread in courtyard disappearing in safe, clearly magical glow; helper and hero watch, no gluttony or eating imitation.",
+                  "alt": "A mountain of bread disappears into magical sparkles while the helper, young man and king look on.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -278,7 +278,7 @@
                   "id": "generated-09-ship",
                   "blockId": "ship",
                   "path": "illustrations/generated/the-golden-goose-09-ship.webp",
-                  "alt": "Magical wooden sailing ship on wheels transitioning from shallow river to meadow, hero, old grey man and golden goose safely aboard, not a weapon.",
+                  "alt": "The young man, little grey man and golden goose travel in a magical sailing ship on wheels from the water onto grass.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -293,7 +293,7 @@
                   "id": "generated-10-kindness",
                   "blockId": "kindness",
                   "path": "illustrations/generated/the-golden-goose-10-kindness.webp",
-                  "alt": "Same adult hero and princess strolling palace garden with golden goose, warm gentle ending; later freely chosen marriage.",
+                  "alt": "The grown-up hero and princess walk in their palace garden with the happy golden goose.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -320,7 +320,7 @@
                   "id": "generated-01-grey-man",
                   "blockId": "grey-man",
                   "path": "illustrations/generated/the-golden-goose-01-grey-man.webp",
-                  "alt": "Little grey man asking eldest for food, older son turning away with small basket; forest, no axe in motion.",
+                  "alt": "An older brother turns away as the little grey man asks him to share food in the forest.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -335,7 +335,7 @@
                   "id": "generated-02-shared-lunch",
                   "blockId": "shared-lunch",
                   "path": "illustrations/generated/the-golden-goose-02-shared-lunch.webp",
-                  "alt": "Young man and old grey man sharing cake and juice on woodland log, warm sunlight, no extra characters.",
+                  "alt": "The kind youngest son offers cake to the little grey man while holding his flask of juice.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -350,7 +350,7 @@
                   "id": "generated-03-discovery",
                   "blockId": "discovery",
                   "path": "illustrations/generated/the-golden-goose-03-discovery.webp",
-                  "alt": "Hero gently lifting golden goose from ancient tree roots, no tools in motion, face and goose center-safe.",
+                  "alt": "The young man gently holds a living golden goose among the mossy roots of an ancient tree.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -365,7 +365,7 @@
                   "id": "generated-04-sticky-sisters",
                   "blockId": "sticky-sisters",
                   "path": "illustrations/generated/the-golden-goose-04-sticky-sisters.webp",
-                  "alt": "Exactly three adult sisters gently stuck by hands, eldest touches goose, two linked behind, hero sleeps elsewhere/offscreen.",
+                  "alt": "Three adult sisters are gently stuck together by magic after the eldest touches the golden goose’s feathers.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -379,11 +379,11 @@
                 {
                   "id": "crane-procession-headpiece",
                   "path": "illustrations/historic/crane-procession-headpiece.webp",
-                  "alt": "The youngest son carries the goose; the first five followers are the three women, parson and sexton, before the two farmers join.",
+                  "alt": "The young man carries the goose, followed by the first five: three sisters, the parson and the sexton, before the two farmers join.",
                   "placement": "full-width",
                   "width": 640,
                   "height": 218,
-                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "caption": "Walter Crane, 1882: the first five followers, before the two farmers join.",
                   "blockId": "procession"
                 }
               ]
@@ -395,7 +395,7 @@
                   "id": "generated-06-princess-laughs",
                   "blockId": "princess-laughs",
                   "path": "illustrations/generated/the-golden-goose-06-princess-laughs.webp",
-                  "alt": "Adult princess laughter at palace balcony, hero/goose visible, chain now released people dispersed or off-camera, no implied exact number.",
+                  "alt": "The princess laughs from her palace balcony as the young man stands below holding the golden goose.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -410,7 +410,7 @@
                   "id": "generated-07-magical-thirst",
                   "blockId": "magical-thirst",
                   "path": "illustrations/generated/the-golden-goose-07-magical-thirst.webp",
-                  "alt": "Fantastical magical swirling ruby cordial vanishing from wooden barrels at respectful distance, glowing magical helper and hero; no drinking excess depicted.",
+                  "alt": "Ruby droplets of berry cordial vanish in golden sparkles above barrels as a magical helper and the young man watch.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -425,7 +425,7 @@
                   "id": "generated-08-bread-mountain",
                   "blockId": "bread-mountain",
                   "path": "illustrations/generated/the-golden-goose-08-bread-mountain.webp",
-                  "alt": "Huge mountain of bread in courtyard disappearing in safe, clearly magical glow; helper and hero watch, no gluttony or eating imitation.",
+                  "alt": "A mountain of bread disappears into magical sparkles while the helper, young man and king look on.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -455,7 +455,7 @@
                   "id": "generated-10-kindness",
                   "blockId": "kindness",
                   "path": "illustrations/generated/the-golden-goose-10-kindness.webp",
-                  "alt": "Same adult hero and princess strolling palace garden with golden goose, warm gentle ending; later freely chosen marriage.",
+                  "alt": "The grown-up hero and princess walk in their palace garden with the happy golden goose.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -547,11 +547,11 @@
                 {
                   "id": "crane-procession-headpiece",
                   "path": "illustrations/historic/crane-procession-headpiece.webp",
-                  "alt": "The youngest son carries the goose; the first five followers are the three women, parson and sexton, before the two farmers join.",
+                  "alt": "The young man carries the goose, followed by the first five: three sisters, the parson and the sexton, before the two farmers join.",
                   "placement": "full-width",
                   "width": 640,
                   "height": 218,
-                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "caption": "Walter Crane, 1882: the first five followers, before the two farmers join.",
                   "blockId": "p021"
                 }
               ]
@@ -593,28 +593,33 @@
           "label": "Modern",
           "rights": {
             "status": "original",
-            "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-            "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Ten selected original scenes individually visually reviewed; precise continuity of young man, old grey man, three sisters, princess, and living golden goose. Procession scene depicts exactly eight ordered adults (hero plus seven followers), no extras. All source Drive checksums and actual materialised WebP exact-byte evidence recorded in title ledger. No modern publisher or protected adaptation designs."
           },
           "chapters": [
             {
-              "chapterId": "page-02",
+              "chapterId": "page-01",
               "illustrations": [
                 {
                   "id": "generated-01-grey-man",
-                  "blockId": "p008",
+                  "blockId": "p004",
                   "path": "illustrations/generated/the-golden-goose-01-grey-man.webp",
-                  "alt": "Little grey man asking eldest for food, older son turning away with small basket; forest, no axe in motion.",
+                  "alt": "An older brother turns away as the little grey man asks him to share food in the forest.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
                   "caption": "Generated for Everhorn Story House."
-                },
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
                 {
                   "id": "generated-02-shared-lunch",
                   "blockId": "p015",
                   "path": "illustrations/generated/the-golden-goose-02-shared-lunch.webp",
-                  "alt": "Young man and old grey man sharing cake and juice on woodland log, warm sunlight, no extra characters.",
+                  "alt": "The kind youngest son offers cake to the little grey man while holding his flask of juice.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -626,20 +631,10 @@
               "chapterId": "page-03",
               "illustrations": [
                 {
-                  "id": "generated-03-discovery",
-                  "blockId": "p017",
-                  "path": "illustrations/generated/the-golden-goose-03-discovery.webp",
-                  "alt": "Hero gently lifting golden goose from ancient tree roots, no tools in motion, face and goose center-safe.",
-                  "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
-                  "caption": "Generated for Everhorn Story House."
-                },
-                {
                   "id": "generated-04-sticky-sisters",
                   "blockId": "p019",
                   "path": "illustrations/generated/the-golden-goose-04-sticky-sisters.webp",
-                  "alt": "Exactly three adult sisters gently stuck by hands, eldest touches goose, two linked behind, hero sleeps elsewhere/offscreen.",
+                  "alt": "Three adult sisters are gently stuck together by magic after the eldest touches the golden goose’s feathers.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -654,7 +649,7 @@
                   "id": "generated-05-procession",
                   "blockId": "p021",
                   "path": "illustrations/generated/the-golden-goose-05-procession.webp",
-                  "alt": "Wide landscape exact ordered eight adults total: hero holding goose → three distinct sisters → parson → sexton → two farmers, connected single-file hands or clothing; no extra people, no doubled heads.",
+                  "alt": "The young man carries the golden goose, followed by the red sister touching the goose’s exposed golden wing, the blue and cream sisters, a parson, a sexton and two farmers.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -669,7 +664,7 @@
                   "id": "generated-09-ship",
                   "blockId": "p035",
                   "path": "illustrations/generated/the-golden-goose-09-ship.webp",
-                  "alt": "Magical wooden sailing ship on wheels transitioning from shallow river to meadow, hero, old grey man and golden goose safely aboard, not a weapon.",
+                  "alt": "The young man, little grey man and golden goose travel in a magical sailing ship on wheels from the water onto grass.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,

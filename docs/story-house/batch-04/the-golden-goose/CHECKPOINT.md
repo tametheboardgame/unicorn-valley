@@ -1,4 +1,3 @@
-# B04 Golden Goose checkpoint
-- Existing qualified root-reviewed 1882/1886 Lucy Crane Classic, original modern text, and three Walter Crane historical illustrations unchanged.
-- Ten original scenes selected and visually checked; exact eight figures in procession 05, hero+seven followers. All ten source PNGs exact Drive SHA/MD5/bytes/parent verified, independent reference WebPs computed.
-- Manifest commit triggers approved Drive→WIF. Exact final verification and hidden title completion pending; no global catalogue or publication edits.
+# Golden Goose — title qualification complete
+
+Ten generated originals selected, independently reviewed and exact WIF materialisation verified. V01 procession retired and v02 uniquely qualified through run 52833175778. Original 1882 scan-collated Classic and Walter Crane historic imagery preserved. 28 placements and both cover paths resolve; title remains draft. Root integration and reader qualification pending.
