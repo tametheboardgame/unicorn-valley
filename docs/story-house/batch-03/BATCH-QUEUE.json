@@ -201,8 +201,8 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "Eight modern/Classic texts and 70 historical images independently reviewed, four exact partial heads. Two long-form groups progressing. Imagegen still rate limited until 14:47:21. No final reader/visual release sign-off yet.",
-    "checkedAt": "2026-12-30T14:05:00Z",
+    "note": "All ten Modern and Classic manuscripts and 110 exact historic artwork assets prepared. Root independently visually reviewed all 110 historical images, corrected one Phoenix residual prose fragment and verified repaired exact hash. Eight modern short stories and both longer modern retellings read. 110 planned modern scenes remain (0 generated; account reset 14:47:21). No final reader placement or production qualification. Black Beauty first edition 1877 verified text with 1916 Aldin art; Phoenix named complete PG836 transcription and independently sourced 1903–04 Strand original art, not a claim of first-edition bound-book collation.",
+    "checkedAt": "2026-12-30T14:13:00Z",
     "status": "six_independent_title_groups_started",
     "imageGeneration": {
       "state": "rate_limited",
@@ -260,7 +260,7 @@
         "the-nightingale",
         "the-little-mermaid"
       ],
-      "head": "9e425bc43e80a5ecebf149dc279d2a91e0c761ab",
+      "head": "5b73227957acf43376e26135f7aa1c8ada8c4e68",
       "state": "draft_text_historic_verified_waiting_image_quota",
       "modernScenes": 19,
       "historicImages": 7
@@ -270,14 +270,22 @@
       "branch": "agent/story-house-b03-black-beauty",
       "titleIds": [
         "black-beauty"
-      ]
+      ],
+      "head": "88afd966ab2ec8f0a2d0c6e4637c08b1836dff05",
+      "state": "draft_text_historic_verified_waiting_image_quota",
+      "modernScenes": 24,
+      "historicImages": 19
     },
     {
       "group": "phoenix",
       "branch": "agent/story-house-b03-phoenix",
       "titleIds": [
         "the-phoenix-and-the-carpet"
-      ]
+      ],
+      "head": "f28a2d067d89dd44c874f1dfab034a3587a616c5",
+      "state": "draft_text_historic_verified_waiting_image_quota",
+      "modernScenes": 24,
+      "historicImages": 21
     }
   ]
 }
