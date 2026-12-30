@@ -40,7 +40,7 @@
       "estimatedModernPages": 4,
       "estimatedModernArt": 8,
       "editorialNote": "Domestic miniature scale and Hunca Munca/Tom Thumb identities; make restitution explicit.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     },
     {
       "order": 2,
@@ -57,7 +57,7 @@
       "estimatedModernPages": 4,
       "estimatedModernArt": 8,
       "editorialNote": "Three kittens and individual outfits, clothing losses in correct order, continuity with Jemima.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     },
     {
       "order": 3,
@@ -74,7 +74,7 @@
       "estimatedModernPages": 7,
       "estimatedModernArt": 7,
       "editorialNote": "Original Pyle folktale; no film franchise styling; trickery, non-graphic peril.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     },
     {
       "order": 4,
@@ -91,7 +91,7 @@
       "estimatedModernPages": 7,
       "estimatedModernArt": 7,
       "editorialNote": "Use the specific Pyle plot; treat agency and consent appropriately in modern retelling.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     },
     {
       "order": 5,
@@ -108,7 +108,7 @@
       "estimatedModernPages": 6,
       "estimatedModernArt": 7,
       "editorialNote": "Tower geometry, age progression and hair; escape/healing without graphic injury.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     },
     {
       "order": 6,
@@ -125,7 +125,7 @@
       "estimatedModernPages": 6,
       "estimatedModernArt": 7,
       "editorialNote": "Straw→gold and three-night guessing; modern ending non-graphic, historical text faithful.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     },
     {
       "order": 7,
@@ -142,7 +142,7 @@
       "estimatedModernPages": 5,
       "estimatedModernArt": 8,
       "editorialNote": "Real versus mechanical bird, sensitive historical setting without caricature.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     },
     {
       "order": 8,
@@ -159,7 +159,7 @@
       "estimatedModernPages": 8,
       "estimatedModernArt": 11,
       "editorialNote": "Andersen's bittersweet ending, not the modern film; non-graphic sacrifice, ocean/land identity.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     },
     {
       "order": 9,
@@ -176,7 +176,7 @@
       "estimatedModernPages": 14,
       "estimatedModernArt": 24,
       "editorialNote": "First-person horse welfare, exact stable coat/star markings across years, non-graphic suffering.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     },
     {
       "order": 10,
@@ -193,7 +193,7 @@
       "estimatedModernPages": 12,
       "estimatedModernArt": 24,
       "editorialNote": "Follow Five Children and It characters, preserve sibling continuity; sensitive historical cultural depictions in modern retelling.",
-      "stage": "source_qualification_pending"
+      "stage": "source_text_historic_draft_prepared_modern_art_in_progress"
     }
   ],
   "checkpoint": {
@@ -201,13 +201,13 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "All ten Modern and Classic manuscripts and 110 exact historic artwork assets prepared. Root independently visually reviewed all 110 historical images, corrected one Phoenix residual prose fragment and verified repaired exact hash. Eight modern short stories and both longer modern retellings read. 110 planned modern scenes remain (0 generated; account reset 14:47:21). No final reader placement or production qualification. Black Beauty first edition 1877 verified text with 1916 Aldin art; Phoenix named complete PG836 transcription and independently sourced 1903–04 Strand original art, not a claim of first-edition bound-book collation.",
-    "checkedAt": "2026-12-30T14:13:00Z",
-    "status": "six_independent_title_groups_started",
+    "note": "All ten manuscripts & 110 historical artworks prepared and independently reviewed; no content published. Six workers actively generating and repairing images after quota reset. At least 9 selected PNGs exact Drive-verified in durable checkpoints; 17 actual source PNGs independently viewed by root, including two Rapunzel variants subsequently superseded by worker corrections (must re-review replacements). Final WebP and placement review pending. Actual reader harness tested on released B02 titles: 26 title entrance page visits/63 placements; 60 physical entrance page visits/87 placements; no Adventure changes. This validates harness only, not B03. Current main fc002a0e; preserve separate World stream.",
+    "checkedAt": "2026-12-30T14:58:00Z",
+    "status": "six_independent_title_groups_running",
     "imageGeneration": {
-      "state": "rate_limited",
+      "state": "active_after_quota_reset",
       "resetAt": "2026-12-30T14:47:21Z",
-      "resetEpoch": 1798642041
+      "plannedModernImages": 110
     }
   },
   "programme": {
@@ -224,8 +224,8 @@
         "the-tale-of-two-bad-mice",
         "the-tale-of-tom-kitten"
       ],
-      "head": "e49773f4c4bfbaed9064f0bae26cfae43fd28632",
-      "state": "draft_text_historic_verified_waiting_image_quota",
+      "head": "8c37311a598d8b067cc99a26fa8b7596f097fa2c",
+      "state": "modern_art_generation_and_visual_review_in_progress",
       "modernScenes": 16,
       "historicImages": 54
     },
@@ -236,8 +236,8 @@
         "puss-in-boots",
         "the-sleeping-beauty"
       ],
-      "head": "6fa986a3e5f3a691332aa347efb6a1a99b26160f",
-      "state": "draft_text_historic_verified_waiting_image_quota",
+      "head": "ccb0aeb56936c3bbedfdd32417f366a19214723e",
+      "state": "modern_art_generation_and_visual_review_in_progress",
       "modernScenes": 14,
       "historicImages": 2
     },
@@ -248,8 +248,8 @@
         "rapunzel",
         "rumpelstiltskin"
       ],
-      "head": "93c14e649001b421ddf85aa3a983fc5fee7a9571",
-      "state": "draft_text_historic_verified_waiting_image_quota",
+      "head": "b13ae408acec865be611d156b47ee13a768c2566",
+      "state": "modern_art_generation_and_visual_review_in_progress",
       "modernScenes": 13,
       "historicImages": 7
     },
@@ -260,8 +260,8 @@
         "the-nightingale",
         "the-little-mermaid"
       ],
-      "head": "5b73227957acf43376e26135f7aa1c8ada8c4e68",
-      "state": "draft_text_historic_verified_waiting_image_quota",
+      "head": "4752f5f9f5016cabab90cc077aa5337d781be60f",
+      "state": "modern_art_generation_and_visual_review_in_progress",
       "modernScenes": 19,
       "historicImages": 7
     },
@@ -271,8 +271,8 @@
       "titleIds": [
         "black-beauty"
       ],
-      "head": "88afd966ab2ec8f0a2d0c6e4637c08b1836dff05",
-      "state": "draft_text_historic_verified_waiting_image_quota",
+      "head": "dd6ce238421f2ec6297025d222964bc34e3d6d95",
+      "state": "modern_art_generation_and_visual_review_in_progress",
       "modernScenes": 24,
       "historicImages": 19
     },
@@ -283,7 +283,7 @@
         "the-phoenix-and-the-carpet"
       ],
       "head": "f28a2d067d89dd44c874f1dfab034a3587a616c5",
-      "state": "draft_text_historic_verified_waiting_image_quota",
+      "state": "modern_art_generation_and_visual_review_in_progress",
       "modernScenes": 24,
       "historicImages": 21
     }
