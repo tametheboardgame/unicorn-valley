@@ -1,0 +1,22 @@
+{
+  "title": "the-tailor-of-gloucester",
+  "scene": "last-fourpence",
+  "revision": 1,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3527291,
+  "sourceSha256": "a92ccc3d4f118c5c2de27fe9e2e64d8327214b55d3b7e4f1083b72c8035cbba8",
+  "driveId": "18LsmAUBXHxxcTnx6NQC9xClBCfAzKRtK",
+  "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-03-last-fourpence.png",
+  "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-03-last-fourpence.webp",
+  "visualReview": "Accepted: unmistakably same tailor; single small silver coin and white milk jug with one natural brown-grey striped, cream-chinned/cream-breasted Simpkin, inverted tea-cups, dusk snow and warm hearth.",
+  "sourceSize": [
+    1536,
+    1024
+  ],
+  "webpBytes": 513800,
+  "webpSha256": "44f4bed07ee42d5b0a3d74801eb9b5f9afc3501b36df903f19c93c14130b9699",
+  "webpSize": [
+    1536,
+    1024
+  ]
+}
