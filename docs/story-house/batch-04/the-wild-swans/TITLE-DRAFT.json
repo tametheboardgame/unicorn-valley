@@ -1,39 +1,15 @@
 {
   "id": "the-wild-swans",
   "title": "The Wild Swans",
-  "status": "hidden_source_text_historic_art_ready_modern_generation_paused",
+  "status": "qualified_hidden_title_draft_pending_batch_integration",
   "modern": {
     "chapters": [
-      {
-        "id": "eleven-brothers",
-        "title": "Eleven Brothers",
-        "path": "chapters/01.md"
-      },
-      {
-        "id": "the-eleven-feathers",
-        "title": "The Eleven Feathers",
-        "path": "chapters/02.md"
-      },
-      {
-        "id": "across-the-sea",
-        "title": "Across the Sea",
-        "path": "chapters/03.md"
-      },
-      {
-        "id": "the-silent-promise",
-        "title": "The Silent Promise",
-        "path": "chapters/04.md"
-      },
-      {
-        "id": "the-churchyard",
-        "title": "The Churchyard",
-        "path": "chapters/05.md"
-      },
-      {
-        "id": "the-last-sleeve",
-        "title": "The Last Sleeve",
-        "path": "chapters/06.md"
-      }
+      { "id": "eleven-brothers", "title": "Eleven Brothers", "path": "chapters/01.md" },
+      { "id": "the-eleven-feathers", "title": "The Eleven Feathers", "path": "chapters/02.md" },
+      { "id": "across-the-sea", "title": "Across the Sea", "path": "chapters/03.md" },
+      { "id": "the-silent-promise", "title": "The Silent Promise", "path": "chapters/04.md" },
+      { "id": "the-churchyard", "title": "The Churchyard", "path": "chapters/05.md" },
+      { "id": "the-last-sleeve", "title": "The Last Sleeve", "path": "chapters/06.md" }
     ],
     "wordCount": 900
   },
@@ -240,11 +216,11 @@
   "art": {
     "planned": 11,
     "historic": 4,
-    "selectedNew": 0,
+    "selectedNew": 11,
     "coverSceneId": "03-youngest-swan",
     "historicCoverLeaf": 305,
-    "remaining": 11
+    "remaining": 0
   },
   "editorialSafeguards": "Modern omits graphic corpse-eating, racialised beauty claims and nudity; queen disguises Elisa with dirt and walnut juice, explicit adult consensual marriage, magical nettle task not real advice, no graphic harm. Eleven brothers are rescued, youngest retains a wing; red and white roses and bells preserve ending. Full Classic retains historic language, religious imagery, frightening descriptions and threatened execution; recommend adult co-reading.",
-  "notes": "Modern original art pending imagegen account reset. No missing image references in hidden draft. Current cover/source illustration set is verified historical only. Root integrates later."
+  "notes": "Actual source art, exact approved Drive staging and WIF outputs verified. Modern and Classic text/art independently selectable. Root integrates and qualifies reader before release."
 }

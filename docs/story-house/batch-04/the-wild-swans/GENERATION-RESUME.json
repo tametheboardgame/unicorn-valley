@@ -1,151 +1,134 @@
 {
-  "titleId": "the-wild-swans",
-  "status": "selected_actual_sources_verified_WIF_pending_hidden",
+  "title": "The Wild Swans",
+  "status": "complete_WIF_verified_hidden_title_draft",
+  "resetEpoch": null,
+  "resetUtc": null,
   "selectedNewArt": 11,
   "remaining": 0,
-  "selection": [
+  "approvedDriveStagingFolder": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+  "sourcePipeline": "actual imagegen → verified exact staged PNG → generated-assets manifest → WIF exact WebP",
+  "coverSceneId": "03-youngest-swan",
+  "scenes": [
     {
-      "scene": "01-queen-arrives",
-      "sourceName": "sh2-b04-the-wild-swans-01-queen-arrives-v01.png",
-      "sourceBytes": 3587391,
-      "sha256": "4b438146a70502735a392f01b958632a389f69073de0e398f37d2bea38997a9a",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "1p4jB2RRIq07FavI787GNT5AU4zmrWMmz",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Young Elisa bears two chestnut braids and plays among flowers with two brothers; queen dark russet gown and silver-bearded father stand behind; nine brothers off frame. No premature enchantment or queen at window."
+      "id": "01-queen-arrives",
+      "modern": { "chapterId": "eleven-brothers", "blockId": "queen-arrives" },
+      "classic": { "chapterId": "page-01", "blockId": "original-p003" },
+      "alt": "Elisa and two of her brothers weave flowers while the new queen and their father stand behind them in the palace garden.",
+      "continuityPrompt": "Anchor family setting: Elisa at 8 years old, long chestnut hair in two neat braids, hazel eyes, ivory linen blouse and faded moss-blue pinafore, brothers in matching muted royal-blue tunics. Queen dark russet gown, refined golden circlet and cold expression, older king silver beard with fur-trimmed navy coat; palace Baltic/Nordic fairy-tale stone, orchard and rose hedges. Show Elisa clearly and two brothers in foreground; other nine out of frame, no random child duplicates.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-01-queen-arrives-v01.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-01-queen-arrives.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Young Elisa bears two chestnut braids and plays among flowers with two brothers; queen dark russet gown and silver-bearded father stand behind; nine brothers off frame. No premature enchantment or queen at window."
     },
     {
-      "scene": "02-swans-fly",
-      "sourceName": "sh2-b04-the-wild-swans-02-swans-fly-v02.png",
-      "sourceBytes": 3399313,
-      "sha256": "4ffe1abee7403a84cae7dc816d207d848aa119fd00279e5b16dbdd1f783cd28d",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "1u5vN9VW34Crb0urtr23XXOYLJOnDh8x9",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Exactly eleven distinct white swans with little crowns depart the palace. Empty window, no Elisa awake or outside; rejected original had a woman watching."
+      "id": "02-swans-fly",
+      "modern": { "chapterId": "eleven-brothers", "blockId": "swans-fly" },
+      "classic": { "chapterId": "page-01", "blockId": "original-p005" },
+      "alt": "Eleven white swans fly from the palace into the morning sky.",
+      "continuityPrompt": "Exactly eleven white swans, each one tiny simple gold crown, distinct orange beaks/black markings. Flight formation separate birds in five near and six behind, all heads/wings distinguishable, no duplication, no other birds. Palace window behind, early gold light, wide landscape.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-02-swans-fly-v02.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-02-swans-fly.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Exactly eleven distinct white swans with little crowns depart the palace. Empty window, no Elisa awake or outside; rejected original had a woman watching."
     },
     {
-      "scene": "03-youngest-swan",
-      "sourceName": "sh2-b04-the-wild-swans-03-youngest-swan-v01.png",
-      "sourceBytes": 3246199,
-      "sha256": "d7a7ed4d20fecc2206d60bdab9bbb60aeeb4b6a0abb8f181d452755aa05b75be",
-      "dimensions": [
-        1024,
-        1536
-      ],
-      "driveFileId": "1OuFJOkaZfx_Brgq-4_S_XV2-xv7BaBK5",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Cover anchor: adolescent Elisa chestnut braid, moss-blue travel dress, cream cloak and gold brooch, one crowned swan at sunset. Portrait naturally retains both faces; no lettering."
+      "id": "03-youngest-swan",
+      "modern": { "chapterId": "the-eleven-feathers", "blockId": "sunset-reunion" },
+      "classic": { "chapterId": "page-08", "blockId": "original-p027" },
+      "alt": "Elisa meets a white swan with a little golden crown near the sea.",
+      "continuityPrompt": "Modern cover anchor, but Classic p027 and Modern shoreline reunion as the first swan approaches just before sunset. Elisa now adolescent, same hazel eyes/chestnut long braid, moss-blue travel dress, cream cloak; white crowned swan lowered head and one white feather, shore grasses/sea, gentle late golden sunset light. Centre-safe portrait or 3:2 with both faces central.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-03-youngest-swan-v01.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-03-youngest-swan.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Cover anchor: adolescent Elisa chestnut braid, moss-blue travel dress, cream cloak and gold brooch, one crowned swan at sunset. Portrait naturally retains both faces; no lettering."
     },
     {
-      "scene": "04-woven-net",
-      "sourceName": "sh2-b04-the-wild-swans-04-woven-net-v03.png",
-      "sourceBytes": 3028479,
-      "sha256": "3dd6a3f281924e8ac1a0276300b1c14811c1641e51950602ac8e9c8019a19136",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "1fF5GDTlAmKVIXEJBcg1_f6kZPrIwW2S8",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Close view of six crowned swans with rope ends in beaks, wicker net over open sea; other brothers out of frame. Rejected v01 wrong count/land and v02 ropes around birds' necks."
+      "id": "04-woven-net",
+      "modern": { "chapterId": "across-the-sea", "blockId": "woven-net" },
+      "classic": { "chapterId": "page-11", "blockId": "original-p034" },
+      "alt": "Several of Elisa’s crowned swan brothers lift her willow net above the open sea.",
+      "continuityPrompt": "Same Elisa with blue dress and cream cloak, sitting safely in fantastical wicker net aloft above sea, eleven crowned swans supporting net by beaks where distinct; no duplicated partial bird limbs, no distress. High broad vista and soft clouds, nearest wing shades her.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-04-woven-net-v03.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-04-woven-net.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Close view of six crowned swans with rope ends in beaks, wicker net over open sea; other brothers out of frame. Rejected v01 wrong count/land and v02 ropes around birds' necks."
     },
     {
-      "scene": "05-rock-at-sunset",
-      "sourceName": "sh2-b04-the-wild-swans-05-rock-at-sunset-v01.png",
-      "sourceBytes": 3448020,
-      "sha256": "99ac82003732d0a55d19867e9595b6fc717c68704dc135d58c22a57868026773",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "1tnsRObpEC_L5jy7azVUMcS9nHEgxM6tJ",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Exactly eleven clothed human brothers, three foreground and eight behind, on small rocky resting place, Elisa's cream/blue clothes coherent; no nudity or injury."
+      "id": "05-rock-at-sunset",
+      "modern": { "chapterId": "across-the-sea", "blockId": "rock-at-sunset" },
+      "classic": { "chapterId": "page-12", "blockId": "original-p037" },
+      "alt": "Elisa gathers close to her eleven brothers on the little rock while waves rise around them.",
+      "continuityPrompt": "All princes now human, fully clothed in blue tunics, boots, no swan wings, crowns absent or small circlets, no nudity. Elisa at centre same braided hair/cream cloak, brothers linked arm in arm. Tight view of nearest three brothers and others clearly receding; if full-body all eleven visible, no arbitrary crowd. Storm twilight, safe huddle, no graphic peril.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-05-rock-at-sunset-v01.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-05-rock-at-sunset.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Exactly eleven clothed human brothers, three foreground and eight behind, on small rocky resting place, Elisa's cream/blue clothes coherent; no nudity or injury."
     },
     {
-      "scene": "06-mirage",
-      "sourceName": "sh2-b04-the-wild-swans-06-mirage-v01.png",
-      "sourceBytes": 2887807,
-      "sha256": "47ea0b40fed3d446bdf6f290a6e22746193b0fa5f3d250ccd53f0ee9f64bd13e",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "1E0vSuWKk3XBfZwxcGXX5Os-xnCQJ-B_1",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Crowned swan carries Elisa’s wicker net, mist palace above waves and actual land beyond, rope end in bird’s beak, airy atmospheric distinction."
+      "id": "06-mirage",
+      "modern": { "chapterId": "across-the-sea", "blockId": "mirage" },
+      "classic": { "chapterId": "page-13", "blockId": "original-p039" },
+      "alt": "Elisa sees a shining palace floating in sea mist as her swan brothers carry her onwards.",
+      "continuityPrompt": "Woven net from 04, cloud palace as translucent architecture fading into mountains and sea mist, actual coast far ahead, daylight. Crop foreground focus net with two near swans, wider distant flock partially cropped only if necessary; no extra birds. No literal dream character on same image.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-06-mirage-v01.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-06-mirage.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Crowned swan carries Elisa’s wicker net, mist palace above waves and actual land beyond, rope end in bird’s beak, airy atmospheric distinction."
     },
     {
-      "scene": "07-fairy-dream",
-      "sourceName": "sh2-b04-the-wild-swans-07-fairy-dream-v01.png",
-      "sourceBytes": 3320297,
-      "sha256": "98f8ebc1e525b3ed03a622babf0d1cbf5985100fb6c2a872dd4ca4e53082fac6",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "1Z4nv26SGaaXRtZmSnTQvjcKQkNa_QOhG",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Dream fairy in leafy green costume with magical flax; Elisa wardrobe consistent; pale raw fibre distinguished from later worked green shirts."
+      "id": "07-fairy-dream",
+      "modern": { "chapterId": "the-silent-promise", "blockId": "fairy-dream" },
+      "classic": { "chapterId": "page-14", "blockId": "original-p042" },
+      "alt": "The fairy shows Elisa an enchanted green nettle in her dream.",
+      "continuityPrompt": "Elisa fully clothed, chestnut braid, older kindly silver-haired fairy echoing berry woman green cloak, leaf held near hand, soft glowing mist and transformed thread, no realistic self-injury instructions, no wound depiction.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-07-fairy-dream-v01.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-07-fairy-dream.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Dream fairy in leafy green costume with magical flax; Elisa wardrobe consistent; pale raw fibre distinguished from later worked green shirts."
     },
     {
-      "scene": "08-nettle-work",
-      "sourceName": "sh2-b04-the-wild-swans-08-nettle-work-v01.png",
-      "sourceBytes": 3414859,
-      "sha256": "36d19b934286009fc472fcceb4db8b134745a1335994636154e04e5d812d4879",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "1tDityVU5PN93Y3R4ZhYN6tvgxCIZDyK0",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Elisa silently works nettles, with green cloth and one completed shirt, consistent face and wardrobe."
+      "id": "08-nettle-work",
+      "modern": { "chapterId": "the-silent-promise", "blockId": "nettle-work" },
+      "classic": { "chapterId": "page-15", "blockId": "original-p047" },
+      "alt": "Elisa quietly knits a green shirt at the cave entrance.",
+      "continuityPrompt": "Green woven shirt unfinished in hands; one completed shirt nearby, natural cave draped ivy and sea blue behind. Elisa cream linen sleeves, moss blue dress, same hair and face, expression determined, hands intact, no injury. No swans present in daytime far away.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-08-nettle-work-v01.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-08-nettle-work.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Elisa silently works nettles, with green cloth and one completed shirt, consistent face and wardrobe."
     },
     {
-      "scene": "09-prison-window",
-      "sourceName": "sh2-b04-the-wild-swans-09-prison-window-v01.png",
-      "sourceBytes": 3537196,
-      "sha256": "c0cf8e64b94c8cd76da829440b0cbec55c0d92cff697b9b61fbf38c722bd12a2",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "1Hglze-iimyxD2nCedIlJBnod0sXtAXAW",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Gray prison gown replaced blue travel clothes in prison. Three mice, thrush at window and folded nettle shirts; no injury or frightening instruments."
+      "id": "09-prison-window",
+      "modern": { "chapterId": "the-last-sleeve", "blockId": "prison-window" },
+      "classic": { "chapterId": "page-22", "blockId": "original-p068" },
+      "alt": "A thrush sings by the barred window while mice bring thread to Elisa.",
+      "continuityPrompt": "Adult Elisa (same features/long braid, changed plain grey prison gown) works on eleventh green shirt; stack ten finished shirts implied neatly arranged, small mice at feet and thrush on sill, gentle moonlight through barred window. No torture or menacing instruments.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-09-prison-window-v01.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-09-prison-window.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Gray prison gown replaced blue travel clothes in prison. Three mice, thrush at window and folded nettle shirts; no injury or frightening instruments."
     },
     {
-      "scene": "10-swans-return",
-      "sourceName": "sh2-b04-the-wild-swans-10-swans-return-v01.png",
-      "sourceBytes": 3682775,
-      "sha256": "5f15df6a35e806db7a225d8d748b1406b59e7b54ab1456170b51ef90ca18b713",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "1L9dmi6l60yPC9HbjDkiOjJgDaOSt-Y1P",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Exactly eleven white crowned swans, seven in sky and four near cart; gray-gowned Elisa and unfinished green shirt. Sunrise, no graphic execution."
+      "id": "10-swans-return",
+      "modern": { "chapterId": "the-last-sleeve", "blockId": "swans-return" },
+      "classic": { "chapterId": "page-22", "blockId": "original-p072" },
+      "alt": "Eleven crowned swans surround Elisa’s cart as the townspeople step back in surprise.",
+      "continuityPrompt": "Adult Elisa in same grey coarsely woven gown, unfinished green shirt in lap, cart. Exactly eleven crowned white swans clear distinct silhouettes/flapping white wings, arranged in four foreground / seven behind (no accidental duplicates), people stepping back peacefully. No execution devices/violence, no prince yet.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-10-swans-return-v01.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-10-swans-return.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Exactly eleven white crowned swans, seven in sky and four near cart; gray-gowned Elisa and unfinished green shirt. Sunrise, no graphic execution."
     },
     {
-      "scene": "11-roses-bloom",
-      "sourceName": "sh2-b04-the-wild-swans-11-roses-bloom-v01.png",
-      "sourceBytes": 3525084,
-      "sha256": "9c8fb4121303a465e51df970911dce096fd8c0cd53c0c6e464be53760c14fbaf",
-      "dimensions": [
-        1536,
-        1024
-      ],
-      "driveFileId": "12TVEQVisyloRc_QDFHlaG4PeSUyMNMCk",
-      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
-      "visualReview": "Youngest still has one explicit swan wing in place of arm. Elisa, brothers and young king beside red roses and white flower; king does not hold flower. Quiet reunion, no graphic suffering."
+      "id": "11-roses-bloom",
+      "modern": { "chapterId": "the-last-sleeve", "blockId": "roses-bloom" },
+      "classic": { "chapterId": "page-23", "blockId": "original-p077" },
+      "alt": "Elisa and her youngest brother, who still has one swan’s wing, sit beside the king amid red roses and a bright white flower.",
+      "continuityPrompt": "Adult Elisa same chestnut hair and grey gown, king young dark-haired in navy and gold formal coat (distinct from older father); young brother with one swan wing in place of one arm, other ten princes in blue tunics nearby partly out of frame. A bright white flower in red rose hedge, joyful sun, no lingering peril. Keep wing attached to shoulder with natural cloth sleeve and no anatomical injury.",
+      "expectedSourceName": "sh2-b04-the-wild-swans-11-roses-bloom-v01.png",
+      "expectedDestination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-11-roses-bloom.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Youngest still has one explicit swan wing in place of arm. Elisa, brothers and young king beside red roses and white flower; king does not hold flower. Quiet reunion, no graphic suffering."
     }
   ]
 }

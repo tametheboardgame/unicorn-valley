@@ -1,34 +1,14 @@
 {
   "id": "the-tinderbox",
   "title": "The Tinderbox",
-  "status": "hidden_source_text_historic_art_ready_modern_generation_paused",
+  "status": "qualified_hidden_title_draft_pending_batch_integration",
   "modern": {
     "chapters": [
-      {
-        "id": "the-hollow-tree",
-        "title": "The Hollow Tree",
-        "path": "chapters/01.md"
-      },
-      {
-        "id": "one-two-three",
-        "title": "One, Two, Three",
-        "path": "chapters/02.md"
-      },
-      {
-        "id": "the-copper-palace",
-        "title": "The Copper Palace",
-        "path": "chapters/03.md"
-      },
-      {
-        "id": "the-shoemakers-boy",
-        "title": "The Shoemaker’s Boy",
-        "path": "chapters/04.md"
-      },
-      {
-        "id": "a-fairer-kingdom",
-        "title": "A Fairer Kingdom",
-        "path": "chapters/05.md"
-      }
+      { "id": "the-hollow-tree", "title": "The Hollow Tree", "path": "chapters/01.md" },
+      { "id": "one-two-three", "title": "One, Two, Three", "path": "chapters/02.md" },
+      { "id": "the-copper-palace", "title": "The Copper Palace", "path": "chapters/03.md" },
+      { "id": "the-shoemakers-boy", "title": "The Shoemaker’s Boy", "path": "chapters/04.md" },
+      { "id": "a-fairer-kingdom", "title": "A Fairer Kingdom", "path": "chapters/05.md" }
     ],
     "wordCount": 756
   },
@@ -151,11 +131,11 @@
   "art": {
     "planned": 10,
     "historic": 5,
-    "selectedNew": 0,
+    "selectedNew": 10,
     "coverSceneId": "02-three-chests",
     "historicCoverLeaf": 133,
-    "remaining": 10
+    "remaining": 0
   },
   "editorialSafeguards": "Modern omits violent killing, coerced intimacy and tobacco, adds reciprocal choice, return of tinderbox and accountability for broken bargain. Three magical dogs, copper/silver/gold chambers, copper palace, chalk crosses, grain trail, boy and final royal carriage all preserved. Full Classic retains violence, nonconsensual kissing, tobacco and abrupt traditional ending; recommend adult co-reading.",
-  "notes": "Modern original art pending imagegen account reset. No missing image references in hidden draft. Current cover/source illustration set is verified historical only. Root integrates later."
+  "notes": "Actual source art, exact approved Drive staging and WIF outputs verified. Modern and Classic text/art independently selectable. Root integrates and qualifies reader before release."
 }
