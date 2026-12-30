@@ -1,0 +1,780 @@
+{
+  "schemaVersion": 2,
+  "id": "the-tale-of-two-bad-mice",
+  "title": "The Tale of Two Bad Mice",
+  "description": "Tom Thumb and Hunca Munca discover a tiny dolls’ house and learn how to make amends after a delicious-looking toy feast goes wrong.",
+  "catalogueBlurb": "Two tiny mice, one toy feast and a very big mess!",
+  "cover": {
+    "path": "illustrations/full-classic/potter-frontispiece.webp",
+    "alt": "Tom Thumb raises a pair of little fire tongs while Hunca Munca examines a toy pudding."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/full-classic/potter-frontispiece.webp",
+        "alt": "Tom Thumb raises a pair of little fire tongs while Hunca Munca examines a toy pudding."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Original 1904 illustrations by Beatrix Potter in The Tale of Two Bad Mice",
+        "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+        "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "mice",
+    "home",
+    "kindness",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Classics",
+      "Adventure"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "readingMode": "flowing",
+      "chapters": [
+        {
+          "id": "a-tiny-house",
+          "title": "A Tiny House",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-very-curious-dinner",
+          "title": "A Very Curious Dinner",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "a-great-big-mess",
+          "title": "A Great Big Mess",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "making-things-right",
+          "title": "Making Things Right",
+          "path": "chapters/04.md"
+        }
+      ],
+      "author": "Beatrix Potter, retold by Quill",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Potter’s 1904 public-domain story",
+          "sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Two_Bad_Mice",
+          "notes": "New child-friendly wording and gentle adaptations; complete named historic text separately available."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Original 1904 illustrations by Beatrix Potter in The Tale of Two Bad Mice",
+          "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+          "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1904,
+        "curatorNotes": "Independent modern child-friendly text. Generated artwork pending; draft remains hidden."
+      },
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1904 illustrations by Beatrix Potter in The Tale of Two Bad Mice",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+            "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-tiny-house",
+              "illustrations": [
+                {
+                  "id": "potter-original-08",
+                  "blockId": "the-red-dollhouse",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "The red-brick dolls' house with white windows, two little dolls and a chimney.",
+                  "width": 404,
+                  "height": 480,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-11",
+                  "blockId": "the-red-dollhouse",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Lucinda in blue and Jane in pink stand beside the little dining table.",
+                  "width": 398,
+                  "height": 478,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-17",
+                  "blockId": "the-red-dollhouse",
+                  "path": "illustrations/full-classic/potter-17.webp",
+                  "alt": "A brown mouse peers from the hole beneath the nursery skirting-board.",
+                  "width": 395,
+                  "height": 480,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-20",
+                  "blockId": "the-red-dollhouse",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "Tom Thumb and Hunca Munca look out from their hiding place.",
+                  "width": 412,
+                  "height": 497,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-23",
+                  "blockId": "the-red-dollhouse",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "The two tiny mice cross the patterned hearthrug to the red dolls' house.",
+                  "width": 398,
+                  "height": 484,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-14",
+                  "blockId": "the-lovely-dinner",
+                  "path": "illustrations/full-classic/potter-14.webp",
+                  "alt": "A box of shavings and the beautifully painted toy meal of fruit, fish, ham, lobsters and pudding.",
+                  "width": 473,
+                  "height": 394,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-26",
+                  "blockId": "the-lovely-dinner",
+                  "path": "illustrations/full-classic/potter-26.webp",
+                  "alt": "The mice discover the dining room and its dinner table.",
+                  "width": 482,
+                  "height": 401,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-very-curious-dinner",
+              "illustrations": [
+                {
+                  "id": "potter-original-29",
+                  "blockId": "the-plaster-ham",
+                  "path": "illustrations/full-classic/potter-29.webp",
+                  "alt": "Tom Thumb tries to carve the toy ham while Hunca Munca looks on.",
+                  "width": 482,
+                  "height": 403,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-32",
+                  "blockId": "the-plaster-ham",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "Hunca Munca and Tom Thumb stand at the dining table and try to cut the ham.",
+                  "width": 395,
+                  "height": 476,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-35",
+                  "blockId": "the-plaster-ham",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "The plaster ham falls from its plate onto the floor under the table.",
+                  "width": 394,
+                  "height": 476,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-38",
+                  "blockId": "the-plaster-ham",
+                  "path": "illustrations/full-classic/potter-38.webp",
+                  "alt": "Tom Thumb raises a little fireplace shovel beside the broken toy food while Hunca Munca holds the fish plate.",
+                  "width": 403,
+                  "height": 484,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-41",
+                  "blockId": "the-paper-fire",
+                  "path": "illustrations/full-classic/potter-41.webp",
+                  "alt": "The mice try to put the toy fish into the dolls' fireplace.",
+                  "width": 504,
+                  "height": 417,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-44",
+                  "blockId": "the-paper-fire",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "Tom Thumb peeps over the dolls' house chimney, above the white window.",
+                  "width": 403,
+                  "height": 475,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-47",
+                  "blockId": "the-paper-fire",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Hunca Munca spills tiny coloured beads from a kitchen canister.",
+                  "width": 414,
+                  "height": 492,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-great-big-mess",
+              "illustrations": [
+                {
+                  "id": "potter-original-50",
+                  "blockId": "the-feather-bolster",
+                  "path": "illustrations/full-classic/potter-50.webp",
+                  "alt": "The two mice scatter feathers from the doll's pillows and clothes at the bedroom window.",
+                  "width": 471,
+                  "height": 394,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-53",
+                  "blockId": "the-feather-bolster",
+                  "path": "illustrations/full-classic/potter-53.webp",
+                  "alt": "The mice drag the oversized striped bolster down the narrow staircase.",
+                  "width": 420,
+                  "height": 503,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-56",
+                  "blockId": "the-feather-bolster",
+                  "path": "illustrations/full-classic/potter-56.webp",
+                  "alt": "Hunca Munca lifts a little birdcage among the dolls' furniture.",
+                  "width": 506,
+                  "height": 416,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-59",
+                  "blockId": "the-feather-bolster",
+                  "path": "illustrations/full-classic/potter-59.webp",
+                  "alt": "Hunca Munca carries the little woven cradle across the floor.",
+                  "width": 477,
+                  "height": 401,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-62",
+                  "blockId": "the-dolls-come-home",
+                  "path": "illustrations/full-classic/potter-62.webp",
+                  "alt": "The mice hurry away with stolen items as the dolls arrive in the nursery.",
+                  "width": 394,
+                  "height": 474,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-65",
+                  "blockId": "the-dolls-come-home",
+                  "path": "illustrations/full-classic/potter-65.webp",
+                  "alt": "Jane and Lucinda look at the broken pieces and disordered room.",
+                  "width": 397,
+                  "height": 476,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-68",
+                  "blockId": "the-dolls-come-home",
+                  "path": "illustrations/full-classic/potter-68.webp",
+                  "alt": "Hunca Munca in a blue doll's dress holds a baby mouse by a little cradle.",
+                  "width": 474,
+                  "height": 402,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-71",
+                  "blockId": "the-dolls-come-home",
+                  "path": "illustrations/full-classic/potter-71.webp",
+                  "alt": "Hunca Munca, wearing a little dress, examines a pan beside her mouse-hole and family.",
+                  "width": 481,
+                  "height": 403,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-74",
+                  "blockId": "the-dolls-come-home",
+                  "path": "illustrations/full-classic/potter-74.webp",
+                  "alt": "Hunca Munca and a baby mouse look at the tall policeman doll outside the red dolls' house.",
+                  "width": 391,
+                  "height": 479,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "making-things-right",
+              "illustrations": [
+                {
+                  "id": "potter-original-81",
+                  "blockId": "the-christmas-coin",
+                  "path": "illustrations/full-classic/potter-81.webp",
+                  "alt": "The mice put a coin into a dolls' stocking in the bedroom.",
+                  "width": 504,
+                  "height": 415,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-84",
+                  "blockId": "a-little-broom",
+                  "path": "illustrations/full-classic/potter-84.webp",
+                  "alt": "Hunca Munca, wearing a pale floral dress, carries a tiny broom and dustpan in the doorway.",
+                  "width": 414,
+                  "height": 492,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "readingMode": "paged-prose",
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Tale of Two Bad Mice",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Tale of Two Bad Mice (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Tale of Two Bad Mice (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Tale of Two Bad Mice (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Tale of Two Bad Mice (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Tale of Two Bad Mice (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Tale of Two Bad Mice (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Tale of Two Bad Mice (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "The Tale of Two Bad Mice (continued)",
+          "path": "editions/full-classic/pages/page-09.md"
+        }
+      ],
+      "author": "Beatrix Potter",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Complete narrative from historical-source validated Wikisource transcription of The Tale of Two Bad Mice",
+          "sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Two_Bad_Mice",
+          "notes": "The BYU scan's title page and colophon show Frederick Warne and Co., London and New York, 1904; its 26 story plates and frontispiece visually match PG #45264 artwork. The text is the fully validated transcription of that exact scan. One compound word difference between PG and the validated text; no missing words or passages. Potter wrote and illustrated the book and died in 1943; copyright expired in UK and US. No modern publisher designs or new typography used."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Original 1904 illustrations by Beatrix Potter in The Tale of Two Bad Mice",
+          "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+          "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete-text arrangement of attributed scan-validated transcription"
+        },
+        "originalPublicationYear": 1904,
+        "curatorNotes": "Complete 26 original text leaves, 9 reader pages; all 26 historic story plates."
+      },
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1904 illustrations by Beatrix Potter in The Tale of Two Bad Mice",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+            "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "potter-original-08",
+                  "blockId": "p09-b01",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "The red-brick dolls' house with white windows, two little dolls and a chimney.",
+                  "width": 404,
+                  "height": 480,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-11",
+                  "blockId": "p10-b02",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Lucinda in blue and Jane in pink stand beside the little dining table.",
+                  "width": 398,
+                  "height": 478,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-14",
+                  "blockId": "p15-b02",
+                  "path": "illustrations/full-classic/potter-14.webp",
+                  "alt": "A box of shavings and the beautifully painted toy meal of fruit, fish, ham, lobsters and pudding.",
+                  "width": 473,
+                  "height": 394,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "potter-original-17",
+                  "blockId": "p16-b03",
+                  "path": "illustrations/full-classic/potter-17.webp",
+                  "alt": "A brown mouse peers from the hole beneath the nursery skirting-board.",
+                  "width": 395,
+                  "height": 480,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-20",
+                  "blockId": "p21-b01",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "Tom Thumb and Hunca Munca look out from their hiding place.",
+                  "width": 412,
+                  "height": 497,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-23",
+                  "blockId": "p22-b01",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "The two tiny mice cross the patterned hearthrug to the red dolls' house.",
+                  "width": 398,
+                  "height": 484,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "potter-original-26",
+                  "blockId": "p27-b02",
+                  "path": "illustrations/full-classic/potter-26.webp",
+                  "alt": "The mice discover the dining room and its dinner table.",
+                  "width": 482,
+                  "height": 401,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-29",
+                  "blockId": "p28-b03",
+                  "path": "illustrations/full-classic/potter-29.webp",
+                  "alt": "Tom Thumb tries to carve the toy ham while Hunca Munca looks on.",
+                  "width": 482,
+                  "height": 403,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-32",
+                  "blockId": "p33-b02",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "Hunca Munca and Tom Thumb stand at the dining table and try to cut the ham.",
+                  "width": 395,
+                  "height": 476,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "potter-original-35",
+                  "blockId": "p34-b02",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "The plaster ham falls from its plate onto the floor under the table.",
+                  "width": 394,
+                  "height": 476,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-38",
+                  "blockId": "p39-b03",
+                  "path": "illustrations/full-classic/potter-38.webp",
+                  "alt": "Tom Thumb raises a little fireplace shovel beside the broken toy food while Hunca Munca holds the fish plate.",
+                  "width": 403,
+                  "height": 484,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-41",
+                  "blockId": "p40-b02",
+                  "path": "illustrations/full-classic/potter-41.webp",
+                  "alt": "The mice try to put the toy fish into the dolls' fireplace.",
+                  "width": 504,
+                  "height": 417,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "potter-original-44",
+                  "blockId": "p45-b01",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "Tom Thumb peeps over the dolls' house chimney, above the white window.",
+                  "width": 403,
+                  "height": 475,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-47",
+                  "blockId": "p46-b01",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Hunca Munca spills tiny coloured beads from a kitchen canister.",
+                  "width": 414,
+                  "height": 492,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-50",
+                  "blockId": "p51-b02",
+                  "path": "illustrations/full-classic/potter-50.webp",
+                  "alt": "The two mice scatter feathers from the doll's pillows and clothes at the bedroom window.",
+                  "width": 471,
+                  "height": 394,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "potter-original-53",
+                  "blockId": "p52-b01",
+                  "path": "illustrations/full-classic/potter-53.webp",
+                  "alt": "The mice drag the oversized striped bolster down the narrow staircase.",
+                  "width": 420,
+                  "height": 503,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-56",
+                  "blockId": "p57-b01",
+                  "path": "illustrations/full-classic/potter-56.webp",
+                  "alt": "Hunca Munca lifts a little birdcage among the dolls' furniture.",
+                  "width": 506,
+                  "height": 416,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-59",
+                  "blockId": "p58-b01",
+                  "path": "illustrations/full-classic/potter-59.webp",
+                  "alt": "Hunca Munca carries the little woven cradle across the floor.",
+                  "width": 477,
+                  "height": 401,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "potter-original-62",
+                  "blockId": "p63-b01",
+                  "path": "illustrations/full-classic/potter-62.webp",
+                  "alt": "The mice hurry away with stolen items as the dolls arrive in the nursery.",
+                  "width": 394,
+                  "height": 474,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-65",
+                  "blockId": "p64-b02",
+                  "path": "illustrations/full-classic/potter-65.webp",
+                  "alt": "Jane and Lucinda look at the broken pieces and disordered room.",
+                  "width": 397,
+                  "height": 476,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-68",
+                  "blockId": "p69-b01",
+                  "path": "illustrations/full-classic/potter-68.webp",
+                  "alt": "Hunca Munca in a blue doll's dress holds a baby mouse by a little cradle.",
+                  "width": 474,
+                  "height": 402,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "potter-original-71",
+                  "blockId": "p70-b01",
+                  "path": "illustrations/full-classic/potter-71.webp",
+                  "alt": "Hunca Munca, wearing a little dress, examines a pan beside her mouse-hole and family.",
+                  "width": 481,
+                  "height": 403,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-74",
+                  "blockId": "p75-b01",
+                  "path": "illustrations/full-classic/potter-74.webp",
+                  "alt": "Hunca Munca and a baby mouse look at the tall policeman doll outside the red dolls' house.",
+                  "width": 391,
+                  "height": 479,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-77",
+                  "blockId": "p76-b01",
+                  "path": "illustrations/full-classic/potter-77.webp",
+                  "alt": "Tom Thumb and Hunca Munca sit among their mouse children near a wooden mousetrap.",
+                  "width": 499,
+                  "height": 420,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "potter-original-81",
+                  "blockId": "p80-b02",
+                  "path": "illustrations/full-classic/potter-81.webp",
+                  "alt": "The mice put a coin into a dolls' stocking in the bedroom.",
+                  "width": 504,
+                  "height": 415,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                },
+                {
+                  "id": "potter-original-84",
+                  "blockId": "p85-b02",
+                  "path": "illustrations/full-classic/potter-84.webp",
+                  "alt": "Hunca Munca, wearing a pale floral dress, carries a tiny broom and dustpan in the doorway.",
+                  "width": 414,
+                  "height": 492,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,790 @@
+{
+  "schemaVersion": 2,
+  "id": "the-tale-of-tom-kitten",
+  "title": "The Tale of Tom Kitten",
+  "description": "Three kittens dress up for tea, tumble about the garden and lose their clothes to a trio of curious ducks.",
+  "catalogueBlurb": "Three mischievous kittens, three curious ducks and some runaway buttons.",
+  "cover": {
+    "path": "illustrations/full-classic/potter-frontispiece.webp",
+    "alt": "Mrs Tabitha Twitchit in a pink dress follows her kittens along a flower-bordered garden path."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/full-classic/potter-frontispiece.webp",
+        "alt": "Mrs Tabitha Twitchit in a pink dress follows her kittens along a flower-bordered garden path."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Original 1907 illustrations by Beatrix Potter in The Tale of Tom Kitten",
+        "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+        "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "kittens",
+    "garden",
+    "ducks",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Classics",
+      "Adventure"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "readingMode": "flowing",
+      "chapters": [
+        {
+          "id": "getting-ready-for-tea",
+          "title": "Getting Ready for Tea",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "up-the-garden-wall",
+          "title": "Up the Garden Wall",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "pit-pat-paddle-pat",
+          "title": "Pit Pat, Paddle Pat!",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "tea-and-a-swim",
+          "title": "Tea for Mother, a Swim for Ducks",
+          "path": "chapters/04.md"
+        }
+      ],
+      "author": "Beatrix Potter, retold by Quill",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Potter’s 1907 public-domain story",
+          "sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Tom_Kitten",
+          "notes": "New child-friendly wording and gentle adaptations; complete named historic text separately available."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Original 1907 illustrations by Beatrix Potter in The Tale of Tom Kitten",
+          "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+          "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1907,
+        "curatorNotes": "Independent modern child-friendly text. Generated artwork pending; draft remains hidden."
+      },
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1907 illustrations by Beatrix Potter in The Tale of Tom Kitten",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+            "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+          },
+          "chapters": [
+            {
+              "chapterId": "getting-ready-for-tea",
+              "illustrations": [
+                {
+                  "id": "potter-original-08",
+                  "blockId": "three-little-kittens",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "The three fluffy kittens tumble on the cottage doorstep among flowers.",
+                  "width": 518,
+                  "height": 584,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-11",
+                  "blockId": "three-little-kittens",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Mrs Twitchit beckons the kittens indoors in the cottage hallway.",
+                  "width": 458,
+                  "height": 632,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-12",
+                  "blockId": "three-little-kittens",
+                  "path": "illustrations/full-classic/potter-12.webp",
+                  "alt": "Mrs Twitchit washes Moppet's face as the other kittens wait.",
+                  "width": 498,
+                  "height": 608,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-15",
+                  "blockId": "three-little-kittens",
+                  "path": "illustrations/full-classic/potter-15.webp",
+                  "alt": "Mrs Twitchit brushes Mittens' fur on a little chair.",
+                  "width": 470,
+                  "height": 530,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-16",
+                  "blockId": "three-little-kittens",
+                  "path": "illustrations/full-classic/potter-16.webp",
+                  "alt": "Mrs Twitchit and the three tabby kittens in a bedroom by the window.",
+                  "width": 524,
+                  "height": 440,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-19",
+                  "blockId": "smart-new-clothes",
+                  "path": "illustrations/full-classic/potter-19.webp",
+                  "alt": "Mrs Twitchit takes little blue clothes out of a chest of drawers to dress Tom.",
+                  "width": 541,
+                  "height": 434,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-20",
+                  "blockId": "smart-new-clothes",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "Tom Kitten's blue suit is too tight and Mrs Twitchit sews the buttons.",
+                  "width": 517,
+                  "height": 536,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-23",
+                  "blockId": "smart-new-clothes",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Mrs Twitchit stands in her doorway while three dressed kittens go into the garden.",
+                  "width": 511,
+                  "height": 584,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "up-the-garden-wall",
+              "illustrations": [
+                {
+                  "id": "potter-original-24",
+                  "blockId": "green-smears",
+                  "path": "illustrations/full-classic/potter-24.webp",
+                  "alt": "The kittens stumble among flowers; the sisters' pinafores billow as Tom stands nearby.",
+                  "width": 493,
+                  "height": 596,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-27",
+                  "blockId": "green-smears",
+                  "path": "illustrations/full-classic/potter-27.webp",
+                  "alt": "The two sisters climb the grassy rockery with their pinafores turned back to front.",
+                  "width": 523,
+                  "height": 446,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-28",
+                  "blockId": "buttons-everywhere",
+                  "path": "illustrations/full-classic/potter-28.webp",
+                  "alt": "Tom Kitten climbs through ferns with his too-tight blue suit coming undone.",
+                  "width": 457,
+                  "height": 536,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-31",
+                  "blockId": "buttons-everywhere",
+                  "path": "illustrations/full-classic/potter-31.webp",
+                  "alt": "Tom Kitten's sisters try to straighten his falling clothes at the garden wall.",
+                  "width": 535,
+                  "height": 512,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "pit-pat-paddle-pat",
+              "illustrations": [
+                {
+                  "id": "potter-original-32",
+                  "blockId": "three-puddle-ducks",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "The three kittens sit on a stone wall while three white Puddle-Ducks march through the lane.",
+                  "width": 491,
+                  "height": 482,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-35",
+                  "blockId": "three-puddle-ducks",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "The three white Puddle-Ducks stop and turn their heads towards the kittens.",
+                  "width": 505,
+                  "height": 482,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-36",
+                  "blockId": "three-puddle-ducks",
+                  "path": "illustrations/full-classic/potter-36.webp",
+                  "alt": "Two white ducks try on the fallen hat and tucker below the wall.",
+                  "width": 487,
+                  "height": 590,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-39",
+                  "blockId": "three-puddle-ducks",
+                  "path": "illustrations/full-classic/potter-39.webp",
+                  "alt": "The three kittens and three white ducks look at the fallen blue and white clothing on the lane.",
+                  "width": 487,
+                  "height": 530,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-40",
+                  "blockId": "a-very-smart-drake",
+                  "path": "illustrations/full-classic/potter-40.webp",
+                  "alt": "Mr Drake Puddle-Duck picks up Tom's blue clothes using his bill.",
+                  "width": 427,
+                  "height": 524,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-43",
+                  "blockId": "a-very-smart-drake",
+                  "path": "illustrations/full-classic/potter-43.webp",
+                  "alt": "Mr Drake wears Tom's ill-fitting blue suit in the lane.",
+                  "width": 439,
+                  "height": 548,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-44",
+                  "blockId": "a-very-smart-drake",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "The three ducks march off wearing the kittens' clothes amid hens and farm buildings.",
+                  "width": 487,
+                  "height": 566,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "tea-and-a-swim",
+              "illustrations": [
+                {
+                  "id": "potter-original-47",
+                  "blockId": "mischief-upstairs",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Mrs Twitchit finds her three kittens on the wall without their clothes.",
+                  "width": 499,
+                  "height": 584,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-48",
+                  "blockId": "mischief-upstairs",
+                  "path": "illustrations/full-classic/potter-48.webp",
+                  "alt": "Mrs Twitchit carries a kitten while another kitten sits nearby on the flowered path.",
+                  "width": 505,
+                  "height": 590,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-51",
+                  "blockId": "mischief-upstairs",
+                  "path": "illustrations/full-classic/potter-51.webp",
+                  "alt": "Mrs Twitchit in pink greets her guests at the cottage door.",
+                  "width": 505,
+                  "height": 416,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-52",
+                  "blockId": "mischief-upstairs",
+                  "path": "illustrations/full-classic/potter-52.webp",
+                  "alt": "The kittens play noisily around a bed with red curtains and scattered clothing.",
+                  "width": 481,
+                  "height": 554,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-55",
+                  "blockId": "mischief-upstairs",
+                  "path": "illustrations/full-classic/potter-55.webp",
+                  "alt": "The kittens make a dreadful muddle of clothes and bedding as Mrs Twitchit looks into the room.",
+                  "width": 475,
+                  "height": 584,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-57",
+                  "blockId": "clothes-in-the-pond",
+                  "path": "illustrations/full-classic/potter-57.webp",
+                  "alt": "The three ducks splash into the pond while the blue and white clothes float away.",
+                  "width": 481,
+                  "height": 572,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-58",
+                  "blockId": "clothes-in-the-pond",
+                  "path": "illustrations/full-classic/potter-58.webp",
+                  "alt": "Three white ducks search among the reeds and lily pads for their missing clothes.",
+                  "width": 523,
+                  "height": 470,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "readingMode": "paged-prose",
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Tale of Tom Kitten",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Tale of Tom Kitten (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Tale of Tom Kitten (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Tale of Tom Kitten (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Tale of Tom Kitten (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Tale of Tom Kitten (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Tale of Tom Kitten (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Tale of Tom Kitten (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "The Tale of Tom Kitten (continued)",
+          "path": "editions/full-classic/pages/page-09.md"
+        }
+      ],
+      "author": "Beatrix Potter",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Complete narrative from historical-source validated Wikisource transcription of The Tale of Tom Kitten",
+          "sourceUrl": "https://en.wikisource.org/wiki/The_Tale_of_Tom_Kitten",
+          "notes": "The Toronto intact early Warne & Co., Ltd impression is c1907 catalogue dating, not certified first impression; its complete 26 narrative plates plus frontispiece visually match PG #14837 original Potter illustrations. LoC copyright deposit 1907 (https://www.loc.gov/item/07028973/, PDF cc0538c5ac42906cb0eaf27176017d3c9b6d9541600ff95296c9ad02b0f9ab77) is damaged/missing leaves, but its 1907 title and colophon, surviving original art and text independently corroborate the source. The full Classic uses validated Toronto transcription with 100% normalised lexical identity against PG #14837. Potter died in 1943; text and art are original 1907, public domain UK/US. No later publisher additions used."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Original 1907 illustrations by Beatrix Potter in The Tale of Tom Kitten",
+          "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+          "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete-text arrangement of attributed scan-validated transcription"
+        },
+        "originalPublicationYear": 1907,
+        "curatorNotes": "Complete 26 original text leaves, 9 reader pages; all 26 historic story plates."
+      },
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1907 illustrations by Beatrix Potter in The Tale of Tom Kitten",
+            "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+            "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "potter-original-08",
+                  "blockId": "p09-b02",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "The three fluffy kittens tumble on the cottage doorstep among flowers.",
+                  "width": 518,
+                  "height": 584,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-11",
+                  "blockId": "p10-b01",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Mrs Twitchit beckons the kittens indoors in the cottage hallway.",
+                  "width": 458,
+                  "height": 632,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-12",
+                  "blockId": "p13-b01",
+                  "path": "illustrations/full-classic/potter-12.webp",
+                  "alt": "Mrs Twitchit washes Moppet's face as the other kittens wait.",
+                  "width": 498,
+                  "height": 608,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "potter-original-15",
+                  "blockId": "p14-b01",
+                  "path": "illustrations/full-classic/potter-15.webp",
+                  "alt": "Mrs Twitchit brushes Mittens' fur on a little chair.",
+                  "width": 470,
+                  "height": 530,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-16",
+                  "blockId": "p17-b02",
+                  "path": "illustrations/full-classic/potter-16.webp",
+                  "alt": "Mrs Twitchit and the three tabby kittens in a bedroom by the window.",
+                  "width": 524,
+                  "height": 440,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-19",
+                  "blockId": "p18-b01",
+                  "path": "illustrations/full-classic/potter-19.webp",
+                  "alt": "Mrs Twitchit takes little blue clothes out of a chest of drawers to dress Tom.",
+                  "width": 541,
+                  "height": 434,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "potter-original-20",
+                  "blockId": "p21-b01",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "Tom Kitten's blue suit is too tight and Mrs Twitchit sews the buttons.",
+                  "width": 517,
+                  "height": 536,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-23",
+                  "blockId": "p22-b02",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Mrs Twitchit stands in her doorway while three dressed kittens go into the garden.",
+                  "width": 511,
+                  "height": 584,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-24",
+                  "blockId": "p25-b02",
+                  "path": "illustrations/full-classic/potter-24.webp",
+                  "alt": "The kittens stumble among flowers; the sisters' pinafores billow as Tom stands nearby.",
+                  "width": 493,
+                  "height": 596,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "potter-original-27",
+                  "blockId": "p26-b02",
+                  "path": "illustrations/full-classic/potter-27.webp",
+                  "alt": "The two sisters climb the grassy rockery with their pinafores turned back to front.",
+                  "width": 523,
+                  "height": 446,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-28",
+                  "blockId": "p29-b01",
+                  "path": "illustrations/full-classic/potter-28.webp",
+                  "alt": "Tom Kitten climbs through ferns with his too-tight blue suit coming undone.",
+                  "width": 457,
+                  "height": 536,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-31",
+                  "blockId": "p30-b02",
+                  "path": "illustrations/full-classic/potter-31.webp",
+                  "alt": "Tom Kitten's sisters try to straighten his falling clothes at the garden wall.",
+                  "width": 535,
+                  "height": 512,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "potter-original-32",
+                  "blockId": "p33-b01",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "The three kittens sit on a stone wall while three white Puddle-Ducks march through the lane.",
+                  "width": 491,
+                  "height": 482,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-35",
+                  "blockId": "p34-b01",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "The three white Puddle-Ducks stop and turn their heads towards the kittens.",
+                  "width": 505,
+                  "height": 482,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-36",
+                  "blockId": "p37-b01",
+                  "path": "illustrations/full-classic/potter-36.webp",
+                  "alt": "Two white ducks try on the fallen hat and tucker below the wall.",
+                  "width": 487,
+                  "height": 590,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "potter-original-39",
+                  "blockId": "p38-b02",
+                  "path": "illustrations/full-classic/potter-39.webp",
+                  "alt": "The three kittens and three white ducks look at the fallen blue and white clothing on the lane.",
+                  "width": 487,
+                  "height": 530,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-40",
+                  "blockId": "p41-b01",
+                  "path": "illustrations/full-classic/potter-40.webp",
+                  "alt": "Mr Drake Puddle-Duck picks up Tom's blue clothes using his bill.",
+                  "width": 427,
+                  "height": 524,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-43",
+                  "blockId": "p42-b02",
+                  "path": "illustrations/full-classic/potter-43.webp",
+                  "alt": "Mr Drake wears Tom's ill-fitting blue suit in the lane.",
+                  "width": 439,
+                  "height": 548,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "potter-original-44",
+                  "blockId": "p45-b01",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "The three ducks march off wearing the kittens' clothes amid hens and farm buildings.",
+                  "width": 487,
+                  "height": 566,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-47",
+                  "blockId": "p46-b01",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Mrs Twitchit finds her three kittens on the wall without their clothes.",
+                  "width": 499,
+                  "height": 584,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-48",
+                  "blockId": "p49-b02",
+                  "path": "illustrations/full-classic/potter-48.webp",
+                  "alt": "Mrs Twitchit carries a kitten while another kitten sits nearby on the flowered path.",
+                  "width": 505,
+                  "height": 590,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "potter-original-51",
+                  "blockId": "p50-b01",
+                  "path": "illustrations/full-classic/potter-51.webp",
+                  "alt": "Mrs Twitchit in pink greets her guests at the cottage door.",
+                  "width": 505,
+                  "height": 416,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-52",
+                  "blockId": "p53-b02",
+                  "path": "illustrations/full-classic/potter-52.webp",
+                  "alt": "The kittens play noisily around a bed with red curtains and scattered clothing.",
+                  "width": 481,
+                  "height": 554,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-55",
+                  "blockId": "p54-b01",
+                  "path": "illustrations/full-classic/potter-55.webp",
+                  "alt": "The kittens make a dreadful muddle of clothes and bedding as Mrs Twitchit looks into the room.",
+                  "width": 475,
+                  "height": 584,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "potter-original-57",
+                  "blockId": "p56-b02",
+                  "path": "illustrations/full-classic/potter-57.webp",
+                  "alt": "The three ducks splash into the pond while the blue and white clothes float away.",
+                  "width": 481,
+                  "height": 572,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                },
+                {
+                  "id": "potter-original-58",
+                  "blockId": "p59-b01",
+                  "path": "illustrations/full-classic/potter-58.webp",
+                  "alt": "Three white ducks search among the reeds and lily pads for their missing clothes.",
+                  "width": 523,
+                  "height": 470,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
