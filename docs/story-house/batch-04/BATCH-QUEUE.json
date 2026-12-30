@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B04",
-  "status": "original_art_production",
+  "status": "all_ten_hidden_titles_exact_art_reviewed_pending_reader",
   "reviewBatchSize": 10,
   "releasePolicy": "approved_programme_autonomous_visual_editorial_source_reader_and_protected_CI_gates",
   "baseline": {
@@ -74,7 +74,7 @@
       },
       "editorialNote": "Hansel and Grethel",
       "kind": "short-form/poetry",
-      "stage": "source_and_manuscript_reviewed_original_art_production"
+      "stage": "hidden_title_complete_pending_grouped_reader"
     },
     {
       "order": 4,
@@ -91,7 +91,7 @@
       },
       "editorialNote": "Snow-white (not Snow-White and Rose-Red)",
       "kind": "short-form/poetry",
-      "stage": "source_and_manuscript_reviewed_original_art_production"
+      "stage": "hidden_title_complete_pending_grouped_reader"
     },
     {
       "order": 5,
@@ -192,11 +192,11 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "long-form/collection",
-      "stage": "source_and_manuscript_reviewed_original_art_production"
+      "stage": "hidden_title_complete_pending_grouped_reader"
     }
   ],
   "productionCheckpoint": {
-    "utc": "2026-12-30T20:54:00Z",
+    "utc": "2026-12-30T21:03:00Z",
     "manuscriptsReviewed": 10,
     "qualifiedHistoricAssets": 76,
     "plannedOriginals": 109,
@@ -220,14 +220,20 @@
       },
       {
         "branch": "agent/story-house-b04-grimm",
-        "head": "1e610854b28f7bfd4b80ca83995bce0c237e7628",
+        "head": "7b5348a6f623620c9b575a4bce8bc6c4c20612f6",
         "titles": 2,
         "originals": 19,
         "historic": 10,
-        "status": "Hansel04v02 root approved; Snow09 lid continuity revision requested; Snow10 pending independent source view",
+        "status": "two hidden titles complete; source and WIF visual/remote all 19 accepted, corrected Hansel04 daytime and Snow09 lid",
         "selectedOriginals": 9,
-        "rootSourceVisualPass": 8,
-        "rootRevisionRequested": "Hansel 04 discovery occurs morning/noon, remove night moon; other eight unchanged"
+        "rootSourceVisualPass": 19,
+        "rootRevisionRequested": null,
+        "rootFinalWifVisualAndExactRemotePass": 19,
+        "wifRuns": [
+          52832044837,
+          52834670877,
+          52838269166
+        ]
       },
       {
         "branch": "agent/story-house-b04-andersen",
@@ -257,15 +263,16 @@
       },
       {
         "branch": "agent/story-house-b04-anne",
-        "head": "895cfbf2d7539c6a60b35f4e1c8d17177558e987",
+        "head": "b13fd73ec673be20e486b0b265bb7e3141cbe7a6",
         "titles": 1,
         "originals": 28,
         "historic": 1,
-        "status": "single combined WIF in progress, all sources independently verified",
+        "status": "hidden title complete, all 28 root source and final visual/decode/remote hash checks passed",
         "rootSourceVisualPass": 28,
         "selectedOriginals": 28,
         "exactDriveReceipts": 28,
-        "wifRun": 52837351689
+        "wifRun": 52837351689,
+        "rootFinalWifVisualAndExactRemotePass": 28
       },
       {
         "branch": "agent/story-house-b04-norse",
@@ -322,7 +329,9 @@
       "Four of ten hidden titles completed, 34 selected original final outputs root visual and exact remote verification (Norse 6 + Andersen 21 + Pyle 7). All 76 historic preflight verified. Goose and Hansel source review requested one targeted correction each; other scenes accepted.",
       "Reader #466 main 97cd9627 deployed both hosts and actual live smoke passed; final full main CI 52830348486 pending. No grouped integration yet.",
       "Six hidden titles complete. Goose revised procession passed actual root source and final remote output; Jeremy eight outputs from two scoped heads root exact verified. 52 root-verified modern outputs total. Anne 01–08/17 and Tailor01–05 actual source visual pass; final output pending. Do not integrate until reader full main qualifies.",
-      "Seven hidden titles complete; 62 original exact WIF output root checks. Tailor all 10 and final modern manuscript independently verified. Anne 28 selected exact and source visual reviewed, combined WIF run active. Snow 09 glass cover continuity correction requested; 10 final transfer. Reader main final CI had aggregate bookmark test budget timeout (all actual actions/assertions eventually passed trace), targeted retry shard5 in progress; no B04 remote grouped integration before main green."
+      "Seven hidden titles complete; 62 original exact WIF output root checks. Tailor all 10 and final modern manuscript independently verified. Anne 28 selected exact and source visual reviewed, combined WIF run active. Snow 09 glass cover continuity correction requested; 10 final transfer. Reader main final CI had aggregate bookmark test budget timeout (all actual actions/assertions eventually passed trace), targeted retry shard5 in progress; no B04 remote grouped integration before main green.",
+      "All ten title drafts complete with actual root review of 109 new selected PNGs and 109 WIF-matching WebPs; 76 historic source/output preflight passed. Scoped exact remote tree list 812 paths includes 185 WebPs and 109 manifests; excluded legacy Snow-White and Rose-Red manifests, used separate Jeremy selected paths, six Norse prefix manifests, excluded inherited Goose from Grimm.",
+      "Disposable local fixture only reconstructed all 10 public title paths from exact Git blobs. Publication validator surfaced three >80-character blurbs and Norse incorrect picture-book mode with multiple stable blocks; root shortened blurbs and switched Norse modern to paged-prose preserving all chapter/anchor text. Actual local catalogue now 57, all 47 old entries byte-equivalent. No remote product change before reader release qualification."
     ]
   }
 }
