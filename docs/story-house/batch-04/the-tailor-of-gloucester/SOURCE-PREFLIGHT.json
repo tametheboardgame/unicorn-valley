@@ -1,0 +1,336 @@
+{
+  "publication": 1903,
+  "source": "https://www.loc.gov/item/03026374/",
+  "scan": "https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016juv26374c2/2016juv26374c2.pdf",
+  "scanFile": "tailor-loc-c2.pdf",
+  "edition": "Frederick Warne & Co., New York, 36 East 22d Street, 1903, LoC copyright-deposit copy A (received Oct 20 1903)",
+  "originalTitlePdfPage": 10,
+  "originalCopyrightPdfPage": 11,
+  "originalDedicationPdfPage": 7,
+  "frontispiecePdfPage": 9,
+  "pgId": 14868,
+  "pgAlternateEdition": "later Warne impression with ISBN and 1931 renewal, not exact original",
+  "wsAlternateEdition": "later Warne impression with 1931 renewal, validated but not 1903 source scan",
+  "validatedWS": "https://en.wikisource.org/wiki/The_Tailor_of_Gloucester",
+  "wsIndex": "https://en.wikisource.org/wiki/Index:Beatrix_Potter_-_The_Tailor_of_Gloucester.djvu",
+  "laterTextDifference": "2810 PG vs 2797 WS normalized word tokens, 98.8764% SequenceMatcher; original has suddenly rather than PG all at once; original print has long paragraph spanning p15/16, p21/22; later edition has repagination/paragraph reflow. OCR is not authoritative and requires line-by-line original visual correction.",
+  "pgArtworkFileNames": [
+    4,
+    8,
+    11,
+    12,
+    15,
+    16,
+    19,
+    20,
+    23,
+    24,
+    27,
+    28,
+    31,
+    32,
+    35,
+    36,
+    39,
+    40,
+    43,
+    44,
+    47,
+    48,
+    51,
+    52,
+    55,
+    57,
+    58
+  ],
+  "artPdfPages": [
+    9,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28,
+    31,
+    34,
+    37,
+    40,
+    43,
+    46,
+    49,
+    52,
+    55,
+    58,
+    61,
+    64,
+    67,
+    70,
+    73,
+    76,
+    79,
+    82,
+    86,
+    89
+  ],
+  "textPdfPages": [
+    14,
+    15,
+    20,
+    21,
+    26,
+    27,
+    32,
+    33,
+    38,
+    39,
+    44,
+    45,
+    50,
+    51,
+    56,
+    57,
+    62,
+    63,
+    68,
+    69,
+    74,
+    75,
+    80,
+    81,
+    85,
+    90
+  ],
+  "modernPlan": [
+    [
+      "cover-tailor",
+      "A Coat for Christmas",
+      "The old tailor cutting cherry-red silk and cream satin in snowy Westgate Street, spectacles, threadbare clothes, few tiny scraps; no finished coat yet.",
+      "9/10"
+    ],
+    [
+      "cut-pattern",
+      "A Coat for Christmas",
+      "Close view of carefully labelled silk pieces, yellow taffeta and tailor searching for missing cherry-coloured twisted silk. No text required.",
+      "15/16"
+    ],
+    [
+      "last-fourpence",
+      "The Mice Under the Cups",
+      "At home elderly tailor gives brown tabby Simpkin four pennies, small china milk jug. Mice still hidden beneath cups; dusk and snow outside.",
+      "21/22"
+    ],
+    [
+      "free-mice",
+      "The Mice Under the Cups",
+      "Old tailor lifts up one china teacup, tiny mouse wearing homemade dressing-gown/waistcoat steps free, other cups on dresser; gentle joy.",
+      "27/28/33/34"
+    ],
+    [
+      "hidden-twist",
+      "Christmas Eve",
+      "Simpkin returns with provisions, then hides one small cherry-coloured silk parcel inside teapot, angry but no harm to mice; tailor sad.",
+      "40/45"
+    ],
+    [
+      "sick-tailor",
+      "Christmas Eve",
+      "Old tailor sick under patched quilt, warm bedroom, Simpkin nearby. Dark snow and Christmas lights outside.",
+      "46/51"
+    ],
+    [
+      "singers-in-snow",
+      "The Secret Sewing Party",
+      "One striped cat Simpkin pads down moonlit snowy Gloucester cobblestone streets, cat dancers silhouetted in a garret window and birds on roof; all animals small and coherent. He sees the warm glow from the locked shop ahead. One cat Simpkin, not a collage or multiple positions.",
+      "52/57/58"
+    ],
+    [
+      "sewing-mice",
+      "The Secret Sewing Party",
+      "Tiny brown mice seated in workshop under candlelight sewing rich red cherry silk coat with roses/pansies and cream embroidered satin waistcoat, visible size-correct thimbles; Simpkin only outside.",
+      "63/64/69"
+    ],
+    [
+      "repentant-simpkin",
+      "A Christmas Surprise",
+      "At dawn Simpkin gently presents red silk twist skein on patchwork bed, tailor recovered, grateful.",
+      "70"
+    ],
+    [
+      "finished-coat",
+      "A Christmas Surprise",
+      "Clean workshop, elderly tailor in threadbare frock coat and striped Simpkin see one finished cherry-red corded silk coat with embroidered pansies and roses and fine yellow taffeta lining, plus cream satin waistcoat with poppies and blue cornflowers, cherry-red buttonholes and only one unfinished. Tiny unreadable note beside missing buttonhole. No mice remain, no second coat. V&A factual reference waistcoat 652A-1898, Potter added cherry-coloured buttonholes, no museum photograph.",
+      "75/76/80/85"
+    ]
+  ],
+  "scanSha256": "76b6880a657c2a3c82b36564581144a65ba955d78c0138e0335485c922c362db",
+  "printedPageOffset": 5,
+  "historicalPlateCrosswalk": [
+    {
+      "role": "frontispiece",
+      "pdfPage": 9,
+      "printedPage": null,
+      "pgImageStem": 4
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 13,
+      "printedPage": 8,
+      "pgImageStem": 8
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 16,
+      "printedPage": 11,
+      "pgImageStem": 11
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 19,
+      "printedPage": 14,
+      "pgImageStem": 12
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 22,
+      "printedPage": 17,
+      "pgImageStem": 15
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 25,
+      "printedPage": 20,
+      "pgImageStem": 16
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 28,
+      "printedPage": 23,
+      "pgImageStem": 19
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 31,
+      "printedPage": 26,
+      "pgImageStem": 20
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 34,
+      "printedPage": 29,
+      "pgImageStem": 23
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 37,
+      "printedPage": 32,
+      "pgImageStem": 24
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 40,
+      "printedPage": 35,
+      "pgImageStem": 27
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 43,
+      "printedPage": 38,
+      "pgImageStem": 28
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 46,
+      "printedPage": 41,
+      "pgImageStem": 31
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 49,
+      "printedPage": 44,
+      "pgImageStem": 32
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 52,
+      "printedPage": 47,
+      "pgImageStem": 35
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 55,
+      "printedPage": 50,
+      "pgImageStem": 36
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 58,
+      "printedPage": 53,
+      "pgImageStem": 39
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 61,
+      "printedPage": 56,
+      "pgImageStem": 40
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 64,
+      "printedPage": 59,
+      "pgImageStem": 43
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 67,
+      "printedPage": 62,
+      "pgImageStem": 44
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 70,
+      "printedPage": 65,
+      "pgImageStem": 47
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 73,
+      "printedPage": 68,
+      "pgImageStem": 48
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 76,
+      "printedPage": 71,
+      "pgImageStem": 51
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 79,
+      "printedPage": 74,
+      "pgImageStem": 52
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 82,
+      "printedPage": 77,
+      "pgImageStem": 55
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 86,
+      "printedPage": 81,
+      "pgImageStem": 57
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 89,
+      "printedPage": 84,
+      "pgImageStem": 58
+    }
+  ],
+  "rights": "Beatrix Potter, author and illustrator, died 22 December 1943. Original title text and illustrations 1903/1906 in US public domain (published over 95 years ago) and UK public domain (life+70 expired end 2013). Only verified original artwork reused; later publisher covers/endpaper designs and typesetting excluded. Modern original text/art separately attributed.",
+  "sourceStatus": "source scans and all plate placement crosswalk identified; no final text/asset release qualification claimed. Raw OCR in local subfolder for subsequent human-minded correction.",
+  "modernStyle": "Warm luminous watercolour and ink, natural anatomy; historical Edwardian-style book feel appropriate to story period (Tailor Georgian/18th-century costumes); all identity continuity anchored on first approved image and compare every actual candidate. 1536x1024 landscape centre-safe cover crop. No text, watermark, lettering.",
+  "stage": "text_and_historic_source_qualified_local_assets_pending_integration",
+  "generatedArtworkStatus": "blocked until actual ImageGen quota resets at 1798660149 (2026-12-30 19:49:09 UTC); no alternate provider or charge"
+}

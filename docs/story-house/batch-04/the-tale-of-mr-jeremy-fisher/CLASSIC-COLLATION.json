@@ -1,0 +1,270 @@
+{
+  "edition": "Frederick Warne & Co., New York, 36 East 22d Street, 1906, LoC copyright deposit received July 27 1906",
+  "sourceScan": "https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016juv27353/2016juv27353.pdf",
+  "sourceSha256": "21b05e7e620173b0b3b510a2d38566b455c92860754a108078595e6815a8d59e",
+  "sourcePrintedPages": [
+    9,
+    10,
+    15,
+    16,
+    21,
+    22,
+    27,
+    28,
+    33,
+    34,
+    39,
+    40,
+    45,
+    46,
+    51,
+    52,
+    57,
+    58,
+    63,
+    64,
+    69,
+    70,
+    75,
+    76,
+    80,
+    85
+  ],
+  "sourcePdfLeaves": [
+    18,
+    19,
+    24,
+    25,
+    30,
+    31,
+    36,
+    37,
+    42,
+    43,
+    48,
+    49,
+    54,
+    55,
+    60,
+    61,
+    66,
+    67,
+    72,
+    73,
+    78,
+    79,
+    84,
+    85,
+    89,
+    94
+  ],
+  "originalLeaves": 26,
+  "sourceFragmentsIncludingClosing": 34,
+  "narrativeNormalizedTokensExcludingClosing": 809,
+  "classicReaderPages": 9,
+  "modernChapters": 4,
+  "modernWords": 569,
+  "historicalStoryPlates": 26,
+  "historicCover": 1,
+  "plannedGeneratedScenes": 8,
+  "exactNarrativeReconstruction": true,
+  "comparisonPG": {
+    "referenceTokens": 810,
+    "sourceTokens": 809,
+    "sequenceMatcherRatio": 0.9932056825200741,
+    "differences": [
+      {
+        "op": "replace",
+        "reference": [
+          "macintosh"
+        ],
+        "original": [
+          "mackintosh"
+        ],
+        "originalContext": [
+          "jeremy",
+          "put",
+          "on",
+          "a",
+          "mackintosh",
+          "and",
+          "a",
+          "pair",
+          "of"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": [
+          "macintosh"
+        ],
+        "original": [
+          "mackintosh"
+        ],
+        "originalContext": [
+          "not",
+          "been",
+          "wearing",
+          "a",
+          "mackintosh",
+          "a",
+          "great",
+          "big",
+          "enormous"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": [
+          "ker",
+          "pflop"
+        ],
+        "original": [
+          "kerpflop"
+        ],
+        "originalContext": [
+          "enormous",
+          "trout",
+          "came",
+          "up",
+          "kerpflop",
+          "p",
+          "p",
+          "p",
+          "with"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": [
+          "macintosh"
+        ],
+        "original": [
+          "mackintosh"
+        ],
+        "originalContext": [
+          "the",
+          "taste",
+          "of",
+          "the",
+          "mackintosh",
+          "that",
+          "in",
+          "less",
+          "than"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": [
+          "macintosh"
+        ],
+        "original": [
+          "mackintosh"
+        ],
+        "originalContext": [
+          "the",
+          "meadow",
+          "with",
+          "his",
+          "mackintosh",
+          "all",
+          "in",
+          "tatters",
+          "what"
+        ]
+      }
+    ]
+  },
+  "comparisonWS": {
+    "referenceTokens": 809,
+    "sourceTokens": 809,
+    "sequenceMatcherRatio": 0.9950556242274413,
+    "differences": [
+      {
+        "op": "replace",
+        "reference": [
+          "macintosh"
+        ],
+        "original": [
+          "mackintosh"
+        ],
+        "originalContext": [
+          "jeremy",
+          "put",
+          "on",
+          "a",
+          "mackintosh",
+          "and",
+          "a",
+          "pair",
+          "of"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": [
+          "macintosh"
+        ],
+        "original": [
+          "mackintosh"
+        ],
+        "originalContext": [
+          "not",
+          "been",
+          "wearing",
+          "a",
+          "mackintosh",
+          "a",
+          "great",
+          "big",
+          "enormous"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": [
+          "macintosh"
+        ],
+        "original": [
+          "mackintosh"
+        ],
+        "originalContext": [
+          "the",
+          "taste",
+          "of",
+          "the",
+          "mackintosh",
+          "that",
+          "in",
+          "less",
+          "than"
+        ]
+      },
+      {
+        "op": "replace",
+        "reference": [
+          "macintosh"
+        ],
+        "original": [
+          "mackintosh"
+        ],
+        "originalContext": [
+          "the",
+          "meadow",
+          "with",
+          "his",
+          "mackintosh",
+          "all",
+          "in",
+          "tatters",
+          "what"
+        ]
+      }
+    ]
+  },
+  "method": "All 26 original LoC narrative leaves read line-by-line visually at enlarged scan size and manually transcribed, compared to original OCR and independent later PG/validated WS, then blocked by original anchor. Reflow line wrapping and dropcap typography only; printed variants retained. Exact reader body token order audited. Dedication scanned and separately transcribed, title-page epigraph preserved for Tailor. No final reader verification or publication claimed.",
+  "sourceEditorialNotes": [
+    "Original mackintosh four times; original p27 lacks terminal full stop, p45 has comma, p58 closes quoted Ow without initial quote; these original signs retained. Original p85 no dash after minnows."
+  ]
+}
