@@ -1,10 +1,10 @@
 {
   "titleId": "rumpelstiltskin",
-  "status": "pending_imagegen_quota_reset",
+  "status": "all_selected_originals_staged_verified_wif_pending",
   "imagegenResetEpoch": 1798642041,
   "imagegenResetUtc": "2026-12-30T14:47:21Z",
   "plannedModernImages": 6,
-  "coverScene": "02-first-night",
+  "coverScene": "05-hidden-name",
   "referenceOrder": [
     "02-first-night",
     "01-a-boast",
@@ -13,7 +13,7 @@
     "05-hidden-name",
     "06-last-guess"
   ],
-  "notes": "Generate actual cover candidate as one reader scene only, no cover-only asset. Use approved image as visual reference for scenes when characters recur; inspect actual image and replace unacceptable outputs. Dimensions recorded are provisional until actual PNG and WIF output checked; update TITLE-DRAFT and replace unpublished Classic-only draft book.json with dual-edition manifest only when every generated asset materialised. Modern Classic mappings intentionally omit incompatible scenes.",
+  "notes": "All selected actual imagegen output sources have exact local PNG/hash and Drive readback proof, producer and independent root actual visual continuity pass. Two rejected Rapunzel first choices corrected (tower steps; detached braid), never staged. Modern cover reuses a reviewed reader image. WIF pending; no publication.",
   "visualBible": "Miller's daughter: adult with deep brown skin, warm expressive dark eyes, black curly hair in a low round bun with narrow cream ribbon, rust-red wool dress over cream blouse, pale apron, simple amber necklace and copper finger ring on first night; second night necklace absent; third night both absent. Later Queen: same face/hair/skin, rich teal gown with gold trim and understated gold circlet; no necklace or ring from bargains. Rumpelstiltskin: small adult magical man about 2 feet tall (not child, not elderly stereotype), copper curly beard, auburn hair under pointy soft brown cap, mustard-green tunic, brown vest, blue-green scarf, olive leggings, brown boots; expressive, mischievous, not grotesque. King: medium-brown skin, full neatly trimmed dark beard, blue-purple cloak with plain gold circlet. Messenger: young adult brown-skinned woman with dark straight hair, brown cloak, dark blue hood; horse pale grey. Baby: exactly one infant swaddled pale cream and sleepy. Mill house pale sandstone, wood waterwheel, sacks of grain. Castle rooms limestone with arch windows, straw in piles at distinct scales, same wooden spinning wheel with bobbin on its spindle. Sunrise golden, night cool candlelight with amber wheel. No weapon or violent injury. Correct sequence: necklace first, ring second, promised child third, then three days of names.",
   "scenes": [
     {
@@ -29,8 +29,10 @@
         "chapterId": "page-01",
         "blockId": "p004"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "e7b5040fbed4834470eccde0ee592fe980e950aa722a4d4f36f4ff54517d7ab3",
+      "driveFileId": "12n6dWCQdTLF1nLZ8Quf-gdao34fyKrkx"
     },
     {
       "scene": "02-first-night",
@@ -45,8 +47,10 @@
         "chapterId": "page-02",
         "blockId": "p011"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": true
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
+      "driveFileId": "16JTmjTWV_KrvJSGLtCZQTtA7xTJg5whB"
     },
     {
       "scene": "03-third-night",
@@ -58,8 +62,10 @@
       "sourceName": "sh2-b03-rumpelstiltskin-03-third-night-v01.png",
       "destination": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "e7f72b0e9dd19c5cd02ce954646b95a7e8880a914d396892aab4c929b1919731",
+      "driveFileId": "17a5O4dAptOEhvXSipFdEPL_Pc4mfWIB2"
     },
     {
       "scene": "04-the-promise",
@@ -74,8 +80,10 @@
         "chapterId": "page-03",
         "blockId": "p026"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "52f16c4da049f24358e160252730e164db4ad98cc5861698505306f4a9fe91db",
+      "driveFileId": "1_RsO3Fl9VPbkkOsfNlBZGmRWWE7RLOu0"
     },
     {
       "scene": "05-hidden-name",
@@ -90,8 +98,10 @@
         "chapterId": "page-04",
         "blockId": "p034"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": true,
+      "selectedSourceSHA256": "38c80976ca389cdc12f3bf0f8ca796d5a7771b9cb42eb32c92654f9542cb4862",
+      "driveFileId": "10iatGdJ4oXQGlAu8qngV8EQoflBuadMK"
     },
     {
       "scene": "06-last-guess",
@@ -103,8 +113,11 @@
       "sourceName": "sh2-b03-rumpelstiltskin-06-last-guess-v01.png",
       "destination": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "8520ad5aae77b91e37d0c40bc44e640484def12283c40b062360533db7c4ee79",
+      "driveFileId": "1yTS61Z1bLUQrlZEvz4r_iH4K8riBZbFE"
     }
-  ]
+  ],
+  "actualModernImages": 6
 }

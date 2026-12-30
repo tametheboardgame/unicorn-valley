@@ -5,8 +5,8 @@
   "description": "A miller’s daughter must turn straw into gold. A mysterious visitor helps her, but a promise leads to a riddle she must solve.",
   "catalogueBlurb": "A clever queen must discover the secret name of a magical little man.",
   "cover": {
-    "path": "illustrations/generated/rumpelstiltskin-02-first-night.webp",
-    "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise."
+    "path": "illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+    "alt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire."
   },
   "coverSets": [
     {
@@ -27,13 +27,13 @@
       "id": "modern",
       "label": "Modern Covers",
       "cover": {
-        "path": "illustrations/generated/rumpelstiltskin-02-first-night.webp",
-        "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise."
+        "path": "illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+        "alt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire."
       },
       "rights": {
         "status": "original",
         "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
-        "notes": "Pending actual image generation, selected visual inspection, Drive source verification and WIF materialisation. Draft-only."
+        "notes": "Original ChatGPT image generation selected for Everhorn Story House. Every actual original image and sequence visually reviewed by producer and independently by root. Verified exact source SHA, Drive metadata and local deterministic WebP; branch WIF exact output qualification pending. Historic art credited separately."
       }
     }
   ],
@@ -65,7 +65,7 @@
         "illustrations": {
           "status": "original",
           "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
-          "notes": "Pending actual image generation, selected visual inspection, Drive source verification and WIF materialisation. Draft-only."
+          "notes": "Original ChatGPT image generation selected for Everhorn Story House. Every actual original image and sequence visually reviewed by producer and independently by root. Verified exact source SHA, Drive metadata and local deterministic WebP; branch WIF exact output qualification pending. Historic art credited separately."
         },
         "edition": {
           "status": "original",
@@ -114,7 +114,7 @@
           "rights": {
             "status": "original",
             "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
-            "notes": "Pending actual image generation, selected visual inspection, Drive source verification and WIF materialisation. Draft-only."
+            "notes": "Original ChatGPT image generation selected for Everhorn Story House. Every actual original image and sequence visually reviewed by producer and independently by root. Verified exact source SHA, Drive metadata and local deterministic WebP; branch WIF exact output qualification pending. Historic art credited separately."
           },
           "chapters": [
             {
@@ -425,7 +425,7 @@
           "rights": {
             "status": "original",
             "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
-            "notes": "Pending actual image generation, selected visual inspection, Drive source verification and WIF materialisation. Draft-only."
+            "notes": "Original ChatGPT image generation selected for Everhorn Story House. Every actual original image and sequence visually reviewed by producer and independently by root. Verified exact source SHA, Drive metadata and local deterministic WebP; branch WIF exact output qualification pending. Historic art credited separately."
           },
           "chapters": [
             {

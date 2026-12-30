@@ -1,8 +1,9 @@
 {
   "titleId": "rumpelstiltskin",
-  "status": "in_production_selected_staged_partial",
+  "status": "all_selected_sources_staged_and_verified_wif_pending",
   "planned": 6,
-  "ready": 4,
+  "ready": 6,
+  "coverScene": "05-hidden-name",
   "assets": [
     {
       "title": "rumpelstiltskin",
@@ -10,10 +11,7 @@
       "sourceName": "sh2-b03-rumpelstiltskin-01-a-boast-v01.png",
       "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rumpelstiltskin-01-a-boast-v01.png",
       "sourceOriginalPath": "/tmp/b03-grimm/staging/rumpelstiltskin-01-a-boast.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "e7b5040fbed4834470eccde0ee592fe980e950aa722a4d4f36f4ff54517d7ab3",
       "md5": "739f1bb80528b26df5d9cc08d0b5b51c",
       "sizeBytes": 3474753,
@@ -21,10 +19,7 @@
       "expectedOutput": {
         "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
         "localPath": "/tmp/b03-grimm/expected/public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.104060490926107,
         "sha256": "38f2b701ed7ec721ecc764f519e17a4ae103afdb3ce9798788c264fba842266b",
         "md5": "e71ff1de97d9a68e870567ce3ea9a194",
@@ -32,13 +27,14 @@
         "gitBlobSha": "0fbb0e306dcf936701bed165f067cad90a534398"
       },
       "driveFileId": "12n6dWCQdTLF1nLZ8Quf-gdao34fyKrkx",
-      "driveSHA256": "e7b5040fbed4834470eccde0ee592fe980e950aa722a4d4f36f4ff54517d7ab3",
       "driveMD5": "739f1bb80528b26df5d9cc08d0b5b51c",
+      "driveSHA256": "e7b5040fbed4834470eccde0ee592fe980e950aa722a4d4f36f4ff54517d7ab3",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "Exact image visually passed: daughter same black curly low bun, warm brown skin, red/cream outfit, amber necklace and copper ring still worn; king points from door, same wheel empty bobbin, no little man or gold spools."
+      "reviewEvidence": "Exact image visually passed: daughter same black curly low bun, warm brown skin, red/cream outfit, amber necklace and copper ring still worn; king points from door, same wheel empty bobbin, no little man or gold spools. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
     },
     {
       "title": "rumpelstiltskin",
@@ -46,10 +42,7 @@
       "sourceName": "sh2-b03-rumpelstiltskin-02-first-night-v01.png",
       "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rumpelstiltskin-02-first-night-v01.png",
       "sourceOriginalPath": "/tmp/b03-grimm/staging/rump-anchor-exact.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
       "md5": "03f8b52e06eb381acac717cb6e09e3d4",
       "sizeBytes": 3522556,
@@ -57,10 +50,7 @@
       "expectedOutput": {
         "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
         "localPath": "/tmp/b03-grimm/expected/public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.2089665730794272,
         "sha256": "5c481f1feb441295f9bc99b6838839fb92982c270c39e20d9040a03ee598140c",
         "md5": "c87b50d0d36ab13db0a8a794c942e36a",
@@ -68,13 +58,14 @@
         "gitBlobSha": "9d1e57e3e37c05b93d3dad08f2ebdbd3db40c7a7"
       },
       "driveFileId": "16JTmjTWV_KrvJSGLtCZQTtA7xTJg5whB",
-      "driveSHA256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
       "driveMD5": "03f8b52e06eb381acac717cb6e09e3d4",
+      "driveSHA256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "Exact image visually passed: same adult daughter identity, necklace removed and lying on table, little man copper beard and soft cap/green tunic/blue scarf, gold thread and bobbins with straw, night lighting. Centre crop loses both faces, choose dance image for cover."
+      "reviewEvidence": "Exact image visually passed: same adult daughter identity, necklace removed and lying on table, little man copper beard and soft cap/green tunic/blue scarf, gold thread and bobbins with straw, night lighting. Centre crop loses both faces, choose dance image for cover. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
     },
     {
       "title": "rumpelstiltskin",
@@ -82,10 +73,7 @@
       "sourceName": "sh2-b03-rumpelstiltskin-03-third-night-v01.png",
       "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rumpelstiltskin-03-third-night-v01.png",
       "sourceOriginalPath": "/tmp/b03-grimm/staging/rumpelstiltskin-03-third-night.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "e7f72b0e9dd19c5cd02ce954646b95a7e8880a914d396892aab4c929b1919731",
       "md5": "98c40cca47b71c0e2aecbbe947b60a10",
       "sizeBytes": 3559826,
@@ -93,10 +81,7 @@
       "expectedOutput": {
         "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
         "localPath": "/tmp/b03-grimm/expected/public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.1399612426757812,
         "sha256": "ed6c56b2beb4615bae65ea7b43113d85e228eb251374daa077cfa10c5577437d",
         "md5": "96615e99ee129eecdace07d7f9f70ee3",
@@ -104,13 +89,14 @@
         "gitBlobSha": "6aab3337ebdd0b0420d7a7df36138802d1b0f4c4"
       },
       "driveFileId": "17a5O4dAptOEhvXSipFdEPL_Pc4mfWIB2",
-      "driveSHA256": "e7f72b0e9dd19c5cd02ce954646b95a7e8880a914d396892aab4c929b1919731",
       "driveMD5": "98c40cca47b71c0e2aecbbe947b60a10",
+      "driveSHA256": "e7f72b0e9dd19c5cd02ce954646b95a7e8880a914d396892aab4c929b1919731",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "Exact image visually passed: both prior people same identity/clothing; daughter open empty hands with no necklace or ring, larger heaps of straw, idle empty wheel; serious expression non-graphic."
+      "reviewEvidence": "Exact image visually passed: both prior people same identity/clothing; daughter open empty hands with no necklace or ring, larger heaps of straw, idle empty wheel; serious expression non-graphic. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
     },
     {
       "title": "rumpelstiltskin",
@@ -118,10 +104,7 @@
       "sourceName": "sh2-b03-rumpelstiltskin-04-the-promise-v01.png",
       "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rumpelstiltskin-04-the-promise-v01.png",
       "sourceOriginalPath": "/tmp/b03-grimm/staging/rumpelstiltskin-04-the-promise.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "52f16c4da049f24358e160252730e164db4ad98cc5861698505306f4a9fe91db",
       "md5": "7e7f9f0ba3cb97fbf4118b6e405840f9",
       "sizeBytes": 3663837,
@@ -129,10 +112,7 @@
       "expectedOutput": {
         "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
         "localPath": "/tmp/b03-grimm/expected/public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.5397438473171654,
         "sha256": "f319610b597b21ff82ec823693bcfd5c4aeb1f35718dffee5f25db9b938361d3",
         "md5": "ed222a560b93968306d609a10d937ff1",
@@ -140,15 +120,77 @@
         "gitBlobSha": "c743183f83cc934d897a6aafb6a44f81f16c9ec7"
       },
       "driveFileId": "1_RsO3Fl9VPbkkOsfNlBZGmRWWE7RLOu0",
-      "driveSHA256": "52f16c4da049f24358e160252730e164db4ad98cc5861698505306f4a9fe91db",
       "driveMD5": "7e7f9f0ba3cb97fbf4118b6e405840f9",
+      "driveSHA256": "52f16c4da049f24358e160252730e164db4ad98cc5861698505306f4a9fe91db",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "Exact image visually passed: same adult woman now queen in teal and gold circlet, exactly one cream swaddled baby safe in arms; same small man expression, keeps respectful distance; cradle and nursery. Wheel/gold spools in background as non-spinning continuity props."
+      "reviewEvidence": "Exact image visually passed: same adult woman now queen in teal and gold circlet, exactly one cream swaddled baby safe in arms; same small man expression, keeps respectful distance; cradle and nursery. Wheel/gold spools in background as non-spinning continuity props. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
+    },
+    {
+      "title": "rumpelstiltskin",
+      "scene": "05-hidden-name",
+      "sourceName": "sh2-b03-rumpelstiltskin-05-hidden-name-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rumpelstiltskin-05-hidden-name-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rumpelstiltskin-05-hidden-name-direct.png",
+      "dimensions": [1536, 1024],
+      "sha256": "38c80976ca389cdc12f3bf0f8ca796d5a7771b9cb42eb32c92654f9542cb4862",
+      "md5": "8b104ba9a325d395f4f131c5b1dfad22",
+      "sizeBytes": 3538382,
+      "gitBlobSha": "fc2ef1dd72789bd326ecef13a9352d248e95aa77",
+      "expectedOutput": {
+        "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 3.283756679958767,
+        "sha256": "579e39771393bf1d9ebccb2d01f7ef8ea431454c33e481dab827a732554dfc43",
+        "md5": "64dbad3abf94cfd1c47aea708c89b7ba",
+        "sizeBytes": 548992,
+        "gitBlobSha": "2b551f86ca30728fc7b20a57d079381c82656378"
+      },
+      "driveFileId": "10iatGdJ4oXQGlAu8qngV8EQoflBuadMK",
+      "driveMD5": "8b104ba9a325d395f4f131c5b1dfad22",
+      "driveSHA256": "38c80976ca389cdc12f3bf0f8ca796d5a7771b9cb42eb32c92654f9542cb4862",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Exact image visually passed: same copper-bearded small man in cap/scarf/tunic dancing on one foot beside cottage fire, clothed messenger peering from behind tree with pale horse, magical figure centered in cover crop, no writing, no queen/child. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
+    },
+    {
+      "title": "rumpelstiltskin",
+      "scene": "06-last-guess",
+      "sourceName": "sh2-b03-rumpelstiltskin-06-last-guess-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rumpelstiltskin-06-last-guess-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rumpelstiltskin-06-last-guess-direct.png",
+      "dimensions": [1536, 1024],
+      "sha256": "8520ad5aae77b91e37d0c40bc44e640484def12283c40b062360533db7c4ee79",
+      "md5": "7168723c370242aba1c69ef93bc46577",
+      "sizeBytes": 3654847,
+      "gitBlobSha": "bd4633d5b438c3a5197d800d854bc79190de8659",
+      "expectedOutput": {
+        "path": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 3.8269670274522567,
+        "sha256": "0743b07af73ca368d55851309d9467fba8e279f87d1ab5d5b476f5d2d64d7677",
+        "md5": "7db91a6f0505c2d036bf88a27e531206",
+        "sizeBytes": 588438,
+        "gitBlobSha": "2cda738ce07e6252fb0e12eaca5e78ffb5b95e07"
+      },
+      "driveFileId": "1yTS61Z1bLUQrlZEvz4r_iH4K8riBZbFE",
+      "driveMD5": "7168723c370242aba1c69ef93bc46577",
+      "driveSHA256": "8520ad5aae77b91e37d0c40bc44e640484def12283c40b062360533db7c4ee79",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Exact image visually passed: same queen, circlet, teal gown, one cream-swaddled baby safely held, same wood cradle/window/rug/props as nursery scene; same little man's copper beard cap and scarf, whole body walking crossly through door, no injury or other child. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
     }
   ],
-  "next": "Dance actual selected visual pass; direct local source transfer underway. Last guess generating. No branch manifests yet.",
-  "coverScene": "05-hidden-name"
+  "next": "WIF materialise the 13 exact verified source manifests on this isolated development branch; compare exact Git blob hashes, size and expected decoded dimensions; then finalise dual-edition unpublished book manifests and reader evidence."
 }

@@ -1,6 +1,6 @@
 {
   "titleId": "rapunzel",
-  "status": "pending_imagegen_quota_reset",
+  "status": "all_selected_originals_staged_verified_wif_pending",
   "imagegenResetEpoch": 1798642041,
   "imagegenResetUtc": "2026-12-30T14:47:21Z",
   "plannedModernImages": 7,
@@ -14,7 +14,7 @@
     "06-long-search",
     "07-home-at-last"
   ],
-  "notes": "Generate actual cover candidate as one reader scene only, no cover-only asset. Use approved image as visual reference for scenes when characters recur; inspect actual image and replace unacceptable outputs. Dimensions recorded are provisional until actual PNG and WIF output checked; update TITLE-DRAFT and replace unpublished Classic-only draft book.json with dual-edition manifest only when every generated asset materialised. Modern Classic mappings intentionally omit incompatible scenes. Long-search art retained Modern only (Classic reunion paragraph would make it a misleading post-reunion image).",
+  "notes": "All selected actual imagegen output sources have exact local PNG/hash and Drive readback proof, producer and independent root actual visual continuity pass. Two rejected Rapunzel first choices corrected (tower steps; detached braid), never staged. Modern cover reuses a reviewed reader image. WIF pending; no publication.",
   "visualBible": "Rapunzel: pale warm complexion, long golden honey-brown hair shining gold (not bright yellow); dark hazel eyes, round face, narrow brown eyebrows, deep moss-green long dress over ivory linen sleeves, muted blue waist ribbon, small simple brown shoes. At 12 show her visibly young and smaller, later adult around 20, same face; years later after hair cut she has shoulder-length golden hair, same green outfit with blue ribbon and cream apron if outdoors. Gothel: older woman with prominent angular nose, grey hair in a low bun, dark plum hooded wool cloak and weathered staff, non-monster. Prince: adult young man, brown skin, dark curled hair, navy tunic over light linen, dark trousers, brown boots, mustard cloak clasp, no crown during travel, chestnut horse with white star. Tower: solitary tall pale grey cylindrical stone tower, conical weathered blue-slate roof, one open high window (no ground-level door or ladder), forest ring of ash/birch, small winding stream. Before exile, tawny long braid can hang below tower window. After cut no long braid on Rapunzel. Story is original retelling, modern and classic art independent.",
   "scenes": [
     {
@@ -30,8 +30,10 @@
         "chapterId": "page-02",
         "blockId": "p005"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
+      "driveFileId": "1vmZ_vrFXmqJSP7N5mL2WQgVGC-FD0Btb"
     },
     {
       "scene": "02-tower-songs",
@@ -46,8 +48,10 @@
         "chapterId": "page-03",
         "blockId": "p012"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": true
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": true,
+      "selectedSourceSHA256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
+      "driveFileId": "1XArNGQDQshqw6KlC5tEq736Luyq-kFGc"
     },
     {
       "scene": "03-a-new-friend",
@@ -62,8 +66,10 @@
         "chapterId": "page-04",
         "blockId": "p017"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
+      "driveFileId": "1lGvC5Nxsk_QT0xDrvxihEIyopxr6mOjo"
     },
     {
       "scene": "04-silken-ladder",
@@ -78,8 +84,10 @@
         "chapterId": "page-04",
         "blockId": "p020"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
+      "driveFileId": "14y9XHnxtqymq-kLuHaXu6uqRAa8lPC_r"
     },
     {
       "scene": "05-far-from-home",
@@ -91,8 +99,10 @@
       "sourceName": "sh2-b03-rapunzel-05-far-from-home-v01.png",
       "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
+      "driveFileId": "1lHh-jty2Y8VaOrKuGBU33kTY3McrVweQ"
     },
     {
       "scene": "06-long-search",
@@ -104,8 +114,10 @@
       "sourceName": "sh2-b03-rapunzel-06-long-search-v01.png",
       "destination": "public/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "e6679dffe3effa3a9788e83f6c288bc7d9d69b24d4f6e187cd2223aec9392639",
+      "driveFileId": "1Q-QHg92aWgphNH3nWdTbOnKVhfBF1-3F"
     },
     {
       "scene": "07-home-at-last",
@@ -120,8 +132,11 @@
         "chapterId": "page-06",
         "blockId": "p029"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "124196ad31b5425d9704a91d7ecfcd86fe682d070fd36fe0dd3c35f1d1c15f7c",
+      "driveFileId": "1QjfpydU8LE7UrMP1mlYAECpJEqjOcGbO"
     }
-  ]
+  ],
+  "actualModernImages": 7
 }

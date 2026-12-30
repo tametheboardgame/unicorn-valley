@@ -1,8 +1,9 @@
 {
   "titleId": "rapunzel",
-  "status": "in_production_selected_staged_partial",
+  "status": "all_selected_sources_staged_and_verified_wif_pending",
   "planned": 7,
-  "ready": 5,
+  "ready": 7,
+  "coverScene": "02-tower-songs",
   "assets": [
     {
       "title": "rapunzel",
@@ -10,10 +11,7 @@
       "sourceName": "sh2-b03-rapunzel-01-garden-bargain-v01.png",
       "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-01-garden-bargain-v01.png",
       "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-01-garden-bargain.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
       "md5": "fd40d79904aa6b1ad3a559a9ce055089",
       "sizeBytes": 3711758,
@@ -21,10 +19,7 @@
       "expectedOutput": {
         "path": "public/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
         "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-01-garden-bargain.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.0120025210910377,
         "sha256": "731698733a1292571147ba7c5a9b94acee40e6321d2b55c593e571bcbc30b763",
         "md5": "c0bef4b9fd7babfbeefe672d74633bd0",
@@ -32,13 +27,14 @@
         "gitBlobSha": "0b013414c1ddd1456ab78c9114baed1a1ea5bc48"
       },
       "driveFileId": "1vmZ_vrFXmqJSP7N5mL2WQgVGC-FD0Btb",
-      "driveSHA256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
       "driveMD5": "fd40d79904aa6b1ad3a559a9ce055089",
+      "driveSHA256": "f0ffc4a992ca6e05fa27474535348aed72232f0f84dbe799590cd7b783b698ca",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "Exact image visually passed: father holds leafy rampion, elderly Gothel in plum cloak/grey bun with staff in twilight garden; no child prematurely present. Distant tower foreshadows isolated forest location, no door or visible stairs."
+      "reviewEvidence": "Exact image visually passed: father holds leafy rampion, elderly Gothel in plum cloak/grey bun with staff in twilight garden; no child prematurely present. Distant tower foreshadows isolated forest location, no door or visible stairs. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
     },
     {
       "title": "rapunzel",
@@ -46,10 +42,7 @@
       "sourceName": "sh2-b03-rapunzel-02-tower-songs-v01.png",
       "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-02-tower-songs-v01.png",
       "sourceOriginalPath": "/tmp/b03-grimm/staging/rap-anchor-exact.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
       "md5": "9fb8cb40c89d1ee18f3d968861f04bc8",
       "sizeBytes": 3913221,
@@ -57,10 +50,7 @@
       "expectedOutput": {
         "path": "public/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
         "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.2983139885796446,
         "sha256": "4ee98a03d25755dbfbb76c6b5acc413c137fd7c699a371d464be5a13dea2a416",
         "md5": "9885c604527fd2082366160edbb1ab91",
@@ -68,13 +58,14 @@
         "gitBlobSha": "417ecbadb68bc91ba6321fd8b5b647176e9dda75"
       },
       "driveFileId": "1XArNGQDQshqw6KlC5tEq736Luyq-kFGc",
-      "driveSHA256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
       "driveMD5": "9fb8cb40c89d1ee18f3d968861f04bc8",
+      "driveSHA256": "91b6cc9a0fa46f7b1bf72effbed0a4a1f1e23c8f10181df8c684c16780a56c64",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "Exact image visually passed: adult Rapunzel, honey-gold continuous braid and moss-green dress/ivory sleeve, solitary cylindrical stone tower with single high window and no ground access, forest stream/birds. Centre-safe 3:4 modern cover."
+      "reviewEvidence": "Exact image visually passed: adult Rapunzel, honey-gold continuous braid and moss-green dress/ivory sleeve, solitary cylindrical stone tower with single high window and no ground access, forest stream/birds. Centre-safe 3:4 modern cover. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
     },
     {
       "title": "rapunzel",
@@ -82,10 +73,7 @@
       "sourceName": "sh2-b03-rapunzel-03-a-new-friend-v01.png",
       "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-03-a-new-friend-v01.png",
       "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-03-a-new-friend.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
       "md5": "8e840fd45961b22a495fd43d72914a2b",
       "sizeBytes": 3326003,
@@ -93,10 +81,7 @@
       "expectedOutput": {
         "path": "public/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
         "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-03-a-new-friend.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.0025363498263893,
         "sha256": "b13b3c7617d56366bbb8bfd723a5879ef19a188c1fb768caff12ae4dc6d68d61",
         "md5": "e7908efb9cd7b85b9c7ac839f8067292",
@@ -104,13 +89,14 @@
         "gitBlobSha": "1ec4435ce9ae7557e75c0d19040cdbda6cc9b7f4"
       },
       "driveFileId": "1lGvC5Nxsk_QT0xDrvxihEIyopxr6mOjo",
-      "driveSHA256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
       "driveMD5": "8e840fd45961b22a495fd43d72914a2b",
+      "driveSHA256": "12e7118dff48a0db1174530e9edcd41db8cc76056bbd4aded876cb406f0cda89",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "Rejected v1 for added projecting stone steps and visible sword. Selected corrected image visually passed: smooth tower masonry, no footholds/ladder/door, prince holds attached golden braid and Rapunzel's offered hand; correct adult faces/navy tunic/mustard cloak; chestnut horse below, dusk."
+      "reviewEvidence": "Rejected v1 for added projecting stone steps and visible sword. Selected corrected image visually passed: smooth tower masonry, no footholds/ladder/door, prince holds attached golden braid and Rapunzel's offered hand; correct adult faces/navy tunic/mustard cloak; chestnut horse below, dusk. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
     },
     {
       "title": "rapunzel",
@@ -118,10 +104,7 @@
       "sourceName": "sh2-b03-rapunzel-04-silken-ladder-v01.png",
       "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-04-silken-ladder-v01.png",
       "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-04-silken-ladder.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
       "md5": "aa95de76aaee9db16398717b831cc95d",
       "sizeBytes": 3706649,
@@ -129,10 +112,7 @@
       "expectedOutput": {
         "path": "public/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
         "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-04-silken-ladder.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.193730672200521,
         "sha256": "1da47bb1bab4071b50b355a31170a3fb570f99d5839d141fbf6eb968d50174c8",
         "md5": "3af8b5eb488af997ca2d27cfac1f34d1",
@@ -140,13 +120,14 @@
         "gitBlobSha": "10cc6fe99ace393fa6e217d68e6e027abf498ce3"
       },
       "driveFileId": "14y9XHnxtqymq-kLuHaXu6uqRAa8lPC_r",
-      "driveSHA256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
       "driveMD5": "aa95de76aaee9db16398717b831cc95d",
+      "driveSHA256": "7562606590bf7d49b4f3d5c014eebf2baeaeb36427909291a292a375ac310b78",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "Rejected v1 because hair looked short with a detached braid on chair. Selected corrected version visibly continuous huge gold braid from scalp across shoulder/lap to coiled end; separate ivory ladder and rope, same adult face/dress, sunlight tower room."
+      "reviewEvidence": "Rejected v1 because hair looked short with a detached braid on chair. Selected corrected version visibly continuous huge gold braid from scalp across shoulder/lap to coiled end; separate ivory ladder and rope, same adult face/dress, sunlight tower room. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
     },
     {
       "title": "rapunzel",
@@ -154,10 +135,7 @@
       "sourceName": "sh2-b03-rapunzel-05-far-from-home-v01.png",
       "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-05-far-from-home-v01.png",
       "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-05-far-from-home.png",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "sha256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
       "md5": "adb6a0a378583d64d8c78090c2f74be4",
       "sizeBytes": 3457293,
@@ -165,10 +143,7 @@
       "expectedOutput": {
         "path": "public/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
         "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-05-far-from-home.webp",
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 2.7009732988145614,
         "sha256": "9e7e28282ab16163faae032a41f91bda77d776fdcf1af16b6ea7438ad54bc589",
         "md5": "b356b4be853c333fa332356b9f5b6cf7",
@@ -176,15 +151,77 @@
         "gitBlobSha": "cefd545797442245c0d164f2f302db6218b84971"
       },
       "driveFileId": "1lHh-jty2Y8VaOrKuGBU33kTY3McrVweQ",
-      "driveSHA256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
       "driveMD5": "adb6a0a378583d64d8c78090c2f74be4",
+      "driveSHA256": "7f699648644d2573c2811fa472c424648e9c959ad6422fdd6c28c92037ce9886",
       "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "stagingVerified": true,
       "revision": 1,
       "review": "pass",
-      "reviewEvidence": "Exact selected image visually passed: short shoulder-length honey-gold hair only (post-haircut), same adult face/green dress/cream sleeve/blue sash, simple cloth bundle, walking through dry stone landscape, no tower, no injury or other characters."
+      "reviewEvidence": "Exact selected image visually passed: short shoulder-length honey-gold hair only (post-haircut), same adult face/green dress/cream sleeve/blue sash, simple cloth bundle, walking through dry stone landscape, no tower, no injury or other characters. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
+    },
+    {
+      "title": "rapunzel",
+      "scene": "06-long-search",
+      "sourceName": "sh2-b03-rapunzel-06-long-search-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-06-long-search-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-06-long-search-direct.png",
+      "dimensions": [1536, 1024],
+      "sha256": "e6679dffe3effa3a9788e83f6c288bc7d9d69b24d4f6e187cd2223aec9392639",
+      "md5": "a98a196990d5f5894932507911536a51",
+      "sizeBytes": 3516137,
+      "gitBlobSha": "58ea5020aa2dc56802bbb0a9f991e70f5b22efee",
+      "expectedOutput": {
+        "path": "public/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-06-long-search.webp",
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 2.9976416693793406,
+        "sha256": "d374cbc630162bfa984ecf8fa84a6aa3c65e8ab84f599c04604535b669403808",
+        "md5": "2679f95d8422fa1896edf5151ed01177",
+        "sizeBytes": 538310,
+        "gitBlobSha": "d52f51547cf6bf638ef928ca4c9944adfc81f3e7"
+      },
+      "driveFileId": "1Q-QHg92aWgphNH3nWdTbOnKVhfBF1-3F",
+      "driveMD5": "a98a196990d5f5894932507911536a51",
+      "driveSHA256": "e6679dffe3effa3a9788e83f6c288bc7d9d69b24d4f6e187cd2223aec9392639",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Exact image visually passed: same adult prince's dark curls/brown skin/navy tunic and mustard cloak now worn and patched, eyes softly closed while listening with wooden walking stick, same arid valley and distant modest cottage/garden; no horse, visible injury, or other people. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
+    },
+    {
+      "title": "rapunzel",
+      "scene": "07-home-at-last",
+      "sourceName": "sh2-b03-rapunzel-07-home-at-last-v01.png",
+      "localSourcePath": "/tmp/b03-grimm/selected/sh2-b03-rapunzel-07-home-at-last-v01.png",
+      "sourceOriginalPath": "/tmp/b03-grimm/staging/rapunzel-07-home-at-last-direct.png",
+      "dimensions": [1536, 1024],
+      "sha256": "124196ad31b5425d9704a91d7ecfcd86fe682d070fd36fe0dd3c35f1d1c15f7c",
+      "md5": "d73e0ab837c54838478578642f5da7a7",
+      "sizeBytes": 3621491,
+      "gitBlobSha": "7f1d4e3ac367fdb91295c2bbd7051e29532b1bee",
+      "expectedOutput": {
+        "path": "public/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+        "localPath": "/tmp/b03-grimm/expected/public/stories/rapunzel/illustrations/generated/rapunzel-07-home-at-last.webp",
+        "dimensions": [1536, 1024],
+        "meanColourDifference": 3.329608917236328,
+        "sha256": "b658696248a06f9329e0ec757703b34ad3fd5cd5c44c0528818ef83bb0981178",
+        "md5": "af28cc795e1e6a6e40ba79f0db246394",
+        "sizeBytes": 561698,
+        "gitBlobSha": "4a714ec1ca4bcf276fe1cae5fcc563e579194bbe"
+      },
+      "driveFileId": "1QjfpydU8LE7UrMP1mlYAECpJEqjOcGbO",
+      "driveMD5": "d73e0ab837c54838478578642f5da7a7",
+      "driveSHA256": "124196ad31b5425d9704a91d7ecfcd86fe682d070fd36fe0dd3c35f1d1c15f7c",
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "stagingVerified": true,
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Exact image visually passed: recognizable adults, short Rapunzel honey-gold hair, green/ivory/blue dress, prince same dark curls/brown skin and navy/mustard clothes, exactly two distinct children (boy and girl), safe happy family outside matching modest cottage/garden. All four faces readable. Final local deterministic WebP sequence and 3:4 cover inspected; no fidelity or placement anomaly. Independent release audit by root remains separate. Root independently viewed all thirteen exact selected original source PNGs on 30 December; all PASS.",
+      "independentVisualReview": "pass"
     }
   ],
-  "next": "Two final scenes generated next (search and reunion).",
-  "coverScene": "02-tower-songs"
+  "next": "WIF materialise the 13 exact verified source manifests on this isolated development branch; compare exact Git blob hashes, size and expected decoded dimensions; then finalise dual-edition unpublished book manifests and reader evidence."
 }
