@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "titleId": "the-old-woman-and-her-pig",
+  "status": "all_7_modern_sources_staged_verified_pending_WIF",
+  "reviewMethod": "Actual selected scene-by-scene visual review, exact original PNG references, sequence/contact sheet and shelf cover at 3:4 crop; source identity and local deterministic WebP verification, final WIF verification pending.",
+  "assets": [
+    {
+      "scene": "01-silver-shilling",
+      "sourceName": "sh2-b04-old-woman-01-market-v01.png",
+      "sourcePath": "art/sh2-b04-old-woman-01-market-v01.png",
+      "sourceBytes": 3504271,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "47019907c8a5559ca1dc176c900c3ba4047422b2bad4dd4b9fcfd593ef6d1210",
+      "sourceMd5": "ff31e9970f38569fc2935899216d5741",
+      "driveFileId": "1aT0j5QACaGkvxeI-XcGAt5DhZ9ULOnZ-",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveExactMetadataVerified": true,
+      "manifest": "generated-assets/manifests/story-b04-the-old-woman-and-her-pig-01-silver-shilling.json",
+      "revision": 1,
+      "alt": "The old woman smiles at a little pink pig with one black ear in the market.",
+      "visualReview": "pass",
+      "reviewEvidence": "Market anchor: exact petite grandmother with mustard bonnet, grey bun, wire glasses, violet shawl, moss dress and cream apron, silver pail of blackberries, silver coin, pig with black left ear (image-right), pink right ear, four natural feet and single curly tail. Rural market and cottage buildings.",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/01-silver-shilling.webp",
+        "bytes": 526068,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "1be277994809dbee5ede96fb59aab25f9ac4a9f8de297f78ecdef2e1cd3769e0",
+        "gitBlobSha": "b0ebcea6ba6d90509bc3a5faec1beefae9ef68ab"
+      }
+    },
+    {
+      "scene": "02-not-over-the-stile",
+      "sourceName": "sh2-b04-old-woman-02-stile-v01.png",
+      "sourcePath": "art/sh2-b04-old-woman-02-stile-v01.png",
+      "sourceBytes": 3635979,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "8f288d73ac3e84d4f318df007eba880e1c3ccd8dcd73586ec66b8152f2fa5fc0",
+      "sourceMd5": "83b58ccc345069d0329b150bc835f73c",
+      "driveFileId": "1ZM8_UNHHLM7JpzEiDwIMnOn46-XVPxru",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveExactMetadataVerified": true,
+      "manifest": "generated-assets/manifests/story-b04-the-old-woman-and-her-pig-02-not-over-the-stile.json",
+      "revision": 1,
+      "alt": "The little pig stands firmly by a low wooden stile while the woman holds her blackberry pail.",
+      "visualReview": "pass",
+      "reviewEvidence": "Stile: exact same woman, black-left-ear pink pig, one tail, brown-white collie blue collar, tin pail full of blackberries. Pig on safe near side. Same rural stone cottage/field path. Cover checked at center 3:4 crop for grandmother and pig faces, dog partly cropped as expected.",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/02-not-over-the-stile.webp",
+        "bytes": 574774,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "949d615c3696eb438a7b9691d37337f3619ca26da4ca73d64209f134cf82323a",
+        "gitBlobSha": "ecd9919d70d4476a1fb4a1575f90974060187745"
+      }
+    },
+    {
+      "scene": "03-not-one-would-help",
+      "sourceName": "sh2-b04-old-woman-03-stick-v01.png",
+      "sourcePath": "art/sh2-b04-old-woman-03-stick-v01.png",
+      "sourceBytes": 3699501,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "6396861f62f9a59d68e6b0e69f1b69af0d742b441035fff77e0a2392562e97f0",
+      "sourceMd5": "b9ab63928e9a839a7350c18845387454",
+      "driveFileId": "1veOPaADL4mdbjwhraGjFB8NlhjMH2mq5",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveExactMetadataVerified": true,
+      "manifest": "generated-assets/manifests/story-b04-the-old-woman-and-her-pig-03-not-one-would-help.json",
+      "revision": 1,
+      "alt": "A little dog looks at a fallen stick beside the fence, with an ox and brook beyond.",
+      "visualReview": "pass",
+      "reviewEvidence": "Stick: wider view of same style/character identities and fence, dog investigating fallen stick, black-left-ear pink pig and pail, dark horned ox, brook and distant stone hearth. All creatures safely on dry ground. No threatening actions or actual fire handling.",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/03-not-one-would-help.webp",
+        "bytes": 605228,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "a3ddeecc9098f0a2b08f7f5089bea20344435e34059f3797d8fdc189d6eea19e",
+        "gitBlobSha": "4c825544ee75fab7c070f35f69d6b920153d0f06"
+      }
+    },
+    {
+      "scene": "04-cat-on-the-gatepost",
+      "sourceName": "sh2-b04-old-woman-04-gatepost-v01.png",
+      "sourcePath": "art/sh2-b04-old-woman-04-gatepost-v01.png",
+      "sourceBytes": 3580942,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "d389adb0d6b9fbb82febb77b15000a3ab591d9c239b9ac64d123a09c8291024a",
+      "sourceMd5": "4bc76620c717629483306deb621ad763",
+      "driveFileId": "1u2cvwLSqTURCSfyFa423S2coqwYiCFL5",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveExactMetadataVerified": true,
+      "manifest": "generated-assets/manifests/story-b04-the-old-woman-and-her-pig-04-cat-on-the-gatepost.json",
+      "revision": 1,
+      "alt": "A ginger-and-cream cat perches on a gatepost while the little old woman looks up hopefully.",
+      "visualReview": "pass",
+      "reviewEvidence": "Gatepost: exact wardrobe/face, pig one black left ear and curled tail, ginger-cream cat one tail on post, loose rope on rail not animal, tiny rat at post foot; safe interactions. Steps visible from closer angle. Same field/stone cottage and pail full of berries.",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/04-cat-on-the-gatepost.webp",
+        "bytes": 573746,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "05af8af500fd7fc79960b5f62c2539f46782cd67fdd6fa4c86038f632f17d2c5",
+        "gitBlobSha": "21d58b3c2c3671b3082ef6d4bc39fca9876e4181"
+      }
+    },
+    {
+      "scene": "05-a-pail-of-water",
+      "sourceName": "sh2-b04-old-woman-05-haymakers-v01.png",
+      "sourcePath": "art/sh2-b04-old-woman-05-haymakers-v01.png",
+      "sourceBytes": 3882677,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "ddf5091faf3bcbf4461a937a4912d0ea2f6370f30d26284ce1938549cb7627fe",
+      "sourceMd5": "643207f7003dd577f261709fdc90fa6a",
+      "driveFileId": "1dKr4fbcshyRIUUADJLDL5E6h2OoMNo-w",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveExactMetadataVerified": true,
+      "manifest": "generated-assets/manifests/story-b04-the-old-woman-and-her-pig-05-a-pail-of-water.json",
+      "revision": 1,
+      "alt": "The haymakers offer the woman a little bundle of hay after she brings them water.",
+      "visualReview": "pass",
+      "reviewEvidence": "Haymakers: exact grandmother, water in silver pail, berries on clean cream cloth, two adults offering hay, red chestnut cow grazing in meadow, distinct from dark ox. Natural hands and anatomy; no pig in this story moment.",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/05-a-pail-of-water.webp",
+        "bytes": 638946,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "d437ba7e8f781e6ac8e28a6e73b452d4909e2670393338d6bdbd8980ba22b866",
+        "gitBlobSha": "b71542b2ae72f6f508cd747db70a764670905d5d"
+      }
+    },
+    {
+      "scene": "06-the-helpful-chain",
+      "sourceName": "sh2-b04-old-woman-06-step-v01.png",
+      "sourcePath": "art/sh2-b04-old-woman-06-step-v01.png",
+      "sourceBytes": 3467605,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "2f382cc3053126e2e1cce8090799e496e0bf5b73a80a09b2b4d9ecd211bc6a56",
+      "sourceMd5": "be70518fa03a8a224695f845bc96682f",
+      "driveFileId": "1CPm7rpKsQv7gMoO__0s9G1vtQ9uWrOmK",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveExactMetadataVerified": true,
+      "manifest": "generated-assets/manifests/story-b04-the-old-woman-and-her-pig-06-the-helpful-chain.json",
+      "revision": 1,
+      "alt": "Piggy follows the friendly little dog over the broad low wooden step.",
+      "visualReview": "pass",
+      "reviewEvidence": "First voluntary step: same grandmother/pail now full of blackberries, collie blue collar on far side. Pig in correct three-quarter view black left ear visible and pink right ear, one curled tail, two forelegs on low step and two hind hooves on dry path. Physical stile and landscape coherent; no rope or coercion. Modern-only.",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/06-the-helpful-chain.webp",
+        "bytes": 541112,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "eada2a2258ea36c5d41782ee4f52194b339e93ee541d6ce5790c2cef8c0028e3",
+        "gitBlobSha": "bcfcb3b8e52ef83acfbfb7dddc05427d67113043"
+      }
+    },
+    {
+      "scene": "07-home-before-midday",
+      "sourceName": "sh2-b04-old-woman-07-home-v02.png",
+      "sourcePath": "art/sh2-b04-old-woman-07-home-v02.png",
+      "sourceBytes": 3626492,
+      "sourceDimensions": [
+        1536,
+        1024
+      ],
+      "sourceSha256": "f58536bb9f25b610a784284dee7ed727540b85df9a25daf71ffbd97d181f9fd8",
+      "sourceMd5": "814bf36bf1ef390d5f1f19da414dde82",
+      "driveFileId": "1BpuR9W-G13HM-w4nzhLBp5vhc57ffdhd",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveExactMetadataVerified": true,
+      "manifest": "generated-assets/manifests/story-b04-the-old-woman-and-her-pig-07-home-before-midday.json",
+      "revision": 2,
+      "alt": "The woman enjoys blackberries beside her cottage, with the happy pig in the garden.",
+      "visualReview": "pass",
+      "reviewEvidence": "Home: rejected v01 repeated market awning and sale baskets (not staged). Corrected v02 retains EXACT face, grey bun and removed bonnet set aside; matching dress, pail, pig with black left ear, one curled tail, four natural hooves; distinct home cottage garden, vegetables and low picket fence, no market stall.",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/07-home-before-midday.webp",
+        "bytes": 572288,
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "sha256": "9f9393527ba3a9292a233d9595c4d960ab7bdefa139b4ff0e65894316e882d86",
+        "gitBlobSha": "8ebd137201de33e1443d7ce0441613c127b8afe5"
+      }
+    }
+  ]
+}
