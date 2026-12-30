@@ -1,0 +1,86 @@
+{
+  "titleId": "the-phoenix-and-the-carpet",
+  "state": "4_of_24_staged_verified_WIF_pending",
+  "assets": [
+    {
+      "scene": "01-egg-discovery",
+      "sourceName": "sh2-b03-phoenix-01-egg-discovery-v01.png",
+      "gitBlobSha": "cbdc2b51b3971981c19f94773a1fcc25fa7ad243",
+      "bytes": 3006395,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Four exact sibling clothing and relative ages; Cyril reaches toward glowing glass egg, new patterned navy carpet, nursery cream walls and fireplace, no fireworks or contact with fire.",
+      "stagingVerified": true,
+      "sha256": "2f3b0bba6dc18483116b8e9df91f9737934f5f623f956dcc47aa1f1c3bd8312d",
+      "driveFileId": "1afgpdcBIemaOTzSWXCjCixQU9zqUI-C6",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "30911e67f336d4a85cfbca633ffde30d",
+      "localSourcePath": "/tmp/ev-b03-phoenix/art/sh2-b03-phoenix-01-egg-discovery-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-01-egg-discovery.webp"
+    },
+    {
+      "scene": "02-phoenix-hatches",
+      "sourceName": "sh2-b03-phoenix-02-phoenix-hatches-v01.png",
+      "gitBlobSha": "a59baa540fc966175e08367500bdb8c85bb62980",
+      "bytes": 3055217,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual scene checked: same four children and room/carpet; no egg, glowing crested golden phoenix rises from hearth, all four hands away from heat; wings outspread larger than resting bird; no duplicated characters, natural pose.",
+      "stagingVerified": true,
+      "sha256": "22ed27699fc350295e4aff38b339ae0728113ca8a83cadb2b2ee59a6b741a10f",
+      "driveFileId": "1MyO-2YoTCo6ym7_PD5BUyW1irAqb5AsY",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "862cdb9d2861f53bb05d77eba2768b11",
+      "localSourcePath": "/tmp/ev-b03-phoenix/art/sh2-b03-phoenix-02-phoenix-hatches-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-02-phoenix-hatches.webp"
+    },
+    {
+      "scene": "03-flight-to-france",
+      "sourceName": "sh2-b03-phoenix-03-flight-to-france-v01.png",
+      "gitBlobSha": "3cadad96997035a99d2068eec5a4a29713bff1ee",
+      "bytes": 3080584,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual flying carpet landscape: four correct siblings securely seated, original navy medallion carpet and golden bird with same crest; coast and French landscape; no Lamb. Natural poses and no duplicate people.",
+      "stagingVerified": true,
+      "sha256": "dc6d0facc249474de0ddfc47ff55ba95bdd30d034223d25c7a5e160ff3567196",
+      "driveFileId": "1gqCA2GxhsR86bN3I-TDXtHXLQCQFce-s",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "7eb12dd4e8fa6ffa59ee34ed172354a8",
+      "localSourcePath": "/tmp/ev-b03-phoenix/art/sh2-b03-phoenix-03-flight-to-france-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-03-flight-to-france.webp"
+    },
+    {
+      "scene": "04-tower-rescue",
+      "sourceName": "sh2-b03-phoenix-04-tower-rescue-v01.png",
+      "gitBlobSha": "5f66ff2f83355a14a40e740fcd515c128c6d5243",
+      "bytes": 3320240,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "revision": 1,
+      "review": "pass",
+      "reviewEvidence": "Actual roofless tower, all four siblings stable on carpet, Phoenix carrying basket of chestnuts, consistent clothing/carpet and bird. No climbing or falling.",
+      "stagingVerified": true,
+      "sha256": "608f775f83bcda92257e3e08d21592e7cb4ab470bbf04c081121ca62a16d50af",
+      "driveFileId": "1iOv8GV7uDH60P9kpIeqLY9-FfQIQGDWN",
+      "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "driveMd5": "d8a73300fa442cea05b22c740eeee2c5",
+      "localSourcePath": "/tmp/ev-b03-phoenix/art/sh2-b03-phoenix-04-tower-rescue-v01.png",
+      "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-04-tower-rescue.webp"
+    }
+  ]
+}
