@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1j6BR0-SHLJLd9DGO9Ie_gEkjyiADuLnn"
+  },
+  "expectedSourceName": "sh2-b03-the-little-mermaid-05-rescue-shore-v01.png",
+  "destination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-05-rescue-shore.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

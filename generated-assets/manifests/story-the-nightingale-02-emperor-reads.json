@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1-nSrkn8fmUfJUk3t3FoLO9b_9fQbESbF"
+  },
+  "expectedSourceName": "sh2-b03-the-nightingale-02-emperor-reads-v01.png",
+  "destination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-02-emperor-reads.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1C_mBHmx-_n7iRVVuwbujGLRR1Ids0XZe"
+  },
+  "expectedSourceName": "sh2-b03-the-little-mermaid-09-sisters-visit-v01.png",
+  "destination": "public/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-09-sisters-visit.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
