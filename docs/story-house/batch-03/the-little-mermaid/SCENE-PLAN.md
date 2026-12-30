@@ -33,7 +33,7 @@ Original rich painterly watercolour/gouache, soft textured light, expressive and
 - Landscape 3:2, house painterly storybook aesthetic, no text/lettering, no modern commercial adaptation; preserve the exact accepted anchor image appearance. Inspect actual generated scene before staging. Verify centre-safe presentation of scene 01 as reused cover.
 
 ### 05-rescue-shore
-- Modern: the-shore / rescue-shore; Classic only compatible passage: page-12 / original-p036 (source block 36).
+- Modern: the-shore / rescue-shore; Classic only compatible passage: page-13 / original-p037 (source block 37).
 - Alt: From behind a rock the mermaid watches a young woman find the prince on the shore.
 - Prompt: Same mermaid with dark hair and teal top hiding safely behind rock, tail below water, prince resting on sand in navy and cream, young woman with black hair in pale blue long dress calls for help, white temple buildings, snow mountains, golden dawn. One prince, one rescuer, no medical depiction.
 - Landscape 3:2, house painterly storybook aesthetic, no text/lettering, no modern commercial adaptation; preserve the exact accepted anchor image appearance. Inspect actual generated scene before staging. Verify centre-safe presentation of scene 01 as reused cover.
@@ -45,7 +45,7 @@ Original rich painterly watercolour/gouache, soft textured light, expressive and
 - Landscape 3:2, house painterly storybook aesthetic, no text/lettering, no modern commercial adaptation; preserve the exact accepted anchor image appearance. Inspect actual generated scene before staging. Verify centre-safe presentation of scene 01 as reused cover.
 
 ### 07-bargain
-- Modern: the-witchs-bargain / bargain; Classic only compatible passage: page-20 / original-p060 (source block 60).
+- Modern: the-witchs-bargain / bargain; Classic only compatible passage: page-22 / original-p068 (source block 68).
 - Alt: The sea witch offers a glowing draught in her strange underwater home.
 - Prompt: Same teen mermaid dark hair, teal top and blue tail, witch as older woman with grey green hair, moss and plum modest robes, translucent dark green eel-like tail, kindly stern expression, seaweed forest and old shell dwelling, glowing magical bottle on table; no knives, blood, bones, nudity, scary faces.
 - Landscape 3:2, house painterly storybook aesthetic, no text/lettering, no modern commercial adaptation; preserve the exact accepted anchor image appearance. Inspect actual generated scene before staging. Verify centre-safe presentation of scene 01 as reused cover.
@@ -63,7 +63,7 @@ Original rich painterly watercolour/gouache, soft textured light, expressive and
 - Landscape 3:2, house painterly storybook aesthetic, no text/lettering, no modern commercial adaptation; preserve the exact accepted anchor image appearance. Inspect actual generated scene before staging. Verify centre-safe presentation of scene 01 as reused cover.
 
 ### 10-wedding-ship
-- Modern: the-princes-choice / wedding-ship; Classic only compatible passage: page-29 / original-p090 (source block 90).
+- Modern: the-princes-choice / wedding-ship; Classic only compatible passage: page-30 / original-p093 (source block 93).
 - Alt: Lanterns glow across the wedding ship as the prince and princess celebrate.
 - Prompt: Same prince now older in navy formal coat; same young woman from 05 older, dark hair, pale blue dress with cream lace and pearl hair braid, no veil obscuring identity, mermaid in teal long dress and dark loose hair watching at dignified distance, quiet sadness and kindness, flags, lanterns and stars.
 - Landscape 3:2, house painterly storybook aesthetic, no text/lettering, no modern commercial adaptation; preserve the exact accepted anchor image appearance. Inspect actual generated scene before staging. Verify centre-safe presentation of scene 01 as reused cover.

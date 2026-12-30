@@ -9,7 +9,7 @@ Rich painterly storybook, soft gouache/watercolour, tactile paper, golden lamps 
 ## Scenes and exact anchors
 
 ### 01-forest-song
-- Modern: the-palace-and-the-forest / forest-song; Classic only compatible passage: page-01 / original-p002 (source block 2).
+- Modern: the-palace-and-the-forest / forest-song; Classic only compatible passage: page-03 / original-p016 (source block 16).
 - Alt: A small grey-brown nightingale sings in a forest as the kitchen girl listens.
 - Prompt: Anchor and modern cover: central girl and bird, food basket, willow near forest and blue sea; distant gardens with tiny silver bells; golden sunset, warm natural greens.
 - Landscape 3:2, house painterly storybook aesthetic, no text/lettering, no modern commercial adaptation; preserve the exact accepted anchor image appearance. Inspect actual generated scene before staging. Verify centre-safe presentation of scene 01 as reused cover.
