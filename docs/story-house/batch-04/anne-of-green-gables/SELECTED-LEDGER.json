@@ -1,0 +1,34 @@
+{
+  "title": "anne-of-green-gables",
+  "state": "partial",
+  "planned": 28,
+  "staged": 2,
+  "selected": [
+    {
+      "id": "01-station",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-01-station.png",
+      "driveId": "1kxegxmxt2DSlhAGrXuMu2kJrtn0jvWom",
+      "sourceSha256": "d0d54958a530f19a9f8fb79daca0a25fe6af0450550d70c16321ad727790bd8d",
+      "sourceBytes": 3368147,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: visually inspected actual original. Freckled eleven-year-old Anne copper double braids, mustard orphan dress, boots, straw hat, one patterned bag, long grey-haired bearded Matthew, wood railway platform at golden dusk. Natural figures, no text, exact anchor.",
+      "alt": "Anne, carrying her worn carpetbag, meets the shy bearded Matthew at a little rural railway station."
+    },
+    {
+      "id": "02-green-gables",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-02-green-gables.png",
+      "driveId": "1klQJw3oPqMmtZIgUp_fIyNLU4sxa9pGV",
+      "sourceSha256": "212da05f8acc4acf5a4714ba85f8359232b7e81206c9590cf497934dd2736ea2",
+      "sourceBytes": 3302804,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: established same Anne double braids, orphan dress, carpetbag and Matthew beard/grey hair as scene 01, surprised older grey-bunned Marilla in slate dress and cream apron, white clapboard green trim, all three distinct, no text.",
+      "alt": "Anne and Matthew stand at the farmhouse doorway while an astonished Marilla looks at them."
+    }
+  ]
+}
