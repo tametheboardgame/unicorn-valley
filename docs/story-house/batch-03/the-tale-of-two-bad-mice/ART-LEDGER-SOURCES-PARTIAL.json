@@ -1,7 +1,7 @@
 {
   "titleId": "the-tale-of-two-bad-mice",
   "coverScene": "01-doorstep",
-  "status": "all_selected_art_source_exact_verified_pending_WIF",
+  "status": "superseded_by_final_ART_LEDGER_exact_wif_verified",
   "assets": [
     {
       "sourceName": "sh2-b03-mice-01-doorstep-v02.png",
@@ -315,5 +315,6 @@
       "destination": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-08-sweeping.webp",
       "manifestPath": "generated-assets/manifests/story-the-tale-of-two-bad-mice-08-sweeping.json"
     }
-  ]
+  ],
+  "finalLedger": "ART-LEDGER.json"
 }

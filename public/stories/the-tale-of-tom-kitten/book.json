@@ -5,8 +5,8 @@
   "description": "Three kittens dress up for tea, tumble about the garden and lose their clothes to a trio of curious ducks.",
   "catalogueBlurb": "Three mischievous kittens, three curious ducks and some runaway buttons.",
   "cover": {
-    "path": "illustrations/full-classic/potter-frontispiece.webp",
-    "alt": "Mrs Tabitha Twitchit in a pink dress follows her kittens along a flower-bordered garden path."
+    "path": "illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+    "alt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers."
   },
   "coverSets": [
     {
@@ -21,6 +21,19 @@
         "source": "Original 1907 illustrations by Beatrix Potter in The Tale of Tom Kitten",
         "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
         "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+        "alt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Original scene-specific artwork, exact Drive source and WIF WebP verified; candidate continuity and placement reviewed; batch release qualification separate."
       }
     }
   ],
@@ -85,20 +98,130 @@
           "notes": "New child-friendly wording and gentle adaptations; complete named historic text separately available."
         },
         "illustrations": {
-          "status": "public-domain",
-          "source": "Original 1907 illustrations by Beatrix Potter in The Tale of Tom Kitten",
-          "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
-          "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+          "status": "original",
+          "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Original scene-specific artwork, exact Drive source and WIF WebP verified; candidate continuity and placement reviewed; batch release qualification separate."
         },
         "edition": {
           "status": "original",
           "source": "Everhorn Story House modern edition"
         },
         "originalPublicationYear": 1907,
-        "curatorNotes": "Independent modern child-friendly text. Generated artwork pending; draft remains hidden."
+        "curatorNotes": "Original modern child-friendly retelling with independently selectable Modern and Classic Illustrations; full named historic text separately available."
       },
-      "defaultIllustrationSetId": "classic",
+      "defaultIllustrationSetId": "modern",
       "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Original scene-specific artwork, exact Drive source and WIF WebP verified; candidate continuity and placement reviewed; batch release qualification separate."
+          },
+          "chapters": [
+            {
+              "chapterId": "getting-ready-for-tea",
+              "illustrations": [
+                {
+                  "id": "generated-01-kittens",
+                  "blockId": "three-little-kittens",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+                  "alt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-tea-clothes",
+                  "blockId": "smart-new-clothes",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-02-tea-clothes.webp",
+                  "alt": "Mrs Tabitha Twitchit has dressed the three kittens for tea and adjusts Tom’s tight blue suit.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "up-the-garden-wall",
+              "illustrations": [
+                {
+                  "id": "generated-03-spills",
+                  "blockId": "green-smears",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-03-spills.webp",
+                  "alt": "Moppet and Mittens look at green smears on their white pinafores after tumbling, while Tom stands nearby in his blue suit and straw hat.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-wall",
+                  "blockId": "buttons-everywhere",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-04-wall.webp",
+                  "alt": "Tom climbs to the garden wall as his sisters try to fix his loosening blue clothes.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "pit-pat-paddle-pat",
+              "illustrations": [
+                {
+                  "id": "generated-05-ducks",
+                  "blockId": "three-puddle-ducks",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-05-ducks.webp",
+                  "alt": "Three white Puddle-Ducks look up towards the unseen kittens on the garden wall; Jemima wears the straw hat and Rebeccah the white tucker.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-drake",
+                  "blockId": "a-very-smart-drake",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-06-drake.webp",
+                  "alt": "Mr Drake Puddle-Duck waddles off in Tom’s ill-fitting blue jacket and trousers, with the two other ducks.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "tea-and-a-swim",
+              "illustrations": [
+                {
+                  "id": "generated-07-upstairs",
+                  "blockId": "mischief-upstairs",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-07-upstairs.webp",
+                  "alt": "The three kittens romp around a red-curtained bed upstairs while Mother’s tea party is downstairs.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-pond",
+                  "blockId": "clothes-in-the-pond",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-08-pond.webp",
+                  "alt": "The three white Puddle-Ducks search a pond as the borrowed hat and clothes float away.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "classic",
           "label": "Classic Illustrations",
@@ -779,6 +902,132 @@
                   "height": 470,
                   "placement": "full-width",
                   "caption": "Illustration by Beatrix Potter, 1907."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Original scene-specific artwork, exact Drive source and WIF WebP verified; candidate continuity and placement reviewed; batch release qualification separate."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-kittens",
+                  "blockId": "p09-b02",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+                  "alt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-02-tea-clothes",
+                  "blockId": "p21-b01",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-02-tea-clothes.webp",
+                  "alt": "Mrs Tabitha Twitchit has dressed the three kittens for tea and adjusts Tom’s tight blue suit.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-03-spills",
+                  "blockId": "p25-b02",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-03-spills.webp",
+                  "alt": "Moppet and Mittens look at green smears on their white pinafores after tumbling, while Tom stands nearby in his blue suit and straw hat.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-04-wall",
+                  "blockId": "p30-b02",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-04-wall.webp",
+                  "alt": "Tom climbs to the garden wall as his sisters try to fix his loosening blue clothes.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-05-ducks",
+                  "blockId": "p37-b01",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-05-ducks.webp",
+                  "alt": "Three white Puddle-Ducks look up towards the unseen kittens on the garden wall; Jemima wears the straw hat and Rebeccah the white tucker.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-06-drake",
+                  "blockId": "p45-b01",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-06-drake.webp",
+                  "alt": "Mr Drake Puddle-Duck waddles off in Tom’s ill-fitting blue jacket and trousers, with the two other ducks.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-07-upstairs",
+                  "blockId": "p53-b02",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-07-upstairs.webp",
+                  "alt": "The three kittens romp around a red-curtained bed upstairs while Mother’s tea party is downstairs.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-08-pond",
+                  "blockId": "p56-b02",
+                  "path": "illustrations/generated/the-tale-of-tom-kitten-08-pond.webp",
+                  "alt": "The three white Puddle-Ducks search a pond as the borrowed hat and clothes float away.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
                 }
               ]
             }

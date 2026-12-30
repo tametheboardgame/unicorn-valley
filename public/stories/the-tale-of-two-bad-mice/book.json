@@ -5,8 +5,8 @@
   "description": "Tom Thumb and Hunca Munca discover a tiny dolls’ house and learn how to make amends after a delicious-looking toy feast goes wrong.",
   "catalogueBlurb": "Two tiny mice, one toy feast and a very big mess!",
   "cover": {
-    "path": "illustrations/full-classic/potter-frontispiece.webp",
-    "alt": "Tom Thumb raises a pair of little fire tongs while Hunca Munca examines a toy pudding."
+    "path": "illustrations/generated/the-tale-of-two-bad-mice-01-doorstep.webp",
+    "alt": "The two little house mice, Tom Thumb and Hunca Munca, creep across the hearthrug towards the dollhouse’s white front door."
   },
   "coverSets": [
     {
@@ -21,6 +21,19 @@
         "source": "Original 1904 illustrations by Beatrix Potter in The Tale of Two Bad Mice",
         "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
         "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-tale-of-two-bad-mice-01-doorstep.webp",
+        "alt": "The two little house mice, Tom Thumb and Hunca Munca, creep across the hearthrug towards the dollhouse’s white front door."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Original scene-specific artwork, exact Drive source and WIF WebP verified; candidate continuity and placement reviewed; batch release qualification separate."
       }
     }
   ],
@@ -85,20 +98,130 @@
           "notes": "New child-friendly wording and gentle adaptations; complete named historic text separately available."
         },
         "illustrations": {
-          "status": "public-domain",
-          "source": "Original 1904 illustrations by Beatrix Potter in The Tale of Two Bad Mice",
-          "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
-          "notes": "Artwork visually matched to the named historical print scan; all 26 original story plates and frontispiece separately attributed. Rights UK/US only."
+          "status": "original",
+          "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Original scene-specific artwork, exact Drive source and WIF WebP verified; candidate continuity and placement reviewed; batch release qualification separate."
         },
         "edition": {
           "status": "original",
           "source": "Everhorn Story House modern edition"
         },
         "originalPublicationYear": 1904,
-        "curatorNotes": "Independent modern child-friendly text. Generated artwork pending; draft remains hidden."
+        "curatorNotes": "Original modern child-friendly retelling with independently selectable Modern and Classic Illustrations; full named historic text separately available."
       },
-      "defaultIllustrationSetId": "classic",
+      "defaultIllustrationSetId": "modern",
       "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Original scene-specific artwork, exact Drive source and WIF WebP verified; candidate continuity and placement reviewed; batch release qualification separate."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-tiny-house",
+              "illustrations": [
+                {
+                  "id": "generated-01-doorstep",
+                  "blockId": "the-red-dollhouse",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-01-doorstep.webp",
+                  "alt": "The two little house mice, Tom Thumb and Hunca Munca, creep across the hearthrug towards the dollhouse’s white front door.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-feast",
+                  "blockId": "the-lovely-dinner",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-02-feast.webp",
+                  "alt": "The two mice sit at a little dining table with the splendid toy ham, fruit, lobsters, fish and pudding.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-very-curious-dinner",
+              "illustrations": [
+                {
+                  "id": "generated-03-plaster",
+                  "blockId": "the-plaster-ham",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-03-plaster.webp",
+                  "alt": "Tom Thumb holds a tiny fireplace shovel beside the cracked plaster ham while Hunca Munca looks on.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-paper-fire",
+                  "blockId": "the-paper-fire",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-04-paper-fire.webp",
+                  "alt": "Tom and Hunca Munca look at the toy fish, crinkled red paper in the miniature stove, and spilled coloured beads.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-great-big-mess",
+              "illustrations": [
+                {
+                  "id": "generated-05-bolster",
+                  "blockId": "the-feather-bolster",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-05-bolster.webp",
+                  "alt": "Tom Thumb and Hunca Munca tug a big striped feather bolster across the hearthrug.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-dolls-return",
+                  "blockId": "the-dolls-come-home",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-06-dolls-return.webp",
+                  "alt": "The two dolls return to find their room in a terrible jumble.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "making-things-right",
+              "illustrations": [
+                {
+                  "id": "generated-07-christmas-coin",
+                  "blockId": "the-christmas-coin",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-07-christmas-coin.webp",
+                  "alt": "The two mice place a crooked sixpence into a doll’s stocking by a tiny bed.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-sweeping",
+                  "blockId": "a-little-broom",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-08-sweeping.webp",
+                  "alt": "Hunca Munca in a little pale floral dress sweeps the dollhouse doorstep with a tiny broom and dustpan.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
         {
           "id": "classic",
           "label": "Classic Illustrations",
@@ -762,13 +885,139 @@
                 },
                 {
                   "id": "potter-original-84",
-                  "blockId": "p85-b02",
+                  "blockId": "p85-b01",
                   "path": "illustrations/full-classic/potter-84.webp",
                   "alt": "Hunca Munca, wearing a pale floral dress, carries a tiny broom and dustpan in the doorway.",
                   "width": 414,
                   "height": 492,
                   "placement": "full-width",
                   "caption": "Illustration by Beatrix Potter, 1904."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Original scene-specific artwork, exact Drive source and WIF WebP verified; candidate continuity and placement reviewed; batch release qualification separate."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-01-doorstep",
+                  "blockId": "p22-b01",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-01-doorstep.webp",
+                  "alt": "The two little house mice, Tom Thumb and Hunca Munca, creep across the hearthrug towards the dollhouse’s white front door.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-02-feast",
+                  "blockId": "p27-b02",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-02-feast.webp",
+                  "alt": "The two mice sit at a little dining table with the splendid toy ham, fruit, lobsters, fish and pudding.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-03-plaster",
+                  "blockId": "p39-b03",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-03-plaster.webp",
+                  "alt": "Tom Thumb holds a tiny fireplace shovel beside the cracked plaster ham while Hunca Munca looks on.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-04-paper-fire",
+                  "blockId": "p46-b01",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-04-paper-fire.webp",
+                  "alt": "Tom and Hunca Munca look at the toy fish, crinkled red paper in the miniature stove, and spilled coloured beads.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-05-bolster",
+                  "blockId": "p52-b01",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-05-bolster.webp",
+                  "alt": "Tom Thumb and Hunca Munca tug a big striped feather bolster across the hearthrug.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-06-dolls-return",
+                  "blockId": "p64-b02",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-06-dolls-return.webp",
+                  "alt": "The two dolls return to find their room in a terrible jumble.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-07-christmas-coin",
+                  "blockId": "p80-b02",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-07-christmas-coin.webp",
+                  "alt": "The two mice place a crooked sixpence into a doll’s stocking by a tiny bed.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-sweeping",
+                  "blockId": "p85-b01",
+                  "path": "illustrations/generated/the-tale-of-two-bad-mice-08-sweeping.webp",
+                  "alt": "Hunca Munca in a little pale floral dress sweeps the dollhouse doorstep with a tiny broom and dustpan.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
                 }
               ]
             }

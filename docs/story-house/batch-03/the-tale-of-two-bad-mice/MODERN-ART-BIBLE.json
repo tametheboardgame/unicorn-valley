@@ -18,8 +18,10 @@
       },
       "alt": "The two little house mice, Tom Thumb and Hunca Munca, creep across the hearthrug towards the dollhouse’s white front door.",
       "prompt": "Wide centre-safe cover, show two tiny natural-furred mice crossing patterned hearthrug towards the spectacular red brick dolls' house, white sash windows and muslin curtains, mouse-sized white door ajar. No dolls visible; the toy pram left nursery.",
-      "status": "source_staged_and_verified_pending_wif",
-      "revision": 2
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "Corrected v02 from actual v01, removes empty pram while preserving grey-brown Tom and honey Hunca, original dollhouse colours, anatomy and nursery patterned rug. Two mice, no dolls/pram, cover-safe.",
+      "actualGitWebpBlobSha": "7e7bc8d9c4ecf55c1b76444aa8e157c22d798043"
     },
     {
       "id": "generated-02-feast",
@@ -35,8 +37,10 @@
       },
       "alt": "The two mice sit at a little dining table with the splendid toy ham, fruit, lobsters, fish and pudding.",
       "prompt": "Interior miniature dining room, chairs and small scale white tablecloth. Two mice sit with fork and little shiny red and yellow ham, two red lobsters, a fish on plate, pudding fruit. Both happy and looking at feast, everything intact.",
-      "status": "source_staged_and_verified_pending_wif",
-      "revision": 2
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 both matching mice, correctly empty dollhouse dining room, intact painted toy ham, two lobsters, fish, pudding, pears oranges, yellow chairs and tiny cutlery; no dolls or exterior.",
+      "actualGitWebpBlobSha": "8304bebd464b002d98eabb01212fd7fe7ff47e43"
     },
     {
       "id": "generated-03-plaster",
@@ -52,8 +56,10 @@
       },
       "alt": "Tom Thumb holds a tiny fireplace shovel beside the cracked plaster ham while Hunca Munca looks on.",
       "prompt": "Same dining room, shattered brightly painted ham exposing chalk-white plaster on floor; Tom holds harmless toy shovel lowered, Hunca concerned, gentle disappointment not violence; white tablecloth, two yellow chairs, bent toy knife.",
-      "status": "source_staged_and_verified_pending_wif",
-      "revision": 2
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 two matching unclothed mice, same wallpaper and yellow chairs, exact broken toy ham with exposed chalk plaster and harmless toy shovel. No exterior or vase.",
+      "actualGitWebpBlobSha": "ec2f0fc5b80eca5368df5a7439530a18c59e3421"
     },
     {
       "id": "generated-04-paper-fire",
@@ -69,8 +75,10 @@
       },
       "alt": "Tom and Hunca Munca look at the toy fish, crinkled red paper in the miniature stove, and spilled coloured beads.",
       "prompt": "Two mice in miniature kitchen with painted crinkled red-paper fire and tiny fish glued to plate (exactly toy fireplace, visibly fake flame, no real fire). Nearby jars with colourful beads; mischievous curiosity. No food being cooked.",
-      "status": "source_staged_and_verified_pending_wif",
-      "revision": 2
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 both mice natural fur, exactly one glued toy fish, red crinkled paper toy stove fire, beads spilling from jar, no dress early or external house.",
+      "actualGitWebpBlobSha": "1baa6061d83a36d1ff0c51738a48d48c34e7e285"
     },
     {
       "id": "generated-05-bolster",
@@ -86,8 +94,10 @@
       },
       "alt": "Tom Thumb and Hunca Munca tug a big striped feather bolster across the hearthrug.",
       "prompt": "Both mice drag a long blue-grey striped pillow bolster over the same nursery patterned rug, oversized relative to mice; few down feathers escaping, red dolls' house behind, hole under skirting in distance. No clothes on mice.",
-      "status": "source_staged_and_verified_pending_wif",
-      "revision": 1
+      "status": "source_and_wif_verified",
+      "revision": 1,
+      "reviewEvidence": "Both matching natural-furred mice drag striped pillow on same rug; red house and mouse-hole match, single tails.",
+      "actualGitWebpBlobSha": "67c34be76f49de6c6d49649eb021f30d23cceb63"
     },
     {
       "id": "generated-06-dolls-return",
@@ -103,8 +113,10 @@
       },
       "alt": "The two dolls return to find their room in a terrible jumble.",
       "prompt": "Miniature scene dolls porcelain faces, Lucinda seated in blue Victorian dress with pale cream ribbons, Jane slim tall in pale pink patterned dress, broken plaster food and tipped stove, feathers and toy furniture; no mice in room (hidden). Stiff doll poses, mild surprise, not horror.",
-      "status": "source_staged_and_verified_pending_wif",
-      "revision": 2
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 exactly two correctly dressed porcelain dolls inside same miniature cottage, blue Lucinda seated upon tipped toy stove and Jane in pink; scattered painted plaster, no visible mice or cleaning; correct plot ordering.",
+      "actualGitWebpBlobSha": "0085454727fc23585b80d9123aa3cf85873f5c6f"
     },
     {
       "id": "generated-07-christmas-coin",
@@ -120,8 +132,10 @@
       },
       "alt": "The two mice place a crooked sixpence into a doll’s stocking by a tiny bed.",
       "prompt": "Soft winter evening light, nursery dollhouse bedroom, dolls asleep under a cover, two mice one has a small crooked silver coin and other holds open a tiny knitted stocking, wholesome secret compensation; no Santa or humans.",
-      "status": "source_staged_and_verified_pending_wif",
-      "revision": 2
+      "status": "source_and_wif_verified",
+      "revision": 2,
+      "reviewEvidence": "v02 correct intimate dollhouse bedroom interior, matching two dolls resting under floral quilt, two mice put one silver coin in tiny stocking; no exterior mini house, coherent scale.",
+      "actualGitWebpBlobSha": "17cf00c6daac916db75a2d16a334c1198d964be1"
     },
     {
       "id": "generated-08-sweeping",
@@ -137,8 +151,10 @@
       },
       "alt": "Hunca Munca in a little pale floral dress sweeps the dollhouse doorstep with a tiny broom and dustpan.",
       "prompt": "Morning sun through windows; Hunca Munca wears salvaged pale pink floral doll dress and cream apron, gently holds single tiny broom and dustpan at threshold of dollhouse's miniature room, clean and tidy. Only one mouse. Quiet pleased face.",
-      "status": "source_staged_and_verified_pending_wif",
-      "revision": 1
+      "status": "source_and_wif_verified",
+      "revision": 1,
+      "reviewEvidence": "One honey Hunca with floral salvaged dress, one broom and dustpan; correct clean-up stage and matching red dollhouse.",
+      "actualGitWebpBlobSha": "553a57d0f093aeec9d30f90ba5dc92f1223ed804"
     }
   ]
 }
