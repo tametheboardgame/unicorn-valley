@@ -384,11 +384,14 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
   test('bedtime reader theme persists independently and keeps portrait controls and pages usable', async ({
     page,
   }) => {
-    test.setTimeout(90_000);
+    test.setTimeout(120_000);
     await openTitle(page);
     await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
     const overlay = page.locator('.story-reader-overlay');
     const toggle = page.getByRole('button', { name: 'Dark mode', exact: true });
+    const settings = page.getByRole('button', { name: 'Reading settings', exact: true });
+    const sizeControl = page.getByRole('button', { name: 'Make text larger' });
+    const scroller = page.locator('.story-reader-scroller');
     const shelf = page.getByRole('heading', { name: 'Story House Library', exact: true });
     const card = page.locator('.story-library-book[data-story-id="rapunzel"]');
     const paper = page.locator('.story-reader-paper');
@@ -421,6 +424,8 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
       { width: 360, height: 780 },
       { width: 390, height: 844 },
       { width: 412, height: 915 },
+      { width: 480, height: 920 },
+      { width: 481, height: 920 },
       { width: 800, height: 1280 },
       { width: 1280, height: 800 },
     ]) {
@@ -435,6 +440,7 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
             const bounds = toolbar.getBoundingClientRect();
             const issues: string[] = [];
             for (const button of toolbar.querySelectorAll('button')) {
+              if (!button.getClientRects().length) continue;
               const rect = button.getBoundingClientRect();
               if (
                 rect.left < bounds.left - 1 ||
@@ -461,7 +467,35 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
           viewport.width <= 700 || (viewport.width <= 1000 && viewport.height > viewport.width),
         );
       await expect.poll(geometry).toEqual([]);
+      if (viewport.width <= 480 && viewport.height > viewport.width) {
+        await expect(settings).toBeVisible();
+        await expect(toggle).toBeVisible();
+        await expect(settings).toHaveAttribute('aria-expanded', 'false');
+        await expect(sizeControl).toBeHidden();
+        const collapsedHeight = await scroller.evaluate((el) => el.clientHeight);
+        await settings.tap();
+        await expect(settings).toHaveAttribute('aria-expanded', 'true');
+        await expect(sizeControl).toBeVisible();
+        await expect.poll(geometry).toEqual([]);
+        expect(await scroller.evaluate((el) => el.clientHeight)).toBeLessThan(collapsedHeight - 35);
+        // Space must activate the focused disclosure natively, not hit the game below.
+        await settings.focus();
+        await page.keyboard.press('Space');
+        await expect(settings).toHaveAttribute('aria-expanded', 'false');
+        await expect(sizeControl).toBeHidden();
+        await expect(paper).toHaveAttribute('data-chapter-id', 'garden-bargain');
+        await expect.poll(() => scroller.evaluate((el) => el.clientHeight)).toBe(collapsedHeight);
+      } else {
+        await expect(settings).toBeHidden();
+        await expect(sizeControl).toBeVisible();
+      }
     }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(settings).toBeVisible();
+    await expect(settings).toHaveAttribute('aria-expanded', 'false');
+    const toolbarHeight = () =>
+      page.locator('.story-reader-toolbar').evaluate((el) => el.clientHeight);
+    const compactToolbarHeight = await toolbarHeight();
 
     // Deliberately hold a real page request to ensure the loading surface stays dark.
     let release!: () => void;
@@ -486,7 +520,18 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
     }
     await expect(paper).toHaveAttribute('data-chapter-id', 'tower-songs');
     await page.unroute(routePattern);
-    await page.getByRole('button', { name: 'Make text larger' }).tap();
+    await expect(settings).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(toolbarHeight).toBe(compactToolbarHeight);
+    // Expanding on a partly scrolled picture-book page preserves that page and
+    // the same content-relative scroll location.
+    const oldScroll = await scroller.evaluate((el) => {
+      el.scrollTo({ top: Math.min(120, el.scrollHeight - el.clientHeight), behavior: 'instant' });
+      return el.scrollTop;
+    });
+    await settings.tap();
+    await expect(settings).toHaveAttribute('aria-expanded', 'true');
+    await expect.poll(() => scroller.evaluate((el) => el.scrollTop)).toBe(oldScroll);
+    await sizeControl.tap();
     await page.getByRole('button', { name: 'Increase line spacing' }).tap();
     await expect(paper).toHaveAttribute('data-chapter-id', 'tower-songs');
     await toggle.focus();
@@ -499,15 +544,20 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
       .getByRole('button', { name: 'Historic + Modern', exact: true })
       .tap();
     await expect(paper).toHaveAttribute('data-story-illustration-set-id', 'historic-companion');
+    await expect(settings).toHaveAttribute('aria-expanded', 'true');
     await expect(paper).toHaveAttribute('data-chapter-id', 'tower-songs');
     await page
       .locator('.story-reader-text-switch')
       .getByRole('button', { name: 'Classic', exact: true })
       .tap();
     await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+    await expect(settings).toHaveAttribute('aria-expanded', 'true');
     await expect(overlay).toHaveAttribute('data-reader-theme', 'dark');
+    const expandedToolbarHeight = await toolbarHeight();
     await page.getByRole('button', { name: 'Next page' }).tap();
     await expect(paper).toHaveAttribute('data-chapter-id', 'page-02');
+    await expect(settings).toHaveAttribute('aria-expanded', 'true');
+    await expect.poll(toolbarHeight).toBe(expandedToolbarHeight);
 
     await page.getByRole('button', { name: 'Library' }).tap();
     await expect(shelf).toBeVisible();
@@ -738,10 +788,19 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
     await expect.poll(anchor).toBe('the-long-fall');
     await page.setViewportSize({ width: 390, height: 844 });
     await expect.poll(anchor).toBe('the-long-fall');
+    const readingSettings = page.getByRole('button', { name: 'Reading settings', exact: true });
+    await expect(readingSettings).toHaveAttribute('aria-expanded', 'false');
+    await readingSettings.tap();
+    await expect(readingSettings).toHaveAttribute('aria-expanded', 'true');
+    await expect.poll(anchor).toBe('the-long-fall');
+    await readingSettings.tap();
+    await expect(readingSettings).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(anchor).toBe('the-long-fall');
     const clipped = await page.locator('.story-reader-toolbar').evaluate((toolbar) => {
       const bounds = toolbar.getBoundingClientRect();
       return Array.from(toolbar.querySelectorAll('button'))
         .filter((button) => {
+          if (!button.getClientRects().length) return false;
           const rect = button.getBoundingClientRect();
           return (
             rect.left < bounds.left ||

@@ -1,5 +1,5 @@
 /* Reader-local appearance. The adventure canvas and its settings stay untouched. */
-.story-reader-overlay .story-reader-theme-toggle {
+.story-reader-overlay :is(.story-reader-theme-toggle, .story-reader-settings-toggle) {
   flex: 0 0 auto;
   min-height: 40px;
   padding: 6px 12px;
@@ -15,14 +15,67 @@
   touch-action: manipulation;
 }
 
-.story-reader-overlay .story-reader-theme-toggle:hover {
+.story-reader-overlay :is(.story-reader-theme-toggle, .story-reader-settings-toggle):hover {
   border-color: #7f9fb0;
   background: #e7f2f5;
 }
 
-.story-reader-overlay .story-reader-theme-toggle:focus-visible {
+.story-reader-overlay :is(.story-reader-theme-toggle, .story-reader-settings-toggle):focus-visible {
   outline: 3px solid #b27c20;
   outline-offset: 2px;
+}
+
+/* Desktop/tablet keep the original always-visible controls. On a narrow phone
+ * the entire settings panel is hidden from both layout and keyboard navigation
+ * until explicitly opened; the current choices and page stay intact. */
+.story-reader-overlay .story-reader-settings-panel {
+  display: contents;
+}
+
+.story-reader-overlay .story-reader-settings-toggle {
+  display: none;
+}
+
+@media (max-width: 480px) and (orientation: portrait) {
+  .story-reader-overlay .story-reader-settings-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+  }
+
+  .story-reader-overlay .story-reader-settings-toggle::after {
+    content: "▾";
+  }
+
+  .story-reader-overlay .story-reader-settings-toggle[aria-expanded="true"]::after {
+    content: "▴";
+  }
+
+  .story-reader-overlay .story-reader-settings-panel {
+    display: none;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+    padding-top: 5px;
+    border-top: 1px solid #d7cabc;
+  }
+
+  .story-reader-overlay
+    .story-reader-toolbar[data-settings-expanded="true"]
+    .story-reader-settings-panel {
+    display: flex;
+  }
+
+  .story-reader-overlay .story-reader-settings-toggle[aria-expanded="true"] {
+    border-color: #7f9fb0;
+    background: #e7f2f5;
+    color: #506f81;
+  }
 }
 
 /* Reader portrait layouts: no sideways clipping and comfortable touch controls in both themes. */
@@ -63,6 +116,7 @@
       .story-library-clear,
       .story-library-shelf-tab,
       .story-reader-theme-toggle,
+      .story-reader-settings-toggle,
       .story-reader-chapter-button
     ) {
     min-height: 44px;
@@ -295,6 +349,7 @@
     .story-library-clear,
     .story-library-shelf-tab,
     .story-reader-theme-toggle,
+    .story-reader-settings-toggle,
     .story-library-search input,
     .story-library-filter select
   ) {
@@ -314,7 +369,8 @@
     .story-library-control-toggle,
     .story-library-clear,
     .story-library-shelf-tab,
-    .story-reader-theme-toggle
+    .story-reader-theme-toggle,
+    .story-reader-settings-toggle
   ):not(:disabled):hover {
   border-color: var(--reader-night-accent);
   background: var(--reader-night-hover);
@@ -422,6 +478,29 @@
   background: var(--reader-night-shell);
   color: var(--reader-night-ink);
   box-shadow: 0 18px 48px rgb(0 0 0 / 35%);
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-settings-toggle {
+  border-color: #938673;
+  background: var(--reader-night-control);
+  color: var(--reader-night-ink);
+  box-shadow: none;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-settings-toggle:hover {
+  border-color: var(--reader-night-accent);
+  background: var(--reader-night-hover);
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  .story-reader-settings-toggle[aria-expanded="true"] {
+  border-color: var(--reader-night-accent);
+  background: #514334;
+  color: #ffe5b5;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-settings-panel {
+  border-color: #69616a;
 }
 
 /* Bedtime has no turn animation, and reduced-motion applies to the reader in both themes. */
