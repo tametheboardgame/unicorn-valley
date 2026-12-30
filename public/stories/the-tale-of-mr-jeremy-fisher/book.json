@@ -1,0 +1,1005 @@
+{
+  "schemaVersion": 2,
+  "id": "the-tale-of-mr-jeremy-fisher",
+  "title": "The Tale of Mr. Jeremy Fisher",
+  "description": "Jeremy Fisher goes fishing on a rainy day, has a frightful adventure with a huge trout, and discovers dinner is better with friends.",
+  "catalogueBlurb": "A rainy-day fishing trip brings a surprising splash and a lovely supper with friends.",
+  "cover": {
+    "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-01-pond-cottage.webp",
+    "alt": "Jeremy Fisher looks out from his damp cottage at the rain falling on the buttercup-lined pond."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/full-classic/potter-frontispiece.webp",
+        "alt": "Jeremy Fisher sits on a lily leaf holding his fishing rod, in the original frontispiece."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Original Beatrix Potter illustrations in The Tale of Mr. Jeremy Fisher, Frederick Warne & Co., 1906",
+        "sourceUrl": "https://www.loc.gov/item/06027353/",
+        "notes": "All 26 original story plates and frontispiece visually matched to the named 1906 LoC copyright-deposit scan (SHA-256 21b05e7e620173b0b3b510a2d38566b455c92860754a108078595e6815a8d59e); exact artwork files from PG15077 matched to print plates, original art only. UK and US public domain, Potter died 1943. Historical art independently selectable in both editions."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-01-pond-cottage.webp",
+        "alt": "Jeremy Fisher looks out from his damp cottage at the rain falling on the buttercup-lined pond."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected images reviewed for continuity and matching chapter anchors, exact approved Drive staging and WIF output verification documented in source receipts and final WIF-RECEIPT.json. No later commercial adaptations."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "frog", "pond", "friendship", "adventure", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": { "status": "draft" },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "readingMode": "flowing",
+      "author": "Beatrix Potter, retold by Quill",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Beatrix Potter’s 1906 public-domain tale",
+          "sourceUrl": "https://www.loc.gov/item/06027353/",
+          "notes": "New child-friendly retelling in 569 words, four chapters, preserving rainy pond, fishing mishaps, lost boots and torn coat, escape, and shared dinner."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected images reviewed for continuity and matching chapter anchors, exact approved Drive staging and WIF output verification documented in source receipts and final WIF-RECEIPT.json. No later commercial adaptations."
+        },
+        "edition": { "status": "original", "source": "Everhorn Story House modern edition" },
+        "originalPublicationYear": 1906,
+        "curatorNotes": "New illustrated child-friendly retelling. Complete historical text separately available."
+      },
+      "chapters": [
+        { "id": "a-rainy-day-plan", "title": "A Rainy-Day Plan", "path": "chapters/01.md" },
+        { "id": "lunch-on-the-pond", "title": "Lunch on the Pond", "path": "chapters/02.md" },
+        { "id": "a-very-big-splash", "title": "A Very Big Splash", "path": "chapters/03.md" },
+        { "id": "dinner-with-friends", "title": "Dinner with Friends", "path": "chapters/04.md" }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original Beatrix Potter illustrations in The Tale of Mr. Jeremy Fisher, Frederick Warne & Co., 1906",
+            "sourceUrl": "https://www.loc.gov/item/06027353/",
+            "notes": "All 26 original story plates and frontispiece visually matched to the named 1906 LoC copyright-deposit scan (SHA-256 21b05e7e620173b0b3b510a2d38566b455c92860754a108078595e6815a8d59e); exact artwork files from PG15077 matched to print plates, original art only. UK and US public domain, Potter died 1943. Historical art independently selectable in both editions."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-rainy-day-plan",
+              "illustrations": [
+                {
+                  "id": "potter-08",
+                  "blockId": "pond-cottage",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "Jeremy Fisher stands at his cottage doorway beside the buttercups.",
+                  "placement": "full-width",
+                  "width": 432,
+                  "height": 501,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-11",
+                  "blockId": "pond-cottage",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Jeremy waddles happily through the water in his damp house.",
+                  "placement": "full-width",
+                  "width": 443,
+                  "height": 505,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-14",
+                  "blockId": "pond-cottage",
+                  "path": "illustrations/full-classic/potter-14.webp",
+                  "alt": "Jeremy looks out of his doorway at the rainy pond.",
+                  "placement": "full-width",
+                  "width": 425,
+                  "height": 501,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-17",
+                  "blockId": "going-fishing",
+                  "path": "illustrations/full-classic/potter-17.webp",
+                  "alt": "Jeremy digs for worms before going fishing.",
+                  "placement": "full-width",
+                  "width": 439,
+                  "height": 508,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-20",
+                  "blockId": "going-fishing",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "Jeremy makes enormous hops with his fishing gear.",
+                  "placement": "full-width",
+                  "width": 440,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-23",
+                  "blockId": "going-fishing",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Jeremy sits beside the water plants on his round green lily-leaf boat.",
+                  "placement": "full-width",
+                  "width": 428,
+                  "height": 508,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-26",
+                  "blockId": "going-fishing",
+                  "path": "illustrations/full-classic/potter-26.webp",
+                  "alt": "Jeremy uses a reed pole to push out into open water.",
+                  "placement": "full-width",
+                  "width": 446,
+                  "height": 505,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "lunch-on-the-pond",
+              "illustrations": [
+                {
+                  "id": "potter-29",
+                  "blockId": "lily-boat",
+                  "path": "illustrations/full-classic/potter-29.webp",
+                  "alt": "Jeremy sits cross-legged arranging his fishing tackle on his lily leaf.",
+                  "placement": "full-width",
+                  "width": 452,
+                  "height": 502,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-32",
+                  "blockId": "lily-boat",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "Jeremy watches the little float as rain falls on his back.",
+                  "placement": "full-width",
+                  "width": 446,
+                  "height": 501,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-35",
+                  "blockId": "beetle",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "Jeremy takes a sandwich out of his basket amongst the water plants.",
+                  "placement": "full-width",
+                  "width": 446,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-38",
+                  "blockId": "beetle",
+                  "path": "illustrations/full-classic/potter-38.webp",
+                  "alt": "A large water beetle tweaks the toe of Jeremy's rubber boot beneath the lily leaf.",
+                  "placement": "full-width",
+                  "width": 448,
+                  "height": 509,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-41",
+                  "blockId": "beetle",
+                  "path": "illustrations/full-classic/potter-41.webp",
+                  "alt": "A splash and a small animal's head amongst the rushes alarm Jeremy.",
+                  "placement": "full-width",
+                  "width": 444,
+                  "height": 502,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-very-big-splash",
+              "illustrations": [
+                {
+                  "id": "potter-44",
+                  "blockId": "stickleback",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "Jeremy watches as the red float gives a sudden bob.",
+                  "placement": "full-width",
+                  "width": 451,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-47",
+                  "blockId": "stickleback",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Jeremy jerks his rod upwards to catch the prickly stickleback.",
+                  "placement": "full-width",
+                  "width": 437,
+                  "height": 503,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-50",
+                  "blockId": "stickleback",
+                  "path": "illustrations/full-classic/potter-50.webp",
+                  "alt": "The stickleback flaps and pricks Jeremy on the lily leaf.",
+                  "placement": "full-width",
+                  "width": 459,
+                  "height": 504,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-53",
+                  "blockId": "stickleback",
+                  "path": "illustrations/full-classic/potter-53.webp",
+                  "alt": "Little fish gather around Jeremy's leaf and laugh at him.",
+                  "placement": "full-width",
+                  "width": 434,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-56",
+                  "blockId": "stickleback",
+                  "path": "illustrations/full-classic/potter-56.webp",
+                  "alt": "A disconsolate Jeremy sits on the lily leaf with his sore fingers.",
+                  "placement": "full-width",
+                  "width": 442,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-59",
+                  "blockId": "trout-escape",
+                  "path": "illustrations/full-classic/potter-59.webp",
+                  "alt": "A huge trout leaps up to seize Jeremy Fisher.",
+                  "placement": "full-width",
+                  "width": 453,
+                  "height": 500,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-62",
+                  "blockId": "trout-escape",
+                  "path": "illustrations/full-classic/potter-62.webp",
+                  "alt": "The trout spits Jeremy back out, his coat saving him.",
+                  "placement": "full-width",
+                  "width": 450,
+                  "height": 506,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-65",
+                  "blockId": "trout-escape",
+                  "path": "illustrations/full-classic/potter-65.webp",
+                  "alt": "Jeremy swims towards the bank past the lily leaves and bubbles.",
+                  "placement": "full-width",
+                  "width": 452,
+                  "height": 501,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "dinner-with-friends",
+              "illustrations": [
+                {
+                  "id": "potter-68",
+                  "blockId": "home-safe",
+                  "path": "illustrations/full-classic/potter-68.webp",
+                  "alt": "Jeremy scrambles out of the pond and onto the grassy bank.",
+                  "placement": "full-width",
+                  "width": 450,
+                  "height": 505,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-71",
+                  "blockId": "home-safe",
+                  "path": "illustrations/full-classic/potter-71.webp",
+                  "alt": "Jeremy hops home through the meadow with his torn coat.",
+                  "placement": "full-width",
+                  "width": 451,
+                  "height": 505,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-74",
+                  "blockId": "friends-dinner",
+                  "path": "illustrations/full-classic/potter-74.webp",
+                  "alt": "Jeremy greets Ptolemy Tortoise outside his cottage.",
+                  "placement": "full-width",
+                  "width": 449,
+                  "height": 507,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-77",
+                  "blockId": "friends-dinner",
+                  "path": "illustrations/full-classic/potter-77.webp",
+                  "alt": "Jeremy greets Sir Isaac Newton, the newt in his black and gold waistcoat.",
+                  "placement": "full-width",
+                  "width": 436,
+                  "height": 502,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-81",
+                  "blockId": "friends-dinner",
+                  "path": "illustrations/full-classic/potter-81.webp",
+                  "alt": "Ptolemy Tortoise arrives carrying salad in a string bag, with Jeremy and Sir Isaac Newton.",
+                  "placement": "full-width",
+                  "width": 437,
+                  "height": 506,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-84",
+                  "blockId": "friends-dinner",
+                  "path": "illustrations/full-classic/potter-84.webp",
+                  "alt": "Jeremy and both friends eat dinner at a little table.",
+                  "placement": "full-width",
+                  "width": 454,
+                  "height": 504,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected images reviewed for continuity and matching chapter anchors, exact approved Drive staging and WIF output verification documented in source receipts and final WIF-RECEIPT.json. No later commercial adaptations."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-rainy-day-plan",
+              "illustrations": [
+                {
+                  "id": "generated-01-pond-cottage",
+                  "blockId": "pond-cottage",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-01-pond-cottage.webp",
+                  "alt": "Jeremy Fisher looks out from his damp cottage at the rain falling on the buttercup-lined pond.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-going-fishing",
+                  "blockId": "going-fishing",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-02-going-fishing.webp",
+                  "alt": "Jeremy, wearing a raincoat and shiny boots, hops towards his lily-leaf boat carrying his rod and basket.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "lunch-on-the-pond",
+              "illustrations": [
+                {
+                  "id": "generated-03-lily-boat",
+                  "blockId": "lily-boat",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-03-lily-boat.webp",
+                  "alt": "Jeremy sits cross-legged on the lily-leaf boat, watching the red float bob in the rain.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-beetle",
+                  "blockId": "beetle",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-04-beetle.webp",
+                  "alt": "A water beetle gently tweaks Jeremy’s boot as he eats his lunch on the lily leaf.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-very-big-splash",
+              "illustrations": [
+                {
+                  "id": "generated-05-stickleback",
+                  "blockId": "stickleback",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-05-stickleback.webp",
+                  "alt": "Jeremy lifts a prickly little stickleback out of the pond while sitting on his lily-leaf boat.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-trout-escape",
+                  "blockId": "trout-escape",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-06-trout-escape.webp",
+                  "alt": "Jeremy swims to the bank after escaping the enormous trout, his raincoat torn and boots lost.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "dinner-with-friends",
+              "illustrations": [
+                {
+                  "id": "generated-07-home-safe",
+                  "blockId": "home-safe",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-07-home-safe.webp",
+                  "alt": "A relieved, wet and unbooted Jeremy hops towards his warm cottage through the buttercup meadow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-friends-dinner",
+                  "blockId": "friends-dinner",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-08-friends-dinner.webp",
+                  "alt": "Jeremy Fisher, Ptolemy Tortoise and Sir Isaac Newton sit at the dinner table together.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "readingMode": "paged-prose",
+      "author": "Beatrix Potter",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Beatrix Potter, The Tale of Mr. Jeremy Fisher, Frederick Warne & Co., New York 1906 copyright-deposit edition",
+          "sourceUrl": "https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016juv27353/2016juv27353.pdf",
+          "notes": "Complete 26 original narrative leaves retained, nine reader pages plus dedication and ending, line-by-line visual collation and source typography variants. 809 normalized tokens excluding closing; no abridgment. UK/US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Original Beatrix Potter illustrations in The Tale of Mr. Jeremy Fisher, Frederick Warne & Co., 1906",
+          "sourceUrl": "https://www.loc.gov/item/06027353/",
+          "notes": "All 26 original story plates and frontispiece visually matched to the named 1906 LoC copyright-deposit scan (SHA-256 21b05e7e620173b0b3b510a2d38566b455c92860754a108078595e6815a8d59e); exact artwork files from PG15077 matched to print plates, original art only. UK and US public domain, Potter died 1943. Historical art independently selectable in both editions."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical text arrangement"
+        },
+        "originalPublicationYear": 1906,
+        "curatorNotes": "Complete text from named original 1906 deposit edition; original artwork restored."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Tale of Mr. Jeremy Fisher",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Continued (9)",
+          "path": "editions/full-classic/pages/page-09.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original Beatrix Potter illustrations in The Tale of Mr. Jeremy Fisher, Frederick Warne & Co., 1906",
+            "sourceUrl": "https://www.loc.gov/item/06027353/",
+            "notes": "All 26 original story plates and frontispiece visually matched to the named 1906 LoC copyright-deposit scan (SHA-256 21b05e7e620173b0b3b510a2d38566b455c92860754a108078595e6815a8d59e); exact artwork files from PG15077 matched to print plates, original art only. UK and US public domain, Potter died 1943. Historical art independently selectable in both editions."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "potter-08",
+                  "blockId": "p09-b01",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "Jeremy Fisher stands at his cottage doorway beside the buttercups.",
+                  "placement": "full-width",
+                  "width": 432,
+                  "height": 501,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-11",
+                  "blockId": "p10-b02",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Jeremy waddles happily through the water in his damp house.",
+                  "placement": "full-width",
+                  "width": 443,
+                  "height": 505,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-14",
+                  "blockId": "p15-b01",
+                  "path": "illustrations/full-classic/potter-14.webp",
+                  "alt": "Jeremy looks out of his doorway at the rainy pond.",
+                  "placement": "full-width",
+                  "width": 425,
+                  "height": 501,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "potter-17",
+                  "blockId": "p16-b01",
+                  "path": "illustrations/full-classic/potter-17.webp",
+                  "alt": "Jeremy digs for worms before going fishing.",
+                  "placement": "full-width",
+                  "width": 439,
+                  "height": 508,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-20",
+                  "blockId": "p21-b01",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "Jeremy makes enormous hops with his fishing gear.",
+                  "placement": "full-width",
+                  "width": 440,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-23",
+                  "blockId": "p22-b01",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Jeremy sits beside the water plants on his round green lily-leaf boat.",
+                  "placement": "full-width",
+                  "width": 428,
+                  "height": 508,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "potter-26",
+                  "blockId": "p27-b01",
+                  "path": "illustrations/full-classic/potter-26.webp",
+                  "alt": "Jeremy uses a reed pole to push out into open water.",
+                  "placement": "full-width",
+                  "width": 446,
+                  "height": 505,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-29",
+                  "blockId": "p28-b02",
+                  "path": "illustrations/full-classic/potter-29.webp",
+                  "alt": "Jeremy sits cross-legged arranging his fishing tackle on his lily leaf.",
+                  "placement": "full-width",
+                  "width": 452,
+                  "height": 502,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-32",
+                  "blockId": "p33-b01",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "Jeremy watches the little float as rain falls on his back.",
+                  "placement": "full-width",
+                  "width": 446,
+                  "height": 501,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "potter-35",
+                  "blockId": "p34-b02",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "Jeremy takes a sandwich out of his basket amongst the water plants.",
+                  "placement": "full-width",
+                  "width": 446,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-38",
+                  "blockId": "p39-b01",
+                  "path": "illustrations/full-classic/potter-38.webp",
+                  "alt": "A large water beetle tweaks the toe of Jeremy's rubber boot beneath the lily leaf.",
+                  "placement": "full-width",
+                  "width": 448,
+                  "height": 509,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-41",
+                  "blockId": "p40-b02",
+                  "path": "illustrations/full-classic/potter-41.webp",
+                  "alt": "A splash and a small animal's head amongst the rushes alarm Jeremy.",
+                  "placement": "full-width",
+                  "width": 444,
+                  "height": 502,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "potter-44",
+                  "blockId": "p45-b01",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "Jeremy watches as the red float gives a sudden bob.",
+                  "placement": "full-width",
+                  "width": 451,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-47",
+                  "blockId": "p46-b01",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Jeremy jerks his rod upwards to catch the prickly stickleback.",
+                  "placement": "full-width",
+                  "width": 437,
+                  "height": 503,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-50",
+                  "blockId": "p51-b01",
+                  "path": "illustrations/full-classic/potter-50.webp",
+                  "alt": "The stickleback flaps and pricks Jeremy on the lily leaf.",
+                  "placement": "full-width",
+                  "width": 459,
+                  "height": 504,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "potter-53",
+                  "blockId": "p52-b01",
+                  "path": "illustrations/full-classic/potter-53.webp",
+                  "alt": "Little fish gather around Jeremy's leaf and laugh at him.",
+                  "placement": "full-width",
+                  "width": 434,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-56",
+                  "blockId": "p57-b01",
+                  "path": "illustrations/full-classic/potter-56.webp",
+                  "alt": "A disconsolate Jeremy sits on the lily leaf with his sore fingers.",
+                  "placement": "full-width",
+                  "width": 442,
+                  "height": 510,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-59",
+                  "blockId": "p58-b01",
+                  "path": "illustrations/full-classic/potter-59.webp",
+                  "alt": "A huge trout leaps up to seize Jeremy Fisher.",
+                  "placement": "full-width",
+                  "width": 453,
+                  "height": 500,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "potter-62",
+                  "blockId": "p63-b01",
+                  "path": "illustrations/full-classic/potter-62.webp",
+                  "alt": "The trout spits Jeremy back out, his coat saving him.",
+                  "placement": "full-width",
+                  "width": 450,
+                  "height": 506,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-65",
+                  "blockId": "p64-b01",
+                  "path": "illustrations/full-classic/potter-65.webp",
+                  "alt": "Jeremy swims towards the bank past the lily leaves and bubbles.",
+                  "placement": "full-width",
+                  "width": 452,
+                  "height": 501,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-68",
+                  "blockId": "p69-b01",
+                  "path": "illustrations/full-classic/potter-68.webp",
+                  "alt": "Jeremy scrambles out of the pond and onto the grassy bank.",
+                  "placement": "full-width",
+                  "width": 450,
+                  "height": 505,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "potter-71",
+                  "blockId": "p70-b01",
+                  "path": "illustrations/full-classic/potter-71.webp",
+                  "alt": "Jeremy hops home through the meadow with his torn coat.",
+                  "placement": "full-width",
+                  "width": 451,
+                  "height": 505,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-74",
+                  "blockId": "p75-b01",
+                  "path": "illustrations/full-classic/potter-74.webp",
+                  "alt": "Jeremy greets Ptolemy Tortoise outside his cottage.",
+                  "placement": "full-width",
+                  "width": 449,
+                  "height": 507,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-77",
+                  "blockId": "p76-b01",
+                  "path": "illustrations/full-classic/potter-77.webp",
+                  "alt": "Jeremy greets Sir Isaac Newton, the newt in his black and gold waistcoat.",
+                  "placement": "full-width",
+                  "width": 436,
+                  "height": 502,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "potter-81",
+                  "blockId": "p80-b01",
+                  "path": "illustrations/full-classic/potter-81.webp",
+                  "alt": "Ptolemy Tortoise arrives carrying salad in a string bag, with Jeremy and Sir Isaac Newton.",
+                  "placement": "full-width",
+                  "width": 437,
+                  "height": 506,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                },
+                {
+                  "id": "potter-84",
+                  "blockId": "p85-b01",
+                  "path": "illustrations/full-classic/potter-84.webp",
+                  "alt": "Jeremy and both friends eat dinner at a little table.",
+                  "placement": "full-width",
+                  "width": 454,
+                  "height": 504,
+                  "caption": "Original illustration by Beatrix Potter, 1906."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected images reviewed for continuity and matching chapter anchors, exact approved Drive staging and WIF output verification documented in source receipts and final WIF-RECEIPT.json. No later commercial adaptations."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-pond-cottage",
+                  "blockId": "p09-b01",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-01-pond-cottage.webp",
+                  "alt": "Jeremy Fisher looks out from his damp cottage at the rain falling on the buttercup-lined pond.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-going-fishing",
+                  "blockId": "p21-b01",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-02-going-fishing.webp",
+                  "alt": "Jeremy, wearing a raincoat and shiny boots, hops towards his lily-leaf boat carrying his rod and basket.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-lily-boat",
+                  "blockId": "p28-b02",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-03-lily-boat.webp",
+                  "alt": "Jeremy sits cross-legged on the lily-leaf boat, watching the red float bob in the rain.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-04-beetle",
+                  "blockId": "p39-b01",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-04-beetle.webp",
+                  "alt": "A water beetle gently tweaks Jeremy’s boot as he eats his lunch on the lily leaf.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-05-stickleback",
+                  "blockId": "p46-b01",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-05-stickleback.webp",
+                  "alt": "Jeremy lifts a prickly little stickleback out of the pond while sitting on his lily-leaf boat.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-06-trout-escape",
+                  "blockId": "p64-b01",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-06-trout-escape.webp",
+                  "alt": "Jeremy swims to the bank after escaping the enormous trout, his raincoat torn and boots lost.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-home-safe",
+                  "blockId": "p69-b01",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-07-home-safe.webp",
+                  "alt": "A relieved, wet and unbooted Jeremy hops towards his warm cottage through the buttercup meadow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-08-friends-dinner",
+                  "blockId": "p85-b01",
+                  "path": "illustrations/generated/the-tale-of-mr-jeremy-fisher-08-friends-dinner.webp",
+                  "alt": "Jeremy Fisher, Ptolemy Tortoise and Sir Isaac Newton sit at the dinner table together.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
