@@ -1,0 +1,1846 @@
+{
+  "schemaVersion": 2,
+  "id": "black-beauty",
+  "title": "Black Beauty",
+  "description": "Follow the life of a gentle black horse as he grows from a playful foal into a wise friend. From country stables to the busy streets of Victorian London, he learns that a little patience and kindness can change a life. A warm illustrated retelling, with Anna Sewell’s complete historical novel available separately.",
+  "catalogueBlurb": "A horse tells his own story of friendship, courage and kindness.",
+  "cover": {
+    "path": "illustrations/generated/black-beauty-03-birtwick.webp",
+    "alt": "Black Beauty, now a handsome black adult horse with his star and white right hind foot, stands in a sunlit stone stable yard while Squire Gordon and groom John Manly welcome him."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/aldin-leaf-001.webp",
+        "alt": "Original navy binding with gold title, horse and foal at pond, and author and illustrator credits."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Cecil Aldin (1870–1935), eighteen colour plates and publisher cover, Black Beauty, Jarrolds for Boots the Chemists, 1916 (Webster Family Library copy)",
+        "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe",
+        "notes": "Authentic original 1916 edition scans, actual plate and printed caption leaves confirmed, landscape plates oriented clockwise; cropped to retain original illustration and paper border, no invented art. Separate historical text edition, exact scene mappings."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/black-beauty-03-birtwick.webp",
+        "alt": "Black Beauty, now a handsome black adult horse with his star and white right hind foot, stands in a sunlit stone stable yard while Squire Gordon and groom John Manly welcome him."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New original artwork for Everhorn Story House",
+        "notes": "All 24 actual original illustrations individually decoded and inspected for identity, continuity, composition, scene mapping, exact Drive readback and WIF transform. No film or modern publisher artwork."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["horses", "animals", "kindness", "friendship", "classics", "courage"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Adventure", "Classics", "Family"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Anna Sewell, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original age-aware Everhorn Story House retelling of Anna Sewell’s 1877 novel",
+          "sourceUrl": "https://en.wikisource.org/wiki/Black_Beauty",
+          "notes": "New first-person retelling, 12 chapters; includes whole life arc, friends, London working horse welfare and final home. Non-graphic treatment of accidents, animal cruelty and grief."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New original artwork for Everhorn Story House",
+          "notes": "All 24 actual original illustrations individually decoded and inspected for identity, continuity, composition, scene mapping, exact Drive readback and WIF transform. No film or modern publisher artwork."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1877,
+        "curatorNotes": "Some sad events and examples of unfair treatment; animal care is the responsibility of trusted adults."
+      },
+      "chapters": [
+        {
+          "id": "a-meadow-full-of-sunshine",
+          "title": "A Meadow Full of Sunshine",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "birtwick-park",
+          "title": "Birtwick Park",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-bridge-in-the-storm",
+          "title": "The Bridge in the Storm",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "a-night-of-smoke",
+          "title": "A Night of Smoke",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "learning-to-care",
+          "title": "Learning to Care",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "a-fashion-that-hurt",
+          "title": "A Fashion That Hurt",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "a-hard-road",
+          "title": "A Hard Road",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "jerry-barker",
+          "title": "Jerry Barker",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "small-acts-of-courage",
+          "title": "Small Acts of Courage",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "seeing-ginger-again",
+          "title": "Seeing Ginger Again",
+          "path": "chapters/10.md"
+        },
+        {
+          "id": "jerrys-new-year",
+          "title": "Jerry's New Year",
+          "path": "chapters/11.md"
+        },
+        {
+          "id": "a-place-to-rest",
+          "title": "A Place to Rest",
+          "path": "chapters/12.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Cecil Aldin (1870–1935), eighteen colour plates and publisher cover, Black Beauty, Jarrolds for Boots the Chemists, 1916 (Webster Family Library copy)",
+            "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe",
+            "notes": "Authentic original 1916 edition scans, actual plate and printed caption leaves confirmed, landscape plates oriented clockwise; cropped to retain original illustration and paper border, no invented art. Separate historical text edition, exact scene mappings."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-night-of-smoke",
+              "illustrations": [
+                {
+                  "id": "aldin-008-retelling",
+                  "blockId": "07-inn",
+                  "path": "illustrations/historic/aldin-leaf-008.webp",
+                  "alt": "A bustling market square with horses, carriages, sheep, dogs and the inn where Beauty stopped at sundown.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                },
+                {
+                  "id": "aldin-139-retelling",
+                  "blockId": "08-rescue",
+                  "path": "illustrations/historic/aldin-leaf-139.webp",
+                  "alt": "James brings Ginger safely out through the smoke of the inn fire.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-meadow-full-of-sunshine",
+              "illustrations": [
+                {
+                  "id": "aldin-033-retelling",
+                  "blockId": "01-meadow",
+                  "path": "illustrations/historic/aldin-leaf-033.webp",
+                  "alt": "Black foal and chestnut mother beside a clear pond under a leafy tree.",
+                  "width": 631,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                },
+                {
+                  "id": "aldin-041-retelling",
+                  "blockId": "02-growing-up",
+                  "path": "illustrations/historic/aldin-leaf-041.webp",
+                  "alt": "Scarlet-coated riders on horseback and hounds pursuing a hare across a field.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                },
+                {
+                  "id": "aldin-053-retelling",
+                  "blockId": "02-growing-up",
+                  "path": "illustrations/historic/aldin-leaf-053.webp",
+                  "alt": "A young dark horse raises his head beside a railway as a train goes past.",
+                  "width": 631,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-hard-road",
+              "illustrations": [
+                {
+                  "id": "aldin-229-retelling",
+                  "blockId": "14-hired-horse",
+                  "path": "illustrations/historic/aldin-leaf-229.webp",
+                  "alt": "A man lifts a hoof to remove a stone while a carriage and a rider on a white horse wait.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "jerry-barker",
+              "illustrations": [
+                {
+                  "id": "aldin-253-retelling",
+                  "blockId": "15-horse-fair",
+                  "path": "illustrations/historic/aldin-leaf-253.webp",
+                  "alt": "At a busy horse fair, men examine horses near tents and flags.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "jerrys-new-year",
+              "illustrations": [
+                {
+                  "id": "aldin-359-retelling",
+                  "blockId": "22-hard-times",
+                  "path": "illustrations/historic/aldin-leaf-359.webp",
+                  "alt": "Men look over old and tired horses near a red-roofed building at a sale.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "All 24 actual original illustrations individually decoded and inspected for identity, continuity, composition, scene mapping, exact Drive readback and WIF transform. No film or modern publisher artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-meadow-full-of-sunshine",
+              "illustrations": [
+                {
+                  "id": "generated-01-meadow",
+                  "blockId": "01-meadow",
+                  "path": "illustrations/generated/black-beauty-01-meadow.webp",
+                  "alt": "Black Beauty as a small black foal with a white star and white right hind foot stands beside his bay mother Duchess by a meadow pond.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-growing-up",
+                  "blockId": "02-growing-up",
+                  "path": "illustrations/generated/black-beauty-02-growing-up.webp",
+                  "alt": "Farmer Grey calmly supports the young adult Black Beauty as he learns to wear a bridle in a quiet green farmyard.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "birtwick-park",
+              "illustrations": [
+                {
+                  "id": "generated-03-birtwick",
+                  "blockId": "03-birtwick",
+                  "path": "illustrations/generated/black-beauty-03-birtwick.webp",
+                  "alt": "Black Beauty, now a handsome black adult horse with his star and white right hind foot, stands in a sunlit stone stable yard while Squire Gordon and groom John Manly welcome him.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-friends",
+                  "blockId": "04-friends",
+                  "path": "illustrations/generated/black-beauty-04-friends.webp",
+                  "alt": "Black Beauty, chestnut mare Ginger and small round grey pony Merrylegs stand together in the Birtwick orchard.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-bridge-in-the-storm",
+              "illustrations": [
+                {
+                  "id": "generated-05-storm",
+                  "blockId": "05-storm",
+                  "path": "illustrations/generated/black-beauty-05-storm.webp",
+                  "alt": "In heavy rain, Black Beauty stops the dog-cart before a damaged flooded bridge. Squire Gordon sits in the cart while John Manly gently holds the reins.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-safe-home",
+                  "blockId": "06-safe-home",
+                  "path": "illustrations/generated/black-beauty-06-safe-home.webp",
+                  "alt": "Back in a warm Birtwick stable, John Manly rubs Black Beauty dry with a towel as Squire Gordon looks gratefully on.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-night-of-smoke",
+              "illustrations": [
+                {
+                  "id": "generated-07-inn",
+                  "blockId": "07-inn",
+                  "path": "illustrations/generated/black-beauty-07-inn.webp",
+                  "alt": "Black Beauty and Ginger rest in a lantern-lit inn stable while young groom James checks their hay before leaving for the night.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-rescue",
+                  "blockId": "08-rescue",
+                  "path": "illustrations/generated/black-beauty-08-rescue.webp",
+                  "alt": "James gently leads Ginger away from a smoky inn stable into the open inn yard, where Black Beauty waits safely with another adult.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "learning-to-care",
+              "illustrations": [
+                {
+                  "id": "generated-09-doctor",
+                  "blockId": "09-doctor",
+                  "path": "illustrations/generated/black-beauty-09-doctor.webp",
+                  "alt": "John Manly gently strokes Black Beauty outside the doctor’s warmly lit house at night.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-joe",
+                  "blockId": "10-joe",
+                  "path": "illustrations/generated/black-beauty-10-joe.webp",
+                  "alt": "Young Joe Green offers Black Beauty clean water in the Birtwick stable while Squire Gordon looks on.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-fashion-that-hurt",
+              "illustrations": [
+                {
+                  "id": "generated-11-earlshall",
+                  "blockId": "11-earlshall",
+                  "path": "illustrations/generated/black-beauty-11-earlshall.webp",
+                  "alt": "Black Beauty and Ginger pull a grand carriage outside Earlshall, their harness neat but their heads held unnaturally high by tight bearing reins.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-12-ginger",
+                  "blockId": "12-ginger",
+                  "path": "illustrations/generated/black-beauty-12-ginger.webp",
+                  "alt": "Ginger tosses her chestnut head in distress while York and another groom calmly release the tightly fitted harness; Black Beauty stands nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-hard-road",
+              "illustrations": [
+                {
+                  "id": "generated-13-fall",
+                  "blockId": "13-fall",
+                  "path": "illustrations/generated/black-beauty-13-fall.webp",
+                  "alt": "At moonrise on an empty country road, Black Beauty stands with tired lowered head as two adults arrive to help him after a fall.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-14-hired-horse",
+                  "blockId": "14-hired-horse",
+                  "path": "illustrations/generated/black-beauty-14-hired-horse.webp",
+                  "alt": "Black Beauty waits beside a modest hired carriage while a thoughtful driver crouches to check his raised hoof on a quiet road.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "jerry-barker",
+              "illustrations": [
+                {
+                  "id": "generated-15-horse-fair",
+                  "blockId": "15-horse-fair",
+                  "path": "illustrations/generated/black-beauty-15-horse-fair.webp",
+                  "alt": "At a bustling Victorian horse fair, kind cabman Jerry Barker gently studies Black Beauty's face and sound legs.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-16-london-cab",
+                  "blockId": "16-london-cab",
+                  "path": "illustrations/generated/black-beauty-16-london-cab.webp",
+                  "alt": "Black Beauty pulls Jerry Barker's dark Victorian cab along a busy London street of brick shops and horse-drawn vehicles.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "small-acts-of-courage",
+              "illustrations": [
+                {
+                  "id": "generated-17-polly",
+                  "blockId": "17-polly",
+                  "path": "illustrations/generated/black-beauty-17-polly.webp",
+                  "alt": "Polly Barker opens the door of the family's modest brick London home to welcome Jerry and Black Beauty after a long day.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-18-dolly",
+                  "blockId": "18-dolly",
+                  "path": "illustrations/generated/black-beauty-18-dolly.webp",
+                  "alt": "Dolly Barker carries a warm parcel to her father Jerry near the cab stand, where a well-dressed gentleman speaks politely to them.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "seeing-ginger-again",
+              "illustrations": [
+                {
+                  "id": "generated-19-ginger-london",
+                  "blockId": "19-ginger-london",
+                  "path": "illustrations/generated/black-beauty-19-ginger-london.webp",
+                  "alt": "Black Beauty and his now tired chestnut friend Ginger recognise each other across a quiet London cab stand.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-20-kindness",
+                  "blockId": "20-kindness",
+                  "path": "illustrations/generated/black-beauty-20-kindness.webp",
+                  "alt": "Jerry pauses beside his cab to offer Black Beauty fresh water, while other horses stand resting in the distance.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "jerrys-new-year",
+              "illustrations": [
+                {
+                  "id": "generated-21-winter",
+                  "blockId": "21-winter",
+                  "path": "illustrations/generated/black-beauty-21-winter.webp",
+                  "alt": "A cold winter London evening, with Black Beauty and Jerry waiting beside the cab under a glowing street lamp in falling snow.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-22-hard-times",
+                  "blockId": "22-hard-times",
+                  "path": "illustrations/generated/black-beauty-22-hard-times.webp",
+                  "alt": "A weary black horse with a white star stands beside a heavily loaded delivery wagon. A concerned woman strokes him while driver Jakes listens.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-place-to-rest",
+              "illustrations": [
+                {
+                  "id": "generated-23-farmer",
+                  "blockId": "23-farmer",
+                  "path": "illustrations/generated/black-beauty-23-farmer.webp",
+                  "alt": "Farmer Thoroughgood and his grandson Willie gently welcome the tired Black Beauty to a peaceful rural paddock.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-24-last-home",
+                  "blockId": "24-last-home",
+                  "path": "illustrations/generated/black-beauty-24-last-home.webp",
+                  "alt": "In a sunny paddock, Black Beauty stands comfortably beside grown-up Joe Green, who recognises his white star and white right hind foot, as the kind ladies watch.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "modern"
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Anna Sewell",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Anna Sewell, Black Beauty: His Grooms and Companions, the Autobiography of a Horse, 1877 Jarrold and Sons London first edition",
+          "sourceUrl": "https://en.wikisource.org/wiki/Black_Beauty",
+          "notes": "Complete validated 1877 first-edition transcription: all 49 original chapters plus dedication, epigraph, original note, poems and concluding recommendation, not 1911 American PG271 variant. Verified against source scan/index and independent PG collation."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Cecil Aldin (1870–1935), eighteen colour plates and publisher cover, Black Beauty, Jarrolds for Boots the Chemists, 1916 (Webster Family Library copy)",
+          "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe",
+          "notes": "Authentic original 1916 edition scans, actual plate and printed caption leaves confirmed, landscape plates oriented clockwise; cropped to retain original illustration and paper border, no invented art. Separate historical text edition, exact scene mappings."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete-text reading arrangement of verified 1877 Jarrold original text, with separately attributed 1916 Aldin artwork"
+        },
+        "originalPublicationYear": 1877,
+        "curatorNotes": "Historical text unchanged. Includes period attitudes, hunting, animal cruelty, accidents, war and grief. Historical forms of animal treatment are not modern care advice; choose Modern for gentler retelling."
+      },
+      "chapters": [
+        {
+          "id": "front-matter",
+          "title": "Dedication and Epigraph",
+          "path": "editions/full-classic/pages/front-matter.md"
+        },
+        {
+          "id": "chapter-01-page-01",
+          "title": "1. My Early Home",
+          "path": "editions/full-classic/pages/chapter-01-page-01.md"
+        },
+        {
+          "id": "chapter-01-page-02",
+          "title": "1. My Early Home (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-02.md"
+        },
+        {
+          "id": "chapter-02-page-01",
+          "title": "2. The Hunt",
+          "path": "editions/full-classic/pages/chapter-02-page-01.md"
+        },
+        {
+          "id": "chapter-02-page-02",
+          "title": "2. The Hunt (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-02.md"
+        },
+        {
+          "id": "chapter-03-page-01",
+          "title": "3. My Breaking In",
+          "path": "editions/full-classic/pages/chapter-03-page-01.md"
+        },
+        {
+          "id": "chapter-03-page-02",
+          "title": "3. My Breaking In (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-02.md"
+        },
+        {
+          "id": "chapter-03-page-03",
+          "title": "3. My Breaking In (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-03.md"
+        },
+        {
+          "id": "chapter-04-page-01",
+          "title": "4. Birtwick Park",
+          "path": "editions/full-classic/pages/chapter-04-page-01.md"
+        },
+        {
+          "id": "chapter-04-page-02",
+          "title": "4. Birtwick Park (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-02.md"
+        },
+        {
+          "id": "chapter-05-page-01",
+          "title": "5. A Fair Start",
+          "path": "editions/full-classic/pages/chapter-05-page-01.md"
+        },
+        {
+          "id": "chapter-05-page-02",
+          "title": "5. A Fair Start (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-02.md"
+        },
+        {
+          "id": "chapter-05-page-03",
+          "title": "5. A Fair Start (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-03.md"
+        },
+        {
+          "id": "chapter-06-page-01",
+          "title": "6. Liberty",
+          "path": "editions/full-classic/pages/chapter-06-page-01.md"
+        },
+        {
+          "id": "chapter-07-page-01",
+          "title": "7. Ginger",
+          "path": "editions/full-classic/pages/chapter-07-page-01.md"
+        },
+        {
+          "id": "chapter-07-page-02",
+          "title": "7. Ginger (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-02.md"
+        },
+        {
+          "id": "chapter-07-page-03",
+          "title": "7. Ginger (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-03.md"
+        },
+        {
+          "id": "chapter-08-page-01",
+          "title": "8. Ginger's Story Continued",
+          "path": "editions/full-classic/pages/chapter-08-page-01.md"
+        },
+        {
+          "id": "chapter-08-page-02",
+          "title": "8. Ginger's Story Continued (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-02.md"
+        },
+        {
+          "id": "chapter-08-page-03",
+          "title": "8. Ginger's Story Continued (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-03.md"
+        },
+        {
+          "id": "chapter-09-page-01",
+          "title": "9. Merrylegs",
+          "path": "editions/full-classic/pages/chapter-09-page-01.md"
+        },
+        {
+          "id": "chapter-09-page-02",
+          "title": "9. Merrylegs (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-02.md"
+        },
+        {
+          "id": "chapter-09-page-03",
+          "title": "9. Merrylegs (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-03.md"
+        },
+        {
+          "id": "chapter-10-page-01",
+          "title": "10. A Talk in the Orchard",
+          "path": "editions/full-classic/pages/chapter-10-page-01.md"
+        },
+        {
+          "id": "chapter-10-page-02",
+          "title": "10. A Talk in the Orchard (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-02.md"
+        },
+        {
+          "id": "chapter-10-page-03",
+          "title": "10. A Talk in the Orchard (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-03.md"
+        },
+        {
+          "id": "chapter-10-page-04",
+          "title": "10. A Talk in the Orchard (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-04.md"
+        },
+        {
+          "id": "chapter-11-page-01",
+          "title": "11. Plain Speaking",
+          "path": "editions/full-classic/pages/chapter-11-page-01.md"
+        },
+        {
+          "id": "chapter-11-page-02",
+          "title": "11. Plain Speaking (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-02.md"
+        },
+        {
+          "id": "chapter-12-page-01",
+          "title": "12. A Stormy Day",
+          "path": "editions/full-classic/pages/chapter-12-page-01.md"
+        },
+        {
+          "id": "chapter-12-page-02",
+          "title": "12. A Stormy Day (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-02.md"
+        },
+        {
+          "id": "chapter-12-page-03",
+          "title": "12. A Stormy Day (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-03.md"
+        },
+        {
+          "id": "chapter-13-page-01",
+          "title": "13. The Devil's Trade Mark",
+          "path": "editions/full-classic/pages/chapter-13-page-01.md"
+        },
+        {
+          "id": "chapter-13-page-02",
+          "title": "13. The Devil's Trade Mark (continued)",
+          "path": "editions/full-classic/pages/chapter-13-page-02.md"
+        },
+        {
+          "id": "chapter-14-page-01",
+          "title": "14. James Howard",
+          "path": "editions/full-classic/pages/chapter-14-page-01.md"
+        },
+        {
+          "id": "chapter-14-page-02",
+          "title": "14. James Howard (continued)",
+          "path": "editions/full-classic/pages/chapter-14-page-02.md"
+        },
+        {
+          "id": "chapter-15-page-01",
+          "title": "15. The Old Ostler",
+          "path": "editions/full-classic/pages/chapter-15-page-01.md"
+        },
+        {
+          "id": "chapter-15-page-02",
+          "title": "15. The Old Ostler (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-02.md"
+        },
+        {
+          "id": "chapter-15-page-03",
+          "title": "15. The Old Ostler (continued)",
+          "path": "editions/full-classic/pages/chapter-15-page-03.md"
+        },
+        {
+          "id": "chapter-16-page-01",
+          "title": "16. The Fire!",
+          "path": "editions/full-classic/pages/chapter-16-page-01.md"
+        },
+        {
+          "id": "chapter-16-page-02",
+          "title": "16. The Fire! (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-02.md"
+        },
+        {
+          "id": "chapter-16-page-03",
+          "title": "16. The Fire! (continued)",
+          "path": "editions/full-classic/pages/chapter-16-page-03.md"
+        },
+        {
+          "id": "chapter-17-page-01",
+          "title": "17. John Manly's Talk",
+          "path": "editions/full-classic/pages/chapter-17-page-01.md"
+        },
+        {
+          "id": "chapter-17-page-02",
+          "title": "17. John Manly's Talk (continued)",
+          "path": "editions/full-classic/pages/chapter-17-page-02.md"
+        },
+        {
+          "id": "chapter-17-page-03",
+          "title": "17. John Manly's Talk (continued)",
+          "path": "editions/full-classic/pages/chapter-17-page-03.md"
+        },
+        {
+          "id": "chapter-18-page-01",
+          "title": "18. Going for the Doctor",
+          "path": "editions/full-classic/pages/chapter-18-page-01.md"
+        },
+        {
+          "id": "chapter-18-page-02",
+          "title": "18. Going for the Doctor (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-02.md"
+        },
+        {
+          "id": "chapter-18-page-03",
+          "title": "18. Going for the Doctor (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-03.md"
+        },
+        {
+          "id": "chapter-18-page-04",
+          "title": "18. Going for the Doctor (continued)",
+          "path": "editions/full-classic/pages/chapter-18-page-04.md"
+        },
+        {
+          "id": "chapter-19-page-01",
+          "title": "19. Only Ignorance",
+          "path": "editions/full-classic/pages/chapter-19-page-01.md"
+        },
+        {
+          "id": "chapter-19-page-02",
+          "title": "19. Only Ignorance (continued)",
+          "path": "editions/full-classic/pages/chapter-19-page-02.md"
+        },
+        {
+          "id": "chapter-20-page-01",
+          "title": "20. Joe Green",
+          "path": "editions/full-classic/pages/chapter-20-page-01.md"
+        },
+        {
+          "id": "chapter-20-page-02",
+          "title": "20. Joe Green (continued)",
+          "path": "editions/full-classic/pages/chapter-20-page-02.md"
+        },
+        {
+          "id": "chapter-21-page-01",
+          "title": "21. The Parting",
+          "path": "editions/full-classic/pages/chapter-21-page-01.md"
+        },
+        {
+          "id": "chapter-21-page-02",
+          "title": "21. The Parting (continued)",
+          "path": "editions/full-classic/pages/chapter-21-page-02.md"
+        },
+        {
+          "id": "chapter-22-page-01",
+          "title": "22. Earlshall",
+          "path": "editions/full-classic/pages/chapter-22-page-01.md"
+        },
+        {
+          "id": "chapter-22-page-02",
+          "title": "22. Earlshall (continued)",
+          "path": "editions/full-classic/pages/chapter-22-page-02.md"
+        },
+        {
+          "id": "chapter-22-page-03",
+          "title": "22. Earlshall (continued)",
+          "path": "editions/full-classic/pages/chapter-22-page-03.md"
+        },
+        {
+          "id": "chapter-23-page-01",
+          "title": "23. A Strike for Liberty",
+          "path": "editions/full-classic/pages/chapter-23-page-01.md"
+        },
+        {
+          "id": "chapter-23-page-02",
+          "title": "23. A Strike for Liberty (continued)",
+          "path": "editions/full-classic/pages/chapter-23-page-02.md"
+        },
+        {
+          "id": "chapter-24-page-01",
+          "title": "24. The Lady Anne, or a Runaway Horse",
+          "path": "editions/full-classic/pages/chapter-24-page-01.md"
+        },
+        {
+          "id": "chapter-24-page-02",
+          "title": "24. The Lady Anne, or a Runaway Horse (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-02.md"
+        },
+        {
+          "id": "chapter-24-page-03",
+          "title": "24. The Lady Anne, or a Runaway Horse (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-03.md"
+        },
+        {
+          "id": "chapter-24-page-04",
+          "title": "24. The Lady Anne, or a Runaway Horse (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-04.md"
+        },
+        {
+          "id": "chapter-24-page-05",
+          "title": "24. The Lady Anne, or a Runaway Horse (continued)",
+          "path": "editions/full-classic/pages/chapter-24-page-05.md"
+        },
+        {
+          "id": "chapter-25-page-01",
+          "title": "25. Reuben Smith",
+          "path": "editions/full-classic/pages/chapter-25-page-01.md"
+        },
+        {
+          "id": "chapter-25-page-02",
+          "title": "25. Reuben Smith (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-02.md"
+        },
+        {
+          "id": "chapter-25-page-03",
+          "title": "25. Reuben Smith (continued)",
+          "path": "editions/full-classic/pages/chapter-25-page-03.md"
+        },
+        {
+          "id": "chapter-26-page-01",
+          "title": "26. How it ended",
+          "path": "editions/full-classic/pages/chapter-26-page-01.md"
+        },
+        {
+          "id": "chapter-26-page-02",
+          "title": "26. How it ended (continued)",
+          "path": "editions/full-classic/pages/chapter-26-page-02.md"
+        },
+        {
+          "id": "chapter-27-page-01",
+          "title": "27. Ruined, and going Down-hill",
+          "path": "editions/full-classic/pages/chapter-27-page-01.md"
+        },
+        {
+          "id": "chapter-27-page-02",
+          "title": "27. Ruined, and going Down-hill (continued)",
+          "path": "editions/full-classic/pages/chapter-27-page-02.md"
+        },
+        {
+          "id": "chapter-28-page-01",
+          "title": "28. A Job Horse and his Drivers",
+          "path": "editions/full-classic/pages/chapter-28-page-01.md"
+        },
+        {
+          "id": "chapter-28-page-02",
+          "title": "28. A Job Horse and his Drivers (continued)",
+          "path": "editions/full-classic/pages/chapter-28-page-02.md"
+        },
+        {
+          "id": "chapter-28-page-03",
+          "title": "28. A Job Horse and his Drivers (continued)",
+          "path": "editions/full-classic/pages/chapter-28-page-03.md"
+        },
+        {
+          "id": "chapter-29-page-01",
+          "title": "29. Cockneys",
+          "path": "editions/full-classic/pages/chapter-29-page-01.md"
+        },
+        {
+          "id": "chapter-29-page-02",
+          "title": "29. Cockneys (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-02.md"
+        },
+        {
+          "id": "chapter-29-page-03",
+          "title": "29. Cockneys (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-03.md"
+        },
+        {
+          "id": "chapter-29-page-04",
+          "title": "29. Cockneys (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-04.md"
+        },
+        {
+          "id": "chapter-29-page-05",
+          "title": "29. Cockneys (continued)",
+          "path": "editions/full-classic/pages/chapter-29-page-05.md"
+        },
+        {
+          "id": "chapter-30-page-01",
+          "title": "30. A Thief!",
+          "path": "editions/full-classic/pages/chapter-30-page-01.md"
+        },
+        {
+          "id": "chapter-30-page-02",
+          "title": "30. A Thief! (continued)",
+          "path": "editions/full-classic/pages/chapter-30-page-02.md"
+        },
+        {
+          "id": "chapter-31-page-01",
+          "title": "31. A Humbug!",
+          "path": "editions/full-classic/pages/chapter-31-page-01.md"
+        },
+        {
+          "id": "chapter-31-page-02",
+          "title": "31. A Humbug! (continued)",
+          "path": "editions/full-classic/pages/chapter-31-page-02.md"
+        },
+        {
+          "id": "chapter-32-page-01",
+          "title": "32. A Horse Fair",
+          "path": "editions/full-classic/pages/chapter-32-page-01.md"
+        },
+        {
+          "id": "chapter-32-page-02",
+          "title": "32. A Horse Fair (continued)",
+          "path": "editions/full-classic/pages/chapter-32-page-02.md"
+        },
+        {
+          "id": "chapter-32-page-03",
+          "title": "32. A Horse Fair (continued)",
+          "path": "editions/full-classic/pages/chapter-32-page-03.md"
+        },
+        {
+          "id": "chapter-33-page-01",
+          "title": "33. A London Cab Horse",
+          "path": "editions/full-classic/pages/chapter-33-page-01.md"
+        },
+        {
+          "id": "chapter-33-page-02",
+          "title": "33. A London Cab Horse (continued)",
+          "path": "editions/full-classic/pages/chapter-33-page-02.md"
+        },
+        {
+          "id": "chapter-33-page-03",
+          "title": "33. A London Cab Horse (continued)",
+          "path": "editions/full-classic/pages/chapter-33-page-03.md"
+        },
+        {
+          "id": "chapter-34-page-01",
+          "title": "34. An Old War Horse",
+          "path": "editions/full-classic/pages/chapter-34-page-01.md"
+        },
+        {
+          "id": "chapter-34-page-02",
+          "title": "34. An Old War Horse (continued)",
+          "path": "editions/full-classic/pages/chapter-34-page-02.md"
+        },
+        {
+          "id": "chapter-34-page-03",
+          "title": "34. An Old War Horse (continued)",
+          "path": "editions/full-classic/pages/chapter-34-page-03.md"
+        },
+        {
+          "id": "chapter-34-page-04",
+          "title": "34. An Old War Horse (continued)",
+          "path": "editions/full-classic/pages/chapter-34-page-04.md"
+        },
+        {
+          "id": "chapter-35-page-01",
+          "title": "35. Jerry Barker",
+          "path": "editions/full-classic/pages/chapter-35-page-01.md"
+        },
+        {
+          "id": "chapter-35-page-02",
+          "title": "35. Jerry Barker (continued)",
+          "path": "editions/full-classic/pages/chapter-35-page-02.md"
+        },
+        {
+          "id": "chapter-35-page-03",
+          "title": "35. Jerry Barker (continued)",
+          "path": "editions/full-classic/pages/chapter-35-page-03.md"
+        },
+        {
+          "id": "chapter-35-page-04",
+          "title": "35. Jerry Barker (continued)",
+          "path": "editions/full-classic/pages/chapter-35-page-04.md"
+        },
+        {
+          "id": "chapter-36-page-01",
+          "title": "36. The Sunday Cab",
+          "path": "editions/full-classic/pages/chapter-36-page-01.md"
+        },
+        {
+          "id": "chapter-36-page-02",
+          "title": "36. The Sunday Cab (continued)",
+          "path": "editions/full-classic/pages/chapter-36-page-02.md"
+        },
+        {
+          "id": "chapter-36-page-03",
+          "title": "36. The Sunday Cab (continued)",
+          "path": "editions/full-classic/pages/chapter-36-page-03.md"
+        },
+        {
+          "id": "chapter-37-page-01",
+          "title": "37. The Golden Rule",
+          "path": "editions/full-classic/pages/chapter-37-page-01.md"
+        },
+        {
+          "id": "chapter-37-page-02",
+          "title": "37. The Golden Rule (continued)",
+          "path": "editions/full-classic/pages/chapter-37-page-02.md"
+        },
+        {
+          "id": "chapter-37-page-03",
+          "title": "37. The Golden Rule (continued)",
+          "path": "editions/full-classic/pages/chapter-37-page-03.md"
+        },
+        {
+          "id": "chapter-38-page-01",
+          "title": "38. Dolly and a Real Gentleman",
+          "path": "editions/full-classic/pages/chapter-38-page-01.md"
+        },
+        {
+          "id": "chapter-38-page-02",
+          "title": "38. Dolly and a Real Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-38-page-02.md"
+        },
+        {
+          "id": "chapter-38-page-03",
+          "title": "38. Dolly and a Real Gentleman (continued)",
+          "path": "editions/full-classic/pages/chapter-38-page-03.md"
+        },
+        {
+          "id": "chapter-39-page-01",
+          "title": "39. Seedy Sam",
+          "path": "editions/full-classic/pages/chapter-39-page-01.md"
+        },
+        {
+          "id": "chapter-39-page-02",
+          "title": "39. Seedy Sam (continued)",
+          "path": "editions/full-classic/pages/chapter-39-page-02.md"
+        },
+        {
+          "id": "chapter-39-page-03",
+          "title": "39. Seedy Sam (continued)",
+          "path": "editions/full-classic/pages/chapter-39-page-03.md"
+        },
+        {
+          "id": "chapter-40-page-01",
+          "title": "40. Poor Ginger",
+          "path": "editions/full-classic/pages/chapter-40-page-01.md"
+        },
+        {
+          "id": "chapter-40-page-02",
+          "title": "40. Poor Ginger (continued)",
+          "path": "editions/full-classic/pages/chapter-40-page-02.md"
+        },
+        {
+          "id": "chapter-41-page-01",
+          "title": "41. The Butcher",
+          "path": "editions/full-classic/pages/chapter-41-page-01.md"
+        },
+        {
+          "id": "chapter-41-page-02",
+          "title": "41. The Butcher (continued)",
+          "path": "editions/full-classic/pages/chapter-41-page-02.md"
+        },
+        {
+          "id": "chapter-41-page-03",
+          "title": "41. The Butcher (continued)",
+          "path": "editions/full-classic/pages/chapter-41-page-03.md"
+        },
+        {
+          "id": "chapter-42-page-01",
+          "title": "42. The Election",
+          "path": "editions/full-classic/pages/chapter-42-page-01.md"
+        },
+        {
+          "id": "chapter-43-page-01",
+          "title": "43. A Friend in Need",
+          "path": "editions/full-classic/pages/chapter-43-page-01.md"
+        },
+        {
+          "id": "chapter-43-page-02",
+          "title": "43. A Friend in Need (continued)",
+          "path": "editions/full-classic/pages/chapter-43-page-02.md"
+        },
+        {
+          "id": "chapter-43-page-03",
+          "title": "43. A Friend in Need (continued)",
+          "path": "editions/full-classic/pages/chapter-43-page-03.md"
+        },
+        {
+          "id": "chapter-44-page-01",
+          "title": "44. Old Captain and his Successor",
+          "path": "editions/full-classic/pages/chapter-44-page-01.md"
+        },
+        {
+          "id": "chapter-44-page-02",
+          "title": "44. Old Captain and his Successor (continued)",
+          "path": "editions/full-classic/pages/chapter-44-page-02.md"
+        },
+        {
+          "id": "chapter-44-page-03",
+          "title": "44. Old Captain and his Successor (continued)",
+          "path": "editions/full-classic/pages/chapter-44-page-03.md"
+        },
+        {
+          "id": "chapter-45-page-01",
+          "title": "45. Jerry's New Year",
+          "path": "editions/full-classic/pages/chapter-45-page-01.md"
+        },
+        {
+          "id": "chapter-45-page-02",
+          "title": "45. Jerry's New Year (continued)",
+          "path": "editions/full-classic/pages/chapter-45-page-02.md"
+        },
+        {
+          "id": "chapter-45-page-03",
+          "title": "45. Jerry's New Year (continued)",
+          "path": "editions/full-classic/pages/chapter-45-page-03.md"
+        },
+        {
+          "id": "chapter-45-page-04",
+          "title": "45. Jerry's New Year (continued)",
+          "path": "editions/full-classic/pages/chapter-45-page-04.md"
+        },
+        {
+          "id": "chapter-46-page-01",
+          "title": "46. Jakes and the Lady",
+          "path": "editions/full-classic/pages/chapter-46-page-01.md"
+        },
+        {
+          "id": "chapter-46-page-02",
+          "title": "46. Jakes and the Lady (continued)",
+          "path": "editions/full-classic/pages/chapter-46-page-02.md"
+        },
+        {
+          "id": "chapter-46-page-03",
+          "title": "46. Jakes and the Lady (continued)",
+          "path": "editions/full-classic/pages/chapter-46-page-03.md"
+        },
+        {
+          "id": "chapter-47-page-01",
+          "title": "47. Hard Times",
+          "path": "editions/full-classic/pages/chapter-47-page-01.md"
+        },
+        {
+          "id": "chapter-47-page-02",
+          "title": "47. Hard Times (continued)",
+          "path": "editions/full-classic/pages/chapter-47-page-02.md"
+        },
+        {
+          "id": "chapter-47-page-03",
+          "title": "47. Hard Times (continued)",
+          "path": "editions/full-classic/pages/chapter-47-page-03.md"
+        },
+        {
+          "id": "chapter-47-page-04",
+          "title": "47. Hard Times (continued)",
+          "path": "editions/full-classic/pages/chapter-47-page-04.md"
+        },
+        {
+          "id": "chapter-48-page-01",
+          "title": "48. Farmer Thoroughgood and his Grandson Willie",
+          "path": "editions/full-classic/pages/chapter-48-page-01.md"
+        },
+        {
+          "id": "chapter-48-page-02",
+          "title": "48. Farmer Thoroughgood and his Grandson Willie (continued)",
+          "path": "editions/full-classic/pages/chapter-48-page-02.md"
+        },
+        {
+          "id": "chapter-48-page-03",
+          "title": "48. Farmer Thoroughgood and his Grandson Willie (continued)",
+          "path": "editions/full-classic/pages/chapter-48-page-03.md"
+        },
+        {
+          "id": "chapter-49-page-01",
+          "title": "49. My Last Home",
+          "path": "editions/full-classic/pages/chapter-49-page-01.md"
+        },
+        {
+          "id": "chapter-49-page-02",
+          "title": "49. My Last Home (continued)",
+          "path": "editions/full-classic/pages/chapter-49-page-02.md"
+        },
+        {
+          "id": "chapter-49-page-03",
+          "title": "49. My Last Home (continued)",
+          "path": "editions/full-classic/pages/chapter-49-page-03.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Cecil Aldin (1870–1935), eighteen colour plates and publisher cover, Black Beauty, Jarrolds for Boots the Chemists, 1916 (Webster Family Library copy)",
+            "sourceUrl": "https://archive.org/details/blackbeautyautob00sewe",
+            "notes": "Authentic original 1916 edition scans, actual plate and printed caption leaves confirmed, landscape plates oriented clockwise; cropped to retain original illustration and paper border, no invented art. Separate historical text edition, exact scene mappings."
+          },
+          "chapters": [
+            {
+              "chapterId": "chapter-15-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-008",
+                  "blockId": "c15-p002",
+                  "path": "illustrations/historic/aldin-leaf-008.webp",
+                  "alt": "A bustling market square with horses, carriages, sheep, dogs and the inn where Beauty stopped at sundown.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-01-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-033",
+                  "blockId": "c01-p001",
+                  "path": "illustrations/historic/aldin-leaf-033.webp",
+                  "alt": "Black foal and chestnut mother beside a clear pond under a leafy tree.",
+                  "width": 631,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-041",
+                  "blockId": "c02-p007",
+                  "path": "illustrations/historic/aldin-leaf-041.webp",
+                  "alt": "Scarlet-coated riders on horseback and hounds pursuing a hare across a field.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-03",
+              "illustrations": [
+                {
+                  "id": "aldin-053",
+                  "blockId": "c03-p009",
+                  "path": "illustrations/historic/aldin-leaf-053.webp",
+                  "alt": "A young dark horse raises his head beside a railway as a train goes past.",
+                  "width": 631,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-07-page-02",
+              "illustrations": [
+                {
+                  "id": "aldin-075",
+                  "blockId": "c07-p005",
+                  "path": "illustrations/historic/aldin-leaf-075.webp",
+                  "alt": "Chestnut Ginger rears while Samson pulls the reins hard.",
+                  "width": 631,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-12-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-109",
+                  "blockId": "c12-p004",
+                  "path": "illustrations/historic/aldin-leaf-109.webp",
+                  "alt": "A dark stormy wood where Beauty and the dog-cart stop at a fallen tree.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-13-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-117",
+                  "blockId": "c13-p001",
+                  "path": "illustrations/historic/aldin-leaf-117.webp",
+                  "alt": "A boy angrily pulls at the reins of a chestnut pony beside a gate while a dog stands nearby.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-16-page-02",
+              "illustrations": [
+                {
+                  "id": "aldin-139",
+                  "blockId": "c16-p012",
+                  "path": "illustrations/historic/aldin-leaf-139.webp",
+                  "alt": "James brings Ginger safely out through the smoke of the inn fire.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-20-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-161",
+                  "blockId": "c20-p002",
+                  "path": "illustrations/historic/aldin-leaf-161.webp",
+                  "alt": "Two horses strain to pull a heavily loaded brick cart from ruts in a muddy road.",
+                  "width": 631,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-23-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-181",
+                  "blockId": "c23-p003",
+                  "path": "illustrations/historic/aldin-leaf-181.webp",
+                  "alt": "York and the grooms attend the fallen chestnut mare Ginger and the standing dark horse beside the carriage.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-24-page-03",
+              "illustrations": [
+                {
+                  "id": "aldin-195",
+                  "blockId": "c24-p015",
+                  "path": "illustrations/historic/aldin-leaf-195.webp",
+                  "alt": "A rider on Beauty leaps the dyke and earth bank after the runaway horse Lizzie.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-24-page-04",
+              "illustrations": [
+                {
+                  "id": "aldin-201",
+                  "blockId": "c24-p027",
+                  "path": "illustrations/historic/aldin-leaf-201.webp",
+                  "alt": "Lord George jumps chestnut Ginger over a ditch during a hunt.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-27-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-217",
+                  "blockId": "c27-p002",
+                  "path": "illustrations/historic/aldin-leaf-217.webp",
+                  "alt": "Two racehorses jump during the steeplechase; Ginger strains to keep up.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-28-page-03",
+              "illustrations": [
+                {
+                  "id": "aldin-229",
+                  "blockId": "c28-p013",
+                  "path": "illustrations/historic/aldin-leaf-229.webp",
+                  "alt": "A man lifts a hoof to remove a stone while a carriage and a rider on a white horse wait.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-32-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-253",
+                  "blockId": "c32-p003",
+                  "path": "illustrations/historic/aldin-leaf-253.webp",
+                  "alt": "At a busy horse fair, men examine horses near tents and flags.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-34-page-03",
+              "illustrations": [
+                {
+                  "id": "aldin-273",
+                  "blockId": "c34-p014",
+                  "path": "illustrations/historic/aldin-leaf-273.webp",
+                  "alt": "Captain, a white army horse with an empty saddle, gallops across the battlefield after losing his rider.",
+                  "width": 631,
+                  "height": 965,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-48-page-01",
+              "illustrations": [
+                {
+                  "id": "aldin-359",
+                  "blockId": "c48-p001",
+                  "path": "illustrations/historic/aldin-leaf-359.webp",
+                  "alt": "Men look over old and tired horses near a red-roofed building at a sale.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-49-page-02",
+              "illustrations": [
+                {
+                  "id": "aldin-373",
+                  "blockId": "c49-p012",
+                  "path": "illustrations/historic/aldin-leaf-373.webp",
+                  "alt": "A black horse pulls a small carriage with a lady seated inside along a quiet country road.",
+                  "width": 917,
+                  "height": 663,
+                  "placement": "full-width",
+                  "caption": "Illustration by Cecil Aldin, 1916."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "All 24 actual original illustrations individually decoded and inspected for identity, continuity, composition, scene mapping, exact Drive readback and WIF transform. No film or modern publisher artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "chapter-01-page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-meadow-classic",
+                  "blockId": "c01-p001",
+                  "path": "illustrations/generated/black-beauty-01-meadow.webp",
+                  "alt": "Black Beauty as a small black foal with a white star and white right hind foot stands beside his bay mother Duchess by a meadow pond.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-01",
+              "illustrations": [
+                {
+                  "id": "generated-02-growing-up-classic",
+                  "blockId": "c03-p004",
+                  "path": "illustrations/generated/black-beauty-02-growing-up.webp",
+                  "alt": "Farmer Grey calmly supports the young adult Black Beauty as he learns to wear a bridle in a quiet green farmyard.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-10-page-04",
+              "illustrations": [
+                {
+                  "id": "generated-04-friends-classic",
+                  "blockId": "c10-p021",
+                  "path": "illustrations/generated/black-beauty-04-friends.webp",
+                  "alt": "Black Beauty, chestnut mare Ginger and small round grey pony Merrylegs stand together in the Birtwick orchard.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-12-page-02",
+              "illustrations": [
+                {
+                  "id": "generated-05-storm-classic",
+                  "blockId": "c12-p007",
+                  "path": "illustrations/generated/black-beauty-05-storm.webp",
+                  "alt": "In heavy rain, Black Beauty stops the dog-cart before a damaged flooded bridge. Squire Gordon sits in the cart while John Manly gently holds the reins.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-12-page-03",
+              "illustrations": [
+                {
+                  "id": "generated-06-safe-home-classic",
+                  "blockId": "c12-p012",
+                  "path": "illustrations/generated/black-beauty-06-safe-home.webp",
+                  "alt": "Back in a warm Birtwick stable, John Manly rubs Black Beauty dry with a towel as Squire Gordon looks gratefully on.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-15-page-01",
+              "illustrations": [
+                {
+                  "id": "generated-07-inn-classic",
+                  "blockId": "c15-p002",
+                  "path": "illustrations/generated/black-beauty-07-inn.webp",
+                  "alt": "Black Beauty and Ginger rest in a lantern-lit inn stable while young groom James checks their hay before leaving for the night.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-16-page-02",
+              "illustrations": [
+                {
+                  "id": "generated-08-rescue-classic",
+                  "blockId": "c16-p012",
+                  "path": "illustrations/generated/black-beauty-08-rescue.webp",
+                  "alt": "James gently leads Ginger away from a smoky inn stable into the open inn yard, where Black Beauty waits safely with another adult.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-18-page-02",
+              "illustrations": [
+                {
+                  "id": "generated-09-doctor-classic",
+                  "blockId": "c18-p009",
+                  "path": "illustrations/generated/black-beauty-09-doctor.webp",
+                  "alt": "John Manly gently strokes Black Beauty outside the doctor’s warmly lit house at night.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-22-page-02",
+              "illustrations": [
+                {
+                  "id": "generated-11-earlshall-classic",
+                  "blockId": "c22-p013",
+                  "path": "illustrations/generated/black-beauty-11-earlshall.webp",
+                  "alt": "Black Beauty and Ginger pull a grand carriage outside Earlshall, their harness neat but their heads held unnaturally high by tight bearing reins.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-28-page-03",
+              "illustrations": [
+                {
+                  "id": "generated-14-hired-horse-classic",
+                  "blockId": "c28-p013",
+                  "path": "illustrations/generated/black-beauty-14-hired-horse.webp",
+                  "alt": "Black Beauty waits beside a modest hired carriage while a thoughtful driver crouches to check his raised hoof on a quiet road.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-32-page-02",
+              "illustrations": [
+                {
+                  "id": "generated-15-horse-fair-classic",
+                  "blockId": "c32-p005",
+                  "path": "illustrations/generated/black-beauty-15-horse-fair.webp",
+                  "alt": "At a bustling Victorian horse fair, kind cabman Jerry Barker gently studies Black Beauty's face and sound legs.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-33-page-02",
+              "illustrations": [
+                {
+                  "id": "generated-16-london-cab-classic",
+                  "blockId": "c33-p005",
+                  "path": "illustrations/generated/black-beauty-16-london-cab.webp",
+                  "alt": "Black Beauty pulls Jerry Barker's dark Victorian cab along a busy London street of brick shops and horse-drawn vehicles.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-37-page-01",
+              "illustrations": [
+                {
+                  "id": "generated-17-polly-classic",
+                  "blockId": "c37-p001",
+                  "path": "illustrations/generated/black-beauty-17-polly.webp",
+                  "alt": "Polly Barker opens the door of the family's modest brick London home to welcome Jerry and Black Beauty after a long day.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-40-page-01",
+              "illustrations": [
+                {
+                  "id": "generated-19-ginger-london-classic",
+                  "blockId": "c40-p002",
+                  "path": "illustrations/generated/black-beauty-19-ginger-london.webp",
+                  "alt": "Black Beauty and his now tired chestnut friend Ginger recognise each other across a quiet London cab stand.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-45-page-01",
+              "illustrations": [
+                {
+                  "id": "generated-21-winter-classic",
+                  "blockId": "c45-p004",
+                  "path": "illustrations/generated/black-beauty-21-winter.webp",
+                  "alt": "A cold winter London evening, with Black Beauty and Jerry waiting beside the cab under a glowing street lamp in falling snow.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-46-page-02",
+              "illustrations": [
+                {
+                  "id": "generated-22-hard-times-classic",
+                  "blockId": "c46-p015",
+                  "path": "illustrations/generated/black-beauty-22-hard-times.webp",
+                  "alt": "A weary black horse with a white star stands beside a heavily loaded delivery wagon. A concerned woman strokes him while driver Jakes listens.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-48-page-02",
+              "illustrations": [
+                {
+                  "id": "generated-23-farmer-classic",
+                  "blockId": "c48-p021",
+                  "path": "illustrations/generated/black-beauty-23-farmer.webp",
+                  "alt": "Farmer Thoroughgood and his grandson Willie gently welcome the tired Black Beauty to a peaceful rural paddock.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "classic"
+    }
+  ]
+}

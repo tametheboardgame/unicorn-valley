@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1jKM0fbB0OlzQvs_jTKjY4Hds4rJg4G0A"
+  },
+  "expectedSourceName": "sh2-b03-mice-06-dolls-return-v02.png",
+  "destination": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-06-dolls-return.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

@@ -1,0 +1,551 @@
+{
+  "date": "2026-12-30",
+  "scope": "Independent Potter pre-generation historic-art review; final reader placement and generated review pending",
+  "reviewedHead": "e49773f4c4bfbaed9064f0bae26cfae43fd28632",
+  "assets": [
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-08",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-08.webp",
+      "dimensions": [518, 584],
+      "bytes": 35730,
+      "sha256": "5d2afd70b053e69410ea4946271f43b97f213dc07d012766557ee51aef942f32",
+      "gitBlob": "17f19c9a8da15af0427e002b7fcb0eb1f285c627",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-11",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-11.webp",
+      "dimensions": [458, 632],
+      "bytes": 35058,
+      "sha256": "3d23ea40f5de5b7bcb238909a2d35b2ca35dcc0c6a3a56f656bb099aec6ee861",
+      "gitBlob": "e8925d50ddf79abadd879a5de08d4f6276bfda92",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-12",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-12.webp",
+      "dimensions": [498, 608],
+      "bytes": 28952,
+      "sha256": "1b3f7e18a63b465d5099665937d1fb054617c5b934c3169f8b1ccac038999815",
+      "gitBlob": "b3be163ebe254b4c96d3f5cd7bccef42b97fdc2e",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-15",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-15.webp",
+      "dimensions": [470, 530],
+      "bytes": 30630,
+      "sha256": "11e9db721254535d94f0de4fd2e4fba2a38c6fdc5583e219f455a550ed3f94e4",
+      "gitBlob": "947001028bfe16d2b7ccc864c3546226d2a0811c",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-16",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-16.webp",
+      "dimensions": [524, 440],
+      "bytes": 32234,
+      "sha256": "05b87d89125e9f5ecd4c0cd5b9809aa55e9d7286a653ec0062017cf85d0a7f9f",
+      "gitBlob": "72897c280e5e251ec7965574e11be94402e55afc",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-19",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-19.webp",
+      "dimensions": [541, 434],
+      "bytes": 27020,
+      "sha256": "ce726ca754a9c29244c97213da1f34eab50d844b3fdeea2dcdc05a5f363610b6",
+      "gitBlob": "48d19f1e26b34560218cf066312c59e9c35d6d21",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-20",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-20.webp",
+      "dimensions": [517, 536],
+      "bytes": 24978,
+      "sha256": "9afedc19b584c9cce429d70fe4f95c56763b99434671dcdc8c64c19a6b4f9f61",
+      "gitBlob": "a7ba9fa81e70cec0f3a39e3e1677f81458cd2788",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-23",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-23.webp",
+      "dimensions": [511, 584],
+      "bytes": 46624,
+      "sha256": "d462d69f6924540467d8ca73236ed830e79a3314402d31c0898675a63da0c4a3",
+      "gitBlob": "7d8b9d840b48720ec4cd52435a4458417ce56380",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-24",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-24.webp",
+      "dimensions": [493, 596],
+      "bytes": 46196,
+      "sha256": "e6a98753e5d970dc85a9b012c6aa3dd20d3a9dccec104d7f702ac7904e8ac371",
+      "gitBlob": "568cd042772167470aeea816d1ff1a30937b7dc5",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-27",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-27.webp",
+      "dimensions": [523, 446],
+      "bytes": 41244,
+      "sha256": "808819c84a5ba5ee7cf7c7fd22b8f1a5e8828a5b8b41cfa86f3a26ceeab7f5fe",
+      "gitBlob": "076fc6b930d3d72cb9e9e2678d7016b6e25e16ce",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-28",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-28.webp",
+      "dimensions": [457, 536],
+      "bytes": 35588,
+      "sha256": "7e2dc831c2bdfcc21aba2eb6d50437d70d958ffb48ec25282d2f740d6ba80ccf",
+      "gitBlob": "aed9bf9a87343eac1c07b81f872fb85f632aa3cb",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-31",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-31.webp",
+      "dimensions": [535, 512],
+      "bytes": 50074,
+      "sha256": "64906d35296b7460a717b36ceba4e1dade97d79594eb26a55738935ea7cbc379",
+      "gitBlob": "ea8a6a92e4e3bbd82074b4eaa90bcd1f82cf8a1a",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-32",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-32.webp",
+      "dimensions": [491, 482],
+      "bytes": 35658,
+      "sha256": "66fcf6dd316de2d93fa5ea5a1e3ceed0a91e75916c977d6329e3b0e19135c7ff",
+      "gitBlob": "08440438532afa22ec4ee1d2844818ece3b73df6",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-35",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-35.webp",
+      "dimensions": [505, 482],
+      "bytes": 22580,
+      "sha256": "6269e4376072a364750666903c30076d573818d6df08b89b2e664cc4db0b91e7",
+      "gitBlob": "7ae863b20834f4d42d48ee06152995650001aaa9",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-36",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-36.webp",
+      "dimensions": [487, 590],
+      "bytes": 28590,
+      "sha256": "9c7b868bcc9b582e3046b4f9e7db71bec32c90b28b39e503edaf954fa81354d9",
+      "gitBlob": "3d3f5316ce5b05b0fa81556493bee817bbccde31",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-39",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-39.webp",
+      "dimensions": [487, 530],
+      "bytes": 39316,
+      "sha256": "a8ef2cc5bdd83fd5d5758624537f5a850eadf3da21be7e8e7debf4745d83e438",
+      "gitBlob": "5b70851dfa727e21534d28784a92daebc2f35064",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-40",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-40.webp",
+      "dimensions": [427, 524],
+      "bytes": 24762,
+      "sha256": "79b68c4262ba406d14efe82aa8df78ce2afdef980389a9259a8b73a39a2c1863",
+      "gitBlob": "85628e805dec8b687dfe7d1e501ac4f9143a988d",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-43",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-43.webp",
+      "dimensions": [439, 548],
+      "bytes": 22102,
+      "sha256": "6e21b2dcd20286f6dad82cc5750cf1cbf2b3892df1ad6b73705b6f7b85c91f03",
+      "gitBlob": "978d772cd6ce44869c35f0d9613931fb23708769",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-44",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-44.webp",
+      "dimensions": [487, 566],
+      "bytes": 30572,
+      "sha256": "075c7f50e3caf1ac94377a5d69f0c50d574adb3827c1ea01e34db7ded5c43b40",
+      "gitBlob": "42aa1a5b8966385c9feaf0f5e8db7ff48dbe02ae",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-47",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-47.webp",
+      "dimensions": [499, 584],
+      "bytes": 47324,
+      "sha256": "69b21627afe9db512421e02dcd66b3dac39a162a6eebbd770dcf90cef578070c",
+      "gitBlob": "34eab9287a4e12f5bc63a73af719ddf8b8286f2c",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-48",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-48.webp",
+      "dimensions": [505, 590],
+      "bytes": 40560,
+      "sha256": "b6503314ea506efa9a107b6509f7d845036ea0e11b19d463156a4650a4107328",
+      "gitBlob": "64b1f832ddb095c074b07d6acc8f77912fe4c371",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-51",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-51.webp",
+      "dimensions": [505, 416],
+      "bytes": 32056,
+      "sha256": "ec4ece9437ec0c299ffa4c393e9943dd5c5697ed37fd609e36c018a2fdac4c67",
+      "gitBlob": "d6a2193fee875e1afa091e67571f13173a50c5b1",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-52",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-52.webp",
+      "dimensions": [481, 554],
+      "bytes": 33846,
+      "sha256": "aa91d01d842430c1a0c9fa02b9d3f2d1973e3476b45193fee3e2e3f887a65d48",
+      "gitBlob": "c62299bf22f470785c1e85911aed952d3db89272",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-55",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-55.webp",
+      "dimensions": [475, 584],
+      "bytes": 33372,
+      "sha256": "bb178fc6a30cbf60b1e5a93b2ea9046b7abc84635c5e4bf99e5b2b99d3852f7a",
+      "gitBlob": "01a649b9e435b29e461732c87ef2bba183cbd54f",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-57",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-57.webp",
+      "dimensions": [481, 572],
+      "bytes": 30922,
+      "sha256": "c0cb213b18f24234ec5e7ca5016512df367f0313e2ee66b7c07ab1aafc189c48",
+      "gitBlob": "466d4975677f4691a27f6614464e9e05ed019e41",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-58",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-58.webp",
+      "dimensions": [523, 470],
+      "bytes": 35534,
+      "sha256": "9049b6586cf9755e26b3bc51dc9131dae4af36eda1da8c53ec9cc17eb6546e93",
+      "gitBlob": "41ec3a37a5322c9f33dcc63cbeb3c3dc20ed6e65",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-tom-kitten",
+      "assetId": "potter-frontispiece",
+      "path": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-frontispiece.webp",
+      "dimensions": [494, 596],
+      "bytes": 42670,
+      "sha256": "bb478eba6089c57b5783806736ff69c56908da8113d86e31f05fba9d71913bb2",
+      "gitBlob": "af222909edc658582da52fb110e19646dd7003b1",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-08",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-08.webp",
+      "dimensions": [404, 480],
+      "bytes": 77414,
+      "sha256": "d98c5dd8b501e0be3a3fd0c0ac734bd6e1cb49b10523d335569e91bf65c5ea95",
+      "gitBlob": "7731dbde33d240ff53e9eda00b4b8ebb75a925f1",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-11",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-11.webp",
+      "dimensions": [398, 478],
+      "bytes": 77958,
+      "sha256": "e6ed85088c0570626157de9ac66e7e3f450a070b03bc1ed837131e851cc25372",
+      "gitBlob": "51e1e7743d633de6667f1317a7088f17a0b23a14",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-14",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-14.webp",
+      "dimensions": [473, 394],
+      "bytes": 93476,
+      "sha256": "e12a189b2d34b8dc9ff0356b251f76240d7b746ab893c213bb102f75d6e84779",
+      "gitBlob": "954e768b1658652cef6c2aa69ab1a4c4a3516a50",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-17",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-17.webp",
+      "dimensions": [395, 480],
+      "bytes": 69288,
+      "sha256": "3dd755a22405c22e619ce22cd02f2059bf9f97eac6a8739c34601c0eb3e39edc",
+      "gitBlob": "e2f0a59169e27dca0325c9696e8701b590c652ae",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-20",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-20.webp",
+      "dimensions": [412, 497],
+      "bytes": 71484,
+      "sha256": "45de1159cddcc852fd3dc01e1a128ca0128fdf4958a90924aec7cfc7895d53f0",
+      "gitBlob": "ea2d897d983425b802551274ce4366918253f9c8",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-23",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-23.webp",
+      "dimensions": [398, 484],
+      "bytes": 84496,
+      "sha256": "c92677ef73c56fab8b8384a3cded0895e90c982efb89d05917c605d36016219f",
+      "gitBlob": "6425336b49772f81f06b3c040e06e2b559ae1214",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-26",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-26.webp",
+      "dimensions": [482, 401],
+      "bytes": 81308,
+      "sha256": "12dcb8d029b6032edaef3d6fc3741a1d4571cef8a2a3286098d33f2b30f61cba",
+      "gitBlob": "374fe96ac6d6bcf647155d57bfb909121e295e36",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-29",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-29.webp",
+      "dimensions": [482, 403],
+      "bytes": 70058,
+      "sha256": "512584f0d0de11cebbbc8f6a96893736fd87c1e703962983c8c767bfa346c803",
+      "gitBlob": "8b7f2aece0744cc4d6327afe8e1fa07f7fe4599e",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-32",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-32.webp",
+      "dimensions": [395, 476],
+      "bytes": 74954,
+      "sha256": "b476f7748da3d7ed642dd82b827afcb4cd55a26d72f08637234b9d8aa063dbab",
+      "gitBlob": "6364fb3e6ff636d7154c6077b6efc9ddb47db776",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-35",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-35.webp",
+      "dimensions": [394, 476],
+      "bytes": 76054,
+      "sha256": "93f3d419a78f8119d18ec59321b4480a1dd83f971f48f8bebd3e73d39064d9a9",
+      "gitBlob": "5a3f208e7a6be65f5feb7f8a9ceaa126a0623741",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-38",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-38.webp",
+      "dimensions": [403, 484],
+      "bytes": 78002,
+      "sha256": "fee2a224e3d1c1ac326585834f3a6dd2f91601123d774cbbfb89ec64c95f4206",
+      "gitBlob": "f3e335e176d10e082f545433e468bd69930658cf",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-41",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-41.webp",
+      "dimensions": [504, 417],
+      "bytes": 92256,
+      "sha256": "d2d74e8d7c9711a59da5715061b94df43b103f66cd4961ff911ad700f393e8fb",
+      "gitBlob": "d96f3cff69455ea0889b7bb93406279dfb0393bf",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-44",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-44.webp",
+      "dimensions": [403, 475],
+      "bytes": 77384,
+      "sha256": "651202836f28560bc48847bf3f92f3f41fdfb346f6f5e08da93ce997fc98b8bd",
+      "gitBlob": "7753b33307c0749d11357fab5c60cc51f466b2c0",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-47",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-47.webp",
+      "dimensions": [414, 492],
+      "bytes": 91480,
+      "sha256": "1992afe711acd6378f8da3650f00cab323ffbe606a16333cdb1aad007f8b4713",
+      "gitBlob": "313fb745522e1404a82c7979fab3e3d73474bf6e",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-50",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-50.webp",
+      "dimensions": [471, 394],
+      "bytes": 79250,
+      "sha256": "b4d1819e3827f27fab179a2f2b7482302685b6e5f851f5d61b7056547cd317a2",
+      "gitBlob": "c9f0098f2db2cf3fbaf05cc826097e937fdd2aae",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-53",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-53.webp",
+      "dimensions": [420, 503],
+      "bytes": 67194,
+      "sha256": "ed36bc83c3dd33acca97c15604386515afdd1644a0c8143a2fd788d2b4d23de9",
+      "gitBlob": "3a679ce6a92d7951b2827bde8c8cbafbab8b3755",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-56",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-56.webp",
+      "dimensions": [506, 416],
+      "bytes": 82714,
+      "sha256": "0a29132027f5bf62a4149a052430d187acdd9a0d11073013f6bf57320e3ff8fa",
+      "gitBlob": "7f003e5d9185dc723f62a38864959eab4f35a295",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-59",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-59.webp",
+      "dimensions": [477, 401],
+      "bytes": 72778,
+      "sha256": "c2a7343baef18146457c71fa5a79303fa1948635e438574a3c1128752649f8c7",
+      "gitBlob": "ce5b55c87aa906e16def3dd5b80f9b5a4578061c",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-62",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-62.webp",
+      "dimensions": [394, 474],
+      "bytes": 95306,
+      "sha256": "8178c6ffb8168d7fd6a822fc7ad43acd78a2346bd0752b59201bb0b3c07efa83",
+      "gitBlob": "8abed86d9645b40c0454ce78440f647a5882dfcf",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-65",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-65.webp",
+      "dimensions": [397, 476],
+      "bytes": 78724,
+      "sha256": "594290f5f1551ca0f5c78c66f2fc070828a81fd0bb0ec887ac07fee76b1a553a",
+      "gitBlob": "bbb96ec302fa6d14dc0e6141c6e615a74a500e4b",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-68",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-68.webp",
+      "dimensions": [474, 402],
+      "bytes": 79164,
+      "sha256": "005b607f888b60625a009ac9e31f11d71721ece144039460f5a092fb8a156c7e",
+      "gitBlob": "c76e9c68a980141761fee2c531904c76454ae7c6",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-71",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-71.webp",
+      "dimensions": [481, 403],
+      "bytes": 79996,
+      "sha256": "8256c1cb2c9b24c0ad8037554815e696826139bf5e2d3b4c7420391300ee3037",
+      "gitBlob": "0ff78543ec6b6471926ed636ceb4f526eb656710",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-74",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-74.webp",
+      "dimensions": [391, 479],
+      "bytes": 88860,
+      "sha256": "2b2876c7c56833656d5257c24a5204852a03f3f4d3ab56a25335697591df709c",
+      "gitBlob": "4b8bb89c7dfb0b826d3df839175c86533c7d43b9",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-77",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-77.webp",
+      "dimensions": [499, 420],
+      "bytes": 81410,
+      "sha256": "c34f4ed72e6fa53ec6c82bc884ba67c1c5b0c96af9f37648f7f26ee24abdaedd",
+      "gitBlob": "e3bfceb12c9b801560078c71a5942ce2f5bf4377",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-81",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-81.webp",
+      "dimensions": [504, 415],
+      "bytes": 63098,
+      "sha256": "cac5f2cd481c9c81c1af96646ccf08711bfe62adb609da34b60e66a93ec7290e",
+      "gitBlob": "5fe7a49d41e931ae0ed199878abd24c1ed37fd95",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-84",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-84.webp",
+      "dimensions": [414, 492],
+      "bytes": 81418,
+      "sha256": "f9bb23c669164a09d91c8706b8b1309af97eb24632eb65ba2629c3864bc74a05",
+      "gitBlob": "f90837bba500d0c0b62d046b9fe20b7f769476f7",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    },
+    {
+      "titleId": "the-tale-of-two-bad-mice",
+      "assetId": "potter-frontispiece",
+      "path": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-frontispiece.webp",
+      "dimensions": [430, 496],
+      "bytes": 70826,
+      "sha256": "5cbf226126296c779028ec084f97d7325e538b41551a04ff48d12834faddcd63",
+      "gitBlob": "619a972ea3c09986e9c11d9e4e867e6b0cb89f4e",
+      "actualVisualReview": "Independent decoded WebP inspection matched original plate sequence, subject, colour and composition; no introduced cropping or duplicate scene. Final page placement review pending."
+    }
+  ],
+  "editorialReview": {
+    "twoBadMice": "Four-chapter Modern read, dolls' white/red house and room scale, mice identity and original sequence from false meal through stolen objects and coin/housekeeping restitution coherent. All 27 historic views visually correct and original muted colours retained.",
+    "tomKitten": "Four-chapter Modern read, Mittens/Moppet/Tom clothing loss and three ducks in exact sequence; subsequent floated-off clothes consistent. All 27 actual historic WebPs viewed, no missing heads or added artifacts; match original plate series."
+  }
+}

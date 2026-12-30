@@ -1,0 +1,70 @@
+{
+  "status": "all_selected_actual_scene_variants_visually_reviewed_staging_in_progress",
+  "provenance": "SHA256 calculated independently from original selected ImageGen data URI bytes; cross-check against local source transfer and Drive metadata before final WIF.",
+  "selection": {
+    "sh2-b03-mice-01-doorstep-v02.png": {
+      "sha256": "f1e95288c685eac73804bc4816e9a7efc16753a2da0793001fc5056c82d2ddd9",
+      "bytes": 3381763
+    },
+    "sh2-b03-mice-02-feast-v02.png": {
+      "sha256": "6e0f8f3337390f46d42cfd0e945c460ab561992387dd54edb31125d5e100c393",
+      "bytes": 3591018
+    },
+    "sh2-b03-mice-03-plaster-v02.png": {
+      "sha256": "f2364c5e85213c0c37a102ba28d528adc55d6ca30d2a0ebfb1ddd5ae58f264e6",
+      "bytes": 3696172
+    },
+    "sh2-b03-mice-04-paper-fire-v02.png": {
+      "sha256": "c893b8b3b8e96a7404f0750bc51319ab9160c803a58f86fb5cc738d522395440",
+      "bytes": 3527985
+    },
+    "sh2-b03-mice-05-bolster-v01.png": {
+      "sha256": "dc2fc7d4f2fa94703229c12671dbeb89e0efc6edf270bab70a9e5cf2c15861e2",
+      "bytes": 3351851
+    },
+    "sh2-b03-mice-06-dolls-return-v02.png": {
+      "sha256": "e003648aa59e8344da669b6bcb00e49e695166dd7a9dbc48f88a42e7602d1c8c",
+      "bytes": 3479855
+    },
+    "sh2-b03-mice-07-christmas-coin-v02.png": {
+      "sha256": "9971c31759580b0233956ebff40b6b7f53aeb1e584c6a91578eec933ec90fac2",
+      "bytes": 3538117
+    },
+    "sh2-b03-mice-08-sweeping-v01.png": {
+      "sha256": "d55ea4b8f752c910aa6bb333322eecf0d31b62cc86cf554b40bdb7a315aa46d7",
+      "bytes": 3184389
+    },
+    "sh2-b03-kitten-01-kittens-v01.png": {
+      "sha256": "f857026d54375ec491070219344a3ae31d6aae5d398a6761106b34a77332de63",
+      "bytes": 3715565
+    },
+    "sh2-b03-kitten-02-tea-clothes-v01.png": {
+      "sha256": "5ba55b3c35ca4d5f6b4cf8e8d0e182057f2f571afa661d82af054a5a53ca105e",
+      "bytes": 3676845
+    },
+    "sh2-b03-kitten-03-spills-v01.png": {
+      "sha256": "731c6c9501b4f4502581a29adae65da5d6eb850c78a0df65060357d55abe1874",
+      "bytes": 3770649
+    },
+    "sh2-b03-kitten-04-wall-v02.png": {
+      "sha256": "01241726d32f5bf4f79c2db1224047a480a7782642c24a9e812d90a1ccfb3f2c",
+      "bytes": 3880525
+    },
+    "sh2-b03-kitten-05-ducks-v02.png": {
+      "sha256": "f4bf894fb8af4a1cd5e2c3f36724cf579ee313b69d83ae43612ed3c49e321000",
+      "bytes": 3786602
+    },
+    "sh2-b03-kitten-06-drake-v02.png": {
+      "sha256": "f93cd62f494f2c0c012da44b523945f3be9f16390cf57f2283f5b60c86239ccd",
+      "bytes": 3548215
+    },
+    "sh2-b03-kitten-07-upstairs-v01.png": {
+      "sha256": "bb0a58d8808ab0889a10008afa07ad1cd5a5399be5663f1d551cd86b0d7e06cf",
+      "bytes": 3466379
+    },
+    "sh2-b03-kitten-08-pond-v02.png": {
+      "sha256": "4f4567385f93894f7ed95d9b93e85108619b40292d8ba6c37d5c9a1ec972d756",
+      "bytes": 3568135
+    }
+  }
+}

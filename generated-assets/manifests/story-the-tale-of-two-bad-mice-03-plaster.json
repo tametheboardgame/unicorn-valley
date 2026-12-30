@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1UtomxbLk79T3XpKyax5IrQiUosvTvpIB"
+  },
+  "expectedSourceName": "sh2-b03-mice-03-plaster-v02.png",
+  "destination": "public/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-03-plaster.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1wN8n4DTsdZ60phXS1CqrBMBZCUijmAhZ"
+  },
+  "expectedSourceName": "sh2-b03-the-nightingale-08-free-friend-v01.png",
+  "destination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-08-free-friend.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1xhO6DzvCd0yLpQhdLZlX-wp-YfTsV0bu"
+  },
+  "expectedSourceName": "sh2-b03-the-nightingale-06-open-window-v01.png",
+  "destination": "public/stories/the-nightingale/illustrations/generated/the-nightingale-06-open-window.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

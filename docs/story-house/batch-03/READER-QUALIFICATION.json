@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B03",
+  "qualifiedAgainst": "fc002a0e54df2ea7723201ea9ed8e747df703072",
+  "status": "reader_and_cover_qualification_passed",
+  "scope": {
+    "newTitles": 10,
+    "newEditions": 20,
+    "addedPages": 451,
+    "totalTitles": 47,
+    "totalEditions": 85,
+    "totalPages": 1764,
+    "oldEntriesUnchanged": 37
+  },
+  "independentVisualReview": {
+    "actualModernSourcePNGs": 110,
+    "actualGitModernWebPs": 110,
+    "actualHistoricalArtworks": 110,
+    "unmatchedSourceOrMaterialisedHash": 0
+  },
+  "actualReader": {
+    "pageVisits": 1804,
+    "decodedImagePlacements": 820,
+    "runs": [
+      {
+        "route": "physical",
+        "viewport": [800, 1280],
+        "titles": {
+          "black-beauty": {
+            "pages": 302,
+            "images": 67,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 302,
+        "decodedImagePlacements": 67,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "2297ddd676036721b5c972a1bafd8331988d72dd1a6f6a847fd414533742ea28"
+      },
+      {
+        "route": "title",
+        "viewport": [800, 1280],
+        "titles": {
+          "black-beauty": {
+            "pages": 302,
+            "images": 67,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 302,
+        "decodedImagePlacements": 67,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "82a6dbd1323cef9d1a47f0275749c63423a9e9470076f63e8ab86de8b0ae368c"
+      },
+      {
+        "route": "physical",
+        "viewport": [800, 1280],
+        "titles": {
+          "rapunzel": {
+            "pages": 26,
+            "images": 23,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "rumpelstiltskin": {
+            "pages": 22,
+            "images": 19,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 48,
+        "decodedImagePlacements": 42,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "216ae8add23666e117bf0cf2db100097fa49d87d49f819ece9c9d2f141295826"
+      },
+      {
+        "route": "title",
+        "viewport": [800, 1280],
+        "titles": {
+          "rapunzel": {
+            "pages": 26,
+            "images": 23,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "rumpelstiltskin": {
+            "pages": 22,
+            "images": 19,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 48,
+        "decodedImagePlacements": 42,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "5ac063d187d92c1568ba0dd96ca057d9cf390041a91f3882eb3a3df75b5e26f9"
+      },
+      {
+        "route": "physical",
+        "viewport": [800, 1280],
+        "titles": {
+          "the-phoenix-and-the-carpet": {
+            "pages": 322,
+            "images": 75,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 322,
+        "decodedImagePlacements": 75,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "08979400ca6b8d2d59b470a768987d3bb21f7aba6dbc4a3033e2a4c54ce175ba"
+      },
+      {
+        "route": "title",
+        "viewport": [800, 1280],
+        "titles": {
+          "the-phoenix-and-the-carpet": {
+            "pages": 322,
+            "images": 75,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 322,
+        "decodedImagePlacements": 75,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "bdd221ff2395c1286ebbfdb90a8c0c684c110723c89f12a1c6f95ed6e85ba7c2"
+      },
+      {
+        "route": "physical",
+        "viewport": [800, 1280],
+        "titles": {
+          "the-tale-of-tom-kitten": {
+            "pages": 26,
+            "images": 68,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-tale-of-two-bad-mice": {
+            "pages": 26,
+            "images": 67,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-nightingale": {
+            "pages": 34,
+            "images": 23,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-little-mermaid": {
+            "pages": 84,
+            "images": 27,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 170,
+        "decodedImagePlacements": 185,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "4fc54d3f98488e4c6d86addd159f8c933adfb3b107f83a71115cef96d51a3073"
+      },
+      {
+        "route": "title",
+        "viewport": [800, 1280],
+        "titles": {
+          "the-tale-of-tom-kitten": {
+            "pages": 26,
+            "images": 68,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-tale-of-two-bad-mice": {
+            "pages": 26,
+            "images": 67,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-nightingale": {
+            "pages": 34,
+            "images": 23,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-little-mermaid": {
+            "pages": 84,
+            "images": 27,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 170,
+        "decodedImagePlacements": 185,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "15786fd183e10e09d2b688557d89432b2a56509b2d7dd8319b4229b6f4d042c7"
+      },
+      {
+        "route": "physical",
+        "viewport": [800, 1280],
+        "titles": {
+          "puss-in-boots": {
+            "pages": 30,
+            "images": 20,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "the-sleeping-beauty": {
+            "pages": 30,
+            "images": 21,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 60,
+        "decodedImagePlacements": 41,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "b9bdae27c3977730212715703af7dbcba76db90f0b942ce5946c6c6367d914cf"
+      },
+      {
+        "route": "title",
+        "viewport": [800, 1280],
+        "titles": {
+          "puss-in-boots": {
+            "pages": 30,
+            "images": 20,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "the-sleeping-beauty": {
+            "pages": 30,
+            "images": 21,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          }
+        },
+        "pages": 60,
+        "decodedImagePlacements": 41,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "28e88f505045d41049dd7e1207055ce7d4991b3daefd741f820c8205450fda8b"
+      }
+    ]
+  },
+  "placementRefinements": [
+    {
+      "status": "success",
+      "route": "title",
+      "result": [
+        {
+          "title": "puss-in-boots",
+          "asset": "generated-05-lion",
+          "oldChapter": "page-05",
+          "oldBlock": "p046",
+          "newChapter": "page-05",
+          "newBlock": "p045",
+          "anchor": "p045",
+          "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-05-lion.webp",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "title": "black-beauty",
+          "asset": "generated-09-doctor-classic",
+          "oldChapter": "chapter-18-page-04",
+          "oldBlock": "c18-p013",
+          "newChapter": "chapter-18-page-02",
+          "newBlock": "c18-p009",
+          "anchor": "c18-p009",
+          "src": "/stories/black-beauty/illustrations/generated/black-beauty-09-doctor.webp",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "adventureSaveUnchanged": true,
+      "errors": []
+    },
+    {
+      "status": "success",
+      "route": "physical",
+      "result": [
+        {
+          "title": "puss-in-boots",
+          "asset": "generated-05-lion",
+          "oldChapter": "page-05",
+          "oldBlock": "p046",
+          "newChapter": "page-05",
+          "newBlock": "p045",
+          "anchor": "p045",
+          "src": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-05-lion.webp",
+          "width": 1536,
+          "height": 1024
+        },
+        {
+          "title": "black-beauty",
+          "asset": "generated-09-doctor-classic",
+          "oldChapter": "chapter-18-page-04",
+          "oldBlock": "c18-p013",
+          "newChapter": "chapter-18-page-02",
+          "newBlock": "c18-p009",
+          "anchor": "c18-p009",
+          "src": "/stories/black-beauty/illustrations/generated/black-beauty-09-doctor.webp",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "adventureSaveUnchanged": true,
+      "errors": []
+    }
+  ],
+  "note": "Both actual Title menu and VillageInteriorScene story table (diagnostic positioning, actual interaction) entered the reader using isolated touch contexts. Every edition/art combination navigated; image src, alt, dimensions, order, block anchor (except picture-page layouts), text blocks and synthetic continuation heading absence checked. No changes to disposable Adventure data apart from intended Story Reading and timestamps. Anchor refinements independently verified in both actual entrances. Final Phoenix cover check separately appended.",
+  "coverRefinement": [
+    {
+      "status": "success",
+      "route": "title",
+      "modern": {
+        "src": "/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-22-theatre-rescue.webp",
+        "alt": "The phoenix brings the carpet to help the children leave the theatre safely.",
+        "w": 1536,
+        "h": 1024,
+        "objectFit": "cover"
+      },
+      "classic": {
+        "src": "/stories/the-phoenix-and-the-carpet/illustrations/historic/strand-title.webp",
+        "alt": "Original Strand illustrated title header: siblings riding the carpet with the phoenix flying above; original title lettering.",
+        "w": 1010,
+        "h": 654,
+        "objectFit": "contain"
+      },
+      "wide": {
+        "src": "/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-22-theatre-rescue.webp",
+        "alt": "The phoenix brings the carpet to help the children leave the theatre safely.",
+        "w": 1536,
+        "h": 1024,
+        "objectFit": "cover"
+      },
+      "bookmark": "the-topless-tower",
+      "adventureSaveUnchanged": true,
+      "errors": []
+    },
+    {
+      "status": "success",
+      "route": "physical",
+      "modern": {
+        "src": "/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-22-theatre-rescue.webp",
+        "alt": "The phoenix brings the carpet to help the children leave the theatre safely.",
+        "w": 1536,
+        "h": 1024,
+        "objectFit": "cover"
+      },
+      "classic": {
+        "src": "/stories/the-phoenix-and-the-carpet/illustrations/historic/strand-title.webp",
+        "alt": "Original Strand illustrated title header: siblings riding the carpet with the phoenix flying above; original title lettering.",
+        "w": 1010,
+        "h": 654,
+        "objectFit": "contain"
+      },
+      "wide": {
+        "src": "/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-22-theatre-rescue.webp",
+        "alt": "The phoenix brings the carpet to help the children leave the theatre safely.",
+        "w": 1536,
+        "h": 1024,
+        "objectFit": "cover"
+      },
+      "bookmark": "the-topless-tower",
+      "adventureSaveUnchanged": true,
+      "errors": []
+    }
+  ]
+}

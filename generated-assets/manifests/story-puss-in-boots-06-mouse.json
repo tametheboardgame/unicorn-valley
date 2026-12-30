@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1vlEN1kHpxCNeuqBon_91fdhipC6Tk5Ul"
+  },
+  "expectedSourceName": "sh2-b03-puss-in-boots-06-mouse-v02.png",
+  "destination": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-06-mouse.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

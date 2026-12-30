@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "stream": "story-house",
-  "status": "complete",
-  "workPackage": null,
-  "workPackagePath": null,
-  "branch": null,
-  "prNumber": null,
-  "baseMainSha": null,
+  "status": "in_progress",
+  "workPackage": "R6.5-WP19SH2",
+  "workPackagePath": "docs/work-packages/R6.5-WP19SH2-STORY-HOUSE-LIBRARY-EXPANSION.md",
+  "branch": "agent/story-house-b03-preview",
+  "prNumber": 463,
+  "baseMainSha": "fc002a0e54df2ea7723201ea9ed8e747df703072",
   "updatedOn": "2026-12-30",
-  "note": "SH2-B02 #460 released at af70fa10ba9e93cb4c784ce849e6e5034acec43a; candidate CI 52727667847 attempt 2, immutable smoke 52727667860, production smoke 52741023817 and final main CI 52741023920 attempt 2 all passed. Both hosts live, corrected Cinderella placement verified. 37 books, 65 editions, 1,313 pages. Separate B03 title queue proposed at 28635e36; no ingestion or publication authorised."
+  "note": "SH2-B03 ten approved titles, 110 new and 110 historic pictures independently reviewed, actual full both-route reader sweep passed 1804 visits/820 images. Candidate 47 books / 85 editions / 1764 pages; previous 37 unchanged. Approved exact 100-title programme, autonomous gated production. Protected CI and production qualification pending; other streams untouched."
 }

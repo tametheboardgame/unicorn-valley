@@ -1,0 +1,18 @@
+# SH2-B03 · independent continuity and actual reader qualification
+
+Ten titles from the exact approved 100-title programme (David's 30 December 2026 13:48 GMT approval), without substitutions. This candidate is based on main `fc002a0e54df2ea7723201ea9ed8e747df703072`. Existing 37 catalogue entries are identical; 47 books, 85 editions and 1,764 pages after registration. No changes to shared runtime, world graphics, Adventure save schema or previous book files.
+
+## Editorial, source and actual artwork
+
+Every Modern manuscript was independently read. Complete Classic editions are attributed to the qualified named text source and checked against original editions, with source and illustration rights verified separately for UK/US. No unqualified historical edition or modern franchise asset. Individual title source and ART-LEDGER files document exact provenance, edition collation and scene anchors.
+
+- All 110 new actual selected original PNGs and all 110 corresponding exact WIF-produced Git WebPs independently inspected for continuity, identity, setting, anatomy, sequence, relevance, legibility and crop. Final selected source SHA/filename and materialised asset SHA/Git blob match each title ledger with zero unmatched.
+- All 110 distinct historical drawings/covers independently viewed as actual decoded source plates and committed WebPs. A residual text crop in the Phoenix darning illustration was corrected and checked again. Existing intermediate review receipts record superseded versions; final source/WebP receipts identify the actual selected versions.
+- Potter identities and outfits, Grimm tower and spinning sequence, Andersen real and mechanical birds and sea/land continuity, Pyle plot and non-franchise designs, Black Beauty's coat/white markings and carriage geometry, and Phoenix's four siblings, bird and carpet continuity all checked.
+- All ten Modern shelf cover crops checked at the actual 3:4 design aspect, with Phoenix's original flight cover replaced by the approved theatre rescue scene to keep the titular bird and carpet visible. The separately attributed historic cover is unchanged.
+
+## Placement corrections and reader evidence
+
+Puss in Boots Classic text with Modern art: `generated-05-lion` moved within page 05 from `p046` to `p045`, where the ogre becomes a lion. Black Beauty Classic text with Modern art: `generated-09-doctor-classic` moved from chapter 18 page 04 `c18-p013` to chapter 18 page 02 `c18-p009`, when John strokes the horse outside the doctor's door. Only the placement manifests changed; actual focused both-entrance requalification passed, and the old Black Beauty placement was absent. No art or manuscript bytes changed.
+
+The full independent reader sweep passed **1,804 page visits, 820 decoded image placements** across all ten titles, all edition/art combinations and both actual Title-menu and physical Story House routes, on disposable 800×1280 touch contexts. Each actual figure checked for asset path, alt, intrinsic dimensions, order and correct block anchor where applicable; no synthetic continuation headings, no browser errors, no Adventure state changes. See [reader qualification](READER-QUALIFICATION.json), including individual title/route counts and correction receipts. Producer checks remain historical evidence, with these two root corrections superseding their prior placement receipts. Final refined Modern and unchanged historic cover verified in both actual entrances at portrait and landscape; bookmark navigation and reopen passed with Adventure unchanged. Canonical catalogue and local source validation, protected exact-head CI and immutable preview plus production smoke are required before release.

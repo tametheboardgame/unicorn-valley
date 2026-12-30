@@ -1,0 +1,801 @@
+[
+  {
+    "sourceImage": "tom04.jpg",
+    "sourceImageSha256": "a70de0f7f1ed7e4d91bbb2c6e185d76d2973d55955bcce0d5710a704a660179f",
+    "sourceImageBytes": 46933,
+    "sourceDims": [494, 596],
+    "width": 494,
+    "height": 596,
+    "bytes": 42670,
+    "sha256": "bb478eba6089c57b5783806736ff69c56908da8113d86e31f05fba9d71913bb2",
+    "gitBlob": "af222909edc658582da52fb110e19646dd7003b1",
+    "originalPrintedPage": "frontispiece",
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-frontispiece.webp",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourcePdfLeaf": 6,
+    "alt": "Mrs Tabitha Twitchit in a pink dress follows her kittens along a flower-bordered garden path.",
+    "role": "historic cover frontispiece",
+    "visualReview": "pass — compared actual decoded WebP and original scan frontispiece"
+  },
+  {
+    "sourceImage": "tom08.jpg",
+    "sourceImageSha256": "33f98010be2b10e322dc7c9b24a7088cc6dd055eb886dd36e209c04e5bb4ad24",
+    "sourceImageBytes": 40873,
+    "sourceDims": [518, 584],
+    "width": 518,
+    "height": 584,
+    "bytes": 35730,
+    "sha256": "5d2afd70b053e69410ea4946271f43b97f213dc07d012766557ee51aef942f32",
+    "gitBlob": "17f19c9a8da15af0427e002b7fcb0eb1f285c627",
+    "originalPrintedPage": 8,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-08.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 8,
+    "sourcePdfLeaf": 10,
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p09-b02",
+      "sourceTextPage": 9
+    },
+    "alt": "The three fluffy kittens tumble on the cottage doorstep among flowers.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "three-little-kittens"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom11.jpg",
+    "sourceImageSha256": "581a32f63b4139478093a72d6cb6960a412bb8abfb7717e52b7b167bc375a138",
+    "sourceImageBytes": 40147,
+    "sourceDims": [458, 632],
+    "width": 458,
+    "height": 632,
+    "bytes": 35058,
+    "sha256": "3d23ea40f5de5b7bcb238909a2d35b2ca35dcc0c6a3a56f656bb099aec6ee861",
+    "gitBlob": "e8925d50ddf79abadd879a5de08d4f6276bfda92",
+    "originalPrintedPage": 11,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-11.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 11,
+    "sourcePdfLeaf": 13,
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p10-b01",
+      "sourceTextPage": 10
+    },
+    "alt": "Mrs Twitchit beckons the kittens indoors in the cottage hallway.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "three-little-kittens"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom12.jpg",
+    "sourceImageSha256": "3657e4b2da8442675366660d2c36d6d17f310bb103b01659db91cec078d83f45",
+    "sourceImageBytes": 34771,
+    "sourceDims": [498, 608],
+    "width": 498,
+    "height": 608,
+    "bytes": 28952,
+    "sha256": "1b3f7e18a63b465d5099665937d1fb054617c5b934c3169f8b1ccac038999815",
+    "gitBlob": "b3be163ebe254b4c96d3f5cd7bccef42b97fdc2e",
+    "originalPrintedPage": 12,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-12.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 12,
+    "sourcePdfLeaf": 14,
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p13-b01",
+      "sourceTextPage": 13
+    },
+    "alt": "Mrs Twitchit washes Moppet's face as the other kittens wait.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "three-little-kittens"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom15.jpg",
+    "sourceImageSha256": "fa8b0d611a72649d5970d4db82ae088f641c306b699a65a484110ff4ff06e26f",
+    "sourceImageBytes": 34981,
+    "sourceDims": [470, 530],
+    "width": 470,
+    "height": 530,
+    "bytes": 30630,
+    "sha256": "11e9db721254535d94f0de4fd2e4fba2a38c6fdc5583e219f455a550ed3f94e4",
+    "gitBlob": "947001028bfe16d2b7ccc864c3546226d2a0811c",
+    "originalPrintedPage": 15,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-15.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 15,
+    "sourcePdfLeaf": 17,
+    "classicAnchor": {
+      "chapterId": "page-02",
+      "blockId": "p14-b01",
+      "sourceTextPage": 14
+    },
+    "alt": "Mrs Twitchit brushes Mittens' fur on a little chair.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "three-little-kittens"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom16.jpg",
+    "sourceImageSha256": "dfa22daeb7fa9676d320565874f17826f766a97a525c8483b78727e938f4a5b9",
+    "sourceImageBytes": 35856,
+    "sourceDims": [524, 440],
+    "width": 524,
+    "height": 440,
+    "bytes": 32234,
+    "sha256": "05b87d89125e9f5ecd4c0cd5b9809aa55e9d7286a653ec0062017cf85d0a7f9f",
+    "gitBlob": "72897c280e5e251ec7965574e11be94402e55afc",
+    "originalPrintedPage": 16,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-16.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 16,
+    "sourcePdfLeaf": 18,
+    "classicAnchor": {
+      "chapterId": "page-02",
+      "blockId": "p17-b02",
+      "sourceTextPage": 17
+    },
+    "alt": "Mrs Twitchit and the three tabby kittens in a bedroom by the window.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "three-little-kittens"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom19.jpg",
+    "sourceImageSha256": "1af5478e2ff64492fa9addf43b72f92fd5da8631ee3fd3d817ed496dbac1324b",
+    "sourceImageBytes": 31987,
+    "sourceDims": [541, 434],
+    "width": 541,
+    "height": 434,
+    "bytes": 27020,
+    "sha256": "ce726ca754a9c29244c97213da1f34eab50d844b3fdeea2dcdc05a5f363610b6",
+    "gitBlob": "48d19f1e26b34560218cf066312c59e9c35d6d21",
+    "originalPrintedPage": 19,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-19.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 19,
+    "sourcePdfLeaf": 21,
+    "classicAnchor": {
+      "chapterId": "page-02",
+      "blockId": "p18-b01",
+      "sourceTextPage": 18
+    },
+    "alt": "Mrs Twitchit takes little blue clothes out of a chest of drawers to dress Tom.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "smart-new-clothes"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom20.jpg",
+    "sourceImageSha256": "876b38628fd03adb1db0f2f3062ce7656ed4303f764e39a3abb2db170aa7a5b6",
+    "sourceImageBytes": 31084,
+    "sourceDims": [517, 536],
+    "width": 517,
+    "height": 536,
+    "bytes": 24978,
+    "sha256": "9afedc19b584c9cce429d70fe4f95c56763b99434671dcdc8c64c19a6b4f9f61",
+    "gitBlob": "a7ba9fa81e70cec0f3a39e3e1677f81458cd2788",
+    "originalPrintedPage": 20,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-20.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 20,
+    "sourcePdfLeaf": 22,
+    "classicAnchor": {
+      "chapterId": "page-03",
+      "blockId": "p21-b01",
+      "sourceTextPage": 21
+    },
+    "alt": "Tom Kitten's blue suit is too tight and Mrs Twitchit sews the buttons.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "smart-new-clothes"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom23.jpg",
+    "sourceImageSha256": "c86e72d54bb9e0646d51b879e5d8ee81ba55e99fc309cb11d1529325b0418701",
+    "sourceImageBytes": 49824,
+    "sourceDims": [511, 584],
+    "width": 511,
+    "height": 584,
+    "bytes": 46624,
+    "sha256": "d462d69f6924540467d8ca73236ed830e79a3314402d31c0898675a63da0c4a3",
+    "gitBlob": "7d8b9d840b48720ec4cd52435a4458417ce56380",
+    "originalPrintedPage": 23,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-23.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 23,
+    "sourcePdfLeaf": 25,
+    "classicAnchor": {
+      "chapterId": "page-03",
+      "blockId": "p22-b02",
+      "sourceTextPage": 22
+    },
+    "alt": "Mrs Twitchit stands in her doorway while three dressed kittens go into the garden.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "getting-ready-for-tea",
+        "blockId": "smart-new-clothes"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom24.jpg",
+    "sourceImageSha256": "7c01feff40aeaff34f66503dfed151cc2e5737f31fdad1a68ed54f105e12dada",
+    "sourceImageBytes": 51253,
+    "sourceDims": [493, 596],
+    "width": 493,
+    "height": 596,
+    "bytes": 46196,
+    "sha256": "e6a98753e5d970dc85a9b012c6aa3dd20d3a9dccec104d7f702ac7904e8ac371",
+    "gitBlob": "568cd042772167470aeea816d1ff1a30937b7dc5",
+    "originalPrintedPage": 24,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-24.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 24,
+    "sourcePdfLeaf": 26,
+    "classicAnchor": {
+      "chapterId": "page-03",
+      "blockId": "p25-b02",
+      "sourceTextPage": 25
+    },
+    "alt": "The kittens stumble among flowers; the sisters' pinafores billow as Tom stands nearby.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "up-the-garden-wall",
+        "blockId": "green-smears"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom27.jpg",
+    "sourceImageSha256": "22c9e9d20c362b96c43a865f7574c0fd816e9a8c3607025f7bdecd897b9dfda6",
+    "sourceImageBytes": 43966,
+    "sourceDims": [523, 446],
+    "width": 523,
+    "height": 446,
+    "bytes": 41244,
+    "sha256": "808819c84a5ba5ee7cf7c7fd22b8f1a5e8828a5b8b41cfa86f3a26ceeab7f5fe",
+    "gitBlob": "076fc6b930d3d72cb9e9e2678d7016b6e25e16ce",
+    "originalPrintedPage": 27,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-27.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 27,
+    "sourcePdfLeaf": 29,
+    "classicAnchor": {
+      "chapterId": "page-04",
+      "blockId": "p26-b02",
+      "sourceTextPage": 26
+    },
+    "alt": "The two sisters climb the grassy rockery with their pinafores turned back to front.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "up-the-garden-wall",
+        "blockId": "green-smears"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom28.jpg",
+    "sourceImageSha256": "84e057312daac80e1ebeb8e426cfb6db99b575e1bcfb16258cc7e9e4a58be7f5",
+    "sourceImageBytes": 39721,
+    "sourceDims": [457, 536],
+    "width": 457,
+    "height": 536,
+    "bytes": 35588,
+    "sha256": "7e2dc831c2bdfcc21aba2eb6d50437d70d958ffb48ec25282d2f740d6ba80ccf",
+    "gitBlob": "aed9bf9a87343eac1c07b81f872fb85f632aa3cb",
+    "originalPrintedPage": 28,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-28.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 28,
+    "sourcePdfLeaf": 30,
+    "classicAnchor": {
+      "chapterId": "page-04",
+      "blockId": "p29-b01",
+      "sourceTextPage": 29
+    },
+    "alt": "Tom Kitten climbs through ferns with his too-tight blue suit coming undone.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "up-the-garden-wall",
+        "blockId": "buttons-everywhere"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom31.jpg",
+    "sourceImageSha256": "0fc5a4e57c638c7876f5a884d9439cf58aa70a62df30babc013aea1ebb2eedef",
+    "sourceImageBytes": 52260,
+    "sourceDims": [535, 512],
+    "width": 535,
+    "height": 512,
+    "bytes": 50074,
+    "sha256": "64906d35296b7460a717b36ceba4e1dade97d79594eb26a55738935ea7cbc379",
+    "gitBlob": "ea8a6a92e4e3bbd82074b4eaa90bcd1f82cf8a1a",
+    "originalPrintedPage": 31,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-31.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 31,
+    "sourcePdfLeaf": 33,
+    "classicAnchor": {
+      "chapterId": "page-04",
+      "blockId": "p30-b02",
+      "sourceTextPage": 30
+    },
+    "alt": "Tom Kitten's sisters try to straighten his falling clothes at the garden wall.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "up-the-garden-wall",
+        "blockId": "buttons-everywhere"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom32.jpg",
+    "sourceImageSha256": "a90b669f540c3f9833b7a098e05a7a807c111ef7471ff17b03f9edc29e40a8fd",
+    "sourceImageBytes": 39520,
+    "sourceDims": [491, 482],
+    "width": 491,
+    "height": 482,
+    "bytes": 35658,
+    "sha256": "66fcf6dd316de2d93fa5ea5a1e3ceed0a91e75916c977d6329e3b0e19135c7ff",
+    "gitBlob": "08440438532afa22ec4ee1d2844818ece3b73df6",
+    "originalPrintedPage": 32,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-32.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 32,
+    "sourcePdfLeaf": 34,
+    "classicAnchor": {
+      "chapterId": "page-05",
+      "blockId": "p33-b01",
+      "sourceTextPage": 33
+    },
+    "alt": "The three kittens sit on a stone wall while three white Puddle-Ducks march through the lane.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "three-puddle-ducks"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom35.jpg",
+    "sourceImageSha256": "5b1d2e56d6492bf45e0aa825f0b8cecbfeff29db22c950dbd550f3bda4289092",
+    "sourceImageBytes": 27585,
+    "sourceDims": [505, 482],
+    "width": 505,
+    "height": 482,
+    "bytes": 22580,
+    "sha256": "6269e4376072a364750666903c30076d573818d6df08b89b2e664cc4db0b91e7",
+    "gitBlob": "7ae863b20834f4d42d48ee06152995650001aaa9",
+    "originalPrintedPage": 35,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-35.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 35,
+    "sourcePdfLeaf": 37,
+    "classicAnchor": {
+      "chapterId": "page-05",
+      "blockId": "p34-b01",
+      "sourceTextPage": 34
+    },
+    "alt": "The three white Puddle-Ducks stop and turn their heads towards the kittens.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "three-puddle-ducks"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom36.jpg",
+    "sourceImageSha256": "ea19e1686f215df9a8efbb7bb345adabc7b61568b522aca4908c91adf7a01fba",
+    "sourceImageBytes": 34341,
+    "sourceDims": [487, 590],
+    "width": 487,
+    "height": 590,
+    "bytes": 28590,
+    "sha256": "9c7b868bcc9b582e3046b4f9e7db71bec32c90b28b39e503edaf954fa81354d9",
+    "gitBlob": "3d3f5316ce5b05b0fa81556493bee817bbccde31",
+    "originalPrintedPage": 36,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-36.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 36,
+    "sourcePdfLeaf": 38,
+    "classicAnchor": {
+      "chapterId": "page-05",
+      "blockId": "p37-b01",
+      "sourceTextPage": 37
+    },
+    "alt": "Two white ducks try on the fallen hat and tucker below the wall.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "three-puddle-ducks"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom39.jpg",
+    "sourceImageSha256": "500672d50632016ee54c881e35f63d8aa13cc3591d360f664151e9636e7acb74",
+    "sourceImageBytes": 43143,
+    "sourceDims": [487, 530],
+    "width": 487,
+    "height": 530,
+    "bytes": 39316,
+    "sha256": "a8ef2cc5bdd83fd5d5758624537f5a850eadf3da21be7e8e7debf4745d83e438",
+    "gitBlob": "5b70851dfa727e21534d28784a92daebc2f35064",
+    "originalPrintedPage": 39,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-39.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 39,
+    "sourcePdfLeaf": 41,
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p38-b02",
+      "sourceTextPage": 38
+    },
+    "alt": "The three kittens and three white ducks look at the fallen blue and white clothing on the lane.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "three-puddle-ducks"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom40.jpg",
+    "sourceImageSha256": "526ef2487cdc7bf437cbeb32f7ac502617657e2994386988acea2b198c984c61",
+    "sourceImageBytes": 29044,
+    "sourceDims": [427, 524],
+    "width": 427,
+    "height": 524,
+    "bytes": 24762,
+    "sha256": "79b68c4262ba406d14efe82aa8df78ce2afdef980389a9259a8b73a39a2c1863",
+    "gitBlob": "85628e805dec8b687dfe7d1e501ac4f9143a988d",
+    "originalPrintedPage": 40,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-40.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 40,
+    "sourcePdfLeaf": 42,
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p41-b01",
+      "sourceTextPage": 41
+    },
+    "alt": "Mr Drake Puddle-Duck picks up Tom's blue clothes using his bill.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "a-very-smart-drake"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom43.jpg",
+    "sourceImageSha256": "93482aaf2a6d6e24b1bedeb584831a0c21887ba8e76fb790aebf30f877d07724",
+    "sourceImageBytes": 26909,
+    "sourceDims": [439, 548],
+    "width": 439,
+    "height": 548,
+    "bytes": 22102,
+    "sha256": "6e21b2dcd20286f6dad82cc5750cf1cbf2b3892df1ad6b73705b6f7b85c91f03",
+    "gitBlob": "978d772cd6ce44869c35f0d9613931fb23708769",
+    "originalPrintedPage": 43,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-43.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 43,
+    "sourcePdfLeaf": 45,
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p42-b02",
+      "sourceTextPage": 42
+    },
+    "alt": "Mr Drake wears Tom's ill-fitting blue suit in the lane.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "a-very-smart-drake"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom44.jpg",
+    "sourceImageSha256": "4b76baf9e8309290fbc5219e6709a72a2b51ed3b3fa43731cd929e8b39cc40e2",
+    "sourceImageBytes": 36206,
+    "sourceDims": [487, 566],
+    "width": 487,
+    "height": 566,
+    "bytes": 30572,
+    "sha256": "075c7f50e3caf1ac94377a5d69f0c50d574adb3827c1ea01e34db7ded5c43b40",
+    "gitBlob": "42aa1a5b8966385c9feaf0f5e8db7ff48dbe02ae",
+    "originalPrintedPage": 44,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-44.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 44,
+    "sourcePdfLeaf": 46,
+    "classicAnchor": {
+      "chapterId": "page-07",
+      "blockId": "p45-b01",
+      "sourceTextPage": 45
+    },
+    "alt": "The three ducks march off wearing the kittens' clothes amid hens and farm buildings.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "pit-pat-paddle-pat",
+        "blockId": "a-very-smart-drake"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom47.jpg",
+    "sourceImageSha256": "10a6694fd1e79ae23324818d9524f2f30979b5cf6f26d43d11a50c4a0c905bbe",
+    "sourceImageBytes": 51746,
+    "sourceDims": [499, 584],
+    "width": 499,
+    "height": 584,
+    "bytes": 47324,
+    "sha256": "69b21627afe9db512421e02dcd66b3dac39a162a6eebbd770dcf90cef578070c",
+    "gitBlob": "34eab9287a4e12f5bc63a73af719ddf8b8286f2c",
+    "originalPrintedPage": 47,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-47.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 47,
+    "sourcePdfLeaf": 49,
+    "classicAnchor": {
+      "chapterId": "page-07",
+      "blockId": "p46-b01",
+      "sourceTextPage": 46
+    },
+    "alt": "Mrs Twitchit finds her three kittens on the wall without their clothes.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "mischief-upstairs"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom48.jpg",
+    "sourceImageSha256": "04dd8d4ab9799d7c71df35ba1efe4479fb6d31efd407cbdc8372107d4a2a56e1",
+    "sourceImageBytes": 45435,
+    "sourceDims": [505, 590],
+    "width": 505,
+    "height": 590,
+    "bytes": 40560,
+    "sha256": "b6503314ea506efa9a107b6509f7d845036ea0e11b19d463156a4650a4107328",
+    "gitBlob": "64b1f832ddb095c074b07d6acc8f77912fe4c371",
+    "originalPrintedPage": 48,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-48.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 48,
+    "sourcePdfLeaf": 50,
+    "classicAnchor": {
+      "chapterId": "page-07",
+      "blockId": "p49-b02",
+      "sourceTextPage": 49
+    },
+    "alt": "Mrs Twitchit carries a kitten while another kitten sits nearby on the flowered path.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "mischief-upstairs"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom51.jpg",
+    "sourceImageSha256": "25d2fc38be9c1053b6bdbd225bb27c83689abc679742d7556a207c9ccbf9037e",
+    "sourceImageBytes": 35927,
+    "sourceDims": [505, 416],
+    "width": 505,
+    "height": 416,
+    "bytes": 32056,
+    "sha256": "ec4ece9437ec0c299ffa4c393e9943dd5c5697ed37fd609e36c018a2fdac4c67",
+    "gitBlob": "d6a2193fee875e1afa091e67571f13173a50c5b1",
+    "originalPrintedPage": 51,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-51.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 51,
+    "sourcePdfLeaf": 53,
+    "classicAnchor": {
+      "chapterId": "page-08",
+      "blockId": "p50-b01",
+      "sourceTextPage": 50
+    },
+    "alt": "Mrs Twitchit in pink greets her guests at the cottage door.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "mischief-upstairs"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom52.jpg",
+    "sourceImageSha256": "3cfa22e9dab0ffb3c60261f60b30529e1cb0ea333ade2d9f08a1aa70c2ac8e09",
+    "sourceImageBytes": 39746,
+    "sourceDims": [481, 554],
+    "width": 481,
+    "height": 554,
+    "bytes": 33846,
+    "sha256": "aa91d01d842430c1a0c9fa02b9d3f2d1973e3476b45193fee3e2e3f887a65d48",
+    "gitBlob": "c62299bf22f470785c1e85911aed952d3db89272",
+    "originalPrintedPage": 52,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-52.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 52,
+    "sourcePdfLeaf": 54,
+    "classicAnchor": {
+      "chapterId": "page-08",
+      "blockId": "p53-b02",
+      "sourceTextPage": 53
+    },
+    "alt": "The kittens play noisily around a bed with red curtains and scattered clothing.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "mischief-upstairs"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom55.jpg",
+    "sourceImageSha256": "3dd45d6f9b73d5491c1bd2443e6674d8907eb303d95beb77060a179a82a8f7ed",
+    "sourceImageBytes": 39468,
+    "sourceDims": [475, 584],
+    "width": 475,
+    "height": 584,
+    "bytes": 33372,
+    "sha256": "bb178fc6a30cbf60b1e5a93b2ea9046b7abc84635c5e4bf99e5b2b99d3852f7a",
+    "gitBlob": "01a649b9e435b29e461732c87ef2bba183cbd54f",
+    "originalPrintedPage": 55,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-55.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 55,
+    "sourcePdfLeaf": 57,
+    "classicAnchor": {
+      "chapterId": "page-08",
+      "blockId": "p54-b01",
+      "sourceTextPage": 54
+    },
+    "alt": "The kittens make a dreadful muddle of clothes and bedding as Mrs Twitchit looks into the room.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "mischief-upstairs"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom57.jpg",
+    "sourceImageSha256": "0ccd30f6aaa438ef17376340d0e6520e412235b0d5cab1fcfd3078a6e99c5a90",
+    "sourceImageBytes": 36840,
+    "sourceDims": [481, 572],
+    "width": 481,
+    "height": 572,
+    "bytes": 30922,
+    "sha256": "c0cb213b18f24234ec5e7ca5016512df367f0313e2ee66b7c07ab1aafc189c48",
+    "gitBlob": "466d4975677f4691a27f6614464e9e05ed019e41",
+    "originalPrintedPage": 57,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-57.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 57,
+    "sourcePdfLeaf": 59,
+    "classicAnchor": {
+      "chapterId": "page-09",
+      "blockId": "p56-b02",
+      "sourceTextPage": 56
+    },
+    "alt": "The three ducks splash into the pond while the blue and white clothes float away.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "clothes-in-the-pond"
+      }
+    ]
+  },
+  {
+    "sourceImage": "tom58.jpg",
+    "sourceImageSha256": "6ef91b96d8f23287fd6f9da2b7c04dae5e3399803998ddf0bd99f39aa1124e9d",
+    "sourceImageBytes": 40961,
+    "sourceDims": [523, 470],
+    "width": 523,
+    "height": 470,
+    "bytes": 35534,
+    "sha256": "9049b6586cf9755e26b3bc51dc9131dae4af36eda1da8c53ec9cc17eb6546e93",
+    "gitBlob": "41ec3a37a5322c9f33dcc63cbeb3c3dc20ed6e65",
+    "originalPrintedPage": 58,
+    "assetPath": "public/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-58.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/14837/pg14837-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftomkitten00pottuoft",
+    "sourcePrintedPage": 58,
+    "sourcePdfLeaf": 60,
+    "classicAnchor": {
+      "chapterId": "page-09",
+      "blockId": "p59-b01",
+      "sourceTextPage": 59
+    },
+    "alt": "Three white ducks search among the reeds and lily pads for their missing clothes.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "tea-and-a-swim",
+        "blockId": "clothes-in-the-pond"
+      }
+    ]
+  }
+]

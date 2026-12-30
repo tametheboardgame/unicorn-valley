@@ -1,0 +1,36 @@
+{
+  "titleId": "rumpelstiltskin",
+  "status": "ready_for_grouped_integration_unpublished",
+  "classicManifestValid": true,
+  "dualManifestPlanned": false,
+  "bookJsonDraftOnly": true,
+  "normalCatalogueCheck": "39-title isolated probe passes; all old 37 catalogue objects exact unchanged. Real manifests are draft and remain excluded until root grouped publication.",
+  "exactClassicNarrativeMatchesSourceDigest": true,
+  "editionChecks": [
+    {
+      "edition": "story-house",
+      "chapters": 6,
+      "blockCount": 6,
+      "allDeclaredPlacementsAnchored": true
+    },
+    {
+      "edition": "full-classic",
+      "chapters": 5,
+      "blockCount": 41,
+      "allDeclaredPlacementsAnchored": true
+    }
+  ],
+  "historicAssetsDecodedAndHashVerified": 3,
+  "openBlockers": "None title-local; grouped current-main catalogue, protected CI and actual production verification root-owned.",
+  "dualManifestValid": true,
+  "modernAssetsExactWifVerified": 6,
+  "wifSuccessRun": 52777007812,
+  "actualReaderQualification": {
+    "entrances": ["title", "physical"],
+    "pages": 44,
+    "placements": 38,
+    "bookmarksTextSizeOrientationPassed": true,
+    "browserErrors": [],
+    "adventureUnchangedBothRoutes": true
+  }
+}

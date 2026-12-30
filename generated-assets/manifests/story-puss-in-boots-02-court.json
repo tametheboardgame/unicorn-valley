@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "11zhOEDB2oJeQ2J49_qleha6_DyIkkaaX"
+  },
+  "expectedSourceName": "sh2-b03-puss-in-boots-02-court-v02.png",
+  "destination": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-02-court.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

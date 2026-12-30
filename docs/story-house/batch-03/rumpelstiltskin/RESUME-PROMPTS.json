@@ -1,0 +1,123 @@
+{
+  "titleId": "rumpelstiltskin",
+  "status": "all_actual_art_wif_materialised_exact_qualified",
+  "imagegenResetEpoch": 1798642041,
+  "imagegenResetUtc": "2026-12-30T14:47:21Z",
+  "plannedModernImages": 6,
+  "coverScene": "05-hidden-name",
+  "referenceOrder": [
+    "02-first-night",
+    "01-a-boast",
+    "03-third-night",
+    "04-the-promise",
+    "05-hidden-name",
+    "06-last-guess"
+  ],
+  "notes": "All actual source artwork selected, Drive and exact WIF Git WebPs verified, producer and root independent visual pass. Actual reader paths passed both entrances and every edition/art mapping; no remaining art to generate. Root owns grouped integration.",
+  "visualBible": "Miller's daughter: adult with deep brown skin, warm expressive dark eyes, black curly hair in a low round bun with narrow cream ribbon, rust-red wool dress over cream blouse, pale apron, simple amber necklace and copper finger ring on first night; second night necklace absent; third night both absent. Later Queen: same face/hair/skin, rich teal gown with gold trim and understated gold circlet; no necklace or ring from bargains. Rumpelstiltskin: small adult magical man about 2 feet tall (not child, not elderly stereotype), copper curly beard, auburn hair under pointy soft brown cap, mustard-green tunic, brown vest, blue-green scarf, olive leggings, brown boots; expressive, mischievous, not grotesque. King: medium-brown skin, full neatly trimmed dark beard, blue-purple cloak with plain gold circlet. Messenger: young adult brown-skinned woman with dark straight hair, brown cloak, dark blue hood; horse pale grey. Baby: exactly one infant swaddled pale cream and sleepy. Mill house pale sandstone, wood waterwheel, sacks of grain. Castle rooms limestone with arch windows, straw in piles at distinct scales, same wooden spinning wheel with bobbin on its spindle. Sunrise golden, night cool candlelight with amber wheel. No weapon or violent injury. Correct sequence: necklace first, ring second, promised child third, then three days of names.",
+  "scenes": [
+    {
+      "scene": "01-a-boast",
+      "chapterId": "a-boast",
+      "blockId": "a-foolish-boast",
+      "title": "A Boast at the Mill",
+      "alt": "The king leaves the miller's daughter in a room full of straw beside a wooden spinning wheel.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Miller's daughter: adult with deep brown skin, warm expressive dark eyes, black curly hair in a low round bun with narrow cream ribbon, rust-red wool dress over cream blouse, pale apron, simple amber necklace and copper finger ring on first night; second night necklace absent; third night both absent. Later Queen: same face/hair/skin, rich teal gown with gold trim and understated gold circlet; no necklace or ring from bargains. Rumpelstiltskin: small adult magical man about 2 feet tall (not child, not elderly stereotype), copper curly beard, auburn hair under pointy soft brown cap, mustard-green tunic, brown vest, blue-green scarf, olive leggings, brown boots; expressive, mischievous, not grotesque. King: medium-brown skin, full neatly trimmed dark beard, blue-purple cloak with plain gold circlet. Messenger: young adult brown-skinned woman with dark straight hair, brown cloak, dark blue hood; horse pale grey. Baby: exactly one infant swaddled pale cream and sleepy. Mill house pale sandstone, wood waterwheel, sacks of grain. Castle rooms limestone with arch windows, straw in piles at distinct scales, same wooden spinning wheel with bobbin on its spindle. Sunrise golden, night cool candlelight with amber wheel. No weapon or violent injury. Correct sequence: necklace first, ring second, promised child third, then three days of names. Scene: Castle limestone chamber, arched window, first moderate room of scattered straw, same adult miller's daughter in rust-red dress/cream blouse/pale apron, amber necklace and copper ring; king in blue-purple cloak/gold circlet at doorway, pointing at straw then leaving; the daughter worried, no aggression or weapon. Wooden spinning wheel near her. No magical man or gold yet.",
+      "sourceName": "sh2-b03-rumpelstiltskin-01-a-boast-v01.png",
+      "destination": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-01-a-boast.webp",
+      "classicPlacement": {
+        "chapterId": "page-01",
+        "blockId": "p004"
+      },
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "e7b5040fbed4834470eccde0ee592fe980e950aa722a4d4f36f4ff54517d7ab3",
+      "driveFileId": "12n6dWCQdTLF1nLZ8Quf-gdao34fyKrkx"
+    },
+    {
+      "scene": "02-first-night",
+      "chapterId": "the-first-night",
+      "blockId": "a-necklace-for-gold",
+      "title": "The First Night",
+      "alt": "Rumpelstiltskin spins golden thread while the miller's daughter watches in surprise.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Miller's daughter: adult with deep brown skin, warm expressive dark eyes, black curly hair in a low round bun with narrow cream ribbon, rust-red wool dress over cream blouse, pale apron, simple amber necklace and copper finger ring on first night; second night necklace absent; third night both absent. Later Queen: same face/hair/skin, rich teal gown with gold trim and understated gold circlet; no necklace or ring from bargains. Rumpelstiltskin: small adult magical man about 2 feet tall (not child, not elderly stereotype), copper curly beard, auburn hair under pointy soft brown cap, mustard-green tunic, brown vest, blue-green scarf, olive leggings, brown boots; expressive, mischievous, not grotesque. King: medium-brown skin, full neatly trimmed dark beard, blue-purple cloak with plain gold circlet. Messenger: young adult brown-skinned woman with dark straight hair, brown cloak, dark blue hood; horse pale grey. Baby: exactly one infant swaddled pale cream and sleepy. Mill house pale sandstone, wood waterwheel, sacks of grain. Castle rooms limestone with arch windows, straw in piles at distinct scales, same wooden spinning wheel with bobbin on its spindle. Sunrise golden, night cool candlelight with amber wheel. No weapon or violent injury. Correct sequence: necklace first, ring second, promised child third, then three days of names. Scene: First room same castle, night moonlight and candle glow; small adult copper-bearded magical man with mustard-green tunic, brown cap and blue-green scarf at realistic spinning wheel, with golden thread on bobbin and several spools of gold; adult daughter watches, rust-red/cream and apron, necklace now in magical man's possession (not around her neck), copper ring may remain. Straw partly transformed. Center important wheel and both faces for possible shelf cover. No text.",
+      "sourceName": "sh2-b03-rumpelstiltskin-02-first-night-v01.png",
+      "destination": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-02-first-night.webp",
+      "classicPlacement": {
+        "chapterId": "page-02",
+        "blockId": "p011"
+      },
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "1187b4e63bd7e0ea953b1160447fcb9803f01ff6915257977df4d8740d5046b0",
+      "driveFileId": "16JTmjTWV_KrvJSGLtCZQTtA7xTJg5whB"
+    },
+    {
+      "scene": "03-third-night",
+      "chapterId": "three-impossible-nights",
+      "blockId": "the-third-bargain",
+      "title": "Three Impossible Nights",
+      "alt": "The miller's daughter has nothing left to offer as the little man returns to the largest straw-filled chamber.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Miller's daughter: adult with deep brown skin, warm expressive dark eyes, black curly hair in a low round bun with narrow cream ribbon, rust-red wool dress over cream blouse, pale apron, simple amber necklace and copper finger ring on first night; second night necklace absent; third night both absent. Later Queen: same face/hair/skin, rich teal gown with gold trim and understated gold circlet; no necklace or ring from bargains. Rumpelstiltskin: small adult magical man about 2 feet tall (not child, not elderly stereotype), copper curly beard, auburn hair under pointy soft brown cap, mustard-green tunic, brown vest, blue-green scarf, olive leggings, brown boots; expressive, mischievous, not grotesque. King: medium-brown skin, full neatly trimmed dark beard, blue-purple cloak with plain gold circlet. Messenger: young adult brown-skinned woman with dark straight hair, brown cloak, dark blue hood; horse pale grey. Baby: exactly one infant swaddled pale cream and sleepy. Mill house pale sandstone, wood waterwheel, sacks of grain. Castle rooms limestone with arch windows, straw in piles at distinct scales, same wooden spinning wheel with bobbin on its spindle. Sunrise golden, night cool candlelight with amber wheel. No weapon or violent injury. Correct sequence: necklace first, ring second, promised child third, then three days of names. Scene: Third largest chamber, mountains of straw nearly to rafters, same wooden wheel idle, night with one lantern; same adult daughter, rust-red/cream apron, NO necklace or ring, empty open palms; little man same mustard-green brown cap scarf copper beard stands beside wheel facing her, eyebrows thoughtful but not frightening. A serious moment before magic; no gold yet, no baby or king.",
+      "sourceName": "sh2-b03-rumpelstiltskin-03-third-night-v01.png",
+      "destination": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-03-third-night.webp",
+      "classicPlacement": null,
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "e7f72b0e9dd19c5cd02ce954646b95a7e8880a914d396892aab4c929b1919731",
+      "driveFileId": "17a5O4dAptOEhvXSipFdEPL_Pc4mfWIB2"
+    },
+    {
+      "scene": "04-the-promise",
+      "chapterId": "the-promise",
+      "blockId": "the-three-days",
+      "title": "The Old Promise",
+      "alt": "The queen holds her baby and speaks firmly to the little man in the palace nursery.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Miller's daughter: adult with deep brown skin, warm expressive dark eyes, black curly hair in a low round bun with narrow cream ribbon, rust-red wool dress over cream blouse, pale apron, simple amber necklace and copper finger ring on first night; second night necklace absent; third night both absent. Later Queen: same face/hair/skin, rich teal gown with gold trim and understated gold circlet; no necklace or ring from bargains. Rumpelstiltskin: small adult magical man about 2 feet tall (not child, not elderly stereotype), copper curly beard, auburn hair under pointy soft brown cap, mustard-green tunic, brown vest, blue-green scarf, olive leggings, brown boots; expressive, mischievous, not grotesque. King: medium-brown skin, full neatly trimmed dark beard, blue-purple cloak with plain gold circlet. Messenger: young adult brown-skinned woman with dark straight hair, brown cloak, dark blue hood; horse pale grey. Baby: exactly one infant swaddled pale cream and sleepy. Mill house pale sandstone, wood waterwheel, sacks of grain. Castle rooms limestone with arch windows, straw in piles at distinct scales, same wooden spinning wheel with bobbin on its spindle. Sunrise golden, night cool candlelight with amber wheel. No weapon or violent injury. Correct sequence: necklace first, ring second, promised child third, then three days of names. Scene: Same woman now adult queen teal gown with gold trim, simple gold circlet and same curly low bun, no old necklace or ring; holds exactly one cream-swaddled infant safely close; small magical man copper beard mustard-green tunic, soft brown cap, blue-green scarf stands at polite distance, no reaching for baby. Nursery with carved wooden cradle, window light; queen determined, not terrified. No king.",
+      "sourceName": "sh2-b03-rumpelstiltskin-04-the-promise-v01.png",
+      "destination": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-04-the-promise.webp",
+      "classicPlacement": {
+        "chapterId": "page-03",
+        "blockId": "p026"
+      },
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "52f16c4da049f24358e160252730e164db4ad98cc5861698505306f4a9fe91db",
+      "driveFileId": "1_RsO3Fl9VPbkkOsfNlBZGmRWWE7RLOu0"
+    },
+    {
+      "scene": "05-hidden-name",
+      "chapterId": "the-hidden-name",
+      "blockId": "the-messengers-discovery",
+      "title": "The Hidden Name",
+      "alt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Miller's daughter: adult with deep brown skin, warm expressive dark eyes, black curly hair in a low round bun with narrow cream ribbon, rust-red wool dress over cream blouse, pale apron, simple amber necklace and copper finger ring on first night; second night necklace absent; third night both absent. Later Queen: same face/hair/skin, rich teal gown with gold trim and understated gold circlet; no necklace or ring from bargains. Rumpelstiltskin: small adult magical man about 2 feet tall (not child, not elderly stereotype), copper curly beard, auburn hair under pointy soft brown cap, mustard-green tunic, brown vest, blue-green scarf, olive leggings, brown boots; expressive, mischievous, not grotesque. King: medium-brown skin, full neatly trimmed dark beard, blue-purple cloak with plain gold circlet. Messenger: young adult brown-skinned woman with dark straight hair, brown cloak, dark blue hood; horse pale grey. Baby: exactly one infant swaddled pale cream and sleepy. Mill house pale sandstone, wood waterwheel, sacks of grain. Castle rooms limestone with arch windows, straw in piles at distinct scales, same wooden spinning wheel with bobbin on its spindle. Sunrise golden, night cool candlelight with amber wheel. No weapon or violent injury. Correct sequence: necklace first, ring second, promised child third, then three days of names. Scene: At woodland twilight a small rustic cottage, low safe campfire in open clearing, magical man copper beard same cap/scarf/tunic dancing with one foot raised, expressive joyful secret; messenger brown-skinned woman in dark blue hood and brown cloak watching discreetly from forest edge at safe distance. Pale grey horse barely visible nearby if any. No baby, queen or writing; no text speech bubbles.",
+      "sourceName": "sh2-b03-rumpelstiltskin-05-hidden-name-v01.png",
+      "destination": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+      "classicPlacement": {
+        "chapterId": "page-04",
+        "blockId": "p034"
+      },
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": true,
+      "selectedSourceSHA256": "38c80976ca389cdc12f3bf0f8ca796d5a7771b9cb42eb32c92654f9542cb4862",
+      "driveFileId": "10iatGdJ4oXQGlAu8qngV8EQoflBuadMK"
+    },
+    {
+      "scene": "06-last-guess",
+      "chapterId": "the-last-guess",
+      "blockId": "a-name-at-last",
+      "title": "The Last Guess",
+      "alt": "The queen smiles as Rumpelstiltskin stomps away after she guesses his name; her baby is safe in her arms.",
+      "prompt": "Original illustrated fairy-tale picture book for age seven; traditional painterly watercolor and gouache, subtle paper grain, deep natural colours, fine ink details, richly composed, gentle expressive faces, coherent tree/stone/cloth textures. Wide 1536x1024 horizontal scene with center-safe important subjects for catalogue-crop only where requested. No lettering, subtitles, logo, watermark or frame. No modern movie styling or copied proprietary character design. Miller's daughter: adult with deep brown skin, warm expressive dark eyes, black curly hair in a low round bun with narrow cream ribbon, rust-red wool dress over cream blouse, pale apron, simple amber necklace and copper finger ring on first night; second night necklace absent; third night both absent. Later Queen: same face/hair/skin, rich teal gown with gold trim and understated gold circlet; no necklace or ring from bargains. Rumpelstiltskin: small adult magical man about 2 feet tall (not child, not elderly stereotype), copper curly beard, auburn hair under pointy soft brown cap, mustard-green tunic, brown vest, blue-green scarf, olive leggings, brown boots; expressive, mischievous, not grotesque. King: medium-brown skin, full neatly trimmed dark beard, blue-purple cloak with plain gold circlet. Messenger: young adult brown-skinned woman with dark straight hair, brown cloak, dark blue hood; horse pale grey. Baby: exactly one infant swaddled pale cream and sleepy. Mill house pale sandstone, wood waterwheel, sacks of grain. Castle rooms limestone with arch windows, straw in piles at distinct scales, same wooden spinning wheel with bobbin on its spindle. Sunrise golden, night cool candlelight with amber wheel. No weapon or violent injury. Correct sequence: necklace first, ring second, promised child third, then three days of names. Scene: Same teal-gowned dark-skinned queen in nursery, black curly low bun, simple circlet, exactly one cream-swaddled infant safely held; little copper-bearded man in green-mustard tunic blue-green scarf, brown cap heading out open door, one foot stamping floor, looking comically cross over shoulder, body whole and uninjured. Warm morning light and relief, no magical disappearance effects required, no injury, no written letters, no other people.",
+      "sourceName": "sh2-b03-rumpelstiltskin-06-last-guess-v01.png",
+      "destination": "public/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-06-last-guess.webp",
+      "classicPlacement": null,
+      "stage": "selected_actual_wif_output_exact_reader_qualified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "8520ad5aae77b91e37d0c40bc44e640484def12283c40b062360533db7c4ee79",
+      "driveFileId": "1yTS61Z1bLUQrlZEvz4r_iH4K8riBZbFE"
+    }
+  ],
+  "actualModernImages": 6
+}

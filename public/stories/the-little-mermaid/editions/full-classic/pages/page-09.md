@@ -1,0 +1,7 @@
+<!-- block:original-p029 -->
+
+The sun had just set as she lifted her head above the sea, but all the clouds still gleamed like roses and gold, and in the middle of the pale-red sky the evening star shone bright and beautiful. The air was mild and fresh, and the sea calm.
+
+<!-- block:original-p030 -->
+
+A large ship with three masts was lying close to her, with only one sail set. Not a breath of wind stirred, and the sailors were lying idly about among the rigging and across the yards. There was music and song aboard, and as the evening became darker hundreds of gaily colored lanterns were lighted. It looked as if the flags of all nations were waving in the air. The little mermaid swam right up to the cabin window, and every time the waves lifted her up she could look in through the polished panes and see many finely dressed people standing in the cabin. But the handsomest of all was the young prince with the large black eyes. He could not be more than sixteen years old. It was his birthday which was being celebrated with all these festivities. The sailors were dancing on deck, and when the young prince stepped out a hundred rockets shot up into the air, making everything look as bright as by daylight, so that the little mermaid became quite frightened and dived under the water. But she soon put her head above the water again, and it then seemed to her as if all the stars of heaven were falling down upon her. Such showers of fire she had never seen before.

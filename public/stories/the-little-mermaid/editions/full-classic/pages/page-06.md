@@ -1,0 +1,7 @@
+<!-- block:original-p017 -->
+
+The year after the third sister came up to the surface; she was the boldest of them all, and swam up a broad river which ran into the sea. She saw beautiful green hills, covered with vines; palaces and houses peeped out between the mighty trees of the forests, and she heard how all the birds were singing. The sun shone so warm that she often had to dive under the water to cool her burning face. In a little bay she came across a whole flock of children, who ran and splashed about, quite naked, in the water; she wanted to play with them, but they ran away in great fright, when a little black animal—it was a dog, but she had never seen one before—began barking so terribly at her that she became frightened and made her way back to the open seas. But she could never forget the mighty forests, the green hills, and the beautiful children who could swim about in the water, although they had no fish's tail.
+
+<!-- block:original-p018 -->
+
+The fourth sister was not so daring; she remained far out at sea among the wild waves; and there, she said, was certainly the loveliest place one could see for many miles around, and above rose the heavens liks a big glass bell. She had seen ships, but they were far away and looked like sea-gulls; the lively dolphins had made somersaults, and the great whales had spouted water from their nostrils till it seemed as if there were a hundred fountains all around.

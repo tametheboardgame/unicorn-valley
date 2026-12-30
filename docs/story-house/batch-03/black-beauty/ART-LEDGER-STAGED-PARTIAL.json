@@ -1,0 +1,275 @@
+{
+  "title": "black-beauty",
+  "state": "Historical partial checkpoint (superseded by ART-LEDGER.json and WIF-OUTPUT-PROOF.json; all 24 now verified)",
+  "planned": 24,
+  "staged": 16,
+  "selected": [
+    {
+      "id": "02-growing-up",
+      "filename": "sh2-b03-black-beauty-02-growing-up-v01.png",
+      "driveId": "1BDJQVBtiGYGO9daLhWNENbrcUBlrS11X",
+      "sourceSha256": "336d4f2362532a124af27a674ae899ff40724abda225dea46e2babe2742f05fc",
+      "sourceBytes": 3408452,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: young adult Beauty exact star/right hind sock/back patch, kind older bearded Farmer Grey in brown coat and cap, calm bridle training.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [3, 5]
+    },
+    {
+      "id": "03-birtwick",
+      "filename": "sh2-b03-black-beauty-03-birtwick-v01.png",
+      "driveId": "1YdoCOKU-U6_ub19itbTdpY2I4UIojyRo",
+      "sourceSha256": "77cfd79df759cafdc26cbb8371490b88a8cf3588a769e38488a094b0d01a5550",
+      "sourceBytes": 3363201,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Black adult horse with small star, one white right hind sock and back patch visibly exact; correct anatomy; John and Squire Gordon distinct and consistent, centre-safe composition.",
+      "sourceDriveVerified": true
+    },
+    {
+      "id": "05-storm",
+      "filename": "sh2-b03-black-beauty-05-storm-v01.png",
+      "driveId": "1gBHfWYovGGebe8rTGQPE__-i2ZtUoF-F",
+      "sourceSha256": "a573b308f7bd2e96422d81146a10fa8f742422f6d1a0449545c46118333ab1dc",
+      "sourceBytes": 3747268,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: John at Beauty's head and Squire Gordon seated in dog-cart; damaged flooded bridge clearly ahead, autumn rain, exact Beauty markings and adult handling; cart and horse safe.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [12, 7],
+      "actualAlt": "In heavy rain, Black Beauty stops the dog-cart before a damaged flooded bridge. Squire Gordon sits in the cart while John Manly gently holds the reins."
+    },
+    {
+      "id": "06-safe-home",
+      "filename": "sh2-b03-black-beauty-06-safe-home-v01.png",
+      "driveId": "1vx09qCJTK0PemuVvRO-0cmfmfn663d0d",
+      "sourceSha256": "b7b177361772e956dd36826413b582d0bd641a92474b169268a0410122592d5f",
+      "sourceBytes": 3470931,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: warm straw-floored stable after storm, exact adult Beauty markings, familiar John and Squire, towel and wet yard support narrative.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [12, 12]
+    },
+    {
+      "id": "09-doctor",
+      "filename": "sh2-b03-black-beauty-09-doctor-v01.png",
+      "driveId": "1eAQuao1C735YrGK9CAi6QX7oqRxVNCXW",
+      "sourceSha256": "db4c244022e19d941d2b0899753962b25a47db170785ed4f761d54b75a422bd7",
+      "sourceBytes": 3299685,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Moonlit doctor's house and John with tired but unharmed Beauty, exact forehead star, one white right hind sock, correctly dark feet and same stable anchor anatomy.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [18, 9],
+      "actualAlt": "John Manly gently strokes Black Beauty outside the doctor’s warmly lit house at night."
+    },
+    {
+      "id": "10-joe",
+      "filename": "sh2-b03-black-beauty-10-joe-v01.png",
+      "driveId": "1CP-sLVdDNDFDOUbmZu9fSmMhEpzUpNPK",
+      "sourceSha256": "8da02eb7378df3a6d14e818374638b2b5b86fc6b58ed291852d9505b1413e32a",
+      "sourceBytes": 3243762,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Joe clearly young with green vest and tan jacket, offering fresh water; Squire Gordon visible supervising rather than John, matching character anchor; alt corrected. Exact horse markings and safe stable.",
+      "sourceDriveVerified": true,
+      "actualAlt": "Young Joe Green offers Black Beauty clean water in the Birtwick stable while Squire Gordon looks on."
+    },
+    {
+      "id": "15-horse-fair",
+      "filename": "sh2-b03-black-beauty-15-horse-fair-v02.png",
+      "driveId": "1yC_Ps70MqboxiAFjwYsVPuAjjbJY2Khy",
+      "sourceSha256": "8c7c5a1e3625e6feb5777dce4c6e8752b6030c838b7f84e9c96cc9d05ac82989",
+      "sourceBytes": 3471100,
+      "width": 1536,
+      "height": 1024,
+      "revision": 2,
+      "actualVisualReview": "PASS revision2: only one Jerry, distinct moustache/navy coat, inspecting Beauty while fair stalls behind; no duplicate, corrected identity/scene.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [32, 4]
+    },
+    {
+      "id": "16-london-cab",
+      "filename": "sh2-b03-black-beauty-16-london-cab-v02.png",
+      "driveId": "1yaaLjqiFkOJdMaL4UJ94GY51T5JfMZgQ",
+      "sourceSha256": "a953bbe1372e350a3db9bca16c6baad46041b80e1468903cd61d2dfe1d4721f8",
+      "sourceBytes": 3270322,
+      "width": 1536,
+      "height": 1024,
+      "revision": 2,
+      "actualVisualReview": "PASS revision2: clean-shaven chin moustached Jerry exact 17 anchor, period four-wheel dark cab, Beauty star and single right hind white sock, plausible movement.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [33, 5]
+    },
+    {
+      "id": "17-polly",
+      "filename": "sh2-b03-black-beauty-17-polly-v01.png",
+      "driveId": "1B-Nop4QzmG2qv63nf-gP7ePYyj8YGybK",
+      "sourceSha256": "40b74673dfe6f316ec071e5401fdb44c4a1eeec295f9b91b59646d83e920847a",
+      "sourceBytes": 3311215,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Jerry distinct moustache, navy coat and ochre vest, Polly mauve apron dress; modest London brick home, warm evening; Beauty exact adult black/star/single white right hind sock.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [37, 1]
+    },
+    {
+      "id": "18-dolly",
+      "filename": "sh2-b03-black-beauty-18-dolly-v02.png",
+      "driveId": "117IpQLgrpkzeyJjAS2tVbFK2ZmtGMxC2",
+      "sourceSha256": "88099462f6db1e7545e078a75606a1cf2ff5e6b71799abba2000c36d877e387c",
+      "sourceBytes": 3618759,
+      "width": 1536,
+      "height": 1024,
+      "revision": 2,
+      "actualVisualReview": "PASS revision2: Dolly brings warm parcel to same Jerry, distinct grey-haired gentleman with spectacles and top hat, correct rain/cab scene and Beauty markings.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [38, 3]
+    },
+    {
+      "id": "19-ginger-london",
+      "filename": "sh2-b03-black-beauty-19-ginger-london-v01.png",
+      "driveId": "1m5OSWskccPF6cNL6tro40zeNVJQVeMNH",
+      "sourceSha256": "d84b81e43d6e05934b00efc80817c2a9d0ec56aeb78aa92ff74faaccdaa8159a",
+      "sourceBytes": 3280096,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: Beauty and Ginger recognise one another in quiet cab stand; solid chestnut mare distinct, kind dignified eyes, slightly subdued coat; Beauty markings exact. No graphic suffering.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [40, 2]
+    },
+    {
+      "id": "20-kindness",
+      "filename": "sh2-b03-black-beauty-20-kindness-v02.png",
+      "driveId": "1yqn0Nhiqh4GD0-gvhoSB0LNaNu0CbAAP",
+      "sourceSha256": "fa98c6b7bbe86799f471b01bc203f506066ea8f2852dc322220141b1b141835d",
+      "sourceBytes": 3422797,
+      "width": 1536,
+      "height": 1024,
+      "revision": 2,
+      "actualVisualReview": "PASS revision2: same moustached Jerry offers water to Beauty, correct horse markings, London yard, distant resting horses. No former owner copied.",
+      "sourceDriveVerified": true
+    },
+    {
+      "id": "21-winter",
+      "filename": "sh2-b03-black-beauty-21-winter-v01.png",
+      "driveId": "1kq6Vl8Cqswk_Regl-esOpCgFrX_SzSGA",
+      "sourceSha256": "7329ab7c541740668880126a2310821490a04b5073278feb8ba4d50353fdf70e",
+      "sourceBytes": 3254705,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: mature Beauty exact star/right hind sock, grey muzzle and subtle healed knees; Jerry moustache, warm scarf and navy ochre clothing; snowy London cab wait and winter lamps consistent.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [45, 4]
+    },
+    {
+      "id": "22-hard-times",
+      "filename": "sh2-b03-black-beauty-22-hard-times-v03.png",
+      "driveId": "1q0N8zKoBi-H_maZvfB01sL4mxOBG-CYP",
+      "sourceSha256": "52b26d1d1156e5ecafdf89664a7ec9be2feeb0ab59594574a10235f4566a1bed",
+      "sourceBytes": 3567049,
+      "width": 1536,
+      "height": 1024,
+      "revision": 3,
+      "actualVisualReview": "PASS revision3: wagon correctly BEHIND horse, Jakes bald distinctly different from John, kind lady burgundy; Beauty has exact white star/right hind sock, visible healed front knees, grey muzzle; no distress graphic.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [46, 15],
+      "actualAlt": "A weary black horse with a white star stands beside a heavily loaded delivery wagon. A concerned woman strokes him while driver Jakes listens."
+    },
+    {
+      "id": "23-farmer",
+      "filename": "sh2-b03-black-beauty-23-farmer-v01.png",
+      "driveId": "1qDeq4v3gUMA89MQeWhuhW6zEMsykdabd",
+      "sourceSha256": "0e69795922822c593fcf695501eede10ea3914770d7e57d93815c456a6446c25",
+      "sourceBytes": 3383164,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: older Beauty visibly grey around muzzle, healed knees, correct markings and relaxed expression; distinct silver-haired Farmer Thoroughgood and sandy-haired Willie in sunny recovery paddock.",
+      "sourceDriveVerified": true,
+      "classicAnchor": [48, 21]
+    },
+    {
+      "id": "24-last-home",
+      "filename": "sh2-b03-black-beauty-24-last-home-v01.png",
+      "driveId": "1-ZgW7AQDLm8foRIvMja1GxpNN0gmlV8E",
+      "sourceSha256": "3c86211bc77df165183ab8c9019f4cf9e081491acc1049f7abe218b147f4f00e",
+      "sourceBytes": 3440531,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "actualVisualReview": "PASS: recognisable older Beauty stable markings/grey muzzle/healed knees; mature Joe in green vest/tan jacket with brown hair and dark whiskers, three women watching peacefully; concluding home setting. Centre-safe.",
+      "sourceDriveVerified": true
+    }
+  ],
+  "remaining": 8,
+  "rejectedV1": [
+    {
+      "id": "01-meadow",
+      "reason": "mirrored sock side"
+    },
+    {
+      "id": "04-friends",
+      "reason": "floating heart icons"
+    },
+    {
+      "id": "07-inn",
+      "reason": "broad Ginger blaze and warm season"
+    },
+    {
+      "id": "08-rescue",
+      "reason": "wrong daylight setting"
+    },
+    {
+      "id": "12-ginger",
+      "reason": "former Birtwick staff identities repeated"
+    },
+    {
+      "id": "13-fall",
+      "reason": "accident depicted carriage and prior groom"
+    },
+    {
+      "id": "14-hired-horse",
+      "reason": "prior groom copied"
+    },
+    {
+      "id": "15-horse-fair",
+      "reason": "duplicated Jerry"
+    },
+    {
+      "id": "16-london-cab",
+      "reason": "driver used earlier groom face and beard"
+    },
+    {
+      "id": "18-dolly",
+      "reason": "unrelated gentleman resembled Squire"
+    },
+    {
+      "id": "20-kindness",
+      "reason": "Squire substituted for Jerry"
+    },
+    {
+      "id": "22-hard-times",
+      "reason": "Jakes visually copied John"
+    }
+  ],
+  "active": "All 24 actual selected images visually accepted. 16 exact source uploads verified. 8 remain local direct source transfer only; no more generation. Do not regenerate pending images.",
+  "rejectedV2": [
+    {
+      "id": "22-hard-times",
+      "reason": "cart incorrectly in front of horse; revision 3 queued"
+    }
+  ],
+  "superseded": true
+}

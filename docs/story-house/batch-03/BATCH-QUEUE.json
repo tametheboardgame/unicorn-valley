@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B03",
+  "status": "candidate_qualified_pending_CI",
+  "reviewBatchSize": 10,
+  "releasePolicy": "approved_programme_autonomous_visual_editorial_source_reader_and_protected_CI_gates",
+  "baseline": {
+    "releasedHead": "af70fa10ba9e93cb4c784ce849e6e5034acec43a",
+    "publicationCount": 37,
+    "editions": 65,
+    "pages": 1313,
+    "priorBatchPR": 460
+  },
+  "request": {
+    "date": "2026-12-30",
+    "scope": "David explicitly approved the exact 100-title slate and automatic publication of each qualified ten-title batch on 30 Dec. No separate routine batch review approval required. All programme gates mandatory."
+  },
+  "assetPipeline": "Existing approved Drive staging / WIF materialisation / WebP / preview; no paid or alternate service.",
+  "qualityGates": [
+    "Audit actual publication and contributor rights UK/US; source pointers are candidates, not finished collation or asset clearance.",
+    "Complete standalone original child-friendly modern retelling and verified unabridged named Classic edition, independently selectable.",
+    "Use qualified historic illustrations/cover where available; retain source, credit and exact scene anchors; no later editions or film-derived designs.",
+    "Generate coherent new original art; visually inspect each image and verify exact Drive readback and Git WebP; avoid artificial continuation headings.",
+    "Check all edition, page and image mappings and actual title/adventure reader, save/resume and reflow; no catalogue, source or runtime changes outside the ten title folders and canonical catalogue.",
+    "Documented grouped Dot visual/editorial/source/reader review and protected CI; publish only after all ten qualified on exact candidate. User's programme approval covers release; stop on material blockers or changed slate."
+  ],
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tale-of-two-bad-mice",
+      "title": "The Tale of Two Bad Mice",
+      "sourceEdition": "Beatrix Potter, 1904",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/45264",
+      "historicalArtCandidate": "https://archive.org/details/taleoftwobadmice001904pott",
+      "rightsCandidate": "Potter (d. 1943), author/illustrator; 1904 Warne edition",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 8,
+      "editorialNote": "Domestic miniature scale and Hunca Munca/Tom Thumb identities; make restitution explicit.",
+      "stage": "candidate_qualified_pending_CI"
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-tom-kitten",
+      "title": "The Tale of Tom Kitten",
+      "sourceEdition": "Beatrix Potter, 1907",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/14837",
+      "historicalArtCandidate": "https://tile.loc.gov/storage-services/service/rbc/rbc0001/2016/2016juv28973/2016juv28973.pdf",
+      "rightsCandidate": "Potter (d. 1943), author/illustrator; 1907 Warne copyright-deposit copy",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 8,
+      "editorialNote": "Three kittens and individual outfits, clothing losses in correct order, continuity with Jemima.",
+      "stage": "candidate_qualified_pending_CI"
+    },
+    {
+      "order": 3,
+      "id": "puss-in-boots",
+      "title": "Puss in Boots",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle (d. 1938), author/artist",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 7,
+      "estimatedModernArt": 7,
+      "editorialNote": "Original Pyle folktale; no film franchise styling; trickery, non-graphic peril.",
+      "stage": "candidate_qualified_pending_CI"
+    },
+    {
+      "order": 4,
+      "id": "the-sleeping-beauty",
+      "title": "The Sleeping Beauty",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle (d. 1938), author/artist",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 7,
+      "estimatedModernArt": 7,
+      "editorialNote": "Use the specific Pyle plot; treat agency and consent appropriately in modern retelling.",
+      "stage": "candidate_qualified_pending_CI"
+    },
+    {
+      "order": 5,
+      "id": "rapunzel",
+      "title": "Rapunzel",
+      "sourceEdition": "Lucy Crane translation, Household Stories by the Brothers Grimm, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane (d. 1882), Walter Crane (d. 1915); verify selected scan",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 7,
+      "editorialNote": "Tower geometry, age progression and hair; escape/healing without graphic injury.",
+      "stage": "candidate_qualified_pending_CI"
+    },
+    {
+      "order": 6,
+      "id": "rumpelstiltskin",
+      "title": "Rumpelstiltskin",
+      "sourceEdition": "Lucy Crane translation, Household Stories by the Brothers Grimm, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane (d. 1882), Walter Crane (d. 1915); verify selected scan",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 7,
+      "editorialNote": "Straw\u2192gold and three-night guessing; modern ending non-graphic, historical text faithful.",
+      "stage": "candidate_qualified_pending_CI"
+    },
+    {
+      "order": 7,
+      "id": "the-nightingale",
+      "title": "The Nightingale",
+      "sourceEdition": "H. L. Br\u00e6kstad translation, Hans Christian Andersen, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Br\u00e6kstad (d. 1915), Hans Tegner (d. 1932); named 1900 edition",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 5,
+      "estimatedModernArt": 8,
+      "editorialNote": "Real versus mechanical bird, sensitive historical setting without caricature.",
+      "stage": "candidate_qualified_pending_CI"
+    },
+    {
+      "order": 8,
+      "id": "the-little-mermaid",
+      "title": "The Little Mermaid",
+      "sourceEdition": "H. L. Br\u00e6kstad translation, Hans Christian Andersen, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Br\u00e6kstad (d. 1915), Hans Tegner (d. 1932); named 1900 edition",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 8,
+      "estimatedModernArt": 11,
+      "editorialNote": "Andersen's bittersweet ending, not the modern film; non-graphic sacrifice, ocean/land identity.",
+      "stage": "candidate_qualified_pending_CI"
+    },
+    {
+      "order": 9,
+      "id": "black-beauty",
+      "title": "Black Beauty",
+      "sourceEdition": "Anna Sewell, 1877; PG271 based on 1911 American edition (collate against original scan)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/271",
+      "historicalArtCandidate": "https://archive.org/details/blackbeautyautob00sewe",
+      "rightsCandidate": "Sewell (d.1878); 1916 Cecil Aldin (d.1935) Webster Family Library scan candidate: use original colour-capable page images or PDF, verify plate leaves and publication, not B/W derivative or unrelated 1911 edition.",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 14,
+      "estimatedModernArt": 24,
+      "editorialNote": "First-person horse welfare, exact stable coat/star markings across years, non-graphic suffering.",
+      "stage": "candidate_qualified_pending_CI"
+    },
+    {
+      "order": 10,
+      "id": "the-phoenix-and-the-carpet",
+      "title": "The Phoenix and the Carpet",
+      "sourceEdition": "E. Nesbit, 1904; collate PG836 against early print edition",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/836",
+      "historicalArtCandidate": "https://books.google.com/books/about/The_Phoenix_and_the_Carpet.html?id=4gtH0gEACAAJ",
+      "rightsCandidate": "Nesbit (d. 1924); H. R. Millar (d. 1942; https://emuseum.delart.org/people/1347/harold-robert-millar) 1904 illustration candidate; locate usable public-domain scan before ingestion",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 12,
+      "estimatedModernArt": 24,
+      "editorialNote": "Follow Five Children and It characters, preserve sibling continuity; sensitive historical cultural depictions in modern retelling.",
+      "stage": "candidate_qualified_pending_CI"
+    }
+  ],
+  "checkpoint": {
+    "date": "2026-12-30",
+    "publicationCount": 37,
+    "targetPublicationCount": 47,
+    "selectedTitleDuplicates": 0,
+    "note": "All 110 modern source PNGs and exact WIF WebPs plus 110 historic artworks independently visually reviewed. Actual both entrances passed all ten titles and edition/art combinations: 1804 page visits/820 decoded image placements, no browser errors, isolated Adventure unchanged. Two Classic-modern anchors requalified. Phoenix cover refined to scene22. Candidate 47 books, 85 editions, 1764 pages, all previous entries unchanged; actual modern/classic shelf covers verified both routes and portrait/landscape plus bookmark reopen, pending exact protected CI/immutable deployment; no production claim.",
+    "checkedAt": "2026-12-30T16:10:00Z",
+    "status": "all_ten_final_reader_and_art_qualified_pending_CI",
+    "imageGeneration": {
+      "state": "complete_verified_all_110",
+      "resetAt": "2026-12-30T14:47:21Z",
+      "plannedModernImages": 110
+    },
+    "expectedBase": "fc002a0e54df2ea7723201ea9ed8e747df703072"
+  },
+  "programme": {
+    "id": "SH2-NEXT100",
+    "approvedSlateCommit": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
+    "approvalDate": "2026-12-30T13:48:11Z",
+    "policyPath": "docs/story-house/next-100/PROGRAMME.json"
+  },
+  "workers": [
+    {
+      "group": "potter",
+      "branch": "agent/story-house-b03-potter",
+      "titleIds": ["the-tale-of-two-bad-mice", "the-tale-of-tom-kitten"],
+      "head": "10b3065eba818c4ac267e38bbd41cbe706a8cee4",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
+      "modernScenes": 16,
+      "historicImages": 54
+    },
+    {
+      "group": "pyle",
+      "branch": "agent/story-house-b03-pyle",
+      "titleIds": ["puss-in-boots", "the-sleeping-beauty"],
+      "head": "464c6e46258217f18bb6da2d7b520798e7cf1762",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
+      "modernScenes": 14,
+      "historicImages": 2
+    },
+    {
+      "group": "grimm",
+      "branch": "agent/story-house-b03-grimm",
+      "titleIds": ["rapunzel", "rumpelstiltskin"],
+      "head": "0bbe615275331cfcb4a1572651e6e40bffa2b041",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
+      "modernScenes": 13,
+      "historicImages": 7
+    },
+    {
+      "group": "andersen",
+      "branch": "agent/story-house-b03-andersen",
+      "titleIds": ["the-nightingale", "the-little-mermaid"],
+      "head": "970332fed045c02ce61bdec647403678e287399f",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
+      "modernScenes": 19,
+      "historicImages": 7
+    },
+    {
+      "group": "black-beauty",
+      "branch": "agent/story-house-b03-black-beauty",
+      "titleIds": ["black-beauty"],
+      "head": "666c5a916e13adcbb2d710eea776ebea157f27cd",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
+      "modernScenes": 24,
+      "historicImages": 19
+    },
+    {
+      "group": "phoenix",
+      "branch": "agent/story-house-b03-phoenix",
+      "titleIds": ["the-phoenix-and-the-carpet"],
+      "head": "17a9d641ac46bc4f4feefbd410eee5bedf3190f5",
+      "state": "final_hidden_dual_titles_and_WIF_exact",
+      "modernScenes": 24,
+      "historicImages": 21
+    }
+  ]
+}

@@ -1,0 +1,796 @@
+[
+  {
+    "sourceImage": "frontis.jpg",
+    "sourceImageSha256": "74f1f478e5f2ca6781892770ef191f7839a96320c767498e95f55f9130b1dbb7",
+    "sourceImageBytes": 61255,
+    "sourceDims": [430, 496],
+    "width": 430,
+    "height": 496,
+    "bytes": 70826,
+    "sha256": "5cbf226126296c779028ec084f97d7325e538b41551a04ff48d12834faddcd63",
+    "gitBlob": "619a972ea3c09986e9c11d9e4e867e6b0cb89f4e",
+    "originalPrintedPage": "frontispiece",
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-frontispiece.webp",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourcePdfLeaf": 8,
+    "alt": "Tom Thumb raises a pair of little fire tongs while Hunca Munca examines a toy pudding.",
+    "role": "historic cover frontispiece",
+    "visualReview": "pass — compared actual decoded WebP and original scan frontispiece"
+  },
+  {
+    "sourceImage": "illus19.jpg",
+    "sourceImageSha256": "36193d937e0e6f89142d801727b300911767b11493be968c8584de811e7db28d",
+    "sourceImageBytes": 65175,
+    "sourceDims": [404, 480],
+    "width": 404,
+    "height": 480,
+    "bytes": 77414,
+    "sha256": "d98c5dd8b501e0be3a3fd0c0ac734bd6e1cb49b10523d335569e91bf65c5ea95",
+    "gitBlob": "7731dbde33d240ff53e9eda00b4b8ebb75a925f1",
+    "originalPrintedPage": 8,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-08.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 8,
+    "sourcePdfLeaf": 12,
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p09-b01",
+      "sourceTextPage": 9
+    },
+    "alt": "The red-brick dolls' house with white windows, two little dolls and a chimney.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-tiny-house",
+        "blockId": "the-red-dollhouse"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus22.jpg",
+    "sourceImageSha256": "a89693e69078bb16883f4cfece2f56f75a3524a525d17441cecfeca93d82ce5a",
+    "sourceImageBytes": 66004,
+    "sourceDims": [398, 478],
+    "width": 398,
+    "height": 478,
+    "bytes": 77958,
+    "sha256": "e6ed85088c0570626157de9ac66e7e3f450a070b03bc1ed837131e851cc25372",
+    "gitBlob": "51e1e7743d633de6667f1317a7088f17a0b23a14",
+    "originalPrintedPage": 11,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-11.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 11,
+    "sourcePdfLeaf": 15,
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p10-b02",
+      "sourceTextPage": 10
+    },
+    "alt": "Lucinda in blue and Jane in pink stand beside the little dining table.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-tiny-house",
+        "blockId": "the-red-dollhouse"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus25.jpg",
+    "sourceImageSha256": "5f2d5f1fbd9b30af788e368d247e2399a2bae5dd079389c3833047ce3c92b1a3",
+    "sourceImageBytes": 77779,
+    "sourceDims": [473, 394],
+    "width": 473,
+    "height": 394,
+    "bytes": 93476,
+    "sha256": "e12a189b2d34b8dc9ff0356b251f76240d7b746ab893c213bb102f75d6e84779",
+    "gitBlob": "954e768b1658652cef6c2aa69ab1a4c4a3516a50",
+    "originalPrintedPage": 14,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-14.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 14,
+    "sourcePdfLeaf": 18,
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p15-b02",
+      "sourceTextPage": 15
+    },
+    "alt": "A box of shavings and the beautifully painted toy meal of fruit, fish, ham, lobsters and pudding.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-tiny-house",
+        "blockId": "the-lovely-dinner"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus28.jpg",
+    "sourceImageSha256": "1426f39399a6782c7243117d320a2290c856c2d29f9f9c509ed1f627cc6d11ee",
+    "sourceImageBytes": 57842,
+    "sourceDims": [395, 480],
+    "width": 395,
+    "height": 480,
+    "bytes": 69288,
+    "sha256": "3dd755a22405c22e619ce22cd02f2059bf9f97eac6a8739c34601c0eb3e39edc",
+    "gitBlob": "e2f0a59169e27dca0325c9696e8701b590c652ae",
+    "originalPrintedPage": 17,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-17.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 17,
+    "sourcePdfLeaf": 21,
+    "classicAnchor": {
+      "chapterId": "page-02",
+      "blockId": "p16-b03",
+      "sourceTextPage": 16
+    },
+    "alt": "A brown mouse peers from the hole beneath the nursery skirting-board.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-tiny-house",
+        "blockId": "the-red-dollhouse"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus31.jpg",
+    "sourceImageSha256": "f1364eaeac90944992dfa5c07650d6401878ce1f9ef2edbed35ea8a8c1acd4de",
+    "sourceImageBytes": 59105,
+    "sourceDims": [412, 497],
+    "width": 412,
+    "height": 497,
+    "bytes": 71484,
+    "sha256": "45de1159cddcc852fd3dc01e1a128ca0128fdf4958a90924aec7cfc7895d53f0",
+    "gitBlob": "ea2d897d983425b802551274ce4366918253f9c8",
+    "originalPrintedPage": 20,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-20.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 20,
+    "sourcePdfLeaf": 24,
+    "classicAnchor": {
+      "chapterId": "page-02",
+      "blockId": "p21-b01",
+      "sourceTextPage": 21
+    },
+    "alt": "Tom Thumb and Hunca Munca look out from their hiding place.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-tiny-house",
+        "blockId": "the-red-dollhouse"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus34.jpg",
+    "sourceImageSha256": "eb50af14438fd0ece9d3a7408974bb53880f97b2961c3ab517ef3076d2ba2644",
+    "sourceImageBytes": 70135,
+    "sourceDims": [398, 484],
+    "width": 398,
+    "height": 484,
+    "bytes": 84496,
+    "sha256": "c92677ef73c56fab8b8384a3cded0895e90c982efb89d05917c605d36016219f",
+    "gitBlob": "6425336b49772f81f06b3c040e06e2b559ae1214",
+    "originalPrintedPage": 23,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-23.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 23,
+    "sourcePdfLeaf": 27,
+    "classicAnchor": {
+      "chapterId": "page-02",
+      "blockId": "p22-b01",
+      "sourceTextPage": 22
+    },
+    "alt": "The two tiny mice cross the patterned hearthrug to the red dolls' house.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-tiny-house",
+        "blockId": "the-red-dollhouse"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus37.jpg",
+    "sourceImageSha256": "59a5b89ca7ffc8031d3790bb5cd982b243399a6e6f4471308a1362bfd407c6eb",
+    "sourceImageBytes": 68501,
+    "sourceDims": [482, 401],
+    "width": 482,
+    "height": 401,
+    "bytes": 81308,
+    "sha256": "12dcb8d029b6032edaef3d6fc3741a1d4571cef8a2a3286098d33f2b30f61cba",
+    "gitBlob": "374fe96ac6d6bcf647155d57bfb909121e295e36",
+    "originalPrintedPage": 26,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-26.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 26,
+    "sourcePdfLeaf": 30,
+    "classicAnchor": {
+      "chapterId": "page-03",
+      "blockId": "p27-b02",
+      "sourceTextPage": 27
+    },
+    "alt": "The mice discover the dining room and its dinner table.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-tiny-house",
+        "blockId": "the-lovely-dinner"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus40.jpg",
+    "sourceImageSha256": "2dc3081a6debd660f26cf68bf9a9a6b17ac541a26b24305a54f04334fe2fdafd",
+    "sourceImageBytes": 59247,
+    "sourceDims": [482, 403],
+    "width": 482,
+    "height": 403,
+    "bytes": 70058,
+    "sha256": "512584f0d0de11cebbbc8f6a96893736fd87c1e703962983c8c767bfa346c803",
+    "gitBlob": "8b7f2aece0744cc4d6327afe8e1fa07f7fe4599e",
+    "originalPrintedPage": 29,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-29.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 29,
+    "sourcePdfLeaf": 33,
+    "classicAnchor": {
+      "chapterId": "page-03",
+      "blockId": "p28-b03",
+      "sourceTextPage": 28
+    },
+    "alt": "Tom Thumb tries to carve the toy ham while Hunca Munca looks on.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-very-curious-dinner",
+        "blockId": "the-plaster-ham"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus43.jpg",
+    "sourceImageSha256": "c7d968dd6f62e9bbad40845ecd6cd17f673e603d121a9fe77b566687a5428a27",
+    "sourceImageBytes": 63680,
+    "sourceDims": [395, 476],
+    "width": 395,
+    "height": 476,
+    "bytes": 74954,
+    "sha256": "b476f7748da3d7ed642dd82b827afcb4cd55a26d72f08637234b9d8aa063dbab",
+    "gitBlob": "6364fb3e6ff636d7154c6077b6efc9ddb47db776",
+    "originalPrintedPage": 32,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-32.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 32,
+    "sourcePdfLeaf": 36,
+    "classicAnchor": {
+      "chapterId": "page-03",
+      "blockId": "p33-b02",
+      "sourceTextPage": 33
+    },
+    "alt": "Hunca Munca and Tom Thumb stand at the dining table and try to cut the ham.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-very-curious-dinner",
+        "blockId": "the-plaster-ham"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus46.jpg",
+    "sourceImageSha256": "8f75d772493e338ddd35f00ee5b2e8f67582426cb87a89235be6d5ab16b5f02f",
+    "sourceImageBytes": 64858,
+    "sourceDims": [394, 476],
+    "width": 394,
+    "height": 476,
+    "bytes": 76054,
+    "sha256": "93f3d419a78f8119d18ec59321b4480a1dd83f971f48f8bebd3e73d39064d9a9",
+    "gitBlob": "5a3f208e7a6be65f5feb7f8a9ceaa126a0623741",
+    "originalPrintedPage": 35,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-35.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 35,
+    "sourcePdfLeaf": 39,
+    "classicAnchor": {
+      "chapterId": "page-04",
+      "blockId": "p34-b02",
+      "sourceTextPage": 34
+    },
+    "alt": "The plaster ham falls from its plate onto the floor under the table.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-very-curious-dinner",
+        "blockId": "the-plaster-ham"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus49.jpg",
+    "sourceImageSha256": "18231736e07a876ea71dc70295185b12d1bec673e200a979947d3490480528de",
+    "sourceImageBytes": 66670,
+    "sourceDims": [403, 484],
+    "width": 403,
+    "height": 484,
+    "bytes": 78002,
+    "sha256": "fee2a224e3d1c1ac326585834f3a6dd2f91601123d774cbbfb89ec64c95f4206",
+    "gitBlob": "f3e335e176d10e082f545433e468bd69930658cf",
+    "originalPrintedPage": 38,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-38.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 38,
+    "sourcePdfLeaf": 42,
+    "classicAnchor": {
+      "chapterId": "page-04",
+      "blockId": "p39-b03",
+      "sourceTextPage": 39
+    },
+    "alt": "Tom Thumb raises a little fireplace shovel beside the broken toy food while Hunca Munca holds the fish plate.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-very-curious-dinner",
+        "blockId": "the-plaster-ham"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus52.jpg",
+    "sourceImageSha256": "5450c6df399132f4d7cfa4cce0f83e02e1df5c7d24b13bcffc773f48be31c34e",
+    "sourceImageBytes": 78483,
+    "sourceDims": [504, 417],
+    "width": 504,
+    "height": 417,
+    "bytes": 92256,
+    "sha256": "d2d74e8d7c9711a59da5715061b94df43b103f66cd4961ff911ad700f393e8fb",
+    "gitBlob": "d96f3cff69455ea0889b7bb93406279dfb0393bf",
+    "originalPrintedPage": 41,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-41.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 41,
+    "sourcePdfLeaf": 45,
+    "classicAnchor": {
+      "chapterId": "page-04",
+      "blockId": "p40-b02",
+      "sourceTextPage": 40
+    },
+    "alt": "The mice try to put the toy fish into the dolls' fireplace.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-very-curious-dinner",
+        "blockId": "the-paper-fire"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus55.jpg",
+    "sourceImageSha256": "75c9463f349db2c583c90f649b47cdbf264e75dbbac7a6a7aec88717c09a73c2",
+    "sourceImageBytes": 64156,
+    "sourceDims": [403, 475],
+    "width": 403,
+    "height": 475,
+    "bytes": 77384,
+    "sha256": "651202836f28560bc48847bf3f92f3f41fdfb346f6f5e08da93ce997fc98b8bd",
+    "gitBlob": "7753b33307c0749d11357fab5c60cc51f466b2c0",
+    "originalPrintedPage": 44,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-44.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 44,
+    "sourcePdfLeaf": 48,
+    "classicAnchor": {
+      "chapterId": "page-05",
+      "blockId": "p45-b01",
+      "sourceTextPage": 45
+    },
+    "alt": "Tom Thumb peeps over the dolls' house chimney, above the white window.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-very-curious-dinner",
+        "blockId": "the-paper-fire"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus58.jpg",
+    "sourceImageSha256": "ed85bbaf6673caa9fbd0a9252274c95238b25258980e9cb939b275927c7cd628",
+    "sourceImageBytes": 76540,
+    "sourceDims": [414, 492],
+    "width": 414,
+    "height": 492,
+    "bytes": 91480,
+    "sha256": "1992afe711acd6378f8da3650f00cab323ffbe606a16333cdb1aad007f8b4713",
+    "gitBlob": "313fb745522e1404a82c7979fab3e3d73474bf6e",
+    "originalPrintedPage": 47,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-47.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 47,
+    "sourcePdfLeaf": 51,
+    "classicAnchor": {
+      "chapterId": "page-05",
+      "blockId": "p46-b01",
+      "sourceTextPage": 46
+    },
+    "alt": "Hunca Munca spills tiny coloured beads from a kitchen canister.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-very-curious-dinner",
+        "blockId": "the-paper-fire"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus61.jpg",
+    "sourceImageSha256": "cb92906eb081793b1b4641a15b1cb5000d15c94fe16b1054935993498a5c586a",
+    "sourceImageBytes": 66530,
+    "sourceDims": [471, 394],
+    "width": 471,
+    "height": 394,
+    "bytes": 79250,
+    "sha256": "b4d1819e3827f27fab179a2f2b7482302685b6e5f851f5d61b7056547cd317a2",
+    "gitBlob": "c9f0098f2db2cf3fbaf05cc826097e937fdd2aae",
+    "originalPrintedPage": 50,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-50.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 50,
+    "sourcePdfLeaf": 54,
+    "classicAnchor": {
+      "chapterId": "page-05",
+      "blockId": "p51-b02",
+      "sourceTextPage": 51
+    },
+    "alt": "The two mice scatter feathers from the doll's pillows and clothes at the bedroom window.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-feather-bolster"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus64.jpg",
+    "sourceImageSha256": "81c7f14b3bb1d60e5c193d3b6977b5c9f4bb587c894072a20c10edd1c1dd46e4",
+    "sourceImageBytes": 59344,
+    "sourceDims": [420, 503],
+    "width": 420,
+    "height": 503,
+    "bytes": 67194,
+    "sha256": "ed36bc83c3dd33acca97c15604386515afdd1644a0c8143a2fd788d2b4d23de9",
+    "gitBlob": "3a679ce6a92d7951b2827bde8c8cbafbab8b3755",
+    "originalPrintedPage": 53,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-53.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 53,
+    "sourcePdfLeaf": 57,
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p52-b01",
+      "sourceTextPage": 52
+    },
+    "alt": "The mice drag the oversized striped bolster down the narrow staircase.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-feather-bolster"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus67.jpg",
+    "sourceImageSha256": "131a4a6d41f774f62ad67a286515b68c6f393f3284b87d9ab4323bb6ed9f385a",
+    "sourceImageBytes": 70541,
+    "sourceDims": [506, 416],
+    "width": 506,
+    "height": 416,
+    "bytes": 82714,
+    "sha256": "0a29132027f5bf62a4149a052430d187acdd9a0d11073013f6bf57320e3ff8fa",
+    "gitBlob": "7f003e5d9185dc723f62a38864959eab4f35a295",
+    "originalPrintedPage": 56,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-56.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 56,
+    "sourcePdfLeaf": 60,
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p57-b01",
+      "sourceTextPage": 57
+    },
+    "alt": "Hunca Munca lifts a little birdcage among the dolls' furniture.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-feather-bolster"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus70.jpg",
+    "sourceImageSha256": "b89ce0e2f1130cd551decc7d790596b78532eaef5b7a4752c0ac861d714fd8c9",
+    "sourceImageBytes": 62270,
+    "sourceDims": [477, 401],
+    "width": 477,
+    "height": 401,
+    "bytes": 72778,
+    "sha256": "c2a7343baef18146457c71fa5a79303fa1948635e438574a3c1128752649f8c7",
+    "gitBlob": "ce5b55c87aa906e16def3dd5b80f9b5a4578061c",
+    "originalPrintedPage": 59,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-59.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 59,
+    "sourcePdfLeaf": 63,
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p58-b01",
+      "sourceTextPage": 58
+    },
+    "alt": "Hunca Munca carries the little woven cradle across the floor.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-feather-bolster"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus73.jpg",
+    "sourceImageSha256": "9e5ec93f0743ebf0256b649c2ed3390ca0cac4ac20edc065a12e7ce4bb63f86c",
+    "sourceImageBytes": 78702,
+    "sourceDims": [394, 474],
+    "width": 394,
+    "height": 474,
+    "bytes": 95306,
+    "sha256": "8178c6ffb8168d7fd6a822fc7ad43acd78a2346bd0752b59201bb0b3c07efa83",
+    "gitBlob": "8abed86d9645b40c0454ce78440f647a5882dfcf",
+    "originalPrintedPage": 62,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-62.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 62,
+    "sourcePdfLeaf": 66,
+    "classicAnchor": {
+      "chapterId": "page-07",
+      "blockId": "p63-b01",
+      "sourceTextPage": 63
+    },
+    "alt": "The mice hurry away with stolen items as the dolls arrive in the nursery.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-dolls-come-home"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus76.jpg",
+    "sourceImageSha256": "cd85639783febd4df27ef6e67260db8a0a29ef78d5dce9f57a9dbd47514d239e",
+    "sourceImageBytes": 68458,
+    "sourceDims": [397, 476],
+    "width": 397,
+    "height": 476,
+    "bytes": 78724,
+    "sha256": "594290f5f1551ca0f5c78c66f2fc070828a81fd0bb0ec887ac07fee76b1a553a",
+    "gitBlob": "bbb96ec302fa6d14dc0e6141c6e615a74a500e4b",
+    "originalPrintedPage": 65,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-65.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 65,
+    "sourcePdfLeaf": 69,
+    "classicAnchor": {
+      "chapterId": "page-07",
+      "blockId": "p64-b02",
+      "sourceTextPage": 64
+    },
+    "alt": "Jane and Lucinda look at the broken pieces and disordered room.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-dolls-come-home"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus79.jpg",
+    "sourceImageSha256": "c8ba006f390781040b483bd25537819a1efdf0970cb57a2b766b676bd96e54ff",
+    "sourceImageBytes": 66213,
+    "sourceDims": [474, 402],
+    "width": 474,
+    "height": 402,
+    "bytes": 79164,
+    "sha256": "005b607f888b60625a009ac9e31f11d71721ece144039460f5a092fb8a156c7e",
+    "gitBlob": "c76e9c68a980141761fee2c531904c76454ae7c6",
+    "originalPrintedPage": 68,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-68.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 68,
+    "sourcePdfLeaf": 72,
+    "classicAnchor": {
+      "chapterId": "page-07",
+      "blockId": "p69-b01",
+      "sourceTextPage": 69
+    },
+    "alt": "Hunca Munca in a blue doll's dress holds a baby mouse by a little cradle.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-dolls-come-home"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus82.jpg",
+    "sourceImageSha256": "ca4382254604db8fffec389226ac9df4aeeae96cd606d883d2e841fc81f9da1d",
+    "sourceImageBytes": 67135,
+    "sourceDims": [481, 403],
+    "width": 481,
+    "height": 403,
+    "bytes": 79996,
+    "sha256": "8256c1cb2c9b24c0ad8037554815e696826139bf5e2d3b4c7420391300ee3037",
+    "gitBlob": "0ff78543ec6b6471926ed636ceb4f526eb656710",
+    "originalPrintedPage": 71,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-71.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 71,
+    "sourcePdfLeaf": 75,
+    "classicAnchor": {
+      "chapterId": "page-08",
+      "blockId": "p70-b01",
+      "sourceTextPage": 70
+    },
+    "alt": "Hunca Munca, wearing a little dress, examines a pan beside her mouse-hole and family.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-dolls-come-home"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus85.jpg",
+    "sourceImageSha256": "9f7cef554d357a6166379c18cdc2890cf162699a0e053f9d07232e58c151554a",
+    "sourceImageBytes": 73676,
+    "sourceDims": [391, 479],
+    "width": 391,
+    "height": 479,
+    "bytes": 88860,
+    "sha256": "2b2876c7c56833656d5257c24a5204852a03f3f4d3ab56a25335697591df709c",
+    "gitBlob": "4b8bb89c7dfb0b826d3df839175c86533c7d43b9",
+    "originalPrintedPage": 74,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-74.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 74,
+    "sourcePdfLeaf": 78,
+    "classicAnchor": {
+      "chapterId": "page-08",
+      "blockId": "p75-b01",
+      "sourceTextPage": 75
+    },
+    "alt": "Hunca Munca and a baby mouse look at the tall policeman doll outside the red dolls' house.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "a-great-big-mess",
+        "blockId": "the-dolls-come-home"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus88.jpg",
+    "sourceImageSha256": "56baed427144d33f987f87d2472b723c2f82622e9683b54823cade995f9f6ce9",
+    "sourceImageBytes": 70064,
+    "sourceDims": [499, 420],
+    "width": 499,
+    "height": 420,
+    "bytes": 81410,
+    "sha256": "c34f4ed72e6fa53ec6c82bc884ba67c1c5b0c96af9f37648f7f26ee24abdaedd",
+    "gitBlob": "e3bfceb12c9b801560078c71a5942ce2f5bf4377",
+    "originalPrintedPage": 77,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-77.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 77,
+    "sourcePdfLeaf": 81,
+    "classicAnchor": {
+      "chapterId": "page-08",
+      "blockId": "p76-b01",
+      "sourceTextPage": 76
+    },
+    "alt": "Tom Thumb and Hunca Munca sit among their mouse children near a wooden mousetrap.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": []
+  },
+  {
+    "sourceImage": "illus92.jpg",
+    "sourceImageSha256": "5970795a6ea8dfa22a601914d02b20919a2fb6d49d3183d6aac533859f60122a",
+    "sourceImageBytes": 55720,
+    "sourceDims": [504, 415],
+    "width": 504,
+    "height": 415,
+    "bytes": 63098,
+    "sha256": "cac5f2cd481c9c81c1af96646ccf08711bfe62adb609da34b60e66a93ec7290e",
+    "gitBlob": "5fe7a49d41e931ae0ed199878abd24c1ed37fd95",
+    "originalPrintedPage": 81,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-81.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 81,
+    "sourcePdfLeaf": 85,
+    "classicAnchor": {
+      "chapterId": "page-09",
+      "blockId": "p80-b02",
+      "sourceTextPage": 80
+    },
+    "alt": "The mice put a coin into a dolls' stocking in the bedroom.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "making-things-right",
+        "blockId": "the-christmas-coin"
+      }
+    ]
+  },
+  {
+    "sourceImage": "illus95.jpg",
+    "sourceImageSha256": "ef7ae2c8156a90df79ed59d526466073d6a2b2fa368cee5a2635a8796e17af96",
+    "sourceImageBytes": 67742,
+    "sourceDims": [414, 492],
+    "width": 414,
+    "height": 492,
+    "bytes": 81418,
+    "sha256": "f9bb23c669164a09d91c8706b8b1309af97eb24632eb65ba2629c3864bc74a05",
+    "gitBlob": "f90837bba500d0c0b62d046b9fe20b7f769476f7",
+    "originalPrintedPage": 84,
+    "assetPath": "public/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-84.webp",
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/45264/pg45264-images.html",
+    "sourceEdition": "https://archive.org/details/taleoftwobadmice001904pott",
+    "sourcePrintedPage": 84,
+    "sourcePdfLeaf": 88,
+    "classicAnchor": {
+      "chapterId": "page-09",
+      "blockId": "p85-b01",
+      "sourceTextPage": 85
+    },
+    "alt": "Hunca Munca, wearing a pale floral dress, carries a tiny broom and dustpan in the doorway.",
+    "visualReview": "pass — actual WebP decoded, visually compared to historical scan; image intact and depicts facing narrative leaf.",
+    "modernAnchor": [
+      {
+        "chapterId": "making-things-right",
+        "blockId": "a-little-broom"
+      }
+    ]
+  }
+]

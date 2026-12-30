@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1eP5BLMD_3eiXfJdr0pvejq3ZoA2Geu6b"
+  },
+  "expectedSourceName": "sh2-b03-phoenix-12-french-family-v01.png",
+  "destination": "public/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-12-french-family.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -131,6 +131,71 @@
       ]
     },
     {
+      "id": "black-beauty",
+      "title": "Black Beauty",
+      "description": "Follow the life of a gentle black horse as he grows from a playful foal into a wise friend. From country stables to the busy streets of Victorian London, he learns that a little patience and kindness can change a life. A warm illustrated retelling, with Anna Sewell’s complete historical novel available separately.",
+      "catalogueBlurb": "A horse tells his own story of friendship, courage and kindness.",
+      "author": "Anna Sewell, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/black-beauty/illustrations/generated/black-beauty-03-birtwick.webp",
+      "coverAlt": "Black Beauty, now a handsome black adult horse with his star and white right hind foot, stands in a sunlit stone stable yard while Squire Gordon and groom John Manly welcome him.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/black-beauty/illustrations/historic/aldin-leaf-001.webp",
+          "coverAlt": "Original navy binding with gold title, horse and foal at pond, and author and illustrator credits."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/black-beauty/illustrations/generated/black-beauty-03-birtwick.webp",
+          "coverAlt": "Black Beauty, now a handsome black adult horse with his star and white right hind foot, stands in a sunlit stone stable yard while Squire Gordon and groom John Manly welcome him."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "horses",
+        "animals",
+        "kindness",
+        "friendship",
+        "classics",
+        "courage"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Family"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1877
+      },
+      "chapterCount": 12,
+      "manifestPath": "/stories/black-beauty/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
       "id": "cinderella",
       "title": "Cinderella",
       "description": "Ella dreams of going to a royal ball. A little magic gives her a chance to dance, but the clock is ticking.",
@@ -447,6 +512,201 @@
         {
           "id": "full-classic",
           "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "puss-in-boots",
+      "title": "Puss in Boots",
+      "description": "An ingenious little cat and a miller's son set out to find a new home. Puss has a clever plan, but honesty may be the greatest treasure of all.",
+      "catalogueBlurb": "A clever booted cat helps his friend Jack find a new home.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+      "coverAlt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/puss-in-boots/illustrations/historic/pyle-ogre-lion.webp",
+          "coverAlt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/puss-in-boots/illustrations/generated/puss-in-boots-01-boots.webp",
+          "coverAlt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1918
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/puss-in-boots/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "rapunzel",
+      "title": "Rapunzel",
+      "description": "Locked away in a tower by a witch, Rapunzel uses songs, patience and courage to find a way to freedom and family.",
+      "catalogueBlurb": "A young woman in a lonely tower finds hope, courage and freedom.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+      "coverAlt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/rapunzel/illustrations/historic/crane-tower-plate.webp",
+          "coverAlt": "The prince climbs Rapunzel’s hair to the high tower window."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/rapunzel/illustrations/generated/rapunzel-02-tower-songs.webp",
+          "coverAlt": "Adult Rapunzel sings from a doorless round stone tower, her thick golden braid reaching down from the high window."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "courage",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1882
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/rapunzel/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
+      "id": "rumpelstiltskin",
+      "title": "Rumpelstiltskin",
+      "description": "A miller’s daughter must turn straw into gold. A mysterious visitor helps her, but a promise leads to a riddle she must solve.",
+      "catalogueBlurb": "A clever queen must discover the secret name of a magical little man.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+      "coverAlt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/rumpelstiltskin/illustrations/historic/crane-name-tailpiece.webp",
+          "coverAlt": "The little man dances amid scattered letters inside a circular decorative design."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/rumpelstiltskin/illustrations/generated/rumpelstiltskin-05-hidden-name.webp",
+          "coverAlt": "The messenger watches Rumpelstiltskin dancing and singing beside a small woodland cottage and fire."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "courage",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1882
+      },
+      "chapterCount": 6,
+      "manifestPath": "/stories/rumpelstiltskin/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
         }
       ]
     },
@@ -1003,6 +1263,70 @@
       ]
     },
     {
+      "id": "the-little-mermaid",
+      "title": "The Little Mermaid",
+      "description": "A curious young mermaid discovers the world above the sea, faces a difficult choice and finds a future of her own.",
+      "catalogueBlurb": "A brave mermaid explores the human world and finds her own future.",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-01-coral-palace.webp",
+      "coverAlt": "The youngest mermaid tends her red flowers beside a marble statue in an underwater garden.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-little-mermaid/illustrations/historic/tegner-leaf-413.webp",
+          "coverAlt": "A sailing ship struggles amid stormy waves and lightning."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-little-mermaid/illustrations/generated/the-little-mermaid-01-coral-palace.webp",
+          "coverAlt": "The youngest mermaid tends her red flowers beside a marble statue in an underwater garden."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "mermaids",
+        "ocean",
+        "kindness",
+        "fairy-tale",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1837
+      },
+      "chapterCount": 8,
+      "manifestPath": "/stories/the-little-mermaid/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-missing-moonflower",
       "title": "The Missing Moonflower",
       "description": "Rowan thinks a moonflower has lost its moon, but a patient search with Quill helps a little flower find the daylight and care it needs.",
@@ -1056,6 +1380,136 @@
         {
           "id": "story-house",
           "label": "Story House Edition"
+        }
+      ]
+    },
+    {
+      "id": "the-nightingale",
+      "title": "The Nightingale",
+      "description": "A little woodland bird teaches a lonely emperor that friendship and kindness are worth more than jewels.",
+      "catalogueBlurb": "A little songbird teaches an emperor the value of love and freedom.",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-nightingale/illustrations/generated/the-nightingale-01-forest-song.webp",
+      "coverAlt": "A small grey-brown nightingale sings in a forest as the kitchen girl listens.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-nightingale/illustrations/historic/tegner-leaf-34.webp",
+          "coverAlt": "The emperor sits beneath an ornate canopy while attendants bend towards him."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-nightingale/illustrations/generated/the-nightingale-01-forest-song.webp",
+          "coverAlt": "A small grey-brown nightingale sings in a forest as the kitchen girl listens."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "friendship",
+        "kindness",
+        "birds",
+        "fairy-tale",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1843
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-nightingale/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-phoenix-and-the-carpet",
+      "title": "The Phoenix and the Carpet",
+      "description": "Cyril, Anthea, Robert and Jane discover a golden phoenix and a magic carpet with three wishes a day. Adventures take them across the world, bring them surprising new friends and teach them about kindness, promises and saying goodbye. A modern illustrated retelling and complete historical Classic text of E. Nesbit’s sequel to Five Children and It.",
+      "catalogueBlurb": "Four children, a golden phoenix and a carpet with three wishes a day.",
+      "author": "E. Nesbit, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-22-theatre-rescue.webp",
+      "coverAlt": "The phoenix brings the carpet to help the children leave the theatre safely.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-phoenix-and-the-carpet/illustrations/historic/strand-title.webp",
+          "coverAlt": "Original Strand illustrated title header: siblings riding the carpet with the phoenix flying above; original title lettering."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-phoenix-and-the-carpet/illustrations/generated/the-phoenix-and-the-carpet-22-theatre-rescue.webp",
+          "coverAlt": "The phoenix brings the carpet to help the children leave the theatre safely."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "magic",
+        "adventure",
+        "family",
+        "kindness",
+        "friendship",
+        "fantasy"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Adventure",
+          "Fantasy",
+          "Classics",
+          "Family"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1904
+      },
+      "chapterCount": 12,
+      "manifestPath": "/stories/the-phoenix-and-the-carpet/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
         }
       ]
     },
@@ -1432,6 +1886,71 @@
       },
       "chapterCount": 5,
       "manifestPath": "/stories/the-selfish-giant/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-sleeping-beauty",
+      "title": "The Sleeping Beauty",
+      "description": "An enchanted forest keeps a princess and her castle asleep for a hundred years, until a kind visitor arrives on the morning the spell ends.",
+      "catalogueBlurb": "A kind visitor finds a princess in a castle asleep for a hundred years.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+      "coverAlt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-sleeping-beauty/illustrations/historic/pyle-waking.webp",
+          "coverAlt": "Pyle's original drawing of the newly awake princess sitting on her couch with the prince standing beside her."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
+          "coverAlt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1918
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/the-sleeping-beauty/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {
@@ -1822,6 +2341,134 @@
       },
       "chapterCount": 4,
       "manifestPath": "/stories/the-tale-of-squirrel-nutkin/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-tale-of-tom-kitten",
+      "title": "The Tale of Tom Kitten",
+      "description": "Three kittens dress up for tea, tumble about the garden and lose their clothes to a trio of curious ducks.",
+      "catalogueBlurb": "Three mischievous kittens, three curious ducks and some runaway buttons.",
+      "author": "Beatrix Potter, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+      "coverAlt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-frontispiece.webp",
+          "coverAlt": "Mrs Tabitha Twitchit in a pink dress follows her kittens along a flower-bordered garden path."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+          "coverAlt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "kittens",
+        "garden",
+        "ducks",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Classics",
+          "Adventure"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1907
+      },
+      "chapterCount": 4,
+      "manifestPath": "/stories/the-tale-of-tom-kitten/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-tale-of-two-bad-mice",
+      "title": "The Tale of Two Bad Mice",
+      "description": "Tom Thumb and Hunca Munca discover a tiny dolls’ house and learn how to make amends after a delicious-looking toy feast goes wrong.",
+      "catalogueBlurb": "Two tiny mice, one toy feast and a very big mess!",
+      "author": "Beatrix Potter, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-01-doorstep.webp",
+      "coverAlt": "The two little house mice, Tom Thumb and Hunca Munca, creep across the hearthrug towards the dollhouse’s white front door.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-tale-of-two-bad-mice/illustrations/full-classic/potter-frontispiece.webp",
+          "coverAlt": "Tom Thumb raises a pair of little fire tongs while Hunca Munca examines a toy pudding."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-tale-of-two-bad-mice/illustrations/generated/the-tale-of-two-bad-mice-01-doorstep.webp",
+          "coverAlt": "The two little house mice, Tom Thumb and Hunca Munca, creep across the hearthrug towards the dollhouse’s white front door."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "mice",
+        "home",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Classics",
+          "Adventure"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1904
+      },
+      "chapterCount": 4,
+      "manifestPath": "/stories/the-tale-of-two-bad-mice/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {

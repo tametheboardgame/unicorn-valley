@@ -1,0 +1,109 @@
+{
+  "sourceHtml": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+  "sourceHtmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+  "printedEditionScan": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+  "printedScanSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+  "printedScanPhysicalLeaves": [264, 265, 266, 267],
+  "narrativeBlocks": 41,
+  "transcriptionLexicalTokens": 1128,
+  "rawScanOCRLexicalTokens": 1131,
+  "rawLexicalAgreementRatio": 0.9907038512616202,
+  "comparisonMethod": "Compare all normalized lexical tokens, ignoring line-wrap and punctuation differences; review every difference against actual printed scan, including page-edge letters. Every listed difference was verified as OCR segmentation/noise, not abridgement or narrative change. The Gutenberg transcription gives 1886 Macmillan source, with 1963 Dover reproduction front matter excluded. Cross-check 1882 Macmillan edition with matching complete text. Gutenberg punctuation retained, not a first-print typography claim.",
+  "visuallyCheckedDifferences": [
+    {
+      "type": "replace",
+      "transcriptionTokens": ["to"],
+      "scanOCRTokens": ["tc"],
+      "printedFormVerified": "to (right page-edge OCR tc)"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["himself"],
+      "scanOCRTokens": ["him", "self"],
+      "printedFormVerified": "him-self (line break)"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["my"],
+      "scanOCRTokens": ["m"],
+      "printedFormVerified": "my (page-edge partly clipped; visible m and y; PG reading independently matches)"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["of"],
+      "scanOCRTokens": ["oi"],
+      "printedFormVerified": "of (page-edge OCR oi)"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["rejoiced"],
+      "scanOCRTokens": ["re", "joiced"],
+      "printedFormVerified": "re-joiced (line break)"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["accomplish"],
+      "scanOCRTokens": ["accom", "plish"],
+      "printedFormVerified": "accom-plish (line break)"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["that", "will"],
+      "scanOCRTokens": ["thatwill"],
+      "printedFormVerified": "that will (OCR fusion)"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["morning"],
+      "scanOCRTokens": ["morn", "ing"],
+      "printedFormVerified": "morn-ing (line break)"
+    }
+  ],
+  "lexicalAgreementAfterScanOcrCorrections": 1.0,
+  "completeNarrativeSha256": "5e79964cc81c4d1141433d9c9b6dfec0b12c629db8234e2d3d266ff337c74fae",
+  "printedPages": "228–231",
+  "pageCount": 5,
+  "blockPageMap": {
+    "p001": "page-01",
+    "p002": "page-01",
+    "p003": "page-01",
+    "p004": "page-01",
+    "p005": "page-01",
+    "p006": "page-01",
+    "p007": "page-01",
+    "p008": "page-01",
+    "p009": "page-01",
+    "p010": "page-01",
+    "p011": "page-02",
+    "p012": "page-02",
+    "p013": "page-02",
+    "p014": "page-02",
+    "p015": "page-02",
+    "p016": "page-02",
+    "p017": "page-03",
+    "p018": "page-03",
+    "p019": "page-03",
+    "p020": "page-03",
+    "p021": "page-03",
+    "p022": "page-03",
+    "p023": "page-03",
+    "p024": "page-03",
+    "p025": "page-03",
+    "p026": "page-03",
+    "p027": "page-04",
+    "p028": "page-04",
+    "p029": "page-04",
+    "p030": "page-04",
+    "p031": "page-04",
+    "p032": "page-04",
+    "p033": "page-04",
+    "p034": "page-04",
+    "p035": "page-04",
+    "p036": "page-04",
+    "p037": "page-04",
+    "p038": "page-04",
+    "p039": "page-04",
+    "p040": "page-04",
+    "p041": "page-05"
+  }
+}
