@@ -708,7 +708,8 @@
         "sourceTextPage": 9
       },
       "prompt": "Natural green-brown frog with warm russet jacket, at snug damp cottage door, buttercups, water droplets, pond. Align character to original golden-green frog with cream belly, expressive eyes.",
-      "status": "planned_only_no_generation"
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy Fisher looks out from his damp cottage at the rain falling on the buttercup-lined pond."
     },
     {
       "id": "generated-02-going-fishing",
@@ -723,7 +724,8 @@
         "sourceTextPage": 21
       },
       "prompt": "Same natural golden-green frog wearing russet-brown waterproof raincoat and shiny goloshes, carrying his single grass-stalk fishing rod and wicker basket as he hops beside the pond toward the round green lily-leaf boat tied to reeds. One frog only; no extra limbs or second action/figure.",
-      "status": "planned_only_no_generation"
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy, wearing a raincoat and shiny boots, hops towards his lily-leaf boat carrying his rod and basket."
     },
     {
       "id": "generated-03-lily-boat",
@@ -738,7 +740,8 @@
         "sourceTextPage": 28
       },
       "prompt": "Frog seated cross-legged on broad floating green lily-leaf, reed pole in mud, fishing rod single thin grass stem, white line and red float. Rain and green reeds, no fish caught.",
-      "status": "planned_only_no_generation"
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy sits cross-legged on the lily-leaf boat, watching the red float bob in the rain."
     },
     {
       "id": "generated-04-beetle",
@@ -753,7 +756,8 @@
         "sourceTextPage": 39
       },
       "prompt": "Frog eating butterfly sandwich, surprised by water beetle gently pinching toe of one glossy boot; all other clothing/gear intact, no large rat close; focus on beetle incident.",
-      "status": "planned_only_no_generation"
+      "status": "planned_only_no_generation",
+      "plannedAlt": "A water beetle gently tweaks Jeremy’s boot as he eats his lunch on the lily leaf."
     },
     {
       "id": "generated-05-stickleback",
@@ -768,7 +772,8 @@
         "sourceTextPage": 46
       },
       "prompt": "Frog pulls spiny little Jack Sharp from water, shocked and sore fingers; stickleback small and natural not big trout, no gory injuries, rod and basket still present.",
-      "status": "planned_only_no_generation"
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy is surprised by a prickly stickleback flapping on his boat."
     },
     {
       "id": "generated-06-trout-escape",
@@ -783,7 +788,8 @@
         "sourceTextPage": 64
       },
       "prompt": "Huge trout breaches pond mid-splash, frog just escaped and swimming toward shore; dignified action, ripped waterproof coat, both goloshes missing, no rod or basket, no swallowing/gore; keep jeopardy and rescue faithful.",
-      "status": "planned_only_no_generation"
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy swims to the bank after escaping the enormous trout, his raincoat torn and boots lost."
     },
     {
       "id": "generated-07-home-safe",
@@ -798,7 +804,8 @@
         "sourceTextPage": 69
       },
       "prompt": "Unbooted Jeremy with tattered raincoat reaches meadow cottage door, looking relieved. One frog only, rod and basket gone, raincoat visibly torn, no boots. Warm buttercups and meadow; no dinner guests yet.",
-      "status": "planned_only_no_generation"
+      "status": "planned_only_no_generation",
+      "plannedAlt": "A relieved, wet and unbooted Jeremy hops towards his cottage through the meadow."
     },
     {
       "id": "generated-08-friends-dinner",
@@ -813,7 +820,8 @@
         "sourceTextPage": 85
       },
       "prompt": "Jeremy in dry russet jacket hosts elderly yellow-brown shelled Ptolemy tortoise with salad basket, slender newt Sir Isaac Newton in black and gold waistcoat, three distinct characters at cosy dinner table; plate with symbolic cooked grasshopper and sauce rather than detail.",
-      "status": "planned_only_no_generation"
+      "status": "planned_only_no_generation",
+      "plannedAlt": "Jeremy Fisher, Ptolemy Tortoise and Sir Isaac Newton sit at the dinner table together."
     }
   ],
   "referenceNote": "Same frog identity throughout, shiny boots present before trout escape; missing thereafter. No swallowing or graphic injury in modern art."

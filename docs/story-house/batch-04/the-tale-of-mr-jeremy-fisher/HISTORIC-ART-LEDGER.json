@@ -13,10 +13,12 @@
     "bytes": 19800,
     "webpSha256": "b4c6761a47b1fe24ed1e054465defe14c8224dcd9cfede8ff0d9a0894499a770",
     "gitBlobSha": "be58b9f5a3450059166d717e625d631251a66ee3",
-    "review": "candidate: PG art matches the corresponding original physical LoC print plate order, exact reader placement and alt pending production",
+    "review": "Original frontispiece visually compared to named 1903/1906 LoC copyright deposit, correct title artwork and selected historic cover.",
     "alt": "Jeremy Fisher sits on a lily leaf holding his fishing rod, in the original frontispiece.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-frontispiece.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "be58b9f5a3450059166d717e625d631251a66ee3",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -43,8 +45,10 @@
       "blockId": "pond-cottage"
     },
     "alt": "Jeremy Fisher stands at his cottage doorway beside the buttercups.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-08.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "a085b7b6bc5feaa5430076a2dfb68906ba5b551b",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -71,8 +75,10 @@
       "blockId": "pond-cottage"
     },
     "alt": "Jeremy waddles happily through the water in his damp house.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-11.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "f3f7ca3acfe2dcfe9f018b359d5a1351f11db7dc",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -99,8 +105,10 @@
       "blockId": "pond-cottage"
     },
     "alt": "Jeremy looks out of his doorway at the rainy pond.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-14.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "911aa34a56c542251e22d616e87390d101c42e2e",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -127,8 +135,10 @@
       "blockId": "going-fishing"
     },
     "alt": "Jeremy digs for worms before going fishing.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-17.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "8975d94eda50922804ea31793781b4fedbbc899b",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -155,8 +165,10 @@
       "blockId": "going-fishing"
     },
     "alt": "Jeremy makes enormous hops with his fishing gear.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-20.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "0382d2a9f962cb92f768dc26d272e547dc8af265",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -183,8 +195,10 @@
       "blockId": "going-fishing"
     },
     "alt": "Jeremy sits beside the water plants on his round green lily-leaf boat.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-23.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "8fb89785d194f7800505bf0e989e836e4f4d1dff",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -211,8 +225,10 @@
       "blockId": "going-fishing"
     },
     "alt": "Jeremy uses a reed pole to push out into open water.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-26.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "1dceab675c29bc032d955a1b96f661d3824e58d4",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -239,8 +255,10 @@
       "blockId": "lily-boat"
     },
     "alt": "Jeremy sits cross-legged arranging his fishing tackle on his lily leaf.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-29.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "09924c2889adebaad860de1a54cd4df4304dcf32",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -267,8 +285,10 @@
       "blockId": "lily-boat"
     },
     "alt": "Jeremy watches the little float as rain falls on his back.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-32.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "efc10d00fbde9e567ce5b598be3c6845d4099aef",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -295,8 +315,10 @@
       "blockId": "beetle"
     },
     "alt": "Jeremy takes a sandwich out of his basket amongst the water plants.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-35.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "d936bc34a60ccb72292ae6cc61bea817bb8b479a",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -323,8 +345,10 @@
       "blockId": "beetle"
     },
     "alt": "A large water beetle tweaks the toe of Jeremy's rubber boot beneath the lily leaf.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-38.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "090bc816693f4625f471a8a05e53e3341492db9a",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -351,8 +375,10 @@
       "blockId": "beetle"
     },
     "alt": "A splash and a small animal's head amongst the rushes alarm Jeremy.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-41.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "27570f4f7633e971d74f31c4aad65740bedb1a51",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -379,8 +405,10 @@
       "blockId": "stickleback"
     },
     "alt": "Jeremy watches as the red float gives a sudden bob.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-44.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "c9023e5d8969e977d6445c6676983d3acd0566b8",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -407,8 +435,10 @@
       "blockId": "stickleback"
     },
     "alt": "Jeremy jerks his rod upwards to catch the prickly stickleback.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-47.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "f3324ed5cb3f2ff8001b41ab6b23a83092eea148",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -435,8 +465,10 @@
       "blockId": "stickleback"
     },
     "alt": "The stickleback flaps and pricks Jeremy on the lily leaf.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-50.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "d112e76889c0b025898c5e7bc07952292b9ec493",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -463,8 +495,10 @@
       "blockId": "stickleback"
     },
     "alt": "Little fish gather around Jeremy's leaf and laugh at him.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-53.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "04523f69c2f08d94e944b28f839c7ed1f3e63171",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -491,8 +525,10 @@
       "blockId": "stickleback"
     },
     "alt": "A disconsolate Jeremy sits on the lily leaf with his sore fingers.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-56.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "e586b98dd097dc93058db7aadad7c8163e61d549",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -519,8 +555,10 @@
       "blockId": "trout-escape"
     },
     "alt": "A huge trout leaps up to seize Jeremy Fisher.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-59.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "d1caf50f88e96f567173ed1808ca888501206f77",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -547,8 +585,10 @@
       "blockId": "trout-escape"
     },
     "alt": "The trout spits Jeremy back out, his coat saving him.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-62.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "78cd416bf85d8dbc523bc3c3d2135768b55f59b0",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -575,8 +615,10 @@
       "blockId": "trout-escape"
     },
     "alt": "Jeremy swims towards the bank past the lily leaves and bubbles.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-65.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "62ff3498d2d6ef08f3944a994e1c3c10def00316",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -603,8 +645,10 @@
       "blockId": "home-safe"
     },
     "alt": "Jeremy scrambles out of the pond and onto the grassy bank.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-68.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "f0925a0a264f12131b31848545f8fc854a87dfea",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -631,8 +675,10 @@
       "blockId": "home-safe"
     },
     "alt": "Jeremy hops home through the meadow with his torn coat.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-71.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "7da123f6ececde7a8d9ffd273bf43afa2305352f",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -659,8 +705,10 @@
       "blockId": "friends-dinner"
     },
     "alt": "Jeremy greets Ptolemy Tortoise outside his cottage.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-74.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "43462fdbe01f10c9da814a8e88680dd229eb734c",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -687,8 +735,10 @@
       "blockId": "friends-dinner"
     },
     "alt": "Jeremy greets Sir Isaac Newton, the newt in his black and gold waistcoat.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-77.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "4be8f566afe447b01f3ed668af039dadbd4f618c",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -715,8 +765,10 @@
       "blockId": "friends-dinner"
     },
     "alt": "Ptolemy Tortoise arrives carrying salad in a string bag, with Jeremy and Sir Isaac Newton.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-81.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "0460997ddae20ee1d21f9e1b38177d0ee707170f",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -743,7 +795,9 @@
       "blockId": "friends-dinner"
     },
     "alt": "Jeremy and both friends eat dinner at a little table.",
+    "title": "the-tale-of-mr-jeremy-fisher",
     "canonicalDestination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-84.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "4f8a362bfe11dbc255bca3e8a84dad42d7133212",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   }
 ]

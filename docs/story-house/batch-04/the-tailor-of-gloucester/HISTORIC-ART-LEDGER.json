@@ -13,10 +13,12 @@
     "bytes": 61490,
     "webpSha256": "0d059f2990a89815b647c91e6679dbc791c82b642e6ea8cd70bd95986875253e",
     "gitBlobSha": "f3eb099c4b36abaadcb2b7f92cc18a8baaa5fe36",
-    "review": "candidate: PG art matches the corresponding original physical LoC print plate order, exact reader placement and alt pending production",
+    "review": "Original frontispiece visually compared to named 1903/1906 LoC copyright deposit, correct title artwork and selected historic cover.",
     "alt": "An elaborately dressed lady and gentleman greet each other, in the original frontispiece.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-frontispiece.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "f3eb099c4b36abaadcb2b7f92cc18a8baaa5fe36",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -43,8 +45,10 @@
       "blockId": "cover-tailor"
     },
     "alt": "The old tailor sits cross-legged beside his shop window, sewing fine silk.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-08.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "b18f16ee3b76bb23321c088da81a02f4de022234",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -71,8 +75,10 @@
       "blockId": "cover-tailor"
     },
     "alt": "Little mice measure and fit pieces of coloured cloth for their own clothes.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-11.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "80c30a20b7748d55d8c00ffb3903cf2e45970343",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -99,8 +105,10 @@
       "blockId": "cut-pattern"
     },
     "alt": "A tiny lady mouse dressed in a bonnet and patterned gown sits among the rich cloth.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-14.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "0901654c9c4bb71e0d967b5859cc9e1abf24191a",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -127,8 +135,10 @@
       "blockId": "cut-pattern"
     },
     "alt": "The tailor leaves his workshop and its neatly arranged silk pieces.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-17.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "225246b96fc8d00f1fe50238290f3da0136df2c5",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -155,8 +165,10 @@
       "blockId": "cut-pattern"
     },
     "alt": "The tailor shuffles through the snow-covered streets of Gloucester.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-20.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "bc542a45fdd79b6efa8b90b8afd8c9106bdc2199",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -183,8 +195,10 @@
       "blockId": "last-fourpence"
     },
     "alt": "Simpkin, a striped cat, sits beside the dresser and its collection of crockery.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-23.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "79b555785415d81dae5e303ae0c0d023801c4342",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -211,8 +225,10 @@
       "blockId": "last-fourpence"
     },
     "alt": "The tired tailor sits beside the hearth after sending Simpkin to the shops.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-26.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "ca9b2f6911861ed14250fbaf1355c5d880750b5e",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -239,8 +255,10 @@
       "blockId": "free-mice"
     },
     "alt": "The tailor bends towards the dresser to investigate the little tapping noises.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-29.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "319d267456fe1bcf1dd9c5929853e07557d17a91",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -267,8 +285,10 @@
       "blockId": "free-mice"
     },
     "alt": "A tiny lady mouse steps out from underneath an upturned tea-cup.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-32.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "95bed266debaf103dbeb0522f08b7725b61b1bba",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -295,8 +315,10 @@
       "blockId": "free-mice"
     },
     "alt": "A gentleman mouse in a small waistcoat bows beside a tea-cup.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-35.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "b441f911254c43af850b695457c36929231a3205",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -323,8 +345,10 @@
       "blockId": "free-mice"
     },
     "alt": "Other little mice gather amongst the bowls and cups, listening to the tailor.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-38.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "4ac2034d3a663a931ab9e9a080f7985fa6514762",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -351,8 +375,10 @@
       "blockId": "hidden-twist"
     },
     "alt": "Simpkin arrives at the kitchen door carrying the bread, sausages and little milk jug.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-41.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "cbc5e232e6b875a50276beab092c39c1f79c8e9d",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -379,8 +405,10 @@
       "blockId": "hidden-twist"
     },
     "alt": "Simpkin hides the silk twist in the teapot on the dresser.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-44.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "58e715f5b985d4638c836671bab5cb7fdccd7726",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -407,8 +435,10 @@
       "blockId": "sick-tailor"
     },
     "alt": "Little mice gather around the cherry-red silk and the sewing materials.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-47.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "dd489d9f36f47909f3c1c4b11d61362930f9af9a",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -435,8 +465,10 @@
       "blockId": "sick-tailor"
     },
     "alt": "The unwell tailor lies under his bedcovers in the four-post bed.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-50.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "3cd295c465c2b92ae4bfe3f68711ed121802eaa6",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -463,8 +495,10 @@
       "blockId": "singers-in-snow"
     },
     "alt": "Simpkin creeps through the doorway into the snow on Christmas Eve.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-53.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "f8ba39d63273aaba36d03388427c6681c9acaea0",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -491,8 +525,10 @@
       "blockId": "singers-in-snow"
     },
     "alt": "A quiet snowy Gloucester street beneath the old timber-framed houses.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-56.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "defa7ac78d368a138e887b978f29761083fd2bb1",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -519,8 +555,10 @@
       "blockId": "singers-in-snow"
     },
     "alt": "The snowy houses of Gloucester under the Christmas Eve moon.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-59.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "c02ac4c634d875b88d4f59f8f5e558b48b172387",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -547,8 +585,10 @@
       "blockId": "sewing-mice"
     },
     "alt": "Mice sew and sing amid candles, embroidery and a bright piece of silk.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-62.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "b64ae49e4260ba018c21fe2e02c23d3c4e520b7d",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -575,8 +615,10 @@
       "blockId": "sewing-mice"
     },
     "alt": "Simpkin watches from outside while mice make music and stitch inside the shop.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-65.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "48f0997fac677b0b9090d144d15d68d35840fa48",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -603,8 +645,10 @@
       "blockId": "sewing-mice"
     },
     "alt": "The little mice lift their thimbles and call out at Simpkin.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-68.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "3f9c754a5dd433ce09e25b840267b937bb77179a",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -631,8 +675,10 @@
       "blockId": "repentant-simpkin"
     },
     "alt": "Simpkin sits beside the tailor's bed as he returns the missing twist.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-71.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "777d101723e99614dec271eba0597023ed6bce80",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -659,8 +705,10 @@
       "blockId": "repentant-simpkin"
     },
     "alt": "The snow-covered city of Gloucester gleams in the Christmas morning light.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-74.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "a2b9f2b3f00006f3ff07a741b4c490571e7bcf07",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -687,8 +735,10 @@
       "blockId": "finished-coat"
     },
     "alt": "The tailor and Simpkin discover the splendid cherry-coloured coat and waistcoat on the shop table.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-77.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "9f275c4cb376be481a25d28ec3d02cd59f4da994",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -715,8 +765,10 @@
       "blockId": "finished-coat"
     },
     "alt": "The elaborate floral embroidery and the tiny note 'No more twist' at the unfinished buttonhole.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-81.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "8ebf7eef53289029ba25b86a5ce3bc7c6be6e9f8",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   },
   {
     "role": "story-plate",
@@ -743,7 +795,9 @@
       "blockId": "finished-coat"
     },
     "alt": "Little mice among the fine embroidered silk and lace of the tailor's beautiful work.",
+    "title": "the-tailor-of-gloucester",
     "canonicalDestination": "public/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-84.webp",
-    "status": "source_and_local_webp_verified_pending_git_integration"
+    "actualGitBlobSha": "57d99df7930ad4a389c4c2d5e08266ae91ba80f6",
+    "status": "exact_historical_blob_verified_pending_tree_check"
   }
 ]
