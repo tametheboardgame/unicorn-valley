@@ -1,6 +1,6 @@
 # The Nightingale: original modern illustration plan
 
-B03 approved programme. **No images generated or accepted yet:** account imagegen 429 reset 2026-12-30 14:47:21 UTC (epoch 1798642041). Resume after actual reset; use the original imagegen tool, approved staging/WIF only. Preserve historical art independent from modern. Draft remains hidden.
+B03 approved programme. **All 8 original illustrations selected, visually reviewed and verified through Drive/WIF.** Draft remains hidden pending root batch integration. This design plan records the creative intent; final actual mapping, output dimensions, accepted alternatives and source provenance are in ART-LEDGER.json and WIF-RECEIPT.json.
 
 ## Continuity bible
 

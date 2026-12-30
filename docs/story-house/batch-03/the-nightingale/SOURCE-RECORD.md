@@ -18,3 +18,8 @@ Decorative p.3 headband is ornamental, not a scene. Historic sepia Death plate i
 ## Completeness
 
 3737 whitespace-delimited words in 77 blocks, 12 reflowed pages; validated all source leaves and ending. 5 original Modern chapters. Source/token comparison and corrections recorded in SOURCE-COLLATION.json. Actual generated art still pending.
+
+
+## Completed illustration qualification
+
+All selected original illustration sources were individually viewed, verified as exact Drive staged PNGs and materialised via successful WIF run [52778219487](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52778219487). Independent local WebP transforms match the exact committed Git blob IDs and byte lengths at materialised commit `55f19d813361740ca97a98ff939ab639057731f4`; decoded dimensions and SHA-256 are in WIF-RECEIPT.json. Both modern and historical cover/illustration sets are selectable independently of text edition. Hidden title draft only; root integration, actual browser acceptance and publishing remain separate.

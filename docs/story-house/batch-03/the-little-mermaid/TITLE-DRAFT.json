@@ -1,7 +1,7 @@
 {
   "title": "The Little Mermaid",
   "id": "the-little-mermaid",
-  "stage": "source_text_and_historical_art_ready_modern_art_pending",
+  "stage": "qualified_hidden_draft_ready_for_batch_integration",
   "modern": {
     "chapters": [
       {
@@ -634,14 +634,15 @@
   },
   "art": {
     "planned": 11,
-    "selectedNew": 0,
+    "selectedNew": 11,
     "historic": 3,
     "modernCoverSceneId": "01-coral-palace",
     "classicCover": {
       "path": "illustrations/historic/tegner-leaf-413.webp",
       "alt": "A sailing ship struggles amid stormy waves and lightning."
-    }
+    },
+    "generatedPlacementCount": 22
   },
   "draftBook": "public/stories/the-little-mermaid/book.json",
-  "notes": "Draft is intentionally hidden from catalogue pending generated art. Historical-only cover/default in draft; final add modern cover from approved scene 01 and both independently selectable illustration sets. Root integrates."
+  "notes": "Both Modern and complete Full Classic text editions and independent modern and historical illustration and cover sets complete. Hidden from generated catalogue until batch integration. Exact art identities, source proof, WIF output hashes and corrected mapping recorded alongside this title. Root owns collective publish gate."
 }

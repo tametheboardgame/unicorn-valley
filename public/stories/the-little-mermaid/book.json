@@ -5,8 +5,8 @@
   "description": "A curious young mermaid discovers the world above the sea, faces a difficult choice and finds a future of her own.",
   "catalogueBlurb": "A brave mermaid explores the human world and finds her own future.",
   "cover": {
-    "path": "illustrations/historic/tegner-leaf-413.webp",
-    "alt": "A sailing ship struggles amid stormy waves and lightning."
+    "path": "illustrations/generated/the-little-mermaid-01-coral-palace.webp",
+    "alt": "The youngest mermaid tends her red flowers beside a marble statue in an underwater garden."
   },
   "coverSets": [
     {
@@ -21,6 +21,19 @@
         "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
         "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
         "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-little-mermaid-01-coral-palace.webp",
+        "alt": "The youngest mermaid tends her red flowers beside a marble statue in an underwater garden."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging identities and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
       }
     }
   ],
@@ -50,10 +63,9 @@
           "notes": "Original child-friendly wording preserves underwater life, rescue, the wish for a soul, witch bargain, the prince's choice, renunciation of harm and bittersweet transformation to daughters of the air. The scene does not teach self-injury: transformation occurs through magic as the spell ends, no harming herself, no graphic bodily bargain or idealisation of pain to earn love. Grandmother's soul story is framed as fairy-tale belief. The mermaid and prince first meet as teenagers and age before the marriage decision; agency belongs to all characters. Classic retains period language including ableist terms, enslavement, Christian references, pain, bodily alteration, death and the knife bargain, so read together if appropriate."
         },
         "illustrations": {
-          "status": "public-domain",
-          "source": "Hans Tegner, illustrations from H. L. Brækstad's 1900 New York Century edition of Fairy Tales and Stories",
-          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
-          "notes": "Exact source scan SHA-256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. Tegner (1853–1932); the artwork and historical edition are UK/US public domain. Original historical illustrations, not modern recreations. Leaf 406 (p.374) depicts bare-breasted merfolk. Although its historical rights are clear, omit for the young target audience; modern coral palace scene is fully modestly clothed. Leaf 407 is a narrative historic headpiece, only Full Classic where the ship scene is explicit. Other two plates are applicable. No recreated later film art. Actual crops and page mappings individually inspected."
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging identities and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
         },
         "edition": {
           "status": "original",
@@ -104,7 +116,7 @@
           "path": "chapters/08.md"
         }
       ],
-      "defaultIllustrationSetId": "classic",
+      "defaultIllustrationSetId": "modern",
       "illustrationSets": [
         {
           "id": "classic",
@@ -143,6 +155,167 @@
                   "height": 1175,
                   "caption": "Illustration by Hans Tegner, 1900.",
                   "blockId": "witchs-forest"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging identities and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "beneath-the-waves",
+              "illustrations": [
+                {
+                  "id": "generated-01-coral-palace",
+                  "blockId": "coral-palace",
+                  "path": "illustrations/generated/the-little-mermaid-01-coral-palace.webp",
+                  "alt": "The youngest mermaid tends her red flowers beside a marble statue in an underwater garden.",
+                  "width": 1024,
+                  "height": 1536,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-five-sisters",
+                  "blockId": "five-sisters",
+                  "path": "illustrations/generated/the-little-mermaid-02-five-sisters.webp",
+                  "alt": "The five older mermaid sisters gather in the palace garden to share their stories with the youngest.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-birthday-ship",
+              "illustrations": [
+                {
+                  "id": "generated-03-first-sky",
+                  "blockId": "first-sky",
+                  "path": "illustrations/generated/the-little-mermaid-03-first-sky.webp",
+                  "alt": "The little mermaid watches lanterns and birthday fireworks on a three-masted ship.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-storm-rescue",
+                  "blockId": "storm-rescue",
+                  "path": "illustrations/generated/the-little-mermaid-04-storm-rescue.webp",
+                  "alt": "The mermaid keeps the young prince afloat beside the damaged ship in the storm.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-shore",
+              "illustrations": [
+                {
+                  "id": "generated-05-rescue-shore",
+                  "blockId": "rescue-shore",
+                  "path": "illustrations/generated/the-little-mermaid-05-rescue-shore.webp",
+                  "alt": "From behind a rock the mermaid watches a young woman find the prince on the shore.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-wish-for-a-soul",
+              "illustrations": [
+                {
+                  "id": "generated-06-grandmother-story",
+                  "blockId": "grandmother-story",
+                  "path": "illustrations/generated/the-little-mermaid-06-grandmother-story.webp",
+                  "alt": "The little mermaid listens to her grandmother in the coral palace.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-witchs-bargain",
+              "illustrations": [
+                {
+                  "id": "generated-07-bargain",
+                  "blockId": "bargain",
+                  "path": "illustrations/generated/the-little-mermaid-07-bargain.webp",
+                  "alt": "The sea witch offers a glowing draught in her strange underwater home.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-human-feet",
+                  "blockId": "human-feet",
+                  "path": "illustrations/generated/the-little-mermaid-08-human-feet.webp",
+                  "alt": "The prince helps the mermaid up the palace stairs after the magic gives her feet.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "life-on-land",
+              "illustrations": [
+                {
+                  "id": "generated-09-sisters-visit",
+                  "blockId": "sisters-visit",
+                  "path": "illustrations/generated/the-little-mermaid-09-sisters-visit.webp",
+                  "alt": "The mermaid sits on the marble steps and waves to her sisters in the moonlit sea.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-princes-choice",
+              "illustrations": [
+                {
+                  "id": "generated-10-wedding-ship",
+                  "blockId": "wedding-ship",
+                  "path": "illustrations/generated/the-little-mermaid-10-wedding-ship.webp",
+                  "alt": "Lanterns glow across the wedding ship as the prince and princess celebrate.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-daughters-of-the-air",
+              "illustrations": [
+                {
+                  "id": "generated-11-dawn-air",
+                  "blockId": "dawn-air",
+                  "path": "illustrations/generated/the-little-mermaid-11-dawn-air.webp",
+                  "alt": "At dawn, the mermaid joins the daughters of the air above the ship.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
                 }
               ]
             }
@@ -401,6 +574,182 @@
                   "height": 1175,
                   "caption": "Illustration by Hans Tegner, 1900.",
                   "blockId": "original-p059"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging identities and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-01-coral-palace",
+                  "blockId": "original-p008",
+                  "path": "illustrations/generated/the-little-mermaid-01-coral-palace.webp",
+                  "alt": "The youngest mermaid tends her red flowers beside a marble statue in an underwater garden.",
+                  "width": 1024,
+                  "height": 1536,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-02-five-sisters",
+                  "blockId": "original-p020",
+                  "path": "illustrations/generated/the-little-mermaid-02-five-sisters.webp",
+                  "alt": "The five older mermaid sisters gather in the palace garden to share their stories with the youngest.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-03-first-sky",
+                  "blockId": "original-p030",
+                  "path": "illustrations/generated/the-little-mermaid-03-first-sky.webp",
+                  "alt": "The little mermaid watches lanterns and birthday fireworks on a three-masted ship.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "generated-04-storm-rescue",
+                  "blockId": "original-p033",
+                  "path": "illustrations/generated/the-little-mermaid-04-storm-rescue.webp",
+                  "alt": "The mermaid keeps the young prince afloat beside the damaged ship in the storm.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-13",
+              "illustrations": [
+                {
+                  "id": "generated-05-rescue-shore",
+                  "blockId": "original-p037",
+                  "path": "illustrations/generated/the-little-mermaid-05-rescue-shore.webp",
+                  "alt": "From behind a rock the mermaid watches a young woman find the prince on the shore.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-16",
+              "illustrations": [
+                {
+                  "id": "generated-06-grandmother-story",
+                  "blockId": "original-p049",
+                  "path": "illustrations/generated/the-little-mermaid-06-grandmother-story.webp",
+                  "alt": "The little mermaid listens to her grandmother in the coral palace.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-22",
+              "illustrations": [
+                {
+                  "id": "generated-07-bargain",
+                  "blockId": "original-p068",
+                  "path": "illustrations/generated/the-little-mermaid-07-bargain.webp",
+                  "alt": "The sea witch offers a glowing draught in her strange underwater home.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-24",
+              "illustrations": [
+                {
+                  "id": "generated-08-human-feet",
+                  "blockId": "original-p072",
+                  "path": "illustrations/generated/the-little-mermaid-08-human-feet.webp",
+                  "alt": "The prince helps the mermaid up the palace stairs after the magic gives her feet.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-26",
+              "illustrations": [
+                {
+                  "id": "generated-09-sisters-visit",
+                  "blockId": "original-p077",
+                  "path": "illustrations/generated/the-little-mermaid-09-sisters-visit.webp",
+                  "alt": "The mermaid sits on the marble steps and waves to her sisters in the moonlit sea.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-30",
+              "illustrations": [
+                {
+                  "id": "generated-10-wedding-ship",
+                  "blockId": "original-p093",
+                  "path": "illustrations/generated/the-little-mermaid-10-wedding-ship.webp",
+                  "alt": "Lanterns glow across the wedding ship as the prince and princess celebrate.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-33",
+              "illustrations": [
+                {
+                  "id": "generated-11-dawn-air",
+                  "blockId": "original-p099",
+                  "path": "illustrations/generated/the-little-mermaid-11-dawn-air.webp",
+                  "alt": "At dawn, the mermaid joins the daughters of the air above the ship.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
                 }
               ]
             }

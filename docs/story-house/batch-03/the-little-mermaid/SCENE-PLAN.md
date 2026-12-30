@@ -1,6 +1,6 @@
 # The Little Mermaid: original modern illustration plan
 
-B03 approved programme. **No images generated or accepted yet:** account imagegen 429 reset 2026-12-30 14:47:21 UTC (epoch 1798642041). Resume after actual reset; use the original imagegen tool, approved staging/WIF only. Preserve historical art independent from modern. Draft remains hidden.
+B03 approved programme. **All 11 original illustrations selected, visually reviewed and verified through Drive/WIF.** Draft remains hidden pending root batch integration. This design plan records the creative intent; final actual mapping, output dimensions, accepted alternatives and source provenance are in ART-LEDGER.json and WIF-RECEIPT.json.
 
 ## Continuity bible
 
@@ -14,9 +14,11 @@ Original rich painterly watercolour/gouache, soft textured light, expressive and
 - Prompt: Modern cover anchor. Centre mermaid as graceful child/teen, long dark-brown wavy hair, blue eyes; modest teal woven-seaweed top covering chest and shoulders, turquoise-to-blue fish tail with one cream-tinted fin, red flower hair clip, garden of round red flowers and rose-coloured weeping willow, coral palace with shining amber pointed windows and mussel roof. Marble statue boy is stone, clearly inanimate. No famous film design.
 - Landscape 3:2, house painterly storybook aesthetic, no text/lettering, no modern commercial adaptation; preserve the exact accepted anchor image appearance. Inspect actual generated scene before staging. Verify centre-safe presentation of scene 01 as reused cover.
 
+Final scene 01: approved portrait 1024×1536, suitable as centre-safe cover.
+
 ### 02-five-sisters
-- Modern: beneath-the-waves / five-sisters; Classic only compatible passage: page-08 / original-p021 (source block 21).
-- Alt: Five older mermaid sisters swim upwards together while the youngest watches from below.
+- Modern: beneath-the-waves / five-sisters; Classic only compatible passage: page-07 / original-p020 (source block 20).
+- Alt: The five older mermaid sisters gather in the palace garden to share their stories with the youngest.
 - Prompt: Exactly six princesses total: youngest in lower foreground as anchor 01, five older sisters grouped clearly above in varying muted pearl, coral, lavender, moss and cobalt modest tops and distinct matching tails. No duplicate youngest or extra mermaids. Sunlight through ocean, family-sized scales.
 - Landscape 3:2, house painterly storybook aesthetic, no text/lettering, no modern commercial adaptation; preserve the exact accepted anchor image appearance. Inspect actual generated scene before staging. Verify centre-safe presentation of scene 01 as reused cover.
 
