@@ -1,0 +1,190 @@
+{
+  "title": "The Phoenix and the Carpet",
+  "author": "E. Nesbit, retold by Quill",
+  "chapters": [
+    {
+      "id": "the-egg",
+      "title": "The Egg",
+      "path": "chapters/01-the-egg.md"
+    },
+    {
+      "id": "the-topless-tower",
+      "title": "The Topless Tower",
+      "path": "chapters/02-the-topless-tower.md"
+    },
+    {
+      "id": "the-queen-cook",
+      "title": "The Queen Cook",
+      "path": "chapters/03-the-queen-cook.md"
+    },
+    {
+      "id": "two-bazaars",
+      "title": "Two Bazaars",
+      "path": "chapters/04-two-bazaars.md"
+    },
+    {
+      "id": "the-temple",
+      "title": "The Temple",
+      "path": "chapters/05-the-temple.md"
+    },
+    {
+      "id": "doing-good",
+      "title": "Doing Good",
+      "path": "chapters/06-doing-good.md"
+    },
+    {
+      "id": "mews-from-persia",
+      "title": "Mews from Persia",
+      "path": "chapters/07-mews-from-persia.md"
+    },
+    {
+      "id": "the-cats-the-cow-and-the-burglar",
+      "title": "The Cats, the Cow and the Burglar",
+      "path": "chapters/08-the-cats-the-cow-and-the-burglar.md"
+    },
+    {
+      "id": "the-burglars-bride",
+      "title": "The Burglar's Bride",
+      "path": "chapters/09-the-burglars-bride.md"
+    },
+    {
+      "id": "the-hole-in-the-carpet",
+      "title": "The Hole in the Carpet",
+      "path": "chapters/10-the-hole-in-the-carpet.md"
+    },
+    {
+      "id": "the-beginning-of-the-end",
+      "title": "The Beginning of the End",
+      "path": "chapters/11-the-beginning-of-the-end.md"
+    },
+    {
+      "id": "the-end-of-the-end",
+      "title": "The End of the End",
+      "path": "chapters/12-the-end-of-the-end.md"
+    }
+  ],
+  "scenePlacements": [
+    {
+      "id": "01-egg-discovery",
+      "chapterId": "the-egg",
+      "afterBlockId": "01-egg-discovery"
+    },
+    {
+      "id": "02-phoenix-hatches",
+      "chapterId": "the-egg",
+      "afterBlockId": "02-phoenix-hatches"
+    },
+    {
+      "id": "03-flight-to-france",
+      "chapterId": "the-topless-tower",
+      "afterBlockId": "03-flight-to-france"
+    },
+    {
+      "id": "04-tower-rescue",
+      "chapterId": "the-topless-tower",
+      "afterBlockId": "04-tower-rescue"
+    },
+    {
+      "id": "05-sunny-shore",
+      "chapterId": "the-queen-cook",
+      "afterBlockId": "05-sunny-shore"
+    },
+    {
+      "id": "06-flower-crown",
+      "chapterId": "the-queen-cook",
+      "afterBlockId": "06-flower-crown"
+    },
+    {
+      "id": "07-rani-gifts",
+      "chapterId": "two-bazaars",
+      "afterBlockId": "07-rani-gifts"
+    },
+    {
+      "id": "08-bazaar-kindness",
+      "chapterId": "two-bazaars",
+      "afterBlockId": "08-bazaar-kindness"
+    },
+    {
+      "id": "09-fire-office",
+      "chapterId": "the-temple",
+      "afterBlockId": "09-fire-office"
+    },
+    {
+      "id": "10-boardroom-song",
+      "chapterId": "the-temple",
+      "afterBlockId": "10-boardroom-song"
+    },
+    {
+      "id": "11-secret-passage",
+      "chapterId": "doing-good",
+      "afterBlockId": "11-secret-passage"
+    },
+    {
+      "id": "12-french-family",
+      "chapterId": "doing-good",
+      "afterBlockId": "12-french-family"
+    },
+    {
+      "id": "13-mysterious-delivery",
+      "chapterId": "mews-from-persia",
+      "afterBlockId": "13-mysterious-delivery"
+    },
+    {
+      "id": "14-sea-of-cats",
+      "chapterId": "mews-from-persia",
+      "afterBlockId": "14-sea-of-cats"
+    },
+    {
+      "id": "15-unexpected-cow",
+      "chapterId": "the-cats-the-cow-and-the-burglar",
+      "afterBlockId": "15-unexpected-cow"
+    },
+    {
+      "id": "16-burglar-milks-cow",
+      "chapterId": "the-cats-the-cow-and-the-burglar",
+      "afterBlockId": "16-burglar-milks-cow"
+    },
+    {
+      "id": "17-darning-the-carpet",
+      "chapterId": "the-burglars-bride",
+      "afterBlockId": "17-darning-the-carpet"
+    },
+    {
+      "id": "18-flower-wedding",
+      "chapterId": "the-burglars-bride",
+      "afterBlockId": "18-flower-wedding"
+    },
+    {
+      "id": "19-rooftop-separation",
+      "chapterId": "the-hole-in-the-carpet",
+      "afterBlockId": "19-rooftop-separation"
+    },
+    {
+      "id": "20-home-and-presents",
+      "chapterId": "the-hole-in-the-carpet",
+      "afterBlockId": "20-home-and-presents"
+    },
+    {
+      "id": "21-tired-phoenix",
+      "chapterId": "the-beginning-of-the-end",
+      "afterBlockId": "21-tired-phoenix"
+    },
+    {
+      "id": "22-theatre-rescue",
+      "chapterId": "the-beginning-of-the-end",
+      "afterBlockId": "22-theatre-rescue"
+    },
+    {
+      "id": "23-baby-safe-again",
+      "chapterId": "the-end-of-the-end",
+      "afterBlockId": "23-baby-safe-again"
+    },
+    {
+      "id": "24-farewell-and-gifts",
+      "chapterId": "the-end-of-the-end",
+      "afterBlockId": "24-farewell-and-gifts"
+    }
+  ],
+  "words": 3277,
+  "artStatus": "NOT GENERATED; preview/release prohibited until actual visual images checked, source verified and reader qualification passed"
+}
