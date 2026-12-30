@@ -1,0 +1,16 @@
+{
+  "source": "1859 second edition printed pp303–305, visual manual transcription, checked against PG8933 chapter37",
+  "blocks": 24,
+  "pgBlocks": 24,
+  "tokens": 461,
+  "lexicalMatch": "24/24 exact; 100% normalized token equality",
+  "normalization": "casefold; curly apostrophes normalized; punctuation ignored; hyphen separators retained as token boundaries",
+  "sourcePDFsha256": "35c8f67cf889091b3f8fa58d05aa4f453cc20b70aaabc14a8d4d7e431e63e7cc",
+  "pg8933sha256": "bacb67f8ed1c33d0b43bd6b9bfe27e27d17c4bb7f4792196f796d1ffef741a2c",
+  "visualLeaves": [
+    469,
+    470,
+    471
+  ],
+  "note": "Print punctuation and line breaks retained, small caps rendered capitals; PG punctuation differs. 1862 art is a distinct edition."
+}
