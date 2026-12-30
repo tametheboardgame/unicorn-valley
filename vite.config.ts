@@ -83,7 +83,7 @@ export default defineConfig({
             // graph. Co-locate them without pulling in deferred scenes.
             {
               name: 'shared-ui-presentation',
-              test: /src[\\/]game[\\/](?:ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme|CharacterNameTag)|visual[\\/](?:PaintedCanvasTexture|PaintedGraphicsTexture)|world[\\/]InteriorPainting)\.ts$/,
+              test: /src[\\/]game[\\/](?:ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme|CharacterNameTag)|visual[\\/](?:PaintedCanvasTexture|PaintedGraphicsTexture)|world[\\/](?:InteriorPainting|WorldScenery))\.ts$/,
               priority: 10,
             },
             // All these map modules are already referenced by the initial world or

@@ -50,13 +50,15 @@ export function showWorldTour(
         ['Meadow gorge', 396, 1090, '#21685c'],
         ['River crystals', 1290, 1340, '#216879'],
         ['Upper spring', 1570, 745, '#505491'],
+        ['River fork', 2540, 1535, '#21685c'],
         ['Ice bridges', 2220, 1367, '#216879'],
         ['Waterfall mist', 3100, 960, '#21685c'],
-        ['Woods path', 3120, 1450, '#854077'],
+        ['Woods path', 3170, 1410, '#854077'],
         ['Reflection Pool', 1940, 1710, '#505491'],
         ['Prism Grotto', 2285, 1784, '#854077'],
         ['Crystalarium', 1280, 1620, '#216879'],
         ['Crystal Cup', 2810, 345, '#925020'],
+        ['Meadow outflow', 2830, 1540, '#216879'],
       ]
     : woods
       ? [
@@ -78,13 +80,14 @@ export function showWorldTour(
     button.textContent = name;
     button.style.cssText = `font:inherit;min-height:62px;background:${colour};color:white;border:0;border-radius:15px;padding:10px;cursor:pointer;touch-action:manipulation`;
     button.onclick = () => {
-      const scene = brook
-        ? 'CrystalBrookScene'
-        : woods
-          ? 'WhisperingWoodsScene'
-          : name === 'Windmill Lookout'
-            ? 'RainbowMeadowScene'
-            : 'SunbeamVillageScene';
+      const scene =
+        name === 'Meadow outflow' || name === 'Windmill Lookout'
+          ? 'RainbowMeadowScene'
+          : brook
+            ? 'CrystalBrookScene'
+            : woods
+              ? 'WhisperingWoodsScene'
+              : 'SunbeamVillageScene';
       getBrowserAtmosphericTimeService().setMode(evening.checked ? 'sunset' : 'morning');
       remove();
       const arrive = () => {

@@ -34,6 +34,7 @@ import {
   CRYSTAL_BROOK_LOCAL_TRAILS,
   CRYSTAL_BROOK_REFLECTION_FEEDER,
   CRYSTAL_BROOK_REFLECTION_STONES,
+  CRYSTAL_BROOK_UPPER_POOL,
   CRYSTAL_BROOK_WATER_GLINTS,
   CRYSTAL_BROOK_WATERCOURSE,
   type CrystalBrookWatercoursePoint,
@@ -58,6 +59,7 @@ type WaterWidthKey = 'outerWidth' | 'innerWidth' | 'deepWidth';
 function buildRibbonPolygon(
   points: readonly { x: number; y: number }[],
   halfWidthAt: (index: number) => number,
+  springLayer?: WaterWidthKey,
 ): Phaser.Math.Vector2[] {
   const left: Phaser.Math.Vector2[] = [];
   const right: Phaser.Math.Vector2[] = [];
@@ -81,6 +83,47 @@ function buildRibbonPolygon(
     );
   }
 
+  if (springLayer) {
+    // At the spring the channel doubles back more tightly than its own
+    // radius. Offsetting the centreline there crosses the two banks. Curve
+    // each bank independently between the two stable shoulders instead.
+    const { x, y } = CRYSTAL_BROOK_UPPER_POOL;
+    const start = points.findIndex((point) => point.x < x + 105 && point.y < y + 225);
+    const end = points.findIndex((point) => point.x < x - 185) - 1;
+    if (start >= 0 && end > start) {
+      const join = (bank: Phaser.Math.Vector2[], knots: number[][]) => {
+        const curve = smoothPoints(
+          [bank[start], ...knots.map(([u, v]) => ({ x: x + u, y: y + v })), bank[end]],
+          4,
+        );
+        bank.splice(
+          start,
+          end - start + 1,
+          ...curve.map((pt) => new Phaser.Math.Vector2(pt.x, pt.y)),
+        );
+      };
+      const inset = springLayer === 'outerWidth' ? 0 : springLayer === 'innerWidth' ? 18 : 85;
+      join(left, [
+        [189 - inset, 86],
+        [196 - inset, 6],
+        [169 - inset, -68],
+        [100 - inset * 0.52, -117 + inset * 0.7],
+        [8, -143 + inset],
+        [-69 + inset * 0.3, -139 + inset],
+        [-157 + inset * 0.75, -94 + inset * 0.55],
+        [-196 + inset, -24],
+        [-210 + inset, 66],
+        [-239 + inset, 120],
+      ]);
+      const depth = springLayer === 'deepWidth' ? 55 : springLayer === 'innerWidth' ? 12 : 0;
+      join(right, [
+        [6 + depth, 174 - depth],
+        [-24 + depth * 0.5, 148 - depth],
+        [-61, 144 - depth],
+        [-87 - depth * 0.48, 167 - depth],
+      ]);
+    }
+  }
   return [...left, ...right.reverse()];
 }
 
@@ -93,11 +136,15 @@ function fillVariableRibbon(
 ): void {
   graphics.fillStyle(colour, alpha);
   graphics.fillPoints(
-    buildRibbonPolygon(points, (index) => {
-      const width = points[index][widthKey];
-      const erosion = widthKey === 'outerWidth' ? 4 : 7;
-      return width / 2 + erosion * Math.sin(index * 1.57) * Math.cos(index * 0.37);
-    }),
+    buildRibbonPolygon(
+      points,
+      (index) => {
+        const width = points[index][widthKey];
+        const erosion = widthKey === 'outerWidth' ? 4 : 7;
+        return width / 2 + erosion * Math.sin(index * 0.73) * Math.cos(index * 0.37);
+      },
+      widthKey,
+    ),
     true,
   );
 }
@@ -110,17 +157,23 @@ function fillConfluenceRibbon(
   alpha: number,
   taperLength: number,
 ): void {
-  // Follow the same smoothed river shape as the main course. The tributary
-  // begins at zero width *inside* the main river and widens to its normal
-  // banks after reaching open ground. This eliminates the squared-off mouth
-  // without leaving a doubled strip of translucent water in the river.
+  // Flare at both mouths and narrow again before the stepping stones.
+  // Both layers use the same arc length so the current cannot cross a bank.
   const smoothed = smoothPoints(points);
+  const pool = points[points.length - 1];
   let travelled = 0;
   const widths = smoothed.map((point, index) => {
     if (index > 0) {
       travelled += Math.hypot(point.x - smoothed[index - 1].x, point.y - smoothed[index - 1].y);
     }
-    return (width / 2) * Math.min(1, travelled / taperLength);
+    const distance = Math.hypot(point.x - pool.x, point.y - pool.y);
+    const join = Math.exp(-(((travelled - 94) / 58) ** 2));
+    const delta = Math.exp(-(((distance - 104) / 60) ** 2));
+    return (
+      (width / 2) *
+      (1 + 0.83 * join + 0.87 * delta + 0.07 * Math.sin(travelled / 30)) *
+      Math.min(1, travelled / taperLength)
+    );
   });
   graphics.fillStyle(colour, alpha);
   graphics.fillPoints(
@@ -492,22 +545,23 @@ export class CrystalBrookScene extends Phaser.Scene {
     const reflectionFeeder = this.add
       .graphics()
       .setName('crystal-brook:reflection-feeder')
-      // Taper the mouth inside the river, behind its main water layers.
+      // The banks sit beneath both water surfaces.
       .setDepth(2.99);
     fillConfluenceRibbon(
       reflectionFeeder,
       CRYSTAL_BROOK_REFLECTION_FEEDER.points,
       CRYSTAL_BROOK_REFLECTION_FEEDER.outerWidth,
       0x227584,
-      0.9,
+      1,
       CRYSTAL_BROOK_REFLECTION_FEEDER.mouthTaperLength,
     );
+    // The shallows must cross the outlines of both the river and the pool.
     fillConfluenceRibbon(
-      reflectionFeeder,
+      innerWater,
       CRYSTAL_BROOK_REFLECTION_FEEDER.points,
       CRYSTAL_BROOK_REFLECTION_FEEDER.innerWidth,
-      0x49d8d6,
-      0.92,
+      0x52d6ce,
+      1,
       CRYSTAL_BROOK_REFLECTION_FEEDER.mouthTaperLength,
     );
 
@@ -781,7 +835,7 @@ export class CrystalBrookScene extends Phaser.Scene {
       .container(sign.x, sign.y)
       .setName('crystal-brook:meadow-gorge:rainbow-meadow-sign')
       .setAngle(sign.angle)
-      .setDepth(worldDepthForY(sign.y, -1.4));
+      .setDepth(worldDepthForY(sign.y, 0.42));
 
     // Centre the face at the actual marker, clear of the touch pad.
     signContainer.add(brookSign(this, sign.arrow + '  ' + sign.label));

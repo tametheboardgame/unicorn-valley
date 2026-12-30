@@ -20,7 +20,7 @@ import {
   waitForReadySceneSnapshot,
   waitForScene,
 } from '../support/browserDiagnostics';
-import { tapWorldPoint } from '../support/starlightWorld';
+import { type BrowserDiagnosticsApi as MotionApi, tapWorldPoint } from '../support/starlightWorld';
 
 interface DiagnosticObject {
   name: string;
@@ -374,6 +374,63 @@ async function waitForBrookMessage(page: Page, ...phrases: string[]) {
 
 test.describe('Crystal Brook art and touch', () => {
   test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('the Woods plinth stops a held direction and a tap routes around it', async ({ page }) => {
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    await startScene(page, brook);
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 2975, 1366);
+    // Read in the browser on every frame. A round trip per poll can miss
+    // the arrival on busy software WebGL runners.
+    const waitForPosition = (phase: 'approach' | 'arrival') =>
+      page.waitForFunction(
+        (phase) => {
+          const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionApi })
+            .__UNICORN_VALLEY_DIAGNOSTICS__;
+          const player = api?.arcadeSpriteMotion('CrystalBrookScene', 'world-player-unicorn');
+          return (
+            player &&
+            (phase === 'approach'
+              ? player.y > 1445
+              : Math.hypot(player.x - 2975, player.y - 1611) < 26)
+          );
+        },
+        phase,
+        { timeout: phase === 'approach' ? 6000 : 12000 },
+      );
+    await page.keyboard.down('ArrowDown');
+    try {
+      await waitForPosition('approach');
+      // Keep walking for several game frames so a missing body cannot pass on
+      // a single sample taken while the unicorn is crossing the sign.
+      const stopped = await page.evaluate(async () => {
+        for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame);
+        const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionApi })
+          .__UNICORN_VALLEY_DIAGNOSTICS__;
+        const player = api?.arcadeSpriteMotion('CrystalBrookScene', 'world-player-unicorn');
+        if (!player) throw Error('Brook player unavailable');
+        return { x: player.x, y: player.y };
+      });
+      expect(stopped.y).toBeGreaterThan(1445);
+      expect(stopped.y).toBeLessThan(1474);
+      expect(stopped.x).toBeCloseTo(2975, 0);
+    } finally {
+      await page.keyboard.up('ArrowDown');
+    }
+    await tapWorldPoint(page, brook, { x: 2975, y: 1611 }, true);
+    await waitForPosition('arrival');
+  });
+
+  test('tapping the deep bowl from outside the pool walks to the bank and looks in', async ({
+    page,
+  }) => {
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    await startScene(page, brook);
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 1940, 1710);
+    await tapWorldPoint(page, brook, { x: 1780, y: 1680 }, true);
+    await waitForBrookMessage(page, 'The pool is almost perfectly still');
+  });
+
   test('the cascade and north bridge chimes respond to taps from the bank', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));

@@ -680,6 +680,27 @@ export const RAINBOW_MEADOW_MAP = {
     },
   ] satisfies readonly MeadowDiscoverySpot[],
   colliders: [
+    ...[-58, 58].map((dx) => ({
+      id: 'collision:meadow-sunbeam-post:' + dx,
+      x: RAINBOW_MEADOW_LAYOUT.sunbeamGateway.sign.x + dx,
+      y: RAINBOW_MEADOW_LAYOUT.sunbeamGateway.sign.y + 86,
+      width: 18,
+      height: 60,
+    })),
+    {
+      id: 'collision:meadow-brook-post',
+      x: RAINBOW_MEADOW_LAYOUT.crystalBrookGatewayArea.sign.x,
+      y: RAINBOW_MEADOW_LAYOUT.crystalBrookGatewayArea.sign.y + 48,
+      width: 18,
+      height: 56,
+    },
+    {
+      id: 'collision:meadow-run-post',
+      x: RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.position.x + 138,
+      y: RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.position.y + 163,
+      width: 22,
+      height: 64,
+    },
     {
       id: 'collision:dottie-den',
       x: dottie.den.x,

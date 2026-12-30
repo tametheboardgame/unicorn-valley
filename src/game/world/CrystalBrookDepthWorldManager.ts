@@ -19,6 +19,8 @@ import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
   CRYSTAL_BROOK_CRYSTALARIUM_NURSERY,
   CRYSTAL_BROOK_PEBBLE_STACK,
+  BROOK_POOL_APPROACH,
+  BROOK_NURSERY_APPROACH,
   CRYSTAL_BROOK_REFLECTION_POOL,
   CRYSTAL_BROOK_SHALLOW_RIPPLE,
   CRYSTAL_BROOK_SHELL_SPARKLE,
@@ -229,6 +231,14 @@ export class CrystalBrookDepthWorldManager {
           ? 'interact'
           : definition.actionKind,
       position: definition.position,
+      ...(definition.id === 'reflection-pool' && {
+        approachPosition: BROOK_POOL_APPROACH,
+        directArea: { width: 286, height: 135 },
+      }),
+      ...(definition.id === 'crystalarium-nursery' && {
+        approachPosition: BROOK_NURSERY_APPROACH,
+        directArea: { width: 252, height: 130, offsetY: -12 },
+      }),
       // Tap the painted cascade, but walk to its west bank. A direct route
       // towards the centre ends inside the existing upstream collider.
       ...(definition.id === 'waterfall-mist'

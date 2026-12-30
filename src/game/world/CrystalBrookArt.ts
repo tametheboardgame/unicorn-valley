@@ -1,7 +1,20 @@
 import { worldDepthForY } from './WorldDepth';
 import type Phaser from 'phaser';
 import type { InteriorBrush as Brush } from './InteriorPainting';
-import { scenery, seeds } from './WorldScenery';
+import { seeds } from './WorldScenery';
+import {
+  brookArt,
+  bloom,
+  deep,
+  gleam,
+  ink,
+  lily,
+  pebble,
+  refraction,
+  sedge,
+  tussock,
+} from './BrookWater';
+export { brookArt } from './BrookWater';
 import type { CrystalBrookWatercoursePoint, CrystalBrookBridgeDefinition } from './CrystalBrookMap';
 import {
   CRYSTAL_BROOK_ICE_BRIDGES,
@@ -15,79 +28,6 @@ import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
   CRYSTAL_BROOK_SHELL_SPARKLE,
 } from './CrystalBrookMap';
-
-const ink = '#234559',
-  gleam = '#ffffdb',
-  deep = '#16535a';
-const bloom = ['#ffe992', '#ffa6cf', '#dfc4ff', '#feffeb'];
-export const brookArt = (scene: Phaser.Scene) => scenery(scene, 'brook-art:bank');
-
-function sedge(p: Brush, x: number, y: number, size: number, blue = false) {
-  const c = p.c;
-  c.save();
-  c.translate(x, y);
-  c.scale(size, size);
-  for (let i = -2; i <= 2; i++) {
-    c.save();
-    c.rotate(i * 0.55);
-    c.scale(1, 1 - 0.11 * Math.abs(i));
-    p.path('M0 2 Q-15 -11 -3 -34 Q10 -19 0 2', blue ? '#25989a' : '#569c64', deep, 2.5);
-    p.path('M-1 -2 Q-6 -12 -3 -31 Q7 -21 -1 -2', blue ? '#71dec0' : '#badd71');
-    p.line('#edfeb2', 1.3, -2, -8, -3, -23);
-    c.restore();
-  }
-  c.restore();
-}
-
-function pebble(p: Brush, x: number, y: number, r: number, light = false) {
-  p.oval(x, y + 2, r, r * 0.64, '#19415380');
-  p.oval(x, y, r, r * 0.61, light ? '#adbfba' : '#5f8791', ink, 1.8);
-  p.oval(x - r * 0.18, y - r * 0.22, r * 0.63, r * 0.28, light ? '#fff2d4' : '#9ecac2');
-}
-
-function tussock(p: Brush, v: number) {
-  const rand = seeds(437 + v);
-  p.oval(98, 76, 95, 22, '#18485844');
-  for (let i = 0; i < 9; i++) {
-    const x = 23 + i * 19,
-      y = 76 - Math.sin(i * 0.45) * 20;
-    p.oval(x, y, 21, 16, i % 2 ? '#367f61' : '#266961');
-  }
-  for (let i = 0; i < 7; i++) {
-    const x = 28 + i * 23,
-      y = 75 + rand() * 9;
-    sedge(p, x, y, 0.56 + rand() * 0.63, v % 2 === 0);
-    if (v === 0 || v === 3) {
-      const t = 13 + rand() * 28;
-      p.line(deep, 3, x + 2, y - 15, x, y - t - 22);
-      p.oval(x, y - t - 24, 4, 10, '#934745', ink, 2);
-      p.line('#ffbd68', 2, x - 1, y - t - 30, x - 1, y - t - 25);
-    }
-    if (i % 2 === 0) pebble(p, x + 6, y, 7 + rand() * 6, i % 4 === 0);
-    else p.flower(x, y - 23, 9 + rand() * 4, bloom[v]);
-    p.flower(x - 8, y - 9, 5, bloom[(v + 1) % 4]);
-  }
-}
-
-function lily(p: Brush) {
-  for (const [x, y, r] of [
-    [29, 49, 18],
-    [92, 29, 23],
-    [55, 54, 28],
-  ]) {
-    p.oval(x, y + 3, r + 4, r * 0.56, '#15658899');
-    p.oval(x, y + 1, r, r * 0.52, '#2f8e74', deep, 2);
-    p.oval(x, y - 2, r * 0.92, r * 0.45, '#8ccf76');
-    p.line('#c3e982', 2, x - r * 0.8, y - 3, x, y, x + r * 0.52, y - 7);
-  }
-  for (let i = -3; i <= 3; i++) {
-    p.oval(55 + i * 5, 36 + Math.abs(i) * 2, 6, 16, '#ffacd4', '#a44c86', 1.8, i * 0.39);
-    p.oval(55 + i * 5, 34 + Math.abs(i) * 3, 4, 11, '#ffe6ed', undefined, 0, i * 0.39);
-  }
-  p.oval(55, 49, 10, 5, '#ffd66c', '#df7c68', 2);
-  p.line('#e1ffff', 2, 13, 64, 32, 65, 43, 64);
-  p.line('#e1ffff', 2, 90, 55, 104, 55);
-}
 
 function ground(p: Brush, v: number) {
   const rand = seeds(2379 + v);
@@ -266,6 +206,8 @@ export function brookCurrent(scene: Phaser.Scene, points: readonly CrystalBrookW
     const { x, y, outerWidth } = points[i],
       next = points[i + 1];
     const angle = Math.atan2(next.y - y, next.x - x);
+    // Keep fast-water textures out of the slow eddy at the hairpin.
+    if (y < 715 && Math.abs(x - CRYSTAL_BROOK_UPPER_POOL.x) < 210) continue;
     place('prism-' + (i % 3), x, y, 216, 144, (p) => refraction(p, i % 3), 3.09)
       .setRotation(angle)
       .setScale(1.08, outerWidth / 147);
@@ -277,7 +219,8 @@ export function brookCurrent(scene: Phaser.Scene, points: readonly CrystalBrookW
       dy = Math.cos(angle) * side;
     const r = outerWidth / 2;
     const v = i % 4;
-    if (x < 250 || x > 3230) continue;
+    if (x < 250 || x > 3230 || (x > 2440 && x < 2610) || (x > 1180 && x < 1550 && y < 800))
+      continue;
     place('bloom-' + v, x + dx * r, y + dy * r - 18, 196, 102, (p) => tussock(p, v), 3.14).setScale(
       0.52 + (i % 3) * 0.08,
     );
@@ -302,16 +245,25 @@ export function brookCurrent(scene: Phaser.Scene, points: readonly CrystalBrookW
       .setFlipX(side > 0);
   }
   const upper = CRYSTAL_BROOK_UPPER_POOL;
+  // The gap between the last fast riffle and the eddy is wider here
+  // than the regular texture spacing. Feather the current into the bend.
+  place('prism-1', upper.x + 85, upper.y + 181, 216, 144, (p) => refraction(p, 1), 3.09)
+    .setRotation(1.23)
+    .setScale(1.32, 1.35);
   place('spring', upper.x, upper.y, 436, 300, spring, 3.1);
   // Continue the reflections through the channel below the stepping stones.
   const tributary = CRYSTAL_BROOK_REFLECTION_FEEDER.points;
-  for (let i = 2; i < tributary.length; i++) {
+  for (let i = 1; i < tributary.length; i++) {
     const a = tributary[i - 1],
       b = tributary[i];
-    place('prism-1', (a.x + b.x) / 2, (a.y + b.y) / 2, 216, 144, (p) => refraction(p, 1), 2.995)
+    place('prism-1', (a.x + b.x) / 2, (a.y + b.y) / 2, 216, 144, (p) => refraction(p, 1), 3.085)
       .setRotation(Math.atan2(b.y - a.y, b.x - a.x))
-      .setScale(Math.hypot(b.x - a.x, b.y - a.y) / 138, 0.31);
+      .setScale(
+        Math.hypot(b.x - a.x, b.y - a.y) / 128,
+        i <= 2 || i === tributary.length - 1 ? 0.47 : 0.31,
+      );
   }
+  place('rill', 2512, 1410, 242, 146, rill, 3.105);
   const pool = CRYSTAL_BROOK_REFLECTION_POOL,
     falls = CRYSTAL_BROOK_WATERFALL_PRESENTATION;
   place('sky-mirror', pool.x, pool.y, 338, 174, mirror, 3.11);
@@ -433,84 +385,90 @@ export function jewelGarden(p: Brush, v: number) {
   p.star(192, 43, 6);
 }
 
-// Feather each repeat in the direction of flow, so successive sections blend
-// around bends instead of stamping a visible seam across the river.
-function refraction(p: Brush, v: number) {
-  const c = p.c,
-    r = seeds(400 + v);
-  p.box(
-    0,
-    0,
-    216,
-    144,
-    0,
-    p.gradient(
-      0,
-      144,
-      '#337b8000',
-      '#a3ffe3',
-      '#55efe5',
-      '#289ec6',
-      '#1e73b5',
-      '#40dae2',
-      '#9cffe8',
-      '#37a9bc00',
-    ),
-  );
-  for (let j = 0; j < 5; j++) {
-    for (let i = -1; i < 6; i++) {
-      const x = i * 41 + r() * 17,
-        y = 13 + j * 22 + r() * 15;
-      p.path(
-        'M' + x + ' ' + y + ' l22 -7 l19 8 l-12 11 l-21 2Z',
-        j % 2 ? '#7affef33' : '#e3fff026',
-        '#c2ffff35',
-        1.8,
-      );
-    }
-  }
-  for (let i = 0; i < 53; i++) {
-    const x = r() * 214,
-      y = 5 + r() * 134;
-    p.oval(
-      x,
-      y,
-      5 + r() * 18,
-      1 + r() * 3,
-      i % 3 ? '#c9fff452' : '#14689933',
-      undefined,
-      0,
-      r() * 0.38 - 0.19,
+function rill(p: Brush) {
+  // Broken caustics lead away from the main current into the little fork.
+  const rand = seeds(740);
+  for (let i = 0; i < 14; i++) {
+    p.c.save();
+    p.c.translate(rand() * 21 - 8, rand() * 15 - 10);
+    p.path(
+      'M222 8 C162 15 174 63 102 78 Q65 90 21 101',
+      'transparent',
+      i % 3 ? '#effffd48' : '#1582a53d',
+      1 + rand() * 2,
     );
+    p.c.restore();
   }
-  for (const y of [19, 122]) {
-    for (let i = 0; i < 10; i++) {
-      const x = 23 + r() * 160;
-      p.oval(x, y + r() * 10 - 5, 1 + r() * 2.4, 1 + r() * 2, '#edffea');
-    }
+  for (const [x, y] of [
+    [55, 65],
+    [79, 61],
+    [178, 92],
+    [193, 86],
+  ]) {
+    pebble(p, x, y, 9, true);
+    pebble(p, x + 10, y + 4, 6);
   }
-  c.globalCompositeOperation = 'destination-in';
-  const fade = c.createLinearGradient(0, 0, 216, 0);
-  for (const [i, a] of [0, 0.45, 0.89, 1, 0.89, 0.45, 0].entries())
-    fade.addColorStop(i / 6, 'rgba(0,0,0,' + a + ')');
-  c.fillStyle = fade;
-  c.fillRect(0, 0, 216, 144);
+  sedge(p, 190, 97, 0.85, true);
+  sedge(p, 54, 67, 0.83);
+  p.star(128, 69, 6);
+  p.star(86, 96, 4);
 }
 
 function mirror(p: Brush) {
-  p.oval(169, 87, 166, 79, '#165465');
-  p.oval(169, 85, 159, 74, p.gradient(12, 161, '#185b87', '#2c95c3', '#59e4db', '#b4ffed'));
-  p.oval(149, 71, 54, 34, '#cfffea40');
-  p.oval(149, 70, 38, 26, '#fffacc59');
+  // Fade through the inlet. A complete dark ellipse here used to dam the stream.
+  const c = p.c;
+  c.save();
+  c.translate(159, 87);
+  c.scale(1, 0.48);
+  const sky = c.createRadialGradient(-28, -21, 8, 0, 0, 144);
+  sky.addColorStop(0, '#5eaecb');
+  sky.addColorStop(0.42, '#328bb9');
+  sky.addColorStop(0.78, '#54c8df');
+  sky.addColorStop(1, '#52d6ce00');
+  p.oval(0, 0, 144, 144, sky);
+  c.restore();
+  p.glow(139, 70, 53, '#fff7a37e');
+  p.oval(139, 70, 28, 19, '#fff5b680');
   for (let i = 0; i < 9; i++) {
-    const x = 75 + i * 22;
-    p.path('M' + x + ' 38 l14 -6 l-3 39Z', '#17356243');
+    const x = 78 + i * 17,
+      y = 37 + Math.abs(i - 4) * 4;
+    p.path('M' + x + ' ' + y + 'l13 2l-4 ' + (18 + 11 * Math.cos(i)) + 'Z', '#17356251');
   }
-  for (let i = 0; i < 21; i++) {
-    const x = 50 + ((i * 27) % 184),
-      y = 36 + ((i * 17) % 93);
-    p.line('#f0fff598', 2, x, y, x + 23, y - 1, x + 43, y + 1);
+  const rand = seeds(142);
+  for (let i = 0; i < 28; i++) {
+    const x = 64 + rand() * 154,
+      y = 47 + rand() * 75;
+    p.line('#f0fff598', 1 + rand(), x, y, x + 8, y - 1, x + 14 + rand() * 18, y + 1);
   }
+  for (const [x, y, r] of [
+    [56, 42, 13],
+    [69, 37, 10],
+    [86, 30, 6],
+    [132, 15, 9],
+    [181, 12, 15],
+    [202, 14, 10],
+    [277, 127, 12],
+    [259, 143, 14],
+    [232, 154, 7],
+    [88, 147, 8],
+    [55, 135, 12],
+    [40, 127, 6],
+  ])
+    pebble(p, x, y, r);
+  pebble(p, 268, 23, 14, true);
+  pebble(p, 283, 19, 9);
+  sedge(p, 260, 25, 0.71, true);
+  sedge(p, 62, 51, 0.86);
+  sedge(p, 268, 142, 1, true);
+  sedge(p, 79, 145, 0.75);
+  p.flower(254, 137, 9, bloom[1]);
+  p.flower(73, 45, 7, bloom[0]);
+  p.path(
+    'M294 30Q259 61 217 69M283 56Q269 67 242 71M87 121Q137 145 204 132',
+    'transparent',
+    '#c3ffffba',
+    2.5,
+  );
   p.star(145, 75, 9);
   p.star(197, 53, 6);
 }
@@ -564,11 +522,53 @@ function cascade(p: Brush) {
 }
 
 function spring(p: Brush) {
-  p.oval(218, 150, 211, 142, p.gradient(8, 289, '#235671', '#50d7ca', '#48bace', '#2f92b500'));
-  for (let j = 0; j < 6; j++) {
-    p.oval(218, 140, 190 - j * 23, 107 - j * 12, j % 2 ? '#2679b63f' : '#aeffff1c', '#b4ffff49', 2);
+  const c = p.c;
+  c.save();
+  c.translate(218, 145);
+  c.scale(1, 0.72);
+  const g = c.createRadialGradient(0, 0, 6, 0, 0, 194);
+  g.addColorStop(0, '#205097');
+  g.addColorStop(0.44, '#237fb8');
+  g.addColorStop(0.76, '#3cc4d1');
+  g.addColorStop(1, '#7effde00');
+  p.oval(0, 0, 194, 194, g);
+  c.restore();
+  const rand = seeds(890);
+  for (let i = 0; i < 7; i++) {
+    const r = 164 - i * 19;
+    c.beginPath();
+    c.ellipse(215, 145, r, r * 0.54, -0.055, 0.48 + rand() * 0.4, 4.75 + rand() * 1.8);
+    c.strokeStyle = i % 2 ? '#cbfffa59' : '#9efaff3a';
+    c.lineWidth = 2.5;
+    c.stroke();
   }
-  p.oval(222, 154, 110, 43, '#165ca460');
+  for (let i = 0; i < 9; i++) {
+    c.save();
+    c.translate(rand() * 32, rand() * 16);
+    p.path(
+      'M325 266 C309 197 251 207 207 206 S101 197 57 254',
+      'transparent',
+      i % 3 ? '#e2fffa44' : '#1e98ab75',
+      1.8,
+    );
+    c.restore();
+  }
+  for (const [x, y, r] of [
+    [53, 94, 14],
+    [70, 72, 10],
+    [201, 24, 12],
+    [225, 18, 19],
+    [249, 24, 11],
+    [375, 90, 17],
+    [386, 109, 10],
+    [167, 294, 12],
+    [193, 290, 14],
+    [210, 293, 10],
+  ])
+    pebble(p, x, y, r, true);
+  sedge(p, 64, 90, 0.92);
+  sedge(p, 369, 92, 0.92, true);
+  sedge(p, 180, 290, 1);
   for (let i = 0; i < 26; i++) {
     const x = 99 + ((i * 43) % 216),
       y = 75 + ((i * 25) % 119);

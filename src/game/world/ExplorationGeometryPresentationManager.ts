@@ -1,3 +1,5 @@
+import { LANTERN_SIGN } from './WhisperingWoodsMap';
+import { FIELD_SIGN } from './MoonflowerGladeMap';
 import { brookSign } from './BrookWaymarks';
 import Phaser from 'phaser';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
@@ -45,8 +47,7 @@ const BRANCH_CUES: Readonly<Partial<Record<string, readonly BranchCueDefinition[
     {
       id: 'moonflower-field',
       text: '🌺 Moonflower Field ↓',
-      x: 2050,
-      y: 1015,
+      ...FIELD_SIGN,
     },
   ],
   CrystalBrookScene: [
@@ -61,8 +62,7 @@ const BRANCH_CUES: Readonly<Partial<Record<string, readonly BranchCueDefinition[
     {
       id: 'lantern-clearing',
       text: 'Lantern Clearing ↗',
-      x: 2310,
-      y: 880,
+      ...LANTERN_SIGN,
     },
   ],
 };

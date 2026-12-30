@@ -108,7 +108,8 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   page,
 }) => {
   const lamp = 'FireflyLanternScene';
-  await page.clock.install();
+  const start = Date.now();
+  await page.clock.install({ time: start });
   await openDiagnostics(page);
   const read = () => page.evaluate(() => localStorage.getItem('unicorn-valley.save'));
   const before = await read();
@@ -119,10 +120,25 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
     ['JustGamesScene', 'just-games-play'],
   ]) {
     await waitForControl(page, scene, name);
+    if (name === 'just-games-variant:endless') {
+      // Selecting the card replaces the detail layer synchronously. Its new
+      // hit areas enter Phaser's input list on the following pre-update.
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          ),
+      );
+    }
     await clickNamedObject(page, scene, name);
   }
   await waitForNamedObject(page, 'firefly-lantern-target');
   await waitForNamedObject(page, 'firefly-result-panel');
+  const line = async (name: string) =>
+    (await getDiagnosticSnapshot(page)).scenes
+      .find((s) => s.key === lamp)
+      ?.objects.find((o) => o.name === name)?.text;
+  expect(await line('firefly-instructions')).toContain('One miss ends the streak');
   const click = async (name: string) => {
     await waitForNamedObject(page, name);
     await clickNamedObject(page, lamp, name);
@@ -131,15 +147,14 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   await waitForNamedObject(page, 'firefly-mode-selector');
   await click('r5-final-firefly-selector-button:1');
   await waitForNamedObject(page, 'firefly-difficulty-selector');
-  // Freeze before starting Swift: a diagnostics read plus a pointer click must
-  // not consume the short live target lifetime on a busy CI runner.
-  await freezeFireflyClock(page);
+  // Stop at the untimed selector, before Swift starts. The virtual instant
+  // must still be in the future if a slow renderer delays the clock command.
+  await page.clock.pauseAt(start + 60_000);
   await clickNamedObject(page, lamp, 'r5-final-firefly-selector-button:3');
+  // Run the first ten 64 ms steps together, before the first light at 650 ms.
+  // All Phaser frames still run, without ten diagnostic round trips on Ready.
+  await page.clock.runFor(640);
   await waitForClockedFireflyObject(page, 'firefly-lantern-target');
-  const line = async (name: string) =>
-    (await getDiagnosticSnapshot(page)).scenes
-      .find((s) => s.key === lamp)
-      ?.objects.find((o) => o.name === name)?.text;
   expect(await line('firefly-instructions')).toContain('swift');
   expect(await line('firefly-status')).toContain('1 of 8');
   const clockedClick = async (name: string) => {

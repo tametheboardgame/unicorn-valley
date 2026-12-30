@@ -150,36 +150,24 @@ export function createCrystalBrookReflectionPoolPresentation(scene: Phaser.Scene
     .setPosition(x, y)
     .setName('crystal-brook:reflection-pool-outer')
     .setDepth(3);
-  outer.fillStyle(0x5c9299, 0.78);
-  polygon(outer, [
-    [-158, 0],
-    [-125, -53],
-    [-68, -76],
-    [28, -70],
-    [115, -48],
-    [162, -9],
-    [128, 41],
-    [56, 69],
-    [-61, 65],
-    [-135, 38],
-  ]);
+  // One undulating shoreline for both bands. The shallow layer of the
+  // feeder flows over this lip, leaving an open inlet on the north-east.
+  const trace = (inset: number) =>
+    Array.from({ length: 56 }, (_, i) => {
+      const a = (i * Math.PI) / 28;
+      const ripple = 1 + 0.042 * Math.sin(a * 4) + 0.045 * Math.cos(a * 3);
+      return new Phaser.Math.Vector2(
+        (157 - inset) * Math.cos(a) * ripple - 7,
+        (79 - inset) * Math.sin(a) * ripple + 5 * Math.sin(2 * a),
+      );
+    });
+  outer.fillStyle(0x227584, 1).fillPoints(trace(0), true);
   const inner = scene.add
     .graphics()
     .setPosition(x, y)
     .setName('crystal-brook:reflection-pool-inner')
     .setDepth(3.03);
-  inner.fillStyle(0x9ce1e1, 0.79);
-  polygon(inner, [
-    [-134, -3],
-    [-100, -42],
-    [-42, -58],
-    [35, -54],
-    [125, -26],
-    [130, 1],
-    [89, 43],
-    [12, 53],
-    [-75, 46],
-  ]);
+  inner.fillStyle(0x52d6ce, 1).fillPoints(trace(9), true);
   const deep = scene.add
     .graphics()
     .setPosition(x, y)

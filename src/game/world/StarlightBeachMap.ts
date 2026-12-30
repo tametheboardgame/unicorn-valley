@@ -13,7 +13,11 @@ import {
 } from '../../content/r65StarlightBeach';
 import type { CollisionRectangle, MapPoint } from './MapTraversal';
 
-import { STARLIGHT_BEACH_ENTRANCE, STARLIGHT_BEACH_PLAYER_SPAWN } from './StarlightBeachLocation';
+import {
+  beachGatewayPosts,
+  STARLIGHT_BEACH_ENTRANCE,
+  STARLIGHT_BEACH_PLAYER_SPAWN,
+} from './StarlightBeachLocation';
 
 export {
   BEACH_CUP_DOOR,
@@ -351,6 +355,7 @@ export const STARLIGHT_BEACH_MAP = {
     },
   ] satisfies readonly BeachDiscoverySpot[],
   colliders: [
+    ...beachGatewayPosts(STARLIGHT_BEACH_ENTRANCE.position, 1),
     // Shell Cove rocks: collide with the visible rock feet, not empty sand above them.
     { id: 'collision:shell-cove-rock-west', x: 520, y: 610, width: 120, height: 70 },
     { id: 'collision:shell-cove-rock-middle', x: 650, y: 560, width: 120, height: 70 },

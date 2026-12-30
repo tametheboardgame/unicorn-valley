@@ -5,15 +5,15 @@ status: waiting_human
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
-human_gate: Woods approved, positive Brook feedback, Grotto and Hornsmith review, combined world review and separate release approval
+human_gate: Woods approved, positive Brook and Grotto feedback, water and waymark review, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, startup and texture lifetime.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, startup and texture lifetime.
 ---
 
 # World art and interaction quality
 
-World stream, 29 December 2026. [Valley roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) · [WP08 handoff](VALLEY-WP08-AUTONOMOUS-HANDOFF.md) · [Approved interiors](VALLEY-WP08A-LOOKOUT-AND-HOMES.md).
+World stream, 30 December 2026. [Valley roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) · [WP08 handoff](VALLEY-WP08-AUTONOMOUS-HANDOFF.md) · [Approved interiors](VALLEY-WP08A-LOOKOUT-AND-HOMES.md).
 
 David approved the lookout and three homes visually on 28 December. Every playable area now needs to meet that standard of detail and care. Use the rooms as a benchmark while preserving each place’s character. David approved the Woods as the outdoor benchmark on 29 December. The same standard applies throughout Everhorn, including areas that already had an earlier polish pass. This is a partial WP08B checkpoint. The remaining artwork, WP08C quest audit, WP08D Bag and WP08T whole-Valley checks are still open. Keep Candylane at its later design gate.
 
@@ -31,8 +31,8 @@ A tick records owner visual approval only. Keep physical performance and product
 - [x] Rainbow Meadow, Windmill Lookout interior, bell, telescope and pennant.
 - [x] Sunbeam Village, Rosehip, Bluebell and Sunpetal interiors, both occupied and empty.
 - [x] Whispering Woods, both approaches, Mooncap Lodge, Fern, Firefly Grove and return.
-- [ ] **Positive feedback, proceeding indoors** Crystal Brook outdoors, from the Meadow gorge to the Woods, cascade, pools, ice bridges, cup gate, nursery, Echo and Grotto approach.
-- [ ] **In review** Crystal Grotto chamber, Echo in both locations, singing pool, plinths, Crystalarium table, Hornsmith workshop, side door and returns.
+- [ ] **Revised after feedback** Crystal Brook outdoors, from the Meadow gorge to the Woods, cascade, pools, ice bridges, cup gate, nursery, Echo and Grotto approach.
+- [ ] **Positive feedback** Crystal Grotto chamber, Echo in both locations, singing pool, plinths, Crystalarium table, Hornsmith workshop, side door and returns.
 - [ ] **Next** Moonflower Glade, seeds, pond, growing plots, garden entrance, Hollow Tree Nook and routes.
 - [ ] Player cottage inside and out, decoration, styling, egg, hatch, nest, companions and visits.
 - [ ] Sunbeam Village, streets, plaza, garden, all frontages and gates. Inspect Story House from outside and record any issues for Dot.
@@ -47,6 +47,24 @@ A tick records owner visual approval only. Keep physical performance and product
 - [ ] Grand Final Express, arrival, rooms, venue, gallop, surf, kart, champion ceremony and journey home.
 - [ ] Every activity and Just Games entry, in-world access and returns. Use the activity list below and the WP07B ledger, respecting separate owners.
 - [ ] Title, Continue, loading, maker, menus, HUD, dialogue, settings, shop, Bag, Map and Wonderbook. Carry quest, Bag and integrated checks through WP08C, D and T. No Candylane implementation.
+
+## Water and waymarks
+
+David flagged the joins and the walk-through Whispering Woods sign after [dd537656](https://github.com/tametheboardgame/unicorn-valley/commit/dd53765688f57b5d6e45685216888a4df67a760d). On the Everhorn Pages preview for #457 use `?diagnostics=1&visit=brook`. Try **Woods path** first. Walk into the sign from above and below, tap beyond it and check the shell on its left. Try **Upper spring**, **River fork**, **Reflection Pool** and **Meadow outflow**. Tap the middle of Reflection Pool from dry ground to look in. Use **Sunset** to check reflections under evening light.
+
+![Before on the left and revised on the right, from the upper spring to the fork, Reflection Pool and the Meadow outlet](evidence/wp08b-water.jpg)
+
+The upper channel folded across itself where the river doubled back. The two banks now curve independently round that bend. The small stream opens out at both ends. The outer banks stay beneath the shallows and the painted pool fades through the inlet. On the Meadow side the pool rim continues down both sides of the outflow. Its shallows, deep colour and shore follow the same bends. The stream, stone and ice crossings and the Meadow waterfall retain their original movement rules.
+
+The three Brook signs now have solid stone bases. The Cup pillars and Grotto supports leave their centres open. Tapping the nursery or Reflection Pool directs the unicorn to an accessible bank outside the new solid footprint. The Meadow, Glade, Woods and Beach use small post or lamp bases. The boards above them can overhang the trail. Physics and tap navigation use the same map data. Keep the shell, Echo's route, arch returns and both ends of the Beach path open. No save, quest, Story House or progression change.
+
+### Follow-up checks
+
+- All 1,345 unit tests passed, including six new checks covering clearance and tap routes. The production world transition and frame budget passed on Canvas. All 17 focused Chromium journeys passed on Canvas, including the held direction and tap detour, bank tap, gorge return, portrait revisit and Echo's song through reload. Both new tests passed on software WebGL. The first sign test crossed the obstacle but missed its final sample by 0.046 px. Reading each frame inside the browser retained the 26 px tolerance and the same deadlines. The independent touch pass also tried the three signs from both sides, reached the shell, crossed the stones and east bridge, opened the nursery and walked through to the Woods in portrait. An isolated storage marker survived each visit.
+- Type checks, formatting, architecture, policy, static smoke and production budget passed. Lint had warnings but no errors. The first split introduced an extra request for the small WorldScenery helper. Keeping it alongside InteriorPainting restored 11 initial requests and 111 total JavaScript chunks. Entry is 497.5 KiB raw, initial delivery 553.1 KiB gzip and the largest deferred chunk 31.4 KiB gzip. The save reader and paint-before-registration path are unchanged.
+- Compared local production builds of dd537656 and this pass at 1024 × 768 with touch. Walk, inspect the fork and the Woods sign, switch to the Meadow outlet and alternate twice more before returning to the title. The fork and Woods submitted 72 and 70 WebGL draws on the sampled frames, down from 76 and 74. The Meadow outlet rose from 57 to 64. The new fork painting costs 35,332 pixels. The Meadow reuses four Brook designs totalling 80,208 pixels. Both visits released the water textures on leaving, with zero Brook surfaces at the title.
+- Canvas median update and render time at the fork held at 11.6 ms. At the Woods sign it rose from 11.1 to 12.7 ms. Moving in the Brook went from 10.9 to 14.4 ms and in the Meadow from 14.5 to 14.2 ms. Warm Brook entries changed from 147 and 132 ms to 229 and 217 ms on Canvas and from 572 and 154 ms to 408 and 298 ms on software WebGL. These short samples are noisy. Verify back-to-back crossings and sustained movement on the target tablet before release.
+- In the [previous draft run](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52727368467), the Firefly test clicked Endless 172 ms after choosing the game and Play 48 ms later. The trace ended with Normal still selected on the catalogue. The test now allows an input update for the rebuilt controls and checks the Endless instructions as well as the original Swift, pause, catch and save checks. The first local software WebGL attempts then lost time reading the paused game and one clock command arrived in the past. The test sets its clock before the round and batches the ten initial 64 ms steps before the first light. It passed on Canvas. Local software WebGL attempts passed the original failed catalogue step but exceeded 45 seconds during Swift. One reached the pause check. Keep the existing deadlines and verify the next CI run.
 
 ## Crystal Grotto and Hornsmith review
 
@@ -76,7 +94,7 @@ The transition test missed Sunbeam Village entry by 7.9 ms against its 1,000 ms 
 
 ## Crystal Brook outdoor review
 
-Use the #457 Everhorn Pages preview with `?diagnostics=1&visit=brook`. It offers ten starts using the existing preview-only, in-memory adventure. Tick **Sunset**, choose **Waterfall mist** and tap the cascade. Try **Ice bridges** and tap the singing crystals across the north bridge. **River crystals** leads to the pebble stack. Reload to switch stops. Normal progression and the real save are never prerequisites for the tour.
+Use the #457 Everhorn Pages preview with `?diagnostics=1&visit=brook`. It offers twelve starts using the existing preview-only, in-memory adventure. Tick **Sunset**, choose **Waterfall mist** and tap the cascade. Try **Ice bridges** and tap the singing crystals across the north bridge. **River crystals** leads to the pebble stack. Reload to switch stops. Normal progression and the real save are never prerequisites for the tour.
 
 The river now follows its mapped bends with translucent highlights, lily pads and planted banks. Each crystal district has a different mineral garden. The nursery has five sockets aligned to the existing restoration stages. Both ice decks keep the original lengths, angles and landing points. The signs, six perimeter silhouettes, east crowns and Grotto arch share the visual language of the approved rooms and Woods. The physical rock and water colliders, quests, treasure rewards, weather conditions and exits stay in the existing systems.
 
@@ -107,10 +125,10 @@ At `29b67d75` all 15 hosted starts passed (ten Brook stops, Fern’s complete Gr
 This inventory follows the scene manifest, room definitions, race hubs and shared mini-game catalogue. The four interiors and the Woods have owner visual acceptance. David welcomed the outdoor Brook pass and asked to continue on 30 December.
 
 - **Whispering Woods and Firefly Grove** are visually approved. Cover the Brook entrance, Pipkin, Mooncap Grove, race lodge, Tiny Tracks, hollow log, Glowfern Arch, Lantern Clearing, Fern, ring and the Beach boardwalk. Include both states of the Grove.
-- **Crystal Brook** now leads into the Grotto and Hornsmith review. The original entry, middle and eastern captures showed flat parallel bands of water, large empty banks and isolated crystals. Use the water as a guide to the crossing, Grotto and cup. Preserve the actual shallow and deep water boundaries, cascade access and bridge footprints. Review Crystal Grotto, Echo, Crystalarium, the Hornsmith workshop and its side door together.
+- **Crystal Brook** has a follow-up for water and solid props after the Grotto and Hornsmith review. The original entry, middle and eastern captures showed flat parallel bands of water, large empty banks and isolated crystals. Use the water as a guide to the crossing, Grotto and cup. Preserve the actual shallow and deep water boundaries, cascade access and bridge footprints. Review Crystal Grotto, Echo, Crystalarium, the Hornsmith workshop and its side door together.
 - **Moonflower Glade** entry has flat fence and tree shapes and little depth between the garden and path. Review the garden gate, farm, flowers, pond, Hollow Tree Nook, player cottage, egg and hatch, decoration and styling rooms, friend visits and return. Preserve the approved seeds and growth cues.
 - **Sunbeam Village** entry relies heavily on signs across a large clearing. Connect the streets to Willow’s garden, chess plaza, bakery, Twinkle & Thread, the Story House entrance and the three cottage fronts. Check the shops and service counters inside. Preserve approved Rosehip, Bluebell and Sunpetal rooms. Dot owns the reader and new books under #456. Route any reading issues to that stream.
-- **Rainbow Meadow** entry shows a detailed den beside sparse verges and rectangular signposts. Cover the pond, practice and match areas, fairways, Mane Attraction and salon, race entrance, waterfall basin, windmill exterior and bell. Preserve the approved lookout and its quest.
+- **Rainbow Meadow** has a revised Brook outflow. Its entry still shows a detailed den beside sparse verges and rectangular signposts. Cover the pond, practice and match areas, fairways, Mane Attraction and salon, race entrance, waterfall basin, windmill exterior and bell. Preserve the approved lookout and its quest.
 - **Starlight Beach** entry has a long bare stretch of decking. Review the shore, Shell Cove, Coral, Skipper, pier, beach cup, both floors of the arcade, ticket counter, vending, prize display and return. Retain the quality of the accepted arcade while checking every transition.
 - **Coral Picture Hunt** needs all ten paintings checked at play scale. The five paired bay files use individual crops and find coordinates in CoralPictureHunt.ts. Check each silhouette, legs, hooves, object count, source crop, clue thumbnail, tap position, found circle, level overlay and notebook completion. Coordinate with the separate input checks in #455. No picture is signed off here.
 - **Cups and transport** cover all four hubs, every event and variation, podiums, Nova tutorial, Rider Trial, Victory Café, cart shop, train, Grand Finale room and venue, gallop, surf, kart and champion ceremony. Check nameplates and scale at speed, return gates, control hints and equipment.

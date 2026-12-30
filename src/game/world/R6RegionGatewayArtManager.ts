@@ -1,3 +1,4 @@
+import { brookArt, lily, refraction, tussock } from './BrookWater';
 import { brookSign, cupArch } from './BrookWaymarks';
 import { willowCrown, woodPiece, woodTree, groveArch, mushroom } from './WoodsArt';
 import Phaser from 'phaser';
@@ -6,6 +7,7 @@ import {
   CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD,
   CRYSTAL_BROOK_MEADOW_THRESHOLD,
   CRYSTAL_BROOK_WOODS_THRESHOLD,
+  CRYSTAL_BROOK_WOODS_SIGN,
 } from './CrystalBrookMap';
 import { RAINBOW_MEADOW_LAYOUT } from './RainbowMeadowMap';
 import { worldDepthForY } from './WorldDepth';
@@ -417,9 +419,10 @@ function createBrookEastWoodland(scene: Phaser.Scene): void {
     ]);
   }
 
+  const post = CRYSTAL_BROOK_WOODS_SIGN;
   const woodsSign = scene.add
-    .container(2975, 1490)
-    .setDepth(worldDepthForY(1490, 0.42))
+    .container(post.x, post.y)
+    .setDepth(worldDepthForY(post.y, 0.42))
     .setAngle(-2);
   woodsSign.add(brookSign(scene, 'WHISPERING WOODS  →'));
   name(woodsSign, 'crystal-brook:whispering-woods-sign');
@@ -444,45 +447,40 @@ function createCrystalCupRacewayExit(scene: Phaser.Scene, x: number, y: number):
   );
 }
 
-function toVector2Points(points: readonly Point[]): Phaser.Math.Vector2[] {
-  return points.map(({ x, y }) => new Phaser.Math.Vector2(x, y));
-}
-
-function buildRibbonPolygon(points: readonly Point[], width: number): Phaser.Math.Vector2[] {
-  const halfWidth = width / 2;
-  const left: Phaser.Math.Vector2[] = [];
-  const right: Phaser.Math.Vector2[] = [];
-
-  for (let index = 0; index < points.length; index += 1) {
-    const previous = points[Math.max(0, index - 1)];
-    const next = points[Math.min(points.length - 1, index + 1)];
-    const dx = next.x - previous.x;
-    const dy = next.y - previous.y;
-    const length = Math.hypot(dx, dy) || 1;
-    const normalX = -dy / length;
-    const normalY = dx / length;
-    const point = points[index];
-
-    left.push(
-      new Phaser.Math.Vector2(point.x + normalX * halfWidth, point.y + normalY * halfWidth),
-    );
-    right.push(
-      new Phaser.Math.Vector2(point.x - normalX * halfWidth, point.y - normalY * halfWidth),
-    );
+// The last pair of points on each bank of the basin straddles the
+// outlet. Insert the stream here, then round the entire outline together.
+// The far end stays open beyond the map. No stroke or cap crosses the neck.
+function meadowBasin(rim: readonly Point[], width: number) {
+  const points = RAINBOW_MEADOW_LAYOUT.crystalBrookGatewayArea.outletStream.points;
+  const edge = (side: number) =>
+    points.slice(1).map(({ x, y }, i) => {
+      const previous = points[i],
+        next = points[Math.min(i + 2, points.length - 1)];
+      const dx = next.x - previous.x,
+        dy = next.y - previous.y;
+      const radius = (side * width * 0.5) / Math.hypot(dx, dy);
+      return { x: x + dy * radius, y: y - dx * radius };
+    });
+  const lip = rim.findIndex((point) => point.y === points[0].y);
+  let outline = [
+    ...edge(1).reverse(),
+    ...rim.slice(0, lip + 1).reverse(),
+    ...rim.slice(lip + 1).reverse(),
+    ...edge(-1),
+  ];
+  // Round the original corners without overshooting into the rocks.
+  for (let pass = 0; pass < 2; pass++) {
+    const cut = [outline[0]];
+    for (let i = 1; i < outline.length; i++) {
+      const a = outline[i - 1],
+        b = outline[i];
+      for (const t of [0.25, 0.75])
+        cut.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    }
+    cut.push(outline[outline.length - 1]);
+    outline = cut;
   }
-
-  return [...left, ...right.reverse()];
-}
-
-function fillRibbon(
-  graphics: Phaser.GameObjects.Graphics,
-  points: readonly Point[],
-  width: number,
-  colour: number,
-  alpha: number,
-): void {
-  graphics.fillStyle(colour, alpha);
-  graphics.fillPoints(buildRibbonPolygon(points, width), true);
+  return outline.map(({ x, y }) => new Phaser.Math.Vector2(x, y));
 }
 
 function createMeadowCrystalBrookGateway(scene: Phaser.Scene): void {
@@ -490,66 +488,55 @@ function createMeadowCrystalBrookGateway(scene: Phaser.Scene): void {
   const area = RAINBOW_MEADOW_LAYOUT.crystalBrookGatewayArea;
   const { pool, waterfall, outletStream } = area;
 
-  const offsetPoints = (points: readonly Point[], xOffset: number, yOffset: number): Point[] =>
-    points.map((point) => ({ x: point.x + xOffset, y: point.y + yOffset }));
-
-  const poolShadow = name(scene.add.graphics().setDepth(2.38), 'meadow-crystal-brook:pool-shadow');
-  poolShadow.fillStyle(0x355f63, 0.2);
-  poolShadow.fillPoints(toVector2Points(offsetPoints(pool.shoreline, 14, 18)), true);
-
-  const shallowWater = name(scene.add.graphics().setDepth(2.52), 'meadow-crystal-brook:pool');
-  shallowWater.fillStyle(0x78cbd0, 0.82);
-  shallowWater.fillPoints(toVector2Points(pool.shoreline), true);
-  // Leave the southern outlet mouth unstroked so the basin and river read as one
-  // continuous body of water instead of two outlined shapes laid on top of each other.
-  const strokeOpenEdge = (
-    graphics: Phaser.GameObjects.Graphics,
-    points: readonly Point[],
-    gapStart: number,
-    gapEnd: number,
-  ): void => {
-    graphics.beginPath();
-    graphics.moveTo(points[0].x, points[0].y);
-    for (const point of points.slice(1, gapStart + 1)) {
-      graphics.lineTo(point.x, point.y);
-    }
-    graphics.strokePath();
-
-    graphics.beginPath();
-    graphics.moveTo(points[gapEnd].x, points[gapEnd].y);
-    for (const point of [...points.slice(gapEnd + 1), points[0]]) {
-      graphics.lineTo(point.x, point.y);
-    }
-    graphics.strokePath();
-  };
-
-  shallowWater.lineStyle(9, 0x5f9894, 0.5);
-  strokeOpenEdge(shallowWater, pool.shoreline, 10, 13);
-
-  const shallowHighlight = name(
-    scene.add.graphics().setDepth(2.54),
-    'meadow-crystal-brook:shallow-water',
-  );
-  const shallowHighlightPoints = pool.shoreline.map((point) => ({
-    x: pool.centre.x + (point.x - pool.centre.x) * 0.91,
-    y: pool.centre.y + (point.y - pool.centre.y) * 0.88,
+  const layer = (id: string, depth: number) =>
+    name(scene.add.graphics().setDepth(depth), 'meadow-crystal-brook:' + id);
+  const shore = meadowBasin(pool.shoreline, outletStream.outerWidth);
+  layer('pool-shadow', 2.38).setPosition(9, 11).fillStyle(0x223e57, 0.22).fillPoints(shore, true);
+  layer('outlet-stream', 2.5).fillStyle(0x227584).fillPoints(shore, true);
+  const inset = pool.shoreline.map(({ x, y }) => ({
+    x: pool.centre.x + (x - pool.centre.x) * 0.957,
+    y: y === outletStream.points[0].y ? y : pool.centre.y + (y - pool.centre.y) * 0.95,
   }));
-  shallowHighlight.lineStyle(7, 0xc8f5ec, 0.24);
-  strokeOpenEdge(shallowHighlight, shallowHighlightPoints, 10, 13);
+  const shallows = meadowBasin(inset, outletStream.innerWidth);
+  layer('pool', 2.52).fillStyle(0x52d6ce).fillPoints(shallows, true);
+  layer('shallow-water', 2.54).lineStyle(6, 0xc8fff1, 0.49).strokePoints(shallows, false);
+  const channel = meadowBasin(pool.deepZone, outletStream.deepWidth);
+  layer('deep-water', 2.55).fillStyle(0x328ebb).fillPoints(channel, true);
+  layer('deep-outlet-channel', 2.56).lineStyle(14, 0x3ab3cb, 0.77).strokePoints(channel, false);
 
-  const deepWater = name(scene.add.graphics().setDepth(2.55), 'meadow-crystal-brook:deep-water');
-  deepWater.fillStyle(0x3f97a6, 0.72);
-  deepWater.fillPoints(toVector2Points(pool.deepZone), true);
-
-  const stream = name(scene.add.graphics().setDepth(2.5), 'meadow-crystal-brook:outlet-stream');
-  fillRibbon(stream, outletStream.points, outletStream.outerWidth, 0x579aa1, 0.58);
-  fillRibbon(stream, outletStream.points, outletStream.innerWidth, 0x7ed0d2, 0.9);
-
-  const deepChannel = name(
-    scene.add.graphics().setDepth(2.53),
-    'meadow-crystal-brook:deep-outlet-channel',
-  );
-  fillRibbon(deepChannel, outletStream.points, outletStream.deepWidth, 0x3f97a6, 0.82);
+  const place = brookArt(scene);
+  // Start broad in the pool and keep the fading edges inside the narrowing channel.
+  const course = [{ x: 3008, y: 1140 }, { x: 3045, y: 1350 }, ...outletStream.points];
+  for (let i = 1; i < course.length; i++) {
+    const a = course[i - 1],
+      b = course[i];
+    place('prism-1', (a.x + b.x) / 2, (a.y + b.y) / 2, 216, 144, (p) => refraction(p, 1), 2.58)
+      .setRotation(Math.atan2(b.y - a.y, b.x - a.x))
+      .setScale(Math.hypot(b.y - a.y, b.x - a.x) / 135, i === 1 ? 2.1 : i === 2 ? 0.98 : 0.71);
+  }
+  for (const [x, y, scale] of [
+    [2822, 1299, 0.9],
+    [2904, 1349, 0.72],
+    [3127, 1342, 0.83],
+    [3015, 1049, 0.8],
+    [3077, 1704, 0.57],
+  ]) {
+    place('lotus', x, y, 120, 76, lily, 2.64).setScale(scale);
+  }
+  for (const [x, y, v] of [
+    [2750, 1315, 0],
+    [2960, 1445, 1],
+    [3154, 1521, 0],
+    [3187, 1656, 1],
+    [2959, 1766, 0],
+    [3172, 1880, 1],
+    [2952, 2034, 0],
+    [3050, 2122, 1],
+    [2960, 924, 0],
+    [2670, 1090, 1],
+  ]) {
+    place('bloom-' + v, x, y, 196, 102, (p) => tussock(p, v), 2.74).setScale(0.68);
+  }
 
   const waterGlints = name(
     scene.add.graphics().setDepth(2.61),
