@@ -2,7 +2,7 @@
   "title": "anne-of-green-gables",
   "state": "partial",
   "planned": 28,
-  "staged": 8,
+  "staged": 12,
   "selected": [
     {
       "id": "01-station",
@@ -107,6 +107,58 @@
       "sourceDriveVerified": true,
       "actualVisualReview": "PASS revision 2: corrected original female teacher to male Mr Phillips, exact unchanged Anne/Diana and schoolboy Gilbert with curly dark hair, intact slate; no unsafe action, words or extra limbs. First revision discarded and not uploaded.",
       "alt": "Anne looks crossly at Gilbert across the schoolroom aisle, her slate intact; Diana and Mr Phillips are nearby."
+    },
+    {
+      "id": "17-lily-maid",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-17-lily-maid.png",
+      "driveId": "1vXRYhwsYFInZyhi69NYlDCOLV5NSsZdH",
+      "sourceSha256": "86ce4fb7f9daa2e5a23a5ef17c0da65e25b212b12bbde5e13acd8f63718fccc8",
+      "sourceBytes": 3295137,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: Anne and Gilbert identities maintained from school, newly short auburn hair after accident, same modest clothes; she sits safely on dry shore, boat moored on bank, friends approaching, no rescue instructions/unsafe water activity.",
+      "alt": "Anne rests safely beside the river after Gilbert helped her, the boat drawn up on the bank."
+    },
+    {
+      "id": "18-gilbert",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-18-gilbert.png",
+      "driveId": "1Nt7gHj3bVqVfzvK-hmNPV1Dac91b-PRu",
+      "sourceSha256": "346a54dad4b3f3b37f0216e90db667376a66e762874911db9b5b6c5bf2dcd9ba",
+      "sourceBytes": 3431311,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: same short cropped auburn-haired Anne and Gilbert faces/clothing, standing apart on path after rescue, awkward conversation, no water peril, different composition.",
+      "alt": "Gilbert talks to Anne on the leafy riverbank while Anne looks away with folded arms."
+    },
+    {
+      "id": "19-aunt-josephine-town",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-19-aunt-josephine-town.png",
+      "driveId": "1ihUgbICiTsABTr8ZUub7iM2yWd6zmzFP",
+      "sourceSha256": "382f45c3c68ddf8fcd3009d7185e62f4554f1d2805e04516837a41803b088d6b",
+      "sourceBytes": 3544599,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS: Anne now growing teen with auburn hair regrown low ribbon-tied, olive blouse/rust skirt. Diana dark hair gathered in plum dress, round face; Aunt Josephine same silver curls/cameo/burgundy from exact 11 helper anchor. Charlottetown agricultural exhibition period stalls and horse carriage, natural figures, no text.",
+      "alt": "Anne and Diana walk beside Aunt Josephine at the lively Charlottetown exhibition."
+    },
+    {
+      "id": "20-queens-class",
+      "filename": "everhorn-story-house-b04-anne-of-green-gables-20-queens-class-v02.png",
+      "driveId": "1vzI06DJr7-nC_UCV8YbqwmDbXUsLMNYx",
+      "sourceSha256": "f839945f7bce4980c4b5d7005ddaf3e02c030359c544961b922815f8624ade72",
+      "sourceBytes": 2707196,
+      "width": 1536,
+      "height": 1024,
+      "revision": 2,
+      "sourceDriveVerified": true,
+      "actualVisualReview": "PASS revision 2: exact older Anne regrown low auburn tied hair, same mature Gilbert, distinct Miss Stacy. Corrected first revision Diana-like classmate to light chestnut Jane Andrews; Diana is not in Queen's class. No words/modern details. Rejected first revision not uploaded.",
+      "alt": "Miss Stacy guides a small group of older students while Anne and Gilbert concentrate on their books."
     }
   ]
 }
