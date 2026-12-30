@@ -9,26 +9,12 @@
   "catalogueBlurb": "A clever booted cat helps his friend Jack find a new home.",
   "discovery": {
     "format": "Picture Book",
-    "genres": [
-      "Adventure",
-      "Classics",
-      "Fantasy"
-    ],
-    "audiences": [
-      "Read Together",
-      "Early Reader",
-      "Independent Reader"
-    ],
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
     "length": "Quick Read"
   },
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "fairy-tale",
-    "magic",
-    "kindness",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "fairy-tale", "magic", "kindness", "illustrated"],
   "modern": {
     "id": "story-house",
     "label": "Story House Edition",
@@ -77,7 +63,7 @@
       "chapterId": "three-silver-pieces",
       "blockId": "new-boots",
       "alt": "Puss tries on a handsome pair of brown boots while Jack watches the tailor work.",
-      "preferredCover": false,
+      "preferredCover": true,
       "classicChapterId": "page-01",
       "classicBlockId": "p006"
     },
@@ -86,7 +72,7 @@
       "chapterId": "the-royal-gift",
       "blockId": "the-bow",
       "alt": "The little booted cat bows before the King with a canvas bag of fruit.",
-      "preferredCover": true,
+      "preferredCover": false,
       "classicReuse": "excluded because modern adaptation depicts a different event"
     },
     {
@@ -128,10 +114,11 @@
       "scene": "07-hearth",
       "chapterId": "an-honest-beginning",
       "blockId": "the-warm-cushion",
-      "alt": "Puss curls on a soft cushion by a glowing hearth while Jack and the Princess talk together nearby.",
+      "alt": "Puss rests peacefully on a soft cushion beside the warm fireplace, with his two little brown boots next to him.",
       "preferredCover": false,
       "classicChapterId": "page-08",
       "classicBlockId": "p073"
     }
-  ]
+  ],
+  "visualReviewNote": "Cover choice revised after actual 3:4 centre crop review: centrally composed Puss with both boots, tail and face"
 }

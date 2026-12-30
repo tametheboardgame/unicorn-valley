@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "10gpbq9MaCzXbapLfxsptu9sMrUHBjXNk"
+  },
+  "expectedSourceName": "sh2-b03-puss-in-boots-07-hearth-v02.png",
+  "destination": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-07-hearth.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

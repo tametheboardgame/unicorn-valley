@@ -9,14 +9,8 @@
       "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_363.jpg",
       "sourceSha256": "db7dfd35d1bce913c098d75d5d909cc7c7c5eb9943cf15fb906cb3adc20d31d7",
       "outputSha256": "36521050d72dc2c9c31660f523c35876c0979073a4abf2e0e1a44080f4b45d9f",
-      "sourceDimensions": [
-        469,
-        600
-      ],
-      "dimensions": [
-        469,
-        600
-      ],
+      "sourceDimensions": [469, 600],
+      "dimensions": [469, 600],
       "artist": "Katharine Pyle (1863–1938)",
       "publicationYear": 1918,
       "alt": "Pyle's original picture of the ogre transformed into a towering lion in clothes, facing the little booted cat.",

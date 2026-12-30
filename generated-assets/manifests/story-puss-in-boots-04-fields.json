@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1O6hbLre3O7hJ-qUELucsD1o5hXxjXvu4"
+  },
+  "expectedSourceName": "sh2-b03-puss-in-boots-04-fields-v01.png",
+  "destination": "public/stories/puss-in-boots/illustrations/generated/puss-in-boots-04-fields.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -9,26 +9,12 @@
   "catalogueBlurb": "A kind visitor finds a princess in a castle asleep for a hundred years.",
   "discovery": {
     "format": "Picture Book",
-    "genres": [
-      "Adventure",
-      "Classics",
-      "Fantasy"
-    ],
-    "audiences": [
-      "Read Together",
-      "Early Reader",
-      "Independent Reader"
-    ],
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
     "length": "Quick Read"
   },
   "series": null,
-  "tags": [
-    "classic-retelling",
-    "fairy-tale",
-    "magic",
-    "kindness",
-    "illustrated"
-  ],
+  "tags": ["classic-retelling", "fairy-tale", "magic", "kindness", "illustrated"],
   "modern": {
     "id": "story-house",
     "label": "Story House Edition",
@@ -122,7 +108,7 @@
       "chapterId": "the-gentle-awakening",
       "blockId": "the-princess-wakes",
       "alt": "The newly awakened princess sits up on the green couch while the prince offers a friendly greeting from beside it.",
-      "preferredCover": true,
+      "preferredCover": false,
       "classicChapterId": "page-08",
       "classicBlockId": "p041"
     },
@@ -131,8 +117,9 @@
       "chapterId": "a-new-morning",
       "blockId": "the-garden-friends",
       "alt": "The princess and prince walk together in the sunny rose garden beneath the awakened castle.",
-      "preferredCover": false,
+      "preferredCover": true,
       "classicReuse": "excluded because modern adaptation depicts a different event"
     }
-  ]
+  ],
+  "visualReviewNote": "Cover choice revised after actual 3:4 centre crop review: both main adult faces and characters clearly central in rose-filled garden, unlike separate opposite-edge waking faces"
 }

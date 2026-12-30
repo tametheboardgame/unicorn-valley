@@ -7,25 +7,19 @@
     {
       "scene": "01-fairies",
       "sourceName": "sh2-b03-the-sleeping-beauty-01-fairies-v02.png",
-      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-the-sleeping-beauty-01-fairies-v02.png",
+      "localSourcePath": "art/sh2-b03-the-sleeping-beauty-01-fairies-v02.png",
       "sourceGitBlobSha": "1618af58774cbc67b4617598b93673c6458d14c3",
       "sourceSizeBytes": 3703176,
       "sha256": "156dee25dc68f5c0c4e539a3528b2f815f61901a7b98402bb8c121c615c68ff7",
       "md5": "66663f7ab87354e16e93aaff482d7d89",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "locallyExpectedOutput": {
         "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-01-fairies.webp",
         "gitSha": "25a880fb609afc76226f9cb68693b8de4cd1ffcb",
         "sha256": "90c2cb4bab02522cd8cbe328fb4fefa824c0d7f498294c0f8bce33a37bf08a10",
         "sizeBytes": 598538,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.24659
       },
       "review": "pass",
@@ -34,30 +28,25 @@
       "driveFileId": "1lmDO7MOyH5fqywtanx-Ztfi4tugzS0JJ",
       "driveMD5": "66663f7ab87354e16e93aaff482d7d89",
       "driveSHA256": "156dee25dc68f5c0c4e539a3528b2f815f61901a7b98402bb8c121c615c68ff7",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "sourceGitBlobStored": false
     },
     {
       "scene": "02-curse",
       "sourceName": "sh2-b03-the-sleeping-beauty-02-curse-v02.png",
-      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-the-sleeping-beauty-02-curse-v02.png",
+      "localSourcePath": "art/sh2-b03-the-sleeping-beauty-02-curse-v02.png",
       "sourceGitBlobSha": "3c3e11d751908d213b441a70db20b35e29585964",
       "sourceSizeBytes": 3649539,
       "sha256": "0fc20e86439ffd202e84b137313950fcf627ee90622ee7f2a51a4efa431e38a4",
       "md5": "d4a1e0a0236ae049748bc7c43a38bb80",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "locallyExpectedOutput": {
         "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-02-curse.webp",
         "gitSha": "33ef141a805b7fdb2e1fcc17ebd528157d6deaa8",
         "sha256": "2ef993d24a37338c5f95b29ec1e4b15aa3c48f782f04358e94d949f1b1065724",
         "sizeBytes": 595052,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.7135
       },
       "review": "pass",
@@ -66,30 +55,25 @@
       "driveFileId": "1k02lUr-UWLLJ92Bd0XozUZ98zHxQ6PHt",
       "driveMD5": "d4a1e0a0236ae049748bc7c43a38bb80",
       "driveSHA256": "0fc20e86439ffd202e84b137313950fcf627ee90622ee7f2a51a4efa431e38a4",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "sourceGitBlobStored": false
     },
     {
       "scene": "03-spindle",
       "sourceName": "sh2-b03-the-sleeping-beauty-03-spindle-v02.png",
-      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-the-sleeping-beauty-03-spindle-v02.png",
+      "localSourcePath": "art/sh2-b03-the-sleeping-beauty-03-spindle-v02.png",
       "sourceGitBlobSha": "be537cab71f9a29edd49adbf81d8f1e01dfb3363",
       "sourceSizeBytes": 3415603,
       "sha256": "d3af2c338195652e40b77fe750228001409a1fa367631c3e9de72098eb441ee1",
       "md5": "9ca83860596d9a0264ebd0347aacbc15",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "locallyExpectedOutput": {
         "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-03-spindle.webp",
         "gitSha": "04529c74c1de4953204c2bdfa32b5aa2e055eac2",
         "sha256": "b232f50d6f3f37219806891a3543824d7b97f4998cd6191102512819fd4153a6",
         "sizeBytes": 479656,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 2.67217
       },
       "review": "pass",
@@ -98,30 +82,25 @@
       "driveFileId": "1tlqm3wD5HIcOiEHRWA5q0nIoWmhdUfvY",
       "driveMD5": "9ca83860596d9a0264ebd0347aacbc15",
       "driveSHA256": "d3af2c338195652e40b77fe750228001409a1fa367631c3e9de72098eb441ee1",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "sourceGitBlobStored": false
     },
     {
       "scene": "04-forest",
       "sourceName": "sh2-b03-the-sleeping-beauty-04-forest-v02.png",
-      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-the-sleeping-beauty-04-forest-v02.png",
+      "localSourcePath": "art/sh2-b03-the-sleeping-beauty-04-forest-v02.png",
       "sourceGitBlobSha": "e94664d9a5afeea609974ea8c2e99b08f94f8d92",
       "sourceSizeBytes": 3566608,
       "sha256": "783af801bc136599ed32ac46536c61dcbe9fa7d8805bd5db82eef45e3813dab2",
       "md5": "69c0d252c4fc3d0cbc446ecd49b9940a",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "locallyExpectedOutput": {
         "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-04-forest.webp",
         "gitSha": "4b2e9500c41ce4719136e126f274f5c27ebdd61b",
         "sha256": "eac9623cdb915a1dca671870a4f420516062d01b4654d33f9bb668b2d84ff864",
         "sizeBytes": 538126,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 2.89047
       },
       "review": "pass",
@@ -130,30 +109,25 @@
       "driveFileId": "1shRxgP9ca73Xb2djfCoxpSu67e9C_bB7",
       "driveMD5": "69c0d252c4fc3d0cbc446ecd49b9940a",
       "driveSHA256": "783af801bc136599ed32ac46536c61dcbe9fa7d8805bd5db82eef45e3813dab2",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "sourceGitBlobStored": false
     },
     {
       "scene": "05-roses",
       "sourceName": "sh2-b03-the-sleeping-beauty-05-roses-v02.png",
-      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-the-sleeping-beauty-05-roses-v02.png",
+      "localSourcePath": "art/sh2-b03-the-sleeping-beauty-05-roses-v02.png",
       "sourceGitBlobSha": "1fe1e407d795bd86aaa6727168afe368ef31ba96",
       "sourceSizeBytes": 3754117,
       "sha256": "6c70571f5f8b53669e7c3e3bafdb828fa80181dddd4a970cf97a6f6f6d2520da",
       "md5": "8f1550597ca9267b8ed39589ea94e1de",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 2,
       "locallyExpectedOutput": {
         "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-05-roses.webp",
         "gitSha": "dd936d1da0ae32b900a8fc6c86d7f21da6687221",
         "sha256": "3de3c11cb962b20fcd6c11fed3097c2cb4c00f258c2597e9df2b2ba0e34bf61c",
         "sizeBytes": 594586,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.33566
       },
       "review": "pass",
@@ -162,30 +136,25 @@
       "driveFileId": "19KFszX0b_iMWvvOCo9eeQb1jV-8pqb8i",
       "driveMD5": "8f1550597ca9267b8ed39589ea94e1de",
       "driveSHA256": "6c70571f5f8b53669e7c3e3bafdb828fa80181dddd4a970cf97a6f6f6d2520da",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "sourceGitBlobStored": false
     },
     {
       "scene": "06-waking",
       "sourceName": "sh2-b03-the-sleeping-beauty-06-waking-v01.png",
-      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-the-sleeping-beauty-06-waking-v01.png",
+      "localSourcePath": "art/sh2-b03-the-sleeping-beauty-06-waking-v01.png",
       "sourceGitBlobSha": "06054d1a46d71f63abbf50d3bdd4b54a72709439",
       "sourceSizeBytes": 3506605,
       "sha256": "e76d9d8796189801778c8c621a2f3f140a0703b5c2fcbff33c4216022152f767",
       "md5": "a52e184a6c06f606ed67efac49f20422",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "locallyExpectedOutput": {
         "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-06-waking.webp",
         "gitSha": "45c1d673841ac55ead3e2c4e7079bd86b1152259",
         "sha256": "246f0b2d812dc171536aba80a7ee03745e4c72386e02c4ae349f7750e50b09f6",
         "sizeBytes": 514242,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 2.78332
       },
       "review": "pass",
@@ -194,30 +163,25 @@
       "driveFileId": "1AgE-ho134K8AYh8CMmNiuRPxjO77KuuS",
       "driveMD5": "a52e184a6c06f606ed67efac49f20422",
       "driveSHA256": "e76d9d8796189801778c8c621a2f3f140a0703b5c2fcbff33c4216022152f767",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "sourceGitBlobStored": false
     },
     {
       "scene": "07-garden",
       "sourceName": "sh2-b03-the-sleeping-beauty-07-garden-v01.png",
-      "localSourcePath": "/tmp/b03-pyle/art/sh2-b03-the-sleeping-beauty-07-garden-v01.png",
+      "localSourcePath": "art/sh2-b03-the-sleeping-beauty-07-garden-v01.png",
       "sourceGitBlobSha": "21dabbff1bf9d815835664dac41d5f6bc8e3b7e4",
       "sourceSizeBytes": 3824378,
       "sha256": "dac9d6cd34de833755281c42acfdbfc04cd918c7c198a4df7a3c127e53bfbae1",
       "md5": "4c0911b212962143f40e3d4b392f1db4",
-      "dimensions": [
-        1536,
-        1024
-      ],
+      "dimensions": [1536, 1024],
       "revision": 1,
       "locallyExpectedOutput": {
         "path": "public/stories/the-sleeping-beauty/illustrations/generated/the-sleeping-beauty-07-garden.webp",
         "gitSha": "94c9b137468e27b34c7de79f8ec5a07359afa839",
         "sha256": "b2573e9035c801d9b8d789531088ca8d68aa3e7ea69ebec8efefaa89c0017744",
         "sizeBytes": 639230,
-        "dimensions": [
-          1536,
-          1024
-        ],
+        "dimensions": [1536, 1024],
         "meanColourDifference": 3.98678
       },
       "review": "pass",
@@ -226,7 +190,8 @@
       "driveFileId": "1EYqU-H4lSaP8O7mr6cUMyvAQUe617NEt",
       "driveMD5": "4c0911b212962143f40e3d4b392f1db4",
       "driveSHA256": "dac9d6cd34de833755281c42acfdbfc04cd918c7c198a4df7a3c127e53bfbae1",
-      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      "stagingFolderId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "sourceGitBlobStored": false
     }
   ],
   "provisionalReferences": [],
