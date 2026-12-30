@@ -1,0 +1,22 @@
+{
+  "titleId": "the-railway-children",
+  "publication": "draft pending grouped review",
+  "modernChapters": 13,
+  "modernWords": 3496,
+  "classicChapters": 14,
+  "classicPages": 143,
+  "classicBlocks": 2134,
+  "classicWords": 59450,
+  "modernGeneratedArt": 26,
+  "historicalArt": 21,
+  "classicOriginalNarrativePlates": 20,
+  "modernCompatibleOriginalPlates": 9,
+  "classicCompatibleGeneratedArt": 3,
+  "cover": "26-family-reunion",
+  "all26OriginalsIndependentlyReviewed": true,
+  "wifRun": "https://github.com/tametheboardgame/unicorn-valley/actions/runs/52558571031",
+  "all26WifOutputsExact": true,
+  "localGenerator": "PASS draft (0 published) and published-schema variant (1 published, 2 editions); isolated generator validated book manifests, paths, chapter and block anchors. Local texts from pre-final source candidate (two later copy-only prose fixes have identical anchors); remote public texts use exact fixed docs blobs.",
+  "noCatalogueChange": true,
+  "noDeploy": true
+}

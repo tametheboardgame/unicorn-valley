@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 2,
+  "id": "the-happy-prince",
+  "title": "The Happy Prince",
+  "description": "A golden statue and a little swallow discover that kindness is worth far more than jewels.",
+  "catalogueBlurb": "A golden prince and a small swallow share all they have with a city.",
+  "cover": {
+    "path": "illustrations/generated/the-happy-prince-01-statue.webp",
+    "alt": "A golden prince with blue sapphire eyes and a red ruby stands above the town, with a swallow at his feet."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-hood-statue.webp",
+        "alt": "A prince’s statue stands above the rooftops with a bird nearby."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical artwork from Charles Robinson’s 1913 special edition reprinted 1920 and Walter Crane and Jacomb Hood’s credited 1910 seventh impression",
+        "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+        "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-happy-prince-01-statue.webp",
+        "alt": "A golden prince with blue sapphire eyes and a red ruby stands above the town, with a swallow at his feet."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Actual selected artwork independently visually reviewed, exact source identities and Drive staging metadata verified, and all exact WIF-materialised WebP blob hashes and byte sizes matched independent local transforms. Modern illustrations are new original work, separate from historical credited artwork."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "friendship",
+    "kindness",
+    "generosity",
+    "fairy-tale",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Oscar Wilde, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Oscar Wilde’s 1888 public-domain tale",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/30120",
+          "notes": "Age-aware original wording retains the complete story arc, religious ending and death treated quietly without gore. No later adaptation."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Actual selected artwork independently visually reviewed, exact source identities and Drive staging metadata verified, and all exact WIF-materialised WebP blob hashes and byte sizes matched independent local transforms. Modern illustrations are new original work, separate from historical credited artwork."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1888,
+        "curatorNotes": "Age-aware original wording retains the complete story arc, religious ending and death treated quietly without gore. No later adaptation."
+      },
+      "chapters": [
+        {
+          "id": "tears-on-the-column",
+          "title": "Tears on the Column",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-ruby",
+          "title": "The Ruby",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "two-blue-sapphires",
+          "title": "Two Blue Sapphires",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "gold-for-the-city",
+          "title": "Gold for the City",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "two-precious-things",
+          "title": "Two Precious Things",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical artwork from Charles Robinson’s 1913 special edition reprinted 1920 and Walter Crane and Jacomb Hood’s credited 1910 seventh impression",
+            "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+            "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
+          },
+          "chapters": [
+            {
+              "chapterId": "tears-on-the-column",
+              "illustrations": [
+                {
+                  "id": "crane-hood-statue",
+                  "blockId": "statue-tears",
+                  "path": "illustrations/historic/crane-hood-statue.webp",
+                  "alt": "A prince’s statue stands above the rooftops with a bird nearby.",
+                  "placement": "full-width",
+                  "width": 861,
+                  "height": 1021,
+                  "caption": "Illustration credited to Crane and Jacomb Hood, 1910 seventh impression."
+                },
+                {
+                  "id": "robinson-palace",
+                  "blockId": "palace-memory",
+                  "path": "illustrations/historic/robinson-palace.webp",
+                  "alt": "A palace garden and its richly dressed court, surrounded by flowers.",
+                  "placement": "full-width",
+                  "width": 399,
+                  "height": 536,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-ruby",
+              "illustrations": [
+                {
+                  "id": "robinson-maid-of-honour",
+                  "blockId": "seamstress",
+                  "path": "illustrations/historic/robinson-maid-of-honour.webp",
+                  "alt": "The queen’s richly dressed maid of honour stands beside a gown and veil.",
+                  "placement": "full-width",
+                  "width": 399,
+                  "height": 539,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "two-blue-sapphires",
+              "illustrations": [
+                {
+                  "id": "robinson-student",
+                  "blockId": "student",
+                  "path": "illustrations/historic/robinson-student.webp",
+                  "alt": "A slender black-and-white drawing of a student bending over papers.",
+                  "placement": "full-width",
+                  "width": 119,
+                  "height": 322,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "gold-for-the-city",
+              "illustrations": [
+                {
+                  "id": "robinson-city",
+                  "blockId": "poor-streets",
+                  "path": "illustrations/historic/robinson-city.webp",
+                  "alt": "People in need sit outside while wealthy citizens gather in a glowing hall.",
+                  "placement": "full-width",
+                  "width": 399,
+                  "height": 541,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "two-precious-things",
+              "illustrations": [
+                {
+                  "id": "robinson-farewell",
+                  "blockId": "winter-farewell",
+                  "path": "illustrations/historic/robinson-farewell.webp",
+                  "alt": "The prince’s face and the small bird in a quiet line drawing.",
+                  "placement": "full-width",
+                  "width": 95,
+                  "height": 149,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                },
+                {
+                  "id": "robinson-angel",
+                  "blockId": "precious-things",
+                  "path": "illustrations/historic/robinson-angel.webp",
+                  "alt": "A delicate black-and-white drawing of an angel.",
+                  "placement": "full-width",
+                  "width": 192,
+                  "height": 274,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, exact source identities and Drive staging metadata verified, and all exact WIF-materialised WebP blob hashes and byte sizes matched independent local transforms. Modern illustrations are new original work, separate from historical credited artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "tears-on-the-column",
+              "illustrations": [
+                {
+                  "id": "generated-01-statue",
+                  "blockId": "statue-tears",
+                  "path": "illustrations/generated/the-happy-prince-01-statue.webp",
+                  "alt": "A golden prince with blue sapphire eyes and a red ruby stands above the town, with a swallow at his feet.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-ruby",
+              "illustrations": [
+                {
+                  "id": "generated-02-ruby",
+                  "blockId": "seamstress",
+                  "path": "illustrations/generated/the-happy-prince-02-ruby.webp",
+                  "alt": "A little swallow leaves a red ruby beside a tired seamstress and her sleeping child.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "two-blue-sapphires",
+              "illustrations": [
+                {
+                  "id": "generated-03-student",
+                  "blockId": "student",
+                  "path": "illustrations/generated/the-happy-prince-03-student.webp",
+                  "alt": "The surprised playwright finds one blue sapphire on his desk beside the swallow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-match-girl",
+                  "blockId": "the-match-girl",
+                  "path": "illustrations/generated/the-happy-prince-04-match-girl.webp",
+                  "alt": "A swallow brings the second blue sapphire to a girl with a ruined box of matches.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "gold-for-the-city",
+              "illustrations": [
+                {
+                  "id": "generated-05-gold",
+                  "blockId": "gold-for-the-city",
+                  "path": "illustrations/generated/the-happy-prince-05-gold.webp",
+                  "alt": "A swallow carries thin flakes of gold to people in the little streets while the statue loses its gilding.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "two-precious-things",
+              "illustrations": [
+                {
+                  "id": "generated-06-farewell",
+                  "blockId": "winter-farewell",
+                  "path": "illustrations/generated/the-happy-prince-06-farewell.webp",
+                  "alt": "The now grey prince and his sleepy little swallow share a quiet farewell above snowy rooftops.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-paradise",
+                  "blockId": "precious-things",
+                  "path": "illustrations/generated/the-happy-prince-07-paradise.webp",
+                  "alt": "An angel holds two broken pieces of a grey lead heart while the little swallow sings in a luminous garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Oscar Wilde",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Oscar Wilde, The Happy Prince and Other Tales, Robinson special edition 1913, reprinted 1920 (New York: Brentano’s), exact PG30120 transcription",
+          "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+          "notes": "Complete named reprint tale; line-wrap, page numerals and ornamental captions removed. Exact text retained, including dated language and religious ending. Compared against 1910 seventh-impression PG902. The first printing was 1888; no assertion this is first-print typesetting."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Historical artwork from Charles Robinson’s 1913 special edition reprinted 1920 and Walter Crane and Jacomb Hood’s credited 1910 seventh impression",
+          "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+          "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1888,
+        "curatorNotes": "Complete named reprint tale; line-wrap, page numerals and ornamental captions removed. Exact text retained, including dated language and religious ending. Compared against 1910 seventh-impression PG902. The first printing was 1888; no assertion this is first-print typesetting."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Happy Prince",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Continued (9)",
+          "path": "editions/full-classic/pages/page-09.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical artwork from Charles Robinson’s 1913 special edition reprinted 1920 and Walter Crane and Jacomb Hood’s credited 1910 seventh impression",
+            "sourceUrl": "https://www.gutenberg.org/files/30120/30120-h/30120-h.htm",
+            "notes": "Robinson (1870–1937), Crane (1845–1915), Jacomb Hood (1857–1929); editions historical and public domain in UK and US. Individual source image, edition credit and mapping are recorded in historic ledger. Only selected standalone title-related scenes; ornamental fragments, unrelated tales and uncertain captions withheld."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-hood-statue",
+                  "blockId": "original-p001",
+                  "path": "illustrations/historic/crane-hood-statue.webp",
+                  "alt": "A prince’s statue stands above the rooftops with a bird nearby.",
+                  "placement": "full-width",
+                  "width": 861,
+                  "height": 1021,
+                  "caption": "Illustration credited to Crane and Jacomb Hood, 1910 seventh impression."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "robinson-palace",
+                  "blockId": "original-p025",
+                  "path": "illustrations/historic/robinson-palace.webp",
+                  "alt": "A palace garden and its richly dressed court, surrounded by flowers.",
+                  "placement": "full-width",
+                  "width": 399,
+                  "height": 536,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "robinson-maid-of-honour",
+                  "blockId": "original-p035",
+                  "path": "illustrations/historic/robinson-maid-of-honour.webp",
+                  "alt": "The queen’s richly dressed maid of honour stands beside a gown and veil.",
+                  "placement": "full-width",
+                  "width": 399,
+                  "height": 539,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "robinson-student",
+                  "blockId": "original-p044",
+                  "path": "illustrations/historic/robinson-student.webp",
+                  "alt": "A slender black-and-white drawing of a student bending over papers.",
+                  "placement": "full-width",
+                  "width": 119,
+                  "height": 322,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "robinson-crystal-king",
+                  "blockId": "original-p062",
+                  "path": "illustrations/historic/robinson-crystal-king.webp",
+                  "alt": "A richly dressed figure in a historical illustration of the swallow’s account of a faraway king.",
+                  "placement": "full-width",
+                  "width": 398,
+                  "height": 531,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "robinson-city",
+                  "blockId": "original-p064",
+                  "path": "illustrations/historic/robinson-city.webp",
+                  "alt": "People in need sit outside while wealthy citizens gather in a glowing hall.",
+                  "placement": "full-width",
+                  "width": 399,
+                  "height": 541,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                },
+                {
+                  "id": "robinson-farewell",
+                  "blockId": "original-p070",
+                  "path": "illustrations/historic/robinson-farewell.webp",
+                  "alt": "The prince’s face and the small bird in a quiet line drawing.",
+                  "placement": "full-width",
+                  "width": 95,
+                  "height": 149,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "robinson-angel",
+                  "blockId": "original-p084",
+                  "path": "illustrations/historic/robinson-angel.webp",
+                  "alt": "A delicate black-and-white drawing of an angel.",
+                  "placement": "full-width",
+                  "width": 192,
+                  "height": 274,
+                  "caption": "Illustration credited to Charles Robinson, 1913 (1920 reprint)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Actual selected artwork independently visually reviewed, exact source identities and Drive staging metadata verified, and all exact WIF-materialised WebP blob hashes and byte sizes matched independent local transforms. Modern illustrations are new original work, separate from historical credited artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-01-statue",
+                  "blockId": "original-p021",
+                  "path": "illustrations/generated/the-happy-prince-01-statue.webp",
+                  "alt": "A golden prince with blue sapphire eyes and a red ruby stands above the town, with a swallow at his feet.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-02-ruby",
+                  "blockId": "original-p036",
+                  "path": "illustrations/generated/the-happy-prince-02-ruby.webp",
+                  "alt": "A little swallow leaves a red ruby beside a tired seamstress and her sleeping child.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-03-student",
+                  "blockId": "original-p050",
+                  "path": "illustrations/generated/the-happy-prince-03-student.webp",
+                  "alt": "The surprised playwright finds one blue sapphire on his desk beside the swallow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-04-match-girl",
+                  "blockId": "original-p058",
+                  "path": "illustrations/generated/the-happy-prince-04-match-girl.webp",
+                  "alt": "A swallow brings the second blue sapphire to a girl with a ruined box of matches.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-05-gold",
+                  "blockId": "original-p067",
+                  "path": "illustrations/generated/the-happy-prince-05-gold.webp",
+                  "alt": "A swallow carries thin flakes of gold to people in the little streets while the statue loses its gilding.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-farewell",
+                  "blockId": "original-p073",
+                  "path": "illustrations/generated/the-happy-prince-06-farewell.webp",
+                  "alt": "The now grey prince and his sleepy little swallow share a quiet farewell above snowy rooftops.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-07-paradise",
+                  "blockId": "original-p085",
+                  "path": "illustrations/generated/the-happy-prince-07-paradise.webp",
+                  "alt": "An angel holds two broken pieces of a grey lead heart while the little swallow sings in a luminous garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

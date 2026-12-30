@@ -1,0 +1,35 @@
+{
+  "title": "The Frog Prince",
+  "editionId": "full-classic",
+  "label": "Full Classic",
+  "readingMode": "paged-prose",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Frog Prince",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "The Frog Prince (continued)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "The Frog Prince (continued)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "The Frog Prince (continued)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "The Frog Prince (continued)",
+      "path": "editions/full-classic/pages/page-05.md"
+    }
+  ],
+  "sourceRecord": "SOURCE-RECORD.md",
+  "note": "Unabridged named-source transcription; original wording and preserved emphasis/verse. Genuine title only; semantic continuation metadata hidden by existing reader."
+}

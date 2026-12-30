@@ -1,0 +1,59 @@
+{
+  "title": "The Tale of Mrs. Tiggy-Winkle",
+  "source": "fully validated Wikisource transcription of named historical source scan, printed narrative pp8–59",
+  "wsIndex": "MrsTiggyWinkle.djvu",
+  "wsPageQualityAll": "4",
+  "wsTextPages": [
+    9, 10, 13, 14, 17, 18, 21, 22, 25, 26, 29, 30, 33, 34, 37, 38, 41, 42, 45, 46, 49, 50, 53, 54,
+    56, 59
+  ],
+  "artPages": [
+    8, 11, 12, 15, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 36, 39, 40, 43, 44, 47, 48, 51, 52, 55,
+    57, 58
+  ],
+  "storyBlocks": 61,
+  "normalisedWSTokens": 1357,
+  "normalisedPGTokens": 1338,
+  "sequenceSimilarity": 0.9862708719851577,
+  "differences": [
+    {
+      "ws": "hillside",
+      "pg": "hill side",
+      "type": "replace"
+    },
+    {
+      "ws": "short",
+      "pg": "stout",
+      "type": "replace"
+    },
+    {
+      "ws": "hillside",
+      "pg": "hill side",
+      "type": "replace"
+    },
+    {
+      "ws": "footmarks",
+      "pg": "foot marks",
+      "type": "replace"
+    },
+    {
+      "ws": "lily white and clean oh with little frills between oh smooth and hot red rusty spot never here be seen oh",
+      "pg": "",
+      "type": "delete"
+    },
+    {
+      "ws": "hankersniff",
+      "pg": "handkersniff",
+      "type": "replace"
+    },
+    {
+      "ws": "tail coat",
+      "pg": "tailcoat",
+      "type": "replace"
+    }
+  ],
+  "sourceHtmlSHA256": "e6fb7cc093f9fc5c2d965dbf123eac14ae2c3ae2ba6c8e919184c8b87224223c",
+  "pgHtmlSHA256": "9c6e08aae250445f82665db4a50aeafcbe633fe1b8bc32a82fac2e740ffc9639",
+  "actualSourceTextSHA256": "e5b5aebe556f77347a1a60ad6895d36b9c0567db36f0970514c9052502219b4e",
+  "notes": "Source spelling and punctuation retained in complete scan-validated transclusion; PG collation corroborates narrative coverage but not necessarily exact printing. Verse line breaks and final parenthetical note retained; THE END decorative closing omitted, no missing narrative. No modern impression typography or publisher matter."
+}

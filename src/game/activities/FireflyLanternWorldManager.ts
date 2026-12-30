@@ -1,3 +1,4 @@
+import { carvedPanel } from '../world/WorldScenery';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { woodPiece, sprig } from '../world/WoodsArt';
 import Phaser from 'phaser';
@@ -76,21 +77,29 @@ export class FireflyLanternWorldManager {
       p.glow(32, 30, 30, '#ffbe57a6');
       p.star(32, 30, 15, '#ffffdc');
     });
+    // Hang the plaque from the crook. Leave the trail on the right
+    // clear for Fern's horn and name when she pauses by the light.
+    const plaque = woodPiece(scene, 'lantern-plaque', -45, -71, 282, 106, (p) => {
+      p.box(154, 62, 19, 41, 5, '#9c5935', '#492832', 4);
+      p.line('#f3b466', 3, 159, 72, 159, 100);
+      carvedPanel(p, 8, 8, 266, 72);
+      for (const x of [36, 246]) {
+        p.glow(x, 32, 22, '#ffc34292');
+        p.star(x, 31, 8, '#fff4a5');
+      }
+      p.line('#efc4678c', 1.5, 73, 45, 209, 45);
+    });
     const label = scene.add
-      .text(0, -73, 'Firefly Lantern', {
+      .text(-45, -93, 'Firefly Lantern', {
         color: '#dcefd6',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '17px',
         fontStyle: 'bold',
-        backgroundColor: '#284940ed',
-        padding: { x: 9, y: 5 },
       })
       .setOrigin(0.5);
     const status = scene.add
-      .text(0, -43, '', {
+      .text(-45, -66, '', {
         color: '#eff7aa',
-        backgroundColor: '#203b38',
-        padding: { x: 8, y: 3 },
         fontFamily: 'system-ui, sans-serif',
         fontSize: '13px',
         fontStyle: 'bold',
@@ -104,6 +113,7 @@ export class FireflyLanternWorldManager {
         lantern,
         light,
         sparkle,
+        plaque,
         label,
         status,
       ])
@@ -187,6 +197,7 @@ export class FireflyLanternWorldManager {
       state.light.setFillStyle(0xffed91, 0.88);
       state.glow.setFillStyle(0xf7efa3, 0.14);
     }
+    state.status.setScale(Math.min(1, 232 / state.status.width));
   }
 
   private openActivity(scene: Phaser.Scene): void {

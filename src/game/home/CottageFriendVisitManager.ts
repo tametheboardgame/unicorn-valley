@@ -7,7 +7,7 @@ import type { InputController } from '../input/InputController';
 import type { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import type { SaveService } from '../save/SaveService';
-import { createResidentNameTag } from '../ui/CharacterNameTag';
+import { createResidentNameTag, unicornNameTagY } from '../ui/CharacterNameTag';
 import type { CoreNpcId } from '../visual/CoreNpcProductionArt';
 import { resolveCottageSemanticAnchor } from '../world/CottageSemanticAnchors';
 import { worldDepthForY } from '../world/WorldDepth';
@@ -169,7 +169,7 @@ export class CottageFriendVisitManager {
 
     this.visitorObjects = [glow, ...fallbackVisitor, label];
     if (coreNpcId) {
-      void this.renderProductionVisitor(coreNpcId, x, y, generation, visitorDepth);
+      void this.renderProductionVisitor(coreNpcId, x, y, generation, visitorDepth, label);
     }
     if (!isReducedMotionEnabled()) {
       this.scene.tweens.add({
@@ -190,6 +190,7 @@ export class CottageFriendVisitManager {
     y: number,
     generation: number,
     visitorDepth: number,
+    label: Phaser.GameObjects.Container,
   ): Promise<void> {
     const [{ addCoreNpcIdleTween, createCoreNpcSprite }, village] = await Promise.all([
       import('../visual/CoreNpcProductionArt'),
@@ -216,6 +217,7 @@ export class CottageFriendVisitManager {
     if (!isReducedMotionEnabled()) {
       addCoreNpcIdleTween(this.scene, sprite, coreNpcId, 4);
     }
+    label.setY(unicornNameTagY(sprite) - 4);
     this.visitorObjects.push(sprite);
   }
 

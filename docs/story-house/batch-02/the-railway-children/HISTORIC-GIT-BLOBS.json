@@ -1,0 +1,174 @@
+{
+  "titleId": "the-railway-children",
+  "scope": "21 historical WebP assets, exact local git object SHA independently compared with connector output",
+  "assets": [
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-000.webp",
+      "sha": "950190495fbd6dca12de2fd6d844360ae0e4466a",
+      "sourceSha256": "854818a8167fd65d82a09b53e9a6ff29ce1dd920186b58d40f81262bb4c4f967",
+      "size": 57240,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-003.webp",
+      "sha": "c4ba55d3793955bd0eb059814051d1be75fcb2e3",
+      "sourceSha256": "07cc851adf37f6c10b7b38c80a8623fa319fa80666cb7830cdc6301e8fd27fa3",
+      "size": 38350,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-031.webp",
+      "sha": "d7794ba0a46a66a10e7b17d250defd3a4cdb024f",
+      "sourceSha256": "c3d2b9719945c649c5db137515b1ec4180c762926a169914e2ba4db506511748",
+      "size": 44396,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-055.webp",
+      "sha": "9bb6ed6d8c20581e4dbafc07c48227fbebd1056e",
+      "sourceSha256": "7cfb9c842f10b0a3e7c7a5b8f83eceed3b91e609b46b2802e0825986b2e565f8",
+      "size": 47100,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-069.webp",
+      "sha": "8f529ae864b61f51c256714836e61e918137c4b6",
+      "sourceSha256": "175b5773cdd8fac4138a75b856d8bf0420588af65bdd538f735fe588a9fbbf58",
+      "size": 58132,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-080.webp",
+      "sha": "d16777a291f63baaa7ae86923cc980d6e3ca027c",
+      "sourceSha256": "db08949049ce4328a0a953ae999e1201cf38e4acba20fa37f0ccd98a3d218b4a",
+      "size": 50470,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-104.webp",
+      "sha": "9e80526cca0f885834859c27d3728b9262f976ef",
+      "sourceSha256": "5ca4742b64abbdb77d2257a1cbc49acc97cf44d06688e5df92adc988257e814c",
+      "size": 57934,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-119.webp",
+      "sha": "e338c222344f7174d114a7528e1949bca93a059d",
+      "sourceSha256": "3953484c3df246902ec9375b8d8f29e2a12ee2282898373ada3ef0b7d869b887",
+      "size": 52930,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-120.webp",
+      "sha": "0ae95d3ae6eeb9f791adc49c666c7a47528ca314",
+      "sourceSha256": "343fc0d4d29f293ed4cf1c2e78fe834f922b6b45923db6048fa9775f29df3485",
+      "size": 57872,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-135.webp",
+      "sha": "39279cdceeaa93656d32cf7e36f4253453c7a529",
+      "sourceSha256": "e1bc502949855d249e8c00519cc3dfd155ce756f0f921a901335dbad85375dad",
+      "size": 54606,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-155.webp",
+      "sha": "ad79c736abf7f5fb16d1e743b04cf44c62e2fc24",
+      "sourceSha256": "d4f7eff121f2e07ab8b19ad33c67fcc0ad0a6d9480cc9f7a20eda9981f002c49",
+      "size": 58328,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-166.webp",
+      "sha": "9122eca75692c1a04a5aceeeb7b59801d52a8b44",
+      "sourceSha256": "04bb05de9f4f6c24b8fd1281b7f72ee17bed4f13d07648776da5c959e1fc9bf7",
+      "size": 53050,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-189.webp",
+      "sha": "e8ba9816b43cb2f13611490baea622c314255995",
+      "sourceSha256": "9967231926038f5253f9d27f8e24772c913dc810b4e796041112bfe95e254b04",
+      "size": 58864,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-195.webp",
+      "sha": "5e442a48707cf02bc95a782069ce78b6f6072dc9",
+      "sourceSha256": "1bc1f2af3ca90ba0a3e8010fdac5b76994a7ceca419b36f1ed3dcdb69821a9a9",
+      "size": 69540,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-210.webp",
+      "sha": "c301ebbb25d57ae9537c57cbda58cbfbc20807f9",
+      "sourceSha256": "a5660de76599e1eb29b5b129a1c965da935efc77b399b970fffac745ffdbd36a",
+      "size": 54824,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-227.webp",
+      "sha": "1716e948c6815910de9f9eb6c4b91aced6c02d63",
+      "sourceSha256": "e1be0a23e3c26df5c8c48a9368e2e30c31f94d2d3ae495e68a782542ee3664a2",
+      "size": 60238,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-231.webp",
+      "sha": "138783acaf8862f7c47cdc3f7dad4957d9079e92",
+      "sourceSha256": "6116acc148a516f3166d390f686260d9cba2a2a16ed2324c06c7e5b13281023c",
+      "size": 74386,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-259.webp",
+      "sha": "1f46b314f16c54d6820de6a787408f68897cc7f0",
+      "sourceSha256": "865a3a010f0d049820ffa6d4d5388e310b02a7483e80ca46a7425c18da372d35",
+      "size": 54316,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-285.webp",
+      "sha": "b46e91dbb641797ab7d3c64bd3f9d17eebeee42b",
+      "sourceSha256": "158882f0e4ea350fd5a0ad2d58b2a0594bbb99cba46cf865a21bd2db05f6028e",
+      "size": 48438,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-307.webp",
+      "sha": "823591f4915ae03234375ea473f0621a8d98785c",
+      "sourceSha256": "5b5f617d38b06accc3bc193c471612f287f0a3bdd05399480e0e263626b871be",
+      "size": 56700,
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "public/stories/the-railway-children/illustrations/historic/brock-title.webp",
+      "sha": "accc2c977249d8c4e453f537ad6adfaffeffaf26",
+      "sourceSha256": "b6d05e0a55d1d754508fd6cebdb44f267882093e4cbc5d0219012e67297b29b8",
+      "size": 55820,
+      "mode": "100644",
+      "type": "blob"
+    }
+  ]
+}

@@ -67,6 +67,135 @@
       ]
     },
     {
+      "id": "beauty-and-the-beast",
+      "title": "Beauty and the Beast",
+      "description": "Beauty visits an enchanted castle, befriends its unusual owner and learns that kindness matters more than appearances.",
+      "catalogueBlurb": "A rose, a magical castle, and a friendship that changes everything.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/beauty-and-the-beast/illustrations/generated/beauty-and-the-beast-04-garden-friend.webp",
+      "coverAlt": "Beauty talks with the shaggy Beast beside a garden bench.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/beauty-and-the-beast/illustrations/historic/pyle-garden-plate.webp",
+          "coverAlt": "Beauty sits on a stone bench as the large Beast leans towards her in the garden."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/beauty-and-the-beast/illustrations/generated/beauty-and-the-beast-04-garden-friend.webp",
+          "coverAlt": "Beauty talks with the shaggy Beast beside a garden bench."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "magic",
+        "kindness",
+        "castle",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1918
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/beauty-and-the-beast/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "cinderella",
+      "title": "Cinderella",
+      "description": "Ella dreams of going to a royal ball. A little magic gives her a chance to dance, but the clock is ticking.",
+      "catalogueBlurb": "Ella has three chances to dance at the palace before midnight.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/cinderella/illustrations/generated/cinderella-03-ball.webp",
+      "coverAlt": "Ella and the prince dance in the golden candlelit ballroom.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/cinderella/illustrations/historic/pyle-ball.webp",
+          "coverAlt": "Cinderella meets the prince at the ball."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/cinderella/illustrations/generated/cinderella-03-ball.webp",
+          "coverAlt": "Ella and the prince dance in the golden candlelit ballroom."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1918
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/cinderella/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "five-children-and-it",
       "title": "Five Children and It",
       "description": "Five siblings discover a grumpy ancient sand-fairy that grants one wish each day, and rapidly learn that getting exactly what you ask for can be much more troublesome than getting nothing at all.",
@@ -189,6 +318,71 @@
         {
           "id": "story-house",
           "label": "Story House Edition"
+        }
+      ]
+    },
+    {
+      "id": "jack-and-the-beanstalk",
+      "title": "Jack and the Beanstalk",
+      "description": "Jack buys magic beans, climbs into a strange sky country and discovers a giant’s stolen treasure.",
+      "catalogueBlurb": "Five colours of magic beans lead Jack to a castle high above the clouds.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-02-beanstalk.webp",
+      "coverAlt": "Jack climbs a thick beanstalk high above the cottage and garden.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/jack-and-the-beanstalk/illustrations/historic/pyle-half-title.webp",
+          "coverAlt": "Jack on the great bean-stalk, illustrated by Katharine Pyle."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/jack-and-the-beanstalk/illustrations/generated/jack-and-the-beanstalk-02-beanstalk.webp",
+          "coverAlt": "Jack climbs a thick beanstalk high above the cottage and garden."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "adventure",
+        "magic",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1918
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/jack-and-the-beanstalk/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
         }
       ]
     },
@@ -493,6 +687,134 @@
       },
       "chapterCount": 3,
       "manifestPath": "/stories/the-emperors-new-clothes/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-frog-prince",
+      "title": "The Frog Prince",
+      "description": "A princess drops her golden ball, makes a promise to a helpful frog, and discovers a magical friendship.",
+      "catalogueBlurb": "A golden ball, a small frog and a promise that matters.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/the-frog-prince/illustrations/generated/the-frog-prince-04-cosy-basket.webp",
+      "coverAlt": "The princess holds a green frog gently above a cosy separate sleeping basket.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-frog-prince/illustrations/historic/pyle-crowned-frog-emblem.webp",
+          "coverAlt": "A fanciful crowned frog stands upright, a symbolic portrait of the enchanted prince."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-frog-prince/illustrations/generated/the-frog-prince-04-cosy-basket.webp",
+          "coverAlt": "The princess holds a green frog gently above a cosy separate sleeping basket."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "magic",
+        "friendship",
+        "promises",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1918
+      },
+      "chapterCount": 6,
+      "manifestPath": "/stories/the-frog-prince/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-happy-prince",
+      "title": "The Happy Prince",
+      "description": "A golden statue and a little swallow discover that kindness is worth far more than jewels.",
+      "catalogueBlurb": "A golden prince and a small swallow share all they have with a city.",
+      "author": "Oscar Wilde, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-happy-prince/illustrations/generated/the-happy-prince-01-statue.webp",
+      "coverAlt": "A golden prince with blue sapphire eyes and a red ruby stands above the town, with a swallow at his feet.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-happy-prince/illustrations/historic/crane-hood-statue.webp",
+          "coverAlt": "A prince’s statue stands above the rooftops with a bird nearby."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-happy-prince/illustrations/generated/the-happy-prince-01-statue.webp",
+          "coverAlt": "A golden prince with blue sapphire eyes and a red ruby stands above the town, with a swallow at his feet."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "friendship",
+        "kindness",
+        "generosity",
+        "fairy-tale",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1888
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-happy-prince/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {
@@ -870,6 +1192,71 @@
       ]
     },
     {
+      "id": "the-railway-children",
+      "title": "The Railway Children",
+      "description": "When Father suddenly disappears, Bobbie, Peter and Phyllis move to a cottage in the countryside. Together they discover the railway, befriend their neighbours and learn that courage can mean asking for help. A warm illustrated retelling of E. Nesbit’s family adventure, with the complete historical text available separately.",
+      "catalogueBlurb": "Three children, a country railway and the hope of finding Father.",
+      "author": "E. Nesbit, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-railway-children/illustrations/generated/the-railway-children-26-family-reunion.webp",
+      "coverAlt": "Father and Mother embrace outside the sunny cottage of Three Chimneys while Bobbie, Peter and Phyllis gather around in joy.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-railway-children/illustrations/historic/brock-title.webp",
+          "coverAlt": "Original illustrated title page with the three railway children waving from a fence and a printed C.E. Brock credit."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-railway-children/illustrations/generated/the-railway-children-26-family-reunion.webp",
+          "coverAlt": "Father and Mother embrace outside the sunny cottage of Three Chimneys while Bobbie, Peter and Phyllis gather around in joy."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "family",
+        "railways",
+        "courage",
+        "friendship",
+        "kindness",
+        "countryside"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Family"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1905
+      },
+      "chapterCount": 13,
+      "manifestPath": "/stories/the-railway-children/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-rainbow-meadow-mystery",
       "title": "The Rainbow Meadow Mystery",
       "description": "A young unicorn hears three puzzling notes in Rainbow Meadow. With Quill and Breeze, Rowan follows the wind, watches the pond and discovers that the loveliest mysteries sometimes have ordinary answers.",
@@ -981,6 +1368,70 @@
       },
       "chapterCount": 11,
       "manifestPath": "/stories/the-secret-garden/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-selfish-giant",
+      "title": "The Selfish Giant",
+      "description": "A lonely giant learns why a garden is most beautiful when it is shared.",
+      "catalogueBlurb": "A giant’s frozen garden blooms again when he opens his heart.",
+      "author": "Oscar Wilde, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-selfish-giant/illustrations/generated/the-selfish-giant-04-spring.webp",
+      "coverAlt": "The Giant gently lifts a little boy into a blossoming peach tree as spring returns.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-selfish-giant/illustrations/historic/crane-hood-giant.webp",
+          "coverAlt": "The Giant gently lifts a small boy into a flowering tree."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-selfish-giant/illustrations/generated/the-selfish-giant-04-spring.webp",
+          "coverAlt": "The Giant gently lifts a little boy into a blossoming peach tree as spring returns."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "kindness",
+        "sharing",
+        "gardens",
+        "fairy-tale",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1888
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-selfish-giant/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {
@@ -1190,6 +1641,71 @@
       ]
     },
     {
+      "id": "the-tale-of-mrs-tiggy-winkle",
+      "title": "The Tale of Mrs. Tiggy-Winkle",
+      "description": "Lucie loses her handkerchiefs and apron, then discovers a tiny woodland laundry and its extraordinary washerwoman.",
+      "catalogueBlurb": "Lucie follows tiny footprints to a wonderful little laundry in the hill.",
+      "author": "Beatrix Potter, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-tale-of-mrs-tiggy-winkle/illustrations/generated/the-tale-of-mrs-tiggy-winkle-04-washerwoman.webp",
+      "coverAlt": "Lucie meets prickly Mrs Tiggy-winkle in her tiny cosy stone kitchen.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-tale-of-mrs-tiggy-winkle/illustrations/full-classic/potter-frontispiece.webp",
+          "coverAlt": "Original illustration by Beatrix Potter: Mrs Tiggy-winkle in her kitchen holding a warm iron."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-tale-of-mrs-tiggy-winkle/illustrations/generated/the-tale-of-mrs-tiggy-winkle-04-washerwoman.webp",
+          "coverAlt": "Lucie meets prickly Mrs Tiggy-winkle in her tiny cosy stone kitchen."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "hedgehog",
+        "woodland",
+        "friendship",
+        "picture-book",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1905
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-tale-of-mrs-tiggy-winkle/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-tale-of-peter-rabbit",
       "title": "The Tale of Peter Rabbit",
       "description": "Peter Rabbit ignores his mother's warning, slips into Mr McGregor's garden and discovers that stealing vegetables is much easier than escaping with them.",
@@ -1250,6 +1766,135 @@
         {
           "id": "full-classic",
           "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
+      "id": "the-tale-of-squirrel-nutkin",
+      "title": "The Tale of Squirrel Nutkin",
+      "description": "Nutkin and his cousins sail to Owl Island for autumn nuts, but his cheeky riddles get him into trouble.",
+      "catalogueBlurb": "A cheeky little squirrel sails to Owl Island and learns when to listen.",
+      "author": "Beatrix Potter, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-tale-of-squirrel-nutkin/illustrations/generated/the-tale-of-squirrel-nutkin-01-shore.webp",
+      "coverAlt": "Nutkin and Twinkleberry sit under hazel branches beside the lake, with Owl Island beyond.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-tale-of-squirrel-nutkin/illustrations/full-classic/potter-frontispiece.webp",
+          "coverAlt": "Original illustration by Beatrix Potter: two squirrels collecting hazelnuts."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-tale-of-squirrel-nutkin/illustrations/generated/the-tale-of-squirrel-nutkin-01-shore.webp",
+          "coverAlt": "Nutkin and Twinkleberry sit under hazel branches beside the lake, with Owl Island beyond."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "squirrel",
+        "woodland",
+        "lake",
+        "adventure",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1903
+      },
+      "chapterCount": 4,
+      "manifestPath": "/stories/the-tale-of-squirrel-nutkin/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-three-little-pigs",
+      "title": "The Three Little Pigs",
+      "description": "Three little pigs try different ways of building houses, and a wise little pig helps them face a determined wolf.",
+      "catalogueBlurb": "Three houses, one hungry wolf and a clever plan to stay safe.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/the-three-little-pigs/illustrations/generated/the-three-little-pigs-07-chimney-plan.webp",
+      "coverAlt": "The puzzled wolf walks away from a brick cottage with its sturdy capped chimney while the pigs smile inside.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-three-little-pigs/illustrations/historic/pyle-apple-tree-half-title.webp",
+          "coverAlt": "A little pig hides in an apple tree as the wolf looks up; original tale half-title lettering."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-three-little-pigs/illustrations/generated/the-three-little-pigs-07-chimney-plan.webp",
+          "coverAlt": "The puzzled wolf walks away from a brick cottage with its sturdy capped chimney while the pigs smile inside."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "pigs",
+        "woodland",
+        "problem-solving",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1918
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/the-three-little-pigs/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
         }
       ]
     },

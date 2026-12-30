@@ -1,3 +1,4 @@
+import { carvedPanel } from './WorldScenery';
 import { brookArt, lily, refraction, tussock } from './BrookWater';
 import { brookSign, cupArch } from './BrookWaymarks';
 import { willowCrown, woodPiece, woodTree, groveArch, mushroom } from './WoodsArt';
@@ -319,9 +320,11 @@ function createWoodlandThreshold(
   y: number,
   label: string,
 ): void {
-  const arch = woodPiece(scene, 'western-gate', 16, -62, 330, 284, (p) =>
-    groveArch(p, true),
-  ).setScale(0.86);
+  const arch = woodPiece(scene, 'western-gate', 16, -62, 330, 284, (p) => {
+    groveArch(p, true);
+    carvedPanel(p, 54, 52, 222, 51);
+    for (const x of [73, 257]) p.star(x, 78, 7, '#ffcf6b');
+  }).setScale(0.86);
   const objects = [
     arch,
     scene.add
@@ -330,8 +333,6 @@ function createWoodlandThreshold(
         fontFamily: 'system-ui, sans-serif',
         fontStyle: 'bold',
         fontSize: '19px',
-        backgroundColor: '#213840',
-        padding: { x: 13, y: 6 },
       })
       .setOrigin(0.5),
   ];

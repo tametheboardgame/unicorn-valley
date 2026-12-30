@@ -17,7 +17,6 @@ import { getLegacyWorldFeedbackMigrationManager } from './game/ui/LegacyWorldFee
 import { browserHasRaceTouchCapability } from './game/ui/RaceTouchCapability';
 import { getTitlePortraitControlsManager } from './game/ui/TitlePortraitControlsManager';
 import { getR5FinalTighteningManager } from './game/visual/R5FinalTighteningManager';
-import { getExplorationGeometryPresentationManager } from './game/world/ExplorationGeometryPresentationManager';
 import { getExplorationPathPolishManager } from './game/world/ExplorationPathPolishManager';
 import { getWorldLayerAlignmentManager } from './game/world/WorldLayerAlignmentManager';
 
@@ -69,7 +68,6 @@ getLegacyWorldFeedbackMigrationManager(game);
 getClickToMoveManager(game);
 getContinueRestoreManager(game);
 getTitlePortraitControlsManager(game);
-getExplorationGeometryPresentationManager(game);
 getExplorationPathPolishManager(game);
 getWorldLayerAlignmentManager(game);
 getR5FinalTighteningManager(game);

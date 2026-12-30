@@ -1,0 +1,32 @@
+{
+  "titleId": "jack-and-the-beanstalk",
+  "cover": "pyle-half-title",
+  "source": "Mother’s Nursery Tales, E. P. Dutton & Co., New York, 1918",
+  "assets": [
+    {
+      "id": "pyle-half-title",
+      "path": "illustrations/historic/pyle-half-title.webp",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_013.jpg",
+      "sourceSha256": "fcc8adcb7d6abf82f8b3e88baa15c0bed7db143419fd7e50f8b990c943b9b77d",
+      "outputSha256": "b9498e6a89d584fbb9c0d784a7b1d0369e03f1c43de5a86ae9c0aebdde579bab",
+      "sourceDimensions": [373, 600],
+      "dimensions": [373, 600],
+      "artist": "Katharine Pyle (1863–1938)",
+      "publicationYear": 1918,
+      "alt": "Jack on the great bean-stalk, illustrated by Katharine Pyle.",
+      "classic": {
+        "chapterId": "page-03",
+        "blockId": "p024"
+      },
+      "modernChapterId": "up-to-the-sky",
+      "sourcePrintedPage": 13,
+      "caption": "Illustration by Katharine Pyle, 1918.",
+      "localDraftPath": "historic/pyle-half-title.webp",
+      "sourceScanPhysicalLeaf": 27,
+      "review": "pass",
+      "reviewEvidence": "Actual Gutenberg image and matching underlying 1918 scan leaf both visually compared. Exact scene/subject confirmed. Source rights and checksum recorded."
+    }
+  ],
+  "rightsStatus": "UK and US public domain; named artist died 1938",
+  "reviewStatus": "All source art plates/half-title/tailpiece checked visually against named 1918 scan. Scene anchors checked against actual text; no later edition or publisher artwork."
+}

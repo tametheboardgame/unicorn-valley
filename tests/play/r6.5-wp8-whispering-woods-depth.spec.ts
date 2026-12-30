@@ -27,6 +27,7 @@ import {
 interface DiagnosticObject {
   name: string;
   text: string | null;
+  visible: boolean;
 }
 
 interface DiagnosticScene {
@@ -155,13 +156,21 @@ async function interactAt(page: Page, scene: string, x: number, y: number, label
 }
 
 async function expectWorldMessage(page: Page, scene: string, words: string) {
-  await expect
-    .poll(async () =>
-      (await observeSceneObjects(page, scene)).some(
-        ({ text, visible }) => visible && text?.includes(words),
-      ),
-    )
-    .toBe(true);
+  // Observe every rendered frame. Serialising the entire forest on each
+  // remote poll can miss the brief message at the end of a walk.
+  await page.waitForFunction(
+    ({ scene, words }) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api
+        ?.snapshot()
+        .scenes.find(({ key }) => key === scene)
+        ?.objects.some(({ text, visible }) => visible && text?.includes(words));
+    },
+    { scene, words },
+    { timeout: 6000 },
+  );
 }
 
 test('Tiny Tracks leads through the hollow log to the saved Little Moss-tail discovery', async ({

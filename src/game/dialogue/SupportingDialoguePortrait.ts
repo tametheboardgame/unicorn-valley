@@ -1,4 +1,6 @@
+import { RIPPLE_IDLE_TEXTURE } from '../population/ResidentPresentation';
 import Phaser from 'phaser';
+import { RIPPLE_CHARACTER_ID } from '../../content/r5CrystalBrookStory';
 import { LUMA_CHARACTER_ID } from '../../content/r4EggArc';
 import type { SupportingResidentDefinition } from '../population/AmbientPopulationTypes';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
@@ -40,6 +42,10 @@ export function createSupportingDialoguePortrait(
     sprite = scene.add.sprite(0, 0, LUMA_SPRITE_TEXTURE_KEY);
     sprite.setName('dialogue-production-portrait-luma');
     kind = 'luma';
+  } else if (speakerId === RIPPLE_CHARACTER_ID && scene.textures.exists(RIPPLE_IDLE_TEXTURE)) {
+    sprite = scene.add.sprite(0, 0, RIPPLE_IDLE_TEXTURE);
+    sprite.setName('dialogue-production-portrait-ripple');
+    kind = 'resident';
   } else if (speakerId === HORNSMITH_SPEAKER && scene.textures.exists(HORNSMITH_TEXTURE)) {
     sprite = scene.add.sprite(0, 0, HORNSMITH_TEXTURE);
     sprite.setName('dialogue-production-portrait-hornsmith');

@@ -18,6 +18,8 @@ export { brookArt } from './BrookWater';
 import type { CrystalBrookWatercoursePoint, CrystalBrookBridgeDefinition } from './CrystalBrookMap';
 import {
   CRYSTAL_BROOK_ICE_BRIDGES,
+  CRYSTAL_BROOK_RIPPLE_OVERLOOK,
+  CRYSTAL_BROOK_SHALLOW_STREAM_HINT,
   CRYSTAL_BROOK_UPPER_POOL,
   CRYSTAL_BROOK_REFLECTION_POOL,
   CRYSTAL_BROOK_WATERFALL_PRESENTATION,
@@ -72,6 +74,12 @@ export function brookBanks(scene: Phaser.Scene) {
     door = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
   place('nursery', bed.x, bed.y - 16, 300, 164, nursery, 3.3);
   place('keystone', door.x, door.y - 189, 342, 150, grottoCrown, worldDepthForY(door.y, -0.61));
+  const ripple = CRYSTAL_BROOK_RIPPLE_OVERLOOK;
+  place('overlook', ripple.x, ripple.y, 236, 124, overlookBank, 3.16);
+  const shallows = CRYSTAL_BROOK_SHALLOW_STREAM_HINT;
+  place('shallows', shallows.x, shallows.y, 194, 152, shallowStones, 3.17).setName(
+    'region-world-guidance',
+  );
   const shell = CRYSTAL_BROOK_SHELL_SPARKLE;
   place(
     'pearls',
@@ -158,7 +166,7 @@ export function brookBanks(scene: Phaser.Scene) {
     [2380, 704],
     [2310, 910],
     [2000, 927],
-    [1825, 770],
+    [1908, 733],
     [1510, 385],
     [2180, 426],
     [1920, 354],
@@ -176,6 +184,63 @@ export function brookBanks(scene: Phaser.Scene) {
       .setFlipX(i % 3 === 0)
       .setScale(0.59 + ((i * 7) % 9) * 0.065);
   }
+}
+
+// Leave the middle of the shelf open, with wet shingle on the stream side
+// and a higher bank of flowers behind the resident.
+function overlookBank(p: Brush) {
+  p.glow(116, 63, 61, '#e8ffad84');
+  p.path('M31 46Q72 73 115 57Q151 42 195 60Q172 68 192 78Q162 76 144 89Q80 101 31 46', '#468d7344');
+  p.path('M38 45Q82 67 102 57T184 57Q142 60 166 73Q94 101 38 45', '#cce69e8c');
+  p.path('M50 56Q61 76 158 80Q99 106 50 56', '#ffe6ac91');
+  for (const [x, y, r] of [
+    [42, 43, 14],
+    [56, 60, 11],
+    [66, 74, 7],
+    [76, 81, 5],
+    [93, 87, 8],
+    [122, 92, 4],
+    [159, 80, 6],
+    [182, 69, 11],
+    [205, 66, 14],
+  ]) {
+    pebble(p, x, y, r, y % 2 === 0);
+  }
+  sedge(p, 31, 40, 0.72, true);
+  sedge(p, 191, 63, 0.74);
+  sedge(p, 210, 61, 0.51, true);
+  for (const [x, y, r] of [
+    [22, 39, 6],
+    [38, 42, 5],
+    [172, 65, 5],
+    [193, 54, 8],
+    [204, 60, 6],
+    [143, 84, 3],
+  ]) {
+    p.flower(x, y, r, y % 2 === 0 ? '#fffbd6' : '#ffa3cd');
+  }
+}
+
+// A submerged trail curving towards the shell. The water stays walkable.
+function shallowStones(p: Brush) {
+  for (const [x, y, r] of [
+    [24, 74, 8],
+    [50, 55, 13],
+    [76, 40, 9],
+    [110, 38, 15],
+    [142, 53, 12],
+    [162, 74, 7],
+  ]) {
+    p.oval(x, y + 4, r * 1.38, r * 0.75, '#11598083');
+    p.oval(x, y, r, r * 0.6, '#73cccd', '#346d8a', 1.7);
+    p.oval(x - 1, y - 2, r * 0.89, r * 0.43, '#d7fbe2');
+    p.oval(x - 2, y - 3, r * 0.46, r * 0.19, gleam);
+    p.oval(x, y + 2, r * 1.53, r * 0.79, '#86efff36', '#deffffbb', 1.6);
+    p.line('#e6ffff', 1.5, x + r * 0.32, y + 2, x + r * 1.78, y + 3);
+  }
+  p.star(61, 47, 5);
+  p.star(120, 29, 6);
+  p.star(172, 70, 4);
 }
 
 function current(p: Brush, v: number) {
@@ -221,9 +286,14 @@ export function brookCurrent(scene: Phaser.Scene, points: readonly CrystalBrookW
     const v = i % 4;
     if (x < 250 || x > 3230 || (x > 2440 && x < 2610) || (x > 1180 && x < 1550 && y < 800))
       continue;
-    place('bloom-' + v, x + dx * r, y + dy * r - 18, 196, 102, (p) => tussock(p, v), 3.14).setScale(
-      0.52 + (i % 3) * 0.08,
-    );
+    const bankX = x + dx * r,
+      bankY = y + dy * r - 18;
+    const overlook = CRYSTAL_BROOK_RIPPLE_OVERLOOK;
+    if (Math.hypot(bankX - overlook.x, bankY - overlook.y) > 105) {
+      place('bloom-' + v, bankX, bankY, 196, 102, (p) => tussock(p, v), 3.14).setScale(
+        0.52 + (i % 3) * 0.08,
+      );
+    }
     if (i % 3 === 0)
       place('lotus', x - dx * r * 0.56, y - dy * r * 0.56 - 7, 120, 76, lily, 3.15).setScale(
         0.65 + (i % 4) * 0.08,

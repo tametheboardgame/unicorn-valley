@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "14smpdelKXnsP8lomzjJ0pUfD2lzqbECc"
+  },
+  "expectedSourceName": "sh2-b02-the-frog-prince-01-golden-ball-v01.png",
+  "destination": "public/stories/the-frog-prince/illustrations/generated/the-frog-prince-01-golden-ball.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

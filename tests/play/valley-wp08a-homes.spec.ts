@@ -220,6 +220,44 @@ for (const home of homes) {
   );
 }
 
+// Wait for changes on the frame the game makes them, without sending
+// the full save or the Lookout display list over the wire on each poll.
+async function waitForWindmillStep(page: Page, step: 'ribbon' | 'bell') {
+  await page.waitForFunction(
+    ({ key, quest, flag, step }) => {
+      const save: SaveGame = JSON.parse(localStorage.getItem(key) ?? 'null');
+      return step === 'ribbon'
+        ? save?.quests.byQuestId[quest]?.status === 'active'
+        : save?.world.flags[flag] === true;
+    },
+    {
+      key: SAVE_STORAGE_KEY,
+      quest: BREEZE_WINDMILL_QUEST_ID,
+      flag: WINDMILL_LOOKOUT_OPEN_FLAG,
+      step,
+    },
+    { timeout: 6000 },
+  );
+}
+
+async function waitForLookoutGuidance(page: Page, words: string) {
+  await page.waitForFunction(
+    ({ mill, words }) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api
+        ?.snapshot()
+        .scenes.find(({ key }) => key === mill)
+        ?.objects.some(
+          (o) => o.name === 'world-feedback-guidance-text' && o.visible && o.text?.includes(words),
+        );
+    },
+    { mill, words },
+    { timeout: 6000 },
+  );
+}
+
 test('the ribbon, bell and telescope give one pennant and restore the open flight of steps', async ({
   page,
 }) => {
@@ -230,21 +268,15 @@ test('the ribbon, bell and telescope give one pennant and restore the open fligh
   await waitForNamedObject(page, meadow, 'meadow-depth:windmill-bell-physical');
   await movePlayer(page, meadow, 1080, 622);
   await tap(page, meadow, [930, 530]);
-  await expect
-    .poll(async () => (await readSave(page)).quests.byQuestId[BREEZE_WINDMILL_QUEST_ID]?.status)
-    .toBe('active');
+  await waitForWindmillStep(page, 'ribbon');
   await tap(page, meadow, [1094, 400]);
-  await expect
-    .poll(async () => (await readSave(page)).world.flags[WINDMILL_LOOKOUT_OPEN_FLAG])
-    .toBe(true);
+  await waitForWindmillStep(page, 'bell');
   await tap(page, meadow, [1190, 380]);
   await waitForNamedObject(page, mill, 'windmill-lookout:chimes');
   await tap(page, mill, [325, 269]);
   await waitForNamedObject(page, mill, 'world-feedback-reaction-text');
   await tap(page, mill, [640, 339]);
-  await expect
-    .poll(async () => (await find(page, mill, 'world-feedback-guidance-text'))?.text)
-    .toContain('Rainbow Pond');
+  await waitForLookoutGuidance(page, 'Rainbow Pond');
   await turnTablet(page);
   await tap(page, mill, [854, 254]);
   await waitForNamedObject(page, mill, 'windmill-lookout:flower-trail');
@@ -256,14 +288,11 @@ test('the ribbon, bell and telescope give one pennant and restore the open fligh
   await tap(page, meadow, [1190, 380]);
   await waitForNamedObject(page, mill, 'windmill-lookout:flower-trail');
   await tap(page, mill, [925, 335]);
-  await expect
-    .poll(async () => (await find(page, mill, 'world-feedback-guidance-text'))?.text)
-    .toContain('Sky Pennant');
+  await waitForLookoutGuidance(page, 'Sky Pennant');
   await resume(page, meadow);
-  expect(await pennants()).toBe(1);
-  expect((await readSave(page)).world.flags[WINDMILL_LOOKOUT_OPEN_FLAG]).toBe(true);
-  expect((await readSave(page)).quests.byQuestId[BREEZE_WINDMILL_QUEST_ID].status).toBe(
-    'completed',
-  );
+  const restored = await readSave(page);
+  expect(restored.inventory.itemQuantities[WINDMILL_SKY_PENNANT_ITEM_ID]).toBe(1);
+  expect(restored.world.flags[WINDMILL_LOOKOUT_OPEN_FLAG]).toBe(true);
+  expect(restored.quests.byQuestId[BREEZE_WINDMILL_QUEST_ID].status).toBe('completed');
   expect(errors).toEqual([]);
 });

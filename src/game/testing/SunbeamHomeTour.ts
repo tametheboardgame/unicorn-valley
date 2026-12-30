@@ -47,6 +47,7 @@ export function showWorldTour(
   panel.addEventListener('cancel', () => remove());
   const stops: readonly [string, number, number, string][] = brook
     ? [
+        ['Ripple', 1450, 912, '#216879'],
         ['Meadow gorge', 396, 1090, '#21685c'],
         ['River crystals', 1290, 1340, '#216879'],
         ['Upper spring', 1570, 745, '#505491'],

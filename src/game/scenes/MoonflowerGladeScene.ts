@@ -1,3 +1,4 @@
+import { createBranchSign } from '../world/BranchWaymarks';
 import Phaser from 'phaser';
 import { seedPlants } from '../world/MoonflowerCycle';
 import { moonflowerArt, preloadMoonflowers } from '../world/MoonflowerArt';
@@ -224,6 +225,7 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     renderHomeMeadow(this);
     this.createHollowTree();
     this.createMoonflowerField();
+    createBranchSign(this, 'moonflower-field');
     this.createBoundaryFoliage();
     this.createFireflies();
     this.createForegroundLayeringTest();

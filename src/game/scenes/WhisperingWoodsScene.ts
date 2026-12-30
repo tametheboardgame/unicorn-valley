@@ -1,3 +1,4 @@
+import { createBranchSign } from '../world/BranchWaymarks';
 import {
   revealUnderstory,
   woodFloor,
@@ -181,6 +182,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
     this.createMooncaps();
     woodPiece(this, 'arch', 1980, 1023, 360, 280, fernArch, worldDepthForY(1080, 0.15));
     this.createNavigationLights();
+    createBranchSign(this, 'lantern-clearing');
     if (!isReducedMotionEnabled()) this.createAmbientMotes();
   }
 
@@ -296,6 +298,36 @@ export class WhisperingWoodsScene extends Phaser.Scene {
   }
 
   private createNavigationLights(): void {
+    // Bridge the long gap between the first two lights on the Brook path.
+    woodPiece(
+      this,
+      'guides',
+      744,
+      1018,
+      300,
+      92,
+      (p) => {
+        for (const [x, y, size] of [
+          [40, 58, 0.58],
+          [102, 37, 0.74],
+          [175, 51, 0.9],
+          [257, 36, 1],
+        ]) {
+          p.c.save();
+          p.c.translate(x, y);
+          p.c.scale(size, size);
+          p.glow(0, 1, 35, '#c3ff61cc');
+          p.oval(-6, -8, 10, 4, '#fffee4', '#31575b', 1.5, 0.52);
+          p.oval(2, -9, 8, 4, '#ccffe9', '#31575b', 1.5, -1.04);
+          p.oval(0, 1, 9, 6, '#e6ff7b', '#366052', 1.7, -0.32);
+          p.oval(7, -2, 4, 4, '#275351');
+          p.star(-2, 1, 6, '#fffdea');
+          p.star(-23, 7, 4, '#f5ffae');
+          p.c.restore();
+        }
+      },
+      3.8,
+    ).setName('region-world-guidance');
     for (const [x, y] of [
       [520, 1065],
       [980, 1000],
@@ -415,29 +447,6 @@ export class WhisperingWoodsScene extends Phaser.Scene {
   }
 
   private createHud(): void {
-    this.add
-      .text(GAME_WIDTH / 2, 24, 'Whispering Woods', {
-        color: '#e9f5df',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '27px',
-        fontStyle: 'bold',
-        backgroundColor: '#24483fe8',
-        padding: { x: 18, y: 9 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(115);
-    this.add
-      .text(GAME_WIDTH / 2, 72, 'The little green lights always follow a safe path.', {
-        color: '#dcefd5',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '16px',
-        backgroundColor: '#24483fd9',
-        padding: { x: 12, y: 6 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(115);
     this.feedbackText = this.add
       .text(GAME_WIDTH / 2, 118, '', {
         color: '#38594e',

@@ -1,0 +1,41 @@
+[
+  {
+    "book": "the-three-little-pigs",
+    "path": "illustrations/historic/pyle-apple-tree-half-title.webp",
+    "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_215.jpg",
+    "artist": "Katharine Pyle",
+    "publication": 1918,
+    "sourceSha256": "4158ec69c55293a1ba8f1c503984b2816fab149e14eac72dd092c0361ce88a1b",
+    "webpSha256": "226e51ff17144f8010318c4b6002f52eee9a0c3ec3bf3d1e1b8d0aff97854781",
+    "width": 406,
+    "height": 600,
+    "alt": "A little pig hides in an apple tree as the wolf looks up; original tale half-title lettering.",
+    "classicChapterId": "page-05",
+    "classicBlockId": "source-051",
+    "modernChapterId": "turnips-and-apples",
+    "modernBlockId": "turnips-and-apples",
+    "coverCandidate": true,
+    "placement": "full-width",
+    "caption": "Illustration by Katharine Pyle, 1918."
+  },
+  {
+    "book": "the-three-little-pigs",
+    "path": "illustrations/historic/pyle-wolf-in-pot.webp",
+    "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_227.jpg",
+    "artist": "Katharine Pyle",
+    "publication": 1918,
+    "sourceSha256": "abbc77b2d0e985dda1c13576dfe33dd0bec826abfe90b913d2f6f7217c27e097",
+    "webpSha256": "9fede4bc953698558c980d11ba34e512da7b01dc3db7a6825325c1a104a6071c",
+    "width": 375,
+    "height": 288,
+    "alt": "A wolf splashes in a pot with its lid beside it; the historical tale’s darker ending.",
+    "classicChapterId": "page-08",
+    "classicBlockId": "source-076",
+    "modernChapterId": null,
+    "modernBlockId": null,
+    "coverCandidate": false,
+    "placement": "full-width",
+    "caption": "Illustration by Katharine Pyle, 1918.",
+    "reviewNote": "Classic-only wolf in pot; must map exactly to the paragraph that describes wolf falling into the pot. Never attach to modern harmless ending."
+  }
+]

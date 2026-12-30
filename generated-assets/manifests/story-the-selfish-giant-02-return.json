@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1jdiIeakCU9yHzWm6m5r12fpg9zvw-nEa"
+  },
+  "expectedSourceName": "sh2-b02-selfish-giant-02-return-v01.png",
+  "destination": "public/stories/the-selfish-giant/illustrations/generated/the-selfish-giant-02-return.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

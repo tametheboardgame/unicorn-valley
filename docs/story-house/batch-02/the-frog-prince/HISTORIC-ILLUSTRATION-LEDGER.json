@@ -1,0 +1,42 @@
+[
+  {
+    "book": "the-frog-prince",
+    "path": "illustrations/historic/pyle-princess-and-frog.webp",
+    "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_165.jpg",
+    "artist": "Katharine Pyle",
+    "publication": 1918,
+    "sourceSha256": "978ab3648b5822c56509981de03de32e3fcea5bbfe1173061b984c7fd553164a",
+    "webpSha256": "faad9a226a49b528e00cfdb72c8573e09c36db5e8df3cba53ae25eec8fdf62ba",
+    "width": 466,
+    "height": 266,
+    "alt": "A princess holds the frog in one hand.",
+    "classicChapterId": "page-03",
+    "classicBlockId": "source-032",
+    "modernChapterId": null,
+    "modernBlockId": null,
+    "coverCandidate": false,
+    "placement": "full-width",
+    "caption": "Illustration by Katharine Pyle, 1918.",
+    "reviewNote": "Actual drawing matches forceful historical holding scene; princess looks distressed, therefore excluded from gentle modern basket scene."
+  },
+  {
+    "book": "the-frog-prince",
+    "path": "illustrations/historic/pyle-crowned-frog-emblem.webp",
+    "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_167.jpg",
+    "artist": "Katharine Pyle",
+    "publication": 1918,
+    "sourceSha256": "78b17d2626c7a711db8ca8cb3b97cbf82f9154be47ac0f33bd53bce49a64b729",
+    "webpSha256": "a633959a19f189fab7f0e7f9969f70ba17655c5b5427bffaa9ebb902125429bb",
+    "width": 265,
+    "height": 300,
+    "alt": "A fanciful crowned frog stands upright, a symbolic portrait of the enchanted prince.",
+    "classicChapterId": "page-01",
+    "classicBlockId": "source-010",
+    "modernChapterId": null,
+    "modernBlockId": null,
+    "coverCandidate": true,
+    "placement": "full-width",
+    "caption": "Illustration by Katharine Pyle, 1918.",
+    "reviewNote": "Crowned upright frog is symbolic original vignette; usable as separately credited Classic cover and original tale only, not modern natural frog's appearance."
+  }
+]

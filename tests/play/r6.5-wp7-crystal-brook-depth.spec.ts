@@ -9,7 +9,10 @@ import {
   ECHO_CRYSTAL_SONG_QUEST_ID,
 } from '../../src/content/r6CrystalBrookDepthContent';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../src/content/r6GladeHomeContent';
-import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
+import {
+  CRYSTAL_BROOK_GROTTO_THRESHOLD,
+  CRYSTAL_BROOK_RIPPLE_OVERLOOK,
+} from '../../src/game/world/CrystalBrookMap';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -374,6 +377,62 @@ async function waitForBrookMessage(page: Page, ...phrases: string[]) {
 
 test.describe('Crystal Brook art and touch', () => {
   test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('Ripple stands clear of the bank, with a tappable name and a matching portrait', async ({
+    page,
+  }) => {
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    const { x, y } = CRYSTAL_BROOK_RIPPLE_OVERLOOK;
+    await startScene(page, brook);
+    const { objects } = await waitForReadySceneSnapshot(
+      page,
+      brook,
+      'interaction-direct-zone:interaction:crystal-brook-ripple',
+    );
+    const sprite = objects.find((o) => o.name === 'crystal-brook:ripple:unicorn');
+    const label = objects.find(
+      (o) => o.name === 'unicorn-name-tag-label' && o.text === 'Ripple' && o.visible,
+    );
+    const contact = objects.find(
+      (o) =>
+        o.name === 'resident-hoof-shadow' &&
+        o.visible &&
+        Math.abs((o.boundsX ?? 0) + (o.boundsWidth ?? 0) / 2 - x) < 1,
+    );
+    expect(label).toBeDefined();
+    expect(sprite?.visible).toBe(true);
+    expect(contact).toBeDefined();
+    // Use rendered bounds. The name and body are children of different containers.
+    expect(Number(label?.boundsY) + Number(label?.boundsHeight)).toBeLessThan(
+      Number(sprite?.boundsY),
+    );
+    expect(Math.abs(Number(contact?.boundsY) + Number(contact?.boundsHeight) / 2 - y)).toBeLessThan(
+      8,
+    );
+    expect(objects.some((o) => o.text?.includes('The pale stream is shallow'))).toBe(false);
+    expect(objects.find((o) => o.name === 'region-world-guidance')?.textureKey).toBe(
+      'brook-art:bank:shallows',
+    );
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', x - 270, y + 82);
+    await tapWorldPoint(
+      page,
+      brook,
+      { x, y: Number(label?.boundsY) + Number(label?.boundsHeight) / 2 },
+      true,
+    );
+    const talk = await waitForReadySceneSnapshot(
+      page,
+      brook,
+      'dialogue-production-portrait-ripple',
+    );
+    expect(talk.objects.some((o) => o.visible && o.text?.includes('I am Ripple'))).toBe(true);
+    expect(
+      talk.objects.some((o) => o.visible && o.name === 'dialogue-production-portrait-fallback'),
+    ).toBe(false);
+    const player = talk.objects.find((o) => o.name === 'world-player-unicorn');
+    expect(Number(player?.x)).toBeLessThan(x - 90);
+    expect(Math.hypot(Number(player?.x) - x, Number(player?.y) - y)).toBeLessThanOrEqual(150);
+  });
   test('the Woods plinth stops a held direction and a tap routes around it', async ({ page }) => {
     await waitForDiagnostics(page);
     const brook = 'CrystalBrookScene';

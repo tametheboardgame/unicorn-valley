@@ -1,4 +1,4 @@
-import { brookSign } from '../world/BrookWaymarks';
+import { brookSign, grottoWaymark } from '../world/BrookWaymarks';
 import { brookBanks, brookCurrent, iceBridge, pathShoulder } from '../world/CrystalBrookArt';
 import { wiggle } from '../../content/valleyCritters';
 import { preloadCritter, visitCritter } from '../world/ValleyCritter';
@@ -457,6 +457,7 @@ export class CrystalBrookScene extends Phaser.Scene {
     const map = CRYSTAL_BROOK_MAP;
     this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x5cab89).setDepth(0);
     brookBanks(this);
+    grottoWaymark(this);
 
     const pathEdges = this.add.graphics().setName('crystal-brook:main-path').setDepth(2.84);
     const pathSurfaces = this.add.graphics().setName('crystal-brook:path-surfaces').setDepth(2.86);
@@ -877,36 +878,6 @@ export class CrystalBrookScene extends Phaser.Scene {
   }
 
   private createHud(): void {
-    this.add
-      .text(GAME_WIDTH / 2, 24, 'Crystal Brook', {
-        color: '#47606b',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '27px',
-        fontStyle: 'bold',
-        backgroundColor: '#effff3f2',
-        padding: { x: 18, y: 9 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(115);
-
-    this.add
-      .text(
-        GAME_WIDTH / 2,
-        72,
-        'Follow the water, hop between stones, and look for little treasures.',
-        {
-          color: '#587077',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '16px',
-          backgroundColor: '#f5fff2df',
-          padding: { x: 12, y: 6 },
-        },
-      )
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(114);
-
     this.feedbackText = this.add
       .text(GAME_WIDTH / 2, 120, '', {
         color: '#4c5b69',

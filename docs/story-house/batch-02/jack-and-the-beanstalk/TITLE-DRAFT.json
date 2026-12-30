@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "jack-and-the-beanstalk",
+  "title": "Jack and the Beanstalk",
+  "author": "Katharine Pyle",
+  "modernByline": "Traditional tale, retold by Quill",
+  "description": "Jack buys magic beans, climbs into a strange sky country and discovers a giant’s stolen treasure.",
+  "catalogueBlurb": "Five colours of magic beans lead Jack to a castle high above the clouds.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "adventure", "magic", "illustrated"],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "paged-picture-book",
+    "chapters": [
+      {
+        "id": "the-magic-beans",
+        "title": "The Magic Beans",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "up-to-the-sky",
+        "title": "Up to the Sky",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-giants-castle",
+        "title": "The Giant’s Castle",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-little-red-hen",
+        "title": "The Little Red Hen",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-singing-harp",
+        "title": "The Singing Harp",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "down-the-beanstalk",
+        "title": "Down the Beanstalk",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "enough-to-share",
+        "title": "Enough to Share",
+        "path": "chapters/07.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-beans",
+      "chapterId": "the-magic-beans",
+      "blockId": "the-trade",
+      "classicChapterId": "page-02",
+      "classicBlockId": "p011",
+      "alt": "Jack trades Blackey to an old man offering colourful magic beans.",
+      "preferredCover": false
+    },
+    {
+      "scene": "02-beanstalk",
+      "chapterId": "up-to-the-sky",
+      "blockId": "the-vine",
+      "classicChapterId": "page-03",
+      "classicBlockId": "p024",
+      "alt": "Jack climbs a thick beanstalk high above the cottage and garden.",
+      "preferredCover": true
+    },
+    {
+      "scene": "03-castle",
+      "chapterId": "the-giants-castle",
+      "blockId": "the-copper-pot",
+      "classicChapterId": "page-06",
+      "classicBlockId": "p044",
+      "alt": "Jack peeps from a copper pot while the giant counts bags of coins.",
+      "preferredCover": false
+    },
+    {
+      "scene": "04-hen",
+      "chapterId": "the-little-red-hen",
+      "blockId": "the-golden-egg",
+      "classicChapterId": "page-11",
+      "classicBlockId": "p076",
+      "alt": "Jack sees a small red hen resting on a nest beside golden eggs.",
+      "preferredCover": false
+    },
+    {
+      "scene": "05-harp",
+      "chapterId": "the-singing-harp",
+      "blockId": "the-harp",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A golden harp glows on the giant’s dining table while the giant and his wife sleep.",
+      "preferredCover": false
+    },
+    {
+      "scene": "06-escape",
+      "chapterId": "down-the-beanstalk",
+      "blockId": "the-escape",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Jack reaches the cottage garden carrying a golden harp as the giant clings to the vine high overhead.",
+      "preferredCover": false
+    },
+    {
+      "scene": "07-home",
+      "chapterId": "enough-to-share",
+      "blockId": "the-home",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Jack and his mother share a simple garden supper with their little red hen nearby.",
+      "preferredCover": false
+    }
+  ],
+  "note": "Modern original retelling and full attributed historical text; actual art review and WIF materialisation separately required."
+}

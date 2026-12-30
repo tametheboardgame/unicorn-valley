@@ -51,3 +51,28 @@ export function seeds(seed: number) {
     return (n >>> 0) / 4294967296;
   };
 }
+
+// Native lettering sits over this carved rim. The caller paints the mount
+// into the same surface so signs never need a stack of border sprites.
+export function carvedPanel(
+  p: InteriorBrush,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  fill = '#17494b',
+) {
+  p.box(x, y + 5, width, height, 19, '#713c35', '#452e3e', 4);
+  p.box(
+    x,
+    y,
+    width,
+    height,
+    19,
+    p.gradient(y, y + height, '#ffdc87', '#a55031', '#efab4f'),
+    '#452e3e',
+    3.5,
+  );
+  p.box(x + 6, y + 6, width - 12, height - 12, 14, fill, '#ffd082', 2);
+  p.line('#fff4cd', 2, x + 38, y + 4, x + width * 0.52, y + 4);
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-tale-of-squirrel-nutkin",
+  "title": "The Tale of Squirrel Nutkin",
+  "author": "Beatrix Potter",
+  "modernByline": "Beatrix Potter, retold by Quill",
+  "description": "Nutkin and his cousins sail to Owl Island for autumn nuts, but his cheeky riddles get him into trouble.",
+  "catalogueBlurb": "A cheeky little squirrel sails to Owl Island and learns when to listen.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": ["classic-retelling", "squirrel", "woodland", "lake", "adventure", "illustrated"],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "owl-island",
+        "title": "Owl Island",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "more-riddles",
+        "title": "More Riddles",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "honey-and-ninepins",
+        "title": "Honey and Ninepins",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "a-tail-of-his-own",
+        "title": "A Tale About a Tail",
+        "path": "chapters/04.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-shore",
+      "chapterId": "owl-island",
+      "blockId": "the-lakeside-wood",
+      "classicChapterId": "page-01",
+      "classicBlockId": "p01-b01",
+      "alt": "Nutkin and Twinkleberry sit under hazel branches beside the lake, with Owl Island beyond.",
+      "preferredCover": true
+    },
+    {
+      "scene": "03-riddle",
+      "chapterId": "owl-island",
+      "blockId": "a-rude-riddle",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Nutkin hops cheekily while Twinkleberry politely greets Old Brown on his hollow oak doorstep.",
+      "classicNote": "Do not reuse in Full Classic: adaptation scene combines or alters original event."
+    },
+    {
+      "scene": "02-rafts-home",
+      "chapterId": "owl-island",
+      "blockId": "home-with-nuts",
+      "classicChapterId": "page-03",
+      "classicBlockId": "p03-b01",
+      "alt": "The red squirrels paddle home on little twig rafts with sacks full of nuts."
+    },
+    {
+      "scene": "04-marbles",
+      "chapterId": "more-riddles",
+      "blockId": "oak-apple-marbles",
+      "classicChapterId": "page-04",
+      "classicBlockId": "p04-b04",
+      "alt": "Nutkin plays marbles with oak-apples on a beech stump while his cousins gather nuts."
+    },
+    {
+      "scene": "05-honey",
+      "chapterId": "honey-and-ninepins",
+      "blockId": "the-honey-gift",
+      "classicChapterId": "page-06",
+      "classicBlockId": "p06-b05",
+      "alt": "Old Brown enjoys some honey while Nutkin buzzes and dances beside the oak."
+    },
+    {
+      "scene": "06-ninepins",
+      "chapterId": "honey-and-ninepins",
+      "blockId": "pinecone-ninepins",
+      "classicChapterId": "page-06",
+      "classicBlockId": "p06-b07",
+      "alt": "Nutkin rolls a crabapple towards green fir-cones on a flat rock."
+    },
+    {
+      "scene": "07-jump",
+      "chapterId": "a-tail-of-his-own",
+      "blockId": "one-riddle-too-many",
+      "classicChapterId": "page-08",
+      "classicBlockId": "p08-b03",
+      "alt": "Nutkin makes one last daring leap towards Old Brown as the other squirrels look alarmed."
+    },
+    {
+      "scene": "08-short-tail",
+      "chapterId": "a-tail-of-his-own",
+      "blockId": "nutkin-and-his-short-tail",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "Nutkin, with a shorter tail, reunites with a relieved Twinkleberry by the lake.",
+      "classicNote": "Do not reuse in Full Classic: adaptation scene combines or alters original event."
+    }
+  ]
+}

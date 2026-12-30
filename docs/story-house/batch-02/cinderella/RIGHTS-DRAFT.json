@@ -1,0 +1,46 @@
+{
+  "titleId": "cinderella",
+  "rightsVerified": true,
+  "sourceRecord": "SOURCE-RECORD.md",
+  "includeClassic": true,
+  "classicByline": "Katharine Pyle",
+  "modernRights": {
+    "text": {
+      "status": "original",
+      "source": "New Story House retelling based on Katharine Pyle’s 1918 Mother’s Nursery Tales",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Retains Pyle’s three balls, the white satin gown, six grey horses from mice, rat driver, two lizard footmen, the shoe lost at the third ball, and the matching slipper. Recasts the prince’s choice as friendship and a later marriage; Ella’s value is independent of beauty or obedience. No branded animated-film details."
+    },
+    "illustrations": {
+      "status": "original",
+      "source": "New original Story House generated illustrations",
+      "notes": "Actual selected artwork must pass art-ledger review and exact WIF output verification before publication."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House Edition"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Retains Pyle’s three balls, the white satin gown, six grey horses from mice, rat driver, two lizard footmen, the shoe lost at the third ball, and the matching slipper. Recasts the prince’s choice as friendship and a later marriage; Ella’s value is independent of beauty or obedience. No branded animated-film details."
+  },
+  "classicRights": {
+    "text": {
+      "status": "public-domain",
+      "source": "Katharine Pyle, Mother’s Nursery Tales (1918), CINDERELLA, complete named Gutenberg transcription",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+      "notes": "Named historical transcription; all narrative paragraphs and verse lines preserved, without Gutenberg front/back matter or illustration captions. UK and US public domain; not a claim of exact first-print typography."
+    },
+    "illustrations": {
+      "status": "public-domain",
+      "source": "Historic original Katharine Pyle illustrations, 1918",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+      "notes": "Independently verified source plates with original artist attribution. Modern artwork is separate, selectable where compatible."
+    },
+    "edition": {
+      "status": "original",
+      "source": "Everhorn Story House complete attributed Gutenberg text arrangement"
+    },
+    "originalPublicationYear": 1918,
+    "curatorNotes": "Original historical language and events are retained. Modern retelling is the child-friendly default."
+  }
+}

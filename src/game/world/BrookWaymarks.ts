@@ -1,5 +1,7 @@
 import type Phaser from 'phaser';
 import type { InteriorBrush } from './InteriorPainting';
+import { worldDepthForY } from './WorldDepth';
+import { CRYSTAL_BROOK_GROTTO_CUE } from './CrystalBrookMap';
 import { scenery } from './WorldScenery';
 
 const ink = '#273650',
@@ -56,6 +58,41 @@ export function brookSign(scene: Phaser.Scene, text: string) {
     .setOrigin(0.5);
   if (label.width > 218) label.setScale(218 / label.width);
   return [sign, label];
+}
+
+// Echo pauses just south of this plinth. Raise the lettering above her
+// nameplate, keeping the stone foot aligned with the existing collider.
+export function grottoWaymark(scene: Phaser.Scene) {
+  const { x, y } = CRYSTAL_BROOK_GROTTO_CUE;
+  const base = scenery(scene, 'brook-art:sign')(
+    'grotto-foot',
+    0,
+    -12,
+    284,
+    112,
+    (p) => {
+      p.oval(142, 94, 137, 15, '#193a5355');
+      const stone = p.gradient(16, 91, '#213753', '#6092a3', '#365673');
+      for (const cx of [46, 238]) {
+        p.box(cx - 15, 13, 30, 76, 6, stone, ink, 4);
+        p.line('#86c0c9', 3, cx - 9, 34, cx - 9, 73);
+        p.box(cx - 21, 72, 42, 12, 5, gold, ink, 3);
+        gem(p, cx, 53);
+      }
+      p.path('M23 82H262L273 95H11Z', stone, ink, 4);
+      p.line('#b0e3dc', 3, 28, 85, 128, 85);
+      p.foliage(23, 92, 18, '#ffeece');
+      p.foliage(261, 92, 18, '#dfc8ff');
+    },
+    0,
+  ).setName('exploration-geometry-presentation-anchor');
+  const [slab, label] = brookSign(scene, 'Prism Grotto ↘');
+  slab.y -= 69;
+  label.y -= 69;
+  scene.add
+    .container(x, y, [base, slab, label])
+    .setName('region-branch-cue:prism-grotto')
+    .setDepth(worldDepthForY(y, 0.45));
 }
 
 export function cupArch(scene: Phaser.Scene) {

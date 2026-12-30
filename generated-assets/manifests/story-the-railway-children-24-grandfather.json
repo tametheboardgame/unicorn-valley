@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1AUrNr55tuxy_BOCdEvOyzYAVBB5J5mEc"
+  },
+  "expectedSourceName": "sh2-b02-railway-24-grandfather-v01.png",
+  "destination": "public/stories/the-railway-children/illustrations/generated/the-railway-children-24-grandfather.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

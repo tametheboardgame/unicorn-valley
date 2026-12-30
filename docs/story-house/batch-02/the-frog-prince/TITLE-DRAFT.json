@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "status": "manuscript_ready",
+  "titleId": "the-frog-prince",
+  "title": "The Frog Prince",
+  "author": "Katharine Pyle",
+  "modernByline": "Traditional tale, retold by Quill",
+  "description": "A princess drops her golden ball, makes a promise to a helpful frog, and discovers a magical friendship.",
+  "catalogueBlurb": "A golden ball, a small frog and a promise that matters.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": ["classic-retelling", "magic", "friendship", "promises", "illustrated"],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "paged-picture-book",
+    "chapters": [
+      {
+        "id": "golden-ball",
+        "title": "The Golden Ball",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "frog-knocks",
+        "title": "A Knock at Supper",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "golden-plate",
+        "title": "A Place at the Table",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "cosy-basket",
+        "title": "Somewhere Warm",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "spell-breaks",
+        "title": "A New Playmate",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "three-bands",
+        "title": "Three Bands of Joy",
+        "path": "chapters/06.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-golden-ball",
+      "chapterId": "golden-ball",
+      "blockId": "golden-ball",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A princess looks at her golden ball in the fountain while a small green frog listens."
+    },
+    {
+      "scene": "02-frog-knocks",
+      "chapterId": "frog-knocks",
+      "blockId": "frog-knocks",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The small green frog waits at the palace kitchen door as the princess opens it."
+    },
+    {
+      "scene": "03-golden-plate",
+      "chapterId": "golden-plate",
+      "blockId": "golden-plate",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The princess offers the frog a small golden dish beside her own golden plate."
+    },
+    {
+      "scene": "04-cosy-basket",
+      "chapterId": "cosy-basket",
+      "blockId": "cosy-basket",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "The princess holds a green frog gently above a cosy separate sleeping basket.",
+      "preferredCover": true
+    },
+    {
+      "scene": "05-spell-breaks",
+      "chapterId": "spell-breaks",
+      "blockId": "spell-breaks",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A young prince in green with a golden crown and emerald necklace appears beside the empty basket, smiling at the princess."
+    },
+    {
+      "scene": "06-three-bands",
+      "chapterId": "three-bands",
+      "blockId": "three-bands",
+      "classicChapterId": null,
+      "classicBlockId": null,
+      "alt": "A golden coach with eight white horses returns the friends to the prince’s home; the faithful servant smiles happily."
+    }
+  ],
+  "note": "All actual staged source and WIF output assets independently verified. Hidden final book manifest assembled; Modern paged picture-book and Classic paged-prose final reading modes, stable IDs, separate cover/illustration sets with historic artwork mapped only where applicable. Grouped gameplay replay and approval pending."
+}

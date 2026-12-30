@@ -305,7 +305,7 @@ export class CrystalBrookDepthWorldManager {
       case 'shallow-ripple':
         state.scene.cameras.main.flash(70, 196, 241, 246, false);
         getWorldFeedbackPresenter(state.scene).showReaction(
-          'Splish! The shallow water runs around your hooves and sends bright rings downstream. 💧',
+          'Splish! Follow the pale stones through the shallows to find little treasures.',
           definition.position,
         );
         return;

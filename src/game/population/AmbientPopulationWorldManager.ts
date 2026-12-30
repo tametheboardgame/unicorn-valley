@@ -1,3 +1,4 @@
+import { residentLayers, residentTouchArea } from './ResidentPresentation';
 import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { PICNIC_READY_FLAG } from '../../content/r4PicnicEvent';
@@ -14,7 +15,6 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { MeadowWindmillStoryService } from '../story/MeadowWindmillStoryService';
 import { CrystalGrottoStoryService } from '../story/CrystalGrottoStoryService';
 import { isMarigoldPicnicReady } from '../story/MarigoldPicnicStory';
-import { createResidentNameTag } from '../ui/CharacterNameTag';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
@@ -308,10 +308,7 @@ export class AmbientPopulationWorldManager {
     const displaySize = resolveSupportingResidentDisplaySize(presentationScale);
     sprite.setDisplaySize(displaySize.width, displaySize.height);
     const container = state.scene.add
-      .container(start.x, start.y, [
-        sprite,
-        createResidentNameTag(state.scene, resident.name, -displaySize.height / 2 - 3),
-      ])
+      .container(start.x, start.y, residentLayers(sprite, resident.name))
       .setName(`supporting-resident:${resident.id}`)
       .setDepth(worldDepthForY(start.y + 52 * presentationScale, 0.36));
 
@@ -695,6 +692,7 @@ export class AmbientPopulationWorldManager {
         actionKind: 'talk',
         position: () => ({ x: runtime.container.x, y: runtime.container.y }),
         interactionRadius: this.residentInteractionRadius(runtime),
+        directArea: residentTouchArea(runtime.sprite),
         priority: 30,
         visible: () => runtime.container.active,
         enabled: () => !runtime.engaged && state.activeResidentId === null,

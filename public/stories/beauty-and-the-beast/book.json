@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 2,
+  "id": "beauty-and-the-beast",
+  "title": "Beauty and the Beast",
+  "description": "Beauty visits an enchanted castle, befriends its unusual owner and learns that kindness matters more than appearances.",
+  "catalogueBlurb": "A rose, a magical castle, and a friendship that changes everything.",
+  "cover": {
+    "path": "illustrations/generated/beauty-and-the-beast-04-garden-friend.webp",
+    "alt": "Beauty talks with the shaggy Beast beside a garden bench."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/pyle-garden-plate.webp",
+        "alt": "Beauty sits on a stone bench as the large Beast leans towards her in the garden."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Historical 1918 illustrations by Katharine Pyle",
+        "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+        "notes": "Pyle (d. 1938), UK and US public domain. Illustrations from the named Gutenberg illustrated copy; colour plate appears in its listed illustration table and may be absent from the separate LoC scan. Original tailpiece scan-confirmed."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/beauty-and-the-beast-04-garden-friend.webp",
+        "alt": "Beauty talks with the shaggy Beast beside a garden bench."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "All selected original illustrations independently visually reviewed; exact source checksum, staging identity, expected deterministic WebP output and scene placement recorded. Separate historic art has its own provenance; not copied from protected modern adaptation."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "magic", "kindness", "castle", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Katharine Pyle, Mother’s Nursery Tales (1918)",
+          "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+          "notes": "Pyle’s demand for a daughter as a bride is changed to an invitation and reconciliation. Beauty leaves and returns freely. Her sisters hide a calendar rather than drugging her; the spell, not Beauty’s absence, causes the Beast’s weakness. The ending preserves a freely chosen relationship, transformation, castle awakening and sisters’ remorse, without rewarding coercion. Pyle’s literal statue punishment is confined to Classic."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "All selected original illustrations independently visually reviewed; exact source checksum, staging identity, expected deterministic WebP output and scene placement recorded. Separate historic art has its own provenance; not copied from protected modern adaptation."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Pyle’s demand for a daughter as a bride is changed to an invitation and reconciliation. Beauty leaves and returns freely. Her sisters hide a calendar rather than drugging her; the spell, not Beauty’s absence, causes the Beast’s weakness. The ending preserves a freely chosen relationship, transformation, castle awakening and sisters’ remorse, without rewarding coercion. Pyle’s literal statue punishment is confined to Classic."
+      },
+      "chapters": [
+        {
+          "id": "one-rose",
+          "title": "One Rose",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "enchanted-castle",
+          "title": "The Enchanted Castle",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "priceless-rose",
+          "title": "The Priceless Rose",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "garden-friend",
+          "title": "A Friend in the Garden",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "mirror-and-ring",
+          "title": "The Mirror and the Ring",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "back-to-the-garden",
+          "title": "Back to the Garden",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "spell-unbroken",
+          "title": "The Castle Awakens",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "All selected original illustrations independently visually reviewed; exact source checksum, staging identity, expected deterministic WebP output and scene placement recorded. Separate historic art has its own provenance; not copied from protected modern adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "one-rose",
+              "illustrations": [
+                {
+                  "id": "generated-01-one-rose",
+                  "blockId": "one-rose",
+                  "path": "illustrations/generated/beauty-and-the-beast-01-one-rose.webp",
+                  "alt": "A merchant asks his daughters what gifts they would like.",
+                  "placement": "full-width",
+                  "width": 1448,
+                  "height": 1086,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "enchanted-castle",
+              "illustrations": [
+                {
+                  "id": "generated-02-enchanted-castle",
+                  "blockId": "enchanted-castle",
+                  "path": "illustrations/generated/beauty-and-the-beast-02-enchanted-castle.webp",
+                  "alt": "A weary merchant finds a luminous castle during a storm.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "priceless-rose",
+              "illustrations": [
+                {
+                  "id": "generated-03-priceless-rose",
+                  "blockId": "priceless-rose",
+                  "path": "illustrations/generated/beauty-and-the-beast-03-priceless-rose.webp",
+                  "alt": "The Beast faces the merchant beside the fountain and rose bush.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "garden-friend",
+              "illustrations": [
+                {
+                  "id": "generated-04-garden-friend",
+                  "blockId": "garden-friend",
+                  "path": "illustrations/generated/beauty-and-the-beast-04-garden-friend.webp",
+                  "alt": "Beauty talks with the shaggy Beast beside a garden bench.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "mirror-and-ring",
+              "illustrations": [
+                {
+                  "id": "generated-05-mirror-and-ring",
+                  "blockId": "mirror-and-ring",
+                  "path": "illustrations/generated/beauty-and-the-beast-05-mirror-and-ring.webp",
+                  "alt": "Beauty looks into a magic mirror showing her ill father.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "back-to-the-garden",
+              "illustrations": [
+                {
+                  "id": "generated-06-back-to-the-garden",
+                  "blockId": "back-to-the-garden",
+                  "path": "illustrations/generated/beauty-and-the-beast-06-back-to-the-garden.webp",
+                  "alt": "Beauty finds the tired Beast stretched beneath the crimson rose bush.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "spell-unbroken",
+              "illustrations": [
+                {
+                  "id": "generated-07-spell-unbroken",
+                  "blockId": "spell-unbroken",
+                  "path": "illustrations/generated/beauty-and-the-beast-07-spell-unbroken.webp",
+                  "alt": "Beauty and a prince in white and silver smile together as the castle fills with people.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Modern Everhorn Story House artwork with separately credited historic public-domain companion plates by Katharine Pyle",
+            "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+            "notes": "2 applicable historical illustrations replace matching Modern scenes; all other pages keep original reviewed Modern artwork. Each historic illustration is separately credited and all picture pages retain exactly one picture."
+          },
+          "chapters": [
+            {
+              "chapterId": "one-rose",
+              "illustrations": [
+                {
+                  "id": "generated-01-one-rose",
+                  "blockId": "one-rose",
+                  "path": "illustrations/generated/beauty-and-the-beast-01-one-rose.webp",
+                  "alt": "A merchant asks his daughters what gifts they would like.",
+                  "placement": "full-width",
+                  "width": 1448,
+                  "height": 1086,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "enchanted-castle",
+              "illustrations": [
+                {
+                  "id": "generated-02-enchanted-castle",
+                  "blockId": "enchanted-castle",
+                  "path": "illustrations/generated/beauty-and-the-beast-02-enchanted-castle.webp",
+                  "alt": "A weary merchant finds a luminous castle during a storm.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "priceless-rose",
+              "illustrations": [
+                {
+                  "id": "generated-03-priceless-rose",
+                  "blockId": "priceless-rose",
+                  "path": "illustrations/generated/beauty-and-the-beast-03-priceless-rose.webp",
+                  "alt": "The Beast faces the merchant beside the fountain and rose bush.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "garden-friend",
+              "illustrations": [
+                {
+                  "id": "historic-pyle-garden-plate",
+                  "blockId": "garden-friend",
+                  "path": "illustrations/historic/pyle-garden-plate.webp",
+                  "alt": "Beauty sits on a stone bench as the large Beast leans towards her in the garden.",
+                  "placement": "full-width",
+                  "width": 430,
+                  "height": 607,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            },
+            {
+              "chapterId": "mirror-and-ring",
+              "illustrations": [
+                {
+                  "id": "generated-05-mirror-and-ring",
+                  "blockId": "mirror-and-ring",
+                  "path": "illustrations/generated/beauty-and-the-beast-05-mirror-and-ring.webp",
+                  "alt": "Beauty looks into a magic mirror showing her ill father.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "back-to-the-garden",
+              "illustrations": [
+                {
+                  "id": "generated-06-back-to-the-garden",
+                  "blockId": "back-to-the-garden",
+                  "path": "illustrations/generated/beauty-and-the-beast-06-back-to-the-garden.webp",
+                  "alt": "Beauty finds the tired Beast stretched beneath the crimson rose bush.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "spell-unbroken",
+              "illustrations": [
+                {
+                  "id": "historic-pyle-transformed-couple",
+                  "blockId": "spell-unbroken",
+                  "path": "illustrations/historic/pyle-transformed-couple.webp",
+                  "alt": "The transformed prince and Beauty face each other.",
+                  "placement": "full-width",
+                  "width": 259,
+                  "height": 226,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Katharine Pyle",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales, E.P. Dutton, New York, 1918 (Gutenberg #49001 exact named source transcription)",
+          "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+          "notes": "Unabridged source narrative, 68 stable paragraph/verse blocks. Original author died 1938; UK/US public domain; historical wording and plot preserved, no modern publisher material."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Historical 1918 illustrations by Katharine Pyle",
+          "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+          "notes": "Pyle (d. 1938), UK and US public domain. Illustrations from the named Gutenberg illustrated copy; colour plate appears in its listed illustration table and may be absent from the separate LoC scan. Original tailpiece scan-confirmed."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete-text arrangement of attributed Pyle original"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Unabridged 1918 English source, including historical violence or dated attitudes. Modern is the child-friendly default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Beauty and the Beast",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Beauty and the Beast (continued)",
+          "path": "editions/full-classic/pages/page-11.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Historical 1918 illustrations by Katharine Pyle",
+            "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+            "notes": "Pyle (d. 1938), UK and US public domain. Illustrations from the named Gutenberg illustrated copy; colour plate appears in its listed illustration table and may be absent from the separate LoC scan. Original tailpiece scan-confirmed."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "historic-pyle-garden-plate",
+                  "blockId": "source-042",
+                  "path": "illustrations/historic/pyle-garden-plate.webp",
+                  "alt": "Beauty sits on a stone bench as the large Beast leans towards her in the garden.",
+                  "placement": "full-width",
+                  "width": 430,
+                  "height": 607,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "historic-pyle-transformed-couple",
+                  "blockId": "source-063",
+                  "path": "illustrations/historic/pyle-transformed-couple.webp",
+                  "alt": "The transformed prince and Beauty face each other.",
+                  "placement": "full-width",
+                  "width": 259,
+                  "height": 226,
+                  "caption": "Illustration by Katharine Pyle, 1918."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Only compatible newly generated Modern scenes appear at independently reviewed matching historical text blocks; incompatible softened events omitted."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-one-rose",
+                  "blockId": "source-008",
+                  "path": "illustrations/generated/beauty-and-the-beast-01-one-rose.webp",
+                  "alt": "A merchant asks his daughters what gifts they would like.",
+                  "placement": "full-width",
+                  "width": 1448,
+                  "height": 1086,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-enchanted-castle",
+                  "blockId": "source-012",
+                  "path": "illustrations/generated/beauty-and-the-beast-02-enchanted-castle.webp",
+                  "alt": "A weary merchant finds a luminous castle during a storm.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-priceless-rose",
+                  "blockId": "source-018",
+                  "path": "illustrations/generated/beauty-and-the-beast-03-priceless-rose.webp",
+                  "alt": "The Beast faces the merchant beside the fountain and rose bush.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-04-garden-friend",
+                  "blockId": "source-042",
+                  "path": "illustrations/generated/beauty-and-the-beast-04-garden-friend.webp",
+                  "alt": "Beauty talks with the shaggy Beast beside a garden bench.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-05-mirror-and-ring",
+                  "blockId": "source-049",
+                  "path": "illustrations/generated/beauty-and-the-beast-05-mirror-and-ring.webp",
+                  "alt": "Beauty looks into a magic mirror showing her ill father.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "generated-07-spell-unbroken",
+                  "blockId": "source-068",
+                  "path": "illustrations/generated/beauty-and-the-beast-07-spell-unbroken.webp",
+                  "alt": "Beauty and a prince in white and silver smile together as the castle fills with people.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

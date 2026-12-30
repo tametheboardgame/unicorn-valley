@@ -1,0 +1,339 @@
+{
+  "title": "Cinderella",
+  "editionId": "full-classic",
+  "readingMode": "paged-prose",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "Cinderella",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Continued (6)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "Continued (7)",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "Continued (8)",
+      "path": "editions/full-classic/pages/page-08.md"
+    },
+    {
+      "id": "page-09",
+      "title": "Continued (9)",
+      "path": "editions/full-classic/pages/page-09.md"
+    },
+    {
+      "id": "page-10",
+      "title": "Continued (10)",
+      "path": "editions/full-classic/pages/page-10.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "1": {
+      "chapterId": "page-01",
+      "blockId": "p001"
+    },
+    "2": {
+      "chapterId": "page-01",
+      "blockId": "p002"
+    },
+    "3": {
+      "chapterId": "page-01",
+      "blockId": "p003"
+    },
+    "4": {
+      "chapterId": "page-01",
+      "blockId": "p004"
+    },
+    "5": {
+      "chapterId": "page-01",
+      "blockId": "p005"
+    },
+    "6": {
+      "chapterId": "page-01",
+      "blockId": "p006"
+    },
+    "7": {
+      "chapterId": "page-01",
+      "blockId": "p007"
+    },
+    "8": {
+      "chapterId": "page-01",
+      "blockId": "p008"
+    },
+    "9": {
+      "chapterId": "page-01",
+      "blockId": "p009"
+    },
+    "10": {
+      "chapterId": "page-02",
+      "blockId": "p010"
+    },
+    "11": {
+      "chapterId": "page-02",
+      "blockId": "p011"
+    },
+    "12": {
+      "chapterId": "page-02",
+      "blockId": "p012"
+    },
+    "13": {
+      "chapterId": "page-02",
+      "blockId": "p013"
+    },
+    "14": {
+      "chapterId": "page-02",
+      "blockId": "p014"
+    },
+    "15": {
+      "chapterId": "page-02",
+      "blockId": "p015"
+    },
+    "16": {
+      "chapterId": "page-02",
+      "blockId": "p016"
+    },
+    "17": {
+      "chapterId": "page-02",
+      "blockId": "p017"
+    },
+    "18": {
+      "chapterId": "page-02",
+      "blockId": "p018"
+    },
+    "19": {
+      "chapterId": "page-03",
+      "blockId": "p019"
+    },
+    "20": {
+      "chapterId": "page-03",
+      "blockId": "p020"
+    },
+    "21": {
+      "chapterId": "page-03",
+      "blockId": "p021"
+    },
+    "22": {
+      "chapterId": "page-03",
+      "blockId": "p022"
+    },
+    "23": {
+      "chapterId": "page-03",
+      "blockId": "p023"
+    },
+    "24": {
+      "chapterId": "page-03",
+      "blockId": "p024"
+    },
+    "25": {
+      "chapterId": "page-03",
+      "blockId": "p025"
+    },
+    "26": {
+      "chapterId": "page-03",
+      "blockId": "p026"
+    },
+    "27": {
+      "chapterId": "page-04",
+      "blockId": "p027"
+    },
+    "28": {
+      "chapterId": "page-04",
+      "blockId": "p028"
+    },
+    "29": {
+      "chapterId": "page-04",
+      "blockId": "p029"
+    },
+    "30": {
+      "chapterId": "page-04",
+      "blockId": "p030"
+    },
+    "31": {
+      "chapterId": "page-04",
+      "blockId": "p031"
+    },
+    "32": {
+      "chapterId": "page-04",
+      "blockId": "p032"
+    },
+    "33": {
+      "chapterId": "page-04",
+      "blockId": "p033"
+    },
+    "34": {
+      "chapterId": "page-04",
+      "blockId": "p034"
+    },
+    "35": {
+      "chapterId": "page-04",
+      "blockId": "p035"
+    },
+    "36": {
+      "chapterId": "page-04",
+      "blockId": "p036"
+    },
+    "37": {
+      "chapterId": "page-04",
+      "blockId": "p037"
+    },
+    "38": {
+      "chapterId": "page-05",
+      "blockId": "p038"
+    },
+    "39": {
+      "chapterId": "page-05",
+      "blockId": "p039"
+    },
+    "40": {
+      "chapterId": "page-05",
+      "blockId": "p040"
+    },
+    "41": {
+      "chapterId": "page-05",
+      "blockId": "p041"
+    },
+    "42": {
+      "chapterId": "page-05",
+      "blockId": "p042"
+    },
+    "43": {
+      "chapterId": "page-05",
+      "blockId": "p043"
+    },
+    "44": {
+      "chapterId": "page-05",
+      "blockId": "p044"
+    },
+    "45": {
+      "chapterId": "page-05",
+      "blockId": "p045"
+    },
+    "46": {
+      "chapterId": "page-06",
+      "blockId": "p046"
+    },
+    "47": {
+      "chapterId": "page-06",
+      "blockId": "p047"
+    },
+    "48": {
+      "chapterId": "page-06",
+      "blockId": "p048"
+    },
+    "49": {
+      "chapterId": "page-06",
+      "blockId": "p049"
+    },
+    "50": {
+      "chapterId": "page-06",
+      "blockId": "p050"
+    },
+    "51": {
+      "chapterId": "page-07",
+      "blockId": "p051"
+    },
+    "52": {
+      "chapterId": "page-07",
+      "blockId": "p052"
+    },
+    "53": {
+      "chapterId": "page-07",
+      "blockId": "p053"
+    },
+    "54": {
+      "chapterId": "page-07",
+      "blockId": "p054"
+    },
+    "55": {
+      "chapterId": "page-07",
+      "blockId": "p055"
+    },
+    "56": {
+      "chapterId": "page-08",
+      "blockId": "p056"
+    },
+    "57": {
+      "chapterId": "page-08",
+      "blockId": "p057"
+    },
+    "58": {
+      "chapterId": "page-08",
+      "blockId": "p058"
+    },
+    "59": {
+      "chapterId": "page-08",
+      "blockId": "p059"
+    },
+    "60": {
+      "chapterId": "page-09",
+      "blockId": "p060"
+    },
+    "61": {
+      "chapterId": "page-09",
+      "blockId": "p061"
+    },
+    "62": {
+      "chapterId": "page-09",
+      "blockId": "p062"
+    },
+    "63": {
+      "chapterId": "page-09",
+      "blockId": "p063"
+    },
+    "64": {
+      "chapterId": "page-09",
+      "blockId": "p064"
+    },
+    "65": {
+      "chapterId": "page-10",
+      "blockId": "p065"
+    },
+    "66": {
+      "chapterId": "page-10",
+      "blockId": "p066"
+    },
+    "67": {
+      "chapterId": "page-10",
+      "blockId": "p067"
+    },
+    "68": {
+      "chapterId": "page-10",
+      "blockId": "p068"
+    },
+    "69": {
+      "chapterId": "page-10",
+      "blockId": "p069"
+    },
+    "70": {
+      "chapterId": "page-10",
+      "blockId": "p070"
+    }
+  }
+}

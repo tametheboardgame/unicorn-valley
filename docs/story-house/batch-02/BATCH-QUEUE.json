@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B02",
+  "status": "released_verified",
+  "reviewBatchSize": 10,
+  "releasePolicy": "explicit_grouped_human_approval_and_protected_CI",
+  "baseline": {
+    "approvedBatchOnePR": 456,
+    "head": "0f87dcda600e1232b3f5cc5b110ff6e862ba4edf",
+    "publicationCount": 27,
+    "releasedHead": "f5f4612b6defc7c0b5f7d3ef90f13779eb0c7ca6",
+    "releaseCI": 52537282106
+  },
+  "approval": {
+    "date": "2026-12-29T12:46:57Z",
+    "scope": "David approved releasing first ten and starting next ten through grouped production/review, not automatic production release of batch two."
+  },
+  "assetPipeline": "Existing Drive staging / WIF materialisation / WebP / preview; use exact verified assets, no new paid services",
+  "qualityGates": [
+    "Check named primary source and full text collation, UK and US public-domain rights; distinguish original from later adaptations",
+    "Modern readable original retelling faithful to the named source; Classic complete and correctly attributed when supported",
+    "Collect all appropriate cleared historic artwork, independently selectable where applicable, source/rights/scene ledger and clear mixed-set fallback labels",
+    "Generate and visually inspect actual coherent modern art; match text and characters/clothing/props/location; verify exact Drive readback and Git WebP",
+    "No decorative continuation headings; preserve genuine chapter/part headings and stable IDs",
+    "Validate all books and editions, exact assets and reader UX through both entrances, save/resume/reflow, mobile and Adventure isolation",
+    "Grouped preview and explicit human release approval; protected CI before production"
+  ],
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tale-of-squirrel-nutkin",
+      "title": "The Tale of Squirrel Nutkin",
+      "sourceEdition": "Beatrix Potter (1903)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/14872",
+      "historicalArtCandidate": "https://www.loc.gov/item/03020059/",
+      "rightsCandidate": "Beatrix Potter (d. 1943)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 7,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-potter",
+      "workerHead": "6f08b0bac64cccf785e1ae1dd4e9dcf316c0855f",
+      "modernPages": 4,
+      "classicPages": 9,
+      "modernArt": 8,
+      "wifRun": 52557554821
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-mrs-tiggy-winkle",
+      "title": "The Tale of Mrs. Tiggy-Winkle",
+      "sourceEdition": "Beatrix Potter (1905)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/15137",
+      "historicalArtCandidate": "https://www.loc.gov/item/05032528/",
+      "rightsCandidate": "Beatrix Potter (d. 1943)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 7,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-potter",
+      "workerHead": "6f08b0bac64cccf785e1ae1dd4e9dcf316c0855f",
+      "modernPages": 5,
+      "classicPages": 9,
+      "modernArt": 8,
+      "wifRun": 52557554821
+    },
+    {
+      "order": 3,
+      "id": "cinderella",
+      "title": "Cinderella",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 6,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-fairytales-a",
+      "workerHead": "e168ce60b637f21817830f1fbc32c31e2d9e5f30",
+      "modernPages": 7,
+      "classicPages": 10,
+      "modernArt": 7,
+      "wifRun": 52555420668
+    },
+    {
+      "order": 4,
+      "id": "jack-and-the-beanstalk",
+      "title": "Jack and the Beanstalk",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 6,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-fairytales-a",
+      "workerHead": "e168ce60b637f21817830f1fbc32c31e2d9e5f30",
+      "modernPages": 7,
+      "classicPages": 14,
+      "modernArt": 7,
+      "wifRun": 52555420668
+    },
+    {
+      "order": 5,
+      "id": "beauty-and-the-beast",
+      "title": "Beauty and the Beast",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 6,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-fairytales-b",
+      "workerHead": "31d35251216eeb73dcd72ef0bca4179638cfaf6f",
+      "modernPages": 7,
+      "classicPages": 11,
+      "modernArt": 7,
+      "wifRun": 52556181267
+    },
+    {
+      "order": 6,
+      "id": "the-three-little-pigs",
+      "title": "The Three Little Pigs",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 6,
+      "estimatedModernArt": 6,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-fairytales-b",
+      "workerHead": "31d35251216eeb73dcd72ef0bca4179638cfaf6f",
+      "modernPages": 7,
+      "classicPages": 8,
+      "modernArt": 7,
+      "wifRun": 52556181267
+    },
+    {
+      "order": 7,
+      "id": "the-frog-prince",
+      "title": "The Frog Prince",
+      "sourceEdition": "Katharine Pyle (1918)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Katharine Pyle (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 5,
+      "estimatedModernArt": 5,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-fairytales-b",
+      "workerHead": "31d35251216eeb73dcd72ef0bca4179638cfaf6f",
+      "modernPages": 6,
+      "classicPages": 5,
+      "modernArt": 6,
+      "wifRun": 52556181267
+    },
+    {
+      "order": 8,
+      "id": "the-selfish-giant",
+      "title": "The Selfish Giant",
+      "sourceEdition": "Oscar Wilde (1888)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/902",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/30120",
+      "rightsCandidate": "Charles Robinson (1913 illustrated edition, 1920 reprint; d. 1937)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 7,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-wilde",
+      "workerHead": "7d7a77d769c54ac70077739834c78add56899314",
+      "modernPages": 5,
+      "classicPages": 5,
+      "modernArt": 6,
+      "wifRun": 52556485950
+    },
+    {
+      "order": 9,
+      "id": "the-happy-prince",
+      "title": "The Happy Prince",
+      "sourceEdition": "Oscar Wilde (1888)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/902",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/30120",
+      "rightsCandidate": "Charles Robinson (1913 illustrated edition, 1920 reprint; d. 1937)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 4,
+      "estimatedModernArt": 7,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-wilde",
+      "workerHead": "7d7a77d769c54ac70077739834c78add56899314",
+      "modernPages": 5,
+      "classicPages": 9,
+      "modernArt": 7,
+      "wifRun": 52556485950
+    },
+    {
+      "order": 10,
+      "id": "the-railway-children",
+      "title": "The Railway Children",
+      "sourceEdition": "E. Nesbit (1905 Macmillan US scanned text; original UK C.E. Brock illustrations 1906 separately attributed)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/1874",
+      "historicalArtCandidate": "https://archive.org/details/railwaychildren00nesb_1",
+      "rightsCandidate": "C.E. Brock (d. 1938)",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "estimatedModernPages": 13,
+      "estimatedModernArt": 26,
+      "stage": "published_verified_batch_release",
+      "workerBranch": "agent/story-house-b02-railway",
+      "workerHead": "dc07030fcaad7d88a9d6ce2baffc44d14b7474b3",
+      "modernPages": 13,
+      "classicPages": 143,
+      "modernArt": 26,
+      "wifRun": 52558571031
+    }
+  ],
+  "checkpoint": {
+    "date": "2026-12-29T16:05:00Z",
+    "modernStaged": 89,
+    "modernPlanned": 89,
+    "remainingModern": 0,
+    "historicAssets": 99,
+    "sourceTextTitles": 10,
+    "modernPages": 66,
+    "classicPages": 223,
+    "materialisedModern": 89,
+    "verifiedTitleFiles": 487,
+    "publicationOnlyFlip": true,
+    "localCatalogue": {
+      "previousBooks": 27,
+      "books": 37,
+      "editions": 65,
+      "pages": 1313,
+      "priorCatalogueObjectsUnchanged": true
+    },
+    "note": "All 89 selected sources independently visually inspected and verified exact Drive metadata; all WIF runs successful; final 487 title files confirmed exact local Git identities excluding ten publication-only toggles for grouped provisional view. All title bundles have validated modern and complete classic texts. Cinderella and Jack exact actual Title/Adventure reader proof 114 pages/61 image placements, no errors, isolated Adventure unchanged. Remaining actual browser tests and immutable hosted grouped qualification ongoing. No production publication."
+  },
+  "releaseApproval": {
+    "date": "2026-12-30T09:55:16Z",
+    "scope": "David accepted B02 and explicitly authorised merge after satisfactory continuity and placement review and technical qualification. No B03 or World release."
+  },
+  "continuityReview": {
+    "date": "2026-12-30",
+    "reviewedPreviewHead": "f234f60614a13c0ab5dd8ddc158228b6a8e5b480",
+    "baseMainSha": "2b185156d9d48b571fe87b4e8c8bde2221c1b107",
+    "assetsReviewed": 188,
+    "modern": 89,
+    "historic": 99,
+    "placementsReviewed": 331,
+    "placementRepairs": 10,
+    "imageBytesChanged": 0,
+    "evidence": "CONTINUITY-REVIEW.md",
+    "qualification": "passed_exact_head_protected_CI_immutable_smoke_production_main_CI"
+  },
+  "release": {
+    "date": "2026-12-30",
+    "pr": 460,
+    "candidateHead": "e66b372a37a798f44d64260cddcf2416365f8241",
+    "mergeSha": "af70fa10ba9e93cb4c784ce849e6e5034acec43a",
+    "treeSha": "953c4c193f2f17946ef5db0a3a65904c7bbfb11e",
+    "candidateCI": 52727667847,
+    "candidateAttempt": 2,
+    "immutablePreviewSmoke": 52727667860,
+    "productionSmoke": 52741023817,
+    "mainCI": 52741023920,
+    "mainAttempt": 2,
+    "productionHosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
+    "productionReader": "Title Story House 37 books; Cinderella Full Classic/Modern page 3 generated-02-magic decoded at 1536 pixels immediately after p023, no synthetic heading",
+    "books": 37,
+    "editions": 65,
+    "pages": 1313,
+    "worldRelease": false
+  }
+}
