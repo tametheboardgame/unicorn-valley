@@ -201,8 +201,8 @@
     "publicationCount": 37,
     "targetPublicationCount": 47,
     "selectedTitleDuplicates": 0,
-    "note": "Source collation, manuscripts, historic art and durable scene ledgers proceeding. Stop imagegen calls until verified reset; no spending or alternative provider. Integration and independent visual review pending.",
-    "checkedAt": "2026-12-30T13:51:00Z",
+    "note": "Pyle and Grimm exact partial heads verified; nine historic WebPs independently inspected against printed leaves and Git hashes, Modern texts read. Other four worker groups progressing. Imagegen still blocked until 14:47:21 GMT; no reader or final visual sign-off yet.",
+    "checkedAt": "2026-12-30T14:02:00Z",
     "status": "six_independent_title_groups_started",
     "imageGeneration": {
       "state": "rate_limited",
@@ -231,7 +231,11 @@
       "titleIds": [
         "puss-in-boots",
         "the-sleeping-beauty"
-      ]
+      ],
+      "head": "6fa986a3e5f3a691332aa347efb6a1a99b26160f",
+      "state": "draft_text_historic_verified_waiting_image_quota",
+      "modernScenes": 14,
+      "historicImages": 2
     },
     {
       "group": "grimm",
@@ -239,7 +243,11 @@
       "titleIds": [
         "rapunzel",
         "rumpelstiltskin"
-      ]
+      ],
+      "head": "93c14e649001b421ddf85aa3a983fc5fee7a9571",
+      "state": "draft_text_historic_verified_waiting_image_quota",
+      "modernScenes": 13,
+      "historicImages": 7
     },
     {
       "group": "andersen",

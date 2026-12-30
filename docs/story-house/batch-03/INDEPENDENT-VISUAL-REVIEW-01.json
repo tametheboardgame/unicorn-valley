@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-30",
+  "scope": "Independent pre-generation historic-art review; final exact reader placement and generated visual qualification remain pending.",
+  "reviewedHeads": {
+    "pyle": "6fa986a3e5f3a691332aa347efb6a1a99b26160f",
+    "grimm": "93c14e649001b421ddf85aa3a983fc5fee7a9571"
+  },
+  "assets": [
+    {
+      "titleId": "rumpelstiltskin",
+      "assetId": "crane-miller-initial",
+      "path": "public/stories/rumpelstiltskin/illustrations/historic/crane-miller-initial.webp",
+      "sha256": "a657152aec10b4d36812db5823c5216623efd06d7ae92e9276c26e70955eb9b0",
+      "gitBlob": "f14a232fa569d2bcb72f1c235f18e5c5f9751b1f",
+      "bytes": 6354,
+      "dimensions": [
+        118,
+        120
+      ],
+      "printPage": 228,
+      "scanLeaf": 264,
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernChapterId": null,
+      "actualVisualReview": "Checked decoded WebP and matching printed source leaf; correct subject and full frame, no introduced damage. Final reader placement and modern art visual review still pending."
+    },
+    {
+      "titleId": "rumpelstiltskin",
+      "assetId": "crane-spinning-headpiece",
+      "path": "public/stories/rumpelstiltskin/illustrations/historic/crane-spinning-headpiece.webp",
+      "sha256": "33a75c03707cf436a3ee746d24e4b3a2bdaeadda276c4944878adf8e5807280f",
+      "gitBlob": "529a000453629ce971129fe9ab26e749ae66861c",
+      "bytes": 57136,
+      "dimensions": [
+        640,
+        218
+      ],
+      "printPage": 228,
+      "scanLeaf": 264,
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p009"
+      },
+      "modernChapterId": "the-first-night",
+      "actualVisualReview": "Checked decoded WebP and matching printed source leaf; correct subject and full frame, no introduced damage. Final reader placement and modern art visual review still pending."
+    },
+    {
+      "titleId": "rumpelstiltskin",
+      "assetId": "crane-name-tailpiece",
+      "path": "public/stories/rumpelstiltskin/illustrations/historic/crane-name-tailpiece.webp",
+      "sha256": "5319d0dd6b43d5ce35f718097440dfb4c8450344efdb3257c3d64be2c511cbb9",
+      "gitBlob": "078c0835d12c1b95e88237de908ed6675e371e6d",
+      "bytes": 59314,
+      "dimensions": [
+        640,
+        344
+      ],
+      "printPage": 231,
+      "scanLeaf": 267,
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p034"
+      },
+      "modernChapterId": "the-hidden-name",
+      "actualVisualReview": "Checked decoded WebP and matching printed source leaf; correct subject and full frame, no introduced damage. Final reader placement and modern art visual review still pending."
+    },
+    {
+      "titleId": "rapunzel",
+      "assetId": "crane-garden-initial",
+      "path": "public/stories/rapunzel/illustrations/historic/crane-garden-initial.webp",
+      "sha256": "48cc1c777d35993a17ba2f42075e66299afd50929b09ee2f58ee24ece5a745b5",
+      "gitBlob": "2a3553eab54038c0dde012124c2901d80a5617f6",
+      "bytes": 6330,
+      "dimensions": [
+        120,
+        120
+      ],
+      "printPage": 72,
+      "scanLeaf": 94,
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p004"
+      },
+      "modernChapterId": null,
+      "actualVisualReview": "Checked decoded WebP and matching printed source leaf; correct subject and full frame, no introduced damage. Final reader placement and modern art visual review still pending."
+    },
+    {
+      "titleId": "rapunzel",
+      "assetId": "crane-tower-plate",
+      "path": "public/stories/rapunzel/illustrations/historic/crane-tower-plate.webp",
+      "sha256": "9fa44bd77ad6ab7ff974aea9130be32362af2a912b643fb2c18936493ffd34a2",
+      "gitBlob": "90a09759138d0d433ffa707e8c0a330333e68084",
+      "bytes": 275170,
+      "dimensions": [
+        628,
+        1011
+      ],
+      "printPage": "facing 72",
+      "scanLeaf": 95,
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p017"
+      },
+      "modernChapterId": "a-new-friend",
+      "actualVisualReview": "Checked decoded WebP and matching printed source leaf; correct subject and full frame, no introduced damage. Final reader placement and modern art visual review still pending."
+    },
+    {
+      "titleId": "rapunzel",
+      "assetId": "crane-twins-headpiece",
+      "path": "public/stories/rapunzel/illustrations/historic/crane-twins-headpiece.webp",
+      "sha256": "16e018fee370df0d5043e2004cd8dc1c7e8c381d50ba262934fa6f9c9c3d3b08",
+      "gitBlob": "9ee803e4aa83fb4a22e9ef1e0dd969b2240cf2be",
+      "bytes": 60016,
+      "dimensions": [
+        640,
+        223
+      ],
+      "printPage": 72,
+      "scanLeaf": 94,
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p029"
+      },
+      "modernChapterId": "home-at-last",
+      "actualVisualReview": "Checked decoded WebP and matching printed source leaf; correct subject and full frame, no introduced damage. Final reader placement and modern art visual review still pending."
+    },
+    {
+      "titleId": "rapunzel",
+      "assetId": "crane-rampion-tailpiece",
+      "path": "public/stories/rapunzel/illustrations/historic/crane-rampion-tailpiece.webp",
+      "sha256": "2a125b49f9cce3a1888fd7dd3d4c26c0489ca2bca5cefb31dbc469de9ef6e9e6",
+      "gitBlob": "3f4a50ed9a8ae94854095dfca08b18806048bb6f",
+      "bytes": 44290,
+      "dimensions": [
+        640,
+        258
+      ],
+      "printPage": 75,
+      "scanLeaf": 99,
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p030"
+      },
+      "modernChapterId": null,
+      "actualVisualReview": "Checked decoded WebP and matching printed source leaf; correct subject and full frame, no introduced damage. Final reader placement and modern art visual review still pending."
+    },
+    {
+      "titleId": "the-sleeping-beauty",
+      "assetId": "pyle-waking",
+      "path": "docs/story-house/batch-03/the-sleeping-beauty/historic/pyle-waking.webp",
+      "sha256": "d949a42c9e2f907a8f6a615ca0d9bcb2da0faba7d5d7e7dce04dfafa8c496b3f",
+      "gitBlob": "c4dd249980802779c162a861c399057d213edde2",
+      "bytes": 36398,
+      "dimensions": [
+        372,
+        331
+      ],
+      "printPage": 10,
+      "scanLeaf": 24,
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p041"
+      },
+      "modernChapterId": "the-gentle-awakening",
+      "actualVisualReview": "Checked decoded WebP and matching printed source leaf; correct subject and full frame, no introduced damage. Final reader placement and modern art visual review still pending."
+    },
+    {
+      "titleId": "puss-in-boots",
+      "assetId": "pyle-ogre-lion",
+      "path": "docs/story-house/batch-03/puss-in-boots/historic/pyle-ogre-lion.webp",
+      "sha256": "36521050d72dc2c9c31660f523c35876c0979073a4abf2e0e1a44080f4b45d9f",
+      "gitBlob": "6b17476102e41a3712a03ef67a5801ddd927b423",
+      "bytes": 154686,
+      "dimensions": [
+        469,
+        600
+      ],
+      "printPage": 363,
+      "scanLeaf": 383,
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p045"
+      },
+      "modernChapterId": "the-mighty-ogre",
+      "actualVisualReview": "Checked decoded WebP and matching printed source leaf; correct subject and full frame, no introduced damage. Final reader placement and modern art visual review still pending."
+    }
+  ],
+  "editorialReview": {
+    "rapunzel": "Modern seven chapters reviewed, tower chronology and banishment, twins and hair change coherent; Tower plate correctly depicts ascent, portrait headpiece depicts mother and two children, garden initial and rampion tailpiece appropriate.",
+    "rumpelstiltskin": "Modern six chapters reviewed, three nights and three days distinct, necklace/ring and child bargain/escape coherent; spinning illustration and name-tailpiece match narrative.",
+    "pussInBoots": "Modern seven chapters read; accidental river slip, dress change blue coat, lion kept in russet clothes, truth and restitution coherent. Historic Pyle clothed lion confronts cat; anchor during lion transformation.",
+    "sleepingBeauty": "Modern seven chapters read; seven fairies/six goblets, century sleep, greeting/waking and later marriage coherent. Pyle drawing clearly awake princess sitting; after waking not approach."
+  }
+}
