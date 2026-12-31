@@ -1,0 +1,307 @@
+{
+  "status": "held-until-actual-source-reverification",
+  "source": "https://hdl.loc.gov/loc.rbc/Juvenile.23515.2",
+  "previousObservedPdfBytes": 3649140,
+  "previousObservedLeaves": 103,
+  "currentRefetch": "HTTP 403; no source or output bytes retained",
+  "note": "These 27 manually observed earlier scan leaves and crop coordinates are historical reconstruction hints only. Do not treat as release verification. Render each native leaf at 150 dpi, fit contact-sheet thumbnail to max 285×310, scale coordinates back to actual source dimensions. Independently view crops and original page placement. Leaf 84 (printed p77) crop excludes detached speck below image; ensure whole original artwork stays intact. No image-generation or upload, zero actual retained assets.",
+  "candidates": [
+    {
+      "leaf": 11,
+      "cropHint": [
+        77,
+        67,
+        208,
+        218
+      ],
+      "use": "classic-cover-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 15,
+      "cropHint": [
+        90,
+        49,
+        226,
+        219
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 18,
+      "cropHint": [
+        24,
+        85,
+        164,
+        201
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 21,
+      "cropHint": [
+        88,
+        41,
+        228,
+        229
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 24,
+      "cropHint": [
+        26,
+        35,
+        168,
+        235
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 27,
+      "cropHint": [
+        85,
+        40,
+        241,
+        222
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 30,
+      "cropHint": [
+        25,
+        62,
+        165,
+        195
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 33,
+      "cropHint": [
+        85,
+        75,
+        238,
+        191
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 36,
+      "cropHint": [
+        35,
+        72,
+        181,
+        188
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 39,
+      "cropHint": [
+        65,
+        65,
+        231,
+        201
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 42,
+      "cropHint": [
+        38,
+        43,
+        177,
+        214
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 45,
+      "cropHint": [
+        67,
+        39,
+        219,
+        221
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 48,
+      "cropHint": [
+        48,
+        49,
+        170,
+        227
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 51,
+      "cropHint": [
+        76,
+        51,
+        218,
+        220
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 54,
+      "cropHint": [
+        35,
+        45,
+        171,
+        220
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 57,
+      "cropHint": [
+        76,
+        53,
+        210,
+        222
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 60,
+      "cropHint": [
+        45,
+        60,
+        169,
+        222
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 63,
+      "cropHint": [
+        79,
+        47,
+        226,
+        218
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 66,
+      "cropHint": [
+        38,
+        59,
+        171,
+        209
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 69,
+      "cropHint": [
+        70,
+        52,
+        218,
+        225
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 72,
+      "cropHint": [
+        31,
+        50,
+        180,
+        215
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 75,
+      "cropHint": [
+        83,
+        103,
+        225,
+        221
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 78,
+      "cropHint": [
+        34,
+        53,
+        174,
+        225
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 81,
+      "cropHint": [
+        75,
+        51,
+        220,
+        226
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 84,
+      "cropHint": [
+        28,
+        48,
+        183,
+        220
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 88,
+      "cropHint": [
+        34,
+        64,
+        172,
+        220
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    },
+    {
+      "leaf": 91,
+      "cropHint": [
+        68,
+        62,
+        231,
+        207
+      ],
+      "use": "classic-only-candidate",
+      "verified": false
+    }
+  ]
+}

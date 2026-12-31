@@ -1,0 +1,111 @@
+{
+  "stage": "source-preflight-only",
+  "author": "Everhorn original retelling",
+  "language": "en-GB",
+  "scenes": [
+    {
+      "id": "peas-in-a-hamper",
+      "title": "Peas in a Hamper",
+      "sourceBlocks": [
+        1,
+        2
+      ],
+      "paragraphs": [
+        "Timmy Willie was a little mouse who lived in a beautiful country garden. One morning he discovered a basket full of vegetables beside the garden gate.",
+        "He squeezed through a gap in the wicker and tasted some sweet peas. They were so delicious that he forgot where he was and fell asleep."
+      ],
+      "artPlan": "Small russet-brown Timmy Willie with short plain tail, garden flowers and closed gate, wicker vegetable hamper with fresh peas."
+    },
+    {
+      "id": "a-bumpy-ride",
+      "title": "A Bumpy Ride",
+      "sourceBlocks": [
+        3,
+        5
+      ],
+      "paragraphs": [
+        "Timmy woke up with a start. Someone was lifting the basket into a horse-drawn cart! It rattled along the road for miles.",
+        "At last the hamper arrived in a busy town house. The kitchen was full of sounds: clattering dishes, barking dogs and a singing bird. Timmy had never heard anything quite so noisy."
+      ],
+      "artPlan": "Hamper on horse cart with countryside giving way to town, tiny Timmy peeping through wicker. Warm historical watercolor."
+    },
+    {
+      "id": "a-surprising-dinner",
+      "title": "A Surprising Dinner",
+      "sourceBlocks": [
+        6,
+        8
+      ],
+      "paragraphs": [
+        "When the cook opened the basket, Timmy jumped out. He hurried into a tiny hole in the wall and tumbled straight into a very elegant mouse dinner party.",
+        "The host, Johnny Town-Mouse, was surprised at first. But he quickly welcomed Timmy and introduced his friends, who all wore splendid little white ties."
+      ],
+      "artPlan": "Timmy tumbling beside table with tipped glasses but no broken-glass injury; upright brown Johnny, tailored jacket and white tie, nine formally dressed mice."
+    },
+    {
+      "id": "a-noisy-house",
+      "title": "A Noisy House",
+      "sourceBlocks": [
+        9,
+        13
+      ],
+      "paragraphs": [
+        "The town mice offered Timmy a delicious dinner with lots of little courses. But the unfamiliar food and the constant noise made him nervous. The other mice brought sweet treats down from the kitchen, sometimes narrowly escaping the cat.",
+        "Johnny offered his guest a soft sofa cushion to sleep in. Yet Timmy could smell the cat, so he chose to spend the night near the fireplace instead."
+      ],
+      "artPlan": "Small Timmy looking uncertain beside lavish mouse meal, Johnny kind, cat silhouette far outside tiny safe doorway. No actual chase or harm."
+    },
+    {
+      "id": "missing-his-garden",
+      "title": "Missing His Garden",
+      "sourceBlocks": [
+        14,
+        20
+      ],
+      "paragraphs": [
+        "After a few days, Johnny noticed that Timmy was tired and homesick. Timmy told him about his sandy burrow, his stored seeds and the flowers outside. He missed listening to the birds, bees and lambs.",
+        "Johnny thought the garden sounded rather quiet, but he wanted his friend to feel better. He explained that the empty vegetable hamper went back to the garden every Saturday."
+      ],
+      "artPlan": "Johnny thoughtfully listens to tired Timmy in cosy cellar; gentle thought-like vignette of sunny flower garden."
+    },
+    {
+      "id": "home-at-last",
+      "title": "Home at Last",
+      "sourceBlocks": [
+        21,
+        22
+      ],
+      "paragraphs": [
+        "Timmy said goodbye to his new friends and climbed into the hamper with a little cake and a cabbage leaf. Soon the cart carried him home.",
+        "How wonderful to sit in his own garden again! On Saturdays, Timmy looked out for Johnny, who had half promised to visit."
+      ],
+      "artPlan": "Timmy settles on sunny garden bank next to familiar hamper, cheeky robin, warm peace."
+    },
+    {
+      "id": "a-visitor-in-spring",
+      "title": "A Visitor in Spring",
+      "sourceBlocks": [
+        23,
+        27
+      ],
+      "paragraphs": [
+        "Winter passed, and one spring day Timmy was warming his fur in the sunshine when he saw Johnny walking along the path with a smart little brown bag.",
+        "Timmy welcomed him and suggested herb pudding in the sun. But Johnny was worried about the damp earth, and he jumped at the sound of a cow. Timmy gently explained that it was only their enormous, friendly neighbour."
+      ],
+      "artPlan": "Same Timmy welcomes smart Johnny and brown leather bag beside burrow; distant cow on sunny meadow, Johnny holding long tail away from mud."
+    },
+    {
+      "id": "every-mouse-has-a-home",
+      "title": "Every Mouse Has a Home",
+      "sourceBlocks": [
+        28,
+        34
+      ],
+      "paragraphs": [
+        "Johnny told Timmy about the commotion back in town. Then a lawn-mower made a dreadful noise, and Timmy explained that it was nothing to worry about. The grass clippings would make a lovely soft bed.",
+        "Timmy was sure Johnny would want to stay. But as soon as he could, Johnny travelled back to town. It had been far too quiet for his liking! Timmy loved his garden, Johnny loved his town, and both were happy in their own homes."
+      ],
+      "artPlan": "The two mice say friendly goodbye near garden hamper and path; final split vignette leafy burrow and warm town cupboard, both safe and content."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "stage": "source-preflight-only",
+  "author": "Everhorn original retelling",
+  "language": "en-GB",
+  "scenes": [
+    {
+      "id": "the-village-shop",
+      "title": "The Village Shop",
+      "sourceBlocks": [
+        1,
+        13
+      ],
+      "paragraphs": [
+        "At the heart of a small village stood a shop with a cheerful sign: Ginger and Pickles. Inside were shelves of sugar, spotted handkerchiefs and shiny sweets. Dolls and rabbits came to buy their groceries.",
+        "Ginger, a yellow cat, and Pickles, a little terrier, ran the shop together. Some customers were nervous of them, especially the tiny mice and rabbits. The two shopkeepers agreed to treat every visitor politely."
+      ],
+      "artPlan": "Warm village shop, upright yellow cat Ginger and small rough-coated terrier Pickles behind counter, tiny doll and rabbit customers, handkerchiefs and jars. No signage text needed."
+    },
+    {
+      "id": "pay-another-day",
+      "title": "Pay Another Day",
+      "sourceBlocks": [
+        14,
+        20
+      ],
+      "paragraphs": [
+        "The shop had a very unusual rule. You could carry away your shopping without paying, provided you promised to pay another day.",
+        "Pickles would write the amount in a great big notebook. The customers kept coming back, and the notebook quickly filled with names and numbers. But nobody put any coins in the till!"
+      ],
+      "artPlan": "Same shop and characters; polite Pickles writes in ledger while rabbit collects wrapped soap; empty till clearly visible."
+    },
+    {
+      "id": "empty-till",
+      "title": "The Empty Till",
+      "sourceBlocks": [
+        21,
+        31
+      ],
+      "paragraphs": [
+        "Ginger and Pickles sold far more goods than the shopkeeper Tabitha Twitchit. Unlike them, however, Tabitha asked to be paid straight away.",
+        "There was so little money that Pickles and Ginger had to eat the things on their shelves for supper. They sat by candlelight, sharing a gloomy evening. Pickles worried because his dog licence needed paying for, too."
+      ],
+      "artPlan": "Evening in dim shop, candle, Pickles biscuits and Ginger fish, both worried but gentle."
+    },
+    {
+      "id": "doing-the-sums",
+      "title": "Doing the Sums",
+      "sourceBlocks": [
+        32,
+        36
+      ],
+      "paragraphs": [
+        "In the back room the two friends added up all the outstanding bills. Samuel Whiskers had a particularly long one.",
+        "Pickles wondered where all the crackers had gone. Ginger reminded him that he had eaten them himself. The friends decided to send the bills out again and ask everyone to pay."
+      ],
+      "artPlan": "Two shopkeepers accounting at cluttered little table, ledger and papers, empty cracker plate. No readable invented numbers."
+    },
+    {
+      "id": "the-unexpected-visitor",
+      "title": "The Unexpected Visitor",
+      "sourceBlocks": [
+        37,
+        46
+      ],
+      "paragraphs": [
+        "Suddenly they heard a noise in the shop. A tiny toy policeman stood by the counter, writing in a notebook. Pickles barked nervously, but the policeman paid him no attention.",
+        "Soon the strange visitor was gone. An envelope lay on the counter. Inside was another bill, this time for taxes! The shopkeepers realised they could not afford to keep their shop open."
+      ],
+      "artPlan": "Toy policeman with stitched helmet on counter, sealed envelope, worried terrier and cat at safe distance; whimsical, no threatening violence."
+    },
+    {
+      "id": "closed-for-business",
+      "title": "Closed for Business",
+      "sourceBlocks": [
+        47,
+        57
+      ],
+      "paragraphs": [
+        "They put up the shutters and went away. Ginger settled near the rabbit burrows, and Pickles found a new job.",
+        "Meanwhile Tabitha raised her prices. Mr Dormouse and his daughter tried selling sweets and candles, but their candles melted in warm weather. The villagers missed having a good little shop."
+      ],
+      "artPlan": "Closed shutters with orderly village path, customers with baskets walking past, tiny Dormouse's candles softening, no printed words."
+    },
+    {
+      "id": "a-happy-new-shop",
+      "title": "A Happy New Shop",
+      "sourceBlocks": [
+        58,
+        63
+      ],
+      "paragraphs": [
+        "Then Sally Henny Penny decided to open the shop again. Her shelves were full of wonderful bargains, and the villagers hurried through the door.",
+        "Sally sometimes found counting the change a little confusing. But she always asked people to pay when they bought something, and there was something for everybody to enjoy."
+      ],
+      "artPlan": "Friendly brown hen Sally behind same shop counter receiving coins; bustling friendly rabbits, dolls and mice; shelves well stocked."
+    }
+  ]
+}

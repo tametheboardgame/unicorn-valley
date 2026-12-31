@@ -1,0 +1,268 @@
+{
+  "source": "https://www.gutenberg.org/files/14877/14877-h/14877-h.htm",
+  "sourceSha256": "172248559f6b35877af8b08ea79ab5a898b202dc8fc2a5276e44fa3ae9fd7710",
+  "sourceBytes": 35731,
+  "extract": {
+    "start": 5,
+    "end": 67,
+    "indexBase": 0,
+    "unit": "HTML p element",
+    "normalization": "strip HTML tags; unescape entities; fold whitespace only"
+  },
+  "blockCount": 63,
+  "wordCount": 1108,
+  "blocks": [
+    {
+      "id": "b001",
+      "text": "Once upon a time there was a village shop. The name over the window was \"Ginger and Pickles.\""
+    },
+    {
+      "id": "b002",
+      "text": "It was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles."
+    },
+    {
+      "id": "b003",
+      "text": "The counter inside was a convenient height for rabbits. Ginger and Pickles sold red spotty pocket-handkerchiefs at a penny three farthings."
+    },
+    {
+      "id": "b004",
+      "text": "They also sold sugar, and snuff and galoshes."
+    },
+    {
+      "id": "b005",
+      "text": "In fact, although it was such a small shop it sold nearly everything—except a few things that you want in a hurry—like bootlaces, hair-pins and mutton chops."
+    },
+    {
+      "id": "b006",
+      "text": "Ginger and Pickles were the people who kept the shop. Ginger was a yellow tom-cat, and Pickles was a terrier."
+    },
+    {
+      "id": "b007",
+      "text": "The rabbits were always a little bit afraid of Pickles."
+    },
+    {
+      "id": "b008",
+      "text": "The shop was also patronized by mice—only the mice were rather afraid of Ginger."
+    },
+    {
+      "id": "b009",
+      "text": "Ginger usually requested Pickles to serve them, because he said it made his mouth water."
+    },
+    {
+      "id": "b010",
+      "text": "\"I cannot bear,\" said he, \"to see them going out at the door carrying their little parcels.\""
+    },
+    {
+      "id": "b011",
+      "text": "\"I have the same feeling about rats,\" replied Pickles, \"but it would never do to eat our own customers; they would leave us and go to Tabitha Twitchit's.\""
+    },
+    {
+      "id": "b012",
+      "text": "\"On the contrary, they would go nowhere,\" replied Ginger gloomily."
+    },
+    {
+      "id": "b013",
+      "text": "(Tabitha Twitchit kept the only other shop in the village. She did not give credit.)"
+    },
+    {
+      "id": "b014",
+      "text": "Ginger and Pickles gave unlimited credit."
+    },
+    {
+      "id": "b015",
+      "text": "Now the meaning of \"credit\" is this—when a customer buys a bar of soap, instead of the customer pulling out a purse and paying for it—she says she will pay another time."
+    },
+    {
+      "id": "b016",
+      "text": "And Pickles makes a low bow and says, \"With pleasure, madam,\" and it is written down in a book."
+    },
+    {
+      "id": "b017",
+      "text": "The customers come again and again, and buy quantities, in spite of being afraid of Ginger and Pickles."
+    },
+    {
+      "id": "b018",
+      "text": "But there is no money in what is called the \"till.\""
+    },
+    {
+      "id": "b019",
+      "text": "The customers came in crowds every day and bought quantities, especially the toffee customers. But there was always no money; they never paid for as much as a pennyworth of peppermints."
+    },
+    {
+      "id": "b020",
+      "text": "But the sales were enormous, ten times as large as Tabitha Twitchit's."
+    },
+    {
+      "id": "b021",
+      "text": "As there was always no money, Ginger and Pickles were obliged to eat their own goods."
+    },
+    {
+      "id": "b022",
+      "text": "Pickles ate biscuits and Ginger ate a dried haddock."
+    },
+    {
+      "id": "b023",
+      "text": "They ate them by candle-light after the shop was closed."
+    },
+    {
+      "id": "b024",
+      "text": "When it came to Jan. 1st there was still no money, and Pickles was unable to buy a dog licence."
+    },
+    {
+      "id": "b025",
+      "text": "\"It is very unpleasant, I am afraid of the police,\" said Pickles."
+    },
+    {
+      "id": "b026",
+      "text": "\"It is your own fault for being a terrier; I do not require a licence, and neither does Kep, the Collie dog.\""
+    },
+    {
+      "id": "b027",
+      "text": "\"It is very uncomfortable, I am afraid I shall be summoned. I have tried in vain to get a licence upon credit at the Post Office;\" said Pickles. \"The place is full of policemen. I met one as I was coming home.\""
+    },
+    {
+      "id": "b028",
+      "text": "\"Let us send in the bill again to Samuel Whiskers, Ginger, he owes 22/9 for bacon.\""
+    },
+    {
+      "id": "b029",
+      "text": "\"I do not believe that he intends to pay at all,\" replied Ginger."
+    },
+    {
+      "id": "b030",
+      "text": "\"And I feel sure that Anna Maria pockets things—Where are all the cream crackers?\""
+    },
+    {
+      "id": "b031",
+      "text": "\"You have eaten them yourself,\" replied Ginger."
+    },
+    {
+      "id": "b032",
+      "text": "Ginger and Pickles retired into the back parlour."
+    },
+    {
+      "id": "b033",
+      "text": "They did accounts. They added up sums and sums, and sums."
+    },
+    {
+      "id": "b034",
+      "text": "\"Samuel Whiskers has run up a bill as long as his tail; he has had an ounce and three-quarters of snuff since October.\""
+    },
+    {
+      "id": "b035",
+      "text": "\"What is seven pounds of butter at 1/3, and a stick of sealing wax and four matches?\""
+    },
+    {
+      "id": "b036",
+      "text": "\"Send in all the bills again to everybody 'with compts,'\" replied Ginger."
+    },
+    {
+      "id": "b037",
+      "text": "After a time they heard a noise in the shop, as if something had been pushed in at the door. They came out of the back parlour. There was an envelope lying on the counter, and a policeman writing in a note-book!"
+    },
+    {
+      "id": "b038",
+      "text": "Pickles nearly had a fit, he barked and he barked and made little rushes."
+    },
+    {
+      "id": "b039",
+      "text": "\"Bite him, Pickles! bite him!\" spluttered Ginger behind a sugar-barrel, \"he's only a German doll!\""
+    },
+    {
+      "id": "b040",
+      "text": "The policeman went on writing in his notebook; twice he put his pencil in his mouth, and once he dipped it in the treacle."
+    },
+    {
+      "id": "b041",
+      "text": "Pickles barked till he was hoarse. But still the policeman took no notice. He had bead eyes, and his helmet was sewed on with stitches."
+    },
+    {
+      "id": "b042",
+      "text": "At length on his last little rush—Pickles found that the shop was empty. The policeman had disappeared."
+    },
+    {
+      "id": "b043",
+      "text": "But the envelope remained."
+    },
+    {
+      "id": "b044",
+      "text": "\"Do you think that he has gone to fetch a real live policeman? I am afraid it is a summons,\" said Pickles."
+    },
+    {
+      "id": "b045",
+      "text": "\"No,\" replied Ginger, who had opened the envelope, \"it is the rates and taxes, £3 19 11-3/4.\""
+    },
+    {
+      "id": "b046",
+      "text": "\"This is the last straw,\" said Pickles, \"let us close the shop.\""
+    },
+    {
+      "id": "b047",
+      "text": "They put up the shutters, and left. But they have not removed from the neighbourhood. In fact some people wish they had gone further."
+    },
+    {
+      "id": "b048",
+      "text": "Ginger is living in the warren. I do not know what occupation he pursues; he looks stout and comfortable."
+    },
+    {
+      "id": "b049",
+      "text": "Pickles is at present a gamekeeper."
+    },
+    {
+      "id": "b050",
+      "text": "The closing of the shop caused great inconvenience. Tabitha Twitchit immediately raised the price of everything a half-penny; and she continued to refuse to give credit."
+    },
+    {
+      "id": "b051",
+      "text": "Of course there are the tradesmen's carts—the butcher, the fish-man and Timothy Baker."
+    },
+    {
+      "id": "b052",
+      "text": "But a person cannot live on \"seed wigs\" and sponge-cake and butter-buns—not even when the sponge-cake is as good as Timothy's!"
+    },
+    {
+      "id": "b053",
+      "text": "After a time Mr. John Dormouse and his daughter began to sell peppermints and candles."
+    },
+    {
+      "id": "b054",
+      "text": "But they did not keep \"self-fitting sixes\"; and it takes five mice to carry one seven inch candle."
+    },
+    {
+      "id": "b055",
+      "text": "Besides—the candles which they sell behave very strangely in warm weather."
+    },
+    {
+      "id": "b056",
+      "text": "And Miss Dormouse refused to take back the ends when they were brought back to her with complaints."
+    },
+    {
+      "id": "b057",
+      "text": "And when Mr. John Dormouse was complained to, he stayed in bed, and would say nothing but \"very snug;\" which is not the way to carry on a retail business."
+    },
+    {
+      "id": "b058",
+      "text": "So everybody was pleased when Sally Henny Penny sent out a printed poster to say that she was going to re-open the shop—Henny's Opening Sale! Grand co-operative Jumble! Penny's penny prices! Come buy, come try, come buy!\""
+    },
+    {
+      "id": "b059",
+      "text": "The poster really was most 'ticing."
+    },
+    {
+      "id": "b060",
+      "text": "There was a rush upon the opening day. The shop was crammed with customers, and there were crowds of mice upon the biscuit canisters."
+    },
+    {
+      "id": "b061",
+      "text": "Sally Henny Penny gets rather flustered when she tries to count out change, and she insists on being paid cash; but she is quite harmless."
+    },
+    {
+      "id": "b062",
+      "text": "And she has laid in a remarkable assortment of bargains."
+    },
+    {
+      "id": "b063",
+      "text": "There is something to please everybody."
+    }
+  ]
+}
