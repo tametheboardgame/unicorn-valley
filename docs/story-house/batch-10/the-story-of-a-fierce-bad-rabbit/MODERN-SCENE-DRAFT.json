@@ -1,0 +1,98 @@
+{
+  "id": "the-story-of-a-fierce-bad-rabbit",
+  "title": "The Story of a Fierce Bad Rabbit",
+  "stage": "hidden-editorial-draft",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original warm storybook watercolour, rural garden, no tracing or specific artist imitation",
+    "characters": "Gentle cream rabbit with pale green scarf. Impatient tawny rabbit in rust waistcoat. Both same size, clearly rabbits, not named Peter or Benjamin. Same green wooden bench and tree-root hollow. Gardener distant in muted blue clothing.",
+    "safety": "No weapons, assault, physical injury, detached tails/whiskers, hunting or chasing; Modern uses a startling thunderclap and apologies. Full Classic original unchanged with brief content note."
+  },
+  "format": "prose",
+  "scenes": [
+    {
+      "id": "two-rabbits",
+      "title": "Two Very Different Rabbits",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b002"
+      },
+      "classicArtAnchor": "b002",
+      "paragraphs": [
+        "There were two little rabbits who liked the same sunny garden. One was gentle and thoughtful; the other was always in a hurry to have his own way.",
+        "One morning the gentle rabbit sat on a green bench with a delicious carrot from his mother."
+      ],
+      "artPlan": "Sunny cottage garden, same green wooden bench, gentle cream-furred rabbit in pale green scarf with carrot, impatient tawny rabbit in rust waistcoat approaching from distant path; no menace."
+    },
+    {
+      "id": "the-carrot",
+      "title": "The Carrot Trouble",
+      "sourceBlocks": {
+        "first": "b003",
+        "last": "b005"
+      },
+      "classicArtAnchor": "b003",
+      "paragraphs": [
+        "The impatient rabbit saw the carrot and wanted it straight away. Instead of asking, he snatched it. The gentle rabbit was quite upset.",
+        "The impatient rabbit sat down to eat, but having the carrot all to himself did not make him a good friend."
+      ],
+      "artPlan": "Two rabbits, carrot in tawny rabbit's paw; cream rabbit looks disappointed, standing apart; no physical assault."
+    },
+    {
+      "id": "a-quiet-hideaway",
+      "title": "A Quiet Hideaway",
+      "sourceBlocks": {
+        "first": "b006",
+        "last": "b006"
+      },
+      "classicArtAnchor": "b006",
+      "paragraphs": [
+        "The gentle rabbit found a safe little hollow beneath a tree. He took a deep breath and waited until he felt better.",
+        "He wished his neighbour had simply asked him to share."
+      ],
+      "artPlan": "Cream rabbit curled comfortably under tree roots on quiet leafy grass; warm gentle light; no injury or fear."
+    },
+    {
+      "id": "a-surprise-in-the-garden",
+      "title": "A Surprise in the Garden",
+      "sourceBlocks": {
+        "first": "b007",
+        "last": "b010"
+      },
+      "classicArtAnchor": "b008",
+      "paragraphs": [
+        "A gardener came along the path. From far away, the impatient rabbit on the bench looked like a curious bird!",
+        "Just then there was an enormous clap of thunder. The startled rabbit bounded off so fast that his carrot tumbled to the ground."
+      ],
+      "artPlan": "Wide garden view, gardener at far end, approaching rain cloud, rabbit startled but not endangered; no gun, tool, violent action or hunting imagery."
+    },
+    {
+      "id": "the-empty-bench",
+      "title": "The Empty Bench",
+      "sourceBlocks": {
+        "first": "b011",
+        "last": "b012"
+      },
+      "classicArtAnchor": "b012",
+      "paragraphs": [
+        "When the gardener reached the bench, it was quite empty. There was only the carrot and a little tuft of loose fluff.",
+        "The gardener smiled, picked up the carrot and went on his way."
+      ],
+      "artPlan": "Empty green bench, fallen carrot and little ordinary loose fur tuft; distant gardener umbrella, gentle rainy garden; no detached body parts."
+    },
+    {
+      "id": "a-better-way",
+      "title": "A Better Way",
+      "sourceBlocks": {
+        "first": "b013",
+        "last": "b014"
+      },
+      "classicArtAnchor": "b013",
+      "paragraphs": [
+        "The gentle rabbit peeped out of his hollow and saw his neighbour racing past, looking rather embarrassed. The two rabbits were safe.",
+        "The impatient rabbit stopped. ‘Next time,’ he said, ‘I'll ask.’ The gentle rabbit smiled. A carrot can be shared, but kindness can grow."
+      ],
+      "artPlan": "Two safe rabbits reunited outside tree-root hollow, tawny rabbit apologetic; carrot-sharing suggested by smile and open paws, neither injured. Warm clearing after rain."
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "notice": "Source/editorial checkpoint, not runtime book.json. No generated or imported artwork and no activation.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "the-story-of-a-fierce-bad-rabbit",
+  "title": "The Story of a Fierce Bad Rabbit",
+  "originalPublication": 1906,
+  "defaultEdition": "story-house",
+  "description": "Two very different rabbits learn that sharing is better than grabbing.",
+  "tags": [
+    "animals",
+    "kindness",
+    "classic"
+  ],
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/45265/45265-h/45265-h.htm",
+    "sha256": "8787c42e5ff74315d642d22c1ead006eb3afbd9b598882dfa5ce41d3f65750e2",
+    "byteCount": 12414,
+    "edition": "Project Gutenberg 45265, actual later Warne Ltd. bound edition; original 1906 text, no first-print claim",
+    "extraction": "HTML 14 nonblank narrative text cells; remove bracketed numeric page markers and fold line whitespace. Preserve source capitalization and punctuation.",
+    "title": "The Story of a Fierce Bad Rabbit",
+    "originalPublication": 1906,
+    "author": "Beatrix Potter",
+    "rights": "Beatrix Potter (1866–1943), original work first published 1906. Original text and published original illustrations are public domain in the UK and US; later edition text apparatus and unidentified enhanced/new artwork are excluded."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "two-rabbits",
+        "title": "Two Very Different Rabbits",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "two-rabbits-p1",
+          "two-rabbits-p2"
+        ],
+        "markdown": "<!-- block:two-rabbits-p1 -->\nThere were two little rabbits who liked the same sunny garden. One was gentle and thoughtful; the other was always in a hurry to have his own way.\n\n<!-- block:two-rabbits-p2 -->\nOne morning the gentle rabbit sat on a green bench with a delicious carrot from his mother.\n"
+      },
+      {
+        "id": "the-carrot",
+        "title": "The Carrot Trouble",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "the-carrot-p1",
+          "the-carrot-p2"
+        ],
+        "markdown": "<!-- block:the-carrot-p1 -->\nThe impatient rabbit saw the carrot and wanted it straight away. Instead of asking, he snatched it. The gentle rabbit was quite upset.\n\n<!-- block:the-carrot-p2 -->\nThe impatient rabbit sat down to eat, but having the carrot all to himself did not make him a good friend.\n"
+      },
+      {
+        "id": "a-quiet-hideaway",
+        "title": "A Quiet Hideaway",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "a-quiet-hideaway-p1",
+          "a-quiet-hideaway-p2"
+        ],
+        "markdown": "<!-- block:a-quiet-hideaway-p1 -->\nThe gentle rabbit found a safe little hollow beneath a tree. He took a deep breath and waited until he felt better.\n\n<!-- block:a-quiet-hideaway-p2 -->\nHe wished his neighbour had simply asked him to share.\n"
+      },
+      {
+        "id": "a-surprise-in-the-garden",
+        "title": "A Surprise in the Garden",
+        "path": "chapters/04.md",
+        "blockIds": [
+          "a-surprise-in-the-garden-p1",
+          "a-surprise-in-the-garden-p2"
+        ],
+        "markdown": "<!-- block:a-surprise-in-the-garden-p1 -->\nA gardener came along the path. From far away, the impatient rabbit on the bench looked like a curious bird!\n\n<!-- block:a-surprise-in-the-garden-p2 -->\nJust then there was an enormous clap of thunder. The startled rabbit bounded off so fast that his carrot tumbled to the ground.\n"
+      },
+      {
+        "id": "the-empty-bench",
+        "title": "The Empty Bench",
+        "path": "chapters/05.md",
+        "blockIds": [
+          "the-empty-bench-p1",
+          "the-empty-bench-p2"
+        ],
+        "markdown": "<!-- block:the-empty-bench-p1 -->\nWhen the gardener reached the bench, it was quite empty. There was only the carrot and a little tuft of loose fluff.\n\n<!-- block:the-empty-bench-p2 -->\nThe gardener smiled, picked up the carrot and went on his way.\n"
+      },
+      {
+        "id": "a-better-way",
+        "title": "A Better Way",
+        "path": "chapters/06.md",
+        "blockIds": [
+          "a-better-way-p1",
+          "a-better-way-p2"
+        ],
+        "markdown": "<!-- block:a-better-way-p1 -->\nThe gentle rabbit peeped out of his hollow and saw his neighbour racing past, looking rather embarrassed. The two rabbits were safe.\n\n<!-- block:a-better-way-p2 -->\nThe impatient rabbit stopped. ‘Next time,’ he said, ‘I'll ask.’ The gentle rabbit smiled. A carrot can be shared, but kindness can grow.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001"
+        ],
+        "markdown": "<!-- block:b001 -->\nTHIS is a fierce bad Rabbit; look at his savage whiskers, and his claws and his turned-up tail.\n"
+      },
+      {
+        "id": "page-02",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-02.md",
+        "blockIds": [
+          "b002"
+        ],
+        "markdown": "<!-- block:b002 -->\nTHIS is a nice gentle Rabbit. His mother has given him a carrot.\n"
+      },
+      {
+        "id": "page-03",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-03.md",
+        "blockIds": [
+          "b003"
+        ],
+        "markdown": "<!-- block:b003 -->\nTHE bad Rabbit would like some carrot.\n"
+      },
+      {
+        "id": "page-04",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-04.md",
+        "blockIds": [
+          "b004"
+        ],
+        "markdown": "<!-- block:b004 -->\nHE doesn't say \"Please.\" He takes it!\n"
+      },
+      {
+        "id": "page-05",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-05.md",
+        "blockIds": [
+          "b005"
+        ],
+        "markdown": "<!-- block:b005 -->\nAND he scratches the good Rabbit very badly.\n"
+      },
+      {
+        "id": "page-06",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-06.md",
+        "blockIds": [
+          "b006"
+        ],
+        "markdown": "<!-- block:b006 -->\nTHE good Rabbit creeps away, and hides in a hole. It feels sad.\n"
+      },
+      {
+        "id": "page-07",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-07.md",
+        "blockIds": [
+          "b007"
+        ],
+        "markdown": "<!-- block:b007 -->\nTHIS is a man with a gun.\n"
+      },
+      {
+        "id": "page-08",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-08.md",
+        "blockIds": [
+          "b008"
+        ],
+        "markdown": "<!-- block:b008 -->\nHE sees something sitting on a bench. He thinks it is a very funny bird!\n"
+      },
+      {
+        "id": "page-09",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-09.md",
+        "blockIds": [
+          "b009"
+        ],
+        "markdown": "<!-- block:b009 -->\nHE comes creeping up behind the trees.\n"
+      },
+      {
+        "id": "page-10",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-10.md",
+        "blockIds": [
+          "b010"
+        ],
+        "markdown": "<!-- block:b010 -->\nAND then he shoots—Bang!\n"
+      },
+      {
+        "id": "page-11",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-11.md",
+        "blockIds": [
+          "b011"
+        ],
+        "markdown": "<!-- block:b011 -->\nTHIS is what happens—\n"
+      },
+      {
+        "id": "page-12",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-12.md",
+        "blockIds": [
+          "b012"
+        ],
+        "markdown": "<!-- block:b012 -->\nBUT this is all he finds on the bench, when he rushes up with his gun.\n"
+      },
+      {
+        "id": "page-13",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-13.md",
+        "blockIds": [
+          "b013"
+        ],
+        "markdown": "<!-- block:b013 -->\nTHE good Rabbit peeps out of its hole,\n"
+      },
+      {
+        "id": "page-14",
+        "title": "The Story of a Fierce Bad Rabbit",
+        "path": "editions/full-classic/pages/page-14.md",
+        "blockIds": [
+          "b014"
+        ],
+        "markdown": "<!-- block:b014 -->\nAND it sees the bad Rabbit tearing past—without any tail or whiskers!\n"
+      }
+    ],
+    "contentNote": "The original 1906 story contains an animal being scratched and threatened by a hunter, with an injury implied. The Modern edition tells a gentler version.",
+    "verseLineBreaks": false
+  },
+  "visualBible": {
+    "style": "Original warm storybook watercolour, rural garden, no tracing or specific artist imitation",
+    "characters": "Gentle cream rabbit with pale green scarf. Impatient tawny rabbit in rust waistcoat. Both same size, clearly rabbits, not named Peter or Benjamin. Same green wooden bench and tree-root hollow. Gardener distant in muted blue clothing.",
+    "safety": "No weapons, assault, physical injury, detached tails/whiskers, hunting or chasing; Modern uses a startling thunderclap and apologies. Full Classic original unchanged with brief content note."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-two-rabbits",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-story-of-a-fierce-bad-rabbit-01-two-rabbits.webp",
+      "scenePlan": "Sunny cottage garden, same green wooden bench, gentle cream-furred rabbit in pale green scarf with carrot, impatient tawny rabbit in rust waistcoat approaching from distant path; no menace.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "two-rabbits-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-02.md",
+        "blockId": "b002"
+      }
+    },
+    {
+      "id": "generated-02-the-carrot",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-story-of-a-fierce-bad-rabbit-02-the-carrot.webp",
+      "scenePlan": "Two rabbits, carrot in tawny rabbit's paw; cream rabbit looks disappointed, standing apart; no physical assault.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "the-carrot-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-03.md",
+        "blockId": "b003"
+      }
+    },
+    {
+      "id": "generated-03-a-quiet-hideaway",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-story-of-a-fierce-bad-rabbit-03-a-quiet-hideaway.webp",
+      "scenePlan": "Cream rabbit curled comfortably under tree roots on quiet leafy grass; warm gentle light; no injury or fear.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "a-quiet-hideaway-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-06.md",
+        "blockId": "b006"
+      }
+    },
+    {
+      "id": "generated-04-a-surprise-in-the-garden",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-story-of-a-fierce-bad-rabbit-04-a-surprise-in-the-garden.webp",
+      "scenePlan": "Wide garden view, gardener at far end, approaching rain cloud, rabbit startled but not endangered; no gun, tool, violent action or hunting imagery.",
+      "modern": {
+        "chapter": "chapters/04.md",
+        "blockId": "a-surprise-in-the-garden-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-08.md",
+        "blockId": "b008"
+      }
+    },
+    {
+      "id": "generated-05-the-empty-bench",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-story-of-a-fierce-bad-rabbit-05-the-empty-bench.webp",
+      "scenePlan": "Empty green bench, fallen carrot and little ordinary loose fur tuft; distant gardener umbrella, gentle rainy garden; no detached body parts.",
+      "modern": {
+        "chapter": "chapters/05.md",
+        "blockId": "the-empty-bench-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-12.md",
+        "blockId": "b012"
+      }
+    },
+    {
+      "id": "generated-06-a-better-way",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-story-of-a-fierce-bad-rabbit-06-a-better-way.webp",
+      "scenePlan": "Two safe rabbits reunited outside tree-root hollow, tawny rabbit apologetic; carrot-sharing suggested by smile and open paws, neither injured. Warm clearing after rain.",
+      "modern": {
+        "chapter": "chapters/06.md",
+        "blockId": "a-better-way-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-13.md",
+        "blockId": "b013"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-two-rabbits",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "Three visibly safe source-and-crop candidates, rights qualification held for exact early edition match; fourth sensitive crop held.",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 3
+  }
+}

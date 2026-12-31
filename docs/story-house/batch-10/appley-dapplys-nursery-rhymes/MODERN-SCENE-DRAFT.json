@@ -1,0 +1,105 @@
+{
+  "id": "appley-dapplys-nursery-rhymes",
+  "title": "Appley Dapply’s Nursery Rhymes",
+  "stage": "hidden-editorial-draft",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original warm storybook watercolour, tiny Edwardian woodland/cottage world, consistent soft palette, no tracing or specific artist imitation",
+    "characters": "Appley small warm-brown mouse with plum pinafore; Cottontail cream rabbit blue shawl, visitor black rabbit; Mr Pricklepin black-nosed grey-bearded hedgehog moss-green waistcoat; grey mouse mother cream apron; Diggory velvet-black mole ochre scarf; friendly pig cook blue apron; caramel-white guinea pig with blue tie and brass buttons.",
+    "safety": "No theft encouragement, sharp tools, unsafe cooking, or hazards. Distinct character silhouettes and repeat palette; each short rhyme original and read aloud naturally."
+  },
+  "format": "original verse; preserve line breaks",
+  "scenes": [
+    {
+      "id": "appley-dapply",
+      "title": "Appley Dapply",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b003"
+      },
+      "classicArtAnchor": "b001",
+      "paragraphs": [
+        "Little Appley sniffs the air,\nTarts and biscuits waiting there.\n‘May I have a crumb or two?’\n‘There is plenty here for you!’"
+      ],
+      "artPlan": "Small warm brown mouse in plum pinafore at cosy cottage cupboard, hostess mouse offers a plate of pie; no theft encouragement; keep cosy Edwardian scale."
+    },
+    {
+      "id": "cottontails-visitor",
+      "title": "Cottontail's Visitor",
+      "sourceBlocks": {
+        "first": "b004",
+        "last": "b006"
+      },
+      "classicArtAnchor": "b005",
+      "paragraphs": [
+        "Knock knock knock at morning light,\nCarrots waiting, orange bright.\nCottontail looks out to see\nA shy black bunny by a tree."
+      ],
+      "artPlan": "Cream rabbit Cottontail in blue shawl peeks out from timber cottage door; carrot basket on step, little black rabbit shyly waves just beyond."
+    },
+    {
+      "id": "mr-pricklepin",
+      "title": "Mr Pricklepin",
+      "sourceBlocks": {
+        "first": "b007",
+        "last": "b007"
+      },
+      "classicArtAnchor": "b007",
+      "paragraphs": [
+        "Mr Pricklepin, snug and small,\nLives beneath the ash tree tall.\nSpines like brushes, nose like night,\nA cup of tea makes morning bright."
+      ],
+      "artPlan": "Elderly hedgehog, black nose, grey beard, moss-green waistcoat outside ash-stump doorway with tiny cup and autumn leaves."
+    },
+    {
+      "id": "the-old-woman",
+      "title": "The Old Woman in a Shoe",
+      "sourceBlocks": {
+        "first": "b008",
+        "last": "b009"
+      },
+      "classicArtAnchor": "b009",
+      "paragraphs": [
+        "Inside a shoe with windows round,\nA mother mouse has cosy ground.\nHer little mice all laugh and play,\nThen tuck in close at end of day."
+      ],
+      "artPlan": "Large old russet shoe converted to cottage windows and miniature doorstep; mother grey mouse with cream apron and cheerful little mice gathering safely."
+    },
+    {
+      "id": "diggory-delvet",
+      "title": "Diggory Delvet",
+      "sourceBlocks": {
+        "first": "b010",
+        "last": "b010"
+      },
+      "classicArtAnchor": "b010",
+      "paragraphs": [
+        "Diggory makes hills in rows,\nUnderneath the meadow goes.\nVelvet coat and busy paws,\nUp he pops and takes a pause."
+      ],
+      "artPlan": "Round velvet-black mole in small ochre scarf emerging from fresh mounds amid meadow buttercups; natural digging, no tools."
+    },
+    {
+      "id": "gravy-and-potatoes",
+      "title": "Gravy and Potatoes",
+      "sourceBlocks": {
+        "first": "b011",
+        "last": "b011"
+      },
+      "classicArtAnchor": "b011",
+      "paragraphs": [
+        "Golden spuds and gravy brown,\nDinner time in mousey town.\nLet the grown-ups dish it out,\nThen sit together all about."
+      ],
+      "artPlan": "Friendly pig cook in blue apron serves a cosy supper at a small kitchen table; serving bowl of potatoes, no hot oven action or danger."
+    },
+    {
+      "id": "the-guinea-pig",
+      "title": "The Amiable Guinea-pig",
+      "sourceBlocks": {
+        "first": "b012",
+        "last": "b014"
+      },
+      "classicArtAnchor": "b013",
+      "paragraphs": [
+        "Guinea-pig with whiskers wide,\nButtons shining, blue tie tied.\nWith a skip on tiny feet,\nOff he goes down Clover Street."
+      ],
+      "artPlan": "Dapper caramel-and-white guinea pig in sky-blue tie, big brass buttons and tidy brushed hair, strolling through tiny cobbled village; same gentle handmade book style."
+    }
+  ]
+}

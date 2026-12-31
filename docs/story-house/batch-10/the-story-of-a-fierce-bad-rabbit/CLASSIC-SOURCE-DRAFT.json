@@ -1,0 +1,92 @@
+{
+  "id": "the-story-of-a-fierce-bad-rabbit",
+  "stage": "hidden-source-draft",
+  "source": {
+    "url": "https://www.gutenberg.org/files/45265/45265-h/45265-h.htm",
+    "sha256": "8787c42e5ff74315d642d22c1ead006eb3afbd9b598882dfa5ce41d3f65750e2",
+    "byteCount": 12414,
+    "edition": "Project Gutenberg 45265, actual later Warne Ltd. bound edition; original 1906 text, no first-print claim",
+    "extraction": "HTML 14 nonblank narrative text cells; remove bracketed numeric page markers and fold line whitespace. Preserve source capitalization and punctuation.",
+    "title": "The Story of a Fierce Bad Rabbit",
+    "originalPublication": 1906,
+    "author": "Beatrix Potter",
+    "rights": "Beatrix Potter (1866–1943), original work first published 1906. Original text and published original illustrations are public domain in the UK and US; later edition text apparatus and unidentified enhanced/new artwork are excluded."
+  },
+  "counts": {
+    "blocks": 14,
+    "words": 139,
+    "verseLines": 0
+  },
+  "blocks": [
+    {
+      "id": "b001",
+      "text": "THIS is a fierce bad Rabbit; look at his savage whiskers, and his claws and his turned-up tail.",
+      "sourceCell": 1
+    },
+    {
+      "id": "b002",
+      "text": "THIS is a nice gentle Rabbit. His mother has given him a carrot.",
+      "sourceCell": 2
+    },
+    {
+      "id": "b003",
+      "text": "THE bad Rabbit would like some carrot.",
+      "sourceCell": 5
+    },
+    {
+      "id": "b004",
+      "text": "HE doesn't say \"Please.\" He takes it!",
+      "sourceCell": 6
+    },
+    {
+      "id": "b005",
+      "text": "AND he scratches the good Rabbit very badly.",
+      "sourceCell": 9
+    },
+    {
+      "id": "b006",
+      "text": "THE good Rabbit creeps away, and hides in a hole. It feels sad.",
+      "sourceCell": 10
+    },
+    {
+      "id": "b007",
+      "text": "THIS is a man with a gun.",
+      "sourceCell": 12
+    },
+    {
+      "id": "b008",
+      "text": "HE sees something sitting on a bench. He thinks it is a very funny bird!",
+      "sourceCell": 15
+    },
+    {
+      "id": "b009",
+      "text": "HE comes creeping up behind the trees.",
+      "sourceCell": 17
+    },
+    {
+      "id": "b010",
+      "text": "AND then he shoots—Bang!",
+      "sourceCell": 18
+    },
+    {
+      "id": "b011",
+      "text": "THIS is what happens—",
+      "sourceCell": 21
+    },
+    {
+      "id": "b012",
+      "text": "BUT this is all he finds on the bench, when he rushes up with his gun.",
+      "sourceCell": 22
+    },
+    {
+      "id": "b013",
+      "text": "THE good Rabbit peeps out of its hole,",
+      "sourceCell": 24
+    },
+    {
+      "id": "b014",
+      "text": "AND it sees the bad Rabbit tearing past—without any tail or whiskers!",
+      "sourceCell": 27
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "status": "source and crops actually viewed; no final rights clearance and no assets materialized",
+  "source": {
+    "edition": "NYPL archive catalogues original 1906, actual digitized copy is undated Warne Ltd. later bound edition, not wallet panorama",
+    "url": "https://archive.org/download/storyoffiercebad00pott/storyoffiercebad00pott.pdf",
+    "catalogue": "https://archive.org/details/storyoffiercebad00pott",
+    "sha256": "5188babc6f89d29e391d7463fbb4051cb7c41af76a0e6518b4e6131b7be39026",
+    "byteCount": 1152517,
+    "pdfLeaves": 60,
+    "attribution": "Beatrix Potter, illustrator per NYPL catalogue. Original 1906 artwork PD UK/US, but exact early-print identification for isolated later-impression artwork still to verify. No later edition copyright assumed cleared."
+  },
+  "render": "PyMuPDF RGB alpha false Matrix(2,2), crop coordinates x0,y0,x1,y1 in render pixels; Pillow RGB PNG. SHA256 describes source decoded pixel data and actual cropped pixels/PNG, not publication file.",
+  "candidates": [
+    {
+      "leaf": 12,
+      "sourceRenderDimensions": [
+        456,
+        690
+      ],
+      "sourcePixelSha256": "019ba6d651f593f7b96c15af9c1fb32f6bb47ddf5fadbbd6434b550bc38bdff1",
+      "cropPx": [
+        38,
+        140,
+        435,
+        490
+      ],
+      "cropDimensions": [
+        397,
+        350
+      ],
+      "cropPixelSha256": "9c04006f05d451e63a92b865ef91db55a92581cbc90c3afeaaba1088c7a690b4",
+      "cropPngSha256": "f293552884085758acda0c020fcc71b06cb459b786eaad934d0489fb8ccd9a67",
+      "classicAnchor": "b001",
+      "description": "Fierce rabbit alone",
+      "status": "visual safety checked; rights/edition attribution hold until independent exact 1906 art match",
+      "plannedDestination": "illustrations/historic/fierce-bad-rabbit-leaf-012.webp"
+    },
+    {
+      "leaf": 17,
+      "sourceRenderDimensions": [
+        456,
+        690
+      ],
+      "sourcePixelSha256": "e12843ecef5e8c0e7faa1e4136c49b3fa66cdf9d0853d154f2024cd5e334b4fc",
+      "cropPx": [
+        35,
+        90,
+        405,
+        535
+      ],
+      "cropDimensions": [
+        370,
+        445
+      ],
+      "cropPixelSha256": "4716b7d1f82f18c848eb018081b43976e06b799561761a3e430da2114a702884",
+      "cropPngSha256": "ad0decc927e6120f615351945ce3796f75080cdbf2f84858b7bc0aefde8c84f8",
+      "classicAnchor": "b002",
+      "description": "Gentle rabbit with carrot on bench",
+      "status": "visual safety checked; rights/edition attribution hold until independent exact 1906 art match",
+      "plannedDestination": "illustrations/historic/fierce-bad-rabbit-leaf-017.webp"
+    },
+    {
+      "leaf": 29,
+      "sourceRenderDimensions": [
+        456,
+        690
+      ],
+      "sourcePixelSha256": "917d326a126d0452e2f216255dc977fc40ce238f1bc168556aa0c63951b15ee3",
+      "cropPx": [
+        10,
+        145,
+        398,
+        420
+      ],
+      "cropDimensions": [
+        388,
+        275
+      ],
+      "cropPixelSha256": "07df32db2cd47811ecd9606f633d7cc363b364a9896980a7b715d2612b37c6ad",
+      "cropPngSha256": "e03eff4e19907fb31a73fd39156a2cd88d575de6bc6e4681c7635f6aee77312b",
+      "classicAnchor": "b006",
+      "description": "Gentle rabbit tucked under tree roots",
+      "status": "visual safety checked; rights/edition attribution hold until independent exact 1906 art match",
+      "plannedDestination": "illustrations/historic/fierce-bad-rabbit-leaf-029.webp"
+    },
+    {
+      "leaf": 53,
+      "sourceRenderDimensions": [
+        456,
+        690
+      ],
+      "sourcePixelSha256": "07242ccff0d13ec32fce4cff7b8c3864c974234eba27ba68fcd88e782685a3ec",
+      "cropPx": [
+        15,
+        152,
+        438,
+        500
+      ],
+      "cropDimensions": [
+        423,
+        348
+      ],
+      "cropPixelSha256": "977b492e78be998ab899700ec9e4df08c2f37504a66c7e1d57418681e8acb366",
+      "cropPngSha256": "8be4101de8b8541a6662cc487ed234f7d382919837a2e3b4ced27b377dfd0c1c",
+      "classicAnchor": "b013",
+      "description": "Gentle rabbit looks out of hollow; distant figure in background",
+      "status": "hold: distant figure in historic hunting scene; no inclusion",
+      "plannedDestination": "illustrations/historic/fierce-bad-rabbit-leaf-053.webp"
+    }
+  ],
+  "holds": "All other leaves withheld. No weapons, assault, hunter, detached body parts or injury art to use. No binary publication or upload."
+}

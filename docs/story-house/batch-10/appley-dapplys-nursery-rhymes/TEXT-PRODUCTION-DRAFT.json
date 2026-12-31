@@ -1,0 +1,303 @@
+{
+  "notice": "Source/editorial checkpoint, not runtime book.json. No generated or imported artwork and no activation.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "appley-dapplys-nursery-rhymes",
+  "title": "Appley Dapply’s Nursery Rhymes",
+  "originalPublication": 1917,
+  "defaultEdition": "story-house",
+  "description": "Seven playful woodland nursery rhymes for reading aloud.",
+  "tags": [
+    "animals",
+    "poetry",
+    "bedtime",
+    "classic"
+  ],
+  "classicSource": {
+    "url": "https://www.gatewaytotheclassics.com/offerings/displayitem.php?item=books%2Fpotter%2Frhymes%2Fappley",
+    "sha256": "222467a9efc286306b04b7f2fc64fcbf395f4590612ff667aad2d486a8f50c1c",
+    "byteCount": 8863,
+    "edition": "Gateway to the Classics, independent actual digital text; physical impression unspecified, original 1917 rhymes only",
+    "extraction": "14 div.stanzalast groups of p.L0/L2 verse lines; strip trailing spaces, normalize thin spaces, preserve original case, punctuation and line/stanza structure. Verse clusters grouped as seven poems for editorial navigation; headings descriptive, not source titles.",
+    "title": "Appley Dapply’s Nursery Rhymes",
+    "originalPublication": 1917,
+    "author": "Beatrix Potter",
+    "rights": "Beatrix Potter (1866–1943), original work first published 1917. Original text and published original illustrations are public domain in the UK and US; later edition text apparatus and unidentified enhanced/new artwork are excluded."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "appley-dapply",
+        "title": "Appley Dapply",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "appley-dapply-p1"
+        ],
+        "markdown": "<!-- block:appley-dapply-p1 -->\nLittle Appley sniffs the air,  \nTarts and biscuits waiting there.  \n‘May I have a crumb or two?’  \n‘There is plenty here for you!’\n"
+      },
+      {
+        "id": "cottontails-visitor",
+        "title": "Cottontail's Visitor",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "cottontails-visitor-p1"
+        ],
+        "markdown": "<!-- block:cottontails-visitor-p1 -->\nKnock knock knock at morning light,  \nCarrots waiting, orange bright.  \nCottontail looks out to see  \nA shy black bunny by a tree.\n"
+      },
+      {
+        "id": "mr-pricklepin",
+        "title": "Mr Pricklepin",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "mr-pricklepin-p1"
+        ],
+        "markdown": "<!-- block:mr-pricklepin-p1 -->\nMr Pricklepin, snug and small,  \nLives beneath the ash tree tall.  \nSpines like brushes, nose like night,  \nA cup of tea makes morning bright.\n"
+      },
+      {
+        "id": "the-old-woman",
+        "title": "The Old Woman in a Shoe",
+        "path": "chapters/04.md",
+        "blockIds": [
+          "the-old-woman-p1"
+        ],
+        "markdown": "<!-- block:the-old-woman-p1 -->\nInside a shoe with windows round,  \nA mother mouse has cosy ground.  \nHer little mice all laugh and play,  \nThen tuck in close at end of day.\n"
+      },
+      {
+        "id": "diggory-delvet",
+        "title": "Diggory Delvet",
+        "path": "chapters/05.md",
+        "blockIds": [
+          "diggory-delvet-p1"
+        ],
+        "markdown": "<!-- block:diggory-delvet-p1 -->\nDiggory makes hills in rows,  \nUnderneath the meadow goes.  \nVelvet coat and busy paws,  \nUp he pops and takes a pause.\n"
+      },
+      {
+        "id": "gravy-and-potatoes",
+        "title": "Gravy and Potatoes",
+        "path": "chapters/06.md",
+        "blockIds": [
+          "gravy-and-potatoes-p1"
+        ],
+        "markdown": "<!-- block:gravy-and-potatoes-p1 -->\nGolden spuds and gravy brown,  \nDinner time in mousey town.  \nLet the grown-ups dish it out,  \nThen sit together all about.\n"
+      },
+      {
+        "id": "the-guinea-pig",
+        "title": "The Amiable Guinea-pig",
+        "path": "chapters/07.md",
+        "blockIds": [
+          "the-guinea-pig-p1"
+        ],
+        "markdown": "<!-- block:the-guinea-pig-p1 -->\nGuinea-pig with whiskers wide,  \nButtons shining, blue tie tied.  \nWith a skip on tiny feet,  \nOff he goes down Clover Street.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "Appley Dapply’s Nursery Rhymes",
+        "navigationTitle": "Appley Dapply",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003"
+        ],
+        "markdown": "<!-- block:b001 -->\nAppley Dapply, a little brown mouse,  \nGoes to the cupboard in somebody's house.\n\n<!-- block:b002 -->\nIn somebody's cupboard  \nThere's everything nice,  \nCake, cheese, jam, biscuits,  \n—All charming for mice!\n\n<!-- block:b003 -->\nAppley Dapply has little sharp eyes,  \nAnd Appley Dapply is so fond of pies!\n"
+      },
+      {
+        "id": "page-02",
+        "title": "Appley Dapply’s Nursery Rhymes",
+        "navigationTitle": "Cottontail's Visitor",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-02.md",
+        "blockIds": [
+          "b004",
+          "b005",
+          "b006"
+        ],
+        "markdown": "<!-- block:b004 -->\nNow who is this knocking  \nAt Cottontail's door?  \nTap tappit! Tap tappit!  \nShe's heard it before?\n\n<!-- block:b005 -->\nAnd when she peeps out  \nthere is nobody there,  \nBut a present of carrots  \nput down on the stair.\n\n<!-- block:b006 -->\nHark! I hear it again!  \nTap, tap, tappit! Tap tappit!  \nWhy—I really believe it's  \nA little black rabbit!\n"
+      },
+      {
+        "id": "page-03",
+        "title": "Appley Dapply’s Nursery Rhymes",
+        "navigationTitle": "Mr Pricklepin",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-03.md",
+        "blockIds": [
+          "b007"
+        ],
+        "markdown": "<!-- block:b007 -->\nOld Mr. Pricklepin has never a cushion  \nto stick his pins in,  \nHis nose is black and  \nhis beard is gray,  \nAnd he lives in an ash stump  \nover the way.\n"
+      },
+      {
+        "id": "page-04",
+        "title": "Appley Dapply’s Nursery Rhymes",
+        "navigationTitle": "The Old Woman in a Shoe",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-04.md",
+        "blockIds": [
+          "b008",
+          "b009"
+        ],
+        "markdown": "<!-- block:b008 -->\nYou know the old woman  \nWho lived in the shoe?  \nAnd had so many children  \nShe didn't know what to do?\n\n<!-- block:b009 -->\nI think if she lived in a little shoe-house—  \nThat little old woman was surely a mouse!\n"
+      },
+      {
+        "id": "page-05",
+        "title": "Appley Dapply’s Nursery Rhymes",
+        "navigationTitle": "Diggory Delvet",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-05.md",
+        "blockIds": [
+          "b010"
+        ],
+        "markdown": "<!-- block:b010 -->\nDiggory Diggory Delvet!  \nA little old man in black velvet;  \nHe digs and he delves—  \nYou can see for yourselves  \nThe mounds dug by Diggory Delvet.\n"
+      },
+      {
+        "id": "page-06",
+        "title": "Appley Dapply’s Nursery Rhymes",
+        "navigationTitle": "Gravy and Potatoes",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-06.md",
+        "blockIds": [
+          "b011"
+        ],
+        "markdown": "<!-- block:b011 -->\nGravy and potatoes  \nIn a good brown pot—  \nPut them in the oven,  \nand serve them very hot!\n"
+      },
+      {
+        "id": "page-07",
+        "title": "Appley Dapply’s Nursery Rhymes",
+        "navigationTitle": "The Amiable Guinea-pig",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-07.md",
+        "blockIds": [
+          "b012",
+          "b013",
+          "b014"
+        ],
+        "markdown": "<!-- block:b012 -->\nThere once was an amiable  \nguinea-pig,  \nWho brushed back his hair like  \na periwig—\n\n<!-- block:b013 -->\nHe wore a sweet tie,  \nAs blue as the sky—\n\n<!-- block:b014 -->\nAnd his whiskers and buttons  \nWere very big.\n"
+      }
+    ],
+    "contentNote": null,
+    "verseLineBreaks": true
+  },
+  "visualBible": {
+    "style": "Original warm storybook watercolour, tiny Edwardian woodland/cottage world, consistent soft palette, no tracing or specific artist imitation",
+    "characters": "Appley small warm-brown mouse with plum pinafore; Cottontail cream rabbit blue shawl, visitor black rabbit; Mr Pricklepin black-nosed grey-bearded hedgehog moss-green waistcoat; grey mouse mother cream apron; Diggory velvet-black mole ochre scarf; friendly pig cook blue apron; caramel-white guinea pig with blue tie and brass buttons.",
+    "safety": "No theft encouragement, sharp tools, unsafe cooking, or hazards. Distinct character silhouettes and repeat palette; each short rhyme original and read aloud naturally."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-appley-dapply",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/appley-dapplys-nursery-rhymes-01-appley-dapply.webp",
+      "scenePlan": "Small warm brown mouse in plum pinafore at cosy cottage cupboard, hostess mouse offers a plate of pie; no theft encouragement; keep cosy Edwardian scale.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "appley-dapply-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b001"
+      }
+    },
+    {
+      "id": "generated-02-cottontails-visitor",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/appley-dapplys-nursery-rhymes-02-cottontails-visitor.webp",
+      "scenePlan": "Cream rabbit Cottontail in blue shawl peeks out from timber cottage door; carrot basket on step, little black rabbit shyly waves just beyond.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "cottontails-visitor-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-02.md",
+        "blockId": "b005"
+      }
+    },
+    {
+      "id": "generated-03-mr-pricklepin",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/appley-dapplys-nursery-rhymes-03-mr-pricklepin.webp",
+      "scenePlan": "Elderly hedgehog, black nose, grey beard, moss-green waistcoat outside ash-stump doorway with tiny cup and autumn leaves.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "mr-pricklepin-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-03.md",
+        "blockId": "b007"
+      }
+    },
+    {
+      "id": "generated-04-the-old-woman",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/appley-dapplys-nursery-rhymes-04-the-old-woman.webp",
+      "scenePlan": "Large old russet shoe converted to cottage windows and miniature doorstep; mother grey mouse with cream apron and cheerful little mice gathering safely.",
+      "modern": {
+        "chapter": "chapters/04.md",
+        "blockId": "the-old-woman-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-04.md",
+        "blockId": "b009"
+      }
+    },
+    {
+      "id": "generated-05-diggory-delvet",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/appley-dapplys-nursery-rhymes-05-diggory-delvet.webp",
+      "scenePlan": "Round velvet-black mole in small ochre scarf emerging from fresh mounds amid meadow buttercups; natural digging, no tools.",
+      "modern": {
+        "chapter": "chapters/05.md",
+        "blockId": "diggory-delvet-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-05.md",
+        "blockId": "b010"
+      }
+    },
+    {
+      "id": "generated-06-gravy-and-potatoes",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/appley-dapplys-nursery-rhymes-06-gravy-and-potatoes.webp",
+      "scenePlan": "Friendly pig cook in blue apron serves a cosy supper at a small kitchen table; serving bowl of potatoes, no hot oven action or danger.",
+      "modern": {
+        "chapter": "chapters/06.md",
+        "blockId": "gravy-and-potatoes-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-06.md",
+        "blockId": "b011"
+      }
+    },
+    {
+      "id": "generated-07-the-guinea-pig",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/appley-dapplys-nursery-rhymes-07-the-guinea-pig.webp",
+      "scenePlan": "Dapper caramel-and-white guinea pig in sky-blue tie, big brass buttons and tidy brushed hair, strolling through tiny cobbled village; same gentle handmade book style.",
+      "modern": {
+        "chapter": "chapters/07.md",
+        "blockId": "the-guinea-pig-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-07.md",
+        "blockId": "b013"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-appley-dapply",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "Hold all art pending independent physical 1917 witness and asset-specific origin verification.",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 0
+  }
+}

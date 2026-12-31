@@ -1,0 +1,106 @@
+{
+  "id": "appley-dapplys-nursery-rhymes",
+  "stage": "hidden-source-draft",
+  "source": {
+    "url": "https://www.gatewaytotheclassics.com/offerings/displayitem.php?item=books%2Fpotter%2Frhymes%2Fappley",
+    "sha256": "222467a9efc286306b04b7f2fc64fcbf395f4590612ff667aad2d486a8f50c1c",
+    "byteCount": 8863,
+    "edition": "Gateway to the Classics, independent actual digital text; physical impression unspecified, original 1917 rhymes only",
+    "extraction": "14 div.stanzalast groups of p.L0/L2 verse lines; strip trailing spaces, normalize thin spaces, preserve original case, punctuation and line/stanza structure. Verse clusters grouped as seven poems for editorial navigation; headings descriptive, not source titles.",
+    "title": "Appley Dapply’s Nursery Rhymes",
+    "originalPublication": 1917,
+    "author": "Beatrix Potter",
+    "rights": "Beatrix Potter (1866–1943), original work first published 1917. Original text and published original illustrations are public domain in the UK and US; later edition text apparatus and unidentified enhanced/new artwork are excluded."
+  },
+  "counts": {
+    "blocks": 14,
+    "words": 239,
+    "verseLines": 49
+  },
+  "blocks": [
+    {
+      "text": "Appley Dapply, a little brown mouse,\nGoes to the cupboard in somebody's house.",
+      "poemId": "appley-dapply",
+      "descriptiveTitle": "Appley Dapply",
+      "id": "b001"
+    },
+    {
+      "text": "In somebody's cupboard\nThere's everything nice,\nCake, cheese, jam, biscuits,\n—All charming for mice!",
+      "poemId": "appley-dapply",
+      "descriptiveTitle": "Appley Dapply",
+      "id": "b002"
+    },
+    {
+      "text": "Appley Dapply has little sharp eyes,\nAnd Appley Dapply is so fond of pies!",
+      "poemId": "appley-dapply",
+      "descriptiveTitle": "Appley Dapply",
+      "id": "b003"
+    },
+    {
+      "text": "Now who is this knocking\nAt Cottontail's door?\nTap tappit! Tap tappit!\nShe's heard it before?",
+      "poemId": "cottontails-visitor",
+      "descriptiveTitle": "Cottontail's Visitor",
+      "id": "b004"
+    },
+    {
+      "text": "And when she peeps out\nthere is nobody there,\nBut a present of carrots\nput down on the stair.",
+      "poemId": "cottontails-visitor",
+      "descriptiveTitle": "Cottontail's Visitor",
+      "id": "b005"
+    },
+    {
+      "text": "Hark! I hear it again!\nTap, tap, tappit! Tap tappit!\nWhy—I really believe it's\nA little black rabbit!",
+      "poemId": "cottontails-visitor",
+      "descriptiveTitle": "Cottontail's Visitor",
+      "id": "b006"
+    },
+    {
+      "text": "Old Mr. Pricklepin has never a cushion\nto stick his pins in,\nHis nose is black and\nhis beard is gray,\nAnd he lives in an ash stump\nover the way.",
+      "poemId": "mr-pricklepin",
+      "descriptiveTitle": "Mr Pricklepin",
+      "id": "b007"
+    },
+    {
+      "text": "You know the old woman\nWho lived in the shoe?\nAnd had so many children\nShe didn't know what to do?",
+      "poemId": "the-old-woman",
+      "descriptiveTitle": "The Old Woman in a Shoe",
+      "id": "b008"
+    },
+    {
+      "text": "I think if she lived in a little shoe-house—\nThat little old woman was surely a mouse!",
+      "poemId": "the-old-woman",
+      "descriptiveTitle": "The Old Woman in a Shoe",
+      "id": "b009"
+    },
+    {
+      "text": "Diggory Diggory Delvet!\nA little old man in black velvet;\nHe digs and he delves—\nYou can see for yourselves\nThe mounds dug by Diggory Delvet.",
+      "poemId": "diggory-delvet",
+      "descriptiveTitle": "Diggory Delvet",
+      "id": "b010"
+    },
+    {
+      "text": "Gravy and potatoes\nIn a good brown pot—\nPut them in the oven,\nand serve them very hot!",
+      "poemId": "gravy-and-potatoes",
+      "descriptiveTitle": "Gravy and Potatoes",
+      "id": "b011"
+    },
+    {
+      "text": "There once was an amiable\nguinea-pig,\nWho brushed back his hair like\na periwig—",
+      "poemId": "the-guinea-pig",
+      "descriptiveTitle": "The Amiable Guinea-pig",
+      "id": "b012"
+    },
+    {
+      "text": "He wore a sweet tie,\nAs blue as the sky—",
+      "poemId": "the-guinea-pig",
+      "descriptiveTitle": "The Amiable Guinea-pig",
+      "id": "b013"
+    },
+    {
+      "text": "And his whiskers and buttons\nWere very big.",
+      "poemId": "the-guinea-pig",
+      "descriptiveTitle": "The Amiable Guinea-pig",
+      "id": "b014"
+    }
+  ]
+}
