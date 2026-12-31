@@ -1,0 +1,102 @@
+{
+  "dedicatoryPoem": [
+    "Child of the pure unclouded brow\n    And dreaming eyes of wonder!\nThough time be fleet, and I and thou\n    Are half a life asunder,\nThy loving smile will surely hail\nThe love-gift of a fairy-tale.\n\nI have not seen thy sunny face,\n    Nor heard thy silver laughter;\nNo thought of me shall find a place\n    In thy young life’s hereafter—\nEnough that now thou wilt not fail\nTo listen to my fairy-tale.\n\nA tale begun in other days,\n    When summer suns were glowing—\nA simple chime, that served to time\n    The rhythm of our rowing—\nWhose echoes live in memory yet,\nThough envious years would say ‘forget.’\n\nCome, hearken then, ere voice of dread,\n    With bitter tidings laden,\nShall summon to unwelcome bed\n    A melancholy maiden!\nWe are but older children, dear,\nWho fret to find our bedtime near.\n\nWithout, the frost, the blinding snow,\n    The storm-wind’s moody madness—\nWithin, the firelight’s ruddy glow,\n    And childhood’s nest of gladness.\nThe magic words shall hold thee fast:\nThou shalt not heed the raving blast.\n\nAnd though the shadow of a sigh\n    May tremble through the story,\nFor ‘happy summer days’ gone by,\n    And vanish’d summer glory—\nIt shall not touch with breath of bale\nThe pleasance of our fairy-tale."
+  ],
+  "contents": [
+    "CHAPTER I. Looking-Glass House",
+    "CHAPTER II. The Garden of Live Flowers",
+    "CHAPTER III. Looking-Glass Insects",
+    "CHAPTER IV. Tweedledum And Tweedledee",
+    "CHAPTER V. Wool and Water",
+    "CHAPTER VI. Humpty Dumpty",
+    "CHAPTER VII. The Lion and the Unicorn",
+    "CHAPTER VIII. “It’s my own Invention”",
+    "CHAPTER IX. Queen Alice",
+    "CHAPTER X. Shaking",
+    "CHAPTER XI. Waking",
+    "CHAPTER XII. Which Dreamed it?"
+  ],
+  "dramatisPersonae": [
+    [
+      "WHITE",
+      "",
+      "",
+      "RED.",
+      ""
+    ],
+    [
+      "PIECES.",
+      "PAWNS.",
+      "",
+      "PAWNS.",
+      "PIECES."
+    ],
+    [
+      "Tweedledee.",
+      "Daisy.",
+      "",
+      "Daisy.",
+      "Humpty Dumpty."
+    ],
+    [
+      "Unicorn.",
+      "Haigha.",
+      "",
+      "Messenger.",
+      "Carpenter."
+    ],
+    [
+      "Sheep.",
+      "Oyster.",
+      "",
+      "Oyster.",
+      "Walrus."
+    ],
+    [
+      "W. Queen.",
+      "“Lily.”",
+      "",
+      "Tiger-lily.",
+      "R. Queen."
+    ],
+    [
+      "W. King.",
+      "Fawn.",
+      "",
+      "Rose.",
+      "R. King."
+    ],
+    [
+      "Aged man.",
+      "Oyster.",
+      "",
+      "Oyster.",
+      "Crow."
+    ],
+    [
+      "W. Knight.",
+      "Hatta.",
+      "",
+      "Frog.",
+      "R. Knight."
+    ],
+    [
+      "Tweedledum.",
+      "Daisy.",
+      "",
+      "Daisy.",
+      "Lion."
+    ]
+  ],
+  "chessLegend": [
+    "DRAMATIS PERSONÆ. (As arranged before commencement of game.)",
+    "White Pawn (Alice) to play, and win in eleven moves."
+  ],
+  "chessMoves": [
+    "1. Alice meets R. Q.\n            1. R. Q. to K. R.’s 4th\n2. Alice through Q.’s 3d (by railway) to 4th (Tweedledum and Tweedledee)\n            2. W. Q. to Q. B.’s 4th (after shawl)\n3. Alice meets W. Q. (with shawl)\n            3. W. Q. to Q.B.’s 5th (becomes sheep)\n4. Alice to Q.’s 5th (shop, river, shop)\n            4. W. Q. to K. B.’s 8th (leaves egg on shelf)\n5. Alice to Q.’s 6th (Humpty Dumpty)\n            5. W. Q. to Q. B.’s 8th (flying from R. Kt.)\n6. Alice to Q.’s 7th (forest)\n            6. R. Kt. to K.’s 2nd (ch.)\n7. W.Kt. takes R.Kt.\n            7. W. Kt. to K. B’s 5th\n8. Alice to Q.’s 8th (coronation)\n            8. R. Q. to K.’s sq. (examination)\n9. Alice becomes Queen\n            9. Queens castle\n10. Alice castles (feast)\n            10. W.Q. to Q.R.’s 6th (soup)\n11. Alice takes R.Q. & wins"
+  ],
+  "image": {
+    "source": "https://www.gutenberg.org/cache/epub/12/images/fig01.jpg",
+    "alt": "Chessboard diagram; Red at top, White at bottom."
+  }
+}
