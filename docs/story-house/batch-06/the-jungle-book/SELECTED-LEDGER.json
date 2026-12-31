@@ -2,7 +2,7 @@
   "title": "the-jungle-book",
   "state": "partial selected exact sources",
   "planned": 27,
-  "staged": 7,
+  "staged": 15,
   "selected": [
     {
       "id": "01-a-little-brother",
@@ -33,6 +33,62 @@
       "alt": "Older Mowgli listens to Baloo and Bagheera among the wolves at Council Rock."
     },
     {
+      "id": "03-red-flower",
+      "filename": "everhorn-story-house-b06-the-jungle-book-03-red-flower.png",
+      "driveId": "1QIPC4KHBPcH6VZnxjoVAVXhoCFTNvh1k",
+      "sourceSha256": "5830c18b3373c2215b0711a1b0a4bbecca5ea35f9a2622e89997422e45b6c195",
+      "sourceBytes": 3474634,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Same Mowgli green/rust upright tearful beside aged Akela, distant tiger and retreating wolves at dusk, no fire or pot handling; safe emotional climax.",
+      "alt": "Mowgli and old Akela stand near Council Rock as Shere Khan and the other wolves withdraw."
+    },
+    {
+      "id": "04-pack-sings",
+      "filename": "everhorn-story-house-b06-the-jungle-book-04-pack-sings.png",
+      "driveId": "1S4u8Ej80lD2mk9866dZY46rA8JPitJgN",
+      "sourceSha256": "a580db33a1aa7dd5a961d0f3ab7908b8a9d305c36f02baf634c78b23538dcf5b",
+      "sourceBytes": 3559881,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Exactly four distinct adult wolves with charcoal Grey Brother and three warmer coats, walking calmly at sunrise, no prey or pursuit.",
+      "alt": "Four grown wolf siblings walk together across a forest ridge at dawn."
+    },
+    {
+      "id": "05-lesson",
+      "filename": "everhorn-story-house-b06-the-jungle-book-05-lesson.png",
+      "driveId": "1jY8ReQThX7X5TzNXMDqgHOeyt7nYn-N1",
+      "sourceSha256": "da2a1e85262fff39da509061ba9ebab67006c1900b800c5009f90529b7670a53",
+      "sourceBytes": 3710742,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Same exact Mowgli and Baloo, natural grey langurs with long tails established above; gentle lesson in soft forest light.",
+      "alt": "Mowgli listens to Baloo’s lesson while the curious monkeys watch from the branches."
+    },
+    {
+      "id": "09-human-home",
+      "filename": "everhorn-story-house-b06-the-jungle-book-09-human-home.png",
+      "driveId": "11zktaWEJZB4Af6703OPPLyOkc21mW2Br",
+      "sourceSha256": "478e9b12d2caa936ffb8fee3a294155ffed97caa939be8122b117e8e2f058db4",
+      "sourceBytes": 3412093,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Exact older Mowgli face and curly hair, cream/teal village outfit, dignified Messua cream/rust sari, offers food, authentic village doorway.",
+      "alt": "Messua warmly welcomes Mowgli at her village doorway with food and new clothes."
+    },
+    {
       "id": "13-little-seal",
       "filename": "everhorn-story-house-b06-the-jungle-book-13-little-seal.png",
       "driveId": "1L31fEbyNflsSz2LHJ4gTwH4Q9_G1ey_6",
@@ -61,6 +117,34 @@
       "alt": "The grown white seal Kotick swims beside two huge gentle sea cows towards the rocky sea passage."
     },
     {
+      "id": "15-seals-beach",
+      "filename": "everhorn-story-house-b06-the-jungle-book-15-seals-beach.png",
+      "driveId": "15COWZm1IAbJqJpL1ggVu1PZCPKvWiKX2",
+      "sourceSha256": "bde0c31455c0ea80b18164ddbf130320ed129c5ca72decea4ecc593125895538",
+      "sourceBytes": 3435678,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Adult ivory fur seal Kotick matches scene14, natural flippers and muzzle, warm grey-brown seal families peacefully landing at sheltered sandy cove with matching rock arch, no harm or humans.",
+      "alt": "The white seal Kotick leads brown seal families to a sheltered sandy cove where their young can play safely."
+    },
+    {
+      "id": "16-lukannon",
+      "filename": "everhorn-story-house-b06-the-jungle-book-16-lukannon.png",
+      "driveId": "1vFC13mupYbMSG2uRFmr3gD_y35GhLIqB",
+      "sourceSha256": "24d1a57e3a69347aa074a8fa8298373b2d55d1fa34639140bdec9d1bdb856fcb",
+      "sourceBytes": 3352308,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Older ivory white Kotick resting peacefully on rocks; consistent natural fur seal muzzle, whiskers and paired rear flippers, same sheltered pale beach, mossy hills, rock arch and family seals in reflective dawn light. No human/danger scene.",
+      "alt": "The white seal Kotick rests above the peaceful cove at dawn, with seal families and playing pups along the beach."
+    },
+    {
       "id": "17-mongoose-door",
       "filename": "everhorn-story-house-b06-the-jungle-book-17-mongoose-door.png",
       "driveId": "1HHHR3WeyGlL_Mg95AWbbcCQuqhkPztcF",
@@ -87,6 +171,34 @@
       "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "actualVisualReview": "PASS: Distinct Indian child/father/Petersen; exact Kala Nag shorter anatomical left tusk and speckled skin, stationary at distance; no tools or chains.",
       "alt": "Little Toomai and his father look up at elderly Kala Nag at the forest camp, while Petersen Sahib watches nearby."
+    },
+    {
+      "id": "22-secret-dance",
+      "filename": "everhorn-story-house-b06-the-jungle-book-22-secret-dance.png",
+      "driveId": "1GAKiffWJ1CbE4qoQgF8f5dp5nP1kQssd",
+      "sourceSha256": "5d660f7ed5326a6f59d4740ffdd291b604286dd21fde44da8881951a806685c6",
+      "sourceBytes": 3381933,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Exact Little Toomai clothing and Kala Nag speckled hide, stationary seated in magical fantasy watching naturally proportioned elephants moonlit grove; no handling instruction.",
+      "alt": "Little Toomai watches the secret moonlit elephant dance from Kala Nag’s stationary broad back."
+    },
+    {
+      "id": "23-mothers-song",
+      "filename": "everhorn-story-house-b06-the-jungle-book-23-mothers-song.png",
+      "driveId": "1qBCYupPDYep_TlMpVXNBvvzjILJ5ZYRJ",
+      "sourceSha256": "ac36de128d751e810ae2ac07bc3475143fe8b66697d9778f3bd5d0dcc2f0cdd9",
+      "sourceBytes": 3197365,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Warm respectful mother in plum sari, baby wrapped safely in cradle, grasshopper on leaf, lamp safely distant. No deity caricature.",
+      "alt": "Little Toomai’s mother watches her sleeping baby while a grasshopper quietly nibbles a leaf."
     },
     {
       "id": "24-rain-camp",
