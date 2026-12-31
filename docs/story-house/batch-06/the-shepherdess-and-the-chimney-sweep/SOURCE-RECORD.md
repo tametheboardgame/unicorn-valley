@@ -1,6 +1,6 @@
-# The Shepherdess and the Chimney Sweep: B06 exact source preflight
+# The Shepherdess and the Chimney Sweep: B06 exact source and illustration record
 
-**Local-only source qualification and original modern manuscript.** No generated originals, Drive upload, Git writes or publication.
+**Initially local source qualification; title-only production now complete with approved exact Drive/WIF generated asset materialisation.** Shared catalogue and production release remain separate batch gates.
 
 Historical edition title: **The Shepherdess and the Chimney-Sweep**. Hans Christian Andersen (1805–1875), original Danish tale dated 1845. Exact selected English translation by Hans Lien Brækstad (1845–1915), *Fairy Tales and Stories*, New York: The Century Co., copyright 1900, pp. 327–333; body pp. 329–333. Illustrator Hans Christian Harald Tegner (1853–1932). Exact NYPL physical scan https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf, 32,613,438 bytes, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48; PDF leaves 359–365. Identical to B03/B04/B05 source. 
 
@@ -16,4 +16,4 @@ https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Sh
 
 ## Original historical artwork
 
-2 distinct historical WebP crops from exact edition, individually viewed and decoded, actual SHA256, byte lengths and Git blob SHA1 recorded in HISTORIC-ART-LEDGER.json. Actual anchor placement is narrative, not simply position on printed page. Historic cover is source leaf 364. 11 planned original scenes, not generated. Reader integration and generated source materialisation not yet performed.
+2 distinct historical WebP crops from exact edition, individually viewed and decoded, actual SHA256, byte lengths and Git blob SHA1 recorded in HISTORIC-ART-LEDGER.json. Actual anchor placement is narrative, not simply position on printed page. Historic cover is source leaf 364. All 11 planned original illustrations selected after actual visual inspection and exact Drive/WIF materialisation. See ART-LEDGER.json and WIF-RECEIPT.json. Integrated reader acceptance remains a separate batch gate.

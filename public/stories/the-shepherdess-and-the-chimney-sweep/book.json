@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 2,
+  "id": "the-shepherdess-and-the-chimney-sweep",
+  "title": "The Shepherdess and the Chimney Sweep",
+  "description": "Two porcelain figurines venture into a vast starry world, then discover how to choose their own home and future.",
+  "catalogueBlurb": "Two fragile porcelain companions seek freedom beneath the stars.",
+  "cover": {
+    "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+    "alt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-364.webp",
+        "alt": "The two little ornaments rest together on a chimney under a sky full of stars."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Actual exact historical illustration crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historic and original illustration sets. Leaf360 stereotyped grandfather frontispiece excluded from all sets."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+        "alt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "illustrated", "choices"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Hans Christian Andersen’s 1845 tale, as translated by H. L. Brækstad in 1900",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Modern preserves the carved goat-legged commander, porcelain adult lovers, old nodding porcelain grandfather, unwanted marriage, playing-card theater, magical toy journey up dark disused stove/chimney, starry rooftops and return, broken then repaired grandfather and lifetime companionship. Uses respectful Chinese porcelain figure without ethnic slur or caricature, supports free choice and mutual return, no graphic injury, no practical climbing instructions or real children near fire. Classic retains dated racial slur and representation, forced-marriage threat and gendered language; recommend adult co-reading. Stereotyped grandfather frontispiece leaf360 excluded from all sets."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1845,
+        "curatorNotes": "Modern preserves the carved goat-legged commander, porcelain adult lovers, old nodding porcelain grandfather, unwanted marriage, playing-card theater, magical toy journey up dark disused stove/chimney, starry rooftops and return, broken then repaired grandfather and lifetime companionship. Uses respectful Chinese porcelain figure without ethnic slur or caricature, supports free choice and mutual return, no graphic injury, no practical climbing instructions or real children near fire. Classic retains dated racial slur and representation, forced-marriage threat and gendered language; recommend adult co-reading. Stereotyped grandfather frontispiece leaf360 excluded from all sets."
+      },
+      "chapters": [
+        {
+          "id": "the-porcelain-pair",
+          "title": "The Porcelain Pair",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-choice-of-their-own",
+          "title": "A Choice of Their Own",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-toy-theatre",
+          "title": "The Toy Theatre",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-wide-world",
+          "title": "The Wide World",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-mended-grandfather",
+          "title": "The Mended Grandfather",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual exact historical illustration crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historic and original illustration sets. Leaf360 stereotyped grandfather frontispiece excluded from all sets."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-porcelain-pair",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-361",
+                  "path": "illustrations/historic/tegner-leaf-361.webp",
+                  "alt": "Two porcelain figurines stand together on a table among antiques.",
+                  "placement": "full-width",
+                  "width": 624,
+                  "height": 521,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "porcelain-pair"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-wide-world",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-364",
+                  "path": "illustrations/historic/tegner-leaf-364.webp",
+                  "alt": "The two little ornaments rest together on a chimney under a sky full of stars.",
+                  "placement": "full-width",
+                  "width": 747,
+                  "height": 630,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "rooftops"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-porcelain-pair",
+              "illustrations": [
+                {
+                  "id": "generated-01-carved-cupboard",
+                  "blockId": "cupboard",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-01-carved-cupboard.webp",
+                  "alt": "An ornate old cupboard has carved deer, flowers and a bearded goat-legged commander.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-porcelain-pair",
+                  "blockId": "porcelain-pair",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+                  "alt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-choice-of-their-own",
+              "illustrations": [
+                {
+                  "id": "generated-03-grandfather-nods",
+                  "blockId": "grandfather",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-03-grandfather-nods.webp",
+                  "alt": "A larger dignified Chinese porcelain grandfather stands beside the two small figurines.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-away-from-table",
+                  "blockId": "escape",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-04-away-from-table.webp",
+                  "alt": "The little porcelain couple moves away from the table as the old cupboard creaks.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-toy-theatre",
+              "illustrations": [
+                {
+                  "id": "generated-05-card-theatre",
+                  "blockId": "card-theatre",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-05-card-theatre.webp",
+                  "alt": "Playing-card queens watch a tiny theatre in a drawer beside the two porcelain figures.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-distant-star",
+                  "blockId": "cold-stove",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-06-distant-star.webp",
+                  "alt": "Two porcelain figurines gaze up at one bright star through a dark magical opening.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-wide-world",
+              "illustrations": [
+                {
+                  "id": "generated-07-starry-rooftops",
+                  "blockId": "rooftops",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-07-starry-rooftops.webp",
+                  "alt": "The two porcelain figures sit together beneath a huge starry sky above city rooftops.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-return-home",
+                  "blockId": "choose-return",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-08-return-home.webp",
+                  "alt": "The tiny shepherdess and sweep pause together and decide to return home.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-mended-grandfather",
+              "illustrations": [
+                {
+                  "id": "generated-09-broken-figure",
+                  "blockId": "broken-porcelain",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-09-broken-figure.webp",
+                  "alt": "Three pieces of the old porcelain ornament lie on the carpet near the little couple.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-grandfather-mended",
+                  "blockId": "mended-grandfather",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.webp",
+                  "alt": "The restored porcelain grandfather stands quietly while the two little figures look up at him.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-11-together",
+                  "blockId": "together",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-11-together.webp",
+                  "alt": "The two little porcelain figures stand together again on their familiar table beneath the mirror.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900, The Shepherdess and the Chimney-Sweep, pp. 327–333; body pp. 329–333",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Complete named historical English story, collated against actual 1900 physical scan and exact-edition transcript. No intentional abridgment or substitution. Reflow and verified typographical corrections only. UK/US rights verified."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Actual exact historical illustration crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historic and original illustration sets. Leaf360 stereotyped grandfather frontispiece excluded from all sets."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1845,
+        "curatorNotes": "Modern preserves the carved goat-legged commander, porcelain adult lovers, old nodding porcelain grandfather, unwanted marriage, playing-card theater, magical toy journey up dark disused stove/chimney, starry rooftops and return, broken then repaired grandfather and lifetime companionship. Uses respectful Chinese porcelain figure without ethnic slur or caricature, supports free choice and mutual return, no graphic injury, no practical climbing instructions or real children near fire. Classic retains dated racial slur and representation, forced-marriage threat and gendered language; recommend adult co-reading. Stereotyped grandfather frontispiece leaf360 excluded from all sets."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Shepherdess and the Chimney-Sweep",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual exact historical illustration crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historic and original illustration sets. Leaf360 stereotyped grandfather frontispiece excluded from all sets."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-361",
+                  "path": "illustrations/historic/tegner-leaf-361.webp",
+                  "alt": "Two porcelain figurines stand together on a table among antiques.",
+                  "placement": "full-width",
+                  "width": 624,
+                  "height": 521,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p002"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-364",
+                  "path": "illustrations/historic/tegner-leaf-364.webp",
+                  "alt": "The two little ornaments rest together on a chimney under a sky full of stars.",
+                  "placement": "full-width",
+                  "width": 747,
+                  "height": 630,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p024"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-carved-cupboard",
+                  "blockId": "original-p001",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-01-carved-cupboard.webp",
+                  "alt": "An ornate old cupboard has carved deer, flowers and a bearded goat-legged commander.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-porcelain-pair",
+                  "blockId": "original-p002",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+                  "alt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-03-grandfather-nods",
+                  "blockId": "original-p004",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-03-grandfather-nods.webp",
+                  "alt": "A larger dignified Chinese porcelain grandfather stands beside the two small figurines.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-04-away-from-table",
+                  "blockId": "original-p011",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-04-away-from-table.webp",
+                  "alt": "The little porcelain couple moves away from the table as the old cupboard creaks.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-05-card-theatre",
+                  "blockId": "original-p013",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-05-card-theatre.webp",
+                  "alt": "Playing-card queens watch a tiny theatre in a drawer beside the two porcelain figures.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-06-distant-star",
+                  "blockId": "original-p022",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-06-distant-star.webp",
+                  "alt": "Two porcelain figurines gaze up at one bright star through a dark magical opening.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-07-starry-rooftops",
+                  "blockId": "original-p024",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-07-starry-rooftops.webp",
+                  "alt": "The two porcelain figures sit together beneath a huge starry sky above city rooftops.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-return-home",
+                  "blockId": "original-p025",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-08-return-home.webp",
+                  "alt": "The tiny shepherdess and sweep pause together and decide to return home.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-09-broken-figure",
+                  "blockId": "original-p027",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-09-broken-figure.webp",
+                  "alt": "Three pieces of the old porcelain ornament lie on the carpet near the little couple.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-grandfather-mended",
+                  "blockId": "original-p033",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.webp",
+                  "alt": "The restored porcelain grandfather stands quietly while the two little figures look up at him.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-11-together",
+                  "blockId": "original-p035",
+                  "path": "illustrations/generated/the-shepherdess-and-the-chimney-sweep-11-together.webp",
+                  "alt": "The two little porcelain figures stand together again on their familiar table beneath the mirror.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

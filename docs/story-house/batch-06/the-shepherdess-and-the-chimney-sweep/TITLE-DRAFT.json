@@ -2,7 +2,7 @@
   "id": "the-shepherdess-and-the-chimney-sweep",
   "title": "The Shepherdess and the Chimney Sweep",
   "historicalTitle": "The Shepherdess and the Chimney-Sweep",
-  "status": "local_preflight_only",
+  "status": "title_ready_for_batch_integration",
   "modern": {
     "chapters": [
       {
@@ -113,7 +113,7 @@
   "art": {
     "historic": 2,
     "planned": 11,
-    "selectedNew": 0,
+    "selectedNew": 11,
     "coverSceneId": "02-porcelain-pair",
     "historicCoverLeaf": 364
   },

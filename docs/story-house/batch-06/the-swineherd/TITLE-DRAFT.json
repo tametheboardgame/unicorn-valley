@@ -2,7 +2,7 @@
   "id": "the-swineherd",
   "title": "The Swineherd",
   "historicalTitle": "The Swineherd",
-  "status": "local_preflight_only",
+  "status": "title_ready_for_batch_integration",
   "modern": {
     "chapters": [
       {
@@ -137,7 +137,7 @@
   "art": {
     "historic": 5,
     "planned": 10,
-    "selectedNew": 0,
+    "selectedNew": 10,
     "coverSceneId": "04-bell-pot",
     "historicCoverLeaf": 208
   },

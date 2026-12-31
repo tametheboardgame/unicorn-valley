@@ -1,6 +1,6 @@
-# The Swineherd: B06 exact source preflight
+# The Swineherd: B06 exact source and illustration record
 
-**Local-only source qualification and original modern manuscript.** No generated originals, Drive upload, Git writes or publication.
+**Initially local source qualification; title-only production now complete with approved exact Drive/WIF generated asset materialisation.** Shared catalogue and production release remain separate batch gates.
 
 Historical edition title: **The Swineherd**. Hans Christian Andersen (1805–1875), original Danish tale dated 1841. Exact selected English translation by Hans Lien Brækstad (1845–1915), *Fairy Tales and Stories*, New York: The Century Co., copyright 1900, pp. 175–183; body pp. 177–178, 181–183, plate p. 179 and blank p. 180. Illustrator Hans Christian Harald Tegner (1853–1932). Exact NYPL physical scan https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf, 32,613,438 bytes, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48; PDF leaves 207–215. Identical to B03/B04/B05 source. 
 
@@ -16,6 +16,6 @@ https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Sw
 
 ## Original historical artwork
 
-5 selected historical WebP crops from exact edition, individually viewed and decoded, actual SHA256, byte lengths and Git blob SHA1 recorded in HISTORIC-ART-LEDGER.json. Actual anchor placement is narrative, not simply position on printed page. Historic cover is source leaf 208. 10 planned original scenes, not generated. Reader integration and generated source materialisation not yet performed.
+5 selected historical WebP crops from exact edition, individually viewed and decoded, actual SHA256, byte lengths and Git blob SHA1 recorded in HISTORIC-ART-LEDGER.json. Actual anchor placement is narrative, not simply position on printed page. Historic cover is source leaf 208. All 10 planned original illustrations selected after actual visual inspection and exact Drive/WIF materialisation. See ART-LEDGER.json and WIF-RECEIPT.json. Integrated reader acceptance remains a separate batch gate.
 
 Leaf 215 is an authentic historical closing decoration, initially blocked at transport but subsequently independently requalified by root using actual physical-page and deterministic WebP provenance; the accepted exact historic blob is 24a93a498e06a468bc598ce021c09ec320997bf6. Reused its existing verified object, no binary reupload. Anchor only at story ending in both eligible sets.

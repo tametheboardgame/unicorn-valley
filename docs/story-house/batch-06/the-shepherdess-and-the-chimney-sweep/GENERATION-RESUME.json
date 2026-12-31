@@ -1,6 +1,6 @@
 {
   "title": "The Shepherdess and the Chimney Sweep",
-  "status": "all_exact_Drive_sources_verified_WIF_pending",
+  "status": "completed_materialised",
   "selectedNewArt": 11,
   "remaining": 0,
   "approvedDriveStagingFolder": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
@@ -31,7 +31,21 @@
         "sourceParagraph": 1
       },
       "alt": "An ornate old cupboard has carved deer, flowers and a bearded goat-legged commander.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-01-carved-cupboard.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-01-carved-cupboard.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "01-carved-cupboard",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-01-carved-cupboard-v01.png",
+        "sourceSha256": "c0af93e6a49513d33bee2bc29cf5418184558631f2fe889966555aede2e87859",
+        "sourceBytes": 3412917,
+        "driveFileId": "1HktqWnDJlPrWPN4qVF1vgyRXZVVq_UtM",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-01-carved-cupboard.webp",
+        "outputBytes": 526730,
+        "outputSha256": "aff97f226d13b0f1c93cedae8345049c94a0f4636033de392f363329112e7b7b",
+        "gitBlobSha": "a3fb91f70e3ec43a44a8a02f612d10bd387834dc",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -57,7 +71,21 @@
         "sourceParagraph": 2
       },
       "alt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "02-porcelain-pair",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-02-porcelain-pair-v01.png",
+        "sourceSha256": "774398f766e26d4a13c1c6900b7167735453d8a61fefad2562909515a9800295",
+        "sourceBytes": 3126074,
+        "driveFileId": "1m_zHrIT0Z56T61sJ94gLm4pf9USMGMg4",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+        "outputBytes": 387102,
+        "outputSha256": "1a1baa52990e8eecb978c160aa432ca4726fc002e5d5c45641927a1cc7b2a529",
+        "gitBlobSha": "1de17533d78ebe5937cf03cf0aef855c86e228d1",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -83,7 +111,21 @@
         "sourceParagraph": 4
       },
       "alt": "A larger dignified Chinese porcelain grandfather stands beside the two small figurines.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-03-grandfather-nods.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-03-grandfather-nods.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "03-grandfather-nods",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-03-grandfather-nods-v01.png",
+        "sourceSha256": "09b411a11cb588c5d4a465d8d4cb9648ff8e4cf2d6c70e0b16ce78f63f462802",
+        "sourceBytes": 3071441,
+        "driveFileId": "1a0pdItuOGOnqV8dlbAW8YH9AvHRcxNHb",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-03-grandfather-nods.webp",
+        "outputBytes": 400378,
+        "outputSha256": "2c07fd43144e38cfc27e730429269dcc1e86a9d74a8fc926358dbbfc964c1a3a",
+        "gitBlobSha": "31a388a92e8b1f3c944db9a793ea334e164b7e62",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -109,7 +151,21 @@
         "sourceParagraph": 11
       },
       "alt": "The little porcelain couple moves away from the table as the old cupboard creaks.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-04-away-from-table.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-04-away-from-table.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "04-away-from-table",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-04-away-from-table-v01.png",
+        "sourceSha256": "531aa1cd32e84646e03327e2ecee3a10f84b630c9c15bb166abdd44291296cbf",
+        "sourceBytes": 3086053,
+        "driveFileId": "16Y6_qik98jJJnCKXFZ7bGWn6ukLsIJDr",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-04-away-from-table.webp",
+        "outputBytes": 443740,
+        "outputSha256": "47789a12eb75653123ab8a512c43def03827d9c7891449b1ce4f3de598c45fea",
+        "gitBlobSha": "14d666b6f67f1715e227c5e383f6f205b40e2c1d",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -135,7 +191,21 @@
         "sourceParagraph": 13
       },
       "alt": "Playing-card queens watch a tiny theatre in a drawer beside the two porcelain figures.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-05-card-theatre.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-05-card-theatre.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "05-card-theatre",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-05-card-theatre-v01.png",
+        "sourceSha256": "0e30aab79146b936e87cfaddd3d0f499e4eb12f6951917a97fd9d532e6287b75",
+        "sourceBytes": 3371278,
+        "driveFileId": "1H0IAYx99mKcIIHQXKfb7Cc6PeAfP1pN-",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-05-card-theatre.webp",
+        "outputBytes": 512876,
+        "outputSha256": "17c0bf3bacb8f5ad1dff4aa2a77cd5ce15dad8df3f294c59e0169c58129ab823",
+        "gitBlobSha": "59cc455bb6e66e8456fbb282c5a5299dc96d7df4",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -161,7 +231,21 @@
         "sourceParagraph": 22
       },
       "alt": "Two porcelain figurines gaze up at one bright star through a dark magical opening.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-06-distant-star.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-06-distant-star.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "06-distant-star",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-06-distant-star-v01.png",
+        "sourceSha256": "bac1ba06fc1c1351d7eafab483feb15f5bc7a1a3982766a8041a6fde40d0102e",
+        "sourceBytes": 2581072,
+        "driveFileId": "1puJ5lwlDYhfT7P6ltJsF_mTtPQ40u8bD",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-06-distant-star.webp",
+        "outputBytes": 245938,
+        "outputSha256": "7d2b8a7a8516a19da4b90cdebca0043160c6f4a59bcb39e98570af6758208f78",
+        "gitBlobSha": "7b9974dd8afcb5706681672c0199131f2dd1b236",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -187,7 +271,21 @@
         "sourceParagraph": 24
       },
       "alt": "The two porcelain figures sit together beneath a huge starry sky above city rooftops.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-07-starry-rooftops.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-07-starry-rooftops.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "07-starry-rooftops",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-07-starry-rooftops-v01.png",
+        "sourceSha256": "91f59f067cefdf3a13c8a4c1a5bf411292655eb2715de5262a707090dbb81ebd",
+        "sourceBytes": 3169493,
+        "driveFileId": "1VVMMxAIfZ2MhNCT07dYjWQ_Q5gyw5tLQ",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-07-starry-rooftops.webp",
+        "outputBytes": 416646,
+        "outputSha256": "d04e3f23771da20b34e13f09648ebf4278ab5194fcd2aaf7c780f9f1444387a2",
+        "gitBlobSha": "b6f3ce34bccc7f379049ecc75e1c2e56919b4d32",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -213,7 +311,21 @@
         "sourceParagraph": 25
       },
       "alt": "The tiny shepherdess and sweep pause together and decide to return home.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-08-return-home.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-08-return-home.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "08-return-home",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-08-return-home-v02.png",
+        "sourceSha256": "2c052c525488ebde2dd798ccc92819de05592c7a3107abff1df5526c6bfd90ed",
+        "sourceBytes": 3271497,
+        "driveFileId": "1DCBNdCrMUPSyrTABFxSrn2Gx-eOQ5kSx",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-08-return-home.webp",
+        "outputBytes": 477102,
+        "outputSha256": "5b940dafb9409b0ac11f65be298e86cdd138b23118cf72cc30db8028ecfc45b7",
+        "gitBlobSha": "57e45da00ffde0857d60df7515dc0d4e9a41a83d",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -239,7 +351,21 @@
         "sourceParagraph": 27
       },
       "alt": "Three pieces of the old porcelain ornament lie on the carpet near the little couple.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-09-broken-figure.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-09-broken-figure.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "09-broken-figure",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-09-broken-figure-v01.png",
+        "sourceSha256": "cee3fe134fd8664ac9bdcc063c2866c4662b585d8e26b51754abc890aaa8a33e",
+        "sourceBytes": 3096373,
+        "driveFileId": "17cukJGAPumA-EmAinsT8wQ7AEHnQcCNo",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-09-broken-figure.webp",
+        "outputBytes": 411128,
+        "outputSha256": "dc693910cea3693203484679e7a021205dc0ad5c4b3be22e1ddf56ef8b784560",
+        "gitBlobSha": "40c32ef08c34a97bb0a187439f415cb8661caac2",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -265,7 +391,21 @@
         "sourceParagraph": 33
       },
       "alt": "The restored porcelain grandfather stands quietly while the two little figures look up at him.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "10-grandfather-mended",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-10-grandfather-mended-v02.png",
+        "sourceSha256": "ec0ecc1e330cbc98b2368bb4c734f9676bed11243e3fbfe4f5b1aaa21d7f5390",
+        "sourceBytes": 3198474,
+        "driveFileId": "1LfuS9hSXvy9M3chSymCrgg87YZ4kPg62",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.webp",
+        "outputBytes": 479394,
+        "outputSha256": "e87f9da83e2d15f13799dd9df04563fd215ff3112d77c273af25bf403ca0716a",
+        "gitBlobSha": "401131acc6468a00e34ca4fd0eeb54297985e23b",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     },
     {
       "id": "the-shepherdess-and-the-chimney-sweep",
@@ -291,7 +431,21 @@
         "sourceParagraph": 35
       },
       "alt": "The two little porcelain figures stand together again on their familiar table beneath the mirror.",
-      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-11-together.json"
+      "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-11-together.json",
+      "output": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "11-together",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-11-together-v01.png",
+        "sourceSha256": "ebe02688581a6e06b01c520f010eb5144ac991ed4d334b31779c3456fc43c9b4",
+        "sourceBytes": 3220582,
+        "driveFileId": "15fQ5PGjHgoGGk9c9eJsz58NlQFK8elXB",
+        "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-11-together.webp",
+        "outputBytes": 442112,
+        "outputSha256": "befefd61316314785cbe0f7c54d204250885bd356b31f8ed5a9f647202b82c58",
+        "gitBlobSha": "4a3c23688b3b3a5723100dbd895ad1482b6e3e34",
+        "dimensions": [1536, 1024],
+        "outputGitVerified": true
+      }
     }
   ]
 }
