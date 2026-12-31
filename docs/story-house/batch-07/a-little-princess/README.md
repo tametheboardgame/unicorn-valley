@@ -1,0 +1,3 @@
+# A Little Princess · B07 source-only editorial checkpoint
+
+This hidden title branch records complete source and child-readable draft. Nothing is activated or published. The Classic text is the 1917 Scribner witness; author preface + all 19 chapters, paragraph boundaries preserved. See SOURCE-PROVENANCE.json for exact counts, per-chapter source anchors, comparison, and rights. Modern scenes and art plans are drafts; 27 original illustrations planned, none generated. All Betts art held for unresolved UK life-term evidence. The actual reader package, asset materialisation, catalogue change and protected CI are separate future sequential gates.

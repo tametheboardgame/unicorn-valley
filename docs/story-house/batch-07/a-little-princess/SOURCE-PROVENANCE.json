@@ -1,0 +1,1767 @@
+{
+  "title": "A Little Princess",
+  "state": "source-only editorial draft; not a published title or activated catalogue entry",
+  "author": "Frances Hodgson Burnett (1849–1924)",
+  "originalPublicationYear": 1905,
+  "namedEdition": "New York, Charles Scribner’s Sons, 1917, Boston Public Library. Copyright 1888/1905; printed title page 1917; catalogue metadata 1905 refers to original publication. Not claimed first impression.",
+  "sources": [
+    {
+      "source": "Boston Public Library, Charles Scribner’s Sons, New York 1917 actual scan OCR and metadata; original publication 1905",
+      "url": "https://archive.org/details/littleprincessbe00burn",
+      "ocrSha256": "f042e3592d4e9c59a94f1529ae2ae0010756c2ed5a5dbd29221478deccd54353"
+    },
+    {
+      "source": "Wikisource validated 1917 scan transclusion",
+      "url": "https://en.wikisource.org/wiki/A_Little_Princess",
+      "indexSha256": "c00f58705977b3cd142359b225a686a6f3fe98c4443568586d1e692d19acef0d"
+    },
+    {
+      "source": "Independent Project Gutenberg 37332 text of actual 1937 Scribner impression, comparative witness only",
+      "url": "https://www.gutenberg.org/ebooks/37332",
+      "htmlSha256": "7fc8f4c376fa2b875bd7d54f58d5959ae8261fa5f79aec9c516b2cc28e3c8f56"
+    }
+  ],
+  "method": "Extracted all 19 chapters and signed author preface from validated Wikisource transcription of 1917 BPL physical scan. Remove page markers, CSS and art-only captions; normalize whitespace and zero-width marks. Preserve historical wording and punctuation. Independent PG1937 token alignment 99.26–100%; no differences longer than four tokens after caption exclusion. Smaller spelling/punctuation/edition differences retained as printed in validated 1917 witness. IA OCR corroborates physical edition/title, copyright and contents; not taken as corrected text.",
+  "tokenMetric": "ASCII/Latin-letter and digit runs, punctuation removed, contractions/hyphens split; not whitespace word count.",
+  "rights": "Burnett died 1924. Original 1905 work and selected 1917 text public domain in UK and US. Later PG1937 witness comparison only. No Gutenberg later title page/publisher matter taken. Historic text remains unabridged, with period language. Modern independently retold for young readers.",
+  "historicalArt": {
+    "eligible": 0,
+    "held": [
+      "Frontispiece “I am not—I am not dreaming!”",
+      "p12 shop windows",
+      "p16 many pairs of eyes",
+      "p38 tea party",
+      "p46 invent wonderful things",
+      "p76 crowded children",
+      "p94 seldom cried",
+      "p112 sparrows",
+      "p168 beggar girl",
+      "p204 Miss Minchin door",
+      "p230 sat down and held him",
+      "p260 companion gazing into fire"
+    ],
+    "reason": "Ethel Franklin Betts death date conflicts (Wikisource index 1956, UPenn 1959). Conservatively hold all art through 2029 in UK. No historical artwork downloaded or reproduced. No alternate historical image substituted.",
+    "rightsEvidence": [
+      "https://en.wikisource.org/wiki/Index:A_Little_Princess.djvu",
+      "https://onlinebooks.library.upenn.edu/webbin/who/Betts%2C%20Ethel%20Franklin"
+    ]
+  },
+  "preface": {
+    "blocks": 4,
+    "tokens": 559,
+    "validatedScanRefs": [
+      {
+        "scanIndex": 1,
+        "printedLabel": "Cover",
+        "quality": "4"
+      },
+      {
+        "scanIndex": 5,
+        "printedLabel": "i",
+        "quality": "4"
+      },
+      {
+        "scanIndex": 8,
+        "printedLabel": "Fpiece",
+        "quality": "4"
+      },
+      {
+        "scanIndex": 9,
+        "printedLabel": "Title",
+        "quality": "4"
+      },
+      {
+        "scanIndex": 10,
+        "printedLabel": "iv",
+        "quality": "4"
+      },
+      {
+        "scanIndex": 11,
+        "printedLabel": "v",
+        "quality": "4"
+      },
+      {
+        "scanIndex": 12,
+        "printedLabel": "vi",
+        "quality": "4"
+      },
+      {
+        "scanIndex": 13,
+        "printedLabel": "vii",
+        "quality": "4"
+      }
+    ],
+    "manuscriptPath": "classic/00-preface.md",
+    "sha256": "feff41976a2a24372b750f79225bd316fd0c2bcde936c6fb9761655109a6c3d5"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "SARA",
+      "manuscriptPath": "classic/01.md",
+      "blocks": 74,
+      "tokens": 3589,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_1",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 21,
+          "printedLabel": "3",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 22,
+          "printedLabel": "4",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 23,
+          "printedLabel": "5",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 24,
+          "printedLabel": "6",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 25,
+          "printedLabel": "7",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 26,
+          "printedLabel": "8",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 27,
+          "printedLabel": "9",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 28,
+          "printedLabel": "10",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 29,
+          "printedLabel": "11",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 30,
+          "printedLabel": "12",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 31,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 33,
+          "printedLabel": "13",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 34,
+          "printedLabel": "14",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 35,
+          "printedLabel": "15",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9979094076655052,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "6988ec76990993eba1630a32aa50f232c6679eda658b6e54a09e51e12bbaee62"
+    },
+    {
+      "chapter": 2,
+      "title": "A FRENCH LESSON",
+      "manuscriptPath": "classic/02.md",
+      "blocks": 45,
+      "tokens": 1946,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_2",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 36,
+          "printedLabel": "16",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 37,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 39,
+          "printedLabel": "17",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 40,
+          "printedLabel": "18",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 41,
+          "printedLabel": "19",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 42,
+          "printedLabel": "20",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 43,
+          "printedLabel": "21",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 44,
+          "printedLabel": "22",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 45,
+          "printedLabel": "23",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9984575835475579,
+      "longDifferences": [],
+      "omittedPlateCaptions": [
+        "She was not abashed at all by the many pairs of eyes watching her"
+      ],
+      "sha256": "33877609687f5cbce99f086857b4afc0ae59335aa95ab3c656215a7f82303f0d"
+    },
+    {
+      "chapter": 3,
+      "title": "ERMENGARDE",
+      "manuscriptPath": "classic/03.md",
+      "blocks": 70,
+      "tokens": 2439,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_3",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 46,
+          "printedLabel": "24",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 47,
+          "printedLabel": "25",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 48,
+          "printedLabel": "26",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 49,
+          "printedLabel": "27",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 50,
+          "printedLabel": "28",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 51,
+          "printedLabel": "29",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 52,
+          "printedLabel": "30",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 53,
+          "printedLabel": "31",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 54,
+          "printedLabel": "32",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 55,
+          "printedLabel": "33",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9975379565038982,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "4ec12ddde1eb506324ce32441c3479902d02278fe88222acabe355ef1b652fe6"
+    },
+    {
+      "chapter": 4,
+      "title": "LOTTIE",
+      "manuscriptPath": "classic/04.md",
+      "blocks": 59,
+      "tokens": 2922,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_4",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 56,
+          "printedLabel": "34",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 57,
+          "printedLabel": "35",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 58,
+          "printedLabel": "36",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 59,
+          "printedLabel": "37",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 60,
+          "printedLabel": "38",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 61,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 63,
+          "printedLabel": "39",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 64,
+          "printedLabel": "40",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 65,
+          "printedLabel": "41",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 66,
+          "printedLabel": "42",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 67,
+          "printedLabel": "43",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 68,
+          "printedLabel": "44",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.995887594242632,
+      "longDifferences": [],
+      "omittedPlateCaptions": [
+        "More than once she had been known to have a tea-party..."
+      ],
+      "sha256": "7175d1616d145dcb48ea05fbd7fc2b7646b4839edc4bb9345412031e4c77d6e0"
+    },
+    {
+      "chapter": 5,
+      "title": "BECKY",
+      "manuscriptPath": "classic/05.md",
+      "blocks": 80,
+      "tokens": 3481,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_5",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 69,
+          "printedLabel": "45",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 70,
+          "printedLabel": "46",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 71,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 73,
+          "printedLabel": "47",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 74,
+          "printedLabel": "48",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 75,
+          "printedLabel": "49",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 76,
+          "printedLabel": "50",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 77,
+          "printedLabel": "51",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 78,
+          "printedLabel": "52",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 79,
+          "printedLabel": "53",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 80,
+          "printedLabel": "54",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 81,
+          "printedLabel": "55",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 82,
+          "printedLabel": "56",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 83,
+          "printedLabel": "57",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9943876816808174,
+      "longDifferences": [],
+      "omittedPlateCaptions": [
+        "When she sat in the midst of a circle and began to invent wonderful things..."
+      ],
+      "sha256": "cfa8f879dada915f244660883fed4e8ccccb98808dfad76d5700cbaeaf3b8076"
+    },
+    {
+      "chapter": 6,
+      "title": "THE DIAMOND-MINES",
+      "manuscriptPath": "classic/06.md",
+      "blocks": 80,
+      "tokens": 3519,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_6",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 84,
+          "printedLabel": "58",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 85,
+          "printedLabel": "59",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 86,
+          "printedLabel": "60",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 87,
+          "printedLabel": "61",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 88,
+          "printedLabel": "62",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 89,
+          "printedLabel": "63",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 90,
+          "printedLabel": "64",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 91,
+          "printedLabel": "65",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 92,
+          "printedLabel": "66",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 93,
+          "printedLabel": "67",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 94,
+          "printedLabel": "68",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 95,
+          "printedLabel": "69",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 96,
+          "printedLabel": "70",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 97,
+          "printedLabel": "71",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9938807456951757,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "f37ac723f48bfc52d5917a82ffe49d8fd71599f96b3cda2658a75fc81ad0c845"
+    },
+    {
+      "chapter": 7,
+      "title": "THE DIAMOND-MINES AGAIN",
+      "manuscriptPath": "classic/07.md",
+      "blocks": 217,
+      "tokens": 6373,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_7",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 98,
+          "printedLabel": "72",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 99,
+          "printedLabel": "73",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 100,
+          "printedLabel": "74",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 101,
+          "printedLabel": "75",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 102,
+          "printedLabel": "76",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 103,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 105,
+          "printedLabel": "77",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 106,
+          "printedLabel": "78",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 107,
+          "printedLabel": "79",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 108,
+          "printedLabel": "80",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 109,
+          "printedLabel": "81",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 110,
+          "printedLabel": "82",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 111,
+          "printedLabel": "83",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 112,
+          "printedLabel": "84",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 113,
+          "printedLabel": "85",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 114,
+          "printedLabel": "86",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 115,
+          "printedLabel": "87",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 116,
+          "printedLabel": "88",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 117,
+          "printedLabel": "89",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 118,
+          "printedLabel": "90",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 119,
+          "printedLabel": "91",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 120,
+          "printedLabel": "92",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 121,
+          "printedLabel": "93",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 122,
+          "printedLabel": "94",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 123,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 125,
+          "printedLabel": "95",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 126,
+          "printedLabel": "96",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9967012252591895,
+      "longDifferences": [],
+      "omittedPlateCaptions": [
+        "The children crowded clamoring around her.",
+        "She seldom cried. She did not cry now."
+      ],
+      "sha256": "1768a90f5ea94c5a01ea6689cd724f44be5e452707a5965fceb36be4c4630a49"
+    },
+    {
+      "chapter": 8,
+      "title": "IN THE ATTIC",
+      "manuscriptPath": "classic/08.md",
+      "blocks": 80,
+      "tokens": 3501,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_8",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 127,
+          "printedLabel": "97",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 128,
+          "printedLabel": "98",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 129,
+          "printedLabel": "99",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 130,
+          "printedLabel": "100",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 131,
+          "printedLabel": "101",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 132,
+          "printedLabel": "102",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 133,
+          "printedLabel": "103",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 134,
+          "printedLabel": "104",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 135,
+          "printedLabel": "105",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 136,
+          "printedLabel": "106",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 137,
+          "printedLabel": "107",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 138,
+          "printedLabel": "108",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 139,
+          "printedLabel": "109",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9971420405830237,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "0bdd6cab3376eb7e9e6d139c73bddc2bbf78a82acac66d70e5a77ee4848b76c0"
+    },
+    {
+      "chapter": 9,
+      "title": "MELCHISEDEC",
+      "manuscriptPath": "classic/09.md",
+      "blocks": 93,
+      "tokens": 3835,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_9",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 140,
+          "printedLabel": "110",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 141,
+          "printedLabel": "111",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 142,
+          "printedLabel": "112",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 143,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 145,
+          "printedLabel": "113",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 146,
+          "printedLabel": "114",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 147,
+          "printedLabel": "115",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 148,
+          "printedLabel": "116",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 149,
+          "printedLabel": "117",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 150,
+          "printedLabel": "118",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 151,
+          "printedLabel": "119",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 152,
+          "printedLabel": "120",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 153,
+          "printedLabel": "121",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 154,
+          "printedLabel": "122",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 155,
+          "printedLabel": "123",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9960835509138382,
+      "longDifferences": [],
+      "omittedPlateCaptions": [
+        "The sparrows twittered and hopped about quite without fear."
+      ],
+      "sha256": "52b082a7fed832ee49f41364319e6dea1e64ed526e8621340e9215998c3856e9"
+    },
+    {
+      "chapter": 10,
+      "title": "THE INDIAN GENTLEMAN",
+      "manuscriptPath": "classic/10.md",
+      "blocks": 62,
+      "tokens": 4176,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_10",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 156,
+          "printedLabel": "124",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 157,
+          "printedLabel": "125",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 158,
+          "printedLabel": "126",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 159,
+          "printedLabel": "127",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 160,
+          "printedLabel": "128",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 161,
+          "printedLabel": "129",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 162,
+          "printedLabel": "130",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 163,
+          "printedLabel": "131",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 164,
+          "printedLabel": "132",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 165,
+          "printedLabel": "133",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 166,
+          "printedLabel": "134",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 167,
+          "printedLabel": "135",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 168,
+          "printedLabel": "136",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 169,
+          "printedLabel": "137",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 170,
+          "printedLabel": "138",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9978432782171099,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "9000912d3d127a293ef928ffab30fd3598b76db39750a88a18b394a47d5ab3eb"
+    },
+    {
+      "chapter": 11,
+      "title": "RAM DASS",
+      "manuscriptPath": "classic/11.md",
+      "blocks": 46,
+      "tokens": 3142,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_11",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 171,
+          "printedLabel": "139",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 172,
+          "printedLabel": "140",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 173,
+          "printedLabel": "141",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 174,
+          "printedLabel": "142",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 175,
+          "printedLabel": "143",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 176,
+          "printedLabel": "144",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 177,
+          "printedLabel": "145",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 178,
+          "printedLabel": "146",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 179,
+          "printedLabel": "147",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 180,
+          "printedLabel": "148",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 181,
+          "printedLabel": "149",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 182,
+          "printedLabel": "150",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9995225210886519,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "2794a5c1361c6921973e5aa85fd1ee6cb4f4065c2bb740169f6eae11f0031767"
+    },
+    {
+      "chapter": 12,
+      "title": "THE OTHER SIDE OF THE WALL",
+      "manuscriptPath": "classic/12.md",
+      "blocks": 60,
+      "tokens": 2742,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_12",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 183,
+          "printedLabel": "151",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 184,
+          "printedLabel": "152",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 185,
+          "printedLabel": "153",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 186,
+          "printedLabel": "154",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 187,
+          "printedLabel": "155",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 188,
+          "printedLabel": "156",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 189,
+          "printedLabel": "157",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 190,
+          "printedLabel": "158",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 191,
+          "printedLabel": "159",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 192,
+          "printedLabel": "160",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 193,
+          "printedLabel": "161",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9989055089383436,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "96457570a096b8ebb46f9c0f8ea3a09d67f396534e9ea10bf2e2978c066b2292"
+    },
+    {
+      "chapter": 13,
+      "title": "ONE OF THE POPULACE",
+      "manuscriptPath": "classic/13.md",
+      "blocks": 99,
+      "tokens": 3397,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_13",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 194,
+          "printedLabel": "162",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 195,
+          "printedLabel": "163",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 196,
+          "printedLabel": "164",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 197,
+          "printedLabel": "165",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 198,
+          "printedLabel": "166",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 199,
+          "printedLabel": "167",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 200,
+          "printedLabel": "168",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 201,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 203,
+          "printedLabel": "169",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 204,
+          "printedLabel": "170",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 205,
+          "printedLabel": "171",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 206,
+          "printedLabel": "172",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 207,
+          "printedLabel": "173",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 208,
+          "printedLabel": "174",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9938053097345133,
+      "longDifferences": [],
+      "omittedPlateCaptions": [
+        "The beggar girl was still huddled up in the corner."
+      ],
+      "sha256": "d8d1d17457d8a1c16949fbc630d02abd2a46097c42d76f10b7b8395141e64eb5"
+    },
+    {
+      "chapter": 14,
+      "title": "WHAT MELCHISEDEC HEARD AND SAW",
+      "manuscriptPath": "classic/14.md",
+      "blocks": 35,
+      "tokens": 1713,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_14",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 209,
+          "printedLabel": "175",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 210,
+          "printedLabel": "176",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 211,
+          "printedLabel": "177",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 212,
+          "printedLabel": "178",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 213,
+          "printedLabel": "179",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 214,
+          "printedLabel": "180",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 215,
+          "printedLabel": "181",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 1.0,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "acf54fdcec7a74012e97c4bd9e7529642eff3802b83594091b97915614b28bdb"
+    },
+    {
+      "chapter": 15,
+      "title": "THE MAGIC",
+      "manuscriptPath": "classic/15.md",
+      "blocks": 270,
+      "tokens": 7890,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_15",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 216,
+          "printedLabel": "182",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 217,
+          "printedLabel": "183",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 218,
+          "printedLabel": "184",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 219,
+          "printedLabel": "185",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 220,
+          "printedLabel": "186",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 221,
+          "printedLabel": "187",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 222,
+          "printedLabel": "188",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 223,
+          "printedLabel": "189",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 224,
+          "printedLabel": "190",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 225,
+          "printedLabel": "191",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 226,
+          "printedLabel": "192",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 227,
+          "printedLabel": "193",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 228,
+          "printedLabel": "194",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 229,
+          "printedLabel": "195",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 230,
+          "printedLabel": "196",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 231,
+          "printedLabel": "197",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 232,
+          "printedLabel": "198",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 233,
+          "printedLabel": "199",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 234,
+          "printedLabel": "200",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 235,
+          "printedLabel": "201",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 236,
+          "printedLabel": "202",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 237,
+          "printedLabel": "203",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 238,
+          "printedLabel": "204",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 239,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 241,
+          "printedLabel": "205",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 242,
+          "printedLabel": "206",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 243,
+          "printedLabel": "207",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 244,
+          "printedLabel": "208",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 245,
+          "printedLabel": "209",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 246,
+          "printedLabel": "210",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 247,
+          "printedLabel": "211",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 248,
+          "printedLabel": "212",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9926321138211383,
+      "longDifferences": [],
+      "omittedPlateCaptions": [
+        "Miss Minchin struck the door open with a blow of her hand."
+      ],
+      "sha256": "14bf010dd777b3f132f935dadd1a36ed7736adf62758f60cc336a4a0d4a0785d"
+    },
+    {
+      "chapter": 16,
+      "title": "THE VISITOR",
+      "manuscriptPath": "classic/16.md",
+      "blocks": 123,
+      "tokens": 5217,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_16",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 249,
+          "printedLabel": "213",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 250,
+          "printedLabel": "214",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 251,
+          "printedLabel": "215",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 252,
+          "printedLabel": "216",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 253,
+          "printedLabel": "217",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 254,
+          "printedLabel": "218",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 255,
+          "printedLabel": "219",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 256,
+          "printedLabel": "220",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 257,
+          "printedLabel": "221",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 258,
+          "printedLabel": "222",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 259,
+          "printedLabel": "223",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 260,
+          "printedLabel": "224",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 261,
+          "printedLabel": "225",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 262,
+          "printedLabel": "226",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 263,
+          "printedLabel": "227",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 264,
+          "printedLabel": "228",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 265,
+          "printedLabel": "229",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 266,
+          "printedLabel": "230",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 267,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 269,
+          "printedLabel": "231",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 270,
+          "printedLabel": "232",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9982738780207134,
+      "longDifferences": [],
+      "omittedPlateCaptions": [
+        "She sat down and held him on her knee."
+      ],
+      "sha256": "e7c45da2a0691c28c64f8e057e270288d06e83a5f833de064f05231181379d69"
+    },
+    {
+      "chapter": 17,
+      "title": "“IT IS THE CHILD!”",
+      "manuscriptPath": "classic/17.md",
+      "blocks": 95,
+      "tokens": 2276,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_17",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 271,
+          "printedLabel": "233",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 272,
+          "printedLabel": "234",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 273,
+          "printedLabel": "235",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 274,
+          "printedLabel": "236",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 275,
+          "printedLabel": "237",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 276,
+          "printedLabel": "238",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 277,
+          "printedLabel": "239",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 278,
+          "printedLabel": "240",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 279,
+          "printedLabel": "241",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 280,
+          "printedLabel": "242",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9953795379537954,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "b5732c08f8a04ccc7fa186a009f439b2957120432ba0c786cfbaa187d377b291"
+    },
+    {
+      "chapter": 18,
+      "title": "“I TRIED NOT TO BE”",
+      "manuscriptPath": "classic/18.md",
+      "blocks": 114,
+      "tokens": 3747,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_18",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 281,
+          "printedLabel": "243",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 282,
+          "printedLabel": "244",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 283,
+          "printedLabel": "245",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 284,
+          "printedLabel": "246",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 285,
+          "printedLabel": "247",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 286,
+          "printedLabel": "248",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 287,
+          "printedLabel": "249",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 288,
+          "printedLabel": "250",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 289,
+          "printedLabel": "251",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 290,
+          "printedLabel": "252",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 291,
+          "printedLabel": "253",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 292,
+          "printedLabel": "254",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 293,
+          "printedLabel": "255",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 294,
+          "printedLabel": "256",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 295,
+          "printedLabel": "257",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9995996263178967,
+      "longDifferences": [],
+      "omittedPlateCaptions": [],
+      "sha256": "b50bcf1c6f6cbf07f6b43e2b5dfcb60946ed6e519c0020651f511b6d4056f001"
+    },
+    {
+      "chapter": 19,
+      "title": "“ANNE”",
+      "manuscriptPath": "classic/19.md",
+      "blocks": 45,
+      "tokens": 2326,
+      "sourceUrl": "https://en.wikisource.org/wiki/A_Little_Princess/Chapter_19",
+      "validatedScanRefs": [
+        {
+          "scanIndex": 296,
+          "printedLabel": "258",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 297,
+          "printedLabel": "259",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 298,
+          "printedLabel": "260",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 299,
+          "printedLabel": "Plate",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 301,
+          "printedLabel": "261",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 302,
+          "printedLabel": "262",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 303,
+          "printedLabel": "263",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 304,
+          "printedLabel": "264",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 305,
+          "printedLabel": "265",
+          "quality": "4"
+        },
+        {
+          "scanIndex": 306,
+          "printedLabel": "266",
+          "quality": "4"
+        }
+      ],
+      "pg1937TokenSimilarity": 0.9987096774193548,
+      "longDifferences": [],
+      "omittedPlateCaptions": [
+        "Noticed that his companion... sat gazing into the fire."
+      ],
+      "sha256": "cf8d7d13b39a819da98bd113f0ea235330c1e8c2c9acee96bcad2d6fe8931e53"
+    }
+  ],
+  "totals": {
+    "chapterBlocks": 1747,
+    "chapterTokens": 68231,
+    "validatedScanRefs": 275,
+    "modernScenes": 26,
+    "plannedOriginalIllustrations": 27,
+    "actualGeneratedIllustrations": 0
+  }
+}
