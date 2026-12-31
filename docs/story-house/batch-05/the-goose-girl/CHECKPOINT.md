@@ -1,3 +1,3 @@
 # Goose Girl B05 helper checkpoint
 
-Disjoint Goose Girl helper branch from approved Grimm preflight. Seven selected original source PNGs actual visually accepted and exact approved Drive SHA256, MD5, bytes, folder and expected WebP/Git blob digests verified. Remaining scenes 08 and 09 in-flight. Preserve existing Modern, Classic and three exact historic WebPs. No generated manifests, book/catalogue or release changes. No duplicate source uploads.
+Nine selected original PNGs visually reviewed independently by root and producer, exact source Drive SHA256, MD5, bytes and approved parent folder verified, expected deterministic output hashes recorded. Atomic nine-manifest push pending WIF output verification. No changes to Modern/Classic manuscript or three previously qualified historic WebPs. No book/catalogue/release.
