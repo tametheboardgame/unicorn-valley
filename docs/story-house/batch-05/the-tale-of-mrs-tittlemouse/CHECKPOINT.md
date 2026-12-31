@@ -1,0 +1,7 @@
+# Mrs Tittlemouse — B05 hidden title checkpoint
+
+- Named original 1910 Frederick Warne University of Michigan / HathiTrust scan; UK and US public domain. Complete 26 printed text pages reflowed into nine Classic pages; original spellings and final THE END retained. Five original gentle modern chapters.
+- Original frontispiece and all 26 actual original colour illustrations: exact downloaded decoded WebPs match prior source ledger and Git SHA/size. Both editions offer Historic and Modern illustrations, with exact block anchors; alternate cover is the original frontispiece, not a publisher cover facsimile.
+- Ten generated images independently inspected by title worker and root. Thomasina retains her exact Flopsy Bunnies identity plus dress; scenes 05/06/10 Jackson consistent; exactly six mice including hostess and Jackson outside in closing scene. No rejected assets.
+- Existing authorized Drive parent and all ten source SHA256/MD5/bytes verified; WIF run 52882674712 success, exact bot head `28f332944c675e31c7151e5c56fb5c796f898d68`; all deterministic WebP hashes, Git objects, dimensions identical.
+- Fourteen chapter texts compared exact Git bytes; 72 image placements and both covers decoded and matched anchors; official one-title generator and check passed in isolated probe. Modern uses paged-prose because two stable content blocks/illustrations per chapter. Title remains draft; grouped actual reader, CI and production by root only.

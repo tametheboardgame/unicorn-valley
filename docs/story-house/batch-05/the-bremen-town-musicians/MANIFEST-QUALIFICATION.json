@@ -1,0 +1,410 @@
+{
+  "titleId": "the-bremen-town-musicians",
+  "status": "narrow_title_manifest_and_asset_anchors_passed",
+  "chapterCount": 14,
+  "chapters": [
+    {
+      "edition": "story-house",
+      "chapter": "new-plan",
+      "path": "chapters/01.md",
+      "blockCount": 1,
+      "sizeBytes": 437,
+      "gitBlobSha": "4f73cd516e13c1484d0920eb2a1f7a9c0c446a02",
+      "sha256": "ffbefcebf9a7e47af5083865ee2c74357d352b5806b16f217612fb3126b10404"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "friend-on-road",
+      "path": "chapters/02.md",
+      "blockCount": 1,
+      "sizeBytes": 435,
+      "gitBlobSha": "c595a461cc4317f5cb74091a5bcfe6574b8d7905",
+      "sha256": "054998d339c6bcd32e46d7c75adf8fe9007d72050761e402ddd7b02299f120cd"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "cat-and-cockerel",
+      "path": "chapters/03.md",
+      "blockCount": 1,
+      "sizeBytes": 562,
+      "gitBlobSha": "2ed275326715a0627542f2302368c3b073ccc121",
+      "sha256": "6f730ce70404f053b3e92020727007407be0756443b6ecb2720393dba56af941"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "light-in-woods",
+      "path": "chapters/04.md",
+      "blockCount": 1,
+      "sizeBytes": 466,
+      "gitBlobSha": "401ce5067d6865b89e5c62aa0b079311e2139da9",
+      "sha256": "2230e0f45ad2cdebf636acf3e180c8fac987b1055c644871aa11d6ae2434c578"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "greatest-noise",
+      "path": "chapters/05.md",
+      "blockCount": 1,
+      "sizeBytes": 487,
+      "gitBlobSha": "20802774db578b42b71a76bc3e2e735eac5c3572",
+      "sha256": "77847fd5d49add55c51c50f6e80b4c53b04674adf6f46723b8900cc4a38a8225"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "warm-supper",
+      "path": "chapters/06.md",
+      "blockCount": 1,
+      "sizeBytes": 411,
+      "gitBlobSha": "8e2033b29a54d3e43d664cd23e4d8d1991a1ad4e",
+      "sha256": "735190f1a70253857a5db032b9eff792af700a00bb5a10c0ab17117350298d22"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "footsteps-in-dark",
+      "path": "chapters/07.md",
+      "blockCount": 1,
+      "sizeBytes": 474,
+      "gitBlobSha": "aa20a16ab8137aec8d0dc1c285c8d2d53510bcd9",
+      "sha256": "d5b307d61b4cbfd1bc62c4fc19e2e16a9d185ce9eece116b7e8566b6a1a5566e"
+    },
+    {
+      "edition": "story-house",
+      "chapter": "own-home",
+      "path": "chapters/08.md",
+      "blockCount": 1,
+      "sizeBytes": 511,
+      "gitBlobSha": "d0a4809611821b3123b6ab9e471b44a5eefcc8a5",
+      "sha256": "a869fe2d26a91906f81131aeb21d27423b0837239497e0bf9e316ebbd8a6610a"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-01",
+      "path": "editions/full-classic/pages/page-01.md",
+      "blockCount": 6,
+      "sizeBytes": 1341,
+      "gitBlobSha": "57205e29f9b0bccac41bad34a9883e4e53588339",
+      "sha256": "6cb9932be6f6131dcef91f2bec767fba84ee47c08a9209b6390bd5e8cf2a0cea"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-02",
+      "path": "editions/full-classic/pages/page-02.md",
+      "blockCount": 7,
+      "sizeBytes": 1431,
+      "gitBlobSha": "7b16505d8fadddd1d96e43174fbf1a94855819bd",
+      "sha256": "058a6a962afa38c90d5b5462824f67da6f8aaca5e7697ac00424fd4c35b407cf"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-03",
+      "path": "editions/full-classic/pages/page-03.md",
+      "blockCount": 5,
+      "sizeBytes": 1257,
+      "gitBlobSha": "6015c61f005ae60f8f724235a8c43c3b61786cee",
+      "sha256": "e9cf82d3a9a5ac2b9006e211c6a4e88a9bdd805c7db5c9b2bac4f762e99da47a"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-04",
+      "path": "editions/full-classic/pages/page-04.md",
+      "blockCount": 1,
+      "sizeBytes": 1217,
+      "gitBlobSha": "d4a0d18a61b415341bb86678d1a71c7ab30d418b",
+      "sha256": "6c7e66467b82f28388e1121b44b8e87d5fe2aec5759ac1e2ce77f48361aa4d7b"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-05",
+      "path": "editions/full-classic/pages/page-05.md",
+      "blockCount": 2,
+      "sizeBytes": 1393,
+      "gitBlobSha": "dcd3edd3b883476b2874449f5d7153343785a101",
+      "sha256": "4de6439845a3c86260af1bbe8258800b699a94c5c0a1a06a0d04757e0b532d68"
+    },
+    {
+      "edition": "full-classic",
+      "chapter": "page-06",
+      "path": "editions/full-classic/pages/page-06.md",
+      "blockCount": 1,
+      "sizeBytes": 261,
+      "gitBlobSha": "2b6a538b6abaf12d4b27868fb219c98328968bed",
+      "sha256": "2625e70fe3761d8eae2bb3fe7c8930527cae3bc74e972f92d43065888b96978c"
+    }
+  ],
+  "illustrationPlacementCount": 26,
+  "placements": [
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "new-plan",
+      "block": "new-plan",
+      "asset": "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "friend-on-road",
+      "block": "friend-on-road",
+      "asset": "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "cat-and-cockerel",
+      "block": "cat-and-cockerel",
+      "asset": "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "light-in-woods",
+      "block": "light-in-woods",
+      "asset": "illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "greatest-noise",
+      "block": "greatest-noise",
+      "asset": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "warm-supper",
+      "block": "warm-supper",
+      "asset": "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "footsteps-in-dark",
+      "block": "footsteps-in-dark",
+      "asset": "illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "own-home",
+      "block": "own-home",
+      "asset": "illustrations/generated/the-bremen-town-musicians-08-own-home.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "new-plan",
+      "block": "new-plan",
+      "asset": "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "friend-on-road",
+      "block": "friend-on-road",
+      "asset": "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "cat-and-cockerel",
+      "block": "cat-and-cockerel",
+      "asset": "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "light-in-woods",
+      "block": "light-in-woods",
+      "asset": "illustrations/historic/crane-woodland-headpiece.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "greatest-noise",
+      "block": "greatest-noise",
+      "asset": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "warm-supper",
+      "block": "warm-supper",
+      "asset": "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "footsteps-in-dark",
+      "block": "footsteps-in-dark",
+      "asset": "illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "own-home",
+      "block": "own-home",
+      "asset": "illustrations/generated/the-bremen-town-musicians-08-own-home.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-03",
+      "block": "p015",
+      "asset": "illustrations/historic/crane-woodland-headpiece.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-01",
+      "block": "p001",
+      "asset": "illustrations/historic/crane-donkey-initial.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-05",
+      "block": "p021",
+      "asset": "illustrations/historic/crane-robber-tailpiece.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-01",
+      "block": "p001",
+      "asset": "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-01",
+      "block": "p004",
+      "asset": "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-02",
+      "block": "p013",
+      "asset": "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-03",
+      "block": "p015",
+      "asset": "illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-04",
+      "block": "p019",
+      "asset": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-04",
+      "block": "p019",
+      "asset": "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-06",
+      "block": "p022",
+      "asset": "illustrations/generated/the-bremen-town-musicians-08-own-home.webp"
+    }
+  ],
+  "assets": {
+    "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp": {
+      "sizeBytes": 614790,
+      "gitBlobSha": "acee8f8a55201c7c95fe7d98fa788495cffa36b3",
+      "sha256": "142bdbef41d2b9c3a8200882ad9e1ced9838c9700bcaf27d197fc807f2acc343",
+      "dimensions": [1536, 1024]
+    },
+    "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp": {
+      "sizeBytes": 568732,
+      "gitBlobSha": "326dda89073ce3d7c7ae525524cad02cad0dcd26",
+      "sha256": "cd3a16f20516ac82381601f6096409803f88589ce3f2962ce2a556e6b637a639",
+      "dimensions": [1536, 1024]
+    },
+    "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp": {
+      "sizeBytes": 624876,
+      "gitBlobSha": "9cc32d0d0b2fdf21bffc067d6c251c1ecd6898b4",
+      "sha256": "356d6a7030647b8c3ae0e475907b339abd38d1490c83e2f049eca3b9cb279910",
+      "dimensions": [1536, 1024]
+    },
+    "illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp": {
+      "sizeBytes": 505360,
+      "gitBlobSha": "56c10c6976cb92279b64c246283a76c316ab4181",
+      "sha256": "b6a1bbd9f1bc5190158a2be8497fe7925150358ca9f3bb0803f564a1b4f67caf",
+      "dimensions": [1600, 819]
+    },
+    "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp": {
+      "sizeBytes": 572184,
+      "gitBlobSha": "2c7c523aa45d6ad146974b6432054a5ba4b4b1a6",
+      "sha256": "854db7143b3522db8a73b3e7dd74b5a1acd29ce24496f1ee6180bf363d273294",
+      "dimensions": [1536, 1024]
+    },
+    "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp": {
+      "sizeBytes": 592492,
+      "gitBlobSha": "9ffef43d6997b53512092d99602c218a535db18b",
+      "sha256": "773150ee9b04b35a3b8f03aae76cb3828643a468c1d2160d94ed40adca8d5a59",
+      "dimensions": [1536, 1024]
+    },
+    "illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp": {
+      "sizeBytes": 420146,
+      "gitBlobSha": "97e723c879e39916baeaac6b59f0dc5e1c6baf88",
+      "sha256": "defe867c21e57978af4c51d601f8120aac79b819a4ed94bf482547338a98a476",
+      "dimensions": [1536, 1024]
+    },
+    "illustrations/generated/the-bremen-town-musicians-08-own-home.webp": {
+      "sizeBytes": 650054,
+      "gitBlobSha": "d8183ecc7c7a3899946b9f6f8330b516a0c8826c",
+      "sha256": "fd8dee0850ba95b35724d2b4a0e5fc5fb60d38d1dfe2ad1cb5ccbb00e411d544",
+      "dimensions": [1536, 1024]
+    },
+    "illustrations/historic/crane-woodland-headpiece.webp": {
+      "sizeBytes": 61172,
+      "gitBlobSha": "d1b8023cab3752efd365a4c448f15c4dbb74e66a",
+      "sha256": "655119e7c07f9290b0793f247107799daf89193369c778d88c72b3c1e3707755",
+      "dimensions": [640, 214]
+    },
+    "illustrations/historic/crane-donkey-initial.webp": {
+      "sizeBytes": 6158,
+      "gitBlobSha": "5f956887a434cb41d9dc57e26becba0e5a9f5111",
+      "sha256": "23b90441cea1f2d4ce8b3457e9f4f835220e349c5bed0e1de681d754bd0b6b8d",
+      "dimensions": [116, 120]
+    },
+    "illustrations/historic/crane-robber-tailpiece.webp": {
+      "sizeBytes": 88556,
+      "gitBlobSha": "2ed98e089372b9728f48e60a1b67886f89c7bfb9",
+      "sha256": "f9f74fc2e2f23ed53a92a3df5073913ae7c2b7d624eeea9edec9eb4f3ac074de",
+      "dimensions": [613, 480]
+    }
+  },
+  "covers": [
+    {
+      "coverSet": "classic",
+      "path": "illustrations/historic/crane-woodland-headpiece.webp",
+      "sizeBytes": 61172,
+      "gitBlobSha": "d1b8023cab3752efd365a4c448f15c4dbb74e66a",
+      "sha256": "655119e7c07f9290b0793f247107799daf89193369c778d88c72b3c1e3707755",
+      "dimensions": [640, 214]
+    },
+    {
+      "coverSet": "modern",
+      "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+      "sizeBytes": 572184,
+      "gitBlobSha": "2c7c523aa45d6ad146974b6432054a5ba4b4b1a6",
+      "sha256": "854db7143b3522db8a73b3e7dd74b5a1acd29ce24496f1ee6180bf363d273294",
+      "dimensions": [1536, 1024]
+    }
+  ],
+  "browserQualification": "Pending root grouped actual reader qualification; not claimed",
+  "existingCatalogue": "Untouched",
+  "officialCatalogueGenerator": "One-title disposable published probe passed generation and --check; actual book remains hidden draft.",
+  "exactBranchTreeHead": "56a602b374212d1eff1f31633d5073a94c1b2fd1",
+  "actualGitChapterMatches": 14,
+  "actualGitAssetMatches": 11
+}

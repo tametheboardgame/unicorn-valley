@@ -1,0 +1,82 @@
+{
+  "edition": "Beatrix Potter, The Tale of the Flopsy Bunnies (London, Frederick Warne and Co., and New York, 1909), Spencer Research Library, University of Kansas, Children 2976A. Dated early issue with original Peter Rabbit & Mother Florists noticeboard intact; exact first printing not asserted.",
+  "sourceScan": "https://digital.lib.ku.edu/islandora/object/ku-speccoll:10454/datastream/PDF/download",
+  "sourceSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+  "sourcePrintedPages": [
+    9, 10, 15, 16, 21, 22, 27, 28, 33, 34, 39, 40, 45, 46, 51, 52, 57, 58, 63, 64, 69, 70, 75, 76,
+    80, 85
+  ],
+  "sourceLeaves": [
+    13, 14, 19, 20, 25, 26, 31, 32, 37, 38, 43, 44, 49, 50, 55, 56, 61, 62, 67, 68, 73, 74, 79, 80,
+    84, 89
+  ],
+  "originalLeaves": 26,
+  "sourceFragmentsIncludingClosing": 56,
+  "narrativeNormalizedTokensExcludingClosing": 1006,
+  "classicReaderPages": 9,
+  "modernChapters": 5,
+  "modernWords": 612,
+  "historicalStoryPlates": 26,
+  "historicCover": 1,
+  "plannedGeneratedScenes": 10,
+  "exactNarrativeReconstruction": true,
+  "comparisonPG": {
+    "referenceTokens": 1005,
+    "sourceTokens": 1006,
+    "sequenceMatcherRatio": 0.9985082048731975,
+    "differences": [
+      {
+        "op": "replace",
+        "reference": ["bluebottles"],
+        "original": ["blue", "bottles"],
+        "originalContext": [
+          "the",
+          "mowing",
+          "machine",
+          "the",
+          "blue",
+          "bottles",
+          "buzzed",
+          "about",
+          "the",
+          "wall"
+        ]
+      }
+    ]
+  },
+  "comparisonWS": {
+    "referenceTokens": 1006,
+    "sourceTokens": 1006,
+    "sequenceMatcherRatio": 0.9980119284294234,
+    "differences": [
+      {
+        "op": "replace",
+        "reference": ["boat"],
+        "original": ["boot"],
+        "originalContext": ["marrows", "and", "an", "old", "boot", "or", "two", "one", "day"]
+      },
+      {
+        "op": "replace",
+        "reference": ["mcgrcgor"],
+        "original": ["mcgregor"],
+        "originalContext": [
+          "a",
+          "hay",
+          "bed",
+          "mr",
+          "mcgregor",
+          "looked",
+          "down",
+          "after",
+          "emptying"
+        ]
+      }
+    ]
+  },
+  "method": "All 26 original physical narrative leaves and dedication visually read, checked line-by-line against validated WS text and independent PG wording plus original OCR. Corrected divergences to actual original, preserving exact verbal text and meaningful punctuation. Reflow line wraps/small caps/spaces, no abridgment. Reader page IDs and source-word order reconstruction validated. No generated images, preview, upload or publication in preflight.",
+  "sourceEditorialNotes": [
+    "WS compressed later print page numbering differs; original printed p9,10,15,16 etc mapped by actual source leaves, not later page numbers.",
+    "Original p22 old boot (not later WS boat); p39 McGregor (not WS McGrcgor); all scanned spelling preserved, including apologized, soporific, leetle, clacketty.",
+    "Original p85 closes on warm mittens with no printed THE END; dedication retained. Original italic I and old recorded in rendered markdown."
+  ]
+}

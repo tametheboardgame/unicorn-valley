@@ -1,0 +1,16 @@
+{
+  "titleId": "the-steadfast-tin-soldier",
+  "scope": "local source preflight",
+  "modernPages": 5,
+  "classicPages": 8,
+  "classicTextTokensExactAfterReflow": true,
+  "classicWords": 1760,
+  "classicBlocks": 12,
+  "allPlannedSceneAnchorsPresent": true,
+  "sceneCount": 10,
+  "historicalAssetHashesAndDimensionsVerified": 4,
+  "historicalClassicPlacements": 4,
+  "historicalModernPlacements": 4,
+  "publication": false,
+  "generatedArt": 0
+}

@@ -1,0 +1,231 @@
+{
+  "title": "the-three-heads-of-the-well",
+  "status": "Selected all originals, exact approved Drive readback and actual WIF output hashes verified; integrated release pending",
+  "assets": [
+    {
+      "scene": "01-the-colchester-princess",
+      "chapterId": "the-colchester-princess",
+      "blockId": "the-journey",
+      "alt": "The kind adult daughter of the King of Colchester says goodbye to her father at the palace gate.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3861453,
+        "sha256": "f4fdaa534229036ebb18f15ba6a0bffbf0ba6af236bf29ad35440e4967e8f237",
+        "md5": "0f24005904bc19f2efdd1f174cbfae04",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1At9wnWCwiSIJe_uBROda3_2Za5AW2CRy",
+      "driveName": "everhorn-story-house-b05-the-three-heads-of-the-well-01-the-colchester-princess.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Anchor four adult family identities and distinctive clothing; Colchester gate, canvas bag and ceramic bottle.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-heads-of-the-well-01-the-colchester-princess.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/01-the-colchester-princess.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 622966,
+        "sha256": "34efaa4965689ff0217203a4c50c0b9fc04601ff7d716ad730c47feac58d96b0",
+        "gitBlobSha": "db4319e38ed043dca3a0e6a474de18f210e4de4e"
+      }
+    },
+    {
+      "scene": "02-a-shared-meal",
+      "chapterId": "a-shared-meal",
+      "blockId": "the-old-man",
+      "alt": "The princess shares bread and cheese with a kind old man resting beside a cave.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3657335,
+        "sha256": "47fd014a667c407cc7bf2aae0b08e6f916859a99ca6b1a563417b95900d4a15f",
+        "md5": "4bc37c8aa305ad6dc7a0fb7cf3b38cb6",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1VK60OCXz652o9AlvdqDUXVRw6dXMx2_X",
+      "driveName": "everhorn-story-house-b05-the-three-heads-of-the-well-02-a-shared-meal.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact adult princess with same braided bun/gold ribbon, dress and cloak, kind elderly man with different hat/beard, sharing bread/cheese/willow and cave setting.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-heads-of-the-well-02-a-shared-meal.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/02-a-shared-meal.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 535686,
+        "sha256": "d86be716a288e0f61397bd8d44257190513aa26a9d4c2080dc6d5ead5d45e489",
+        "gitBlobSha": "201b8e5ff179cff3553e7e3cb919b5fa30386476"
+      }
+    },
+    {
+      "scene": "03-the-thorn-hedge",
+      "chapterId": "the-thorn-hedge",
+      "blockId": "the-willow-wand",
+      "alt": "A clear path has opened through the thorn hedge towards a stone well surrounded by primroses.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 4061681,
+        "sha256": "6fe2a03c45bf4119babd96e6f871a33487b0c8e74fec77ffa115b75624066d9e",
+        "md5": "09b5543582d1b1e0ad32dcd852054f53",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1MnP6WC6JEyrIJ5_oADZqVitsEn75yxeE",
+      "driveName": "everhorn-story-house-b05-the-three-heads-of-the-well-03-the-thorn-hedge.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Environment-only, single low round grey stone well and primrose bank beyond parted thorn hedge, no people/animals.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-heads-of-the-well-03-the-thorn-hedge.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/03-the-thorn-hedge.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 664696,
+        "sha256": "96e401c73b7faac4217c07d9790c05118e13cd716964ec33b75415909524d696",
+        "gitBlobSha": "42528d3ee900d4e9298296a3d203ef2114eea477"
+      }
+    },
+    {
+      "scene": "04-three-golden-guardians",
+      "chapterId": "three-golden-guardians",
+      "blockId": "three-guardians",
+      "alt": "The princess gently cleans three miniature golden guardian sculptures on the primrose bank beside the stone well.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3732768,
+        "sha256": "f925866c4cf631711f6cf332c8978d06ccd937a88b6abbbfeecfee4b936a3a85",
+        "md5": "82eb0893e0fd2662ac1c0e26b783e5ef",
+        "dimensions": [1199, 1312]
+      },
+      "driveFileId": "1oO9bnutfnWCjzUzyHORxxfBcszXyQKBq",
+      "driveName": "everhorn-story-house-b05-the-three-heads-of-the-well-04-three-golden-guardians.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Princess exact, exactly three gold sculpted decorative busts on ornate bases, sunburst, leaf and star crowns, silver comb and cloth; same well and dry primrose bank. Actual portrait 1199x1312, excellent cover composition.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-heads-of-the-well-04-three-golden-guardians.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/04-three-golden-guardians.webp",
+        "dimensions": [1199, 1312],
+        "bytes": 590980,
+        "sha256": "bd7b6f598a2d594594de29618bf49ba35b86d42adda491ea862665a9032d1829",
+        "gitBlobSha": "36cb910ddf97f0cd26fdf8af66c0c6f35f3225c7"
+      }
+    },
+    {
+      "scene": "05-three-kind-gifts",
+      "chapterId": "three-kind-gifts",
+      "blockId": "the-gifts",
+      "alt": "Three miniature golden guardian sculptures rise in a warm magical glow beside the princess.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3712223,
+        "sha256": "cea57d28428a53bcb6e7bc44c860e6cc2a67b7e049fe7d654c1a0899a99eb7e1",
+        "md5": "74a9124e393a889dd005f60c70b502fe",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1_GyBzGuXdLSltk0t6EUFvg5hVcZU8QZM",
+      "driveName": "everhorn-story-house-b05-the-three-heads-of-the-well-05-three-kind-gifts.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Same princess and same three exact golden artifact figures/crown and base design, levitating above dry primrose bank, well and comb/cloth; distinct wider composition.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-heads-of-the-well-05-three-kind-gifts.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/05-three-kind-gifts.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 610600,
+        "sha256": "11eba7fa4367f34d8420c37972f2762efa43f14eed7ea5aef4f5cdd2d430455e",
+        "gitBlobSha": "768dacf41e8d6a9c221cbb5eb30b3f26670be111"
+      }
+    },
+    {
+      "scene": "06-a-new-friend",
+      "chapterId": "a-new-friend",
+      "blockId": "the-return",
+      "alt": "The princess returns to Colchester with her new friend, a young ruler, and is welcomed by her father.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3777439,
+        "sha256": "96295b12eda83feea8cd995a12506ad8e0822b8cafd9965549152fa71770c178",
+        "md5": "deb111ff28dfebe42643f7fd21bc5e7f",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1MO_Q4jaPM-dQe56-Bqyo8XPcHL7jIfwl",
+      "driveName": "everhorn-story-house-b05-the-three-heads-of-the-well-06-a-new-friend.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact palace family and gate, homecoming with additional distinct youthful ruler indigo coat/black curls, carriage, exactly five adult characters.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-heads-of-the-well-06-a-new-friend.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/06-a-new-friend.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 611906,
+        "sha256": "fbbea70b3951dddbadf4316022fa5a22d557c6f5f550bf996d3fd85afc887dfa",
+        "gitBlobSha": "d337ce93677c9f590ce6ecd36be6c9eb2f781d0e"
+      }
+    },
+    {
+      "scene": "07-a-different-journey",
+      "chapterId": "a-different-journey",
+      "blockId": "the-stepsister",
+      "alt": "The stepsister looks thoughtfully at the three friendly golden guardians beside the same well.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3635382,
+        "sha256": "8ae12a1b410503e4eb1413a0b2095b6fefb87c1c7a045ca902c6d7aa5f423c0d",
+        "md5": "dc3873fd26aa99227e4b74cea97a9672",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1uV7gD4KIf2fszmbqKLc1hSxbCUa5jZU4",
+      "driveName": "everhorn-story-house-b05-the-three-heads-of-the-well-07-a-different-journey.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact adult stepsister with chestnut curls, burnt orange cloak, red bag/gold bottle, slight mud on hem; exactly same three metallic busts, concerned expressions, familiar well.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-heads-of-the-well-07-a-different-journey.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/07-a-different-journey.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 565634,
+        "sha256": "71fe9e958d42825942fa9aa786f0bdf26630f362c073eeaa749c7bdf287ca3ce",
+        "gitBlobSha": "6e0bcb67dbfa44f98dadb0c7fb76741b07f8b7c9"
+      }
+    },
+    {
+      "scene": "08-the-cobbler",
+      "chapterId": "the-cobbler",
+      "blockId": "a-kindness-returned",
+      "alt": "A kind cobbler welcomes the stepsister into his sunlit shoe workshop.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3776991,
+        "sha256": "60a41cc8250f20e9394053c18c206be2ce0a01e431c959d4e7204653d8e0ebf6",
+        "md5": "009e45bb2c9a8dcd5f9335310989d2ad",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1f0_LGGlZHbSnDXbYIIoT9yqh0NRvS-FQ",
+      "driveName": "everhorn-story-house-b05-the-three-heads-of-the-well-08-the-cobbler.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact stepsister, distinct kind adult cobbler dark brown skin, short curls, green vest and apron, warm cup/shoe workshop, no injuries or medical stereotypes.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-heads-of-the-well-08-the-cobbler.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/08-the-cobbler.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 636152,
+        "sha256": "d9f0fc8d0ca65ab1ca8810057da9fb07da432fa06598c86f019e36af5a0561ce",
+        "gitBlobSha": "ec6b1011910db911e833f894f1dc136ddcb838aa"
+      }
+    },
+    {
+      "scene": "09-two-happy-homes",
+      "chapterId": "two-happy-homes",
+      "blockId": "home-with-kindness",
+      "alt": "The sisters and their friends celebrate together beside a thriving little cobbler’s shop.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3728643,
+        "sha256": "57fe43f64ff398d1e2c0045dd02b743c19937b611fd9ee7bfdc2925526b1c512",
+        "md5": "7e283799283bec06a644787261a3c8d8",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1tuLBILqhAIQqXyUrB_03HBN9FVHLx2fH",
+      "driveName": "everhorn-story-house-b05-the-three-heads-of-the-well-09-two-happy-homes.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "All six principal adults exact repeated faces/clothing, sisters reconciled, cobbler shop exterior and market, no duplicate principals and no wedding scene.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-heads-of-the-well-09-two-happy-homes.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/09-two-happy-homes.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 631238,
+        "sha256": "a699b4bee87ae59099bcda2e4254203a59081798f64e904f0587e3719c7db77d",
+        "gitBlobSha": "f643cc67a7112ebd35de0583753c4f5357c3b631"
+      }
+    }
+  ]
+}

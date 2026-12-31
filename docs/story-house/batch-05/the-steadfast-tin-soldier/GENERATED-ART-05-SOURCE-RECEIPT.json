@@ -1,0 +1,11 @@
+{
+  "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+  "name": "sh2-b05-the-steadfast-tin-soldier-05-window-v02.png",
+  "driveFileId": "19XXeHW96MzcxN4zpWy3U5srHk9XXCP_h",
+  "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+  "sourceSha256": "230b788c7031f75d890ba0b560f2afb1a8ae49fac70acb2a09408e1ea85ac8fd",
+  "sourceMd5": "44d2797beac3da436a9861fb97fbcca9",
+  "sourceBytes": 2598912,
+  "sourceDimensions": [1536, 1024],
+  "visualQA": "v01 rejected for copied toy castle/swans in exterior; v02 correct wet brick town street, one-leg soldier upside down between stones."
+}

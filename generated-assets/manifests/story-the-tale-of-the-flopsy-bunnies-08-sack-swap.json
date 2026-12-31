@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1Kyn1F9ATLl7pGhUWukcy5nrDWUqXX4ng"
+  },
+  "expectedSourceName": "story-the-tale-of-the-flopsy-bunnies-08-sack-swap.png",
+  "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/generated/the-tale-of-the-flopsy-bunnies-08-sack-swap.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1B2yZfK0hYQGuflhgDBi8Buf7qzWHC1sl"
+  },
+  "expectedSourceName": "sh2-b05-the-flying-trunk-01-four-pennies-v01.png",
+  "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-01-four-pennies.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

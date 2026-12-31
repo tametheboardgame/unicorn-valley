@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B05",
+  "status": "all_ten_local_reader_verified_pending_protected_CI",
+  "reviewBatchSize": 10,
+  "releasePolicy": "approved_programme_autonomous_visual_editorial_source_reader_and_protected_CI_gates",
+  "baseline": {
+    "releasedHead": "871796932eccc6e5acca36d24a73eda14e2e4030",
+    "publicationCount": 57,
+    "editions": 105,
+    "pages": 2152,
+    "priorBatchPR": 467
+  },
+  "request": {
+    "date": "2026-12-30",
+    "scope": "David explicitly approved the exact 100-title slate and automatic publication of each qualified ten-title batch on 30 Dec. No separate routine batch review approval required. All programme gates mandatory."
+  },
+  "assetPipeline": "Existing approved Drive staging / WIF materialisation / WebP / preview; no paid or alternate service.",
+  "qualityGates": [
+    "Audit actual publication and contributor rights UK/US; source pointers are candidates, not finished collation or asset clearance.",
+    "Complete standalone original child-friendly modern retelling and verified unabridged named Classic edition, independently selectable.",
+    "Use qualified historic illustrations/cover where available; retain source, credit and exact scene anchors; no later editions or film-derived designs.",
+    "Generate coherent new original art; visually inspect each image and verify exact Drive readback and Git WebP; avoid artificial continuation headings.",
+    "Check all edition, page and image mappings and actual title/adventure reader, save/resume and reflow; no catalogue, source or runtime changes outside the ten title folders and canonical catalogue.",
+    "Documented grouped Dot visual/editorial/source/reader review and protected CI; publish only after all ten qualified on exact candidate. User's programme approval covers release; stop on material blockers or changed slate."
+  ],
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tale-of-the-flopsy-bunnies",
+      "title": "The Tale of the Flopsy Bunnies",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1909",
+      "kind": "short-form/poetry",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "originals": 10,
+      "historic": 27,
+      "wifRun": 52879347060
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-mrs-tittlemouse",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1910",
+      "kind": "short-form/poetry",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "originals": 10,
+      "historic": 27,
+      "wifRun": 52882674712
+    },
+    {
+      "order": 3,
+      "id": "the-bremen-town-musicians",
+      "title": "The Bremen Town Musicians",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Bremen Town Musicians",
+      "kind": "short-form/poetry",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "3bcebb89c0232993cdaf4404c56cbbf4568fa48c",
+      "originals": 8,
+      "historic": 3,
+      "wifRun": 52878821068
+    },
+    {
+      "order": 4,
+      "id": "the-goose-girl",
+      "title": "The Goose Girl",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "390038ddd819b2f38280ee18bb270e3cc326383a",
+      "originals": 9,
+      "historic": 3,
+      "wifRun": 52879765317
+    },
+    {
+      "order": 5,
+      "id": "urashima-taro-the-fisher-lad",
+      "title": "Urashima Taro, the Fisher Lad",
+      "sourceKey": "Z",
+      "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+      "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Story of Urashima Taro, the Fisher Lad",
+      "kind": "short-form/poetry",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "f651f96543d22fa2458b34de8b6f3a103834bb59",
+      "originals": 9,
+      "historic": 0,
+      "wifRun": 52876775090
+    },
+    {
+      "order": 6,
+      "id": "the-steadfast-tin-soldier",
+      "title": "The Steadfast Tin Soldier",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Gallant Tin Soldier",
+      "kind": "short-form/poetry",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "originals": 10,
+      "historic": 4,
+      "wifRun": 52881338991
+    },
+    {
+      "order": 7,
+      "id": "the-flying-trunk",
+      "title": "The Flying Trunk",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "originals": 12,
+      "historic": 5,
+      "wifRun": 52881338991
+    },
+    {
+      "order": 8,
+      "id": "the-three-sillies",
+      "title": "The Three Sillies",
+      "sourceKey": "E",
+      "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+      "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "44c15851bca4e09a47724c28dab15ccc148f3356",
+      "originals": 6,
+      "historic": 1,
+      "wifRun": 52879892145
+    },
+    {
+      "order": 9,
+      "id": "the-three-heads-of-the-well",
+      "title": "The Three Heads of the Well",
+      "sourceKey": "E",
+      "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+      "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "44c15851bca4e09a47724c28dab15ccc148f3356",
+      "originals": 9,
+      "historic": 1,
+      "wifRun": 52879892145
+    },
+    {
+      "order": 10,
+      "id": "the-enchanted-castle",
+      "title": "The Enchanted Castle",
+      "sourceKey": "EN",
+      "sourceEdition": "E. Nesbit, The Enchanted Castle, 1907",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/34219",
+      "rightsCandidate": "Nesbit d.1924; original illustrator attribution and eligibility required",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "long-form/collection",
+      "stage": "local_reader_verified_pending_protected_CI",
+      "workerHead": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "originals": 26,
+      "historic": 48,
+      "wifRun": 52879442962
+    }
+  ],
+  "productionCheckpoint": {
+    "utc": "2026-12-31T02:30:23.470596+00:00",
+    "manuscriptsReviewed": 10,
+    "qualifiedHistoricAssets": 119,
+    "plannedOriginals": 109,
+    "exactTitleHeads": {
+      "the-tale-of-the-flopsy-bunnies": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "the-bremen-town-musicians": "3bcebb89c0232993cdaf4404c56cbbf4568fa48c",
+      "the-goose-girl": "390038ddd819b2f38280ee18bb270e3cc326383a",
+      "the-steadfast-tin-soldier": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "the-flying-trunk": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "the-three-sillies": "44c15851bca4e09a47724c28dab15ccc148f3356",
+      "the-three-heads-of-the-well": "44c15851bca4e09a47724c28dab15ccc148f3356",
+      "the-enchanted-castle": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "urashima-taro-the-fisher-lad": "f651f96543d22fa2458b34de8b6f3a103834bb59",
+      "the-tale-of-mrs-tittlemouse": "7569ac90142324ac05e2c8ed278cb23c44e159cd"
+    },
+    "rootSourceAndOutputVisualPass": 109,
+    "rootHistoricVisualAndExactPass": 119,
+    "readerQualification": "passed_all_actual_pages_images_both_entrances_and_final_targeted_save_bookmark_and_covers",
+    "counts": {
+      "priorCatalogueIdentical": 57,
+      "candidateCatalogueTitles": 67,
+      "candidateEditions": 125,
+      "candidatePages": 2437,
+      "expectedReaderNewPageVisitsBothRoutes": 764,
+      "expectedDecodedNewPlacementsBothRoutes": 722,
+      "actualReaderNewPageVisitsBothRoutes": 764,
+      "actualDecodedNewPlacementsBothRoutes": 722,
+      "existingRepresentativePageVisits": 52,
+      "existingRepresentativeDecodedPlacements": 136,
+      "finalTargetedPageVisits": 214,
+      "finalTargetedDecodedPlacements": 264
+    }
+  }
+}

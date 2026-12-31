@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 2,
+  "id": "the-flying-trunk",
+  "title": "The Flying Trunk",
+  "description": "A merchant’s son discovers an enchanted trunk, journeys to a Turkish city and learns the cost of showing off.",
+  "catalogueBlurb": "A magic trunk, a curious princess and a boast with unexpected consequences.",
+  "cover": {
+    "path": "illustrations/generated/the-flying-trunk-03-flight.webp",
+    "alt": "The merchant's son soars through the clouds in his magical wooden trunk."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-275.webp",
+        "alt": "A flying trunk glitters among fireworks above the illuminated city."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Actual selected historical crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Leaves 271 and 276 restricted to Full Classic because their European-garbed court and rooftop imagery are not culturally accurate modern depictions of Türkiye. Independent historical and original illustration sets."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-flying-trunk-03-flight.webp",
+        "alt": "The merchant's son soars through the clouds in his magical wooden trunk."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "illustrated", "choices"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Hans Christian Andersen’s 1839 tale, as translated by H. L. Brækstad in 1900",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Modern preserves the wasteful fortune, enchanted trunk, Turkish setting, palace courtship, complete nested humorous talking-kitchen episode, show-off celebration, burnt trunk and unreunited ending. It removes the coercive surprise kiss, orientalist deity deception and dated generalisations about Turkish people; the lie becomes a boast of importance while princess chooses her future. No practical fireworks/flame guidance, with moral consequence unchanged. Classic preserves historical cultural stereotypes and nonconsensual kiss; recommend adult co-reading. Historical European-garbed court and rooftop art restricted to Classic only; not claimed to accurately depict Türkiye."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1839,
+        "curatorNotes": "Modern preserves the wasteful fortune, enchanted trunk, Turkish setting, palace courtship, complete nested humorous talking-kitchen episode, show-off celebration, burnt trunk and unreunited ending. It removes the coercive surprise kiss, orientalist deity deception and dated generalisations about Turkish people; the lie becomes a boast of importance while princess chooses her future. No practical fireworks/flame guidance, with moral consequence unchanged. Classic preserves historical cultural stereotypes and nonconsensual kiss; recommend adult co-reading. Historical European-garbed court and rooftop art restricted to Classic only; not claimed to accurately depict Türkiye."
+      },
+      "chapters": [
+        {
+          "id": "the-four-pennies",
+          "title": "Four Pennies",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-city-of-towers",
+          "title": "The City of Towers",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "a-story-for-saturday",
+          "title": "A Story for Saturday",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-talking-kitchen",
+          "title": "The Talking Kitchen",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-show-in-the-sky",
+          "title": "The Show in the Sky",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual selected historical crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Leaves 271 and 276 restricted to Full Classic because their European-garbed court and rooftop imagery are not culturally accurate modern depictions of Türkiye. Independent historical and original illustration sets."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-four-pennies",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-269",
+                  "path": "illustrations/historic/tegner-leaf-269.webp",
+                  "alt": "A man in a robe receives an old travelling trunk at his door.",
+                  "placement": "full-width",
+                  "width": 444,
+                  "height": 445,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "old-trunk"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-show-in-the-sky",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-268",
+                  "path": "illustrations/historic/tegner-leaf-268.webp",
+                  "alt": "A fanciful wooden trunk surrounded by leafy tendrils and flames.",
+                  "placement": "full-width",
+                  "width": 658,
+                  "height": 648,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "burned-trunk"
+                },
+                {
+                  "id": "tegner-leaf-275",
+                  "path": "illustrations/historic/tegner-leaf-275.webp",
+                  "alt": "A flying trunk glitters among fireworks above the illuminated city.",
+                  "placement": "full-width",
+                  "width": 740,
+                  "height": 585,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "fireworks-sky"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-four-pennies",
+              "illustrations": [
+                {
+                  "id": "generated-01-four-pennies",
+                  "blockId": "wasteful-son",
+                  "path": "illustrations/generated/the-flying-trunk-01-four-pennies.webp",
+                  "alt": "The merchant's son looks at his four remaining pennies in an empty room.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-old-trunk",
+                  "blockId": "old-trunk",
+                  "path": "illustrations/generated/the-flying-trunk-02-old-trunk.webp",
+                  "alt": "A kindly friend delivers an old wooden travelling trunk to the merchant's son.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-03-flight",
+                  "blockId": "first-flight",
+                  "path": "illustrations/generated/the-flying-trunk-03-flight.webp",
+                  "alt": "The merchant's son soars through the clouds in his magical wooden trunk.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-city-of-towers",
+              "illustrations": [
+                {
+                  "id": "generated-04-turkish-town",
+                  "blockId": "turkish-town",
+                  "path": "illustrations/generated/the-flying-trunk-04-turkish-town.webp",
+                  "alt": "The traveller arrives in a beautiful Turkish city and asks a woman about the palace.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-05-palace-window",
+                  "blockId": "palace-window",
+                  "path": "illustrations/generated/the-flying-trunk-05-palace-window.webp",
+                  "alt": "The traveller tells the princess stories in a high palace room, with his magical trunk nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-story-for-saturday",
+              "illustrations": [
+                {
+                  "id": "generated-06-forest-story",
+                  "blockId": "forest-story",
+                  "path": "illustrations/generated/the-flying-trunk-06-forest-story.webp",
+                  "alt": "The traveller sits in the forest writing a fairy tale beside his trunk.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-royal-tea",
+                  "blockId": "royal-tea",
+                  "path": "illustrations/generated/the-flying-trunk-07-royal-tea.webp",
+                  "alt": "The traveller tells a fairy tale to the princess and her parents over tea.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-talking-kitchen",
+              "illustrations": [
+                {
+                  "id": "generated-08-proud-matches",
+                  "blockId": "proud-matches",
+                  "path": "illustrations/generated/the-flying-trunk-08-proud-matches.webp",
+                  "alt": "A bundle of matches boasts about its family tree beside an iron pot and a little tinderbox.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-09-kitchen-argument",
+                  "blockId": "kitchen-argument",
+                  "path": "illustrations/generated/the-flying-trunk-09-kitchen-argument.webp",
+                  "alt": "The kitchen pot wears a crown of parsley while plates, broom and tongs join the noisy celebration.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-show-in-the-sky",
+              "illustrations": [
+                {
+                  "id": "generated-10-fireworks-sky",
+                  "blockId": "fireworks-sky",
+                  "path": "illustrations/generated/the-flying-trunk-10-fireworks-sky.webp",
+                  "alt": "The magical trunk flies above an illuminated city while distant fireworks sparkle in the night sky.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-11-burned-trunk",
+                  "blockId": "burned-trunk",
+                  "path": "illustrations/generated/the-flying-trunk-11-burned-trunk.webp",
+                  "alt": "The disappointed young man discovers the blackened remains of his magical trunk in the woodland.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-12-waiting-princess",
+                  "blockId": "waiting-princess",
+                  "path": "illustrations/generated/the-flying-trunk-12-waiting-princess.webp",
+                  "alt": "The princess looks out over the quiet city from her palace roof and waits for the traveller.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900, The Flying Trunk, pp. 235–244; text pp. 237–238 and 241–244, plate p. 239 and blank p. 240",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Complete named historical English story, collated against physical 1900 scan and raw OCR. No intentional abridgment or substitution. Reflow and verified typographical corrections only. UK/US rights verified."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Actual selected historical crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Leaves 271 and 276 restricted to Full Classic because their European-garbed court and rooftop imagery are not culturally accurate modern depictions of Türkiye. Independent historical and original illustration sets."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1839,
+        "curatorNotes": "Modern preserves the wasteful fortune, enchanted trunk, Turkish setting, palace courtship, complete nested humorous talking-kitchen episode, show-off celebration, burnt trunk and unreunited ending. It removes the coercive surprise kiss, orientalist deity deception and dated generalisations about Turkish people; the lie becomes a boast of importance while princess chooses her future. No practical fireworks/flame guidance, with moral consequence unchanged. Classic preserves historical cultural stereotypes and nonconsensual kiss; recommend adult co-reading. Historical European-garbed court and rooftop art restricted to Classic only; not claimed to accurately depict Türkiye."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Flying Trunk",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual selected historical crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Leaves 271 and 276 restricted to Full Classic because their European-garbed court and rooftop imagery are not culturally accurate modern depictions of Türkiye. Independent historical and original illustration sets."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-269",
+                  "path": "illustrations/historic/tegner-leaf-269.webp",
+                  "alt": "A man in a robe receives an old travelling trunk at his door.",
+                  "placement": "full-width",
+                  "width": 444,
+                  "height": 445,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p002b"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-271",
+                  "path": "illustrations/historic/tegner-leaf-271.webp",
+                  "alt": "The merchant’s son tells a story to a royal family at a tea table.",
+                  "placement": "full-width",
+                  "width": 760,
+                  "height": 1146,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p015"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-268",
+                  "path": "illustrations/historic/tegner-leaf-268.webp",
+                  "alt": "A fanciful wooden trunk surrounded by leafy tendrils and flames.",
+                  "placement": "full-width",
+                  "width": 658,
+                  "height": 648,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p048"
+                },
+                {
+                  "id": "tegner-leaf-275",
+                  "path": "illustrations/historic/tegner-leaf-275.webp",
+                  "alt": "A flying trunk glitters among fireworks above the illuminated city.",
+                  "placement": "full-width",
+                  "width": 740,
+                  "height": 585,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p043"
+                },
+                {
+                  "id": "tegner-leaf-276",
+                  "path": "illustrations/historic/tegner-leaf-276.webp",
+                  "alt": "A princess and attendant look out from a palace roof.",
+                  "placement": "full-width",
+                  "width": 339,
+                  "height": 390,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p049"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-four-pennies",
+                  "blockId": "original-p002a",
+                  "path": "illustrations/generated/the-flying-trunk-01-four-pennies.webp",
+                  "alt": "The merchant's son looks at his four remaining pennies in an empty room.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-old-trunk",
+                  "blockId": "original-p002b",
+                  "path": "illustrations/generated/the-flying-trunk-02-old-trunk.webp",
+                  "alt": "A kindly friend delivers an old wooden travelling trunk to the merchant's son.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-03-flight",
+                  "blockId": "original-p003",
+                  "path": "illustrations/generated/the-flying-trunk-03-flight.webp",
+                  "alt": "The merchant's son soars through the clouds in his magical wooden trunk.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-turkish-town",
+                  "blockId": "original-p004",
+                  "path": "illustrations/generated/the-flying-trunk-04-turkish-town.webp",
+                  "alt": "The traveller arrives in a beautiful Turkish city and asks a woman about the palace.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-05-palace-window",
+                  "blockId": "original-p009",
+                  "path": "illustrations/generated/the-flying-trunk-05-palace-window.webp",
+                  "alt": "The traveller tells the princess stories in a high palace room, with his magical trunk nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-06-forest-story",
+                  "blockId": "original-p013",
+                  "path": "illustrations/generated/the-flying-trunk-06-forest-story.webp",
+                  "alt": "The traveller sits in the forest writing a fairy tale beside his trunk.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-royal-tea",
+                  "blockId": "original-p015",
+                  "path": "illustrations/generated/the-flying-trunk-07-royal-tea.webp",
+                  "alt": "The traveller tells a fairy tale to the princess and her parents over tea.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-08-proud-matches",
+                  "blockId": "original-p019",
+                  "path": "illustrations/generated/the-flying-trunk-08-proud-matches.webp",
+                  "alt": "A bundle of matches boasts about its family tree beside an iron pot and a little tinderbox.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-09-kitchen-argument",
+                  "blockId": "original-p029",
+                  "path": "illustrations/generated/the-flying-trunk-09-kitchen-argument.webp",
+                  "alt": "The kitchen pot wears a crown of parsley while plates, broom and tongs join the noisy celebration.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-10-fireworks-sky",
+                  "blockId": "original-p043",
+                  "path": "illustrations/generated/the-flying-trunk-10-fireworks-sky.webp",
+                  "alt": "The magical trunk flies above an illuminated city while distant fireworks sparkle in the night sky.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-11-burned-trunk",
+                  "blockId": "original-p048",
+                  "path": "illustrations/generated/the-flying-trunk-11-burned-trunk.webp",
+                  "alt": "The disappointed young man discovers the blackened remains of his magical trunk in the woodland.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-12-waiting-princess",
+                  "blockId": "original-p049",
+                  "path": "illustrations/generated/the-flying-trunk-12-waiting-princess.webp",
+                  "alt": "The princess looks out over the quiet city from her palace roof and waits for the traveller.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

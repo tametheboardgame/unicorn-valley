@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B05",
+  "qualifiedAgainst": "871796932eccc6e5acca36d24a73eda14e2e4030",
+  "status": "actual_reader_and_cover_qualification_passed",
+  "scope": {
+    "newTitles": 10,
+    "newEditions": 20,
+    "newPages": 285,
+    "totalTitles": 67,
+    "totalEditions": 125,
+    "totalPages": 2437,
+    "oldEntriesIdentical": 57
+  },
+  "independentVisualReview": {
+    "actualModernSourcePNGs": 109,
+    "actualGitModernWebPs": 109,
+    "actualHistoricArtworks": 119,
+    "unmatchedSourceOrMaterialisedHash": 0
+  },
+  "actualReader": {
+    "newTitlePageVisits": 764,
+    "newTitleDecodedPlacements": 722,
+    "existingTomKittenVisits": 52,
+    "existingTomKittenDecodedPlacements": 136,
+    "longSweepPageVisitsIncludingOld": 816,
+    "longSweepDecodedPlacementsIncludingOld": 858,
+    "routes": [
+      {
+        "route": "title",
+        "viewport": [800, 1280],
+        "pages": 408,
+        "decodedPlacements": 429,
+        "titles": {
+          "the-tale-of-the-flopsy-bunnies": {
+            "pages": 28,
+            "images": 68,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-tale-of-mrs-tittlemouse": {
+            "pages": 28,
+            "images": 72,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-bremen-town-musicians": {
+            "pages": 28,
+            "images": 26,
+            "sets": [
+              "story-house/modern",
+              "story-house/historic-companion",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-goose-girl": {
+            "pages": 36,
+            "images": 25,
+            "sets": [
+              "story-house/modern",
+              "story-house/historic-companion",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-steadfast-tin-soldier": {
+            "pages": 26,
+            "images": 28,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-flying-trunk": {
+            "pages": 26,
+            "images": 32,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-three-sillies": {
+            "pages": 18,
+            "images": 9,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "the-three-heads-of-the-well": {
+            "pages": 19,
+            "images": 11,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "the-enchanted-castle": {
+            "pages": 148,
+            "images": 72,
+            "sets": ["story-house/modern", "full-classic/classic"]
+          },
+          "urashima-taro-the-fisher-lad": {
+            "pages": 25,
+            "images": 18,
+            "sets": ["story-house/modern", "full-classic/modern"]
+          },
+          "the-tale-of-tom-kitten": {
+            "pages": 26,
+            "images": 68,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "browserErrors": [],
+        "rawSaveAssertion": "expected automatic morningSerial increment only, not content/reader caused"
+      },
+      {
+        "route": "physical",
+        "viewport": [800, 1280],
+        "pages": 408,
+        "decodedPlacements": 429,
+        "titles": {
+          "the-tale-of-the-flopsy-bunnies": {
+            "pages": 28,
+            "images": 68,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-tale-of-mrs-tittlemouse": {
+            "pages": 28,
+            "images": 72,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-bremen-town-musicians": {
+            "pages": 28,
+            "images": 26,
+            "sets": [
+              "story-house/modern",
+              "story-house/historic-companion",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-goose-girl": {
+            "pages": 36,
+            "images": 25,
+            "sets": [
+              "story-house/modern",
+              "story-house/historic-companion",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-steadfast-tin-soldier": {
+            "pages": 26,
+            "images": 28,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-flying-trunk": {
+            "pages": 26,
+            "images": 32,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-three-sillies": {
+            "pages": 18,
+            "images": 9,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "the-three-heads-of-the-well": {
+            "pages": 19,
+            "images": 11,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "the-enchanted-castle": {
+            "pages": 148,
+            "images": 72,
+            "sets": ["story-house/modern", "full-classic/classic"]
+          },
+          "urashima-taro-the-fisher-lad": {
+            "pages": 25,
+            "images": 18,
+            "sets": ["story-house/modern", "full-classic/modern"]
+          },
+          "the-tale-of-tom-kitten": {
+            "pages": 26,
+            "images": 68,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "browserErrors": [],
+        "rawSaveAssertion": "expected automatic morningSerial increment only, not content/reader caused"
+      }
+    ]
+  },
+  "clockReconciliation": {
+    "checkedAt": "2026-12-31T02:22:21.398121+00:00",
+    "longReaderResults": {
+      "title": {
+        "pages": 408,
+        "decodedImagePlacements": 429,
+        "allElevenTitleSweepsCompleted": true,
+        "errors": [],
+        "rawOverallAssertion": "failed on expected global clock transition only: shops.morningSerial 0 to 1"
+      },
+      "physical": {
+        "pages": 408,
+        "decodedImagePlacements": 429,
+        "allElevenTitleSweepsCompleted": true,
+        "errors": [],
+        "rawOverallAssertion": "failed on expected global clock transition only: shops.morningSerial 0 to 1"
+      }
+    },
+    "explanation": "Both long sweeps exceeded the preexisting game clock 4x180000ms = 12-minute day/night cycle; global POST_STEP handler calls advanceAutomatic on all scenes, recordFreshMorning increments shops.morningSerial. Actual raw equality assertion is retained; no other save fields changed. Both runtime source files identical to qualified main. Separate isolated deterministic execution of actual AtmosphericTimeService checked at 719999ms (state identical, night) then +1ms (only morningSerial increments, morning). Existing atmospheric time unit contract 6/6 passed. A separate short final UI run is required to prove absolute disposable Adventure equality and check updated cover crops, responsive/text size, bookmarks and actual reload."
+  },
+  "finalTargetedReader": {
+    "pageVisits": 214,
+    "decodedPlacements": 264,
+    "actualFinalCovers": {
+      "checkedAt": "2026-12-31T02:22:53.421573+00:00",
+      "actualFinalCoverReview": "Both Title (light) and physical Story House (dark) actual final cover screenshots visual pass; Goose princess/handkerchief and horse visible, Soldier and dancer faces both visible, Three Heads all three guardian sculptures above label; Classic variants unchanged, all four titles reviewed including representative older Tom Kitten.",
+      "changes": [
+        {
+          "title": "the-goose-girl",
+          "old": {
+            "path": "illustrations/generated/the-goose-girl-05-the-wind.webp",
+            "alt": "The princess combs her golden hair under a willow as Conrad runs after his windblown olive hat and white geese gather nearby."
+          },
+          "new": {
+            "path": "illustrations/generated/the-goose-girl-01-mothers-gift.webp",
+            "alt": "The queen gives her golden-haired daughter a white handkerchief embroidered with three red hearts, with the two horses and waiting-woman nearby."
+          },
+          "reason": "Current wind scene crops the princess face left. Mothers gift keeps face/handkerchief visible at centre without ending spoiler."
+        },
+        {
+          "title": "the-steadfast-tin-soldier",
+          "old": {
+            "path": "illustrations/generated/the-steadfast-tin-soldier-02-paper-dancer.webp",
+            "alt": "The one-legged tin soldier notices a graceful paper dancer beside a cardboard castle and a mirror lake."
+          },
+          "new": {
+            "path": "illustrations/generated/the-steadfast-tin-soldier-09-reunion.webp",
+            "alt": "The scuffed tin soldier sees the same paper dancer and cardboard castle again."
+          },
+          "reason": "Initial paper-dancer crop clips soldier left. Reunion scene offers better central faces of both with same story visual identities."
+        },
+        {
+          "title": "the-three-heads-of-the-well",
+          "old": {
+            "path": "illustrations/generated/04-three-golden-guardians.webp",
+            "alt": "The princess gently cleans three miniature golden guardian sculptures on the primrose bank beside the stone well."
+          },
+          "new": {
+            "path": "illustrations/generated/05-three-kind-gifts.webp",
+            "alt": "Three miniature golden guardian sculptures rise in a warm magical glow beside the princess."
+          },
+          "reason": "Current portrait scene04 puts the three heads underneath title overlay. Scene05 shows all three golden guardians above label."
+        }
+      ],
+      "screenshots": [
+        {
+          "file": "physical-classic-the-goose-girl.png",
+          "sha256": "79becf98afd93c0a19953dcfdc9d0148b343b781c0dc44647c848f1d3620faab"
+        },
+        {
+          "file": "physical-classic-the-steadfast-tin-soldier.png",
+          "sha256": "b125a3b9b1f87f52359ec996f728591c46fb50726b3ecebb3baa4352592ce286"
+        },
+        {
+          "file": "physical-classic-the-tale-of-tom-kitten.png",
+          "sha256": "639f2a27632e0bd5c719faa486cb1086f05c12920dd2b33a487091c2acc61ec8"
+        },
+        {
+          "file": "physical-classic-the-three-heads-of-the-well.png",
+          "sha256": "af1d41ebcc9eb6640b92d8f5c92dfa071875e594efda3e769377fb5aa3e39fb6"
+        },
+        {
+          "file": "physical-modern-the-goose-girl.png",
+          "sha256": "2ded03019f8318bfedbbc7e751a983fc854fd93a15915764edcd549c0f08340e"
+        },
+        {
+          "file": "physical-modern-the-steadfast-tin-soldier.png",
+          "sha256": "8ef62f15bd8add497706924a610d97774d7b3c23d7193c474d2475958c59ab97"
+        },
+        {
+          "file": "physical-modern-the-tale-of-tom-kitten.png",
+          "sha256": "6038733dafec08559aaff040632b45f7f0da628485fba5a614f1643b7ff850cc"
+        },
+        {
+          "file": "physical-modern-the-three-heads-of-the-well.png",
+          "sha256": "b9cc4d1d5273ce3e730547cccbbb1869e147424bb9762317bea0523c747c4e8e"
+        },
+        {
+          "file": "title-classic-the-goose-girl.png",
+          "sha256": "fcf697cc4833ee12aaed32c3a0eaf5de7fce958a5b82a327309ae3dbeafd6961"
+        },
+        {
+          "file": "title-classic-the-steadfast-tin-soldier.png",
+          "sha256": "42ac5b4d4cc5b4113b756322cab56195807e567c696b341d14d8c409d3e7fbd9"
+        },
+        {
+          "file": "title-classic-the-tale-of-tom-kitten.png",
+          "sha256": "02c25746e8036408414ea6710f1bf1b41a1e706d947389aa70988f4485c4f71c"
+        },
+        {
+          "file": "title-classic-the-three-heads-of-the-well.png",
+          "sha256": "288a11e7f5444e2ddffc5e5d797c089d1406f9cc39fd0af5b7f47ae66309084e"
+        },
+        {
+          "file": "title-modern-the-goose-girl.png",
+          "sha256": "dfe037357dc7a7736257a8a27c3b9a85552daa7daa5d1d310d1559046ffe6423"
+        },
+        {
+          "file": "title-modern-the-steadfast-tin-soldier.png",
+          "sha256": "13dac88d7207230b4a7fc84877bf5cee6892a900d794a89f1275c9680f099378"
+        },
+        {
+          "file": "title-modern-the-tale-of-tom-kitten.png",
+          "sha256": "c6dfdaa650341658a1d8f2c0f3a53b4f50291047553e74906710ac4fe80b3498"
+        },
+        {
+          "file": "title-modern-the-three-heads-of-the-well.png",
+          "sha256": "bf79df9ad029176a9922abba16bf7052b0d1aa876029783b243aff241ac5aed8"
+        }
+      ]
+    },
+    "routes": [
+      {
+        "route": "title",
+        "pageVisits": 107,
+        "decodedPlacements": 132,
+        "titles": {
+          "the-goose-girl": {
+            "pages": 36,
+            "images": 25,
+            "sets": [
+              "story-house/modern",
+              "story-house/historic-companion",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-steadfast-tin-soldier": {
+            "pages": 26,
+            "images": 28,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-three-heads-of-the-well": {
+            "pages": 19,
+            "images": 11,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "the-tale-of-tom-kitten": {
+            "pages": 26,
+            "images": 68,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-01",
+          "art": "modern"
+        },
+        "actualReloadAndResponsiveTextResizePass": true,
+        "disposableAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "route": "physical",
+        "pageVisits": 107,
+        "decodedPlacements": 132,
+        "titles": {
+          "the-goose-girl": {
+            "pages": 36,
+            "images": 25,
+            "sets": [
+              "story-house/modern",
+              "story-house/historic-companion",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-steadfast-tin-soldier": {
+            "pages": 26,
+            "images": 28,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-three-heads-of-the-well": {
+            "pages": 19,
+            "images": 11,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "the-tale-of-tom-kitten": {
+            "pages": 26,
+            "images": 68,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-01",
+          "art": "modern"
+        },
+        "actualReloadAndResponsiveTextResizePass": true,
+        "disposableAdventureSaveUnchanged": true,
+        "browserErrors": []
+      }
+    ]
+  }
+}

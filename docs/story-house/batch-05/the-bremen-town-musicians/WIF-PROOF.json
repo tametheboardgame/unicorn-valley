@@ -1,0 +1,88 @@
+{
+  "titleId": "the-bremen-town-musicians",
+  "actualWifHead": "56a602b374212d1eff1f31633d5073a94c1b2fd1",
+  "sourceRun": 52878821068,
+  "status": "success_exact_actual_git_webp_matches_independent_local_decode",
+  "results": [
+    {
+      "scene": "01-new-plan",
+      "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-01-new-plan.webp",
+      "actualGitBlob": "acee8f8a55201c7c95fe7d98fa788495cffa36b3",
+      "actualSize": 614790,
+      "exact": true,
+      "expectedWebPSHA256": "142bdbef41d2b9c3a8200882ad9e1ced9838c9700bcaf27d197fc807f2acc343",
+      "decodedDimensions": [1536, 1024],
+      "sourceSHA256": "949acd5c1f94435c3981afb4225278f7a177f8083b94576e52fb2acf9d2fc1d5"
+    },
+    {
+      "scene": "02-friend-on-road",
+      "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
+      "actualGitBlob": "326dda89073ce3d7c7ae525524cad02cad0dcd26",
+      "actualSize": 568732,
+      "exact": true,
+      "expectedWebPSHA256": "cd3a16f20516ac82381601f6096409803f88589ce3f2962ce2a556e6b637a639",
+      "decodedDimensions": [1536, 1024],
+      "sourceSHA256": "58f6f2b14f9f11fb7a9f77ca70706bd9cfc547e3e4715a3f14ccc4c5e89bb9f5"
+    },
+    {
+      "scene": "03-cat-and-cockerel",
+      "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
+      "actualGitBlob": "9cc32d0d0b2fdf21bffc067d6c251c1ecd6898b4",
+      "actualSize": 624876,
+      "exact": true,
+      "expectedWebPSHA256": "356d6a7030647b8c3ae0e475907b339abd38d1490c83e2f049eca3b9cb279910",
+      "decodedDimensions": [1536, 1024],
+      "sourceSHA256": "5ffedf162564828e4d591bb52c6bf10ed388252b8c1db99e342feb2b9970e08a"
+    },
+    {
+      "scene": "04-light-in-woods",
+      "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp",
+      "actualGitBlob": "56c10c6976cb92279b64c246283a76c316ab4181",
+      "actualSize": 505360,
+      "exact": true,
+      "expectedWebPSHA256": "b6a1bbd9f1bc5190158a2be8497fe7925150358ca9f3bb0803f564a1b4f67caf",
+      "decodedDimensions": [1600, 819],
+      "sourceSHA256": "619a3ce59800706159e1cf13e1b20487737ab64c1fe69acfe00e724c1d465602"
+    },
+    {
+      "scene": "05-greatest-noise",
+      "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+      "actualGitBlob": "2c7c523aa45d6ad146974b6432054a5ba4b4b1a6",
+      "actualSize": 572184,
+      "exact": true,
+      "expectedWebPSHA256": "854db7143b3522db8a73b3e7dd74b5a1acd29ce24496f1ee6180bf363d273294",
+      "decodedDimensions": [1536, 1024],
+      "sourceSHA256": "98f3b741ef29fbd431d99a48131d551d7eb7b98d6ddcde01fe40fecfa82a7aea"
+    },
+    {
+      "scene": "06-warm-supper",
+      "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp",
+      "actualGitBlob": "9ffef43d6997b53512092d99602c218a535db18b",
+      "actualSize": 592492,
+      "exact": true,
+      "expectedWebPSHA256": "773150ee9b04b35a3b8f03aae76cb3828643a468c1d2160d94ed40adca8d5a59",
+      "decodedDimensions": [1536, 1024],
+      "sourceSHA256": "daec4a204c3abbc566ca3f26f87febc39a13c04162a45e3583cc06b2752c963d"
+    },
+    {
+      "scene": "07-footsteps-in-dark",
+      "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp",
+      "actualGitBlob": "97e723c879e39916baeaac6b59f0dc5e1c6baf88",
+      "actualSize": 420146,
+      "exact": true,
+      "expectedWebPSHA256": "defe867c21e57978af4c51d601f8120aac79b819a4ed94bf482547338a98a476",
+      "decodedDimensions": [1536, 1024],
+      "sourceSHA256": "54f6517a5d980f28b9be5a426f4f48d1e5808fb82502a0c78a6443dd31dc9798"
+    },
+    {
+      "scene": "08-own-home",
+      "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
+      "actualGitBlob": "d8183ecc7c7a3899946b9f6f8330b516a0c8826c",
+      "actualSize": 650054,
+      "exact": true,
+      "expectedWebPSHA256": "fd8dee0850ba95b35724d2b4a0e5fc5fb60d38d1dfe2ad1cb5ccbb00e411d544",
+      "decodedDimensions": [1536, 1024],
+      "sourceSHA256": "d677b0b850b7fec599f9e8feba32e31bb61435d1c090db4c137d9e1db84c2661"
+    }
+  ]
+}

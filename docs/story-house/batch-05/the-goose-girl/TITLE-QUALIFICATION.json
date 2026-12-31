@@ -1,0 +1,18 @@
+{
+  "titleId": "the-goose-girl",
+  "status": "title-assets-qualified-hidden",
+  "modernChapters": 9,
+  "classicPages": 9,
+  "modernImages": 9,
+  "historicImages": 3,
+  "modernIllustrationPlacements": 9,
+  "modernHistoricCompanionPlacements": 9,
+  "classicHistoricIllustrationPlacements": 3,
+  "classicModernIllustrationPlacements": 4,
+  "visualReview": "Nine selected original PNGs inspected and exact WIF WebPs decoded/verified; all three prior historic actual Git WebPs independently decoded/verified. Root independent reader QA pending.",
+  "publication": "draft",
+  "cover": "05-the-wind",
+  "historicCover": "crane-geese-headpiece",
+  "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+  "historicalExclusion": "Crane punishment tailpiece execution context excluded, horse medallion Classic only"
+}

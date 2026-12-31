@@ -1,0 +1,1893 @@
+{
+  "schemaVersion": 2,
+  "id": "the-enchanted-castle",
+  "title": "The Enchanted Castle",
+  "description": "An unexpected summer holiday brings Gerald, Jimmy, Kathleen and Mabel to a castle where a little ring makes wishes come true. But magic is much harder to manage than they expect. Explore their funny and wonderful adventures in an original illustrated retelling, or read E. Nesbit’s complete 1907 novel with the original artwork.",
+  "catalogueBlurb": "Four friends, one mysterious ring, and wishes with surprising consequences.",
+  "cover": {
+    "path": "illustrations/generated/the-enchanted-castle-cover.webp",
+    "alt": "Gerald, Kathleen, Jimmy and Mabel with the mysterious ring on a sunny terrace overlooking the enchanted castle and its lake."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/coverpage.webp",
+        "alt": "The original red cloth binding with gilt lettering and gold garden vignette."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "H. R. Millar (1869–1942), 47 illustrations plus publisher binding, E. Nesbit, The Enchanted Castle, T. Fisher Unwin London 1907",
+        "sourceUrl": "https://archive.org/details/enchantedcastle00nesbrich",
+        "notes": "Actual printed leaf and illustration/caption individually visually matched to Gutenberg 1907 edition crops. Complete original artwork kept exclusively in Full Classic historical set with exact passage anchoring. Original red cloth binding available separately."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-enchanted-castle-cover.webp",
+        "alt": "Gerald, Kathleen, Jimmy and Mabel with the mysterious ring on a sunny terrace overlooking the enchanted castle and its lake."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New original artwork for Everhorn Story House",
+        "notes": "All 26 original illustrations visually checked against accepted character continuity, narrative chronology and age-appropriate composition. Exact selected Drive originals and actual canonical WIF WebPs verified byte-for-byte and visually reviewed. No modern publisher or film artwork."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["magic", "friendship", "classics", "adventure", "wish", "castle", "family"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "E. Nesbit, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original child-aware Everhorn retelling of E. Nesbit’s 1907 novel",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/34219",
+          "notes": "Complete arc in twelve chapters; gentler age-aware wording, non-graphic fantasy and child-respecting approach. No modern adaptation."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New original artwork for Everhorn Story House",
+          "notes": "All 26 original illustrations visually checked against accepted character continuity, narrative chronology and age-appropriate composition. Exact selected Drive originals and actual canonical WIF WebPs verified byte-for-byte and visually reviewed. No modern publisher or film artwork."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern reading edition"
+        },
+        "originalPublicationYear": 1907,
+        "curatorNotes": "A magical adventure with amusing mishaps and a few gently spooky moments."
+      },
+      "chapters": [
+        {
+          "id": "a-secret-through-the-trees",
+          "title": "A secret through the trees",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-ring-that-would-not-come-off",
+          "title": "A ring that would not come off",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-invisible-helper",
+          "title": "The invisible helper",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "a-moonlit-mystery",
+          "title": "A moonlit mystery",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-audience-with-no-insides",
+          "title": "The audience with no insides",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "a-good-hotel",
+          "title": "A good hotel",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "a-brother-restored",
+          "title": "A brother restored",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "bigger-than-a-doorway",
+          "title": "Bigger than a doorway",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "the-moonlit-feast",
+          "title": "The moonlit feast",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "the-hall-of-granted-wishes",
+          "title": "The Hall of Granted Wishes",
+          "path": "chapters/10.md"
+        },
+        {
+          "id": "a-castle-that-needed-saving",
+          "title": "A castle that needed saving",
+          "path": "chapters/11.md"
+        },
+        {
+          "id": "the-last-wish",
+          "title": "The last wish",
+          "path": "chapters/12.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "All 26 original illustrations visually checked against accepted character continuity, narrative chronology and age-appropriate composition. Exact selected Drive originals and actual canonical WIF WebPs verified byte-for-byte and visually reviewed. No modern publisher or film artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-secret-through-the-trees",
+              "illustrations": [
+                {
+                  "id": "generated-01-a-holiday-that-went-wrong",
+                  "blockId": "01-a-holiday-that-went-wrong",
+                  "path": "illustrations/generated/the-enchanted-castle-01-a-holiday-that-went-wrong.webp",
+                  "alt": "Gerald, Kathleen and Jimmy smile at Mademoiselle beside the school doorway, carrying their picnic basket.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-the-sleeping-princess",
+                  "blockId": "02-the-sleeping-princess",
+                  "path": "illustrations/generated/the-enchanted-castle-02-the-sleeping-princess.webp",
+                  "alt": "Gerald, Kathleen and Jimmy follow scarlet wool to Mabel, asleep beside a sundial; Jimmy calls to her gently.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-ring-that-would-not-come-off",
+              "illustrations": [
+                {
+                  "id": "generated-03-the-secret-treasure-room",
+                  "blockId": "03-the-secret-treasure-room",
+                  "path": "illustrations/generated/the-enchanted-castle-03-the-secret-treasure-room.webp",
+                  "alt": "Mabel shows the three siblings a small plain ring in the castle's secret treasure chamber.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-a-princess-is-really-mabel",
+                  "blockId": "04-a-princess-is-really-mabel",
+                  "path": "illustrations/generated/the-enchanted-castle-04-a-princess-is-really-mabel.webp",
+                  "alt": "Kathleen reaches towards the empty space where invisible Mabel stands, while her brothers watch.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-invisible-helper",
+              "illustrations": [
+                {
+                  "id": "generated-05-breakfast-with-no-fourth-guest",
+                  "blockId": "05-breakfast-with-no-fourth-guest",
+                  "path": "illustrations/generated/the-enchanted-castle-05-breakfast-with-no-fourth-guest.webp",
+                  "alt": "At breakfast the three siblings watch a slice of toast float above Mabel’s empty place.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-a-vanishing-magician",
+                  "blockId": "06-a-vanishing-magician",
+                  "path": "illustrations/generated/the-enchanted-castle-06-a-vanishing-magician.webp",
+                  "alt": "Mabel, Kathleen and Jimmy watch the fair magician lift an empty shawl after Gerald has vanished.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-moonlit-mystery",
+              "illustrations": [
+                {
+                  "id": "generated-07-marble-footsteps",
+                  "blockId": "07-marble-footsteps",
+                  "path": "illustrations/generated/the-enchanted-castle-07-marble-footsteps.webp",
+                  "alt": "Moonlit marble statues and a great stone creature come to life beside the estate's lake.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-a-useful-secret",
+                  "blockId": "08-a-useful-secret",
+                  "path": "illustrations/generated/the-enchanted-castle-08-a-useful-secret.webp",
+                  "alt": "The four children explain their discovery to friendly Constable Johnson on a sunny country lane.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-audience-with-no-insides",
+              "illustrations": [
+                {
+                  "id": "generated-09-seven-hours",
+                  "blockId": "09-seven-hours",
+                  "path": "illustrations/generated/the-enchanted-castle-09-seven-hours.webp",
+                  "alt": "Kathleen and Mabel admire Mademoiselle’s suddenly flowing hair while Gerald and Jimmy prepare their play.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-a-play-that-became-too-real",
+                  "blockId": "10-a-play-that-became-too-real",
+                  "path": "illustrations/generated/the-enchanted-castle-10-a-play-that-became-too-real.webp",
+                  "alt": "The children are astonished as their handmade audience of seven clothes-and-paper figures begins to move.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-good-hotel",
+              "illustrations": [
+                {
+                  "id": "generated-11-a-strange-procession",
+                  "blockId": "11-a-strange-procession",
+                  "path": "illustrations/generated/the-enchanted-castle-11-a-strange-procession.webp",
+                  "alt": "Gerald and Mabel lead the seven curious clothes figures towards the castle garden, where the estate bailiff welcomes them.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-12-a-man-made-from-a-wish",
+                  "blockId": "12-a-man-made-from-a-wish",
+                  "path": "illustrations/generated/the-enchanted-castle-12-a-man-made-from-a-wish.webp",
+                  "alt": "Gerald, Kathleen and Mabel look on as Jimmy becomes a prosperous older man beside the now-real Mr Ugli.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-brother-restored",
+              "illustrations": [
+                {
+                  "id": "generated-13-a-wish-in-a-crowded-restaurant",
+                  "blockId": "13-a-wish-in-a-crowded-restaurant",
+                  "path": "illustrations/generated/the-enchanted-castle-13-a-wish-in-a-crowded-restaurant.webp",
+                  "alt": "Gerald approaches the grown-up Jimmy and Mr Ugli at a London restaurant, holding the little ring.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-14-together-again",
+                  "blockId": "14-together-again",
+                  "path": "illustrations/generated/the-enchanted-castle-14-together-again.webp",
+                  "alt": "At the familiar temple, Kathleen and Mabel welcome Gerald and Jimmy back, with Jimmy once again a little boy.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "bigger-than-a-doorway",
+              "illustrations": [
+                {
+                  "id": "generated-15-twelve-feet-of-trouble",
+                  "blockId": "15-twelve-feet-of-trouble",
+                  "path": "illustrations/generated/the-enchanted-castle-15-twelve-feet-of-trouble.webp",
+                  "alt": "Magically gigantic Mabel sits beside a tree as her three normal-sized friends try to help.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-16-a-marble-girl",
+                  "blockId": "16-a-marble-girl",
+                  "path": "illustrations/generated/the-enchanted-castle-16-a-marble-girl.webp",
+                  "alt": "Marble Kathleen takes a step in the moonlight while Mabel, back to her proper size, smiles beside her friends.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-moonlit-feast",
+              "illustrations": [
+                {
+                  "id": "generated-17-a-more-careful-wish",
+                  "blockId": "17-a-more-careful-wish",
+                  "path": "illustrations/generated/the-enchanted-castle-17-a-more-careful-wish.webp",
+                  "alt": "Kathleen and Mabel, both now living marble, meet kindly Phoebus on the moonlit island.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-18-four-friends-at-the-feast",
+                  "blockId": "18-four-friends-at-the-feast",
+                  "path": "illustrations/generated/the-enchanted-castle-18-four-friends-at-the-feast.webp",
+                  "alt": "All four marble children celebrate at a moonlit feast with Phoebus and other living statues.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-hall-of-granted-wishes",
+              "illustrations": [
+                {
+                  "id": "generated-19-a-room-beneath-the-island",
+                  "blockId": "19-a-room-beneath-the-island",
+                  "path": "illustrations/generated/the-enchanted-castle-19-a-room-beneath-the-island.webp",
+                  "alt": "The four friends discover a magnificent hidden hall with dreamlike windows and a butterfly-winged statue of Psyche.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-20-a-friend-for-the-bailiff",
+                  "blockId": "20-a-friend-for-the-bailiff",
+                  "path": "illustrations/generated/the-enchanted-castle-20-a-friend-for-the-bailiff.webp",
+                  "alt": "Mademoiselle and the estate bailiff recognise one another as the four children watch happily.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-castle-that-needed-saving",
+              "illustrations": [
+                {
+                  "id": "generated-21-the-ghost-that-was-too-good",
+                  "blockId": "21-the-ghost-that-was-too-good",
+                  "path": "illustrations/generated/the-enchanted-castle-21-the-ghost-that-was-too-good.webp",
+                  "alt": "Gerald and Jimmy watch from the doorway as Mr Conway meets a strangely convincing ghost.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-22-the-jewels-return",
+                  "blockId": "22-the-jewels-return",
+                  "path": "illustrations/generated/the-enchanted-castle-22-the-jewels-return.webp",
+                  "alt": "The children and the two adults look at the restored jewels in the castle’s reopened treasure room.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-last-wish",
+              "illustrations": [
+                {
+                  "id": "generated-23-the-moon-through-the-stone",
+                  "blockId": "23-the-moon-through-the-stone",
+                  "path": "illustrations/generated/the-enchanted-castle-23-the-moon-through-the-stone.webp",
+                  "alt": "The six friends watch moonlight stream through the hole in an ancient standing stone onto the flat stone below.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-24-the-rings-new-magic",
+                  "blockId": "24-the-rings-new-magic",
+                  "path": "illustrations/generated/the-enchanted-castle-24-the-rings-new-magic.webp",
+                  "alt": "In the Hall of Granted Wishes, Mademoiselle makes the final wish while Lord Yalding and the four children watch.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-25-a-real-happily-ever-after",
+                  "blockId": "25-a-real-happily-ever-after",
+                  "path": "illustrations/generated/the-enchanted-castle-25-a-real-happily-ever-after.webp",
+                  "alt": "The four friends enjoy a sunny picnic as the newly married couple walks through the now-ordinary castle garden.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "modern"
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "E. Nesbit",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "E. Nesbit, The Enchanted Castle, T. Fisher Unwin, London, 1907 first edition (UC Berkeley Bancroft copy)",
+          "sourceUrl": "https://archive.org/details/enchantedcastle00nesbrich",
+          "notes": "All twelve chapters and original dedication/verse, complete old text collated to PG34219 and original print; eight print-confirmed restorations of mistranscriptions. No later adaptation, no abridgement."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "H. R. Millar (1869–1942), 47 illustrations plus publisher binding, E. Nesbit, The Enchanted Castle, T. Fisher Unwin London 1907",
+          "sourceUrl": "https://archive.org/details/enchantedcastle00nesbrich",
+          "notes": "Actual printed leaf and illustration/caption individually visually matched to Gutenberg 1907 edition crops. Complete original artwork kept exclusively in Full Classic historical set with exact passage anchoring. Original red cloth binding available separately."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete original text arrangement with historical illustrations from the named 1907 edition"
+        },
+        "originalPublicationYear": 1907,
+        "curatorNotes": "This complete historical edition retains the original language and period attitudes, including some expressions now recognised as offensive and a frightening episode. The Modern retelling is the gentler option for young readers."
+      },
+      "chapters": [
+        {
+          "id": "front-matter",
+          "title": "Frontispiece and Dedication",
+          "path": "editions/full-classic/pages/front-matter.md"
+        },
+        {
+          "id": "chapter-01-page-01",
+          "title": "Chapter I",
+          "path": "editions/full-classic/pages/chapter-01-page-01.md"
+        },
+        {
+          "id": "chapter-01-page-02",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-02.md"
+        },
+        {
+          "id": "chapter-01-page-03",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-03.md"
+        },
+        {
+          "id": "chapter-01-page-04",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-04.md"
+        },
+        {
+          "id": "chapter-01-page-05",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-05.md"
+        },
+        {
+          "id": "chapter-01-page-06",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-06.md"
+        },
+        {
+          "id": "chapter-01-page-07",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-07.md"
+        },
+        {
+          "id": "chapter-01-page-08",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-08.md"
+        },
+        {
+          "id": "chapter-01-page-09",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-09.md"
+        },
+        {
+          "id": "chapter-01-page-10",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-10.md"
+        },
+        {
+          "id": "chapter-01-page-11",
+          "title": "Chapter I (continued)",
+          "path": "editions/full-classic/pages/chapter-01-page-11.md"
+        },
+        {
+          "id": "chapter-02-page-01",
+          "title": "Chapter II",
+          "path": "editions/full-classic/pages/chapter-02-page-01.md"
+        },
+        {
+          "id": "chapter-02-page-02",
+          "title": "Chapter II (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-02.md"
+        },
+        {
+          "id": "chapter-02-page-03",
+          "title": "Chapter II (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-03.md"
+        },
+        {
+          "id": "chapter-02-page-04",
+          "title": "Chapter II (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-04.md"
+        },
+        {
+          "id": "chapter-02-page-05",
+          "title": "Chapter II (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-05.md"
+        },
+        {
+          "id": "chapter-02-page-06",
+          "title": "Chapter II (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-06.md"
+        },
+        {
+          "id": "chapter-02-page-07",
+          "title": "Chapter II (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-07.md"
+        },
+        {
+          "id": "chapter-02-page-08",
+          "title": "Chapter II (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-08.md"
+        },
+        {
+          "id": "chapter-02-page-09",
+          "title": "Chapter II (continued)",
+          "path": "editions/full-classic/pages/chapter-02-page-09.md"
+        },
+        {
+          "id": "chapter-03-page-01",
+          "title": "Chapter III",
+          "path": "editions/full-classic/pages/chapter-03-page-01.md"
+        },
+        {
+          "id": "chapter-03-page-02",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-02.md"
+        },
+        {
+          "id": "chapter-03-page-03",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-03.md"
+        },
+        {
+          "id": "chapter-03-page-04",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-04.md"
+        },
+        {
+          "id": "chapter-03-page-05",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-05.md"
+        },
+        {
+          "id": "chapter-03-page-06",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-06.md"
+        },
+        {
+          "id": "chapter-03-page-07",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-07.md"
+        },
+        {
+          "id": "chapter-03-page-08",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-08.md"
+        },
+        {
+          "id": "chapter-03-page-09",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-09.md"
+        },
+        {
+          "id": "chapter-03-page-10",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-10.md"
+        },
+        {
+          "id": "chapter-03-page-11",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-11.md"
+        },
+        {
+          "id": "chapter-03-page-12",
+          "title": "Chapter III (continued)",
+          "path": "editions/full-classic/pages/chapter-03-page-12.md"
+        },
+        {
+          "id": "chapter-04-page-01",
+          "title": "Chapter IV",
+          "path": "editions/full-classic/pages/chapter-04-page-01.md"
+        },
+        {
+          "id": "chapter-04-page-02",
+          "title": "Chapter IV (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-02.md"
+        },
+        {
+          "id": "chapter-04-page-03",
+          "title": "Chapter IV (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-03.md"
+        },
+        {
+          "id": "chapter-04-page-04",
+          "title": "Chapter IV (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-04.md"
+        },
+        {
+          "id": "chapter-04-page-05",
+          "title": "Chapter IV (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-05.md"
+        },
+        {
+          "id": "chapter-04-page-06",
+          "title": "Chapter IV (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-06.md"
+        },
+        {
+          "id": "chapter-04-page-07",
+          "title": "Chapter IV (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-07.md"
+        },
+        {
+          "id": "chapter-04-page-08",
+          "title": "Chapter IV (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-08.md"
+        },
+        {
+          "id": "chapter-04-page-09",
+          "title": "Chapter IV (continued)",
+          "path": "editions/full-classic/pages/chapter-04-page-09.md"
+        },
+        {
+          "id": "chapter-05-page-01",
+          "title": "Chapter V",
+          "path": "editions/full-classic/pages/chapter-05-page-01.md"
+        },
+        {
+          "id": "chapter-05-page-02",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-02.md"
+        },
+        {
+          "id": "chapter-05-page-03",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-03.md"
+        },
+        {
+          "id": "chapter-05-page-04",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-04.md"
+        },
+        {
+          "id": "chapter-05-page-05",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-05.md"
+        },
+        {
+          "id": "chapter-05-page-06",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-06.md"
+        },
+        {
+          "id": "chapter-05-page-07",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-07.md"
+        },
+        {
+          "id": "chapter-05-page-08",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-08.md"
+        },
+        {
+          "id": "chapter-05-page-09",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-09.md"
+        },
+        {
+          "id": "chapter-05-page-10",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-10.md"
+        },
+        {
+          "id": "chapter-05-page-11",
+          "title": "Chapter V (continued)",
+          "path": "editions/full-classic/pages/chapter-05-page-11.md"
+        },
+        {
+          "id": "chapter-06-page-01",
+          "title": "Chapter VI",
+          "path": "editions/full-classic/pages/chapter-06-page-01.md"
+        },
+        {
+          "id": "chapter-06-page-02",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-02.md"
+        },
+        {
+          "id": "chapter-06-page-03",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-03.md"
+        },
+        {
+          "id": "chapter-06-page-04",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-04.md"
+        },
+        {
+          "id": "chapter-06-page-05",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-05.md"
+        },
+        {
+          "id": "chapter-06-page-06",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-06.md"
+        },
+        {
+          "id": "chapter-06-page-07",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-07.md"
+        },
+        {
+          "id": "chapter-06-page-08",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-08.md"
+        },
+        {
+          "id": "chapter-06-page-09",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-09.md"
+        },
+        {
+          "id": "chapter-06-page-10",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-10.md"
+        },
+        {
+          "id": "chapter-06-page-11",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-11.md"
+        },
+        {
+          "id": "chapter-06-page-12",
+          "title": "Chapter VI (continued)",
+          "path": "editions/full-classic/pages/chapter-06-page-12.md"
+        },
+        {
+          "id": "chapter-07-page-01",
+          "title": "Chapter VII",
+          "path": "editions/full-classic/pages/chapter-07-page-01.md"
+        },
+        {
+          "id": "chapter-07-page-02",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-02.md"
+        },
+        {
+          "id": "chapter-07-page-03",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-03.md"
+        },
+        {
+          "id": "chapter-07-page-04",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-04.md"
+        },
+        {
+          "id": "chapter-07-page-05",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-05.md"
+        },
+        {
+          "id": "chapter-07-page-06",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-06.md"
+        },
+        {
+          "id": "chapter-07-page-07",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-07.md"
+        },
+        {
+          "id": "chapter-07-page-08",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-08.md"
+        },
+        {
+          "id": "chapter-07-page-09",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-09.md"
+        },
+        {
+          "id": "chapter-07-page-10",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-10.md"
+        },
+        {
+          "id": "chapter-07-page-11",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-11.md"
+        },
+        {
+          "id": "chapter-07-page-12",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-12.md"
+        },
+        {
+          "id": "chapter-07-page-13",
+          "title": "Chapter VII (continued)",
+          "path": "editions/full-classic/pages/chapter-07-page-13.md"
+        },
+        {
+          "id": "chapter-08-page-01",
+          "title": "Chapter VIII",
+          "path": "editions/full-classic/pages/chapter-08-page-01.md"
+        },
+        {
+          "id": "chapter-08-page-02",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-02.md"
+        },
+        {
+          "id": "chapter-08-page-03",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-03.md"
+        },
+        {
+          "id": "chapter-08-page-04",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-04.md"
+        },
+        {
+          "id": "chapter-08-page-05",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-05.md"
+        },
+        {
+          "id": "chapter-08-page-06",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-06.md"
+        },
+        {
+          "id": "chapter-08-page-07",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-07.md"
+        },
+        {
+          "id": "chapter-08-page-08",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-08.md"
+        },
+        {
+          "id": "chapter-08-page-09",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-09.md"
+        },
+        {
+          "id": "chapter-08-page-10",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-10.md"
+        },
+        {
+          "id": "chapter-08-page-11",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-11.md"
+        },
+        {
+          "id": "chapter-08-page-12",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-12.md"
+        },
+        {
+          "id": "chapter-08-page-13",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-13.md"
+        },
+        {
+          "id": "chapter-08-page-14",
+          "title": "Chapter VIII (continued)",
+          "path": "editions/full-classic/pages/chapter-08-page-14.md"
+        },
+        {
+          "id": "chapter-09-page-01",
+          "title": "Chapter IX",
+          "path": "editions/full-classic/pages/chapter-09-page-01.md"
+        },
+        {
+          "id": "chapter-09-page-02",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-02.md"
+        },
+        {
+          "id": "chapter-09-page-03",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-03.md"
+        },
+        {
+          "id": "chapter-09-page-04",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-04.md"
+        },
+        {
+          "id": "chapter-09-page-05",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-05.md"
+        },
+        {
+          "id": "chapter-09-page-06",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-06.md"
+        },
+        {
+          "id": "chapter-09-page-07",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-07.md"
+        },
+        {
+          "id": "chapter-09-page-08",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-08.md"
+        },
+        {
+          "id": "chapter-09-page-09",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-09.md"
+        },
+        {
+          "id": "chapter-09-page-10",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-10.md"
+        },
+        {
+          "id": "chapter-09-page-11",
+          "title": "Chapter IX (continued)",
+          "path": "editions/full-classic/pages/chapter-09-page-11.md"
+        },
+        {
+          "id": "chapter-10-page-01",
+          "title": "Chapter X",
+          "path": "editions/full-classic/pages/chapter-10-page-01.md"
+        },
+        {
+          "id": "chapter-10-page-02",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-02.md"
+        },
+        {
+          "id": "chapter-10-page-03",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-03.md"
+        },
+        {
+          "id": "chapter-10-page-04",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-04.md"
+        },
+        {
+          "id": "chapter-10-page-05",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-05.md"
+        },
+        {
+          "id": "chapter-10-page-06",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-06.md"
+        },
+        {
+          "id": "chapter-10-page-07",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-07.md"
+        },
+        {
+          "id": "chapter-10-page-08",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-08.md"
+        },
+        {
+          "id": "chapter-10-page-09",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-09.md"
+        },
+        {
+          "id": "chapter-10-page-10",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-10.md"
+        },
+        {
+          "id": "chapter-10-page-11",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-11.md"
+        },
+        {
+          "id": "chapter-10-page-12",
+          "title": "Chapter X (continued)",
+          "path": "editions/full-classic/pages/chapter-10-page-12.md"
+        },
+        {
+          "id": "chapter-11-page-01",
+          "title": "Chapter XI",
+          "path": "editions/full-classic/pages/chapter-11-page-01.md"
+        },
+        {
+          "id": "chapter-11-page-02",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-02.md"
+        },
+        {
+          "id": "chapter-11-page-03",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-03.md"
+        },
+        {
+          "id": "chapter-11-page-04",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-04.md"
+        },
+        {
+          "id": "chapter-11-page-05",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-05.md"
+        },
+        {
+          "id": "chapter-11-page-06",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-06.md"
+        },
+        {
+          "id": "chapter-11-page-07",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-07.md"
+        },
+        {
+          "id": "chapter-11-page-08",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-08.md"
+        },
+        {
+          "id": "chapter-11-page-09",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-09.md"
+        },
+        {
+          "id": "chapter-11-page-10",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-10.md"
+        },
+        {
+          "id": "chapter-11-page-11",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-11.md"
+        },
+        {
+          "id": "chapter-11-page-12",
+          "title": "Chapter XI (continued)",
+          "path": "editions/full-classic/pages/chapter-11-page-12.md"
+        },
+        {
+          "id": "chapter-12-page-01",
+          "title": "Chapter XII",
+          "path": "editions/full-classic/pages/chapter-12-page-01.md"
+        },
+        {
+          "id": "chapter-12-page-02",
+          "title": "Chapter XII (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-02.md"
+        },
+        {
+          "id": "chapter-12-page-03",
+          "title": "Chapter XII (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-03.md"
+        },
+        {
+          "id": "chapter-12-page-04",
+          "title": "Chapter XII (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-04.md"
+        },
+        {
+          "id": "chapter-12-page-05",
+          "title": "Chapter XII (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-05.md"
+        },
+        {
+          "id": "chapter-12-page-06",
+          "title": "Chapter XII (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-06.md"
+        },
+        {
+          "id": "chapter-12-page-07",
+          "title": "Chapter XII (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-07.md"
+        },
+        {
+          "id": "chapter-12-page-08",
+          "title": "Chapter XII (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-08.md"
+        },
+        {
+          "id": "chapter-12-page-09",
+          "title": "Chapter XII (continued)",
+          "path": "editions/full-classic/pages/chapter-12-page-09.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "H. R. Millar (1869–1942), 47 illustrations plus publisher binding, E. Nesbit, The Enchanted Castle, T. Fisher Unwin London 1907",
+            "sourceUrl": "https://archive.org/details/enchantedcastle00nesbrich",
+            "notes": "Actual printed leaf and illustration/caption individually visually matched to Gutenberg 1907 edition crops. Complete original artwork kept exclusively in Full Classic historical set with exact passage anchoring. Original red cloth binding available separately."
+          },
+          "chapters": [
+            {
+              "chapterId": "front-matter",
+              "illustrations": [
+                {
+                  "id": "gs01",
+                  "blockId": "frontispiece",
+                  "path": "illustrations/historic/gs01.webp",
+                  "alt": "The hall in which the children found themselves was the most beautiful place in the world.",
+                  "width": 338,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "THE HALL IN WHICH THE CHILDREN FOUND THEMSELVES WAS THE MOST BEAUTIFUL PLACE IN THE WORLD. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-01-page-03",
+              "illustrations": [
+                {
+                  "id": "gs02",
+                  "blockId": "c01-p030",
+                  "path": "illustrations/historic/gs02.webp",
+                  "alt": "\"little deceiver!\" she said.",
+                  "width": 329,
+                  "height": 400,
+                  "placement": "full-width",
+                  "caption": "\"LITTLE DECEIVER!\" SHE SAID. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-01-page-05",
+              "illustrations": [
+                {
+                  "id": "gs03",
+                  "blockId": "c01-p088",
+                  "path": "illustrations/historic/gs03.webp",
+                  "alt": "Jimmy came in head first, like one diving into an unknown sea.",
+                  "width": 267,
+                  "height": 450,
+                  "placement": "full-width",
+                  "caption": "JIMMY CAME IN HEAD FIRST, LIKE ONE DIVING INTO AN UNKNOWN SEA. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-01-page-06",
+              "illustrations": [
+                {
+                  "id": "gs04",
+                  "blockId": "c01-p120",
+                  "path": "illustrations/historic/gs04.webp",
+                  "alt": "\"it's the entrance to the enchanted castle,\" said kathleen.",
+                  "width": 324,
+                  "height": 600,
+                  "placement": "full-width",
+                  "caption": "\"IT'S THE ENTRANCE TO THE ENCHANTED CASTLE,\" SAID KATHLEEN. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-01-page-08",
+              "illustrations": [
+                {
+                  "id": "gs05",
+                  "blockId": "c01-p144",
+                  "path": "illustrations/historic/gs05.webp",
+                  "alt": "\"this is an enchanted garden and that's an enchanted castle.\"",
+                  "width": 421,
+                  "height": 450,
+                  "placement": "full-width",
+                  "caption": "\"THIS IS AN ENCHANTED GARDEN AND THAT'S AN ENCHANTED CASTLE.\" Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-01-page-09",
+              "illustrations": [
+                {
+                  "id": "gs06",
+                  "blockId": "c01-p167",
+                  "path": "illustrations/historic/gs06.webp",
+                  "alt": "The red clue ran straight across the grass and by the sun-dial, and ended in a small brown hand.",
+                  "width": 500,
+                  "height": 326,
+                  "placement": "full-width",
+                  "caption": "THE RED CLUE RAN STRAIGHT ACROSS THE GRASS AND BY THE SUN-DIAL, AND ENDED IN A SMALL BROWN HAND. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-01-page-10",
+              "illustrations": [
+                {
+                  "id": "gs07",
+                  "blockId": "c01-p193",
+                  "path": "illustrations/historic/gs07.webp",
+                  "alt": "The three stood breathless, awaiting the result.",
+                  "width": 467,
+                  "height": 400,
+                  "placement": "full-width",
+                  "caption": "THE THREE STOOD BREATHLESS, AWAITING THE RESULT. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-02",
+              "illustrations": [
+                {
+                  "id": "gs08",
+                  "blockId": "c02-p021",
+                  "path": "illustrations/historic/gs08.webp",
+                  "alt": "\"it's a game, isn't it?\" asked jimmy.",
+                  "width": 450,
+                  "height": 337,
+                  "placement": "full-width",
+                  "caption": "\"IT'S A GAME, ISN'T IT?\" ASKED JIMMY. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-03",
+              "illustrations": [
+                {
+                  "id": "gs09",
+                  "blockId": "c02-p043",
+                  "path": "illustrations/historic/gs09.webp",
+                  "alt": "She was waiting for them with a candle in her hand.",
+                  "width": 379,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "SHE WAS WAITING FOR THEM WITH A CANDLE IN HER HAND. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-05",
+              "illustrations": [
+                {
+                  "id": "gs10",
+                  "blockId": "c02-p077",
+                  "path": "illustrations/historic/gs10.webp",
+                  "alt": "Kathleen looking at herself in the little silver-framed mirror.",
+                  "width": 450,
+                  "height": 392,
+                  "placement": "full-width",
+                  "caption": "KATHLEEN LOOKING AT HERSELF IN THE LITTLE SILVER-FRAMED MIRROR. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-06",
+              "illustrations": [
+                {
+                  "id": "gs11",
+                  "blockId": "c02-p124",
+                  "path": "illustrations/historic/gs11.webp",
+                  "alt": "Backward and forward he went.",
+                  "width": 381,
+                  "height": 450,
+                  "placement": "full-width",
+                  "caption": "BACKWARD AND FORWARD HE WENT. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-02-page-09",
+              "illustrations": [
+                {
+                  "id": "gs12",
+                  "blockId": "c02-p196",
+                  "path": "illustrations/historic/gs12.webp",
+                  "alt": "\"your shadow's not invisible, anyhow,\" said jimmy.",
+                  "width": 446,
+                  "height": 475,
+                  "placement": "full-width",
+                  "caption": "\"YOUR SHADOW'S NOT INVISIBLE, ANYHOW,\" SAID JIMMY. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-02",
+              "illustrations": [
+                {
+                  "id": "gs13",
+                  "blockId": "c03-p049",
+                  "path": "illustrations/historic/gs13.webp",
+                  "alt": "It was rather horrid to see the bread and butter waving about in the air.",
+                  "width": 500,
+                  "height": 335,
+                  "placement": "full-width",
+                  "caption": "IT WAS RATHER HORRID TO SEE THE BREAD AND BUTTER WAVING ABOUT IN THE AIR. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-05",
+              "illustrations": [
+                {
+                  "id": "gs14",
+                  "blockId": "c03-p112",
+                  "path": "illustrations/historic/gs14.webp",
+                  "alt": "\"halloa, missy, ain't you blacked yer back, neither!\"",
+                  "width": 421,
+                  "height": 510,
+                  "placement": "full-width",
+                  "caption": "\"HALLOA, MISSY, AIN'T YOU BLACKED YER BACK, NEITHER!\" Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-09",
+              "illustrations": [
+                {
+                  "id": "gs15",
+                  "blockId": "c03-p181",
+                  "path": "illustrations/historic/gs15.webp",
+                  "alt": "\"you're getting at me. let's see you do a bit of conjuring, since you're so clever an' all.\"",
+                  "width": 473,
+                  "height": 511,
+                  "placement": "full-width",
+                  "caption": "\"YOU'RE GETTING AT ME. LET'S SEE YOU DO A BIT OF CONJURING, SINCE YOU'RE SO CLEVER AN' ALL.\" Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-03-page-10",
+              "illustrations": [
+                {
+                  "id": "gs16",
+                  "blockId": "c03-p199",
+                  "path": "illustrations/historic/gs16.webp",
+                  "alt": "\"stow it!\" cried the man, turning threateningly on gerald.",
+                  "width": 465,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "\"STOW IT!\" CRIED THE MAN, TURNING THREATENINGLY ON GERALD. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-04-page-02",
+              "illustrations": [
+                {
+                  "id": "gs17",
+                  "blockId": "c04-p030",
+                  "path": "illustrations/historic/gs17.webp",
+                  "alt": "\"what's that?\" the policeman asked quickly.",
+                  "width": 304,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "\"WHAT'S THAT?\" THE POLICEMAN ASKED QUICKLY. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-04-page-03",
+              "illustrations": [
+                {
+                  "id": "gs18",
+                  "blockId": "c04-p057",
+                  "path": "illustrations/historic/gs18.webp",
+                  "alt": "\"i must go home—now—this minute.\"",
+                  "width": 284,
+                  "height": 450,
+                  "placement": "full-width",
+                  "caption": "\"I MUST GO HOME—NOW—THIS MINUTE.\" Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-04-page-05",
+              "illustrations": [
+                {
+                  "id": "gs19",
+                  "blockId": "c04-p096",
+                  "path": "illustrations/historic/gs19.webp",
+                  "alt": "The moving stone beast.",
+                  "width": 370,
+                  "height": 600,
+                  "placement": "full-width",
+                  "caption": "THE MOVING STONE BEAST. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-04-page-08",
+              "illustrations": [
+                {
+                  "id": "gs20",
+                  "blockId": "c04-p116",
+                  "path": "illustrations/historic/gs20.webp",
+                  "alt": "The men were taking silver out of two great chests.",
+                  "width": 438,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "THE MEN WERE TAKING SILVER OUT OF TWO GREAT CHESTS. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-03",
+              "illustrations": [
+                {
+                  "id": "gs21",
+                  "blockId": "c05-p044",
+                  "path": "illustrations/historic/gs21.webp",
+                  "alt": "\"look here, johnson,\" gerald said, \"what'll you give me if i put you up to winning that fifty pounds reward?\"",
+                  "width": 470,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "\"LOOK HERE, JOHNSON,\" GERALD SAID, \"WHAT'LL YOU GIVE ME IF I PUT YOU UP TO WINNING THAT FIFTY POUNDS REWARD?\" Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-05",
+              "illustrations": [
+                {
+                  "id": "gs22",
+                  "blockId": "c05-p085",
+                  "path": "illustrations/historic/gs22.webp",
+                  "alt": "Gerald halted at the end of a little landing-stage of rotten boards.",
+                  "width": 432,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "GERALD HALTED AT THE END OF A LITTLE LANDING-STAGE OF ROTTEN BOARDS. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-07",
+              "illustrations": [
+                {
+                  "id": "gs23",
+                  "blockId": "c05-p119",
+                  "path": "illustrations/historic/gs23.webp",
+                  "alt": "He staggered back against the water-butt.",
+                  "width": 452,
+                  "height": 510,
+                  "placement": "full-width",
+                  "caption": "HE STAGGERED BACK AGAINST THE WATER-BUTT. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-10",
+              "illustrations": [
+                {
+                  "id": "gs24",
+                  "blockId": "c05-p193",
+                  "path": "illustrations/historic/gs24.webp",
+                  "alt": "\"'e's lep' into the water,\" said eliza in a rapt voice. \"my, can't he swim neither!\"",
+                  "width": 424,
+                  "height": 600,
+                  "placement": "full-width",
+                  "caption": "\"'E'S LEP' INTO THE WATER,\" SAID ELIZA IN A RAPT VOICE. \"MY, CAN'T HE SWIM NEITHER!\" Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-05-page-11",
+              "illustrations": [
+                {
+                  "id": "gs25",
+                  "blockId": "c05-p207",
+                  "path": "illustrations/historic/gs25.webp",
+                  "alt": "It was eliza, dishevelled, breathless, her hair coming down, her collar crooked, her dress twisted and disordered, who suddenly held out a hand.",
+                  "width": 318,
+                  "height": 550,
+                  "placement": "full-width",
+                  "caption": "IT WAS ELIZA, DISHEVELLED, BREATHLESS, HER HAIR COMING DOWN, HER COLLAR CROOKED, HER DRESS TWISTED AND DISORDERED, WHO SUDDENLY HELD OUT A HAND. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-06-page-02",
+              "illustrations": [
+                {
+                  "id": "gs26",
+                  "blockId": "c06-p031",
+                  "path": "illustrations/historic/gs26.webp",
+                  "alt": "She kissed him with little quick french pecks.",
+                  "width": 450,
+                  "height": 419,
+                  "placement": "full-width",
+                  "caption": "SHE KISSED HIM WITH LITTLE QUICK FRENCH PECKS. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-06-page-06",
+              "illustrations": [
+                {
+                  "id": "gs27",
+                  "blockId": "c06-p121",
+                  "path": "illustrations/historic/gs27.webp",
+                  "alt": "Down came the loveliest blue-black hair.",
+                  "width": 417,
+                  "height": 510,
+                  "placement": "full-width",
+                  "caption": "DOWN CAME THE LOVELIEST BLUE-BLACK HAIR. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-06-page-07",
+              "illustrations": [
+                {
+                  "id": "gs28",
+                  "blockId": "c06-p131",
+                  "path": "illustrations/historic/gs28.webp",
+                  "alt": "She saw that fully half a dozen of these chairs were occupied, and by the queerest people.",
+                  "width": 467,
+                  "height": 600,
+                  "placement": "full-width",
+                  "caption": "SHE SAW THAT FULLY HALF A DOZEN OF THESE CHAIRS WERE OCCUPIED, AND BY THE QUEEREST PEOPLE. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-06-page-11",
+              "illustrations": [
+                {
+                  "id": "gs29",
+                  "blockId": "c06-p173",
+                  "path": "illustrations/historic/gs29.webp",
+                  "alt": "A limp hand was laid on his arm.",
+                  "width": 450,
+                  "height": 510,
+                  "placement": "full-width",
+                  "caption": "A LIMP HAND WAS LAID ON HIS ARM. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-07-page-04",
+              "illustrations": [
+                {
+                  "id": "gs30",
+                  "blockId": "c07-p059",
+                  "path": "illustrations/historic/gs30.webp",
+                  "alt": "\"wonder what lies he's telling them,\" jimmy grumbled.",
+                  "width": 244,
+                  "height": 412,
+                  "placement": "full-width",
+                  "caption": "\"WONDER WHAT LIES HE'S TELLING THEM,\" JIMMY GRUMBLED. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-07-page-07",
+              "illustrations": [
+                {
+                  "id": "gs31",
+                  "blockId": "c07-p089",
+                  "path": "illustrations/historic/gs31.webp",
+                  "alt": "It was a strange procession.",
+                  "width": 500,
+                  "height": 369,
+                  "placement": "full-width",
+                  "caption": "IT WAS A STRANGE PROCESSION. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-07-page-12",
+              "illustrations": [
+                {
+                  "id": "gs32",
+                  "blockId": "c07-p177",
+                  "path": "illustrations/historic/gs32.webp",
+                  "alt": "A painted pointed paper face peered out.",
+                  "width": 315,
+                  "height": 575,
+                  "placement": "full-width",
+                  "caption": "A PAINTED POINTED PAPER FACE PEERED OUT. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-08-page-03",
+              "illustrations": [
+                {
+                  "id": "gs33",
+                  "blockId": "c08-p041",
+                  "path": "illustrations/historic/gs33.webp",
+                  "alt": "Jimmy shook them to pieces.",
+                  "width": 500,
+                  "height": 533,
+                  "placement": "full-width",
+                  "caption": "JIMMY SHOOK THEM TO PIECES. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-08-page-07",
+              "illustrations": [
+                {
+                  "id": "gs34",
+                  "blockId": "c08-p115",
+                  "path": "illustrations/historic/gs34.webp",
+                  "alt": "Two hats were raised.",
+                  "width": 339,
+                  "height": 510,
+                  "placement": "full-width",
+                  "caption": "TWO HATS WERE RAISED. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-08-page-08",
+              "illustrations": [
+                {
+                  "id": "gs35",
+                  "blockId": "c08-p135",
+                  "path": "illustrations/historic/gs35.webp",
+                  "alt": "Mabel hands up the clothes and the sticks.",
+                  "width": 500,
+                  "height": 336,
+                  "placement": "full-width",
+                  "caption": "MABEL HANDS UP THE CLOTHES AND THE STICKS. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-08-page-12",
+              "illustrations": [
+                {
+                  "id": "gs36",
+                  "blockId": "c08-p218",
+                  "path": "illustrations/historic/gs36.webp",
+                  "alt": "He cried out aloud in that crowded place: \"i wish jimmy and i were inside that door behind the statue of flora.\"",
+                  "width": 471,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "HE CRIED OUT ALOUD IN THAT CROWDED PLACE: \"I WISH JIMMY AND I WERE INSIDE THAT DOOR BEHIND THE STATUE OF FLORA.\" Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-03",
+              "illustrations": [
+                {
+                  "id": "gs37",
+                  "blockId": "c09-p050",
+                  "path": "illustrations/historic/gs37.webp",
+                  "alt": "She sat down suddenly on the floor, and it was like a four-fold foot-rule folding itself up.",
+                  "width": 510,
+                  "height": 393,
+                  "placement": "full-width",
+                  "caption": "SHE SAT DOWN SUDDENLY ON THE FLOOR, AND IT WAS LIKE A FOUR-FOLD FOOT-RULE FOLDING ITSELF UP. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-06",
+              "illustrations": [
+                {
+                  "id": "gs38",
+                  "blockId": "c09-p107",
+                  "path": "illustrations/historic/gs38.webp",
+                  "alt": "Kathleen had her wish: she was a statue.",
+                  "width": 336,
+                  "height": 550,
+                  "placement": "full-width",
+                  "caption": "KATHLEEN HAD HER WISH: SHE WAS A STATUE. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-07",
+              "illustrations": [
+                {
+                  "id": "gs39",
+                  "blockId": "c09-p125",
+                  "path": "illustrations/historic/gs39.webp",
+                  "alt": "Mabel lay down, was covered up, and left.",
+                  "width": 468,
+                  "height": 475,
+                  "placement": "full-width",
+                  "caption": "MABEL LAY DOWN, WAS COVERED UP, AND LEFT. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-09",
+              "illustrations": [
+                {
+                  "id": "gs40",
+                  "blockId": "c09-p137",
+                  "path": "illustrations/historic/gs40.webp",
+                  "alt": "The monster lizard slipped heavily into the water.",
+                  "width": 468,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "THE MONSTER LIZARD SLIPPED HEAVILY INTO THE WATER. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-09-page-10",
+              "illustrations": [
+                {
+                  "id": "gs41",
+                  "blockId": "c09-p173",
+                  "path": "illustrations/historic/gs41.webp",
+                  "alt": "\"what is it?\" she asked, beginning to tremble. \"what am i all this horrid colour for?\"",
+                  "width": 381,
+                  "height": 550,
+                  "placement": "full-width",
+                  "caption": "\"WHAT IS IT?\" SHE ASKED, BEGINNING TO TREMBLE. \"WHAT AM I ALL THIS HORRID COLOUR FOR?\" Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-10-page-03",
+              "illustrations": [
+                {
+                  "id": "gs42",
+                  "blockId": "c10-p046",
+                  "path": "illustrations/historic/gs42.webp",
+                  "alt": "Side by side the three swam.",
+                  "width": 510,
+                  "height": 189,
+                  "placement": "full-width",
+                  "caption": "SIDE BY SIDE THE THREE SWAM. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-10-page-05",
+              "illustrations": [
+                {
+                  "id": "gs43",
+                  "blockId": "c10-p072",
+                  "path": "illustrations/historic/gs43.webp",
+                  "alt": "It was a celestial picnic.",
+                  "width": 380,
+                  "height": 600,
+                  "placement": "full-width",
+                  "caption": "IT WAS A CELESTIAL PICNIC. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-11-page-04",
+              "illustrations": [
+                {
+                  "id": "gs44",
+                  "blockId": "c11-p058",
+                  "path": "illustrations/historic/gs44.webp",
+                  "alt": "The joys of dipping one's feet in cool running water.",
+                  "width": 430,
+                  "height": 500,
+                  "placement": "full-width",
+                  "caption": "THE JOYS OF DIPPING ONE'S FEET IN COOL RUNNING WATER. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-11-page-06",
+              "illustrations": [
+                {
+                  "id": "gs45",
+                  "blockId": "c11-p093",
+                  "path": "illustrations/historic/gs45.webp",
+                  "alt": "They stood still and looked at each other.",
+                  "width": 525,
+                  "height": 461,
+                  "placement": "full-width",
+                  "caption": "THEY STOOD STILL AND LOOKED AT EACH OTHER. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-11-page-08",
+              "illustrations": [
+                {
+                  "id": "gs46",
+                  "blockId": "c11-p149",
+                  "path": "illustrations/historic/gs46.webp",
+                  "alt": "He became eager, alert, very keen.",
+                  "width": 320,
+                  "height": 510,
+                  "placement": "full-width",
+                  "caption": "HE BECAME EAGER, ALERT, VERY KEEN. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            },
+            {
+              "chapterId": "chapter-11-page-10",
+              "illustrations": [
+                {
+                  "id": "gs47",
+                  "blockId": "c11-p191",
+                  "path": "illustrations/historic/gs47.webp",
+                  "alt": "The american fired again.",
+                  "width": 491,
+                  "height": 600,
+                  "placement": "full-width",
+                  "caption": "THE AMERICAN FIRED AGAIN. Illustration by H. R. Millar, 1907."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "classic"
+    }
+  ]
+}

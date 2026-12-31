@@ -1,0 +1,86 @@
+{
+  "title": "The Steadfast Tin Soldier",
+  "historicalTitle": "The Gallant Tin Soldier",
+  "edition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900",
+  "scanUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+  "scanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+  "physicalPageRange": "pp. 453–460; text pp. 455–456 and 459–460, plate p. 457 and blank p. 458",
+  "pdfLeaves": "487–494",
+  "bodyLeaves": [489, 490, 493, 494],
+  "physicalLeafIndexNote": "PDF index +34 vs printed page for Soldier due inserted leaves; actual page title and boundaries verified.",
+  "transcriptUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Gallant_Tin_Soldier",
+  "transcriptBytes": 77457,
+  "transcriptSha256": "d46361fa826a93f341ccc3db2e5a859ad62d228da24ff9cbc08ee78f4a6c1549",
+  "transclusionPageQuality": "Incomplete: contains only title and introductory plate, no narrative. One validated and one proofread page; not used for text.",
+  "primaryTextMethod": "Manually transcribed every body line from exact 1900 physical scan visual leaf images (489,490,493,494), including two-line verse and final blackened spangle. Supplemented by raw scan OCR alignment; Wikisource story page contains no body, not used.",
+  "rawAlignment": {
+    "sourceTokens": 1786,
+    "scanOcrTokens": 1808,
+    "ratioBeforeCorrection": 0.9755147468002225,
+    "notes": "Differences are scan OCR substitutions/reordered lines/caption fragments and normal typography; all text and ending visually present; actual physical page was source of truth."
+  },
+  "sourceParagraphs": 9,
+  "paragraphBlocks": 12,
+  "classicWordCount": 1760,
+  "pageCount": 8,
+  "verseIncluded": true,
+  "reflowNotes": "Whole story complete; paragraph p005 and p008 split at sentence boundaries solely to align images accurately; source text token equality checked after block reflow. Two-line printed rhyme retained.",
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Gallant Tin Soldier",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Continued (6)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "Continued (7)",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "Continued (8)",
+      "path": "editions/full-classic/pages/page-08.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "original-p001": "page-01",
+    "original-p002": "page-02",
+    "original-p003": "page-03",
+    "original-p004": "page-03",
+    "original-p005a": "page-04",
+    "original-p005b": "page-05",
+    "original-p006": "page-06",
+    "original-p007": "page-06",
+    "original-p008a": "page-07",
+    "original-p008b": "page-07",
+    "original-p008c": "page-07",
+    "original-p009": "page-08"
+  },
+  "explicitCorrections": [],
+  "visualReview": "All physical tale leaves visually opened, including title, frontispiece, body and blank verso. Each body leaf opened at 3x for exact collation. All selected history actual crops viewed and decoded; no other translation or adaptation used."
+}

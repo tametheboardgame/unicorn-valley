@@ -1,0 +1,94 @@
+{
+  "id": "the-enchanted-castle",
+  "physicalEdition": "1907 London first edition, UC Berkeley Bancroft physical copy",
+  "physicalScanSha256": "99c92c2421aac7eb91d82309ded97ce6654dd53d064b0d07b4ad59fffdfa80d4",
+  "exactSourceClassicSha256": "494ba189865d39691dc5b2068eb9cfcedff3d81a79bf834eaf8d372f7b42193c",
+  "modernSourceSha256": "64deda79f13dfe8f7c532db5b69fb3bd76ef480eb6f326732170475752b690b9",
+  "modernWordCount": 3563,
+  "modernChapters": 12,
+  "modernScenes": 25,
+  "classicSourceChapters": 12,
+  "classicReaderPages": 136,
+  "classicTextBlocks": 2308,
+  "classicBlocksExactOrder": true,
+  "historicAssets": 48,
+  "historicClassicArtPlacements": 47,
+  "modernPending": 0,
+  "physicalCorrections": [
+    {
+      "chapter": 6,
+      "block": 139,
+      "from": "faces visually occupy",
+      "to": "faces usually occupy",
+      "printedPage": 177,
+      "pdfLeaf": 181
+    },
+    {
+      "chapter": 7,
+      "block": 14,
+      "from": "itself unhidden and unavailing",
+      "to": "itself unbidden and unavailing",
+      "printedPage": 188,
+      "pdfLeaf": 192
+    },
+    {
+      "chapter": 11,
+      "block": 94,
+      "from": "And they stood still and looked at each other, a long time.",
+      "to": "And they stood still and looked at each other, \"like stuck pigs,\" as Jimmy said later, for quite a long time.",
+      "printedPage": 320,
+      "pdfLeaf": 324
+    },
+    {
+      "chapter": 11,
+      "block": 96,
+      "from": "said this bailiff",
+      "to": "said the bailiff",
+      "printedPage": 320,
+      "pdfLeaf": 324
+    }
+  ],
+  "PGOriginalVariants": [
+    {
+      "chapter": 4,
+      "block": 91,
+      "pg": "unforgettable",
+      "original": "unforgetable",
+      "pgPageNear": 114
+    },
+    {
+      "chapter": 4,
+      "block": 132,
+      "pg": "chose",
+      "original": "choose",
+      "pgPageNear": 122
+    },
+    {
+      "chapter": 8,
+      "block": 84,
+      "pg": "girls",
+      "original": "girl",
+      "pgPageNear": 226
+    },
+    {
+      "chapter": 10,
+      "block": 136,
+      "pg": "us",
+      "original": "as",
+      "pgPageNear": 296
+    }
+  ],
+  "modernSpeakerCorrection": "The revised Scene02 politely tapping Mabel’s sleeve is unchanged; Jimmy is named consistently as speaker.",
+  "historicGitBlobExactVerified": 48,
+  "historicTransport": "Normal source-art Git binary transport only; all 48 returned blob SHAs equal exact local Git object hashes; no generation path used.",
+  "modernVisualSelected": 26,
+  "modernDriveMetadataVerified": 26,
+  "modernWifPending": 0,
+  "modernPlacementCount": 25,
+  "modernCoverCount": 1,
+  "noClassicTextMutationAfterArt": true,
+  "modernManuscriptPlacementProof": "12 exact immutable title chapter files, all 25 scene blocks compared byte-for-byte trimmed markdown against accepted TITLE-DRAFT inventory. No chapter changes made.",
+  "modernWifVerified": 26,
+  "modernWifVisualVerified": 26,
+  "exactWifCommit": "4a517535258418eceb8ca2f736b4d79be73e5644"
+}
