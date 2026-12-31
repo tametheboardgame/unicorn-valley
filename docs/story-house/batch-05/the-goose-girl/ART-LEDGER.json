@@ -1,9 +1,23 @@
 {
   "titleId": "the-goose-girl",
-  "status": "blocked_imagegen_429_pending_reset",
-  "resetEpoch": 1798678177,
+  "status": "source-staged-partial",
   "planned": 9,
-  "ready": 0,
-  "assets": [],
-  "next": "Wait exact reset, generate and visually inspect scene artwork. Stage selected originals using Drive→WIF only; verify actual exact byte and reader QA. No publication."
+  "ready": 1,
+  "assets": [
+    {
+      "scene": "05-the-wind",
+      "sourceName": "sh2-b05-the-goose-girl-05-the-wind-v01.png",
+      "driveFileId": "1X5sVxck6yodfTAW5b0xd36ppB8D7VBS2",
+      "driveSHA256": "e977d66064de749bd63624ca13310cc8606d07a7daaa7329c5f9fe3a803e3400",
+      "driveMD5": "341182b5ac1a962434d69cc1f02cd868",
+      "driveBytes": 3957046,
+      "sourceWidth": 1536,
+      "sourceHeight": 1024,
+      "parentIds": [
+        "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      ],
+      "visualReview": "PASS actual source PNG, matching cover anchor; root independent review pending."
+    }
+  ],
+  "next": "Generate remaining scenes using exact cover anchor. No duplicate staging; atomic WIF manifests after all selected. Existing 3 historic assets unchanged, horse medallion Classic-only, execution visual excluded."
 }
