@@ -1,0 +1,134 @@
+{
+  "title": "the-queen-bee",
+  "classicCompleteSha256": "876169f10b97dea7e485a6b193182832012645ad42aac39cb605c24f2298cd8e",
+  "status": "offline decoded asset and exact block-anchor proof, integrated reader gate separate",
+  "placements": [
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "ants-ducks-bees",
+      "block": "ants-ducks-bees",
+      "path": "illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+      "sha256": "adf93cb61a1f2b21ceffe5ce6e7e34a784e015c4ec53b22271cb8ab29d56b5be",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-silent-castle",
+      "block": "the-silent-castle",
+      "path": "illustrations/generated/the-queen-bee-02-the-silent-castle.webp",
+      "sha256": "47767977f98b92021d517092b64c0d73fa5a7b527572460210a2ee69dfb4eefe",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "pearls-in-moss",
+      "block": "pearls-in-moss",
+      "path": "illustrations/generated/the-queen-bee-03-pearls-in-moss.webp",
+      "sha256": "db0cb393c49f8b024b218aa243f76413451a96d09c6de1158b77ca3b30367b58",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "lake-key",
+      "block": "lake-key",
+      "path": "illustrations/generated/the-queen-bee-04-lake-key.webp",
+      "sha256": "2b604aebfcd432ae64c9363753cebd7cf2bd841dc3b75968652a2de379e5fbda",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "three-sleepers",
+      "block": "three-sleepers",
+      "path": "illustrations/generated/the-queen-bee-05-three-sleepers.webp",
+      "sha256": "e814921b036fd30c6ae930b6b24e8d1340958e1c51b22fc6430919aced03dda4",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "castle-awakens",
+      "block": "castle-awakens",
+      "path": "illustrations/generated/the-queen-bee-06-castle-awakens.webp",
+      "sha256": "8cb509572005534046b3ed986b49739aa164d19177d249e05369860b01225c45",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "small-acts-kindness",
+      "block": "small-acts-kindness",
+      "path": "illustrations/generated/the-queen-bee-07-small-acts-kindness.webp",
+      "sha256": "79a979cf0b2493641e2437a5343e24f1ba70c2a9ed99ed4296ea900b9bf345af",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "classic",
+      "chapter": "page-01",
+      "block": "p001",
+      "path": "illustrations/historic/crane-ant-headpiece.webp",
+      "sha256": "03c5d844c6d4f6df5664946529c6cc8a8144676306793f5760bd882833ef8176",
+      "dimensions": [640, 214]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "classic",
+      "chapter": "page-03",
+      "block": "p007",
+      "path": "illustrations/historic/crane-pearl-initial.webp",
+      "sha256": "fc7e2bac84c15f2b352692c7ca6216ad16a3964f383727851d289a16762ab78a",
+      "dimensions": [120, 119]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "classic",
+      "chapter": "page-04",
+      "block": "p010",
+      "path": "illustrations/historic/crane-three-princesses-tailpiece.webp",
+      "sha256": "b5c1042b2ea13e830dcc2150e6d39fba054c190933225a3581edc2cbb51c6060",
+      "dimensions": [553, 480]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "modern",
+      "chapter": "page-01",
+      "block": "p001",
+      "path": "illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+      "sha256": "adf93cb61a1f2b21ceffe5ce6e7e34a784e015c4ec53b22271cb8ab29d56b5be",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "modern",
+      "chapter": "page-02",
+      "block": "p006",
+      "path": "illustrations/generated/the-queen-bee-02-the-silent-castle.webp",
+      "sha256": "47767977f98b92021d517092b64c0d73fa5a7b527572460210a2ee69dfb4eefe",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "modern",
+      "chapter": "page-03",
+      "block": "p007",
+      "path": "illustrations/generated/the-queen-bee-03-pearls-in-moss.webp",
+      "sha256": "db0cb393c49f8b024b218aa243f76413451a96d09c6de1158b77ca3b30367b58",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "modern",
+      "chapter": "page-03",
+      "block": "p009",
+      "path": "illustrations/generated/the-queen-bee-04-lake-key.webp",
+      "sha256": "2b604aebfcd432ae64c9363753cebd7cf2bd841dc3b75968652a2de379e5fbda",
+      "dimensions": [1536, 1024]
+    }
+  ],
+  "classicModernExclusion": "Scenes 05–07 show intentionally changed modern dish choice, safe awakening and freely chosen relationships; not faithful to original Classic sequence. Historic original images remain Classic-only. Scene 04 anchor p009 rather than p008 because actual ducks/key event is p009."
+}

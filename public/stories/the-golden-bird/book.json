@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 2,
+  "id": "the-golden-bird",
+  "title": "The Golden Bird",
+  "description": "A kind young prince follows a fox and learns when to listen to a friend.",
+  "catalogueBlurb": "A kind young prince follows a fox and learns when to listen to a friend.",
+  "cover": {
+    "path": "illustrations/generated/the-golden-bird-01-golden-apples.webp",
+    "alt": "Rowan watches a golden songbird and falling feather in the moonlit apple orchard."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-fox-plate.webp",
+        "alt": "The prince and princess on the golden horse hear the fox ask what he will receive for his reward."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; original artwork matching PG19068 named 1886 edition",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Exact original artwork matched actual physical 1882 printed scan, decoded source WebP and Git bytes. UK/US public domain. Historical interior artwork used as alternate cover, not claimed original publisher cover. Fox-head tailpiece excluded."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-golden-bird-01-golden-apples.webp",
+        "alt": "Rowan watches a golden songbird and falling feather in the moonlit apple orchard."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+        "notes": "Eleven exact individually reviewed source images; scene 07 corrected horse anatomy before upload; Drive and deterministic WIF exact matching. Independent root final grouped reader/CI pending."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "courage", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Everhorn age-seven retelling based on Household Stories from the Collection of the Bros. Grimm, Lucy Crane (1842–1882), Macmillan attributed 1886 text PG19068, verified against separately identified original early 1882 London Macmillan print",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Original age-seven retelling preserves quest structure, choices, friendship and the fox's release; avoids animal harm, coerced departure and graphic punishment. Marigold chooses her journey and tells the truth."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+          "notes": "Eleven exact individually reviewed source images; scene 07 corrected horse anatomy before upload; Drive and deterministic WIF exact matching. Independent root final grouped reader/CI pending."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Original age-seven retelling preserves quest structure, choices, friendship and the fox's release; avoids animal harm, coerced departure and graphic punishment. Marigold chooses her journey and tells the truth."
+      },
+      "chapters": [
+        {
+          "id": "golden-apples",
+          "title": "The Golden Apples",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-two-inns",
+          "title": "The Two Inns",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-wooden-cage",
+          "title": "The Wooden Cage",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-plain-saddle",
+          "title": "The Plain Saddle",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "marigolds-castle",
+          "title": "Marigold's Castle",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "the-hill-of-magic",
+          "title": "The Hill of Magic",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "a-friend-rewarded",
+          "title": "A Friend's Wish",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "brothers-in-trouble",
+          "title": "Brothers in Trouble",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "the-fox-returns",
+          "title": "The Fox Returns",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "the-truth-at-last",
+          "title": "The Truth at Last",
+          "path": "chapters/10.md"
+        },
+        {
+          "id": "the-foxs-secret",
+          "title": "The Fox's Secret",
+          "path": "chapters/11.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Eleven exact individually reviewed source images; scene 07 corrected horse anatomy before upload; Drive and deterministic WIF exact matching. Independent root final grouped reader/CI pending."
+          },
+          "chapters": [
+            {
+              "chapterId": "golden-apples",
+              "illustrations": [
+                {
+                  "id": "generated-01-golden-apples",
+                  "blockId": "golden-apples",
+                  "path": "illustrations/generated/the-golden-bird-01-golden-apples.webp",
+                  "alt": "Rowan watches a golden songbird and falling feather in the moonlit apple orchard.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-two-inns",
+              "illustrations": [
+                {
+                  "id": "generated-02-the-two-inns",
+                  "blockId": "the-two-inns",
+                  "path": "illustrations/generated/the-golden-bird-02-the-two-inns.webp",
+                  "alt": "Rowan and the red fox choose the quiet inn across the lane from the festively lit inn.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-wooden-cage",
+              "illustrations": [
+                {
+                  "id": "generated-03-the-wooden-cage",
+                  "blockId": "the-wooden-cage",
+                  "path": "illustrations/generated/the-golden-bird-03-the-wooden-cage.webp",
+                  "alt": "The golden songbird sits at an open wooden cage as Rowan reaches towards the empty ornate gold cage and bells glow overhead.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-plain-saddle",
+              "illustrations": [
+                {
+                  "id": "generated-04-the-plain-saddle",
+                  "blockId": "the-plain-saddle",
+                  "path": "illustrations/generated/the-golden-bird-04-the-plain-saddle.webp",
+                  "alt": "Rowan reaches toward an ornate saddle while the golden horse wears a comfortable plain saddle and the fox watches from the doorway.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "marigolds-castle",
+              "illustrations": [
+                {
+                  "id": "generated-05-marigolds-castle",
+                  "blockId": "marigolds-castle",
+                  "path": "illustrations/generated/the-golden-bird-05-marigolds-castle.webp",
+                  "alt": "Princess Marigold and Rowan speak at the open garden gate with a green hill beyond the castle.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-hill-of-magic",
+              "illustrations": [
+                {
+                  "id": "generated-06-the-hill-of-magic",
+                  "blockId": "the-hill-of-magic",
+                  "path": "illustrations/generated/the-golden-bird-06-the-hill-of-magic.webp",
+                  "alt": "Rowan, Marigold and the fox look out over the flat flowering meadow where the great hill once stood.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-friend-rewarded",
+              "illustrations": [
+                {
+                  "id": "generated-07-a-friend-rewarded",
+                  "blockId": "a-friend-rewarded",
+                  "path": "illustrations/generated/the-golden-bird-07-a-friend-rewarded.webp",
+                  "alt": "Marigold and Rowan listen to the fox in a sunny wood beside the golden horse and golden songbird.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "brothers-in-trouble",
+              "illustrations": [
+                {
+                  "id": "generated-08-brothers-in-trouble",
+                  "blockId": "brothers-in-trouble",
+                  "path": "illustrations/generated/the-golden-bird-08-brothers-in-trouble.webp",
+                  "alt": "Rowan and Marigold speak to the innkeeper, helping the two older brothers settle their debt; the horse and bird wait nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-fox-returns",
+              "illustrations": [
+                {
+                  "id": "generated-09-the-fox-returns",
+                  "blockId": "the-fox-returns",
+                  "path": "illustrations/generated/the-golden-bird-09-the-fox-returns.webp",
+                  "alt": "Rowan follows his fox friend along a safe woodland path beside the dry brook.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-truth-at-last",
+              "illustrations": [
+                {
+                  "id": "generated-10-the-truth-at-last",
+                  "blockId": "the-truth-at-last",
+                  "path": "illustrations/generated/the-golden-bird-10-the-truth-at-last.webp",
+                  "alt": "Marigold tells the king the truth while the horse and golden bird welcome Rowan; his older brothers listen regretfully.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-foxs-secret",
+              "illustrations": [
+                {
+                  "id": "generated-11-the-foxs-secret",
+                  "blockId": "the-foxs-secret",
+                  "path": "illustrations/generated/the-golden-bird-11-the-foxs-secret.webp",
+                  "alt": "The fox's spell dissolves in golden light and Marigold recognises her long-lost brother as Rowan offers the feather.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; original artwork matching PG19068 named 1886 edition",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Exact original artwork matched actual physical 1882 printed scan, decoded source WebP and Git bytes. UK/US public domain. Historical interior artwork used as alternate cover, not claimed original publisher cover. Fox-head tailpiece excluded."
+          },
+          "chapters": [
+            {
+              "chapterId": "golden-apples",
+              "illustrations": [
+                {
+                  "id": "crane-golden-bird-headpiece",
+                  "blockId": "golden-apples",
+                  "path": "illustrations/historic/crane-golden-bird-headpiece.webp",
+                  "alt": "Golden bird amid curling orchard branches.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 218,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                },
+                {
+                  "id": "crane-orchard-initial",
+                  "blockId": "golden-apples",
+                  "path": "illustrations/historic/crane-orchard-initial.webp",
+                  "alt": "Ornamental initial I beneath golden apple branches.",
+                  "placement": "full-width",
+                  "width": 120,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-friend-rewarded",
+              "illustrations": [
+                {
+                  "id": "crane-fox-plate",
+                  "blockId": "a-friend-rewarded",
+                  "path": "illustrations/historic/crane-fox-plate.webp",
+                  "alt": "The prince and princess on the golden horse hear the fox ask what he will receive for his reward.",
+                  "placement": "full-width",
+                  "width": 633,
+                  "height": 1013,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Brothers Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Household Stories from the Collection of the Bros. Grimm, Lucy Crane (1842–1882), Macmillan attributed 1886 text PG19068, verified against separately identified original early 1882 London Macmillan print",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Complete named Lucy Crane text with all original events unchanged, including threatening punishments and the fox's original spell. Complete 59 text blocks; raw OCR 99.5244%, 100% lexical comparison after ten original printed line divisions verified. Modern age-appropriate edition is default."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; original artwork matching PG19068 named 1886 edition",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Exact original artwork matched actual physical 1882 printed scan, decoded source WebP and Git bytes. UK/US public domain. Historical interior artwork used as alternate cover, not claimed original publisher cover. Fox-head tailpiece excluded."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Complete named Lucy Crane text with all original events unchanged, including threatening punishments and the fox's original spell. Complete 59 text blocks; raw OCR 99.5244%, 100% lexical comparison after ten original printed line divisions verified. Modern age-appropriate edition is default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-12.md"
+        },
+        {
+          "id": "page-13",
+          "title": "The Golden Bird",
+          "path": "editions/full-classic/pages/page-13.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; original artwork matching PG19068 named 1886 edition",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Exact original artwork matched actual physical 1882 printed scan, decoded source WebP and Git bytes. UK/US public domain. Historical interior artwork used as alternate cover, not claimed original publisher cover. Fox-head tailpiece excluded."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-golden-bird-headpiece",
+                  "blockId": "p001",
+                  "path": "illustrations/historic/crane-golden-bird-headpiece.webp",
+                  "alt": "Golden bird amid curling orchard branches.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 218,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                },
+                {
+                  "id": "crane-orchard-initial",
+                  "blockId": "p001",
+                  "path": "illustrations/historic/crane-orchard-initial.webp",
+                  "alt": "Ornamental initial I beneath golden apple branches.",
+                  "placement": "full-width",
+                  "width": 120,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "crane-fox-plate",
+                  "blockId": "p034",
+                  "path": "illustrations/historic/crane-fox-plate.webp",
+                  "alt": "The prince and princess on the golden horse hear the fox ask what he will receive for his reward.",
+                  "placement": "full-width",
+                  "width": 633,
+                  "height": 1013,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Eleven exact individually reviewed source images; scene 07 corrected horse anatomy before upload; Drive and deterministic WIF exact matching. Independent root final grouped reader/CI pending."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-golden-apples",
+                  "blockId": "p001",
+                  "path": "illustrations/generated/the-golden-bird-01-golden-apples.webp",
+                  "alt": "Rowan watches a golden songbird and falling feather in the moonlit apple orchard.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-02-the-two-inns",
+                  "blockId": "p009",
+                  "path": "illustrations/generated/the-golden-bird-02-the-two-inns.webp",
+                  "alt": "Rowan and the red fox choose the quiet inn across the lane from the festively lit inn.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-03-the-wooden-cage",
+                  "blockId": "p014",
+                  "path": "illustrations/generated/the-golden-bird-03-the-wooden-cage.webp",
+                  "alt": "The golden songbird sits at an open wooden cage as Rowan reaches towards the empty ornate gold cage and bells glow overhead.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-04-the-plain-saddle",
+                  "blockId": "p017",
+                  "path": "illustrations/generated/the-golden-bird-04-the-plain-saddle.webp",
+                  "alt": "Rowan reaches toward an ornate saddle while the golden horse wears a comfortable plain saddle and the fox watches from the doorway.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-05-marigolds-castle",
+                  "blockId": "p021",
+                  "path": "illustrations/generated/the-golden-bird-05-marigolds-castle.webp",
+                  "alt": "Princess Marigold and Rowan speak at the open garden gate with a green hill beyond the castle.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-06-the-hill-of-magic",
+                  "blockId": "p026",
+                  "path": "illustrations/generated/the-golden-bird-06-the-hill-of-magic.webp",
+                  "alt": "Rowan, Marigold and the fox look out over the flat flowering meadow where the great hill once stood.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "generated-07-a-friend-rewarded",
+                  "blockId": "p034",
+                  "path": "illustrations/generated/the-golden-bird-07-a-friend-rewarded.webp",
+                  "alt": "Marigold and Rowan listen to the fox in a sunny wood beside the golden horse and golden songbird.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "generated-08-brothers-in-trouble",
+                  "blockId": "p041",
+                  "path": "illustrations/generated/the-golden-bird-08-brothers-in-trouble.webp",
+                  "alt": "Rowan and Marigold speak to the innkeeper, helping the two older brothers settle their debt; the horse and bird wait nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-12",
+              "illustrations": [
+                {
+                  "id": "generated-09-the-fox-returns",
+                  "blockId": "p049",
+                  "path": "illustrations/generated/the-golden-bird-09-the-fox-returns.webp",
+                  "alt": "Rowan follows his fox friend along a safe woodland path beside the dry brook.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-13",
+              "illustrations": [
+                {
+                  "id": "generated-10-the-truth-at-last",
+                  "blockId": "p056",
+                  "path": "illustrations/generated/the-golden-bird-10-the-truth-at-last.webp",
+                  "alt": "Marigold tells the king the truth while the horse and golden bird welcome Rowan; his older brothers listen regretfully.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-11-the-foxs-secret",
+                  "blockId": "p058",
+                  "path": "illustrations/generated/the-golden-bird-11-the-foxs-secret.webp",
+                  "alt": "The fox's spell dissolves in golden light and Marigold recognises her long-lost brother as Rowan offers the feather.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

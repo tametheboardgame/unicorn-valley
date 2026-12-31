@@ -1,0 +1,181 @@
+{
+  "title": "The Swineherd",
+  "historicalTitle": "The Swineherd",
+  "edition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900",
+  "scanUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+  "scanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+  "physicalPageRange": "pp. 175–183; body pp. 177–178, 181–183, plate p. 179 and blank p. 180",
+  "pdfLeaves": "207–215",
+  "bodyLeaves": [209, 210, 213, 214, 215],
+  "transcriptUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Swineherd",
+  "transcriptBytes": 88586,
+  "transcriptSha256": "4e4efd14c0293caa0aad7e7675e076f298f62c10f71340d7e327fced8d447949",
+  "primaryTextMethod": "Complete linked same-edition Wikisource story body read against actual physical leaves rendered at 2.8x; all ten body pages visually checked. CSS and standalone illustration captions removed; split or continued paragraphs reunited following physical typography. Three original Swineherd two-line refrains retained. Observed OCR transcription defects corrected only. No other edition or omitted narrative.",
+  "rawAlignment": {
+    "ratio": 0.9459619952494062,
+    "sourceTokens": 1664,
+    "scanOcrTokens": 1704,
+    "notes": "OCR includes headers, caption fragments and split words; physical scanned page is authoritative."
+  },
+  "explicitCorrections": [
+    {
+      "htmlParagraph": 14,
+      "transcription": "beautit'ully",
+      "physicalReading": "beautifully"
+    },
+    {
+      "htmlParagraph": 21,
+      "transcription": "kite beloved",
+      "physicalReading": "late beloved"
+    },
+    {
+      "htmlParagraph": 35,
+      "transcription": "one Hnger",
+      "physicalReading": "one finger"
+    },
+    {
+      "htmlParagraph": 36,
+      "transcription": "must he a well",
+      "physicalReading": "must be a well"
+    },
+    {
+      "htmlParagraph": 37,
+      "transcription": "in, hut first",
+      "physicalReading": "in, but first"
+    },
+    {
+      "htmlParagraph": 38,
+      "transcription": "maid ot honor",
+      "physicalReading": "maid of honor"
+    },
+    {
+      "htmlParagraph": 51,
+      "transcription": "town hut what",
+      "physicalReading": "town but what"
+    },
+    {
+      "htmlParagraph": 51,
+      "transcription": "chamber- lain",
+      "physicalReading": "chamberlain"
+    },
+    {
+      "htmlParagraph": 57,
+      "transcription": "round. played",
+      "physicalReading": "round, played"
+    },
+    {
+      "htmlParagraph": 67,
+      "transcription": "spectacles.\" Why",
+      "physicalReading": "spectacles. \"Why"
+    },
+    {
+      "htmlParagraph": 27,
+      "transcription": "Good day. Emperor",
+      "physicalReading": "Good day, Emperor"
+    }
+  ],
+  "sourceParagraphs": 64,
+  "paragraphBlocks": 64,
+  "classicWordCount": 1649,
+  "pageCount": 6,
+  "verseIncluded": true,
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Swineherd",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Continued (6)",
+      "path": "editions/full-classic/pages/page-06.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "original-p001": "page-01",
+    "original-p002": "page-01",
+    "original-p003": "page-01",
+    "original-p004": "page-01",
+    "original-p005": "page-01",
+    "original-p006": "page-01",
+    "original-p007": "page-01",
+    "original-p008": "page-01",
+    "original-p009": "page-01",
+    "original-p010": "page-01",
+    "original-p011": "page-01",
+    "original-p012": "page-02",
+    "original-p013": "page-02",
+    "original-p014": "page-02",
+    "original-p015": "page-02",
+    "original-p016": "page-02",
+    "original-p017": "page-02",
+    "original-p018": "page-02",
+    "original-p019": "page-02",
+    "original-p020": "page-02",
+    "original-p021": "page-02",
+    "original-p022": "page-02",
+    "original-p023": "page-02",
+    "original-p024": "page-03",
+    "original-p025": "page-03",
+    "original-p026": "page-03",
+    "original-p027": "page-03",
+    "original-p028": "page-03",
+    "original-p029": "page-03",
+    "original-p030": "page-03",
+    "original-p031": "page-03",
+    "original-p032": "page-03",
+    "original-p033": "page-03",
+    "original-p034": "page-03",
+    "original-p035": "page-03",
+    "original-p036": "page-03",
+    "original-p037": "page-03",
+    "original-p038": "page-03",
+    "original-p039": "page-03",
+    "original-p040": "page-04",
+    "original-p041": "page-04",
+    "original-p042": "page-04",
+    "original-p043": "page-04",
+    "original-p044": "page-04",
+    "original-p045": "page-04",
+    "original-p046": "page-04",
+    "original-p047": "page-04",
+    "original-p048": "page-04",
+    "original-p049": "page-04",
+    "original-p050": "page-04",
+    "original-p051": "page-04",
+    "original-p052": "page-05",
+    "original-p053": "page-05",
+    "original-p054": "page-05",
+    "original-p055": "page-05",
+    "original-p056": "page-05",
+    "original-p057": "page-05",
+    "original-p058": "page-05",
+    "original-p059": "page-05",
+    "original-p060": "page-05",
+    "original-p061": "page-06",
+    "original-p062": "page-06",
+    "original-p063": "page-06",
+    "original-p064": "page-06"
+  },
+  "visualReview": "Every body leaf viewed at readable size and compared with complete witness; every actual selected history crop viewed. Leaf211 restricted to Classic, because modern no longer uses kiss transactions."
+}

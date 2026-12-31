@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 2,
+  "id": "why-the-sea-is-salt",
+  "title": "Why the Sea Is Salt",
+  "description": "A kindly brother discovers a magical hand-mill, but not everyone knows how to stop it. A traditional Norwegian folktale with a very salty ending.",
+  "catalogueBlurb": "A little magical mill makes fortunes, a flood of dinner and a very salty sea.",
+  "cover": {
+    "path": "illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+    "alt": "The magical hand-mill still releases salt beneath the sea."
+  },
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+        "alt": "The magical hand-mill still releases salt beneath the sea."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Eight original modern illustrations visually inspected for character, quern, season and story continuity, with exact Drive→WIF provenance. One incompatible woodland-spirit scene is excluded from Full Classic."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "adventure", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional Norwegian tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Everhorn Story House retelling based on G. W. Dasent’s 1859 Popular Tales from the Norse, second edition enlarged",
+          "sourceUrl": "https://archive.org/details/populartalesfrom001812",
+          "notes": "Preserves the traditional sequence and all principal characters and turning points; woodland spirits replace the frightening Devil episode, and the sailors survive the ship sinking in the Modern version. This is a folktale, not a scientific explanation of seawater salinity."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Eight original modern illustrations visually inspected for character, quern, season and story continuity, with exact Drive→WIF provenance. One incompatible woodland-spirit scene is excluded from Full Classic."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House attributed edition arrangement"
+        },
+        "originalPublicationYear": 1859,
+        "curatorNotes": "Preserves the traditional sequence and all principal characters and turning points; woodland spirits replace the frightening Devil episode, and the sailors survive the ship sinking in the Modern version. This is a folktale, not a scientific explanation of seawater salinity."
+      },
+      "chapters": [
+        {
+          "id": "m-01",
+          "title": "A Christmas wish",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "m-02",
+          "title": "The woodcutter",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "m-03",
+          "title": "A very strange bargain",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "m-04",
+          "title": "Christmas at last",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "m-05",
+          "title": "The rich brother's bargain",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "m-06",
+          "title": "A flood of dinner",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "m-07",
+          "title": "The golden house",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "m-08",
+          "title": "Salt, salt, and more salt",
+          "path": "chapters/08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Eight original modern illustrations visually inspected for character, quern, season and story continuity, with exact Drive→WIF provenance. One incompatible woodland-spirit scene is excluded from Full Classic."
+          },
+          "chapters": [
+            {
+              "chapterId": "m-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-a-christmas-wish",
+                  "blockId": "m01-p03",
+                  "path": "illustrations/generated/why-the-sea-is-salt-01-a-christmas-wish.webp",
+                  "alt": "The poorer brother receives a parcel of food on Christmas Eve.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-the-woodcutter",
+                  "blockId": "m02-p04",
+                  "path": "illustrations/generated/why-the-sea-is-salt-02-the-woodcutter.webp",
+                  "alt": "The old woodcutter directs the traveller to the strange hall.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-a-strange-bargain",
+                  "blockId": "m03-p04",
+                  "path": "illustrations/generated/why-the-sea-is-salt-03-a-strange-bargain.webp",
+                  "alt": "The woodland spirits trade a little magical hand-mill for the food parcel.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-04",
+              "illustrations": [
+                {
+                  "id": "generated-04-christmas-at-last",
+                  "blockId": "m04-p03",
+                  "path": "illustrations/generated/why-the-sea-is-salt-04-christmas-at-last.webp",
+                  "alt": "The little mill makes a wonderful Christmas feast for the family.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-05",
+              "illustrations": [
+                {
+                  "id": "generated-05-rich-brothers-bargain",
+                  "blockId": "m05-p04",
+                  "path": "illustrations/generated/why-the-sea-is-salt-05-rich-brothers-bargain.webp",
+                  "alt": "The rich brother buys the magical mill during the hay harvest.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-06",
+              "illustrations": [
+                {
+                  "id": "generated-06-flood-of-dinner",
+                  "blockId": "m06-p04",
+                  "path": "illustrations/generated/why-the-sea-is-salt-06-flood-of-dinner.webp",
+                  "alt": "A comical flood of dinner pours down the hill.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-07",
+              "illustrations": [
+                {
+                  "id": "generated-07-golden-house",
+                  "blockId": "m07-p05",
+                  "path": "illustrations/generated/why-the-sea-is-salt-07-golden-house.webp",
+                  "alt": "A sailor buys the mill near the golden house by the sea.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "m-08",
+              "illustrations": [
+                {
+                  "id": "generated-08-salty-sea",
+                  "blockId": "m08-p06",
+                  "path": "illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+                  "alt": "The magical hand-mill still releases salt beneath the sea.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Peter Christen Asbjørnsen and Jørgen Moe, translated by G. W. Dasent",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Asbjørnsen and Moe, translated by G. W. Dasent, Popular Tales from the Norse, second edition enlarged, Edmonston and Douglas, Edinburgh, 1859, pp9–15",
+          "sourceUrl": "https://archive.org/details/populartalesfrom001812",
+          "notes": "Complete named 1859 printed tale; 40 paragraphs, 1,831 lexical tokens, all seven actual printed pages individually visually collated with PG8933. Physical print reads “down sunk the ship”, corrected from PG “sank”. Original religious language and sinking retained. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Henry Justice Ford (1860–1941), illustration on p137 of The Blue Fairy Book, edited by Andrew Lang, London: Longmans, Green and Co., 1889",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Blue_Fairy_Book,_p._137.jpg",
+          "notes": "Actual 1889 bound page and signed plate independently checked. This is a separate related edition, not an illustration of the named 1859 Dasent text. Classic-only, not used as a cover."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House attributed edition arrangement"
+        },
+        "originalPublicationYear": 1859,
+        "curatorNotes": "Full original story includes religious language, horned devils and a ship sinking without explicit rescue; Modern offers a gentler retelling. Ford’s 1889 illustration is from a separate edition and appears only in Classic. The story is a folktale rather than a scientific claim."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Why the Sea Is Salt",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Why the Sea Is Salt",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Why the Sea Is Salt",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Why the Sea Is Salt",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Why the Sea Is Salt",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Why the Sea Is Salt",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Why the Sea Is Salt",
+          "path": "editions/full-classic/pages/page-07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Henry Justice Ford (1860–1941), illustration on p137 of The Blue Fairy Book, edited by Andrew Lang, London: Longmans, Green and Co., 1889",
+            "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Blue_Fairy_Book,_p._137.jpg",
+            "notes": "Actual 1889 bound page and signed plate independently checked. This is a separate related edition, not an illustration of the named 1859 Dasent text. Classic-only, not used as a cover."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "ford-1889-quern-barter",
+                  "blockId": "c-p012",
+                  "path": "illustrations/historic/ford-1889-quern-barter.webp",
+                  "alt": "A traveller barters his food with a gathering of horned figures in the strange hall.",
+                  "placement": "full-width",
+                  "width": 1600,
+                  "height": 1139,
+                  "caption": "Henry Justice Ford, The Blue Fairy Book (1889), p137; separate related historical edition."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Eight original modern illustrations visually inspected for character, quern, season and story continuity, with exact Drive→WIF provenance. One incompatible woodland-spirit scene is excluded from Full Classic."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-a-christmas-wish",
+                  "blockId": "c-p004",
+                  "path": "illustrations/generated/why-the-sea-is-salt-01-a-christmas-wish.webp",
+                  "alt": "The poorer brother receives a parcel of food on Christmas Eve.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-the-woodcutter",
+                  "blockId": "c-p010",
+                  "path": "illustrations/generated/why-the-sea-is-salt-02-the-woodcutter.webp",
+                  "alt": "The old woodcutter directs the traveller to the strange hall.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-04-christmas-at-last",
+                  "blockId": "c-p017",
+                  "path": "illustrations/generated/why-the-sea-is-salt-04-christmas-at-last.webp",
+                  "alt": "The little mill makes a wonderful Christmas feast for the family.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-05-rich-brothers-bargain",
+                  "blockId": "c-p023",
+                  "path": "illustrations/generated/why-the-sea-is-salt-05-rich-brothers-bargain.webp",
+                  "alt": "The rich brother buys the magical mill during the hay harvest.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-06-flood-of-dinner",
+                  "blockId": "c-p029",
+                  "path": "illustrations/generated/why-the-sea-is-salt-06-flood-of-dinner.webp",
+                  "alt": "A comical flood of dinner pours down the hill.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-07-golden-house",
+                  "blockId": "c-p037",
+                  "path": "illustrations/generated/why-the-sea-is-salt-07-golden-house.webp",
+                  "alt": "A sailor buys the mill near the golden house by the sea.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-08-salty-sea",
+                  "blockId": "c-p040",
+                  "path": "illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+                  "alt": "The magical hand-mill still releases salt beneath the sea.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "the-story-of-miss-moppet",
+  "title": "The Story of Miss Moppet",
+  "namedEdition": "Original 1906 Beatrix Potter, The Story of Miss Moppet, Frederick Warne & Co., original-work complete text collated to later authorized Warne New York/London ISBN 0 7232 0612 0 physical text witness plus dated PG14848 and PG582. Not a physical first-impression facsimile.",
+  "catalogue": "https://openlibrary.org/books/OL22348674M/The_story_of_Miss_Moppet",
+  "scan": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Miss-moppet.djvu",
+  "wikisource": "https://en.wikisource.org/wiki/The_Story_of_Miss_Moppet",
+  "sourceFile": "moppet.djvu",
+  "sourceSha256": "3adb114553bf6d9d3752964188146f214ef1fb23c4395a1f6e1375c0a37133ea",
+  "sourceBytes": 944956,
+  "sourceLeafCount": 48,
+  "sourceRights": "Use only original 1906 text authored by Potter (died 1943), UK/US public domain. Later physical witness includes ISBN, later endpapers, artwork reproduction, design and advertisements; none reproduced. No later art or original panorama photographs in candidate. Original artwork qualification remains held.",
+  "partialOriginalWitness": {
+    "url": "https://commons.wikimedia.org/wiki/File:Beatrix_Potter,_Miss_Moppet,_3_pages.jpg",
+    "file": "moppet-1906-photo.jpg",
+    "sha256": "51e52f1fb002d7f20fc3f4a56b28a6989df23a11ee62a5cdfbb4e8949c445341",
+    "observed": "Actual original 1906 panorama photograph, panel 12 matches exact text and the adjacent original images. Source photo used only as original-work comparison, not asset. Earlier root approved seven original panel observations before executor reset; those exact files were lost. Quire public listing now HTTP403 when fetching actual page; do not retry or bypass."
+  },
+  "comparisonWitnesses": [
+    {
+      "url": "https://www.gutenberg.org/ebooks/14848",
+      "sha256": "cd8d876248cb0136b6852e753d0c046c2d35232e8c1e29d5653e2ed52fb83181",
+      "edition": "Warne copyright notice 1906, later physical impression"
+    },
+    {
+      "url": "https://www.gutenberg.org/ebooks/582",
+      "sha256": "bfb3b218ff0237134ade26c3c9e07d74334aea5b610372e2ff5d7ef36ae07708",
+      "edition": "collected public-domain text comparator"
+    }
+  ],
+  "textLeaves": [15, 16, 19, 20, 23, 24, 26, 29, 31, 32, 35, 36, 38, 41],
+  "originalPanels": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+  "historicArtCount": 0
+}

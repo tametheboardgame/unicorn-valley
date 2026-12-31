@@ -1,0 +1,85 @@
+{
+  "title": "Mother Holle",
+  "namedClassicTitle": "Mother Hulda",
+  "modernChapters": [
+    {
+      "id": "lost-spindle",
+      "title": "The Lost Spindle",
+      "path": "chapters/01.md"
+    },
+    {
+      "id": "bread-and-apples",
+      "title": "The Bread and the Apples",
+      "path": "chapters/02.md"
+    },
+    {
+      "id": "mother-hulda-house",
+      "title": "A Welcome at the Door",
+      "path": "chapters/03.md"
+    },
+    {
+      "id": "snow-feathers",
+      "title": "Snow from a Feather Bed",
+      "path": "chapters/04.md"
+    },
+    {
+      "id": "shower-of-gold",
+      "title": "The Golden Doorway",
+      "path": "chapters/05.md"
+    },
+    {
+      "id": "miras-turn",
+      "title": "Mira Tries the Same Path",
+      "path": "chapters/06.md"
+    },
+    {
+      "id": "home-again",
+      "title": "Home Again",
+      "path": "chapters/07.md"
+    }
+  ],
+  "classicChapters": [
+    {
+      "id": "page-01",
+      "title": "Mother Hulda",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Mother Hulda",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Mother Hulda",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Mother Hulda",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Mother Hulda",
+      "path": "editions/full-classic/pages/page-05.md"
+    }
+  ],
+  "modernWordCount": 796,
+  "coverPlan": {
+    "id": "generated-01-lost-spindle",
+    "filename": "mother-holle-01-lost-spindle.webp",
+    "modernAnchor": {
+      "chapterId": "lost-spindle",
+      "blockId": "lost-spindle"
+    },
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p001"
+    },
+    "prompt": "Safe farmhouse garden, young Lotte on dry safe path beside stone well and rooster, spindle not visible, sees luminous root arch several feet away; no child climbing or looking down into well.",
+    "status": "planned_only_no_generation"
+  },
+  "catalogueBlurb": "A girl helps bread, apples and a wise woman who makes snow.",
+  "status": "local_source_preflight_only"
+}

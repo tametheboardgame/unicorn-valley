@@ -1,0 +1,29 @@
+[
+  {
+    "titleId": "the-swineherd",
+    "pdfLeaf": 215,
+    "printPage": 183,
+    "cropFractions": [0.297, 0.657, 0.643, 0.861],
+    "path": "the-swineherd/illustrations/historic/tegner-leaf-215.webp",
+    "alt": "A symmetrical ornamental tailpiece with curving forms.",
+    "paragraph": 64,
+    "modernBlock": "closed-door",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Historically authentic closing decoration, not narrative; retain only at ending. Initially denied historical transport was requalified by independent root visual provenance and exact blob verification; no generated binary transport.",
+    "outputSha256": "3e2544f55422c13f80517ccb131e7b6dfb04d5a5173f453721c7fd55cb0d5940",
+    "gitBlobSha": "24a93a498e06a468bc598ce021c09ec320997bf6",
+    "bytes": 20036,
+    "dimensions": [340, 308],
+    "status": "resolved_source_only_transport_review",
+    "classicPlacement": {
+      "chapterId": "page-06",
+      "blockId": "original-p064"
+    },
+    "modernPlacement": {
+      "chapterId": "a-closed-door",
+      "blockId": "closed-door"
+    },
+    "visualEvidence": "Decoded native crop visually inspected against physical source and narrative anchor; no caption fragments. Historical artwork is separately credited, not generated."
+  }
+]

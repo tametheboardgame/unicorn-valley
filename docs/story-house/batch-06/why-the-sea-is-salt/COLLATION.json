@@ -1,0 +1,234 @@
+{
+  "sourceSha256": "35c8f67cf889091b3f8fa58d05aa4f453cc20b70aaabc14a8d4d7e431e63e7cc",
+  "sourcePrintedPages": [9, 10, 11, 12, 13, 14, 15],
+  "sourcePDFLeaves": [175, 176, 177, 178, 179, 180, 181],
+  "pgParagraphs": 39,
+  "physicalParagraphs": 40,
+  "pgLexicalTokens": 1831,
+  "classicLexicalTokens": 1831,
+  "lexicalDifferencesFromPG": [
+    {
+      "tag": "replace",
+      "pg": ["sank"],
+      "classic": ["sunk"]
+    }
+  ],
+  "printedChanges": [
+    {
+      "pgParagraph": 1,
+      "old": "he said:",
+      "new": "he said—",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 4,
+      "old": "the flitch”,",
+      "new": "the flitch,”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 5,
+      "old": "stick to”,",
+      "new": "stick to,”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 6,
+      "old": "this is the place”,",
+      "new": "this is the place,”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 7,
+      "old": "Good even”,",
+      "new": "Good even,”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 9,
+      "old": "right way”,",
+      "new": "right way,”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 10,
+      "old": "this is Hell”,",
+      "new": "this is Hell,”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 15,
+      "old": "said his old dame,",
+      "new": "said his old dame;",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 20,
+      "old": "Christmas eve”,",
+      "new": "Christmas eve,”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 20,
+      "old": "count or king”;",
+      "new": "count or king;”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 20,
+      "old": "and said:",
+      "new": "and said,—",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 22,
+      "old": "behind the door”,",
+      "new": "behind the door,”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 22,
+      "old": "and said:",
+      "new": "and said—",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 23,
+      "old": "all this wealth”;",
+      "new": "all this wealth;”",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 24,
+      "old": "and said:",
+      "new": "and said,—",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 26,
+      "old": "whole farm. Now,",
+      "new": "whole farm.\n\nNow,",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 26,
+      "old": "she said:",
+      "new": "she said—",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 28,
+      "old": "he bawled out:",
+      "new": "he bawled out,",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 29,
+      "old": "“Would to heaven",
+      "new": "—“Would to heaven",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 30,
+      "old": "said he:",
+      "new": "said he—",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 36,
+      "old": "and said:",
+      "new": "and said—",
+      "reason": "Visually verified 1859 print punctuation"
+    },
+    {
+      "pgParagraph": 38,
+      "old": "down sank",
+      "new": "down sunk",
+      "reason": "Printed p15 reads sunk, not sank."
+    }
+  ],
+  "pdfOcrTokens": 1835,
+  "ocrSequenceRatio": 0.989088925259138,
+  "ocrNonMatches": [
+    {
+      "tag": "replace",
+      "classic": ["if"],
+      "ocr": ["it"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["flitch"],
+      "ocr": ["flitcli"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["flitch"],
+      "ocr": ["flitcli"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["the"],
+      "ocr": ["tlie"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["fast"],
+      "ocr": ["last"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["clock"],
+      "ocr": ["cloek"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["grind"],
+      "ocr": ["gi'ind"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["quern"],
+      "ocr": ["uern"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["anything", "twas"],
+      "ocr": ["anvthinar", "12", "nokse", "tales", "t", "was"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["count"],
+      "ocr": ["comit"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["i"],
+      "ocr": ["1"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["hay", "harvest"],
+      "ocr": ["hayharvest"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["were"],
+      "ocr": ["w", "ere"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["he"],
+      "ocr": ["lie"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["water"],
+      "ocr": ["m'ater"]
+    },
+    {
+      "tag": "replace",
+      "classic": ["the"],
+      "ocr": ["tlie"]
+    }
+  ]
+}

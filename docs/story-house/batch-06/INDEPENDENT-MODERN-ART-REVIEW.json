@@ -1,0 +1,880 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B06",
+  "reviewed": 109,
+  "records": [
+    {
+      "path": "public/stories/mother-holle/illustrations/generated/mother-holle-01-lost-spindle.webp",
+      "webpSha256": "b7f59a4c6b72b99720568985b882294e299d25ff92e4bd02b9cb5c9762652dde",
+      "webpBytes": 617092,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "24eb42267e0dded996839ad88d6d63038bb2d16d",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/mother-holle/illustrations/generated/mother-holle-02-bread-and-apples.webp",
+      "webpSha256": "0b67dcff361b8d1afad903c2962404f5d6b72d56c56e810546fa8fbf42c100a9",
+      "webpBytes": 583020,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "f59a9353b4f2cb2bd279a4583f3e25b414b2d212",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/mother-holle/illustrations/generated/mother-holle-03-mother-hulda-house.webp",
+      "webpSha256": "a1d9ce2836b2d6b56f84c35b414bda8118db648b5c0b35d7cc6a12ac28aad401",
+      "webpBytes": 560426,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "6ea856d2a5b6ca2864060fa0251f80b538dff184",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/mother-holle/illustrations/generated/mother-holle-04-snow-feathers.webp",
+      "webpSha256": "a64f2f2f24532bb2f14be9f81873d22f3b0a66cb9f7a2d83e0efa6d5763b657f",
+      "webpBytes": 572702,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "d23f64aaaf0affe7e2a25c0cbda5e481a44e7593",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/mother-holle/illustrations/generated/mother-holle-05-shower-of-gold.webp",
+      "webpSha256": "51326f517e62b41ac796b1e5ada3d6c890d376682bd76af58b93795170c74504",
+      "webpBytes": 561188,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "732b25d36c570e090457fc0ca91e79ef79ab9ee6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/mother-holle/illustrations/generated/mother-holle-06-miras-turn.webp",
+      "webpSha256": "aa2251b20ad02fd06a2f6b3bafd0c8207251afb90d389541dffb1090d69a457c",
+      "webpBytes": 614954,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "e5ed11b70d5e654003136601062ad575740230d4",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/mother-holle/illustrations/generated/mother-holle-07-home-again.webp",
+      "webpSha256": "b1538d16f38f04f9b8ce6597a44f8fa1e33d3c4740b28265fca5bec947e1c4dc",
+      "webpBytes": 650626,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "62288a481fe427d66966b5931457787b3ded0d6e",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/01-the-book-of-fate.webp",
+      "webpSha256": "3fd6d09eaa68aee863f6819e8c1fa33ba1ac3eac2b852861336569ba6a0cc08f",
+      "webpBytes": 572656,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "ef3648add84396afe2b009815f2d656dc5a4ca2a",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/02-a-home-by-the-river.webp",
+      "webpSha256": "5a876782dfd41c63589114b7680c205cbcddb3408221b132865b1d20cbd81a3b",
+      "webpBytes": 600358,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "7e8c1597fc02fa55677789184a7e12d3eeb05e9e",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/03-the-fishermans-daughter.webp",
+      "webpSha256": "7f94a7cd42f2ab3eff83a6dfdac1c3ade1de35a83a9d6dbc85aab4f6d94b6f20",
+      "webpBytes": 617668,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "66f694c4da7f208cca06ca84b5f87c07b043feea",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/04-a-different-letter.webp",
+      "webpSha256": "bf1fcf162ad6efc9550449608f16543bb6d153939950d572138441af0cf8280d",
+      "webpBytes": 625586,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "bb037b2b6aa98a933cf24ed95ce7cf1716d8779b",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/05-at-scarborough.webp",
+      "webpSha256": "5004065715bbd5341cc182abd13c7b9a8e84baaeb5f4bd9ff787a5e9b9e3f0be",
+      "webpBytes": 618796,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "0593d2309d44f2317b49b7071277f63a44e326e6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/06-the-ring-and-the-sea.webp",
+      "webpSha256": "74b9c7123aa9742d03184f6113a330b451710c795398134719a4a2ed2e1373f9",
+      "webpBytes": 602072,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "0d9b833aa3c1215b6ea8c01698cf14ae95c4ded3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/07-a-new-place-to-work.webp",
+      "webpSha256": "ea2041ff1e8569e55fad0f7ec7e8453b672956095bfb8b1c4a012b2f25c9c7c3",
+      "webpBytes": 652274,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "98ec7ae99a71436b25350674851963080c53bf4c",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/08-the-ring-in-the-fish.webp",
+      "webpSha256": "1a6c4786ed8e0ca38d11ae00903aa64a872f1a5e091c5ae4330a0d54aabb959a",
+      "webpBytes": 520208,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "55fea7d4b37ce4c0354b025f09fb6ab8d25901c5",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/09-the-baron-learns.webp",
+      "webpSha256": "d7d441df1c8998dc7c0b05cd1b11b58c21654f0e1e6e000db6ddd273715606d7",
+      "webpBytes": 535554,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "6a7b87c4bf42d6f4a607ef75e990ef43b23e5982",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-01-golden-apples.webp",
+      "webpSha256": "e3e8f92f87f90e7c7f248c7a7f2dfcfd90233db0a6e8354219d3db98d8d89c36",
+      "webpBytes": 631470,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "ead378b5d0f79ab9d56f53582adb160baddc49a6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-02-the-two-inns.webp",
+      "webpSha256": "a2b37e2a6095ec97c68590410a01d7f8ea909eafb399b1cc1d5cc2202d777931",
+      "webpBytes": 628544,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "209e9230f87b6edc3db19f076c88ae82f178a21c",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-03-the-wooden-cage.webp",
+      "webpSha256": "5bb4fd81f7fd71d45368f3b7fa5b34ad4bf5ec49a271435101c73111da3de6e0",
+      "webpBytes": 614794,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "51d0b1f0a6ccee83fd309eff97eabbc221f54465",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-04-the-plain-saddle.webp",
+      "webpSha256": "9dcbf7f939829ba5a18180ce9f44c0866e8c375004f16f81122befe0a22768de",
+      "webpBytes": 601242,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "6d6ac201ddbbdf441e61595e22385485c22672e9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-05-marigolds-castle.webp",
+      "webpSha256": "013ca3c8f7d19af691fffadab9cfcb53a408acb77b2f4732f5d5e156743da97d",
+      "webpBytes": 666818,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "6e6654e35c5b02ce59c0a61102039b23642133ab",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-06-the-hill-of-magic.webp",
+      "webpSha256": "c34a5ab16ec7fc4bab1d02a9e012c357cd9b7740e72a37f50e13f02b55fc6ae4",
+      "webpBytes": 644646,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "24244632063bdd33916aa92ae6c11c2fd0a49e32",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-07-a-friend-rewarded.webp",
+      "webpSha256": "a6501ecabeee3d98c3701d67ca0cd2b4b1189dd4c0ad50233888e612acf26d8c",
+      "webpBytes": 605356,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "57149dd37dd2e3b64a43060ae74fb9755fea9299",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-08-brothers-in-trouble.webp",
+      "webpSha256": "31fcae5dc686cd523fc0fd8a774fd7882d7b577e2bcdb8b51db202cfe13d2bfe",
+      "webpBytes": 660498,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "d2e2f6c291c031a589801be880787d6b5f6911d7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-09-the-fox-returns.webp",
+      "webpSha256": "a52cf2616fd6387a87f744166a53bb9ca782aa58dc93f558731f165a922c9f8e",
+      "webpBytes": 605050,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "1c9e4627a165e25fce49dd1a3b18b2ca59d11e0d",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-10-the-truth-at-last.webp",
+      "webpSha256": "377e061f18b656b95e33cf75331c9d53d3e001363a6cd51a47c59d4da43ae340",
+      "webpBytes": 678656,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "a3e0d25f8b2d3d685b64928e101733e523d05526",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-11-the-foxs-secret.webp",
+      "webpSha256": "51787c415dd5659485453c9898ce79816f9de3ffa30fa8bdc244349a5452f020",
+      "webpBytes": 568734,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "404b94451fdcf716f1f98bee66057d3def9d524e",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-01-a-little-brother.webp",
+      "webpSha256": "9d1488d7e67767ed785fe7621bd870abbbf3b82156a63898a5d0339683d8cd75",
+      "webpBytes": 495612,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "62ee2397067957af6fe84ebdf77b52d42e384202",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-02-council-rock.webp",
+      "webpSha256": "d968a70bcd83d4a7b706dc915f481972d40b742e11d9e93a6a0b88c85c362033",
+      "webpBytes": 523742,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "aa60bff0cea6f5a738625924057f8e0a5f107b09",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-03-red-flower.webp",
+      "webpSha256": "a32bd32a41cb9d00d6951b12ac77af9e6c419e2cf6b79645ced163057c4d12be",
+      "webpBytes": 506152,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "fe2266a09fcc01d99bd10b3fde123bb029b639ed",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-04-pack-sings.webp",
+      "webpSha256": "39c362a02e8eb8f8dcd04ba8138b5b78239463f58fb9a978dcaa2604392f955f",
+      "webpBytes": 531312,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "057a72cb6967059ef158b7c7ec2094f155a9a050",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-05-lesson.webp",
+      "webpSha256": "bf6648abf3cf0fac950f02b507bb38a73e805adee82938bd1b492f8f27b22b5d",
+      "webpBytes": 578306,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "87c016ace636926b3343e737cb29b7848f519e12",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-06-cold-lairs.webp",
+      "webpSha256": "17b7c69361d63062a90b43a421623c57f6c25762479421f20281b8f2a836a845",
+      "webpBytes": 593984,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "541aeb979641d48801ed44942c6e5e280ad1c14e",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-07-older-friend.webp",
+      "webpSha256": "d8d6922c8df8f7a870528193aa8b2b9c8794f461f55f9fad189095c23bb07029",
+      "webpBytes": 559114,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "e999ed61c48f37b2464f3e5b2b65493d7c8048f3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-08-noisy-troop.webp",
+      "webpSha256": "1c38f151215405d7f29e59022d018f3169b8cf0f1d1a8b0f248d02851112e493",
+      "webpBytes": 526378,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "2a7dded09a359ae8596d5f01fc7ef67d8f0c276a",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-09-human-home.webp",
+      "webpSha256": "3d113b0c3f446ec1998507df448121a76c053d44ef1a5dc92f1de38b8196809e",
+      "webpBytes": 493770,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "565a8ca4ec0754e32b817f1e7d2db2e2dc75d3bd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-10-grey-brother.webp",
+      "webpSha256": "5753b45d60291276b95247b3b7e8eeb367125998f88b00eb837cf34c38b84067",
+      "webpBytes": 521394,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "746c7f4360f4b3991d0fb424533859ec9e4cb4ec",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-11-two-homes.webp",
+      "webpSha256": "1cbfc2b95433f16bfa8aa607a9e1dc88fe5364e4de3983df2e33da0c3073b20f",
+      "webpBytes": 506810,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "2448979a80776083811ccd9fc0f9bbbc7819471d",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-12-mowglis-song.webp",
+      "webpSha256": "112549fe1e43ae4898b747b4f4a8e34c2d4005d0de73c8b08e478a42d8536e06",
+      "webpBytes": 555988,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "e1ec58f4e9e0c3552ff82ad3fae0f2959abf4690",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-13-little-seal.webp",
+      "webpSha256": "87a41ab8490e62d030e41ef30264a8d0f42c6f3192db81b34c462840f7dadf65",
+      "webpBytes": 395160,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "873acf67b64f071d4306f95ed3879f9d3365305e",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-14-wide-ocean.webp",
+      "webpSha256": "b9488cd2241d604c532ac5f2fab7f0e96c8d9b4a6ea1c384c3a77b288a504a2a",
+      "webpBytes": 392614,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "67bfdaf3ae1c116789942ee2cdd9b528a4168f99",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-15-seals-beach.webp",
+      "webpSha256": "f2f7d32e8058feb374f58e202ec5118ab1b2fa0cdc105b084c2d9f4e9b3c6a9c",
+      "webpBytes": 488350,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "65beb7df53e51acadc2cdbe05d415e33cab65127",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-16-lukannon.webp",
+      "webpSha256": "b20589b0ec128f361285249609e6450d8746326c4ab71f62c544f2e5bc511248",
+      "webpBytes": 473354,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "b12c2a7b89d8f9ecf6ab37f628127f8b62052938",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-17-mongoose-door.webp",
+      "webpSha256": "f295d42922831f3d32e2a7f2016140dee4da1b04fe7b7451ae2a5933db3ba61a",
+      "webpBytes": 601716,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "e6e82a31d34c996ec842cf1964ca96da9e3b10c4",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-18-garden.webp",
+      "webpSha256": "37835a71e452fc68ed924773daebed9dc3c952164f77453592fc7155769a3d17",
+      "webpBytes": 593530,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "37331d32214449de5920b55d0e8c4216ee750949",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-19-brave-friend.webp",
+      "webpSha256": "4a770e1ed5e65f51c74b2dc877abaa372c9936bf1fea2e5380a418afc0ce2986",
+      "webpBytes": 563540,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "c3a17f39c4404758a161c6f4787c04567267e306",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-20-tailorbird-sings.webp",
+      "webpSha256": "179b765023b4ba5c5feeb730a63b382c3131d0dfb4144bd41b87e1fb580cebaf",
+      "webpBytes": 490504,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "6ec4184ef44c7513ac0a26865ef2a7810bb82fcc",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-21-little-keeper.webp",
+      "webpSha256": "eb61db8f3d7d0a0ca52b2b6e7ea3537b7e2209eb12d05f647a551c9823a52716",
+      "webpBytes": 519616,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "0ba337411484889cde89de57ca899f75914ae7ac",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-22-secret-dance.webp",
+      "webpSha256": "aa2dd0e42d4c33200f5facf5cdf87467b6882a28bd461bde097c3c96e0b42f7a",
+      "webpBytes": 486930,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "f2f217864daa74a275393f732861a9d0455fcb4b",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-23-mothers-song.webp",
+      "webpSha256": "5c8aade4956865ee5f971ae47137528c6aa68666bb19c822cd4d0649f617c681",
+      "webpBytes": 426178,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "f69bc6c71b0af6b7abdc35b6b7a110c592042852",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-24-rain-camp.webp",
+      "webpSha256": "e22330c091b0daa826aa54cd736e2bc3c858c4929438025199e31e44c62c2dfa",
+      "webpBytes": 588836,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "aa736a3a94aa688b18be6c21fb29eaac80d9f046",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-25-morning-camp.webp",
+      "webpSha256": "a7381efb80f53d8151cb014ddc533f00e2de2b14dca1b056643c9991b4c681e2",
+      "webpBytes": 627844,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "61d6f62be6da78f0bbff0995327046b8ebc0bf16",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-26-everyone-part.webp",
+      "webpSha256": "68d77143b7ee0b02c3aafb751336d6a4a19b76f8b3a8479125e12feeef0e7efa",
+      "webpBytes": 545776,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "dbcbb966691bd78de02401c45c8e3cb7e275d298",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+      "webpSha256": "ce4bf1a9cd912d67996b5b8296c17dd32a3b7f00ebfacbba9e85655083740fcf",
+      "webpBytes": 664526,
+      "webpDimensions": [1024, 1536],
+      "gitBlobSha": "80cbd303ad184b95c4a3eeb6593a6f2c819598c9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+      "webpSha256": "adf93cb61a1f2b21ceffe5ce6e7e34a784e015c4ec53b22271cb8ab29d56b5be",
+      "webpBytes": 639682,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "972bd6bf82956857ebe182be659d158cc546e555",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-02-the-silent-castle.webp",
+      "webpSha256": "47767977f98b92021d517092b64c0d73fa5a7b527572460210a2ee69dfb4eefe",
+      "webpBytes": 620282,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "95636316cf9c8be4938e1bdc219594a2a606a293",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-03-pearls-in-moss.webp",
+      "webpSha256": "db0cb393c49f8b024b218aa243f76413451a96d09c6de1158b77ca3b30367b58",
+      "webpBytes": 619058,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "b7aa7404ef0ded205750ad631a82c8c4082cc576",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-04-lake-key.webp",
+      "webpSha256": "2b604aebfcd432ae64c9363753cebd7cf2bd841dc3b75968652a2de379e5fbda",
+      "webpBytes": 635936,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "f911361bcaad8de02990f0af38bfbc70dcbc4356",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-05-three-sleepers.webp",
+      "webpSha256": "e814921b036fd30c6ae930b6b24e8d1340958e1c51b22fc6430919aced03dda4",
+      "webpBytes": 604032,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "71da403bf87368bd10638e72ed21e68375bc9a8e",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-06-castle-awakens.webp",
+      "webpSha256": "8cb509572005534046b3ed986b49739aa164d19177d249e05369860b01225c45",
+      "webpBytes": 599724,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "be56c44eedc965745e5137a789d6827bc3b10805",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-07-small-acts-kindness.webp",
+      "webpSha256": "79a979cf0b2493641e2437a5343e24f1ba70c2a9ed99ed4296ea900b9bf345af",
+      "webpBytes": 643902,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "3a9f8443dc8cb19f125be82f830a4c88593e60c4",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-01-carved-cupboard.webp",
+      "webpSha256": "aff97f226d13b0f1c93cedae8345049c94a0f4636033de392f363329112e7b7b",
+      "webpBytes": 526730,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "a3fb91f70e3ec43a44a8a02f612d10bd387834dc",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+      "webpSha256": "1a1baa52990e8eecb978c160aa432ca4726fc002e5d5c45641927a1cc7b2a529",
+      "webpBytes": 387102,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "1de17533d78ebe5937cf03cf0aef855c86e228d1",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-03-grandfather-nods.webp",
+      "webpSha256": "2c07fd43144e38cfc27e730429269dcc1e86a9d74a8fc926358dbbfc964c1a3a",
+      "webpBytes": 400378,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "31a388a92e8b1f3c944db9a793ea334e164b7e62",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-04-away-from-table.webp",
+      "webpSha256": "47789a12eb75653123ab8a512c43def03827d9c7891449b1ce4f3de598c45fea",
+      "webpBytes": 443740,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "14d666b6f67f1715e227c5e383f6f205b40e2c1d",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-05-card-theatre.webp",
+      "webpSha256": "17c0bf3bacb8f5ad1dff4aa2a77cd5ce15dad8df3f294c59e0169c58129ab823",
+      "webpBytes": 512876,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "59cc455bb6e66e8456fbb282c5a5299dc96d7df4",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-06-distant-star.webp",
+      "webpSha256": "7d2b8a7a8516a19da4b90cdebca0043160c6f4a59bcb39e98570af6758208f78",
+      "webpBytes": 245938,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "7b9974dd8afcb5706681672c0199131f2dd1b236",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-07-starry-rooftops.webp",
+      "webpSha256": "d04e3f23771da20b34e13f09648ebf4278ab5194fcd2aaf7c780f9f1444387a2",
+      "webpBytes": 416646,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "b6f3ce34bccc7f379049ecc75e1c2e56919b4d32",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-08-return-home.webp",
+      "webpSha256": "5b940dafb9409b0ac11f65be298e86cdd138b23118cf72cc30db8028ecfc45b7",
+      "webpBytes": 477102,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "57e45da00ffde0857d60df7515dc0d4e9a41a83d",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-09-broken-figure.webp",
+      "webpSha256": "dc693910cea3693203484679e7a021205dc0ad5c4b3be22e1ddf56ef8b784560",
+      "webpBytes": 411128,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "40c32ef08c34a97bb0a187439f415cb8661caac2",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.webp",
+      "webpSha256": "e87f9da83e2d15f13799dd9df04563fd215ff3112d77c273af25bf403ca0716a",
+      "webpBytes": 479394,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "401131acc6468a00e34ca4fd0eeb54297985e23b",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-11-together.webp",
+      "webpSha256": "befefd61316314785cbe0f7c54d204250885bd356b31f8ed5a9f647202b82c58",
+      "webpBytes": 442112,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "4a3c23688b3b3a5723100dbd895ad1482b6e3e34",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+      "webpSha256": "dc1b46400bd0dc7a1bcc8333e04cbeab6a5ab31afadb0a1208365915bfc0b57d",
+      "webpBytes": 500518,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "787f0073dec51434a1cffd0641780af380023d8a",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-02-moppet-misses.webp",
+      "webpSha256": "75b3aa3803a192ab4cb72ed87ab418a8df190340b4f865c76afa22880586d759",
+      "webpBytes": 427702,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "0a1ae975f3cd9923eb9d47e5d1d2d6ca28f5a97c",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-03-rest-by-fire.webp",
+      "webpSha256": "15520d624bf0937dc62218ca7e6360719a8de9116a4d23046bbc408bf59509b8",
+      "webpBytes": 417962,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "14040e9a9bef5bd63aeaba1051c73aecd45faab6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-04-mouse-comes-close.webp",
+      "webpSha256": "3fc3a2cf56e778caa9ac39e57d73fdbb15372bb87ef817e5a7bc434bb7f3f342",
+      "webpBytes": 413016,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "2af08ece70ae55b109863135d281c2201ef91ba3",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-05-blue-cloth-trick.webp",
+      "webpSha256": "c6c61fb23350abec795f1b810513a1f24667c98c8eada76572461893418e404f",
+      "webpBytes": 386652,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "f1040d48804dfcbc494bab70fe472fc27c6ccbf5",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-06-mouse-dances.webp",
+      "webpSha256": "559a4fd28a82dc98ea6f7af7e606d28f8954c357ddb67582a9b15e1ab6cbcf27",
+      "webpBytes": 351960,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "1be4e7e2435766332e6ea1a68d9d8dbe7374fe0e",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-01-rose-and-bird.webp",
+      "webpSha256": "56617ac55e7816f2f35bdd8bc20ccba4aab1d260d54ebd4ce222e41c5dc95081",
+      "webpBytes": 449480,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "e624461a6702bf9f4edd0842a1f817de4d2d5a01",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-02-opened-gifts.webp",
+      "webpSha256": "a8d9093e94c115ddcd5de3608bd534b84767533fa6a116ecf9487edd6be67b9f",
+      "webpBytes": 440442,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "7c4f8ff8c7c48051ecbc8e532a33d729cbd63c88",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-03-pigsty.webp",
+      "webpSha256": "35fb29a0d8c3b647139690ce78dac577a1408b281181c5ab2f973c94a2ad0e20",
+      "webpBytes": 474558,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "ba012903e11ffa4b9bb61124e6f8c2915f803adc",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-04-bell-pot.webp",
+      "webpSha256": "d0517c0838bc57975ff6f6508f0c55ac734524d863a06d1d824c932c0d5d870a",
+      "webpBytes": 487346,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "747e69034c7c6464dd5e1e6e70d2235f47f6a0a1",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-05-wonderful-rattle.webp",
+      "webpSha256": "acdc35761ef661db562b2e122c38574e1d0f92f8b2b542c7cd026a86f75500b3",
+      "webpBytes": 466758,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "e9d2db4f6c9d6690704dd6d1ff3f4cfadc9ca9b9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-06-counting-coins.webp",
+      "webpSha256": "9a79642e4ae67d7fa9eeba24d3e27dc7f5368c9dfd3c3bc48cfbf99b9e4bf4cc",
+      "webpBytes": 523352,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "165ea4a8b082877df19db71733d6b91166fcd0f0",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-07-emperor-balcony.webp",
+      "webpSha256": "97b7ca6f728c244bd9094cbfd579be6042531ef391c9268dcc5d77098e478e95",
+      "webpBytes": 449122,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "b7117c4c627f5ae15324f498c170737c05547dd6",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-08-rainy-princess.webp",
+      "webpSha256": "cb1827218bb51de170ce42fe63a3568c6ab62f77ea2df9fc78c51aeb6be1f05d",
+      "webpBytes": 341742,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "19468ad0c804d27595a44cd22b07f51d6e7bf9e9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-09-prince-revealed.webp",
+      "webpSha256": "403f359c614f293cf05817e33320f38d60af14827e56722b0823a4d005558296",
+      "webpBytes": 479260,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "f419a70c75d447c8dc9d66c9aed0c8593e5d81c0",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/generated/the-swineherd-10-closed-gate.webp",
+      "webpSha256": "f5f5c474123c1c039c98aec8b78926d8707899a7daa34b62793e2702d5a51fb3",
+      "webpBytes": 406102,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "05879c1a9f6b958e40eefae9eef3015528fc3369",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+      "webpSha256": "319aa38161356a2293bf74e0f3cf744b69ea9df81d18e2f7156821fad10efe94",
+      "webpBytes": 582194,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "a47274be26362c7abc20881004751203fef8b7fe",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-02-duchess-plan.webp",
+      "webpSha256": "68778270885d262d9d97675b30d16acaee3c4fb3f85d4de91df5763d6e69c526",
+      "webpBytes": 578250,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "34578a88948f07ee0d8a53aebb1aaea481b848e8",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-03-bottom-oven.webp",
+      "webpSha256": "905806bda919ad257dfe26f112597b295352237d7d277705c7eefea9b0aa463a",
+      "webpBytes": 596828,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "6cdf8f1935d7d9df877f58af6a0385c7b55888f8",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-04-secret-top-oven.webp",
+      "webpSha256": "fbb2b27d347cd044046550f838dc21bb5aef7324ca3ad2f3b9f7d17ffe30fe8d",
+      "webpBytes": 565514,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "657972f971c4587a24495a816bfa01632cd9a81a",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-05-flowers-at-door.webp",
+      "webpSha256": "dc70cb1b2fae28f8b06d398e93df02ad29b559f8186c29d78e0b5f5b329d0315",
+      "webpBytes": 646912,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "1635ea5fa00ac0d8308db7eaefabcff9d3b95a7c",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-06-pie-from-bottom.webp",
+      "webpSha256": "b2002305229e5d49a49f250a0a0f583684b567dcaedb6f76f1dd236b61fd1cf9",
+      "webpBytes": 550142,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "b25641ca88d8a2cbc2cd04aebc531954c560fbce",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-07-missing-pan.webp",
+      "webpSha256": "d81c6440844336f0181fe6bea710fb84b2aadb9aaa3bb2d0b7ef107911aebe1a",
+      "webpBytes": 563132,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "4b9c1ff4321cdaba03ebe8a3d963b266d4b60d67",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-08-worried-duchess.webp",
+      "webpSha256": "6b5729f3437eabae422a366d9cc4786bf120b8d28ef6727b60817cbb1bb20987",
+      "webpBytes": 571372,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "5c20959f19afd0837f0c54da747e7c31bf060fa2",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-09-doctor-maggotty.webp",
+      "webpSha256": "c3a1c8292c4d744425774ca8f85b3eada514990f8b6a482712187776069854d5",
+      "webpBytes": 639420,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "c4a12cb037fa681b9c2582de2203c7f55b483ae2",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-10-top-oven-reveal.webp",
+      "webpSha256": "38e9fdeda494906a2c74eb1b1c546e93e91e6a288fe0d2550d3ec20d55f12030",
+      "webpBytes": 545132,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "e45ba4c8068127addb5fb592d76ad94db5891e3d",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-11-doctor-visits.webp",
+      "webpSha256": "8c952ff60429628f245de6eafa2567f50d64efffe8b1c8b1417281413bae063d",
+      "webpBytes": 567526,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "1078429a1b3677d17abc64cb7ff90247b3381a34",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-12-birds-find-pie.webp",
+      "webpSha256": "17b13600acaea5f0edc53c9ea0baa4819238b4bf7732c8a258131327af604b83",
+      "webpBytes": 629710,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "7e7da013848a3385b9fa7199ab8506a023b0aa20",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-13-ribby-surprise.webp",
+      "webpSha256": "1a19229a83aff677ef38cd2df0d729e5d692971a83f9b2bd3ad47decf3607365",
+      "webpBytes": 545802,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "f90c682d860d603fc9a85b0620a33046b7a3b0e7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-01-a-christmas-wish.webp",
+      "webpSha256": "1e4424efc12223fea716916c2763f19e416ddf234521ac4f6ae3fa9b121dae73",
+      "webpBytes": 584210,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "a12e31377d6ac310aad7e22572e3e0c2c8b30bb8",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-02-the-woodcutter.webp",
+      "webpSha256": "6d764298b3f4e15c2d56f80042c4d4940928c9392cb17ae3d2d7c63dc399fb31",
+      "webpBytes": 654640,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "f5c7e3db5e19467126646ee73749129b9231959b",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-03-a-strange-bargain.webp",
+      "webpSha256": "a577b9d27d40597c9bf408bb2f82c85bcc9c35136b6dd90d4162da31b7049ef9",
+      "webpBytes": 642712,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "0e4ee5634388da346cfc1c646b0d5cc853c6ff43",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-04-christmas-at-last.webp",
+      "webpSha256": "e54b4462185038fc89a409e4b5d0953260303461e097c3f5962c2a3053b8637a",
+      "webpBytes": 585606,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "5f9a32b0934bd201a302e154674453da6dfe6afb",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-05-rich-brothers-bargain.webp",
+      "webpSha256": "bdd735277f838d1216c0a61a6b1abb1687a10511c4a08cb93aff1b638a8d85d7",
+      "webpBytes": 603632,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "a8de9b25a06cd8243858be5ac4ac42d1e735465c",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-06-flood-of-dinner.webp",
+      "webpSha256": "07662fdb057841c44d4faafd59f8bfedc9376e64a43a2564b028ac968721cfae",
+      "webpBytes": 713588,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "72df4bcb11cd0c8c69718922fcee655969cb089b",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-07-golden-house.webp",
+      "webpSha256": "ef306581c629f20e0365318e00cb4561b00db9efd4c217e677470a7745690e68",
+      "webpBytes": 658616,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "171f94165b5eb56e90d2ea459e62c9d6c6b4d4b0",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+      "webpSha256": "65feb29eb8c2f7837aa6ceb2fbdf7899fa8ae00af6ba7255585eaaa134536e06",
+      "webpBytes": 499472,
+      "webpDimensions": [1536, 1024],
+      "gitBlobSha": "28c17ce9a2e54064fd31cf3fa963ca7b34bf4b67",
+      "actualSourceAndOutputVisual": "pass"
+    }
+  ],
+  "privateSourceEvidence": "All original source and transport proofs are retained separately, including independent side-by-side visual reviews; this integration records final asset output identities only."
+}

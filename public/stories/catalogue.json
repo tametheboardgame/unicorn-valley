@@ -647,6 +647,71 @@
       ]
     },
     {
+      "id": "mother-holle",
+      "title": "Mother Holle",
+      "description": "A girl helps bread, apples and a wise woman who makes snow.",
+      "catalogueBlurb": "A girl helps bread, apples and a wise woman who makes snow.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "coverPath": "/stories/mother-holle/illustrations/generated/mother-holle-01-lost-spindle.webp",
+      "coverAlt": "Lotte stands on the garden path and discovers a glowing root arch; the well has a closed cover and a rooster on its rim.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/mother-holle/illustrations/historic/crane-rooster-tailpiece.webp",
+          "coverAlt": "A rooster stands on the rim of a well within an ornate circular frame."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/mother-holle/illustrations/generated/mother-holle-01-lost-spindle.webp",
+          "coverAlt": "Lotte stands on the garden path and discovers a glowing root arch; the well has a closed cover and a rooster on its rim."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1882
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/mother-holle/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
       "id": "puss-in-boots",
       "title": "Puss in Boots",
       "description": "An ingenious little cat and a miller's son set out to find a new home. Puss has a clever plan, but honesty may be the greatest treasure of all.",
@@ -1287,6 +1352,70 @@
       ]
     },
     {
+      "id": "the-fish-and-the-ring",
+      "title": "The Fish and the Ring",
+      "description": "A magical prediction, a kind-hearted young woman and a little gold ring teach a proud baron an important lesson.",
+      "catalogueBlurb": "A mysterious gold ring teaches a proud baron about kindness and fate.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/the-fish-and-the-ring/illustrations/generated/08-the-ring-in-the-fish.webp",
+      "coverAlt": "The young woman recognises the Baron’s gold-and-green ring beside the fish dish.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-fish-and-the-ring/illustrations/historic/batten-letter-at-inn.webp",
+          "coverAlt": "Batten’s original ink drawing of the young woman beside an inn table while the robbers replace the Baron’s letter."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-fish-and-the-ring/illustrations/generated/08-the-ring-in-the-fish.webp",
+          "coverAlt": "The young woman recognises the Baron’s gold-and-green ring beside the fish dish."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1890
+      },
+      "chapterCount": 9,
+      "manifestPath": "/stories/the-fish-and-the-ring/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-flying-trunk",
       "title": "The Flying Trunk",
       "description": "A merchant’s son discovers an enchanted trunk, journeys to a Turkish city and learns the cost of showing off.",
@@ -1410,6 +1539,71 @@
         {
           "id": "full-classic",
           "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-golden-bird",
+      "title": "The Golden Bird",
+      "description": "A kind young prince follows a fox and learns when to listen to a friend.",
+      "catalogueBlurb": "A kind young prince follows a fox and learns when to listen to a friend.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "coverPath": "/stories/the-golden-bird/illustrations/generated/the-golden-bird-01-golden-apples.webp",
+      "coverAlt": "Rowan watches a golden songbird and falling feather in the moonlit apple orchard.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-golden-bird/illustrations/historic/crane-fox-plate.webp",
+          "coverAlt": "The prince and princess on the golden horse hear the fox ask what he will receive for his reward."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-golden-bird/illustrations/generated/the-golden-bird-01-golden-apples.webp",
+          "coverAlt": "Rowan watches a golden songbird and falling feather in the moonlit apple orchard."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "courage",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1882
+      },
+      "chapterCount": 11,
+      "manifestPath": "/stories/the-golden-bird/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
         }
       ]
     },
@@ -1669,6 +1863,65 @@
         {
           "id": "default",
           "label": "Standard Edition"
+        }
+      ]
+    },
+    {
+      "id": "the-jungle-book",
+      "title": "The Jungle Book",
+      "description": "Seven extraordinary animal adventures and seven companion poems from Rudyard Kipling’s 1894 collection. Meet Mowgli and the wolves, the white seal Kotick, Rikki the mongoose, Little Toomai and many more. Read the original illustrated retelling or the complete historical text.",
+      "catalogueBlurb": "Seven animal adventures, seven companion poems, and a world of wonder.",
+      "author": "Rudyard Kipling, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+      "coverAlt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+          "coverAlt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "animals",
+        "jungle",
+        "classics",
+        "adventure",
+        "poetry",
+        "friendship"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Animals"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1894
+      },
+      "chapterCount": 14,
+      "manifestPath": "/stories/the-jungle-book/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
         }
       ]
     },
@@ -2231,6 +2484,70 @@
       ]
     },
     {
+      "id": "the-queen-bee",
+      "title": "The Queen Bee",
+      "description": "A gentle young prince learns that small acts of kindness can break a great enchantment.",
+      "catalogueBlurb": "A gentle prince learns that even the smallest creatures can help.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/the-queen-bee/illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+      "coverAlt": "Finn asks his brothers to leave the little ants alone.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-queen-bee/illustrations/historic/crane-three-princesses-tailpiece.webp",
+          "coverAlt": "Three young women in an ornate circular portrait."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-queen-bee/illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+          "coverAlt": "Finn asks his brothers to leave the little ants alone."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1882
+      },
+      "chapterCount": 7,
+      "manifestPath": "/stories/the-queen-bee/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-railway-children",
       "title": "The Railway Children",
       "description": "When Father suddenly disappears, Bobbie, Peter and Phyllis move to a cottage in the countryside. Together they discover the railway, befriend their neighbours and learn that courage can mean asking for help. A warm illustrated retelling of E. Nesbit’s family adventure, with the complete historical text available separately.",
@@ -2484,6 +2801,69 @@
       ]
     },
     {
+      "id": "the-shepherdess-and-the-chimney-sweep",
+      "title": "The Shepherdess and the Chimney Sweep",
+      "description": "Two porcelain figurines venture into a vast starry world, then discover how to choose their own home and future.",
+      "catalogueBlurb": "Two fragile porcelain companions seek freedom beneath the stars.",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+      "coverAlt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-shepherdess-and-the-chimney-sweep/illustrations/historic/tegner-leaf-364.webp",
+          "coverAlt": "The two little ornaments rest together on a chimney under a sky full of stars."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+          "coverAlt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "illustrated",
+        "choices"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1845
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-shepherdess-and-the-chimney-sweep/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-sleeping-beauty",
       "title": "The Sleeping Beauty",
       "description": "An enchanted forest keeps a princess and her castle asleep for a hundred years, until a kind visitor arrives on the morning the spell ends.",
@@ -2664,6 +3044,127 @@
       },
       "chapterCount": 5,
       "manifestPath": "/stories/the-steadfast-tin-soldier/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-story-of-miss-moppet",
+      "title": "The Story of Miss Moppet",
+      "description": "A mischievous mouse teases a curious kitten, and a little trick turns into a very funny escape.",
+      "catalogueBlurb": "A tiny mouse, a curious kitten and a trick that does not go quite to plan.",
+      "author": "Beatrix Potter, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+      "coverAlt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+          "coverAlt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "cats",
+        "mice",
+        "humour",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Classics",
+          "Humour"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1906
+      },
+      "chapterCount": 3,
+      "manifestPath": "/stories/the-story-of-miss-moppet/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-swineherd",
+      "title": "The Swineherd",
+      "description": "A prince in disguise discovers that clever inventions and expensive gifts cannot buy kindness or friendship.",
+      "catalogueBlurb": "A clever prince discovers that magic gifts cannot buy kindness.",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-swineherd/illustrations/generated/the-swineherd-04-bell-pot.webp",
+      "coverAlt": "The swineherd’s enchanted bell-pot catches the princess’s attention near the pigsty.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-swineherd/illustrations/historic/tegner-leaf-208.webp",
+          "coverAlt": "The swineherd sits in his little room beside the bell-pot."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-swineherd/illustrations/generated/the-swineherd-04-bell-pot.webp",
+          "coverAlt": "The swineherd’s enchanted bell-pot catches the princess’s attention near the pigsty."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "illustrated",
+        "choices"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1841
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-swineherd/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {
@@ -3245,6 +3746,70 @@
       },
       "chapterCount": 5,
       "manifestPath": "/stories/the-tale-of-the-flopsy-bunnies/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-tale-of-the-pie-and-the-patty-pan",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "description": "Ribby invites Duchess to tea, but two identical pies, two ovens and one missing little patty-pan cause a very confusing afternoon.",
+      "catalogueBlurb": "Two friends, two pies and a little misunderstanding with a very funny ending.",
+      "author": "Beatrix Potter, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+      "coverAlt": "Ribby writes a friendly invitation beside her cottage window and a pink-rimmed pie dish.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-cover.webp",
+          "coverAlt": "Butter and milk from the farm: Ribby the striped cat walks across a green field with a dish and jug."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+          "coverAlt": "Ribby writes a friendly invitation beside her cottage window and a pink-rimmed pie dish."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "cats",
+        "dogs",
+        "friendship",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Classics",
+          "Animals"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1905
+      },
+      "chapterCount": 6,
+      "manifestPath": "/stories/the-tale-of-the-pie-and-the-patty-pan/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {
@@ -4276,6 +4841,64 @@
         {
           "id": "full-classic",
           "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
+      "id": "why-the-sea-is-salt",
+      "title": "Why the Sea Is Salt",
+      "description": "A kindly brother discovers a magical hand-mill, but not everyone knows how to stop it. A traditional Norwegian folktale with a very salty ending.",
+      "catalogueBlurb": "A little magical mill makes fortunes, a flood of dinner and a very salty sea.",
+      "author": "Traditional Norwegian tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "coverPath": "/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+      "coverAlt": "The magical hand-mill releases sparkling grains of salt on the seabed, with fish and the sunken ship far beyond.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+          "coverAlt": "The magical hand-mill releases sparkling grains of salt on the seabed, with fish and the sunken ship far beyond."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "adventure",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1859
+      },
+      "chapterCount": 8,
+      "manifestPath": "/stories/why-the-sea-is-salt/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
         }
       ]
     }

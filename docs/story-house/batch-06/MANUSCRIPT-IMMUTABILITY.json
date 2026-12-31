@@ -1,0 +1,2080 @@
+{
+  "utc": "2026-12-31T08:00:49.020426+00:00",
+  "base": "b662e9abcc0fcc1da06008b3392d9162f6f03ed4",
+  "readerManuscripts": 296,
+  "allExactImmutableWorkerGitBlobs": true,
+  "files": [
+    {
+      "path": "public/stories/the-story-of-miss-moppet/chapters/01.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "d91e9363d405b38114ded2c4e1482738b947c2ec",
+      "sha256": "ca2d2d47e00c9621edcc35a114e1f3c532c3c05d642d53c25e517bf17d4354bf",
+      "bytes": 489
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/chapters/02.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "6b4eebaba075630925f5ea9bba21d73666b06693",
+      "sha256": "6fbaff23ccd62c66d05b511bdd445f8165c90a737b8a38adec3a6cb3eaec458b",
+      "bytes": 598
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/chapters/03.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "d6d1e5e2c2a3e3cab2bd3213a85718eb09145433",
+      "sha256": "6297ba99f7b8d28902a96c3adb90a6bed925999e18a8ab84d5ac7971fdf247c0",
+      "bytes": 595
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/editions/full-classic/pages/page-01.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "e211afe1265e5a7de30504a32bd77ed20a785484",
+      "sha256": "025f780a1d3554c58f267d6b2848d9a94026cf2faefdfe28a669c89a7b5d1243",
+      "bytes": 343
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/editions/full-classic/pages/page-02.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "9a5b2b3a3d3df08e96db0bc82881e1a81f6abbc0",
+      "sha256": "40acad2aac1219fe663a1ca174b7df0a030b504c7cc70ff64bd6ae6bd0aafb68",
+      "bytes": 241
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/editions/full-classic/pages/page-03.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "c42d822731c0271d19e0963ec68b0cacf8746251",
+      "sha256": "e1515e08233c47503b4c9e8aa60ab1e99431b70e64d20fafffb842abfbf53588",
+      "bytes": 343
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/editions/full-classic/pages/page-04.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "1c0cee3223f157e228e81121bac7bbae7b671c99",
+      "sha256": "51fc8a756462632531da3fb5d18d2d2eab969fd2a126ecd682b18b849c7c2027",
+      "bytes": 332
+    },
+    {
+      "path": "public/stories/the-story-of-miss-moppet/editions/full-classic/pages/page-05.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "dd34e08b1d0245878a42f06af9877027df14d1df",
+      "sha256": "28416ff0e65194be7d55845a6309d80c8c4543f34266bdd5f3e84d1b14f892de",
+      "bytes": 226
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/chapters/01.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "32eae839aa7a5de0f9f3bace7e81918bebd64512",
+      "sha256": "120a6c68b02d27655f99cbbd18bbc1b00441fa885c71857f2ae2670371fe48b9",
+      "bytes": 689
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/chapters/02.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "12a9a699f79bc2f4d3b2248b0d808d6e07ccc690",
+      "sha256": "903e2af0ca9248dab51bfbcaeae37746fb2531a3196eef14509d1d7fd9d2a3b0",
+      "bytes": 752
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/chapters/03.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "ef35d2d5bb184b9eb9e18b8e26ca0cf1b547fd16",
+      "sha256": "ccef341a53f308d256b570f042ee1dc1f43d29df23bd787a0ea00360243027b8",
+      "bytes": 960
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/chapters/04.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "4c9dd148da055f1d2912a2770def7807ad1782e2",
+      "sha256": "fe3f71d233435c29d43e0816fc38a55febf65afc33813b6c9732a33deda20a1b",
+      "bytes": 608
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/chapters/05.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "fbf6772360544f36223f2541b37733e2578e27b0",
+      "sha256": "01395f4e1cf057e3449f104149896c4c2e8fab8606b6fa4b677db43cab40146f",
+      "bytes": 746
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/chapters/06.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "00a0fd0dc0337c3443bab598caef6386e8be4bfa",
+      "sha256": "b9a6dc701ee302f4203614adf559f4caad54aea2834c6e0cc52fdc76d7ca5df3",
+      "bytes": 788
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-01.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "cc8595375daf918cd730985770a1b36dd3e6297e",
+      "sha256": "a0d016fcfe7e30a46a2b50c68f1e44e6d888bd983f23045df4fa8505f1068313",
+      "bytes": 2104
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-02.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "9c5d4c3e037f23b445410625ccd8443aeb3ac6ff",
+      "sha256": "889c1ed561ef98ca1d557bfd0cbfebaf576ccdc3479bffe95bbeaefbf769cc8b",
+      "bytes": 1912
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-03.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "9c10ea8df99e58d4a4ec17a97c48a55f6ec71f8a",
+      "sha256": "adb1f8b3b4455478f7f26ce147dd715912b10ba7f0e237eead4734946d65cfbc",
+      "bytes": 1599
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-04.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "bf4f491e8e2fee5b8dced6528855de35068bd9f6",
+      "sha256": "2707dc7d18dc604b26527fecb9d0fb75149f63b32f7d6aa58999fe39b60afc7f",
+      "bytes": 2221
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-05.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "a25ab423bb943abdb7d2fd99b5ad0a9964d89eed",
+      "sha256": "9021b86874b0cb6ad1aed6a1b5e91d66181533532a949e711dd9e3c354bd3276",
+      "bytes": 1674
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-06.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "0504ec9bddf45bcfa3e81b5f63750ecb5fc0e78a",
+      "sha256": "5ab8f5ebd3faac9d692b571b50d3c36ee0e97a4f87e0cebed8b5fa668a94ab6f",
+      "bytes": 1415
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-07.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "fd410b158921a8fdcb070a6978dfd9f4ed8a3e04",
+      "sha256": "fda706341d2e8d2a6d60e32e91fbf55c5f414925e9af85ac1c5cde2a7b7d1d0b",
+      "bytes": 2489
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-08.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "ad36ae44a43acb4102ca3ddb994c4fd7ff45f25c",
+      "sha256": "814c5db2c931f54a604fda7631884a682844e83f7f6db1216294668137b81e44",
+      "bytes": 2132
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-09.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "f53f4ce8b16e4980b5892734ef09ab675a0ff528",
+      "sha256": "2e2f788b6164fbb46f96e639a26896e3514982444a22e12c6613c76a02b7dc6f",
+      "bytes": 2328
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-10.md",
+      "workerHead": "624482e9188681e8100801a0d9277076092ac446",
+      "gitBlobSha": "7c89c41d2e54897efe0db50fdcfe6853e8220dc5",
+      "sha256": "17341956d580236320f6b5658c9d6b1a6782a96f6373303ea75126a6a7dee219",
+      "bytes": 596
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/01.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "3b5576ade6eb96b2a2750a77a42a3b0ff407fa00",
+      "sha256": "a68a2332e90c9175b0c2b1a4516576d5491557111135d8dda9f439d689f6688c",
+      "bytes": 682
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/02.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "f3fdb8f9786d7042d74a52878e5cbcef702769bf",
+      "sha256": "b7bbe9dcbb103324dcad5c47b8e01a5c53ba107ad004f325ea9ec01cf2c0d9c1",
+      "bytes": 715
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/03.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "3878b2cde8bb54d4a87502fea11a799aea162efd",
+      "sha256": "ed2d5674ba7b8e9059e809b252254406f6bf3806571c206de9f2724fc33ad151",
+      "bytes": 739
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/04.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "724d1aa2fb0ea653214b5033f966138a67bac6a3",
+      "sha256": "05c80aba891ae16e16218f3086b380b97dee2a4579c18ba339112e0f44feb810",
+      "bytes": 740
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/05.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "11340a48a4e0b1310c3768183db7db6b0a04d15b",
+      "sha256": "8979f1ea3161de44192d59ab7bdc9bdc478274f6f41719a485c7f42a722cc489",
+      "bytes": 805
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/06.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "19ae0e343c8fc56c0273f3bc8ff581e781444cf2",
+      "sha256": "e88b167f917fe84195ffb000ffb8388557940aa77626eb82f332de06ce5cc737",
+      "bytes": 818
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/07.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "7e965264ef4d4edd9f48546df1a3bfbda81fa28e",
+      "sha256": "a26c269c003f3776962c916cbb81dc5a78bbb4c170b354da9d4be16281981862",
+      "bytes": 739
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/08.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "7390662afdd350e916cff0c023cea2bc9d1906a5",
+      "sha256": "a77e4a4be31f0fdec506db50e399dd5b2aef67cedbd26fb27db4020d784cf203",
+      "bytes": 796
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/09.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "6a082d0559bbea675cf1e2cb5f55098aeb4aaa70",
+      "sha256": "e7797919427eca165ce0ddd6e677511d46b27a41fb799db679e5524b25df496e",
+      "bytes": 759
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/10.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "d691ac1d4f1b49ae2b1ae3a00f8479abea829376",
+      "sha256": "1ef6eaadb70e408b2253a946cb4dcdeaf8724446f8f7e2202331e3da21a8b2ce",
+      "bytes": 746
+    },
+    {
+      "path": "public/stories/the-golden-bird/chapters/11.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "ea167f6b3b948da8db3408bd907b0fc35e7b443a",
+      "sha256": "a4736e236f45d9b92a193c4a9481df11ca188d6c752ac349ef27d244d5165f40",
+      "bytes": 750
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-01.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "7c405e106870376a8d340b73aaffb6de5f599fa4",
+      "sha256": "61174592b4e0b6b901986aa3b6333845976c2563b91f66e357eeea5f3bcfd8c1",
+      "bytes": 1629
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-02.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "d06322b94d5ed0fce5c45c95c779a15bbbed0088",
+      "sha256": "95479f90acefdbeff9ec0b9b98e628cc27a154e65fd7fa7391758bcfaa31c4f4",
+      "bytes": 1407
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-03.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "1e9336a1c323d5cb817ff03406fd81551e93c878",
+      "sha256": "d037d0d5858d329cb818632a91bcad8ce776d854c32f29a5ca8a5f9dd6e19e80",
+      "bytes": 1234
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-04.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "d3d8f0b4e2f56480983dae28263d52df84e81bb9",
+      "sha256": "0c53645ef0461c44fdf14ff2507ac5cca4417c40ae4d8ad277b470c7b190d354",
+      "bytes": 1005
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-05.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "d439b0995953f5287b67bc5680354b37b31584d2",
+      "sha256": "36c113a76d8bf1bbebb0b158cf99a16899c2ecbbb82371c5e4f4e7d7ddd96d6d",
+      "bytes": 1272
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-06.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "ade5a6af5dfa401607f5bffdbe7cb5102e7fd9b9",
+      "sha256": "9582d5d4761b8d282be9162e01cd34ded48df1af267f5a72ad6870ae48316031",
+      "bytes": 1513
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-07.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "361b83010ed06a52b2c123720771ca255a038c33",
+      "sha256": "3263921daa38370044cbaa638505a465006620f4a9044598d8f4e9877c9b3ae0",
+      "bytes": 655
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-08.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "a13aac4037e75a3fd25107a421020985e3a5d038",
+      "sha256": "318f3ac5b8427b3bd3cb8aee87f14f7651b99ab7dce04c4be244cfbdb215cf2b",
+      "bytes": 1456
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-09.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "1af82e201dc9a8e17024f7527219234dff4a744e",
+      "sha256": "6c35deb92a3e352db2f76053d0dc8def2b05ee8b252f1f50e4adf02515e5eccf",
+      "bytes": 1521
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-10.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "1319f489464583ead3d54866f0991c83f63db5d3",
+      "sha256": "fe965c3e1bc5a400c1ec116b93354932e52fd19936ee748815795d967dc4b709",
+      "bytes": 1426
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-11.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "36dccadca39ea241ff7170b11722b3614e18e2af",
+      "sha256": "fb74d3929342ff4c20a06fd42a36a7ef31cd96367d4604176513ad6ae064f490",
+      "bytes": 1618
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-12.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "96665847bd8dd8edc6693171040920e251ca03f2",
+      "sha256": "7aa892928c62aaff283e32f73cc2ea3d74dfc0e963f8883ccc8f9b5be94c3713",
+      "bytes": 1284
+    },
+    {
+      "path": "public/stories/the-golden-bird/editions/full-classic/pages/page-13.md",
+      "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
+      "gitBlobSha": "0083af1a75cdd102df1e4c024e7c1dac3e756751",
+      "sha256": "10a676bafc66b806c5d05f7067010efc1ba34538d74a56f7b9984b978e3af85f",
+      "bytes": 1269
+    },
+    {
+      "path": "public/stories/mother-holle/chapters/01.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "1289deeae0bed210cf54618fbaa0205b9b43d32f",
+      "sha256": "91e4d1e62087c61268e3c810796e0d65df2459bdd50dd385f10eef07139362f7",
+      "bytes": 672
+    },
+    {
+      "path": "public/stories/mother-holle/chapters/02.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "01e9faeac47ee95cfc0a26df1181c08900186590",
+      "sha256": "413bb5c1b5b92c33f5eaa589319880d3a3d0a85cff2c18c243ccc98a710ed3e9",
+      "bytes": 645
+    },
+    {
+      "path": "public/stories/mother-holle/chapters/03.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "5d52a83534a383eaec59a2337bce253ef22e272d",
+      "sha256": "de2cbe93b7c773fb6cd32058116e57833d85a33f6da52fe901d3438e32974988",
+      "bytes": 640
+    },
+    {
+      "path": "public/stories/mother-holle/chapters/04.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "4bb8bdd2d25f92c6b79eef377e36cf60d4f089bb",
+      "sha256": "acb311e6af1b2dadff35668de95db0c3f9104d320e0760879b368486c2cb274e",
+      "bytes": 623
+    },
+    {
+      "path": "public/stories/mother-holle/chapters/05.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "00ed844be62fd8b422f4a0aa56d69e66211780b1",
+      "sha256": "612129ebb021bb2826e280dd1608a339336887d7a2ca0fed65d68f0139aa633e",
+      "bytes": 614
+    },
+    {
+      "path": "public/stories/mother-holle/chapters/06.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "58eab9151ce5adec0a3d5045428ae12b34013c86",
+      "sha256": "cb88a23a5e13936b61f92207a7dfaf5f4a99e76a6ef54043f73ba56f0dfb00a5",
+      "bytes": 682
+    },
+    {
+      "path": "public/stories/mother-holle/chapters/07.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "e077241a65f34665e62b70a65d14641294084599",
+      "sha256": "11e2063d2275f9ab0b2eca8325edbbdb842994ea9c76bdb5cd32d40146e2d50a",
+      "bytes": 730
+    },
+    {
+      "path": "public/stories/mother-holle/editions/full-classic/pages/page-01.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "6ded718d10a5ce12221b08f851c5f956e493048f",
+      "sha256": "cf279f8cb234fa509e03bee5b7b18ff4e7b97c1552da4d89af54e163ff7c012f",
+      "bytes": 1297
+    },
+    {
+      "path": "public/stories/mother-holle/editions/full-classic/pages/page-02.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "e9ef0575cc9864513891ee5e3b7a685783534597",
+      "sha256": "a339b60c04ddc2119986cc04a46977640a496b99037df0d6d81252664105a43a",
+      "bytes": 1010
+    },
+    {
+      "path": "public/stories/mother-holle/editions/full-classic/pages/page-03.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "c1685520d70f473ebdb373fa33efceacb808ceb7",
+      "sha256": "85cc1c3de1be3c0dce435862a5afccb62d0260c0e648d1fab54e5ae6c5516878",
+      "bytes": 1204
+    },
+    {
+      "path": "public/stories/mother-holle/editions/full-classic/pages/page-04.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "71f4d01bb4f043f39b9ee7b0819672d61892d2aa",
+      "sha256": "2d3df80d149809857e75748e1b29405d12831172e46a821f6b86f85752cad643",
+      "bytes": 1561
+    },
+    {
+      "path": "public/stories/mother-holle/editions/full-classic/pages/page-05.md",
+      "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
+      "gitBlobSha": "956c38e9172720aa7e40df5eb48ff36a48cf7440",
+      "sha256": "770d7267bcb7b1e4b02b68580b6a2d8214d432b5cb14b456779b4337858bfa91",
+      "bytes": 1453
+    },
+    {
+      "path": "public/stories/the-queen-bee/chapters/01.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "c2a7693134208605261370deb081a35734f557bd",
+      "sha256": "38c1cc5dcf80544028799545a2fcb5048265b5146eb59e6ced49a8b32712a491",
+      "bytes": 726
+    },
+    {
+      "path": "public/stories/the-queen-bee/chapters/02.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "fdeadcd38172c49c09343d55ae62c73817d4e49e",
+      "sha256": "c71d1ec0b1c6a239ba81b16986c9a7f4d2d7da04cccc4b0c3912c78f36485e5d",
+      "bytes": 758
+    },
+    {
+      "path": "public/stories/the-queen-bee/chapters/03.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "acd0204c20ef039460bdd14587d37ed144271b1f",
+      "sha256": "e5c86d357d6ab12376919e29ab0ba9a457403bead8e39156703e4b1c6f4528d4",
+      "bytes": 691
+    },
+    {
+      "path": "public/stories/the-queen-bee/chapters/04.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "6dc1f3c1aa46a17b0558fd95da891786f09a9797",
+      "sha256": "d5d739d3e270f0c80a4517ce35b27ac288ce00e535d7f114754c3906bcff0797",
+      "bytes": 596
+    },
+    {
+      "path": "public/stories/the-queen-bee/chapters/05.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "5efb24e101e56ee6c95840e7a8410f6001f8ba06",
+      "sha256": "b862516f3e8e80ba392b58856b98989d70f784673f454927595c57c48357dafc",
+      "bytes": 613
+    },
+    {
+      "path": "public/stories/the-queen-bee/chapters/06.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "52bbcfe0f5e97dd47d7e2ee3b4f57d14cd1d7aa9",
+      "sha256": "c3afa5136bf9e36823e111c5771d74c5b68d5c24a26c6e74d1b6fdf77a228b19",
+      "bytes": 653
+    },
+    {
+      "path": "public/stories/the-queen-bee/chapters/07.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "69ce9f5d6eee6aae4927f7eabf4e89f629639927",
+      "sha256": "f5807b7c0149a47245bb77b3bac347bd02b55b38e282e3a3f0fbc8d56c9e97d2",
+      "bytes": 734
+    },
+    {
+      "path": "public/stories/the-queen-bee/editions/full-classic/pages/page-01.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "42000e140797d02c26d8a935da6e0b0239733320",
+      "sha256": "8330389a40210fc12e5373ae1e479dca76a9de7e69a8eacc031ddb4f8e11afa5",
+      "bytes": 1483
+    },
+    {
+      "path": "public/stories/the-queen-bee/editions/full-classic/pages/page-02.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "e54d5664e3a4256f1035b8f1f9eef9d15a9cc2e3",
+      "sha256": "f41fa517aa795dbc942ea3720a01379dfcdebed674b392177f72f42ef623cab2",
+      "bytes": 1540
+    },
+    {
+      "path": "public/stories/the-queen-bee/editions/full-classic/pages/page-03.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "c60ce8561f8627d160c431d32a6bb06982e09ef4",
+      "sha256": "f0b96bade8f1f37444dcfff97c78e1d43578c67c641ea4b32204c2651b37ce1e",
+      "bytes": 1487
+    },
+    {
+      "path": "public/stories/the-queen-bee/editions/full-classic/pages/page-04.md",
+      "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "gitBlobSha": "855c3cb551eabd3fc49889c2893942c7ddeb4e71",
+      "sha256": "b0739bd766d86daf96f5696d2eaf429cf40116636e4a4c851c490fb787a9b11d",
+      "bytes": 182
+    },
+    {
+      "path": "public/stories/the-swineherd/chapters/01.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "7a76419abb4b8b924dfc7e0389ddab9c23cb3d51",
+      "sha256": "77f99b18fd518be7600c08e3ca9d88b0e5618f56d61af6f2f20b7c9beafd4b1f",
+      "bytes": 802
+    },
+    {
+      "path": "public/stories/the-swineherd/chapters/02.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "9feafa6474d8d5b45a61790a7ce7ed04860e42e2",
+      "sha256": "c9a282891399aacfb703a73178f1a763f40f3d55a281bec845e92d8175a5dc08",
+      "bytes": 702
+    },
+    {
+      "path": "public/stories/the-swineherd/chapters/03.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "e1703cbce457c8f8a7f5a5dd405a8ae2c73ccfc9",
+      "sha256": "edad5f0c17834fba595552ef6668c24a102d380906f21b281a85d839254eea00",
+      "bytes": 621
+    },
+    {
+      "path": "public/stories/the-swineherd/chapters/04.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "90a4086bb26062c8cf972e91568d2fc902bd2e12",
+      "sha256": "8f6f668d050e7f5fe339b12b67c0da212dab58fa8327e3a2d4c6be829b8528a8",
+      "bytes": 588
+    },
+    {
+      "path": "public/stories/the-swineherd/chapters/05.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "5abcaba578eb8af93d5bdd6d12d10eafc4c2ba02",
+      "sha256": "14c8142c9db13673bd95573e7fe01c4ced4ffeaf7fc7264fc07d23b78e7dd831",
+      "bytes": 652
+    },
+    {
+      "path": "public/stories/the-swineherd/editions/full-classic/pages/page-01.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "717083ee1db6207da5530acb4b0a6bf8c3a8bc18",
+      "sha256": "9ae8d27da1ca9cb5e062e6084a22b25bae82fa84e9504c10b14337cdc3f8c00e",
+      "bytes": 1990
+    },
+    {
+      "path": "public/stories/the-swineherd/editions/full-classic/pages/page-02.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "7016fc3df166e5826c23fb50d0c40600815dd499",
+      "sha256": "563ecd82d1feba4a1cf02014e4aed4e87bed0f9bf4ed26ad228133ba6a1e8298",
+      "bytes": 1930
+    },
+    {
+      "path": "public/stories/the-swineherd/editions/full-classic/pages/page-03.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "0a4ef95bfb8106cb0fed86f54df016b01fcb399f",
+      "sha256": "3e2dcd7f8c99a1df28c906780e75be16ba47be6b6c964cd2736f7980446ddb05",
+      "bytes": 2148
+    },
+    {
+      "path": "public/stories/the-swineherd/editions/full-classic/pages/page-04.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "e87aacb8362fe761aaee174f697784eceae6c317",
+      "sha256": "a6dffbdcc521e21ba4c3c3d1ca9e37a9cc8fa31f9b36f56e0ad8d804b219c335",
+      "bytes": 2020
+    },
+    {
+      "path": "public/stories/the-swineherd/editions/full-classic/pages/page-05.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "e3acfc58e416dcf7800e4c31239be70d453c6790",
+      "sha256": "1b616396baebb41373c95baf6e269f234196c5afe6f1b291a1d41525435b26eb",
+      "bytes": 1859
+    },
+    {
+      "path": "public/stories/the-swineherd/editions/full-classic/pages/page-06.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "21d16cbedeaaed3b431d21b569ec09a68e2ef145",
+      "sha256": "8e7c701f2bf3bcbf16cba88da18def7bbb5018a9396076a186989226f977f806",
+      "bytes": 743
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/chapters/01.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "38aef2354452de26651c559d2fae6822153e6d73",
+      "sha256": "7552b61668a3127a05b0e53ad328f4994d13a292babc265631a102102e1a55cd",
+      "bytes": 637
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/chapters/02.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "3b33f6f3c33480c403e9da20d42fa79b82cab73e",
+      "sha256": "6351c6a88f2f902579d289db07a1084b3439b77e867cf655225e3396c20d4c92",
+      "bytes": 660
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/chapters/03.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "bdc840a8c3f08552ea6cbfd0f2fed7f46e776181",
+      "sha256": "a9a20b7a63afa753d057f2eadebd7a019d47d834c0dddd2f13205622419e9764",
+      "bytes": 691
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/chapters/04.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "5216f095291a8de5626411d6c381979017fa9ec4",
+      "sha256": "62dae2a1e0535b6d1a2af7a4255f2a882cbace4ee5482b8d5fa12315ac842492",
+      "bytes": 596
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/chapters/05.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "e5125f59212e27c2eac7e92708921ae46b41ad47",
+      "sha256": "e4138f1a8adf1827a9490e9e3a0cd6c23685931bdbfcc7c0e69a7a9b855adb0a",
+      "bytes": 939
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-01.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "65fd4875a8ebca6c6b19e9dbcbb54ffa94563b82",
+      "sha256": "803e4d7acbe391aaf801e949e899d0f25b561de7999cc804b11394263dbdde4a",
+      "bytes": 1492
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-02.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "0b2df5105db5b8e18c4a5cfa78988734755d0513",
+      "sha256": "f4fa350b52fa5724bb1f793903be9a45eb1c9c9e96fbee08f08e8bf537c67437",
+      "bytes": 1976
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-03.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "a49202ab3ef10facf1f4ff4ac99802699181e9aa",
+      "sha256": "bc8e2ba37dd6c57adbdf1f0d2927b5a740461d98f0dd637014517595b4225b55",
+      "bytes": 1886
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-04.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "07f561016993c8265236460d96034eb9a9954852",
+      "sha256": "47d729e282137e0ebf3a8e5c1bc234ab832b2c776dfd55a7fcb26bbcda34ef9c",
+      "bytes": 1703
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-05.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "a3d37eb9be9f96e4d00f76ca892f895f65ed44c3",
+      "sha256": "a00f0be6b50c5a37f1b9fd9b31003ef33d636c793370d5e1d25ea709eb321d53",
+      "bytes": 1483
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-06.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "1113f4f5f80975ee9e5e02646c115dd5cca9e332",
+      "sha256": "4aaa545ad5a260215c1d920e4884b413e8c392fcf0f6be769c486a9057e77cfe",
+      "bytes": 1812
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-07.md",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "gitBlobSha": "264478a14ae2ba0f565c2872921e2166673c16db",
+      "sha256": "d58ad94b8bc2eaef56e158a8c6fca2169d736e1a6f0296fe72e485a5a1230340",
+      "bytes": 714
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/chapters/01.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "52bd2934eb346ece8a1dcc5c7a7954aeb47e7f20",
+      "sha256": "af1b3610de8bf1af3a3007d1e15be984c11e8e0dd7279a1c4c0d0f3e47d29b83",
+      "bytes": 655
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/chapters/02.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "f924549496109a491fa69c2bb4a42ae56cbb1a46",
+      "sha256": "137602cc6febbda49ce73ff976f4ce5a775b35d4dce48d344c33b83a045a68ab",
+      "bytes": 700
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/chapters/03.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "c8b496a832aeb82fc1b60c6759db1a7dc5c2deb3",
+      "sha256": "1c2f90fa299120a2d23638efac38d9a4d91e5611b7100a3c83287ca7053ee4a2",
+      "bytes": 707
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/chapters/04.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "970a3f756cf9e3776f261e492a3dc735c8fd7520",
+      "sha256": "7e54a8f280e676229cb4c05d89f82f915383210709c180e1d314002d9996817e",
+      "bytes": 684
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/chapters/05.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "ca3ed833f2c2585bbea2206c1005659e99f122ed",
+      "sha256": "1da747303c4697d5aaee641b2dbb005db0b543c8fe2cb7debc33673c5890ce7a",
+      "bytes": 667
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/chapters/06.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "954a8ca1fa75a80b41cfa4af988726019afc9361",
+      "sha256": "2580fe31e1fbed9debb523ee3404ef522d32dd88f132f0ce1aeab39a54f6a737",
+      "bytes": 620
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/chapters/07.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "b65320c949ffd8b97d76d76ac19e50e941ada74b",
+      "sha256": "834869f3b2e7d37b36375568445329ae1f09f4ce39a3c050f1269df35eb92d1a",
+      "bytes": 681
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/chapters/08.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "6dbb653d12afd9b17b33e99c4641f50ba4ea6434",
+      "sha256": "bba62af453049ace296ddd0e0203c5769ca58d985f72b310194fb991867e97c7",
+      "bytes": 627
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/chapters/09.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "33c951c049c2cac360795ccc69d974e33fa3d8c1",
+      "sha256": "d4eda09012bf926ce10e13b27ff0c9f385b1632fde24b3b53bceb2bb9413d998",
+      "bytes": 691
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/editions/full-classic/pages/page-01.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "ac7fc203ddeb0c9daa98d52f159be947f4267d0c",
+      "sha256": "e9faba3b91885b6599becd5caff16f6ad557e9bc3f6ffcf59440f1466245e6c6",
+      "bytes": 1421
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/editions/full-classic/pages/page-02.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "7e93b6cb2b37389b2cbed90d67cf02b8fe839b56",
+      "sha256": "54084eedd8c47025b73768cde599d6b52d046c7e22c6ee98d3ebb56473f7cb48",
+      "bytes": 1568
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/editions/full-classic/pages/page-03.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "a6d57e6d27ed5ec9ba88a7b0ac668242386afcb2",
+      "sha256": "feb7b255d06023a9b64f51ff5fc02234adf48d7ebe6f33ec42f5914e1fbf3199",
+      "bytes": 1572
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/editions/full-classic/pages/page-04.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "7183d8614d7530349422c83e353018a32f2cd5e5",
+      "sha256": "309d82145ac67490ac046182a960d13e4a39af5f941db6d7a0bbbf6d8d498eda",
+      "bytes": 1332
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/editions/full-classic/pages/page-05.md",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "gitBlobSha": "56514fb0a33233aa450f5517d4f290e038649ab0",
+      "sha256": "44e9df20acbf1cc121ad4a2e9b460f4786676960cf2309c38d6588fc2ae6d23b",
+      "bytes": 575
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/chapters/01.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "f408663a060667f9a421145914269d9b3059314e",
+      "sha256": "a0f356e097856d214d0cc03314973222b272d5936bc86581a89fef7693ea251f",
+      "bytes": 618
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/chapters/02.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "da32f7262167da31c5249874e5f1f4f746ea4855",
+      "sha256": "6bbd14825d3319d3a04ed6c72dfffc8a5a685c23479a29212ae5847d74ef936b",
+      "bytes": 653
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/chapters/03.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "81b99d6f35ea85ef187c95a25d1b84603e28e060",
+      "sha256": "e0ef2cbcdd9ab6b96bee307d27ef9408b44fdb21d351d44d7d1b8e5ea13f3bf0",
+      "bytes": 667
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/chapters/04.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "02aff1bc986ffe575dc1d2eacdd7213d8008d7ae",
+      "sha256": "ffa2b0df8a62118a17d930c03a1ad9acf5372ce6bb97776313aa95232f59cea9",
+      "bytes": 686
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/chapters/05.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "481678e7cf7a3a0ca2763efc062b5c9d1fe2583d",
+      "sha256": "962b2ce0f3c8baf65d7447968bd5ef150e334765ebdb44e371a866b01191a557",
+      "bytes": 638
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/chapters/06.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "25aee5e47df54fa194463ed1769c8be902bf834f",
+      "sha256": "67437e7f6c66a2ece7d86033a872cac9d973c8657672752a7b96f346dc7e8671",
+      "bytes": 742
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/chapters/07.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "db55eddc6de00b8bc5b0d65b8d5a826f186cae25",
+      "sha256": "16bc28173e0db93afb588b1b84a9ca0ee7ff92791cc4014e31136ab8ba0e5350",
+      "bytes": 730
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/chapters/08.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "4e7dd957d8494f4ac7367fddf7c995cd0d4a4e96",
+      "sha256": "e0e62cf4f2aa5829cf65a57bac4b5a91c4007dcc861d2e807a0f1fe1c77c04db",
+      "bytes": 682
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/editions/full-classic/pages/page-01.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "1e4e25e13c9ea6ad9db8c638d1f3b3b701b29327",
+      "sha256": "cc72e5eda4c31780d7f02d8feb29ff1af1baed0fc032d31da0c6521f239f58d1",
+      "bytes": 1229
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/editions/full-classic/pages/page-02.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "c1220838928e0339e3e2e84660047e335a80a91a",
+      "sha256": "c49450b2ed23b33569504a5ac83aea0cbb4277f7b297de97bad6b5428cbbf738",
+      "bytes": 1799
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/editions/full-classic/pages/page-03.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "a80de6e3e98e368c7804cdca90350515a6f41f9d",
+      "sha256": "bc433ef460eb149a9a676a6356aa57c1b40d69c6b1eff5b0f350e21936edb533",
+      "bytes": 1362
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/editions/full-classic/pages/page-04.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "2b151dbd2ee59ab4022c26a9e4f7e1737cc11814",
+      "sha256": "39a4ef47323d419ebf943f27f8d2b7c5217718373ce99b59355a14d03687e8f1",
+      "bytes": 1244
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/editions/full-classic/pages/page-05.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "9d47eacb1765ff008f81c5516150dfb4fd6e6be5",
+      "sha256": "055e5014e78fce223f275d738a69f54ace78ffd0d8e0112f91ec5d6b9f09ac49",
+      "bytes": 2007
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/editions/full-classic/pages/page-06.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "2f1402a9e7f802367295a739c899f774f551ed63",
+      "sha256": "dd5c4729b51939fbeb0030d731e7f8abaaa150e5fcd53fa1192b0a4648702067",
+      "bytes": 1993
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/editions/full-classic/pages/page-07.md",
+      "workerHead": "e03ca1975a069e2734222a843692756b27114198",
+      "gitBlobSha": "345c5a9787436b412b43072129b0e4e069951b49",
+      "sha256": "5380a0c22ef2a3387586a5312611ef00c6342890652edea2f4dc73e35a245930",
+      "bytes": 557
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c38b4e7792339133ca9f8f444e9a958a89afd0e9",
+      "sha256": "f85c713427b2f9d83ceba21846b965388fb1b2a59c4e7bfe8d3a28bb209230c9",
+      "bytes": 3121
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/02.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "50577cff4ad70726fdb2b47f69096da1084a5265",
+      "sha256": "24ba256637a8ae853b801abc5bfca50062c09968083992be493fe8a68c22b586",
+      "bytes": 307
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/03.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "2740cb49ebf48aa13407df77d568968a91dff5e3",
+      "sha256": "424840b0ccff05d96868d2d73f4594d1a9acedae0cce82f9a4890854c11e95ba",
+      "bytes": 2867
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/04.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c66c1513c07f8875f95e525d7a01cc8b1c7d10a6",
+      "sha256": "67c6463c0c31284c90ef01b82dce2a4e17f64934dbcf94be95f83aca95cdd832",
+      "bytes": 321
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/05.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "acf1e1eb0f7244b3561d32d228b77ded889a5015",
+      "sha256": "43475fb8958051c88ae58b05e75fde19df73c9cc5a3cbd96e110536e7736333d",
+      "bytes": 2536
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/06.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "61002237eec07a6eaa8061231a060e38479ca4e4",
+      "sha256": "f2c7f2c635f1894bd627575c4cb7c3f9ab3f95c95db7066c100d01829a12372d",
+      "bytes": 335
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/07.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "cff3ddc8ea77d057a308f062b1a2cd1a9544bc01",
+      "sha256": "f8c082f388911362081a1e4180106aa19f9dded4a9c472dd74ce2ba115e3121b",
+      "bytes": 2730
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/08.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c316216760bed9b9b0569e4b828282a80030274b",
+      "sha256": "f6d98b038f0a6e3ab8c1de59ef2ec22032469bc6ef2bb451654d1a018099920c",
+      "bytes": 323
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/09.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d5545731ce4fcfa6290a64b07f93d13ba80eca0c",
+      "sha256": "0a477796afc26df96b82e8b0fc30f49b653fdc2ef023ef9f6667134a9e535828",
+      "bytes": 2325
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/10.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "6a398baf79da2ca3ee2e3ca7f68f78584264867f",
+      "sha256": "29d099d3fb316dda3b0d3e2daa80c454d508e3fc6f1d31b548b2e1efd09c7628",
+      "bytes": 314
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/11.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "f1de682b70532b993f256ed9b99d5e945a6644e2",
+      "sha256": "73cff38d3ab3a698c2917b6ec117d46b8e93dfab9298ff5272a4992024f80ad5",
+      "bytes": 2053
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/12.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "2c764f459d82b31127d4bc2a1b0b82325147203a",
+      "sha256": "6e2e3c640cb94c124a537a698d452cf48f07c0c47a904d2cbd54579313d26678",
+      "bytes": 325
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/13.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "e87ea3bc25b22f5b6693053c4ae8471fd24865d3",
+      "sha256": "44e3699ac53f270da44cc8cd1d1e16eaa52f9786e7475deaf5fc6e968f2a45fc",
+      "bytes": 2026
+    },
+    {
+      "path": "public/stories/the-jungle-book/chapters/14.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "3e54cedce8c247222c1a755026d134ccda2ad2a6",
+      "sha256": "c4274aa3333c28436fecca62459c27e3b762ca82838f89f421b51da31881f139",
+      "bytes": 308
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-00-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "9ae04c9203887577ac0142d2ce3d7454b4f45568",
+      "sha256": "0ebb223b9fd5feb33989078ae2a7c287f1eb903fc51443b3b276a67389d4d307",
+      "bytes": 2064
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "4253d27c5266583a944d7cfc819d20d7d45d52e4",
+      "sha256": "41234212ffab2b863fe1d9a2d781609b210960271d86566f3c0aba3de380fb89",
+      "bytes": 2178
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-02.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "9225d63e90c467bfc82cf10f84323657ba0df57c",
+      "sha256": "eee04f4bdf894fc394db9b68fd1105b1e1ced85650fd3e0669f61005e3a7c504",
+      "bytes": 2324
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-03.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "e38900f035fd0c996f89952d6f4cd2a3ca66fcdf",
+      "sha256": "85ecb41e2efb909c96528a43d9e9f2d0b6d7a3da44a75f492bb8fd92a082b8b9",
+      "bytes": 1967
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-04.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d1034ab7a71600159faf1f227ffa4df23db54636",
+      "sha256": "82ca0172f7b5bc42ce682ffaa3d34e5272b3632f6da80ab478dcec2f66829c2c",
+      "bytes": 2216
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-05.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "6247f13ede1873843dec8a94ff0a6b8bc3f07daf",
+      "sha256": "ccda99103f1fa6955f658a2b4f42f5042d62ef5dc7cb525b02e52e428f4dbfa5",
+      "bytes": 2028
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-06.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "82adbd21f7a6aa9a7fe9911ae58d0b12120b1114",
+      "sha256": "396e873f49d14f1175142e2b0f0a63553b3757f80fe12a7e1ca59cd9b0379f8d",
+      "bytes": 1697
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-07.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "9cca5b52d933f292bc0b5c1b5634ce9a09561198",
+      "sha256": "21da1d5ec5af6f25b4cb162f5821f3f857b9bc5f7f35116a867756343d676c31",
+      "bytes": 2031
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-08.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "cbd8532ce51e27fb8b45e5e020097dfade85137c",
+      "sha256": "af91b73165431e2fe36ea7f76a993b1b69a8cbe117042c290dd590ce618eb967",
+      "bytes": 1898
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-09.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "5ff9090f4d07e0820a0e87ff48236dc3825af4b5",
+      "sha256": "e5c3b90d69bd275147f74fada44dfa1430b5e611d0cc4a36a4ef4a88d62d96bb",
+      "bytes": 2080
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-10.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d4a2c9e63c4f3f168b000f550587559245a7e29d",
+      "sha256": "27c324e4601fb17943cb909e1768a78e55147b60ea90af345b2abcd169ba1ccf",
+      "bytes": 2012
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-11.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "8094d58e7ebda4094958bfffe08bd9dde35545cf",
+      "sha256": "3b9892fbc882fefb58af7934c9ac7616968df0a4935335538f5699ff09ada934",
+      "bytes": 1753
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-12.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "90229f0ef7647b02972672a124f9ef71c92f054f",
+      "sha256": "a8028f93fe0fd6e2b538a9a1644c2217788912e911bf20b4e243a12f00819a51",
+      "bytes": 1973
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-13.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0d8280c0b9324b3c3d32edc9ea69205d913c88d6",
+      "sha256": "15899bda9198f165171df6e4f8561cbe11e972c36a9db315cf9c9b657dd6026f",
+      "bytes": 2056
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-14.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0af699522725c8eb4cd55a907f712e824811b4de",
+      "sha256": "60982bfce8e71d11a09362f9f92cd9484fb30d26f1fbac3109f143915aedcef7",
+      "bytes": 2162
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-15.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "bec34e13d6616bf08849109b836b0cf9fc3f0c34",
+      "sha256": "2a927e1e57bc394e71b60d39f3d49ac668551c5ee864b7c46b2cf25bf4c03045",
+      "bytes": 2080
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-16.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "37f45a5e2a8e2f22bf9032474b04dd9afd785b53",
+      "sha256": "4811940244c3be4294e991f6d5afb3ff68aa8b3265e5e4f0ddfea17818e5fc11",
+      "bytes": 1987
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-17.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "6fcdba4901f5db5e3b77abcf126691b903221f19",
+      "sha256": "71ba69776b507ca345a9b5c5d9af96d3b487efcdac96546b31f3e911017a0423",
+      "bytes": 1895
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-18.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d188d8aad777d439dd4164af3bdee4378ddfbf8e",
+      "sha256": "7349b83805eacf5aeed92b915aa584d36978ac9da515dc03b051a7fcf0700012",
+      "bytes": 1613
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-19.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "8f6768d6ea2504b2fd5ba9204b95b978a2510ccc",
+      "sha256": "023eaa269eaadff231058aac5f466b3e9c56d69d63e1f3565f358ae7376bf549",
+      "bytes": 1536
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-20.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "13d9d5233fc8bfeaa96f7bb7dc46a26276c04ea2",
+      "sha256": "ed82fa64ea4ff3eca4f282f23eac22c6d87425e4fda60479d9e5f4d6f2af6fe9",
+      "bytes": 1291
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-21.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "983078e61cbec5283b5c6c75b7892c9285d7172f",
+      "sha256": "a2fc875985fba694f94bf65dbf3b1166bb9fcc788917d73e9339e15b04dafca8",
+      "bytes": 1759
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-01-page-22.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "061af01d35da18ff6d109957bbdac533d22e43cb",
+      "sha256": "0da8ae1bda286ec72379d3808b12e7b94341af71441b5d112893fbb929126f51",
+      "bytes": 2117
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-02-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "1bbac1a2393ce7ff669d292a961e0908c166dfbe",
+      "sha256": "9e2c54b1a520efcf0f437241062e9e82275ad121403f3267f1f1f8e95a746de6",
+      "bytes": 768
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "228bfa7729ccb679080af8e117312d8159ae4fce",
+      "sha256": "ae3fadbb417f3addc7a17e6a5667445e77eebb5ebabc77b5c917a497f09ad2ff",
+      "bytes": 751
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-02.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "b67d2fae11159ab0cdc6aaf0b82382fefcce4cf1",
+      "sha256": "34dfcf7c5349a141c8c9a6f5af6be932458fe4003e1df58ea549e3fde2fd71f0",
+      "bytes": 1794
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-03.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "95b2c0582da4012584eb727db2140aa508e7d7b9",
+      "sha256": "14d3ced62eba2fbbd3090868b550abca62c1dd979c07444d586b09bec7a3d22e",
+      "bytes": 2211
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-04.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "8b42fcfe757ae141e51f560c169c412f8d1cab2e",
+      "sha256": "966868d0fb2e293ac18dfaaa59eadc20f36c3a2ce96bd7edcd3df899e27fac26",
+      "bytes": 2411
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-05.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "554b9449f007482232e6a567532c51760e31f17f",
+      "sha256": "801e3c18ca3e31aa571eb9fa1310a09f3d8b4146b2aa8d5beb56348b67a91ce1",
+      "bytes": 1614
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-06.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "65ec15fbe00a4eea9a603abd78bf81f1f1cc7407",
+      "sha256": "de3b324577b9dcad6ee7c01fcd596555906bbaf88352f1303cdf78144022000d",
+      "bytes": 1904
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-07.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d1aad89c90c2454515128542e52f89cc43db03e0",
+      "sha256": "3cba075f7d1d2ffc25f06d609884c2e432a6e947688f591bc248f73e5d3ff34e",
+      "bytes": 1306
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-08.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "76695f7bc5bc2a13b245934f2966020bdeb7116f",
+      "sha256": "d16eced8b75f56d9bb34dd2b55a7405ec1962af4c5e993f1b47d3e3221b271aa",
+      "bytes": 1933
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-09.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "39972c7d747b9a89d0ba64472c665d8227751e5e",
+      "sha256": "44743298dff001204e6d0c197f4f1d8340469349db502ee582a0fb6340eea60a",
+      "bytes": 1232
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-10.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0fdeec6fda54213e24a35f50266069d9ffe6d6cc",
+      "sha256": "6a015e94a78310518021eb8545860bdf70cbcb70d9ca003077348e939823fae0",
+      "bytes": 2191
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-11.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "a4ab0f1d905b9b7dffe9045ef3b1b69393e3f854",
+      "sha256": "02ab3593cee5933206b6cbd74f922c854f84f7f7b208d71af3e1e9f01875448c",
+      "bytes": 2049
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-12.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0c596522ce4a7fe7b411ba0822c18d68b654072f",
+      "sha256": "39cf91bfa6b7fec187a1d55e63821f37d736ade4aa275ad4fc1a121e5149f5a4",
+      "bytes": 1807
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-13.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "a2682fbd00fd2a9020af81b06490ef612a3cc5d7",
+      "sha256": "479d2139ae57cb2200e51c1974d56e0b63e3ff0baf1e9bfb2d647ae82b721b60",
+      "bytes": 2200
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-14.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "3506ad4a909b333441833a9ce63c4735a3575ead",
+      "sha256": "a1c9e48b83cd2844be02223aa565925ba695f74ee7d953ccdc919afb5e0b35e9",
+      "bytes": 2168
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-15.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "baa28e9eb0f1256e6f406ba88684c55a38b27eeb",
+      "sha256": "3718f66420dcffccc7ea117c3f9a67f4e6892074a0afd9b577ce010ea6b758e8",
+      "bytes": 2193
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-16.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "bb04931e5e361b9fac145db847a9110100d9880b",
+      "sha256": "1c01afbb5aca5410eea841b5467e01f6b3074f591c67725247b5f8df29404c4d",
+      "bytes": 2166
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-17.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "e90974afa63eb36260fe2523af88b662c706a3ba",
+      "sha256": "14cca325b894913ee25e926d247198cf6367aa84e1cd2012cb751e36ec95dc4b",
+      "bytes": 1382
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-18.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "75c5e4b64f63b4a776eb59edb8c1dd27938ef2d8",
+      "sha256": "04a0914903077b553140a6a67924693625059e4bd32807a4276bdaa5f4908e26",
+      "bytes": 1681
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-19.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "6e42f51357194a843393950cb221ed6a66f56283",
+      "sha256": "4262b011b2becd554618a90b649ba319aa89d0f1e15343553770623b0bcd24e7",
+      "bytes": 1500
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-20.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c4ee973b40c07a6ab39b97b70a209e18c0ed819b",
+      "sha256": "32da52e95b6fe748253f038084fa6bb365023a982146107eb8b817ca342034a5",
+      "bytes": 1741
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-21.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "de6745116fc668801ecf3c97a3c7983a1ac8f76e",
+      "sha256": "05d31f392aa13f215286c405c77e72776c6ce55c89d5e1ec0f6f2d1ba3ffcc79",
+      "bytes": 1417
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-22.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "9f862bf3c8d7ccf0c21c141ea5a599a335690c47",
+      "sha256": "cf7ffc6901c8ffda469d516b88b5a58aade5d3f77f2902b7fffa65edda1da624",
+      "bytes": 2151
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-23.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "00ed92c2d75ec686ff424c8ef5f78e95618cebe2",
+      "sha256": "c357cfdb0298e5bf65658a7b2bc04fc77c842c171819933c5770acc002d767ea",
+      "bytes": 1860
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-24.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "2a4341eebcb55f58698a530d6861f26608d3b8f8",
+      "sha256": "2c612d5c5ab01733bfa63fc411d2bfa88137c843cce424c64b45f708d3807c37",
+      "bytes": 1622
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-25.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "fe6201b57a71536d506427f069520a7d3f6100bf",
+      "sha256": "d91d5a114ae225883c35ed91db40f78c9764fd1935862bea5942983b2c669adb",
+      "bytes": 2221
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-26.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "ff448b32a15f7e7721bf78d283c49d895779cac8",
+      "sha256": "a6530c0f49f12732a572b047bdb057de6f364bc0cdf11ee527ff1d495cabb7c2",
+      "bytes": 2062
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-27.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "6e0287faf3deefb8586f303475d4e48e9d1b53e8",
+      "sha256": "4015ecaa617df618033bba7c7e0f3ca50626aaa47aa1279c93cf176e6dd47832",
+      "bytes": 2295
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-28.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "772d769a1155bd7532b78e7b2002ce7cf2ab49b3",
+      "sha256": "8670d08915b19bb1831494cbb3474c167357044bd350cf2d27c450246e2c3828",
+      "bytes": 2435
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-03-page-29.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "8e4551b307a01cba11d286c152a2367aadfbeafe",
+      "sha256": "b8cb151004c37e0a6095e6aa913eb6a0a881e895f2c75a2f8f3c76166a1dfa2b",
+      "bytes": 1154
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-04-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0ca8fbbae9cd9d2676f8d2d1d706d86a104fed57",
+      "sha256": "c9da50f0b28b1b0dc21c4473d1d773f1c8a7f4850de474cde9e9fd64006bb97c",
+      "bytes": 1281
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "b797412a2f04921576ff0fa36500a7238749e869",
+      "sha256": "7e9c27851738c76cd196082ad8fc9aea5060b492f56d7f3d9ebae4e41a2c6dbc",
+      "bytes": 1526
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-02.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "02c0f3e79e7d3b8548ec20fd2883c1d4c9f86144",
+      "sha256": "bc658dcfc7aff9f84744a91e93ff8fa0bacebb7617aff20ae66d18c4e226cf38",
+      "bytes": 1755
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-03.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0ebe2984fb82a9b806e9d625abdb030a31c58f2a",
+      "sha256": "3d4b8159d43bf531d3cb08c51830f870c508b603f798ab9a380401c97917ff07",
+      "bytes": 1876
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-04.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "63032dacfbb17695d0faa94f87163deb08bac9de",
+      "sha256": "c26efcd39665febe1fb03a9c181ae564fdd40633feed77482dec0776d75b519a",
+      "bytes": 2111
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-05.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "ca6877b2108e10b115e540e523259b95564d84b2",
+      "sha256": "76e1889619f84c481370de93d178d0848e42a67b42d5e13c9a7fee6c3137e7b0",
+      "bytes": 1154
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-06.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0b9365e673156aa2a142da572c77bbff0caa37fc",
+      "sha256": "1135c0d07d8f763cb28bed00b233fbf791cec8e735a883dd10ebc76d3a23089e",
+      "bytes": 2096
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-07.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "e9b36fe3547d32188d210667613cd08526359deb",
+      "sha256": "92088c64b499d4ae83ce5babdd841ebb89928c883c09295d9ee568833634e532",
+      "bytes": 1904
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-08.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "620119b349b1285f3ce7538b921cc5b3e92f8db8",
+      "sha256": "39fbdf5a07455433efec7cb17ad1a5d81b9d56459ddeaa80ad74f05147dc59e7",
+      "bytes": 2033
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-09.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "b0d886468ca8648e6f1560e6ac6058a3dd38dc8c",
+      "sha256": "139d972a58b134095d7e68204789425592713cf857087f8c21a94e8974316b85",
+      "bytes": 1798
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-10.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "574f2a4b41620cc8984de65a6f907b456e8e8d7a",
+      "sha256": "303c78d957cde4633ca230453cb74aff07de9200a806c8e8650f42e063c8096b",
+      "bytes": 2199
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-11.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "54cac628fbf16ca02baffb72f734d5d6a61784c8",
+      "sha256": "ca968eb6dee5cf718ab784666c9c75fe07c077f7cc4cf8321da6130198723601",
+      "bytes": 1938
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-12.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "bc54fdfdfd0e6bb2a2547c1e8e09842f1c7a4aa2",
+      "sha256": "350edb370f71a7bf619360eaec02d94f6747655361a67592e949d2f7fa3252af",
+      "bytes": 1181
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-13.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "63eb06d346ad869c49eaf3fa1e646991d64d9e41",
+      "sha256": "f0a34120104bbe6f19383c85476bd9eea7e7ba5e6a7df4da8b380dc5d6fb1862",
+      "bytes": 1832
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-14.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "68df801a10d42f886eeb2fe603678f4bbbb769e6",
+      "sha256": "513876e45150229affbb9dc17717ea249fbdad2fbb89de5994ab72768c2b708a",
+      "bytes": 2019
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-15.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0125873cf04cc9ca537c5fba43b17faf850196fa",
+      "sha256": "23d9103e65b5315f4bd3ce6615f28ad47657948743dd4b96e4556222b26308ac",
+      "bytes": 1914
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-16.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "9054e2d01d9784c71a694d0d6552ae644a21ac87",
+      "sha256": "10ba92c1cdd7af9bce777f88c4d8f4e5853b3b917e9523f832dc6c1c72cbb282",
+      "bytes": 2045
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-17.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c93ac93f9d7a7434b283a0b018527aa45aa7540b",
+      "sha256": "368a47d6dbbdd6f793d6bef0bff6de58cc44771a09f9bc713a96208b6c090977",
+      "bytes": 2124
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-18.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "4b1565f07dbb35846e9f7ce02d501544050c45ba",
+      "sha256": "27dc73dcbfcdd328c140aae757a0edf4ca0af0dda8ac5de92da48fa43bbb6f5e",
+      "bytes": 2135
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-19.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "f4354cf0762363f01f1e01b2c1330e42e164934a",
+      "sha256": "1f95ff33807bf5874a4307ee24482c61a29907b93a1619c574a5928384c736e0",
+      "bytes": 2121
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-05-page-20.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "92453ceb426015365a3cbd929ee1c493af37c4df",
+      "sha256": "04d45cafe9c030d5578f43c07a26d987c299977db60be4455a7ad51672e8ada6",
+      "bytes": 830
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-06-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "1c50d343025b4d3120eb9d3b11f0fdd660bd58e9",
+      "sha256": "a413f2c5b272aad89ba56c326d196fc8f33c24f7e0a7e7879e4a69a9cb56d7f8",
+      "bytes": 3677
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c4002799fa044c71069e3431c0b101e99abebc0d",
+      "sha256": "7a1cf489f30b2f0e077c1b14fe77b99bb09c8992905cf66db605cf144bc9d1b6",
+      "bytes": 1297
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-02.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0411a7d14d343b4ab20aa3c09f702e489daee151",
+      "sha256": "cacee20ff6d3bf9e947356524602a6920aae4d34bc74c82a70d4c038459174cc",
+      "bytes": 1319
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-03.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c1794ede3351f24916f125d02421df08988122f1",
+      "sha256": "cdbfe0a4b71f55771525b65838cc42727c2bfe816df00cd14b14330989ccfdc8",
+      "bytes": 2234
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-04.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "abf6ef26f849fad665b259fe17d6965a1c40a632",
+      "sha256": "5169e8ac3ff2e71c5a236e8c8f1cf0ba984de8c86287407890060a40b26164f9",
+      "bytes": 2166
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-05.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "883cac918a3994936293b462dd43ac3801c34bd0",
+      "sha256": "739f402a03e0fd00a8a95cb32d3a8902d9dc511b2c00df9b2612bcb6c4a35590",
+      "bytes": 1889
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-06.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "a0b0528418bd43e09f47e2b2b1149f229e6af7a1",
+      "sha256": "d0a2d704153dfee6b02436679dab7577f008be3b80546ea09f0deba259d13636",
+      "bytes": 2009
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-07.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "852fdec89956087e1d2facf2cdec433cbfc72ff1",
+      "sha256": "a97c95b3e8ef6d25effddb6cfe17e2451cdc81e081d047405e0c81f2a37eb2cf",
+      "bytes": 1730
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-08.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "73ccdc0005dd9339901331049d871b4525f633f0",
+      "sha256": "60bc904d82eb7073433c2d6da9907ab1cad9e59cec97ffce7184dd99e9634dff",
+      "bytes": 2006
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-09.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "8483dfde9bcda3ea0589b0ca3cf55c50ee84560f",
+      "sha256": "f50e8c56478fb4f47947ccb172eb362f378fc180fec701c0a036b120c4fe5040",
+      "bytes": 2253
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-10.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "745dca1ff7ecb7a204a3d22a2661fc7d55d3d706",
+      "sha256": "b9ab799dd86d058fa0f750295455ef45a08c6e55963a186018dd3e455664a8e8",
+      "bytes": 2122
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-11.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0fb81c76ecd2f297b8c9da4da781da27eb5a1f14",
+      "sha256": "7e2d1adad7e3992a208512ac9900902f7ebdb9d4dd7e3c665dcca29f0df41bc3",
+      "bytes": 2215
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-12.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d81291eb8509489795f53bb73fdf2c6d22e9d75f",
+      "sha256": "37b096e0797222c0682b452c13a7f4f804c11d90604c22b8f4544069dedbac76",
+      "bytes": 1981
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-13.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "81c81e2ff84c559126f52460f170b8205493b5d4",
+      "sha256": "dd76192d910b484411e6164f059b368f2cb64fba5d4fd1d2beb48218b8b31703",
+      "bytes": 1913
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-14.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "a84b7fa28d6bafe9661f5808af332393dbe7e75c",
+      "sha256": "5283a077214ba734c0d188c0f60ed49078d4b8d3b70fb31bbb76a7bffcb46ef2",
+      "bytes": 1751
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-15.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "9b1acb6e14a9854864b8ebaf4f991d11afc57aa4",
+      "sha256": "ca51e38b90f2a323961cd5d17cff873d945237a6ff60de37e0fe6d7f384deb44",
+      "bytes": 1720
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-16.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "fc6824ecda9d1f433526f35b3515efe3951dc963",
+      "sha256": "44166f36eae4065dd342affe4e9c0376330cd0e39a4179b398548e8d10d6d23e",
+      "bytes": 2189
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-17.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "ded1b3fe8444b51dff22868e87161c07f8b92ff3",
+      "sha256": "af8b673e39a10961a57a6f5252d781155539112b2116853818561276770b39b5",
+      "bytes": 2035
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-18.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "7dc00beba310f27318802f672dcbf134b5d3f7dd",
+      "sha256": "37d94085c91fb4bec547a37aed4a6ca4fa1e36f7b77a799c474d242206db98c5",
+      "bytes": 2078
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-19.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0fb71aa5f47e842fdc22993e23a4aa64ac1f7830",
+      "sha256": "97d75f152b40a71279218c089dc67ba7bbad64c0a1ff9666e0960dc5c183e201",
+      "bytes": 1965
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-20.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d7469b8e9a01b835487e3e34a4a32e0d0e65c144",
+      "sha256": "0f2ae5c69e44f953794e1f84dce8573425c842409d12a1e1901bcc7db1ab8842",
+      "bytes": 2017
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-07-page-21.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c7a1d85fad0ae0ad48b5da56c39270d563f5bd8d",
+      "sha256": "c96edbed7791a73e6a0b907531ef22a9d011e4cac3af85a05cf6425bd7da2b66",
+      "bytes": 1954
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-08-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "1a8bd9ad88a70482bd2dcd60b931846270c6cbf0",
+      "sha256": "394dbae2d6809f7dd4d384ea05e0c0725daf529658d22ecc000a3240641d5515",
+      "bytes": 1767
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "91829dedc48bbcd1e8f42dbb3ea9ddd0089a5919",
+      "sha256": "aba668bfbb975c0f688261b4172537e8097045a9492ad6fe8e12122a892e5a4d",
+      "bytes": 2237
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-02.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "87fe8ebdb1b9b3a3e1b3b464134464aff05f5ce5",
+      "sha256": "43f7dc7fdaf3b62151d7a5f7409d3339992abc9bfa72f1969dfb8ff90afa8a7d",
+      "bytes": 2162
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-03.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "cce745b19756853dd15f0d3810f871fd1b6e3b9f",
+      "sha256": "6024cc4382e595a32c5f20e1dd2cad082c7b30cbd55bb40951220e237ca4c18f",
+      "bytes": 2037
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-04.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "b1fc8ddb65b5d8e05cbb9f671259b4296813a1c7",
+      "sha256": "8c21ca5d122cd2b3efe7a7becedc565119fb8fa089fccb51a4c5065e016a6b55",
+      "bytes": 2070
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-05.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "bee1718b009d52b8e493a24f0b70d08fdfb12174",
+      "sha256": "b916e58aefad3e1e42316e749b93e72c85eff87d460f827991c810294414f884",
+      "bytes": 1499
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-06.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "9b2c1a1b8a527f67e5b95a642fec7ef6a3f6ffce",
+      "sha256": "779fe9308bb2aa2e31ea2ee9a799f8ff05738104a9c848b3a3aa72d810b3ce59",
+      "bytes": 1985
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-07.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "5675b40f677e79496a36f84421e8a46e55f3e5d8",
+      "sha256": "c64996147bc3ba21cb77997cd24eba19edbd3fd44ecfa9c078db59783b2f4389",
+      "bytes": 1844
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-08.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "5e32e89d9f7e606a37bc5f1f04b3a4a6dd9eccbc",
+      "sha256": "6cea3f5dbb8ec81d1ba7fd280b18af98eab6c3015a29fd41c950cc3e12a80992",
+      "bytes": 2376
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-09.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "1764bf8bf7ed908a29166438a15d61a8858e4e36",
+      "sha256": "577f487e8f669a8e244c5c8af96789d6caf8b8e6c9a0c4b46345c7b032b0bd6b",
+      "bytes": 2038
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-10.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d336b70712e6cd5183eee9b9098f61915ed13322",
+      "sha256": "2fb763e215a0133883a79c0aad176b50343405585b5bc18a8f0139047d998b62",
+      "bytes": 1891
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-11.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d7a4164c231317b349789fc3f3e742e2376e1344",
+      "sha256": "150110aa7f1623d5011d3f7c5be73c7b715e5a5cfd428c90c87d1ec8991a60d3",
+      "bytes": 2266
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-12.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "7abd0ed1f339b20d7fb48730720e56138c8f7665",
+      "sha256": "1021240b3dd33ba467c3fd50e0605c7d8e303bc0abacb25fae4687b88d730bb3",
+      "bytes": 2300
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-13.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "cc22a2b6a7e4185a3de544756d902a82973b19e7",
+      "sha256": "98eb26d5b4a1675c6f783540fca7deab96cbaa38fe5ec07a264a939eca5e7980",
+      "bytes": 2276
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-14.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "82f9aeac3a64f7b0f2e75d6f165add5e418fde13",
+      "sha256": "71d2c565dd78fbd5b9a2072029dbf28710bd7f7de57e99714e8149e2d68a000a",
+      "bytes": 2061
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-15.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "59c57dcceb6f0d52221b93e6ed80a5f1ca936f36",
+      "sha256": "baeb3ebc51d4bda3af1cec4f82f90bcb2c09ae61b1c2dd6933aebb3946ab0f24",
+      "bytes": 1957
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-16.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "6ff102877f4df56f0e04467cddcce920b7d042b7",
+      "sha256": "2da5631afa3b63ecea58f510f9b2a4856edd2eea6fe9a7f1d4f9dd6b45f09bda",
+      "bytes": 2153
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-09-page-17.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "87b044be9e1859e89a99b070504b762034bab778",
+      "sha256": "08d9227c2a7e15f07d31922504b08e8bef1f778d4a6cebc61bbbfbff5e4514b2",
+      "bytes": 618
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-10-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "5dcaa7c2e3b000d6ffd4794b961dcc8acac4431b",
+      "sha256": "9d733b91f4146a19bbd4968c97e17d9bba7b1548a59e2e5fd16eee51d46ff5dd",
+      "bytes": 1185
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "e9ce061228276807f8058ee5a592aeeac346fc0e",
+      "sha256": "f8c590699a27b8510b9f1aec184df38f652681d9deb0e0cdd4f3d5f7e678ec88",
+      "bytes": 526
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-02.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "00c429c54e3dd6f7bfc4e8c43ef41808695291a1",
+      "sha256": "9303c50e0b59b97a7a2ec09630229963b0abcc8e44296b36e22ade91e18c55d2",
+      "bytes": 1946
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-03.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "20372d7d2c3bc9160c4b129a501f129e4b9a5ae1",
+      "sha256": "eec1ea47e5afc133b9ab00ad9d36bad6bad80dc5b71edc31d257f186b1a09d57",
+      "bytes": 1871
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-04.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "6ec786e60e28e17e129c367abfbd421f148866cf",
+      "sha256": "abafbec27f0e4fb2dcc8271df5baaf7c75794d6f66fcfda609f7a26a1525043c",
+      "bytes": 1432
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-05.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0b7decf55866abdde187fafa43695733d2282c7c",
+      "sha256": "e575e80acbeefac85edfe7997a95d1366b6eb4be60bc2573a962c8b073704fbd",
+      "bytes": 1610
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-06.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "2ad3e7a587d989b5b2f39fa611c8ac2b2f81765d",
+      "sha256": "64912be4ea9f848d65a0c9a18a993483977b163583b133609c321833ab3a765a",
+      "bytes": 2034
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-07.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "2019cd19c80feeab3edc1995767a68a9010a360b",
+      "sha256": "d3d80cf3c024a85cbf762ae181b32c4b5a7bb62610aa6a835b11b5162466d661",
+      "bytes": 1194
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-08.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "edc6ad436ae092a88bf0bfd0221cc4cf3329ae71",
+      "sha256": "8f5165da71740510bc57dbcb97d794b24294d58dbf97e4cf215bbb7c93331869",
+      "bytes": 1970
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-09.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d66fef2cb812ff89e40457d7f89b4c63a7997623",
+      "sha256": "6be3b442a95c074538ef707f65b91481614866fa6132bcce584c3e497ebc8e67",
+      "bytes": 1866
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-10.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "8e777da9863dfc7528119a452c58ba2c41e79b65",
+      "sha256": "6c94bcf0d671491ead22bc660ea7ff74142d6341af77b27563df253897445f0c",
+      "bytes": 1912
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-11.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "b8119d9c0d449e6f17b89002eee526471844294c",
+      "sha256": "cbad9ca34b626f01ee35d4af9f22b66ba1e0dc384bc9d16b72007f918f31bd18",
+      "bytes": 2267
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-12.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "d8c9e186c7b3c68c82a4d3934f47274d748e9a69",
+      "sha256": "0124f4e4b046ca88265b8cea082db3c4e482c9fe9e653bda4d8247e14d133053",
+      "bytes": 1830
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-13.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "2ba3e7395d8e8b997e66cf20731e1e049dccc931",
+      "sha256": "7d7eab733dc596676db209ba76b3f852c56f0c8b459540768cd7636f70a7f2d6",
+      "bytes": 1836
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-14.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "ac4d2bf2b705e0cc1a46c8cc63fef5c2d880d148",
+      "sha256": "d1cbd51f4caf411529df8fad6af9e6378e5bfd9661f57923162bc47ac5fde7f3",
+      "bytes": 1889
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-15.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "073266277c5a6f09676e48902fbb5adf6119b222",
+      "sha256": "6d3dff774078b28159148238658bf3deac5b3f08df4491d74ffbef50aa90cdab",
+      "bytes": 1980
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-16.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "8bf2f23a692a525ae7ddc51067a9a68d33358a3d",
+      "sha256": "8dce07eeb250ab005d954cade6d758fe6302c43c9b69fb4fdc2a840b34b7c7a7",
+      "bytes": 1556
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-17.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "fcce81392e47525a2cbd482ab92d1ef86ffa0bab",
+      "sha256": "dc272f3ba19362a30bfa2cfd83fc81888474579af55fcaa8f091ca22a7f3e302",
+      "bytes": 2105
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-18.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "b7a5c95709edcf023b1687555f10ce795133ef5b",
+      "sha256": "10709ce442bd887e62918de26496b6deb93be810b8a755ad8afc96f06baa7b8e",
+      "bytes": 2057
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-19.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "025b84e64aab242d049390c1e17817d26ca1626a",
+      "sha256": "c3c6cb745a412f2b28d649af641bd1ffbd68041cb89de515ddaafc215c2ede45",
+      "bytes": 1204
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-20.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "6b3e83081ed5db54d6e710bed6c6a6d344f8550a",
+      "sha256": "8c4c237c4e6c53eaeb4371c8cdecebec4ffeb4a27c2f83a0af0478989e4f8229",
+      "bytes": 1750
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-21.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "53ba807cca393e9354a621847b7eacaa0c4e071f",
+      "sha256": "63d4071a1602625b673cec4feb2c550ebddb8f1d82ceb9ba1571f7ef82bf66c9",
+      "bytes": 1934
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-22.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "1432866ce7f7bae2a43d49c2175bfa4c8b8da447",
+      "sha256": "3abb7cb836b4c969cc607415c6d51549211bdcba0d023a6b812f0e2225b7405b",
+      "bytes": 1825
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-23.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "f5b71c054712cde7b388d4e21af12e2c6b25d25d",
+      "sha256": "d2cd86aad1f7d7ff1b05c554fa68d1c639573b3236e02dcd555b855a8482ec83",
+      "bytes": 685
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-24.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "f15d49e589313d93e6c9048a0e5f09d1af44736b",
+      "sha256": "d2066f9e93ff5a175c4bd649341a22abb845ade8ac9830925d528c8d90daa029",
+      "bytes": 2019
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-11-page-25.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c3a376a073a7c7579aee654651c60aa1d583804f",
+      "sha256": "f4944b6045264d8901e66097f87d0f7f6d460357aa82ebc766b7b6d9f1675101",
+      "bytes": 194
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-12-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "62dbf632414f6751779b3de060c2a78363fdec97",
+      "sha256": "0c118ae9dd8c330fca45b380e4a9164f9c09c5a91040b152f633321d94f06f62",
+      "bytes": 1764
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "0079e1ecf5c4e27caef24c04c4607ec42983a084",
+      "sha256": "8d2f1f2a86319f49f7e2cd8c17dccb21c977daf7d55965e5c651d7d0ad7f2632",
+      "bytes": 1893
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-02.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "17b0ff308e9e708349a0b233c246c91034032610",
+      "sha256": "9742121b97e7715dab8ddffa2be27a0d3903bee48d047463960295ce96c8b5fd",
+      "bytes": 1848
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-03.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "8e92028344691d034d0ff0f126f89e870f8d8633",
+      "sha256": "0c52bf7302377f14a985c91843c77b39eaee574c14b2086427dd63f4b288f07e",
+      "bytes": 2157
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-04.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "591e7181056cf6e8c64bea98e656dae210625ec1",
+      "sha256": "b430f387eacd26c4922a8dc822682b41a5669a4bff17818406755b2c9bd850c9",
+      "bytes": 2343
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-05.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "9b94a9c41829d5fa99ca56521b0f86e28b20aa1d",
+      "sha256": "5622fd874c1290737448de23c9529b594be4d219cf7503d77c04f31a95e8a21d",
+      "bytes": 1890
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-06.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "3925ab5ddc1583c44e41d06377abb74104c4a933",
+      "sha256": "e62e984084d25a41c9b4d7ab7dd259dbf823b484322943e4d1fedf02099c1829",
+      "bytes": 2008
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-07.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "c343dc2bb5a82a36afb9e94889c1bc56de84dc01",
+      "sha256": "fdba7e6332c3630481ddeed90536f2a551a77df106620bf81926db92bd0b4b4f",
+      "bytes": 2224
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-08.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "bd4c5f5c776984017de972d9fc77846fc5b284ac",
+      "sha256": "9a24fb76913fe447e46a089a1cfe17a890404a7843e4e13e47665a91d2d66107",
+      "bytes": 1802
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-09.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "b4115c1f853cf06be9458f79c19454b54570e05c",
+      "sha256": "ed24668da7df852c8a050a6620cdbdff423b0204fc8c53c82ebdce621e80fffd",
+      "bytes": 1891
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-10.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "841f3d3063f3b5bc3cbed614428da14c7a45d26a",
+      "sha256": "612ebad6c346e2633ef3f5944d3ccf121be374ba09867db5e537e24af8a6bca1",
+      "bytes": 2396
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-11.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "e2f3f268f1e181298809bd52a76eb1651797f170",
+      "sha256": "d59e527a35aba1201ea1a1924df05161e3bfab16080194cd81d0f2a727932e5c",
+      "bytes": 2210
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-12.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "26d2e089bc797db67b64cb9626f5e6c5e8f4f61c",
+      "sha256": "fec431bbb8dd76c1a72d5775f4df2a0abfc9320a1af57f87622db13381e0065f",
+      "bytes": 2126
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-13.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "25df0397bbaa894d0cbb2792205c25321bbc648c",
+      "sha256": "42281b773cc04b29b33c747b783ff54c23dee6d580b9f6cd634b79d0ada2f6a7",
+      "bytes": 2235
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-14.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "f0714ef7f47451e56afd03b4c2db5ab1c5522c2a",
+      "sha256": "b43f27456d522b9df954bdf0ed66feab0c119aa0fedd0f3133630f68c8ec40d2",
+      "bytes": 2341
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-15.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "2f594e3327ea7085c4cff3ba36547462619ed60a",
+      "sha256": "77d79400ed098a0c0ca839f77c379f91a4a1ca9ee37b2c664a792720f695e344",
+      "bytes": 1478
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-16.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "4d91e688b7156cd7870f494ad40abc0f34e657d0",
+      "sha256": "9b39cc05cd125debbb675978cd8e79b1486ae5d5ff74a7412e6b6fbc033687da",
+      "bytes": 1803
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-13-page-17.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "e27c2606286b233cf451e7922a6d137c4e11ab73",
+      "sha256": "51d764ea8f23ed50ed31f0a90684be9be06cddbb61aa25827690831eab217b53",
+      "bytes": 2181
+    },
+    {
+      "path": "public/stories/the-jungle-book/editions/full-classic/pages/classic-14-page-01.md",
+      "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "gitBlobSha": "73ca8261e74abe9d2a6d7ed63f2383405e99fdac",
+      "sha256": "5f5531d7aa38c02bee3ae470a4d21f1b2fdc9edcaaba703cab66f9e5163b331b",
+      "bytes": 2816
+    }
+  ]
+}

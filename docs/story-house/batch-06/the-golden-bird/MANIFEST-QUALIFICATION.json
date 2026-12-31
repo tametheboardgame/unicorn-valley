@@ -1,0 +1,202 @@
+{
+  "chapters": [
+    {
+      "chapterId": "golden-apples",
+      "path": "chapters/01.md",
+      "sha256": "a68a2332e90c9175b0c2b1a4516576d5491557111135d8dda9f439d689f6688c",
+      "gitBlobSha": "3b5576ade6eb96b2a2750a77a42a3b0ff407fa00",
+      "sizeBytes": 682,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "the-two-inns",
+      "path": "chapters/02.md",
+      "sha256": "b7bbe9dcbb103324dcad5c47b8e01a5c53ba107ad004f325ea9ec01cf2c0d9c1",
+      "gitBlobSha": "f3fdb8f9786d7042d74a52878e5cbcef702769bf",
+      "sizeBytes": 715,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "the-wooden-cage",
+      "path": "chapters/03.md",
+      "sha256": "ed2d5674ba7b8e9059e809b252254406f6bf3806571c206de9f2724fc33ad151",
+      "gitBlobSha": "3878b2cde8bb54d4a87502fea11a799aea162efd",
+      "sizeBytes": 739,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "the-plain-saddle",
+      "path": "chapters/04.md",
+      "sha256": "05c80aba891ae16e16218f3086b380b97dee2a4579c18ba339112e0f44feb810",
+      "gitBlobSha": "724d1aa2fb0ea653214b5033f966138a67bac6a3",
+      "sizeBytes": 740,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "marigolds-castle",
+      "path": "chapters/05.md",
+      "sha256": "8979f1ea3161de44192d59ab7bdc9bdc478274f6f41719a485c7f42a722cc489",
+      "gitBlobSha": "11340a48a4e0b1310c3768183db7db6b0a04d15b",
+      "sizeBytes": 805,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "the-hill-of-magic",
+      "path": "chapters/06.md",
+      "sha256": "e88b167f917fe84195ffb000ffb8388557940aa77626eb82f332de06ce5cc737",
+      "gitBlobSha": "19ae0e343c8fc56c0273f3bc8ff581e781444cf2",
+      "sizeBytes": 818,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "a-friend-rewarded",
+      "path": "chapters/07.md",
+      "sha256": "a26c269c003f3776962c916cbb81dc5a78bbb4c170b354da9d4be16281981862",
+      "gitBlobSha": "7e965264ef4d4edd9f48546df1a3bfbda81fa28e",
+      "sizeBytes": 739,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "brothers-in-trouble",
+      "path": "chapters/08.md",
+      "sha256": "a77e4a4be31f0fdec506db50e399dd5b2aef67cedbd26fb27db4020d784cf203",
+      "gitBlobSha": "7390662afdd350e916cff0c023cea2bc9d1906a5",
+      "sizeBytes": 796,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "the-fox-returns",
+      "path": "chapters/09.md",
+      "sha256": "e7797919427eca165ce0ddd6e677511d46b27a41fb799db679e5524b25df496e",
+      "gitBlobSha": "6a082d0559bbea675cf1e2cb5f55098aeb4aaa70",
+      "sizeBytes": 759,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "the-truth-at-last",
+      "path": "chapters/10.md",
+      "sha256": "1ef6eaadb70e408b2253a946cb4dcdeaf8724446f8f7e2202331e3da21a8b2ce",
+      "gitBlobSha": "d691ac1d4f1b49ae2b1ae3a00f8479abea829376",
+      "sizeBytes": 746,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "the-foxs-secret",
+      "path": "chapters/11.md",
+      "sha256": "a4736e236f45d9b92a193c4a9481df11ca188d6c752ac349ef27d244d5165f40",
+      "gitBlobSha": "ea167f6b3b948da8db3408bd907b0fc35e7b443a",
+      "sizeBytes": 750,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "page-01",
+      "path": "editions/full-classic/pages/page-01.md",
+      "sha256": "61174592b4e0b6b901986aa3b6333845976c2563b91f66e357eeea5f3bcfd8c1",
+      "gitBlobSha": "7c405e106870376a8d340b73aaffb6de5f599fa4",
+      "sizeBytes": 1629,
+      "blockCount": 1
+    },
+    {
+      "chapterId": "page-02",
+      "path": "editions/full-classic/pages/page-02.md",
+      "sha256": "95479f90acefdbeff9ec0b9b98e628cc27a154e65fd7fa7391758bcfaa31c4f4",
+      "gitBlobSha": "d06322b94d5ed0fce5c45c95c779a15bbbed0088",
+      "sizeBytes": 1407,
+      "blockCount": 4
+    },
+    {
+      "chapterId": "page-03",
+      "path": "editions/full-classic/pages/page-03.md",
+      "sha256": "d037d0d5858d329cb818632a91bcad8ce776d854c32f29a5ca8a5f9dd6e19e80",
+      "gitBlobSha": "1e9336a1c323d5cb817ff03406fd81551e93c878",
+      "sizeBytes": 1234,
+      "blockCount": 6
+    },
+    {
+      "chapterId": "page-04",
+      "path": "editions/full-classic/pages/page-04.md",
+      "sha256": "0c53645ef0461c44fdf14ff2507ac5cca4417c40ae4d8ad277b470c7b190d354",
+      "gitBlobSha": "d3d8f0b4e2f56480983dae28263d52df84e81bb9",
+      "sizeBytes": 1005,
+      "blockCount": 2
+    },
+    {
+      "chapterId": "page-05",
+      "path": "editions/full-classic/pages/page-05.md",
+      "sha256": "36c113a76d8bf1bbebb0b158cf99a16899c2ecbbb82371c5e4f4e7d7ddd96d6d",
+      "gitBlobSha": "d439b0995953f5287b67bc5680354b37b31584d2",
+      "sizeBytes": 1272,
+      "blockCount": 2
+    },
+    {
+      "chapterId": "page-06",
+      "path": "editions/full-classic/pages/page-06.md",
+      "sha256": "9582d5d4761b8d282be9162e01cd34ded48df1af267f5a72ad6870ae48316031",
+      "gitBlobSha": "ade5a6af5dfa401607f5bffdbe7cb5102e7fd9b9",
+      "sizeBytes": 1513,
+      "blockCount": 3
+    },
+    {
+      "chapterId": "page-07",
+      "path": "editions/full-classic/pages/page-07.md",
+      "sha256": "3263921daa38370044cbaa638505a465006620f4a9044598d8f4e9877c9b3ae0",
+      "gitBlobSha": "361b83010ed06a52b2c123720771ca255a038c33",
+      "sizeBytes": 655,
+      "blockCount": 2
+    },
+    {
+      "chapterId": "page-08",
+      "path": "editions/full-classic/pages/page-08.md",
+      "sha256": "318f3ac5b8427b3bd3cb8aee87f14f7651b99ab7dce04c4be244cfbdb215cf2b",
+      "gitBlobSha": "a13aac4037e75a3fd25107a421020985e3a5d038",
+      "sizeBytes": 1456,
+      "blockCount": 4
+    },
+    {
+      "chapterId": "page-09",
+      "path": "editions/full-classic/pages/page-09.md",
+      "sha256": "6c35deb92a3e352db2f76053d0dc8def2b05ee8b252f1f50e4adf02515e5eccf",
+      "gitBlobSha": "1af82e201dc9a8e17024f7527219234dff4a744e",
+      "sizeBytes": 1521,
+      "blockCount": 7
+    },
+    {
+      "chapterId": "page-10",
+      "path": "editions/full-classic/pages/page-10.md",
+      "sha256": "fe965c3e1bc5a400c1ec116b93354932e52fd19936ee748815795d967dc4b709",
+      "gitBlobSha": "1319f489464583ead3d54866f0991c83f63db5d3",
+      "sizeBytes": 1426,
+      "blockCount": 9
+    },
+    {
+      "chapterId": "page-11",
+      "path": "editions/full-classic/pages/page-11.md",
+      "sha256": "fb74d3929342ff4c20a06fd42a36a7ef31cd96367d4604176513ad6ae064f490",
+      "gitBlobSha": "36dccadca39ea241ff7170b11722b3614e18e2af",
+      "sizeBytes": 1618,
+      "blockCount": 8
+    },
+    {
+      "chapterId": "page-12",
+      "path": "editions/full-classic/pages/page-12.md",
+      "sha256": "7aa892928c62aaff283e32f73cc2ea3d74dfc0e963f8883ccc8f9b5be94c3713",
+      "gitBlobSha": "96665847bd8dd8edc6693171040920e251ca03f2",
+      "sizeBytes": 1284,
+      "blockCount": 7
+    },
+    {
+      "chapterId": "page-13",
+      "path": "editions/full-classic/pages/page-13.md",
+      "sha256": "10a676bafc66b806c5d05f7067010efc1ba34538d74a56f7b9984b978e3af85f",
+      "gitBlobSha": "0083af1a75cdd102df1e4c024e7c1dac3e756751",
+      "sizeBytes": 1269,
+      "blockCount": 4
+    }
+  ],
+  "placements": 28,
+  "covers": 2,
+  "generated": 11,
+  "historic": 3,
+  "oneTitleCatalogue": "PASS generator + --check",
+  "status": "Hidden title, grouped actual runtime and CI pending"
+}

@@ -1,0 +1,534 @@
+{
+  "sourceTextLeaves": [
+    11, 12, 15, 16, 17, 18, 21, 22, 23, 24, 27, 28, 31, 32, 35, 36, 37, 38, 41, 42, 43, 44, 47, 48,
+    49, 50, 53, 54
+  ],
+  "printedPages": [
+    7, 8, 11, 12, 15, 16, 19, 20, 21, 22, 25, 26, 29, 30, 33, 34, 35, 36, 39, 40, 41, 42, 45, 46,
+    47, 48, 51, 52
+  ],
+  "originalNarrativeLeafCount": 28,
+  "readerPages": 10,
+  "narrativeTokens": 2867,
+  "pg15234Tokens": 2861,
+  "normalizedSimilarity": 0.994413407821229,
+  "originalDedication": "FOR JOAN, TO READ TO BABY.",
+  "originalEpigraph": "Pussycat sits by the fire—how should she be fair?  \nIn walks the little dog—says \"Pussy, are you there?  \nHow do you do, Mistress Pussy? Mistress Pussy, how do you do?\"  \n\"I thank you kindly, little dog. I fare as well as you!\"  \n*Old Rhyme.*",
+  "correctionNotes": [
+    "Source p8 reads wrote an answer; WS omits an; restored. Source p19 new paragraph after comfortable; restored. Source p26 gown, for the party; restored comma. Source p42 printed said he, and (WS extraneous apostrophe); restored paragraph after with his head on one side. Source p47 opening quotation mark restored. All US original wording retained e.g. very very, is party, pail, pitcher, some one, tap-tappitty, savory, servings, hard thing, flavor, good-bye. No later text conflation. p51 [slept] editorial supply openly documented."
+  ],
+  "comparisonDiffs": [
+    {
+      "op": "delete",
+      "source": "very",
+      "comparison": ""
+    },
+    {
+      "op": "insert",
+      "source": "",
+      "comparison": "a"
+    },
+    {
+      "op": "replace",
+      "source": "pail",
+      "comparison": "can"
+    },
+    {
+      "op": "replace",
+      "source": "hearth rug",
+      "comparison": "hearthrug"
+    },
+    {
+      "op": "replace",
+      "source": "mantel piece",
+      "comparison": "mantelpiece"
+    },
+    {
+      "op": "replace",
+      "source": "fire place",
+      "comparison": "fireplace"
+    },
+    {
+      "op": "replace",
+      "source": "pitcher",
+      "comparison": "jug"
+    },
+    {
+      "op": "replace",
+      "source": "some one",
+      "comparison": "someone"
+    },
+    {
+      "op": "replace",
+      "source": "tappitty",
+      "comparison": "tappity"
+    },
+    {
+      "op": "delete",
+      "source": "she",
+      "comparison": ""
+    },
+    {
+      "op": "replace",
+      "source": "savory",
+      "comparison": "savoury"
+    },
+    {
+      "op": "insert",
+      "source": "",
+      "comparison": "the"
+    },
+    {
+      "op": "replace",
+      "source": "servings",
+      "comparison": "helps"
+    },
+    {
+      "op": "delete",
+      "source": "hard",
+      "comparison": ""
+    },
+    {
+      "op": "replace",
+      "source": "flavor",
+      "comparison": "flavour"
+    },
+    {
+      "op": "replace",
+      "source": "good bye",
+      "comparison": "goodbye"
+    }
+  ],
+  "review": "All actual scanned narrative folios checked with independent OCR, source variants visually confirmed; original artwork-only missing leaves identified; no complete original scan claim.",
+  "blocksByPrintedPage": {
+    "7": [
+      [
+        "p07-b01",
+        "ONCE upon a time there was a Pussy-cat called Ribby, who invited a little dog called Duchess, to tea."
+      ],
+      [
+        "p07-b02",
+        "\"Come in good time, my dear Duchess\" (said Ribby's letter), \"and we will have something so very very nice. I am baking it in a pie-dish—a pie-dish with a pink rim. You never tasted anything so good! And *you* shall eat it all! *I* will eat muffins, my dear Duchess!\" wrote Ribby."
+      ]
+    ],
+    "8": [
+      [
+        "p08-b01",
+        "Duchess read the letter and wrote an answer:—\"I will come with much pleasure at a quarter past four. But it is very strange. *I* was just going to invite you to come here, to supper, my dear Ribby, to eat something *most delicious*."
+      ],
+      [
+        "p08-b02",
+        "\"I will come very punctually, my dear Ribby,\" wrote Duchess; and then at the end she added—\"I hope it isn't mouse?\""
+      ],
+      [
+        "p08-b03",
+        "And then she thought that did not look quite polite; so she scratched out \"isn't mouse\" and changed it to \"I hope it will be fine,\" and she gave her letter to the postman."
+      ],
+      [
+        "p08-b04",
+        "But she thought a great deal about Ribby's pie, and she read Ribby's letter over and over again."
+      ],
+      [
+        "p08-b05",
+        "\"I am dreadfully afraid it *will* be mouse!\" said Duchess to herself—\"I really couldn't, *couldn't* eat mouse-pie. And I shall have to eat it, because it is party. And *my* pie"
+      ]
+    ],
+    "11": [
+      [
+        "p11-b01",
+        "was going to be veal and ham. A pink and white pie-dish! and so is mine; just like Ribby's dishes; they were both bought at Tabitha Twitchit's.\""
+      ],
+      ["p11-b02", "Duchess went into her larder, and took the pie off a shelf and looked at it."],
+      [
+        "p11-b03",
+        "\"It is all ready to put into the oven. Such lovely pie-crust; and I put in a little tin patty-pan to hold up the crust; and I"
+      ]
+    ],
+    "12": [
+      [
+        "p12-b01",
+        "made a hole in the middle with a fork to let out the steam—Oh I do wish I could eat my own pie, instead of a pie made of mouse!\""
+      ],
+      ["p12-b02", "Duchess considered and considered and read Ribby's letter again—"],
+      [
+        "p12-b03",
+        "\"A pink and white pie-dish—and *you* shall eat it *all*. 'You' means me—then Ribby is not going to even taste the pie herself? A pink and white pie-dish! Ribby is sure to go out to buy the muffins. . . . Oh what a good idea! Why shouldn't I rush along and put my pie into Ribby's oven when Ribby isn't there?\""
+      ],
+      ["p12-b04", "Duchess was quite delighted with her own cleverness!"]
+    ],
+    "15": [
+      [
+        "p15-b01",
+        "Ribby in the meantime had received Duchess's answer, and as soon as she was sure that the little dog could come—she popped *her* pie into the oven. There were two ovens, one above the other; some other knobs and handles were only ornamental and not intended to open. Ribby put the pie into the lower oven; the door was very stiff."
+      ],
+      [
+        "p15-b02",
+        "\"The top oven bakes too quickly,\" said Ribby to herself. \"It is a pie of the most delicate and tender mouse minced up with bacon. And I have taken out all the bones; because Duchess did nearly choke herself with a fish-bone last time I gave a party. She eats a little fast—rather big mouthfuls. But a most genteel and elegant little dog; infinitely superior company to Cousin Tabitha Twitchit.\""
+      ],
+      [
+        "p15-b03",
+        "Ribby put on some coal and swept up the hearth. Then she went out with a pail to the well, for water to fill up the kettle."
+      ]
+    ],
+    "16": [
+      [
+        "p16-b01",
+        "Then she began to set the room in order, for it was the sitting-room as well as the kitchen. She shook the mats out at the front-door and put them straight; the hearth-rug was a rabbit-skin. She dusted the clock and the ornaments on the mantel-piece, and she polished and rubbed the tables and chairs."
+      ]
+    ],
+    "19": [
+      [
+        "p19-b01",
+        "Then she spread a very clean white table-cloth, and set out her best china tea-set, which she took out of a wall-cupboard near the fire-place. The tea-cups were white with a pattern of pink roses; and the dinner-plates were white and blue."
+      ],
+      [
+        "p19-b02",
+        "When Ribby had laid the table she took a pitcher and a blue and white dish, and went out down the field to the farm, to fetch milk and butter."
+      ],
+      [
+        "p19-b03",
+        "When she came back, she peeped into the bottom oven; the pie looked very comfortable."
+      ],
+      [
+        "p19-b04",
+        "Ribby put on her shawl and bonnet and went out again with a basket, to the village shop to buy a packet of tea, a pound of lump sugar, and a pot of marmalade."
+      ],
+      [
+        "p19-b05",
+        "And just at the same time, Duchess came out of *her* house, at the other end of the village."
+      ]
+    ],
+    "20": [
+      [
+        "p20-b01",
+        "Ribby met Duchess half-way down the street, also carrying a basket, covered with a cloth. They only bowed to one another; they did not speak, because they were going to have a party."
+      ],
+      [
+        "p20-b02",
+        "As soon as Duchess had got round the corner out of sight—she simply ran! Straight away to Ribby's house!"
+      ],
+      ["p20-b03", "Ribby went into the shop and bought"]
+    ],
+    "21": [
+      [
+        "p21-b01",
+        "what she required, and came out, after a pleasant gossip with Cousin Tabitha Twitchit."
+      ],
+      ["p21-b02", "Cousin Tabitha was disdainful afterwards in conversation—"],
+      [
+        "p21-b03",
+        "\"A little *dog* indeed! Just as if there were no CATS in Sawrey! And a *pie* for afternoon tea! The very idea!\" said Cousin Tabitha Twitchit."
+      ]
+    ],
+    "22": [
+      ["p22-b01", "Ribby went on to Timothy Baker's and bought the muffins. Then she went home."],
+      [
+        "p22-b02",
+        "There seemed to be a sort of scuffling noise in the back passage, as she was coming in at the front door."
+      ],
+      [
+        "p22-b03",
+        "\"I trust that is not that Pie: the spoons are locked up, however,\" said Ribby."
+      ],
+      [
+        "p22-b04",
+        "But there was nobody there. Ribby opened the bottom oven door with some difficulty, and turned the pie. There began to be a pleasing smell of baked mouse!"
+      ],
+      ["p22-b05", "Duchess, in the meantime, had slipped out at the back door."],
+      [
+        "p22-b06",
+        "\"It is a very odd thing that Ribby's pie was *not* in the oven when I put mine in! And I can't find it anywhere; I have looked all over the house. I put *my* pie into a nice hot oven at the *top*. I could not turn any of the other handles; I think that they are all shams,\" said Duchess, \"but I wish I could have removed the pie made of"
+      ]
+    ],
+    "25": [
+      [
+        "p25-b01",
+        "mouse! I cannot think what she has done with it! I heard Ribby coming and I had to run out by the back door!\""
+      ],
+      [
+        "p25-b02",
+        "Duchess went home and brushed her beautiful black coat; and then she picked a bunch of flowers in her garden as a present for Ribby; and passed the time until the clock struck four."
+      ]
+    ],
+    "26": [
+      [
+        "p26-b01",
+        "Ribby—having assured herself by careful search that there was really no one hiding in the cupboard or in the larder—went upstairs to change her dress."
+      ],
+      [
+        "p26-b02",
+        "She put on a lilac silk gown, for the party, and an embroidered muslin apron and tippet."
+      ],
+      [
+        "p26-b03",
+        "\"It is very strange,\" said Ribby, \"I did not *think* I left that drawer pulled out; has somebody been trying on my mittens?\""
+      ],
+      [
+        "p26-b04",
+        "She came downstairs again, and made the tea, and put the teapot on the hob. She peeped again into the *bottom* oven, the pie had become a lovely brown, and it was steaming hot."
+      ],
+      [
+        "p26-b05",
+        "She sat down before the fire to wait for the little dog. \"I am glad I used the *bottom* oven,\" said Ribby, \"the top one would certainly have been very much too hot. I wonder why that cupboard door was open? Can there really have been some one in the house?\""
+      ]
+    ],
+    "29": [
+      [
+        "p29-b01",
+        "Very punctually at four o'clock Duchess started to go to the party. She ran so fast through the village that she was too early, and she had to wait a little while in the lane that leads down to Ribby's house."
+      ],
+      [
+        "p29-b02",
+        "\"I wonder if Ribby has taken *my* pie out of the oven yet?\" said Duchess, \"and whatever can have become of the other pie made of mouse?\""
+      ]
+    ],
+    "30": [
+      [
+        "p30-b01",
+        "At a quarter past four to the minute, there came a most genteel little tap-tappitty."
+      ],
+      ["p30-b02", "\"Is Mrs. Ribston at home?\" inquired Duchess in the porch."],
+      [
+        "p30-b03",
+        "\"Come in! and how do you do? my dear Duchess,\" cried Ribby. \"I hope I see you well?\""
+      ],
+      [
+        "p30-b04",
+        "\"Quite well, I thank you, and how do *you* do, my dear Ribby?\" said Duchess. \"I've brought you some flowers; what a delicious smell of pie!\""
+      ],
+      ["p30-b05", "\"Oh, what lovely flowers! Yes, it is mouse and bacon!\""],
+      [
+        "p30-b06",
+        "\"Do not talk about food, my dear Ribby,\" said Duchess; \"what a lovely white tea-cloth! . . . . Is it done to a turn? Is it still in the oven?\""
+      ],
+      [
+        "p30-b07",
+        "\"I think it wants another five minutes,\" said Ribby. \"Just a shade longer; I will pour out the tea, while we wait. Do you take sugar, my dear Duchess?\""
+      ]
+    ],
+    "33": [
+      ["p33-b01", "\"Oh yes, please! my dear Ribby; and may I have a lump upon my nose?\""],
+      [
+        "p33-b02",
+        "\"With pleasure, my dear Duchess; how beautifully you beg! Oh, how sweetly pretty!\""
+      ],
+      ["p33-b03", "Duchess sat up with the sugar on her nose and sniffed—"],
+      [
+        "p33-b04",
+        "\"How good that pie smells! I do love veal and ham—I mean to say mouse and bacon——\""
+      ]
+    ],
+    "34": [
+      [
+        "p34-b01",
+        "She dropped the sugar in confusion, and had to go hunting under the tea-table, so she did not see which oven Ribby opened in order to get out the pie."
+      ],
+      ["p34-b02", "Ribby set the pie upon the table; there was a very savory smell."],
+      [
+        "p34-b03",
+        "Duchess came out from under the table-cloth munching sugar, and sat up on a chair."
+      ]
+    ],
+    "35": [
+      [
+        "p35-b01",
+        "\"I will first cut the pie for you; I am going to have muffin and marmalade,\" said Ribby."
+      ],
+      ["p35-b02", "\"Do you really prefer muffin? Mind the patty-pan!\""],
+      ["p35-b03", "\"I beg your pardon?\" said Ribby."],
+      ["p35-b04", "\"May I pass you the marmalade?\" said Duchess hurriedly."],
+      [
+        "p35-b05",
+        "The pie proved extremely toothsome, and the muffins light and hot. They disappeared rapidly, especially the pie!"
+      ]
+    ],
+    "36": [
+      [
+        "p36-b01",
+        "\"I think—(thought Duchess to herself)—I *think* it would be wiser if I helped myself to pie; though Ribby did not seem to notice anything when she was cutting it. What very small fine pieces it has cooked into! I did not remember that I had minced it up so fine; I suppose this is a quicker oven than my own.\""
+      ],
+      [
+        "p36-b02",
+        "\"How fast Duchess is eating!\" thought Ribby to herself, as she buttered her fifth muffin."
+      ],
+      [
+        "p36-b03",
+        "The pie-dish was emptying rapidly! Duchess had had four servings already, and was fumbling with the spoon."
+      ]
+    ],
+    "39": [
+      ["p39-b01", "\"A little more bacon, my dear Duchess!\" said Ribby."],
+      ["p39-b02", "\"Thank you, my dear Ribby; I was only feeling for the patty-pan.\""],
+      ["p39-b03", "\"The patty-pan? my dear Duchess?\""],
+      [
+        "p39-b04",
+        "\"The patty-pan that held up the pie-crust,\" said Duchess, blushing under her black coat."
+      ],
+      [
+        "p39-b05",
+        "\"Oh, I didn't put one in, my dear Duchess,\" said Ribby; \"I don't think that it is necessary in pies made of mouse.\""
+      ],
+      ["p39-b06", "Duchess fumbled with the spoon—\"I can't find it!\" she said anxiously."],
+      ["p39-b07", "\"There isn't a patty-pan,\" said Ribby, looking perplexed."],
+      ["p39-b08", "\"Yes, indeed, my dear Ribby; where can it have gone to?\" said Duchess."],
+      [
+        "p39-b09",
+        "\"There most certainly is not one, my dear Duchess. I disapprove of tin articles in puddings and pies. It is most undesirable—(especially when people swallow in lumps!)\" she added in a lower voice."
+      ]
+    ],
+    "40": [
+      [
+        "p40-b01",
+        "Duchess looked very much alarmed, and continued to scoop the inside of the pie-dish."
+      ],
+      [
+        "p40-b02",
+        "\"My Great-aunt Squintina (grandmother of Cousin Tabitha Twitchit)—died of a thimble in a Christmas plum-pudding. *I* never put any article of metal in *my* puddings or pies.\""
+      ],
+      ["p40-b03", "Duchess looked aghast, and tilted up the pie-dish."],
+      ["p40-b04", "\"I have only four patty-pans, and they are all in the cupboard.\""],
+      ["p40-b05", "Duchess set up a howl."],
+      [
+        "p40-b06",
+        "\"I shall die! I shall die! I have swallowed a patty-pan! Oh, my dear Ribby, I do feel so ill!\""
+      ],
+      ["p40-b07", "\"It is impossible, my dear Duchess; there was not a patty-pan.\""]
+    ],
+    "41": [
+      ["p41-b01", "Duchess moaned and whined and rocked herself about."],
+      ["p41-b02", "\"Oh, I feel so dreadful, I have swallowed a patty-pan!\""],
+      ["p41-b03", "\"There was *nothing* in the pie,\" said Ribby severely."],
+      ["p41-b04", "\"Yes there *was*, my dear Ribby, I am sure I have swallowed it!\""],
+      [
+        "p41-b05",
+        "\"Let me prop you up with a pillow, my dear Duchess; where do you think you feel it?\""
+      ],
+      [
+        "p41-b06",
+        "\"Oh, I do feel so ill *all over* me, my dear Ribby; I have swallowed a large tin patty-pan with a sharp scalloped edge!\""
+      ],
+      ["p41-b07", "\"Shall I run for the doctor? I will just lock up the spoons!\""],
+      [
+        "p41-b08",
+        "\"Oh yes, yes! fetch Dr. Maggotty, my dear Ribby; he is a pie himself, he will certainly understand.\""
+      ]
+    ],
+    "42": [
+      [
+        "p42-b01",
+        "Ribby settled Duchess in an armchair before the fire, and went out and hurried to the village to look for the doctor."
+      ],
+      ["p42-b02", "She found him at the smithy."],
+      [
+        "p42-b03",
+        "He was occupied in putting rusty nails into a bottle of ink, which he had obtained at the post office."
+      ],
+      ["p42-b04", "\"Gammon! ha! HA!\" said he, with his head on one side."],
+      ["p42-b05", "Ribby explained that her guest had swallowed a patty-pan."],
+      ["p42-b06", "\"Spinach! ha! HA!\" said he, and accompanied her with alacrity."],
+      [
+        "p42-b07",
+        "He hopped so fast that Ribby had to run. It was most conspicuous. All the village could see that Ribby was fetching the doctor."
+      ],
+      ["p42-b08", "\"I *knew* they would over-eat themselves!\" said Cousin Tabitha Twitchit."],
+      ["p42-b09", "But while Ribby had been hunting for the doctor—a curious thing had happened"]
+    ],
+    "45": [
+      [
+        "p45-b01",
+        "to Duchess, who had been left by herself, sitting before the fire, sighing and groaning and feeling very unhappy."
+      ],
+      ["p45-b02", "\"How *could* I have swallowed it! such a large hard thing as a patty-pan!\""],
+      [
+        "p45-b03",
+        "She got up and went to the table, and felt inside the pie-dish again with a spoon."
+      ],
+      [
+        "p45-b04",
+        "\"No; there is no patty-pan, and I put one in; and nobody has eaten pie except me, so I must have swallowed it!\""
+      ]
+    ],
+    "46": [
+      [
+        "p46-b01",
+        "She sat down again, and stared mournfully at the grate. The fire crackled and danced, and something sizz-z-zled! \""
+      ],
+      [
+        "p46-b02",
+        "Duchess started! She opened the door of the *top* oven;—out came a rich steamy flavor of veal and ham, and there stood a fine brown pie,—and through a hole in the top of the pie-crust there was a glimpse of a little tin patty-pan!"
+      ],
+      ["p46-b03", "Duchess drew a long breath—"],
+      [
+        "p46-b04",
+        "\"Then I must have been eating Mouse! . . . . No wonder I feel ill. . . . But perhaps I should feel worse if I had really swallowed a patty-pan!\" Duchess reflected—\"What a very awkward thing to have to explain to Ribby! I think I will put *my* pie in the"
+      ]
+    ],
+    "47": [
+      [
+        "p47-b01",
+        "back-yard and say nothing about it. When I go home, I will run round and take it away.\" She put it outside the back-door, and sat down again by the fire, and shut her eyes; when Ribby arrived with the doctor, she seemed fast asleep."
+      ],
+      ["p47-b02", "\"Gammon, ha, HA!\" said the doctor."],
+      ["p47-b03", "\"I am feeling very much better,\" said Duchess, waking up with a jump."],
+      ["p47-b04", "\"I am truly glad to hear it! He has brought you a pill, my dear Duchess!\""],
+      [
+        "p47-b05",
+        "\"I think I should feel *quite* well if he only felt my pulse,\" said Duchess, backing away from the magpie, who sidled up with something in his beak."
+      ],
+      ["p47-b06", "\"It is only a bread-pill, you had much"]
+    ],
+    "48": [
+      ["p48-b01", "better take it; drink a little milk, my dear Duchess!\""],
+      ["p48-b02", "\"Gammon! Gammon!\" said the doctor, while Duchess coughed and choked."],
+      [
+        "p48-b03",
+        "\"Don't say that again!\" said Ribby, losing her temper—\"Here, take this bread and jam, and get out into the yard!\""
+      ],
+      [
+        "p48-b04",
+        "\"Gammon and Spinach! ha ha HA!\" shouted Dr. Maggotty triumphantly outside the back door. . . . . ."
+      ],
+      [
+        "p48-b05",
+        "\"I am feeling very much better, my dear Ribby,\" said Duchess. \"Do you not think that I had better go home before it gets dark?\""
+      ],
+      [
+        "p48-b06",
+        "\"Perhaps it might be wise, my dear Duchess. I will lend you a nice warm shawl, and you shall take my arm.\""
+      ]
+    ],
+    "51": [
+      [
+        "p51-b01",
+        "\"I would not trouble you for worlds; I feel wonderfully better. One pill of Dr. Maggotty——\""
+      ],
+      [
+        "p51-b02",
+        "\"Indeed it is most admirable, if it has cured you of a patty-pan! I will call directly after breakfast to ask how you have [slept].\""
+      ],
+      [
+        "p51-b03",
+        "Ribby and Duchess said good-bye affectionately, and Duchess started home. Half-way up the lane she stopped and looked back; Ribby had gone in and shut her door. Duchess slipped through the fence, and ran round to the back of Ribby's house, and peeped into the yard."
+      ],
+      [
+        "p51-b04",
+        "Upon the roof of the pig-stye sat Dr. Maggotty and three jackdaws. The jackdaws were eating pie-crust, and the magpie was drinking gravy out of a patty-pan."
+      ],
+      [
+        "p51-b05",
+        "\"Gammon, ha, HA!\" he shouted when he saw Duchess's little black nose peeping round the corner."
+      ]
+    ],
+    "52": [
+      ["p52-b01", "Duchess ran home feeling uncommonly silly!"],
+      [
+        "p52-b02",
+        "When Ribby came out for a pailful of water to wash up the tea-things, she found a pink and white pie-dish lying smashed in the middle of the yard. The patty-pan was under the pump, where Dr. Maggotty had considerately left it."
+      ],
+      [
+        "p52-b03",
+        "Ribby stared with amazement—\"Did you ever see the like! so there really *was* a patty-pan? . . . . But *my* patty-pans are all in the kitchen cupboard. Well I never did! . . . . Next time I want to give a party—I will invite Cousin Tabitha Twitchit!\""
+      ]
+    ]
+  }
+}

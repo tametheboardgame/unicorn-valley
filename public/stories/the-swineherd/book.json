@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 2,
+  "id": "the-swineherd",
+  "title": "The Swineherd",
+  "description": "A prince in disguise discovers that clever inventions and expensive gifts cannot buy kindness or friendship.",
+  "catalogueBlurb": "A clever prince discovers that magic gifts cannot buy kindness.",
+  "cover": {
+    "path": "illustrations/generated/the-swineherd-04-bell-pot.webp",
+    "alt": "The swineherd’s enchanted bell-pot catches the princess’s attention near the pigsty."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-208.webp",
+        "alt": "The swineherd sits in his little room beside the bell-pot."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Actual exact historical illustration crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historic and original illustration sets. Leaf211 Classic-only because its kiss-bargaining scene does not match modern coin payment. Leaf215 closing ornament requalified and anchored only to ending."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-swineherd-04-bell-pot.webp",
+        "alt": "The swineherd’s enchanted bell-pot catches the princess’s attention near the pigsty."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "illustrated", "choices"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Hans Christian Andersen’s 1841 tale, as translated by H. L. Brækstad in 1900",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Original Modern preserves the rose and nightingale, disguise, pigs, magical bell-pot and rattle, escalating ten and hundred payments, emperor's discovery, rain, revealed prince and separation. It replaces coerced kiss transactions with agreed coin prices, avoids racialized disguise and physical punishment, and makes clear that declining a marriage proposal is legitimate and manipulation is not acceptable. The Classic retains historical face-blackening, coercive kiss bargaining, physical punishment and harsh gendered judgment; recommend adult co-reading. Historical kiss plate restricted to Classic. No practical hot-steam handling or music reproduction."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1841,
+        "curatorNotes": "Original Modern preserves the rose and nightingale, disguise, pigs, magical bell-pot and rattle, escalating ten and hundred payments, emperor's discovery, rain, revealed prince and separation. It replaces coerced kiss transactions with agreed coin prices, avoids racialized disguise and physical punishment, and makes clear that declining a marriage proposal is legitimate and manipulation is not acceptable. The Classic retains historical face-blackening, coercive kiss bargaining, physical punishment and harsh gendered judgment; recommend adult co-reading. Historical kiss plate restricted to Classic. No practical hot-steam handling or music reproduction."
+      },
+      "chapters": [
+        {
+          "id": "gifts-from-a-small-kingdom",
+          "title": "Gifts from a Small Kingdom",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-musical-pot",
+          "title": "The Musical Pot",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-wonderful-rattle",
+          "title": "The Wonderful Rattle",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "rain-and-revelation",
+          "title": "Rain and Revelation",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "a-closed-door",
+          "title": "A Closed Door",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual exact historical illustration crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historic and original illustration sets. Leaf211 Classic-only because its kiss-bargaining scene does not match modern coin payment. Leaf215 closing ornament requalified and anchored only to ending."
+          },
+          "chapters": [
+            {
+              "chapterId": "gifts-from-a-small-kingdom",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-209",
+                  "path": "illustrations/historic/tegner-leaf-209.webp",
+                  "alt": "The emperor and princess with her attendants examine the nightingale in an opened box.",
+                  "placement": "full-width",
+                  "width": 747,
+                  "height": 466,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "princess-rejects"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-musical-pot",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-208",
+                  "path": "illustrations/historic/tegner-leaf-208.webp",
+                  "alt": "The swineherd sits in his little room beside the bell-pot.",
+                  "placement": "full-width",
+                  "width": 624,
+                  "height": 783,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "bell-pot"
+                }
+              ]
+            },
+            {
+              "chapterId": "rain-and-revelation",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-214",
+                  "path": "illustrations/historic/tegner-leaf-214.webp",
+                  "alt": "A distressed princess shelters under an umbrella on stone steps.",
+                  "placement": "full-width",
+                  "width": 460,
+                  "height": 467,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "rain"
+                }
+              ]
+            },
+            {
+              "chapterId": "a-closed-door",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-215",
+                  "path": "illustrations/historic/tegner-leaf-215.webp",
+                  "alt": "A symmetrical ornamental tailpiece with curving forms.",
+                  "placement": "full-width",
+                  "width": 340,
+                  "height": 308,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "closed-door"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "gifts-from-a-small-kingdom",
+              "illustrations": [
+                {
+                  "id": "generated-01-rose-and-bird",
+                  "blockId": "rose-and-bird",
+                  "path": "illustrations/generated/the-swineherd-01-rose-and-bird.webp",
+                  "alt": "The prince listens to a nightingale perched on his finger, beside a red rose and two silver caskets.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-opened-gifts",
+                  "blockId": "princess-rejects",
+                  "path": "illustrations/generated/the-swineherd-02-opened-gifts.webp",
+                  "alt": "The emperor, princess and two attendants look at a nightingale, red rose and two silver caskets.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-musical-pot",
+              "illustrations": [
+                {
+                  "id": "generated-03-pigsty",
+                  "blockId": "swineherd-disguise",
+                  "path": "illustrations/generated/the-swineherd-03-pigsty.webp",
+                  "alt": "The disguised prince tends pigs beside his little wooden room.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-bell-pot",
+                  "blockId": "bell-pot",
+                  "path": "illustrations/generated/the-swineherd-04-bell-pot.webp",
+                  "alt": "The swineherd’s enchanted bell-pot catches the princess’s attention near the pigsty.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-wonderful-rattle",
+              "illustrations": [
+                {
+                  "id": "generated-05-wonderful-rattle",
+                  "blockId": "rattle",
+                  "path": "illustrations/generated/the-swineherd-05-wonderful-rattle.webp",
+                  "alt": "The prince shows a beautifully made musical rattle to the princess from a respectful distance.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-counting-coins",
+                  "blockId": "friends-refuse",
+                  "path": "illustrations/generated/the-swineherd-06-counting-coins.webp",
+                  "alt": "The princess counts silver coins as her two attendants stand nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "rain-and-revelation",
+              "illustrations": [
+                {
+                  "id": "generated-07-emperor-balcony",
+                  "blockId": "emperor-discovers",
+                  "path": "illustrations/generated/the-swineherd-07-emperor-balcony.webp",
+                  "alt": "The emperor looks from his balcony towards the pigsty.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-rainy-princess",
+                  "blockId": "rain",
+                  "path": "illustrations/generated/the-swineherd-08-rainy-princess.webp",
+                  "alt": "The princess sits beneath an umbrella in the rain outside the palace.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-closed-door",
+              "illustrations": [
+                {
+                  "id": "generated-09-prince-revealed",
+                  "blockId": "reveal",
+                  "path": "illustrations/generated/the-swineherd-09-prince-revealed.webp",
+                  "alt": "The prince appears in his royal clothes while the princess watches in astonishment.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-closed-gate",
+                  "blockId": "closed-door",
+                  "path": "illustrations/generated/the-swineherd-10-closed-gate.webp",
+                  "alt": "The princess stands outside the prince’s closed castle gate.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900, The Swineherd, pp. 175–183; body pp. 177–178, 181–183, plate p. 179 and blank p. 180",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Complete named historical English story, collated against actual 1900 physical scan and exact-edition transcript. No intentional abridgment or substitution. Reflow and verified typographical corrections only. UK/US rights verified."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Actual exact historical illustration crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historic and original illustration sets. Leaf211 Classic-only because its kiss-bargaining scene does not match modern coin payment. Leaf215 closing ornament requalified and anchored only to ending."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1841,
+        "curatorNotes": "Original Modern preserves the rose and nightingale, disguise, pigs, magical bell-pot and rattle, escalating ten and hundred payments, emperor's discovery, rain, revealed prince and separation. It replaces coerced kiss transactions with agreed coin prices, avoids racialized disguise and physical punishment, and makes clear that declining a marriage proposal is legitimate and manipulation is not acceptable. The Classic retains historical face-blackening, coercive kiss bargaining, physical punishment and harsh gendered judgment; recommend adult co-reading. Historical kiss plate restricted to Classic. No practical hot-steam handling or music reproduction."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Swineherd",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Swineherd",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Swineherd",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Swineherd",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Swineherd",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Swineherd",
+          "path": "editions/full-classic/pages/page-06.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual exact historical illustration crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historic and original illustration sets. Leaf211 Classic-only because its kiss-bargaining scene does not match modern coin payment. Leaf215 closing ornament requalified and anchored only to ending."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-208",
+                  "path": "illustrations/historic/tegner-leaf-208.webp",
+                  "alt": "The swineherd sits in his little room beside the bell-pot.",
+                  "placement": "full-width",
+                  "width": 624,
+                  "height": 783,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p022"
+                },
+                {
+                  "id": "tegner-leaf-209",
+                  "path": "illustrations/historic/tegner-leaf-209.webp",
+                  "alt": "The emperor and princess with her attendants examine the nightingale in an opened box.",
+                  "placement": "full-width",
+                  "width": 747,
+                  "height": 466,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p012"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-211",
+                  "path": "illustrations/historic/tegner-leaf-211.webp",
+                  "alt": "The emperor approaches the attendants gathered round the princess and swineherd by the pigsty.",
+                  "placement": "full-width",
+                  "width": 741,
+                  "height": 1032,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p057"
+                },
+                {
+                  "id": "tegner-leaf-214",
+                  "path": "illustrations/historic/tegner-leaf-214.webp",
+                  "alt": "A distressed princess shelters under an umbrella on stone steps.",
+                  "placement": "full-width",
+                  "width": 460,
+                  "height": 467,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p059"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-215",
+                  "path": "illustrations/historic/tegner-leaf-215.webp",
+                  "alt": "A symmetrical ornamental tailpiece with curving forms.",
+                  "placement": "full-width",
+                  "width": 340,
+                  "height": 308,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p064"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-rose-and-bird",
+                  "blockId": "original-p004",
+                  "path": "illustrations/generated/the-swineherd-01-rose-and-bird.webp",
+                  "alt": "The prince listens to a nightingale perched on his finger, beside a red rose and two silver caskets.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-opened-gifts",
+                  "blockId": "original-p012",
+                  "path": "illustrations/generated/the-swineherd-02-opened-gifts.webp",
+                  "alt": "The emperor, princess and two attendants look at a nightingale, red rose and two silver caskets.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-03-pigsty",
+                  "blockId": "original-p022",
+                  "path": "illustrations/generated/the-swineherd-03-pigsty.webp",
+                  "alt": "The disguised prince tends pigs beside his little wooden room.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-bell-pot",
+                  "blockId": "original-p022",
+                  "path": "illustrations/generated/the-swineherd-04-bell-pot.webp",
+                  "alt": "The swineherd’s enchanted bell-pot catches the princess’s attention near the pigsty.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-05-wonderful-rattle",
+                  "blockId": "original-p047",
+                  "path": "illustrations/generated/the-swineherd-05-wonderful-rattle.webp",
+                  "alt": "The prince shows a beautifully made musical rattle to the princess from a respectful distance.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-07-emperor-balcony",
+                  "blockId": "original-p055",
+                  "path": "illustrations/generated/the-swineherd-07-emperor-balcony.webp",
+                  "alt": "The emperor looks from his balcony towards the pigsty.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-rainy-princess",
+                  "blockId": "original-p059",
+                  "path": "illustrations/generated/the-swineherd-08-rainy-princess.webp",
+                  "alt": "The princess sits beneath an umbrella in the rain outside the palace.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-09-prince-revealed",
+                  "blockId": "original-p061",
+                  "path": "illustrations/generated/the-swineherd-09-prince-revealed.webp",
+                  "alt": "The prince appears in his royal clothes while the princess watches in astonishment.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-closed-gate",
+                  "blockId": "original-p063",
+                  "path": "illustrations/generated/the-swineherd-10-closed-gate.webp",
+                  "alt": "The princess stands outside the prince’s closed castle gate.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "title": "The Shepherdess and the Chimney Sweep",
+  "historicalTitle": "The Shepherdess and the Chimney-Sweep",
+  "edition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900",
+  "scanUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+  "scanSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+  "physicalPageRange": "pp. 327–333; body pp. 329–333",
+  "pdfLeaves": "359–365",
+  "bodyLeaves": [361, 362, 363, 364, 365],
+  "transcriptUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Shepherdess_and_the_Chimney-sweep",
+  "transcriptBytes": 83885,
+  "transcriptSha256": "45ffddf9b4dda590c0743f487d77318bc17d3f4d6f5954ba069a6ec4deb7191c",
+  "primaryTextMethod": "Complete linked same-edition Wikisource story body read against actual physical leaves rendered at 2.8x; all ten body pages visually checked. CSS and standalone illustration captions removed; split or continued paragraphs reunited following physical typography. Three original Swineherd two-line refrains retained. Observed OCR transcription defects corrected only. No other edition or omitted narrative.",
+  "rawAlignment": {
+    "ratio": 0.9793388429752066,
+    "sourceTokens": 1917,
+    "scanOcrTokens": 1955,
+    "notes": "OCR includes headers, caption fragments and split words; physical scanned page is authoritative."
+  },
+  "explicitCorrections": [
+    {
+      "htmlParagraph": 40,
+      "transcription": "lieutenaut",
+      "physicalReading": "lieutenant"
+    }
+  ],
+  "sourceParagraphs": 35,
+  "paragraphBlocks": 35,
+  "classicWordCount": 1849,
+  "pageCount": 7,
+  "verseIncluded": false,
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Shepherdess and the Chimney-Sweep",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "Continued (6)",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "Continued (7)",
+      "path": "editions/full-classic/pages/page-07.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "original-p001": "page-01",
+    "original-p002": "page-01",
+    "original-p003": "page-02",
+    "original-p004": "page-02",
+    "original-p005": "page-02",
+    "original-p006": "page-02",
+    "original-p007": "page-02",
+    "original-p008": "page-02",
+    "original-p009": "page-03",
+    "original-p010": "page-03",
+    "original-p011": "page-03",
+    "original-p012": "page-03",
+    "original-p013": "page-03",
+    "original-p014": "page-03",
+    "original-p015": "page-04",
+    "original-p016": "page-04",
+    "original-p017": "page-04",
+    "original-p018": "page-04",
+    "original-p019": "page-04",
+    "original-p020": "page-04",
+    "original-p021": "page-04",
+    "original-p022": "page-04",
+    "original-p023": "page-05",
+    "original-p024": "page-05",
+    "original-p025": "page-05",
+    "original-p026": "page-05",
+    "original-p027": "page-06",
+    "original-p028": "page-06",
+    "original-p029": "page-06",
+    "original-p030": "page-06",
+    "original-p031": "page-06",
+    "original-p032": "page-06",
+    "original-p033": "page-06",
+    "original-p034": "page-07",
+    "original-p035": "page-07"
+  },
+  "visualReview": "Every body leaf viewed at readable size and compared with complete witness; every actual selected history crop viewed. Leaf360 intentionally excluded from both selectable sets."
+}

@@ -1,0 +1,159 @@
+{
+  "title": "The Golden Bird",
+  "translation": "Lucy Crane (1842–1882)",
+  "namedText": "Macmillan 1886, PG19068 text; later Dropbox/Dover matter excluded",
+  "namedTextUrl": "https://www.gutenberg.org/ebooks/19068",
+  "namedTextHTMLSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+  "physicalEdition": "Household Stories, Lucy and Walter Crane, Macmillan, London, 1882 (title leaf 13; early physical edition, not represented as a direct 1886 scan or claimed first impression)",
+  "physicalScanUrl": "https://archive.org/details/householdstories00grimrich",
+  "physicalScanSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+  "printedTextPages": [236, 237, 238, 239, 240, 241, 242, 243],
+  "physicalPDFLeaves": [272, 275, 276, 277, 278, 279, 280, 281],
+  "rawOCRTokenAgreement": 0.9952441344324667,
+  "normalizedNarrativeTokens": 3149,
+  "rawOCRTokens": 3159,
+  "lexicalDiscrepanciesAllReviewed": [
+    "beautiful/beauti ful",
+    "following/follow ing",
+    "evening/even ing",
+    "merriment/merri ment",
+    "everything/every thing",
+    "rejoicing/re joicing",
+    "nobody/no body",
+    "warning/warn ing",
+    "surrounded/sur rounded",
+    "anything/any thing"
+  ],
+  "lexicalAgreementAfterCorrectingOCRLineSplitsAndRecognition": 1.0,
+  "namedSourceParagraphVerseBlocks": 59,
+  "footnoteRetained": null,
+  "textSha256": "be02891545a21c286091541ab44f2cbda8488ea81272f14224b2fc5b0ff7339f",
+  "classicChapters": [
+    {
+      "id": "page-01",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-08.md"
+    },
+    {
+      "id": "page-09",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-09.md"
+    },
+    {
+      "id": "page-10",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-10.md"
+    },
+    {
+      "id": "page-11",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-11.md"
+    },
+    {
+      "id": "page-12",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-12.md"
+    },
+    {
+      "id": "page-13",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-13.md"
+    }
+  ],
+  "blockToChapter": {
+    "p001": "page-01",
+    "p002": "page-02",
+    "p003": "page-02",
+    "p004": "page-02",
+    "p005": "page-02",
+    "p006": "page-03",
+    "p007": "page-03",
+    "p008": "page-03",
+    "p009": "page-03",
+    "p010": "page-03",
+    "p011": "page-03",
+    "p012": "page-04",
+    "p013": "page-04",
+    "p014": "page-05",
+    "p015": "page-05",
+    "p016": "page-06",
+    "p017": "page-06",
+    "p018": "page-06",
+    "p019": "page-07",
+    "p020": "page-07",
+    "p021": "page-08",
+    "p022": "page-08",
+    "p023": "page-08",
+    "p024": "page-08",
+    "p025": "page-09",
+    "p026": "page-09",
+    "p027": "page-09",
+    "p028": "page-09",
+    "p029": "page-09",
+    "p030": "page-09",
+    "p031": "page-09",
+    "p032": "page-10",
+    "p033": "page-10",
+    "p034": "page-10",
+    "p035": "page-10",
+    "p036": "page-10",
+    "p037": "page-10",
+    "p038": "page-10",
+    "p039": "page-10",
+    "p040": "page-10",
+    "p041": "page-11",
+    "p042": "page-11",
+    "p043": "page-11",
+    "p044": "page-11",
+    "p045": "page-11",
+    "p046": "page-11",
+    "p047": "page-11",
+    "p048": "page-11",
+    "p049": "page-12",
+    "p050": "page-12",
+    "p051": "page-12",
+    "p052": "page-12",
+    "p053": "page-12",
+    "p054": "page-12",
+    "p055": "page-12",
+    "p056": "page-13",
+    "p057": "page-13",
+    "p058": "page-13",
+    "p059": "page-13"
+  }
+}

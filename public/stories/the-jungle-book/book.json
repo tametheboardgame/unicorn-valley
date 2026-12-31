@@ -1,0 +1,1510 @@
+{
+  "schemaVersion": 2,
+  "id": "the-jungle-book",
+  "title": "The Jungle Book",
+  "description": "Seven extraordinary animal adventures and seven companion poems from Rudyard Kipling’s 1894 collection. Meet Mowgli and the wolves, the white seal Kotick, Rikki the mongoose, Little Toomai and many more. Read the original illustrated retelling or the complete historical text.",
+  "catalogueBlurb": "Seven animal adventures, seven companion poems, and a world of wonder.",
+  "cover": {
+    "path": "illustrations/generated/the-jungle-book-cover.webp",
+    "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag."
+  },
+  "series": null,
+  "tags": ["animals", "jungle", "classics", "adventure", "poetry", "friendship"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Adventure", "Classics", "Animals"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Longer Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Rudyard Kipling, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original age-aware retelling of the entire 1894 collection",
+          "sourceUrl": "https://archive.org/details/junglebook04kiplgoog",
+          "notes": "Seven complete stories and seven companion poems, 26 narrative/poem scenes. Animal speech and secret events are fantasy. No modern franchise adaptation."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New original artwork for Everhorn Story House",
+          "notes": "All 27 original illustrations visually checked against accepted character continuity, narrative chronology and age-appropriate composition. Exact selected Drive originals and actual canonical WIF WebPs verified byte-for-byte and visually reviewed. No modern publisher or film artwork."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern reading edition"
+        },
+        "originalPublicationYear": 1894,
+        "curatorNotes": "A gentle original retelling for young readers, including moments of peril and animal welfare. The historical original is available separately."
+      },
+      "chapters": [
+        {
+          "id": "modern-01",
+          "title": "Mowgli's Brothers",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "modern-02",
+          "title": "Hunting-Song of the Seeonee Pack",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "modern-03",
+          "title": "Kaa's Hunting",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "modern-04",
+          "title": "Road-Song of the Bandar-Log",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "modern-05",
+          "title": "Tiger! Tiger!",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "modern-06",
+          "title": "Mowgli's Song",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "modern-07",
+          "title": "The White Seal",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "modern-08",
+          "title": "Lukannon",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "modern-09",
+          "title": "Rikki-Tikki-Tavi",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "modern-10",
+          "title": "Darzee's Chaunt",
+          "path": "chapters/10.md"
+        },
+        {
+          "id": "modern-11",
+          "title": "Toomai of the Elephants",
+          "path": "chapters/11.md"
+        },
+        {
+          "id": "modern-12",
+          "title": "Shiv and the Grasshopper",
+          "path": "chapters/12.md"
+        },
+        {
+          "id": "modern-13",
+          "title": "Her Majesty's Servants",
+          "path": "chapters/13.md"
+        },
+        {
+          "id": "modern-14",
+          "title": "Parade-Song of the Camp Animals",
+          "path": "chapters/14.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New original artwork for Everhorn Story House",
+            "notes": "All 27 original illustrations visually checked against accepted character continuity, narrative chronology and age-appropriate composition. Exact selected Drive originals and actual canonical WIF WebPs verified byte-for-byte and visually reviewed. No modern publisher or film artwork."
+          },
+          "chapters": [
+            {
+              "chapterId": "modern-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-a-little-brother",
+                  "blockId": "01-a-little-brother",
+                  "path": "illustrations/generated/the-jungle-book-01-a-little-brother.webp",
+                  "alt": "Little Mowgli smiles at Mother Wolf inside the rocky den as four wolf cubs snuggle beside her and Father Wolf watches.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-council-rock",
+                  "blockId": "02-council-rock",
+                  "path": "illustrations/generated/the-jungle-book-02-council-rock.webp",
+                  "alt": "Older Mowgli listens to Baloo and Bagheera among the wolves at Council Rock.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-03-red-flower",
+                  "blockId": "03-red-flower",
+                  "path": "illustrations/generated/the-jungle-book-03-red-flower.webp",
+                  "alt": "Mowgli and old Akela stand near Council Rock as Shere Khan and the other wolves withdraw.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-02",
+              "illustrations": [
+                {
+                  "id": "generated-04-pack-sings",
+                  "blockId": "04-pack-sings",
+                  "path": "illustrations/generated/the-jungle-book-04-pack-sings.webp",
+                  "alt": "Four grown wolf siblings walk together across a forest ridge at dawn.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-03",
+              "illustrations": [
+                {
+                  "id": "generated-05-lesson",
+                  "blockId": "05-lesson",
+                  "path": "illustrations/generated/the-jungle-book-05-lesson.webp",
+                  "alt": "Mowgli listens to Baloo’s lesson while the curious monkeys watch from the branches.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-cold-lairs",
+                  "blockId": "06-cold-lairs",
+                  "path": "illustrations/generated/the-jungle-book-06-cold-lairs.webp",
+                  "alt": "Mowgli waits in the ruined courtyard of the Cold Lairs while the monkeys play on the far arch.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-older-friend",
+                  "blockId": "07-older-friend",
+                  "path": "illustrations/generated/the-jungle-book-07-older-friend.webp",
+                  "alt": "Mowgli stands beside Baloo and Bagheera and thanks Kaa from across the moonlit ruined courtyard.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-04",
+              "illustrations": [
+                {
+                  "id": "generated-08-noisy-troop",
+                  "blockId": "08-noisy-troop",
+                  "path": "illustrations/generated/the-jungle-book-08-noisy-troop.webp",
+                  "alt": "A playful troop of grey langurs chatter and swing among the old stone arches and branches.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-05",
+              "illustrations": [
+                {
+                  "id": "generated-09-human-home",
+                  "blockId": "09-human-home",
+                  "path": "illustrations/generated/the-jungle-book-09-human-home.webp",
+                  "alt": "Messua warmly welcomes Mowgli at her village doorway with food and new clothes.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-grey-brother",
+                  "blockId": "10-grey-brother",
+                  "path": "illustrations/generated/the-jungle-book-10-grey-brother.webp",
+                  "alt": "Mowgli listens to Grey Brother and Akela among the village fields, with buffalo grazing beyond.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-11-two-homes",
+                  "blockId": "11-two-homes",
+                  "path": "illustrations/generated/the-jungle-book-11-two-homes.webp",
+                  "alt": "Mowgli returns to Council Rock and smiles at the wolves and Bagheera.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-06",
+              "illustrations": [
+                {
+                  "id": "generated-12-mowglis-song",
+                  "blockId": "12-mowglis-song",
+                  "path": "illustrations/generated/the-jungle-book-12-mowglis-song.webp",
+                  "alt": "Mowgli sits on Council Rock with his four wolf brothers, looking at the moon above the warmly lit village below.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-07",
+              "illustrations": [
+                {
+                  "id": "generated-13-little-seal",
+                  "blockId": "13-little-seal",
+                  "path": "illustrations/generated/the-jungle-book-13-little-seal.webp",
+                  "alt": "White seal pup Kotick rests beside Matkah on the stony shore while Sea Catch watches the sea.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-14-wide-ocean",
+                  "blockId": "14-wide-ocean",
+                  "path": "illustrations/generated/the-jungle-book-14-wide-ocean.webp",
+                  "alt": "The grown white seal Kotick swims beside two huge gentle sea cows towards the rocky sea passage.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-15-seals-beach",
+                  "blockId": "15-seals-beach",
+                  "path": "illustrations/generated/the-jungle-book-15-seals-beach.webp",
+                  "alt": "The white seal Kotick leads brown seal families to a sheltered sandy cove where their young can play safely.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-08",
+              "illustrations": [
+                {
+                  "id": "generated-16-lukannon",
+                  "blockId": "16-lukannon",
+                  "path": "illustrations/generated/the-jungle-book-16-lukannon.webp",
+                  "alt": "The white seal Kotick rests above the peaceful cove at dawn, with seal families and playing pups along the beach.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-09",
+              "illustrations": [
+                {
+                  "id": "generated-17-mongoose-door",
+                  "blockId": "17-mongoose-door",
+                  "path": "illustrations/generated/the-jungle-book-17-mongoose-door.webp",
+                  "alt": "Teddy and his parents look kindly at the tiny mongoose resting in a warm cloth-lined basket on the veranda.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-18-garden",
+                  "blockId": "18-garden",
+                  "path": "illustrations/generated/the-jungle-book-18-garden.webp",
+                  "alt": "Rikki listens to Darzee and his mate beside the stitched leaf nest while Chuchundra watches from the flowers.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-19-brave-friend",
+                  "blockId": "19-brave-friend",
+                  "path": "illustrations/generated/the-jungle-book-19-brave-friend.webp",
+                  "alt": "Teddy and his parents smile at Rikki, safe again on the sunlit veranda.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-10",
+              "illustrations": [
+                {
+                  "id": "generated-20-tailorbird-sings",
+                  "blockId": "20-tailorbird-sings",
+                  "path": "illustrations/generated/the-jungle-book-20-tailorbird-sings.webp",
+                  "alt": "Darzee and his mate sing above their sewn-leaf nest as Rikki the mongoose rests below in the bright garden.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-11",
+              "illustrations": [
+                {
+                  "id": "generated-21-little-keeper",
+                  "blockId": "21-little-keeper",
+                  "path": "illustrations/generated/the-jungle-book-21-little-keeper.webp",
+                  "alt": "Little Toomai and his father look up at elderly Kala Nag at the forest camp, while Petersen Sahib watches nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-22-secret-dance",
+                  "blockId": "22-secret-dance",
+                  "path": "illustrations/generated/the-jungle-book-22-secret-dance.webp",
+                  "alt": "Little Toomai watches the secret moonlit elephant dance from Kala Nag’s stationary broad back.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-12",
+              "illustrations": [
+                {
+                  "id": "generated-23-mothers-song",
+                  "blockId": "23-mothers-song",
+                  "path": "illustrations/generated/the-jungle-book-23-mothers-song.webp",
+                  "alt": "Little Toomai’s mother watches her sleeping baby while a grasshopper quietly nibbles a leaf.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-13",
+              "illustrations": [
+                {
+                  "id": "generated-24-rain-camp",
+                  "blockId": "24-rain-camp",
+                  "path": "illustrations/generated/the-jungle-book-24-rain-camp.webp",
+                  "alt": "Vixen and the visitor listen to the mule, young mule, horse, camel, elephant and two bullocks sheltered in the rainy camp.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-25-morning-camp",
+                  "blockId": "25-morning-camp",
+                  "path": "illustrations/generated/the-jungle-book-25-morning-camp.webp",
+                  "alt": "The visitor and Vixen watch a peaceful animal procession while the local officer speaks with the visiting chief.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "modern-14",
+              "illustrations": [
+                {
+                  "id": "generated-26-everyone-part",
+                  "blockId": "26-everyone-part",
+                  "path": "illustrations/generated/the-jungle-book-26-everyone-part.webp",
+                  "alt": "The elephants, camel, horse, mules and pair of bullocks travel peacefully together in the green countryside.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultIllustrationSetId": "modern"
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Rudyard Kipling",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Rudyard Kipling, The Jungle Book, New York: The Century Co., 1894, Harvard University copy",
+          "sourceUrl": "https://archive.org/details/junglebook04kiplgoog",
+          "notes": "Complete Preface, seven stories, original epigraphs and seven companion poems; lexical collation across every physical leaf to named witness and independent PG236, zero unexplained long spans. The same-witness WS text supplies the complete Preface omitted by PG35997."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "W. H. Drake (1856–1926), six individually signed original 1894 illustrations",
+          "sourceUrl": "https://archive.org/details/junglebook04kiplgoog",
+          "notes": "Six individually attributed illustrations visually collated to the exact Harvard Century 1894 printed witness and Gutenberg 35997 crops. UK life+70 and US publication term elapsed; all other contributor illustrations and unknown binding held. Historical art exclusively Full Classic."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete original 1894 text arrangement with six qualified historical illustrations"
+        },
+        "originalPublicationYear": 1894,
+        "curatorNotes": "The complete original retains historical colonial language and period prejudices, threats and animal harm. The gentler Modern retelling is recommended for young readers."
+      },
+      "defaultIllustrationSetId": "classic",
+      "chapters": [
+        {
+          "id": "classic-00-page-01",
+          "title": "Preface",
+          "path": "editions/full-classic/pages/classic-00-page-01.md"
+        },
+        {
+          "id": "classic-01-page-01",
+          "title": "Mowgli's Brothers",
+          "path": "editions/full-classic/pages/classic-01-page-01.md"
+        },
+        {
+          "id": "classic-01-page-02",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-02.md"
+        },
+        {
+          "id": "classic-01-page-03",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-03.md"
+        },
+        {
+          "id": "classic-01-page-04",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-04.md"
+        },
+        {
+          "id": "classic-01-page-05",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-05.md"
+        },
+        {
+          "id": "classic-01-page-06",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-06.md"
+        },
+        {
+          "id": "classic-01-page-07",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-07.md"
+        },
+        {
+          "id": "classic-01-page-08",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-08.md"
+        },
+        {
+          "id": "classic-01-page-09",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-09.md"
+        },
+        {
+          "id": "classic-01-page-10",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-10.md"
+        },
+        {
+          "id": "classic-01-page-11",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-11.md"
+        },
+        {
+          "id": "classic-01-page-12",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-12.md"
+        },
+        {
+          "id": "classic-01-page-13",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-13.md"
+        },
+        {
+          "id": "classic-01-page-14",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-14.md"
+        },
+        {
+          "id": "classic-01-page-15",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-15.md"
+        },
+        {
+          "id": "classic-01-page-16",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-16.md"
+        },
+        {
+          "id": "classic-01-page-17",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-17.md"
+        },
+        {
+          "id": "classic-01-page-18",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-18.md"
+        },
+        {
+          "id": "classic-01-page-19",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-19.md"
+        },
+        {
+          "id": "classic-01-page-20",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-20.md"
+        },
+        {
+          "id": "classic-01-page-21",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-21.md"
+        },
+        {
+          "id": "classic-01-page-22",
+          "title": "Mowgli's Brothers (continued)",
+          "path": "editions/full-classic/pages/classic-01-page-22.md"
+        },
+        {
+          "id": "classic-02-page-01",
+          "title": "Hunting-Song of the Seeonee Pack",
+          "path": "editions/full-classic/pages/classic-02-page-01.md"
+        },
+        {
+          "id": "classic-03-page-01",
+          "title": "Kaa's Hunting",
+          "path": "editions/full-classic/pages/classic-03-page-01.md"
+        },
+        {
+          "id": "classic-03-page-02",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-02.md"
+        },
+        {
+          "id": "classic-03-page-03",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-03.md"
+        },
+        {
+          "id": "classic-03-page-04",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-04.md"
+        },
+        {
+          "id": "classic-03-page-05",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-05.md"
+        },
+        {
+          "id": "classic-03-page-06",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-06.md"
+        },
+        {
+          "id": "classic-03-page-07",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-07.md"
+        },
+        {
+          "id": "classic-03-page-08",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-08.md"
+        },
+        {
+          "id": "classic-03-page-09",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-09.md"
+        },
+        {
+          "id": "classic-03-page-10",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-10.md"
+        },
+        {
+          "id": "classic-03-page-11",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-11.md"
+        },
+        {
+          "id": "classic-03-page-12",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-12.md"
+        },
+        {
+          "id": "classic-03-page-13",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-13.md"
+        },
+        {
+          "id": "classic-03-page-14",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-14.md"
+        },
+        {
+          "id": "classic-03-page-15",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-15.md"
+        },
+        {
+          "id": "classic-03-page-16",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-16.md"
+        },
+        {
+          "id": "classic-03-page-17",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-17.md"
+        },
+        {
+          "id": "classic-03-page-18",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-18.md"
+        },
+        {
+          "id": "classic-03-page-19",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-19.md"
+        },
+        {
+          "id": "classic-03-page-20",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-20.md"
+        },
+        {
+          "id": "classic-03-page-21",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-21.md"
+        },
+        {
+          "id": "classic-03-page-22",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-22.md"
+        },
+        {
+          "id": "classic-03-page-23",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-23.md"
+        },
+        {
+          "id": "classic-03-page-24",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-24.md"
+        },
+        {
+          "id": "classic-03-page-25",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-25.md"
+        },
+        {
+          "id": "classic-03-page-26",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-26.md"
+        },
+        {
+          "id": "classic-03-page-27",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-27.md"
+        },
+        {
+          "id": "classic-03-page-28",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-28.md"
+        },
+        {
+          "id": "classic-03-page-29",
+          "title": "Kaa's Hunting (continued)",
+          "path": "editions/full-classic/pages/classic-03-page-29.md"
+        },
+        {
+          "id": "classic-04-page-01",
+          "title": "Road-Song of the Bandar-log",
+          "path": "editions/full-classic/pages/classic-04-page-01.md"
+        },
+        {
+          "id": "classic-05-page-01",
+          "title": "\"Tiger! Tiger!\"",
+          "path": "editions/full-classic/pages/classic-05-page-01.md"
+        },
+        {
+          "id": "classic-05-page-02",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-02.md"
+        },
+        {
+          "id": "classic-05-page-03",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-03.md"
+        },
+        {
+          "id": "classic-05-page-04",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-04.md"
+        },
+        {
+          "id": "classic-05-page-05",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-05.md"
+        },
+        {
+          "id": "classic-05-page-06",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-06.md"
+        },
+        {
+          "id": "classic-05-page-07",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-07.md"
+        },
+        {
+          "id": "classic-05-page-08",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-08.md"
+        },
+        {
+          "id": "classic-05-page-09",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-09.md"
+        },
+        {
+          "id": "classic-05-page-10",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-10.md"
+        },
+        {
+          "id": "classic-05-page-11",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-11.md"
+        },
+        {
+          "id": "classic-05-page-12",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-12.md"
+        },
+        {
+          "id": "classic-05-page-13",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-13.md"
+        },
+        {
+          "id": "classic-05-page-14",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-14.md"
+        },
+        {
+          "id": "classic-05-page-15",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-15.md"
+        },
+        {
+          "id": "classic-05-page-16",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-16.md"
+        },
+        {
+          "id": "classic-05-page-17",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-17.md"
+        },
+        {
+          "id": "classic-05-page-18",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-18.md"
+        },
+        {
+          "id": "classic-05-page-19",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-19.md"
+        },
+        {
+          "id": "classic-05-page-20",
+          "title": "\"Tiger! Tiger!\" (continued)",
+          "path": "editions/full-classic/pages/classic-05-page-20.md"
+        },
+        {
+          "id": "classic-06-page-01",
+          "title": "Mowgli's Song",
+          "path": "editions/full-classic/pages/classic-06-page-01.md"
+        },
+        {
+          "id": "classic-07-page-01",
+          "title": "The White Seal",
+          "path": "editions/full-classic/pages/classic-07-page-01.md"
+        },
+        {
+          "id": "classic-07-page-02",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-02.md"
+        },
+        {
+          "id": "classic-07-page-03",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-03.md"
+        },
+        {
+          "id": "classic-07-page-04",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-04.md"
+        },
+        {
+          "id": "classic-07-page-05",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-05.md"
+        },
+        {
+          "id": "classic-07-page-06",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-06.md"
+        },
+        {
+          "id": "classic-07-page-07",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-07.md"
+        },
+        {
+          "id": "classic-07-page-08",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-08.md"
+        },
+        {
+          "id": "classic-07-page-09",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-09.md"
+        },
+        {
+          "id": "classic-07-page-10",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-10.md"
+        },
+        {
+          "id": "classic-07-page-11",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-11.md"
+        },
+        {
+          "id": "classic-07-page-12",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-12.md"
+        },
+        {
+          "id": "classic-07-page-13",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-13.md"
+        },
+        {
+          "id": "classic-07-page-14",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-14.md"
+        },
+        {
+          "id": "classic-07-page-15",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-15.md"
+        },
+        {
+          "id": "classic-07-page-16",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-16.md"
+        },
+        {
+          "id": "classic-07-page-17",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-17.md"
+        },
+        {
+          "id": "classic-07-page-18",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-18.md"
+        },
+        {
+          "id": "classic-07-page-19",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-19.md"
+        },
+        {
+          "id": "classic-07-page-20",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-20.md"
+        },
+        {
+          "id": "classic-07-page-21",
+          "title": "The White Seal (continued)",
+          "path": "editions/full-classic/pages/classic-07-page-21.md"
+        },
+        {
+          "id": "classic-08-page-01",
+          "title": "Lukannon",
+          "path": "editions/full-classic/pages/classic-08-page-01.md"
+        },
+        {
+          "id": "classic-09-page-01",
+          "title": "\"Rikki-Tikki-Tavi\"",
+          "path": "editions/full-classic/pages/classic-09-page-01.md"
+        },
+        {
+          "id": "classic-09-page-02",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-02.md"
+        },
+        {
+          "id": "classic-09-page-03",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-03.md"
+        },
+        {
+          "id": "classic-09-page-04",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-04.md"
+        },
+        {
+          "id": "classic-09-page-05",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-05.md"
+        },
+        {
+          "id": "classic-09-page-06",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-06.md"
+        },
+        {
+          "id": "classic-09-page-07",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-07.md"
+        },
+        {
+          "id": "classic-09-page-08",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-08.md"
+        },
+        {
+          "id": "classic-09-page-09",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-09.md"
+        },
+        {
+          "id": "classic-09-page-10",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-10.md"
+        },
+        {
+          "id": "classic-09-page-11",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-11.md"
+        },
+        {
+          "id": "classic-09-page-12",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-12.md"
+        },
+        {
+          "id": "classic-09-page-13",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-13.md"
+        },
+        {
+          "id": "classic-09-page-14",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-14.md"
+        },
+        {
+          "id": "classic-09-page-15",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-15.md"
+        },
+        {
+          "id": "classic-09-page-16",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-16.md"
+        },
+        {
+          "id": "classic-09-page-17",
+          "title": "\"Rikki-Tikki-Tavi\" (continued)",
+          "path": "editions/full-classic/pages/classic-09-page-17.md"
+        },
+        {
+          "id": "classic-10-page-01",
+          "title": "Darzee's Chaunt",
+          "path": "editions/full-classic/pages/classic-10-page-01.md"
+        },
+        {
+          "id": "classic-11-page-01",
+          "title": "Toomai of the Elephants",
+          "path": "editions/full-classic/pages/classic-11-page-01.md"
+        },
+        {
+          "id": "classic-11-page-02",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-02.md"
+        },
+        {
+          "id": "classic-11-page-03",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-03.md"
+        },
+        {
+          "id": "classic-11-page-04",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-04.md"
+        },
+        {
+          "id": "classic-11-page-05",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-05.md"
+        },
+        {
+          "id": "classic-11-page-06",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-06.md"
+        },
+        {
+          "id": "classic-11-page-07",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-07.md"
+        },
+        {
+          "id": "classic-11-page-08",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-08.md"
+        },
+        {
+          "id": "classic-11-page-09",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-09.md"
+        },
+        {
+          "id": "classic-11-page-10",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-10.md"
+        },
+        {
+          "id": "classic-11-page-11",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-11.md"
+        },
+        {
+          "id": "classic-11-page-12",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-12.md"
+        },
+        {
+          "id": "classic-11-page-13",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-13.md"
+        },
+        {
+          "id": "classic-11-page-14",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-14.md"
+        },
+        {
+          "id": "classic-11-page-15",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-15.md"
+        },
+        {
+          "id": "classic-11-page-16",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-16.md"
+        },
+        {
+          "id": "classic-11-page-17",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-17.md"
+        },
+        {
+          "id": "classic-11-page-18",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-18.md"
+        },
+        {
+          "id": "classic-11-page-19",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-19.md"
+        },
+        {
+          "id": "classic-11-page-20",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-20.md"
+        },
+        {
+          "id": "classic-11-page-21",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-21.md"
+        },
+        {
+          "id": "classic-11-page-22",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-22.md"
+        },
+        {
+          "id": "classic-11-page-23",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-23.md"
+        },
+        {
+          "id": "classic-11-page-24",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-24.md"
+        },
+        {
+          "id": "classic-11-page-25",
+          "title": "Toomai of the Elephants (continued)",
+          "path": "editions/full-classic/pages/classic-11-page-25.md"
+        },
+        {
+          "id": "classic-12-page-01",
+          "title": "Shiv and the Grasshopper",
+          "path": "editions/full-classic/pages/classic-12-page-01.md"
+        },
+        {
+          "id": "classic-13-page-01",
+          "title": "Her Majesty's Servants",
+          "path": "editions/full-classic/pages/classic-13-page-01.md"
+        },
+        {
+          "id": "classic-13-page-02",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-02.md"
+        },
+        {
+          "id": "classic-13-page-03",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-03.md"
+        },
+        {
+          "id": "classic-13-page-04",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-04.md"
+        },
+        {
+          "id": "classic-13-page-05",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-05.md"
+        },
+        {
+          "id": "classic-13-page-06",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-06.md"
+        },
+        {
+          "id": "classic-13-page-07",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-07.md"
+        },
+        {
+          "id": "classic-13-page-08",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-08.md"
+        },
+        {
+          "id": "classic-13-page-09",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-09.md"
+        },
+        {
+          "id": "classic-13-page-10",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-10.md"
+        },
+        {
+          "id": "classic-13-page-11",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-11.md"
+        },
+        {
+          "id": "classic-13-page-12",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-12.md"
+        },
+        {
+          "id": "classic-13-page-13",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-13.md"
+        },
+        {
+          "id": "classic-13-page-14",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-14.md"
+        },
+        {
+          "id": "classic-13-page-15",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-15.md"
+        },
+        {
+          "id": "classic-13-page-16",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-16.md"
+        },
+        {
+          "id": "classic-13-page-17",
+          "title": "Her Majesty's Servants (continued)",
+          "path": "editions/full-classic/pages/classic-13-page-17.md"
+        },
+        {
+          "id": "classic-14-page-01",
+          "title": "Parade-Song of the Camp Animals",
+          "path": "editions/full-classic/pages/classic-14-page-01.md"
+        }
+      ],
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "W. H. Drake (1856–1926), six individually signed original 1894 illustrations",
+            "sourceUrl": "https://archive.org/details/junglebook04kiplgoog",
+            "notes": "Six individually attributed illustrations visually collated to the exact Harvard Century 1894 printed witness and Gutenberg 35997 crops. UK life+70 and US publication term elapsed; all other contributor illustrations and unknown binding held. Historical art exclusively Full Classic."
+          },
+          "chapters": [
+            {
+              "chapterId": "classic-01-page-03",
+              "illustrations": [
+                {
+                  "id": "gs02",
+                  "blockId": "s01-b019",
+                  "path": "illustrations/historic/gs02.webp",
+                  "alt": "Good luck go with you, O Chief of the Wolves",
+                  "width": 644,
+                  "height": 400,
+                  "placement": "full-width",
+                  "caption": "Good luck go with you, O Chief of the Wolves. Illustration by W. H. Drake, 1894."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-09-page-02",
+              "illustrations": [
+                {
+                  "id": "gs16",
+                  "blockId": "s09-b016",
+                  "path": "illustrations/historic/gs16.webp",
+                  "alt": "He put his nose into the ink",
+                  "width": 463,
+                  "height": 400,
+                  "placement": "full-width",
+                  "caption": "He put his nose into the ink. Illustration by W. H. Drake, 1894."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-09-page-03",
+              "illustrations": [
+                {
+                  "id": "gs19",
+                  "blockId": "s09-b021",
+                  "path": "illustrations/historic/gs19.webp",
+                  "alt": "We are very miserable, said Darzee",
+                  "width": 465,
+                  "height": 400,
+                  "placement": "full-width",
+                  "caption": "We are very miserable, said Darzee. Illustration by W. H. Drake, 1894."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-09-page-07",
+              "illustrations": [
+                {
+                  "id": "gs22",
+                  "blockId": "s09-b043",
+                  "path": "illustrations/historic/gs22.webp",
+                  "alt": "In the dark he ran up against Chuchundra, the muskrat",
+                  "width": 496,
+                  "height": 400,
+                  "placement": "full-width",
+                  "caption": "In the dark he ran up against Chuchundra, the muskrat. Illustration by W. H. Drake, 1894."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-09-page-16",
+              "illustrations": [
+                {
+                  "id": "gs26",
+                  "blockId": "s09-b114",
+                  "path": "illustrations/historic/gs26.webp",
+                  "alt": "It is all over",
+                  "width": 436,
+                  "height": 400,
+                  "placement": "full-width",
+                  "caption": "It is all over. Illustration by W. H. Drake, 1894."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-11-page-02",
+              "illustrations": [
+                {
+                  "id": "gs27",
+                  "blockId": "s11-b004",
+                  "path": "illustrations/historic/gs27.webp",
+                  "alt": "Kala Nag was the best-loved elephant in the service",
+                  "width": 585,
+                  "height": 400,
+                  "placement": "full-width",
+                  "caption": "Kala Nag was the best-loved elephant in the service. Illustration by W. H. Drake, 1894."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Selected compatible original artwork for Everhorn Story House",
+            "notes": "Six selected compatible Modern interpretations only, independently mapped to exact complete original text/poem anchors. Optional sparse set, not the 1894 original illustrations and not a claim that all 159 pages are illustrated. The six individually qualified historic Drake illustrations remain the separate default Classic set."
+          },
+          "chapters": [
+            {
+              "chapterId": "classic-04-page-01",
+              "illustrations": [
+                {
+                  "id": "classic-modern-08-noisy-troop",
+                  "blockId": "s04-b004",
+                  "path": "illustrations/generated/the-jungle-book-08-noisy-troop.webp",
+                  "alt": "A playful troop of grey langurs chatter and swing among the old stone arches and branches.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation of the Bandar-log’s playful company; not 1894 artwork."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-07-page-18",
+              "illustrations": [
+                {
+                  "id": "classic-modern-14-wide-ocean",
+                  "blockId": "s07-b090",
+                  "path": "illustrations/generated/the-jungle-book-14-wide-ocean.webp",
+                  "alt": "The grown white seal Kotick swims beside two huge gentle sea cows towards the rocky sea passage.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation: Kotick follows the sea cows."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-07-page-21",
+              "illustrations": [
+                {
+                  "id": "classic-modern-15-seals-beach",
+                  "blockId": "s07-b114",
+                  "path": "illustrations/generated/the-jungle-book-15-seals-beach.webp",
+                  "alt": "The white seal Kotick leads brown seal families to a sheltered sandy cove where their young can play safely.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation: Kotick’s new sheltered nursery."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-09-page-16",
+              "illustrations": [
+                {
+                  "id": "classic-modern-19-brave-friend",
+                  "blockId": "s09-b116",
+                  "path": "illustrations/generated/the-jungle-book-19-brave-friend.webp",
+                  "alt": "Teddy and his parents smile at Rikki, safe again on the sunlit veranda.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation: the relieved family welcomes Rikki back."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-10-page-01",
+              "illustrations": [
+                {
+                  "id": "classic-modern-20-tailorbird-sings",
+                  "blockId": "s10-b009",
+                  "path": "illustrations/generated/the-jungle-book-20-tailorbird-sings.webp",
+                  "alt": "Darzee and his mate sing above their sewn-leaf nest as Rikki the mongoose rests below in the bright garden.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation: Darzee’s praise, with his mate and Rikki in the garden."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-12-page-01",
+              "illustrations": [
+                {
+                  "id": "classic-modern-23-mothers-song",
+                  "blockId": "s12-b001",
+                  "path": "illustrations/generated/the-jungle-book-23-mothers-song.webp",
+                  "alt": "Little Toomai’s mother watches her sleeping baby while a grasshopper quietly nibbles a leaf.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern illustration of the mother’s lullaby."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-jungle-book-cover.webp",
+        "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New original artwork for Everhorn Story House",
+        "notes": "All 27 original illustrations visually checked against accepted character continuity, narrative chronology and age-appropriate composition. Exact selected Drive originals and actual canonical WIF WebPs verified byte-for-byte and visually reviewed. No modern publisher or film artwork."
+      }
+    }
+  ]
+}

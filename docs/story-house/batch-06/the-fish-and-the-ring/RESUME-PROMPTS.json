@@ -1,0 +1,104 @@
+{
+  "continuityBible": "Original richly detailed Everhorn Story House watercolor and gouache, old northern England fairy-tale world, gentle ink line details, natural anatomy, expressive faces, historical but not documentary. Baron Albert mature adult light-medium skin, strong nose, dark wavy hair streaked with grey, neat short dark beard, burgundy wool cloak with subtle gold trim over charcoal tunic, leather boots; distinctive single gold signet ring with oval green stone on right hand throughout until scene06 when he tosses it, no other rings similar. His son age four scene01 light-medium skin, dark brown wavy hair, indigo tunic with gold edging, gentle wide brown eyes; grown adult from scene05, same features, short curly dark brown hair, indigo long coat with understated gold trim cream linen shirt, brown leather boots, kind expression. Girl unnamed as Jacobs, infant scene02 safely swaddled cream blanket teal ribbon in adult arms; adult from scene03 explicitly grown up, warm brown skin, chestnut curly hair braided over one shoulder with plain teal ribbon, sea-green/teal linen dress, ivory cream apron, brown boots, small brown satchel. Birth father adult medium brown skin dark cropped hair, plain moss-green wool tunic, respectful humble cottage, no caricature of poverty. Fisher foster father adult pale skin, greying ginger beard, dark blue fisherman coat and cap, simple woven basket; foster mother light-medium skin dark silver-streaked hair under cream headscarf, muted ochre dress and pale apron. Inn robbers adult leader stocky tan complexion dark beard and worn olive coat, two companions adult grey cap/brown coat and blue cap/tan coat, no threats or weapons, all indoors at separate table/reflective. Uncle noble Scarborough knight older mature olive skin grey curl hair and beard, deep navy coat and ochre sash, no armour or weapon. Castle kitchen head cook older adult dark brown skin silver hair under pale cap, plum apron over grey dress. Baron study stone chamber with tall leaded window, thick dark red Book of Fate gilded edge (no readable text); York Minster skyline (medieval fantasy), river Ouse and cosy timber fisherman's hut; Scarborough stone coastal castle, secure wide terrace high parapet with safe distance to edge. Independent noble's castle kitchen warm golden light, tidy worktop, bread and whole fish, no visual gore/cutting. Ring identical round rich gold signet, oval green stone, only one. Reveal scene08 cover central adult girl and bright magical ring safely laid beside whole fish dish, no dissection or open flesh; clear face and ring in portrait crop. Historic source separate, only compatible environment/Baron book scene01 in Classic if exact. No text, logos or franchise design; 1536x1024 landscape.",
+  "scenes": [
+    {
+      "id": "the-book-of-fate",
+      "title": "The Book of Fate",
+      "block": "a-strange-prediction",
+      "text": "Once upon a time in the North Country there lived a wealthy baron named Albert. He kept a magical Book of Fate, which was said to reveal things that might happen in the future.\n\nOne day his little boy, who was four years old, came to visit him in his study. The Baron opened the enormous book and discovered a surprising prediction. It said that one day his son would fall in love with a girl who had just been born in a little house beside York Minster.\n\nThe girl’s family was poor, and the Baron imagined that only a wealthy person could be worthy of his son. He decided that he would try to change the prediction.",
+      "prompt": "Baron Albert exact burgundy cloak/charcoal tunic, neatly trimmed grey-streaked dark beard and single oval GREEN stone gold signet ring visible as he studies huge open gilded-edge Book of Fate at warm leaded window. His four-year-old son dark brown wavy hair indigo tunic stands safely nearby looking curious, two figures only. No legible book text, no sinister threat; establish ring and identities.",
+      "alt": "Baron Albert reads the Book of Fate while his little son looks on.",
+      "cover": false,
+      "classicBlock": 1,
+      "classicReusePolicy": "inspect_then_decide"
+    },
+    {
+      "id": "a-home-by-the-river",
+      "title": "A Home by the River",
+      "block": "an-agreed-new-home",
+      "text": "The Baron rode into York, where he met the girl’s father. The family already had five children, and it was difficult to find enough food for everyone.\n\n“I know a fishing family who would be delighted to care for your youngest child,” said the Baron. The father was sad, but hoped his daughter would have a comfortable home.\n\nTogether they arranged for her to live safely with a kindly fisherman and his wife, who lived beside the River Ouse. The fishing family welcomed her as their own daughter. Her birth family knew where she was and could visit.\n\nThe Baron thought that his son would never meet her there. But the Book of Fate was not so easily outwitted.",
+      "prompt": "Warm safe daylight outside timber fisherman's hut on DRY path beside river Ouse, fisherman dark blue coat cap greying ginger beard and wife cream headscarf muted ochre dress hold baby fully swaddled in cream blanket with teal ribbon safely in adult arms. Birth father moss tunic and Baron burgundy respectfully alongside. Four adults and infant, gentle expressions, no danger, no one near river edge. York skyline in distance only if geographically impressionistic.",
+      "alt": "The fisherman and his wife welcome the little baby into their home by the river.",
+      "cover": false,
+      "classicBlock": null,
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "the-fishermans-daughter",
+      "title": "The Fisherman’s Daughter",
+      "block": "the-barons-discovery",
+      "text": "Many years passed. The girl grew into a kind and capable young woman. She learned to cook, help at the riverside home and welcome visitors.\n\nOne day the Baron and some friends stopped at the fisherman’s house to ask for a drink. The young woman brought them water in a jug.\n\nOne of the Baron’s friends asked him whether his Book of Fate could tell whom the young woman would marry.\n\nWhen the Baron learned that she had come to live beside the Ouse as a baby, he realised who she was.\n\n“Take this letter to my brother in Scarborough,” he told her. “He will help you find your fortune.”\n\nThe young woman took the letter, not knowing what the Baron had written.",
+      "prompt": "Same mature Baron now subtly more grey at temples, burgundy cloak and green oval gold ring clearly visible handing sealed paper to explicitly grown adult woman, warm brown skin chestnut side braid teal ribbon teal dress cream apron brown boots; ceramic water jug on outside table of exact fisherman hut, two adult companions at respectful distance, DRY meadow, no intimidation. Establish adult daughter exact face/outfit.",
+      "alt": "The grown-up fisherman’s daughter receives a sealed letter from the Baron.",
+      "cover": false,
+      "classicBlock": null,
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "a-different-letter",
+      "title": "A Different Letter",
+      "block": "the-inn-letter",
+      "text": "The young woman travelled towards Scarborough and rested for the night at a little inn.\n\nSome travelling robbers there discovered the Baron’s letter and read it. It ordered his brother to send her far away, so that she would never meet the Baron's son.\n\n“That is hardly fair,” said their leader. He and his companions decided to write a different letter asking the brother to welcome her kindly and introduce her to the Baron’s grown-up son.\n\nIn the morning they gave her the letter. The young woman continued on her journey, never guessing that the message had changed.\n\nWhatever the Baron had planned, a little kindness had already changed it.",
+      "prompt": "Warm wooden inn dining room, independent adult woman in exact teal dress cream apron and side braid sitting at a separate table on left, with travel satchel. Three distinct adult travellers at right leader olive coat dark beard writing a fresh letter, companions grey and blue caps, quiet expressions, no weapons, no threats or approaching the woman. Letter no legible text. Distinct original adaptation from historic source.",
+      "alt": "At the inn the travellers decide to replace the Baron’s unfair letter.",
+      "cover": false,
+      "classicBlock": null,
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "at-scarborough",
+      "title": "At Scarborough",
+      "block": "a-choice-of-their-own",
+      "text": "At Scarborough the Baron’s brother received the letter and welcomed the young woman to his castle.\n\nHis nephew was staying there. He was now a grown-up man, and he and the young woman soon became friends. They talked about their favourite places, their hopes and the things they enjoyed doing.\n\nAs they came to know each other, their friendship grew into love. In time they freely decided to marry.\n\nThe uncle was delighted, and the castle was full of happiness.\n\nBut when the Baron heard what had happened, he could scarcely believe it. The prediction in his Book of Fate had come true, even though he had tried to prevent it.",
+      "prompt": "Beautiful Scarborough castle courtyard looking toward distant sea, mature uncle older olive skin grey curls navy coat ochre sash greets adult couple, son short dark curls indigo gold-edged coat cream shirt, same exact adult woman teal dress cream apron side braid. Two young adults friendly smiling naturally, hands clasped only if natural, no wedding yet, no child. Warm sunlight and flowers.",
+      "alt": "The young woman and the Baron’s grown-up son meet at Scarborough.",
+      "cover": false,
+      "classicBlock": null,
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "the-ring-and-the-sea",
+      "title": "The Ring and the Sea",
+      "block": "the-impossible-demand",
+      "text": "The Baron asked the young woman to speak with him on the castle terrace, overlooking the sea.\n\n“I will not welcome you to my family,” he said, “unless you can bring me back this ring.”\n\nHe held up his gold signet ring with its green stone. From a safe place behind the wide stone parapet, he cast it into the sea far below.\n\nThe young woman was hurt by his unkind words. She decided to leave for a while and make her own way in the world. She sent a message to her husband so that he would know she was safe.\n\nThe Baron thought nobody would ever find that little ring again.",
+      "prompt": "Very wide safe coastal castle terrace with solid high stone parapet, Baron on DRY flat terrace burgundy cloak, RIGHT hand now open, one small gold signet ring with oval green stone flying beyond parapet far out over distant sea, both adults safely several feet back. Adult young woman in teal dress cream apron side braid on opposite side listening thoughtfully, no grabbing, no threat or steep cliff edge near people. Gentle dramatic coastal light.",
+      "alt": "The Baron casts his gold-and-green ring into the distant sea from the castle terrace.",
+      "cover": false,
+      "classicBlock": null,
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "a-new-place-to-work",
+      "title": "A New Place to Work",
+      "block": "the-castle-kitchen",
+      "text": "After travelling a little farther, the young woman reached the castle of another noble family. She asked whether there was work she could do.\n\nThe head cook saw that she knew her way around a kitchen and offered her a place there. The young woman worked steadily and was proud of the delicious meals she helped prepare.\n\nOne morning she happened to notice the Baron’s carriage arriving in the courtyard, with his brother and her husband. They had come as guests for dinner.\n\nShe felt a little worried about seeing the Baron again, but she carried on with the work she loved. The cook told her that a magnificent fish had arrived from the coast.",
+      "prompt": "Warm orderly stone castle kitchen, adult woman in same teal dress and clean cream apron, chestnut side braid with teal ribbon, head cook older dark brown woman silver hair pale cap plum apron grey dress kindly working nearby; baskets bread and vegetables, carriage visible in distant window, no fish cutting. Natural friendly faces.",
+      "alt": "The young woman finds a new place to work in a welcoming castle kitchen.",
+      "cover": false,
+      "classicBlock": null,
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "the-ring-in-the-fish",
+      "title": "The Ring in the Fish",
+      "block": "the-surprising-discovery",
+      "text": "The fish was the largest the young woman had ever seen.\n\nAs the head cook helped prepare it for dinner, something small and bright appeared. The young woman looked more closely.\n\nIt was a gold ring with a green stone!\n\nShe knew it at once. This was the very ring the Baron had thrown into the sea at Scarborough. How could such a tiny thing have travelled such a long way?\n\nShe washed the ring and placed it safely in a little dish. Then she helped prepare the splendid dinner.\n\nWhen the guests tasted the fish, they praised the cook and asked to meet the person who had helped make it.",
+      "prompt": "Original 1536x1024 cover-quality scene, exact adult daughter teal dress cream apron chestnut side braid, gently smiling in warm stone kitchen. She holds a small gold signet ring with oval GREEN stone over a clean ceramic dish or places it in the dish next to a separately presented intact whole cooked silver fish on large platter, no blood, entrails, cuts or dissection, no sharp tools. Warm golden lamplight, ring and face central within centre-safe portrait crop, clear single ring. Head cook if present distant and softly blurred. No text.",
+      "alt": "The young woman recognises the Baron’s gold-and-green ring beside the fish dish.",
+      "cover": true,
+      "classicBlock": null,
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "the-baron-learns",
+      "title": "The Baron Learns",
+      "block": "the-ring-returns",
+      "text": "The young woman entered the hall. She placed the little gold ring on the table before the Baron.\n\nHe recognised his ring immediately. For a moment he could think of nothing to say.\n\nThen he understood. He had imagined that wealth was the most important thing in the world, but his son and daughter-in-law had found happiness through friendship, care and their own choices.\n\n“I was wrong,” said the Baron. “I am sorry for the way I have treated you.”\n\nThe young woman and her husband were glad to be reunited. The Baron welcomed her as part of his family.\n\nAnd the little ring? It reminded him from then on that the future was not his alone to decide.",
+      "prompt": "Warm noble castle banquet hall, same adult daughter teal dress cream apron side braid presents exact single gold-and-green signet ring on small dish on table, Baron burgundy coat grey-streaked beard surprised then remorseful, adult son indigo coat dark curls smiles warmly beside her, older uncle navy ochre sash nearby. Exactly four main adults, respectful spacing, no threatening posture. Gentle joyful candlelit conclusion, no duplicate ring, no text.",
+      "alt": "The young woman returns the ring, and the Baron welcomes her into his family.",
+      "cover": false,
+      "classicBlock": null,
+      "classicReusePolicy": "excluded"
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 2,
+  "id": "the-queen-bee",
+  "title": "The Queen Bee",
+  "description": "A gentle young prince learns that small acts of kindness can break a great enchantment.",
+  "catalogueBlurb": "A gentle prince learns that even the smallest creatures can help.",
+  "cover": {
+    "path": "illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+    "alt": "Finn asks his brothers to leave the little ants alone."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-three-princesses-tailpiece.webp",
+        "alt": "Three young women in an ornate circular portrait."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), original 1882 Macmillan illustrations matched to PG19068 1886 reproduction",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Walter Crane (1845–1915), actual original 1882 Macmillan illustrations, matched PG19068 1886 reproduction; UK life+70 expired end 1985, US pre-1923 publication. No later art. Cover is original interior art, not publisher cover facsimile."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+        "alt": "Finn asks his brothers to leave the little ants alone."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Seven selected originals visually inspected for exact character, age, setting and task continuity; exact Drive staging readback and WIF materialisation verified independently."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling of the Brothers Grimm tale, Lucy Crane translation",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Complete Lucy Crane tale preserves the original insults, threats to wildlife, enchantment and coerced marriages. Original Modern retelling retains kindness, tasks, magical rescue and freely chosen adult marriage; safer honey dishes replace touching sleepers. No animal handling or threats pictured."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Seven selected originals visually inspected for exact character, age, setting and task continuity; exact Drive staging readback and WIF materialisation verified independently."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Complete Lucy Crane tale preserves the original insults, threats to wildlife, enchantment and coerced marriages. Original Modern retelling retains kindness, tasks, magical rescue and freely chosen adult marriage; safer honey dishes replace touching sleepers. No animal handling or threats pictured."
+      },
+      "chapters": [
+        {
+          "id": "ants-ducks-bees",
+          "title": "Leave the Little Creatures Alone",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-silent-castle",
+          "title": "The Silent Castle",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "pearls-in-moss",
+          "title": "A Thousand Pearls",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "lake-key",
+          "title": "The Key at the Bottom of the Lake",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "three-sleepers",
+          "title": "The Three Sleeping Princesses",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "castle-awakens",
+          "title": "The Queen Bee's Choice",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "small-acts-kindness",
+          "title": "The Greatest Adventure",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Seven selected originals visually inspected for exact character, age, setting and task continuity; exact Drive staging readback and WIF materialisation verified independently."
+          },
+          "chapters": [
+            {
+              "chapterId": "ants-ducks-bees",
+              "illustrations": [
+                {
+                  "id": "generated-01-ants-ducks-bees",
+                  "blockId": "ants-ducks-bees",
+                  "path": "illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+                  "alt": "Finn asks his brothers to leave the little ants alone.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-silent-castle",
+              "illustrations": [
+                {
+                  "id": "generated-02-the-silent-castle",
+                  "blockId": "the-silent-castle",
+                  "path": "illustrations/generated/the-queen-bee-02-the-silent-castle.webp",
+                  "alt": "The brothers meet the grey-haired caretaker by the castle door with three locks and stone horses.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "pearls-in-moss",
+              "illustrations": [
+                {
+                  "id": "generated-03-pearls-in-moss",
+                  "blockId": "pearls-in-moss",
+                  "path": "illustrations/generated/the-queen-bee-03-pearls-in-moss.webp",
+                  "alt": "Finn watches the ants bring shining pearls together.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "lake-key",
+              "illustrations": [
+                {
+                  "id": "generated-04-lake-key",
+                  "blockId": "lake-key",
+                  "path": "illustrations/generated/the-queen-bee-04-lake-key.webp",
+                  "alt": "The three ducks have brought the bronze key to a flat stone beside the lake.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-sleepers",
+              "illustrations": [
+                {
+                  "id": "generated-05-three-sleepers",
+                  "blockId": "three-sleepers",
+                  "path": "illustrations/generated/the-queen-bee-05-three-sleepers.webp",
+                  "alt": "Finn waits respectfully as the three princesses sleep and a bee flies in at the window.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "castle-awakens",
+              "illustrations": [
+                {
+                  "id": "generated-06-castle-awakens",
+                  "blockId": "castle-awakens",
+                  "path": "illustrations/generated/the-queen-bee-06-castle-awakens.webp",
+                  "alt": "The sisters awake as the queen bee finds the third dish of honey.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "small-acts-kindness",
+              "illustrations": [
+                {
+                  "id": "generated-07-small-acts-kindness",
+                  "blockId": "small-acts-kindness",
+                  "path": "illustrations/generated/the-queen-bee-07-small-acts-kindness.webp",
+                  "alt": "Finn and the youngest princess enjoy the wildflower gardens while their brothers and sisters chat.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Brothers Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Lucy Crane translation, Household Stories, Macmillan 1886, collated against actual 1882 physical edition",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Complete 10 source blocks, 859 normalized lexical tokens, 100% agreement after reviewed OCR line split together/to gether. Lucy Crane died 1882; UK/US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), original 1882 Macmillan illustrations matched to PG19068 1886 reproduction",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Walter Crane (1845–1915), actual original 1882 Macmillan illustrations, matched PG19068 1886 reproduction; UK life+70 expired end 1985, US pre-1923 publication. No later art. Cover is original interior art, not publisher cover facsimile."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete attributed classic text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Complete Lucy Crane tale preserves the original insults, threats to wildlife, enchantment and coerced marriages. Original Modern retelling retains kindness, tasks, magical rescue and freely chosen adult marriage; safer honey dishes replace touching sleepers. No animal handling or threats pictured."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Queen Bee",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Queen Bee",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Queen Bee",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Queen Bee",
+          "path": "editions/full-classic/pages/page-04.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), original 1882 Macmillan illustrations matched to PG19068 1886 reproduction",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Walter Crane (1845–1915), actual original 1882 Macmillan illustrations, matched PG19068 1886 reproduction; UK life+70 expired end 1985, US pre-1923 publication. No later art. Cover is original interior art, not publisher cover facsimile."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-ant-headpiece",
+                  "blockId": "p001",
+                  "path": "illustrations/historic/crane-ant-headpiece.webp",
+                  "alt": "The young prince kneels in a woodland clearing near the ants.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 214,
+                  "caption": "Original illustration by Walter Crane, 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "crane-pearl-initial",
+                  "blockId": "p007",
+                  "path": "illustrations/historic/crane-pearl-initial.webp",
+                  "alt": "Ornamental initial T surrounded by pearls and key.",
+                  "placement": "inline",
+                  "width": 120,
+                  "height": 119,
+                  "caption": "Original illustration by Walter Crane, 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "crane-three-princesses-tailpiece",
+                  "blockId": "p010",
+                  "path": "illustrations/historic/crane-three-princesses-tailpiece.webp",
+                  "alt": "Three young women in an ornate circular portrait.",
+                  "placement": "full-width",
+                  "width": 553,
+                  "height": 480,
+                  "caption": "Original illustration by Walter Crane, 1882."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Seven selected originals visually inspected for exact character, age, setting and task continuity; exact Drive staging readback and WIF materialisation verified independently."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-ants-ducks-bees",
+                  "blockId": "p001",
+                  "path": "illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+                  "alt": "Finn asks his brothers to leave the little ants alone.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-the-silent-castle",
+                  "blockId": "p006",
+                  "path": "illustrations/generated/the-queen-bee-02-the-silent-castle.webp",
+                  "alt": "The brothers meet the grey-haired caretaker by the castle door with three locks and stone horses.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-pearls-in-moss",
+                  "blockId": "p007",
+                  "path": "illustrations/generated/the-queen-bee-03-pearls-in-moss.webp",
+                  "alt": "Finn watches the ants bring shining pearls together.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-lake-key",
+                  "blockId": "p009",
+                  "path": "illustrations/generated/the-queen-bee-04-lake-key.webp",
+                  "alt": "The three ducks have brought the bronze key to a flat stone beside the lake.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
