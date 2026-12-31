@@ -47,6 +47,9 @@ import { villageScenery } from '../world/VillageScenery';
 import { worldDepthForY } from '../world/WorldDepth';
 
 const COLLISION_TEXTURE_KEY = 'village-collision-pixel';
+// The strings lie on the front of the tree crowns. A traveller on this
+// side of the trees should stand in front of both crowns and pennants.
+const canopyDepth = (y: number) => worldDepthForY(y + 56, -0.7);
 const SAVED_PLAYER_TEXTURE_KEY = 'player-unicorn-village';
 
 export class SunbeamVillageScene extends Phaser.Scene {
@@ -433,10 +436,11 @@ export class SunbeamVillageScene extends Phaser.Scene {
         Math.min(start.y, end.y) - 10,
       ).setOrigin(0);
     });
+    const crowns = SUNBEAM_VILLAGE_LAYOUT.landscaping.highStreet.trees;
     this.add
       .existing(new SceneryGroup(this, [925, 270, 2030, 470]).add(flags))
       .setName('sunbeam-composition:bunting')
-      .setDepth(worldDepthForY(900, 4));
+      .setDepth(Math.max(...crowns.map((tree) => canopyDepth(tree.y))) + 0.01);
   }
 
   private createFountain(repaired: boolean): void {
@@ -653,7 +657,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
         .setOrigin(0.5, 0.61)
         .setScale(0.78)
         .setName(`sunbeam-landscaping:tree:${tree.id}`)
-        .setDepth(worldDepthForY(tree.y + 56, -0.7));
+        .setDepth(canopyDepth(tree.y));
     }
     for (const shrub of highStreet.shrubs) {
       villagePicture(this, 'hedge', shrub.x, shrub.y)
