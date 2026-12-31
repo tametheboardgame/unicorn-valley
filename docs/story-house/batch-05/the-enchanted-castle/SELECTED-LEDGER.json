@@ -1,8 +1,8 @@
 {
 	"title": "the-enchanted-castle",
-	"state": "15 exact Drive-staged originals, four additional visually accepted sources retained in active session (not uploaded yet); selected continuity anchors restored after executor reset; no duplicate Drive uploads, no manifests/publication until complete.",
+	"state": "All 26 actual original illustrations visually accepted; exact selected Drive receipts for 20; remaining pending exact transfer. Hidden title no manifests until all sources verified.",
 	"planned": 26,
-	"staged": 15,
+	"staged": 20,
 	"selected": [
 		{
 			"id": "01-a-holiday-that-went-wrong",
@@ -213,36 +213,120 @@
 			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
 			"actualVisualReview": "PASS revision 2: distinct new lakeside moonlight composition, Kathleen fully veined white marble including bow, hair, dress and boots, Mabel normal colour and restored size, exact two normal boys, no extra earlier scarlet wool/sundial prop. Distant stone dinosaur and safe terrace; all four children distinct, no text.",
 			"alt": "Marble Kathleen takes a step in the moonlight while Mabel, back to her proper size, smiles beside her friends."
+		},
+		{
+			"id": "15-twelve-feet-of-trouble",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-15-twelve-feet-of-trouble.png",
+			"driveId": "178-H54PLqkC5F5umjtFSn7nXYotjbwU-",
+			"sourceSha256": "ee19a2b06fa75843d82ff24d5c67b8391fede20508170b8b16e6631cd33c3932",
+			"sourceBytes": 3773690,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: one naturally enlarged seated Mabel child with established dark hair, brown skin and plum clothes; three exact normal-size siblings and picnic basket, no Mabel duplicate or distorted anatomy; castle garden maze and pleasant summer, respectful modest costume.",
+			"alt": "Magically gigantic Mabel sits beside a tree as her three normal-sized friends try to help."
+		},
+		{
+			"id": "21-the-ghost-that-was-too-good",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-21-the-ghost-that-was-too-good.png",
+			"driveId": "1-P9HALcR7o6cbwg1JTEx_nKGONxSPHFh",
+			"sourceSha256": "48a5fdee8ac628b00b550fb568f178812084b4f02c0ada9d1d022e8c260b4e28",
+			"sourceBytes": 3233027,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: exact Gerald and Jimmy in safe doorway, distinct middle-aged Mr Conway with spectacles and travelling coat, fully clothed intact gently translucent knight, room with period bed and moonlight, no gun, injury, extra figures or text.",
+			"alt": "Gerald and Jimmy watch from the doorway as Mr Conway meets a strangely convincing ghost."
+		},
+		{
+			"id": "18-four-friends-at-the-feast",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-18-four-friends-at-the-feast.png",
+			"driveId": "11gPURlwF_sZ-9RrWzwx8sDL7dLdkwc6a",
+			"sourceSha256": "3f0036248693ff678379c33b0ebd9ebd21784253117652a06bcf30167f09b716",
+			"sourceBytes": 3437775,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: exactly four identifiable child marble figures in matching stone versions of familiar costumes (Gerald vest, smallest Jimmy knit, Kathleen bow and buttoned dress, Mabel long hair/pinafore). All entirely monochrome veined stone, same Phoebus and two modest draped adult figures, fanciful nectar cups and food on moonlit terrace; no extra child, no danger/text.",
+			"alt": "All four marble children celebrate at a moonlit feast with Phoebus and other living statues."
+		},
+		{
+			"id": "17-a-more-careful-wish",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-17-a-more-careful-wish.png",
+			"driveId": "1lIahzoe2swzhWhgT0aZG1MqCZvbawbcq",
+			"sourceSha256": "8e61aa8a4e5ff42fc1cbeb110cdd878552d63845b4e816b8f9d062f59e4d59ec",
+			"sourceBytes": 3338911,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: exactly two distinct child girls now fully monochrome veined marble from head to boots, Kathleen bow/buttoned dress and Mabel long hair/pinafore clearly differentiated. Kind curly-haired fully draped Phoebus, silver lake/flowers, no boys yet, no text.",
+			"alt": "Kathleen and Mabel, both now living marble, meet kindly Phoebus on the moonlit island."
+		},
+		{
+			"id": "13-a-wish-in-a-crowded-restaurant",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-13-a-wish-in-a-crowded-restaurant.png",
+			"driveId": "1UrdVYHBwy_wjBWv5eYsy51M6Z8Q0yeDq",
+			"sourceSha256": "d672a924db3e8876fd54e093c74365f7a66ab34f2185372b6e557f7489fa72b2",
+			"sourceBytes": 3563222,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: exact Gerald and two distinct adults from 12, ring tiny plain metallic circlet; adult Jimmy bowler/gold vest/spectacles and tall Mr Ugli brown coat, check scarf, top hat and umbrella, child Jimmy absent. Period London restaurant background, no inappropriate activity/text.",
+			"alt": "Gerald approaches the grown-up Jimmy and Mr Ugli at a London restaurant, holding the little ring."
 		}
 	],
 	"pendingSelected": [
 		{
-			"id": "15-twelve-feet-of-trouble",
-			"actualVisualReview": "PASS: one naturally enlarged seated Mabel child with established dark hair, brown skin and plum clothes; three exact normal-size siblings and picnic basket, no Mabel duplicate or distorted anatomy; castle garden maze and pleasant summer, respectful modest costume.",
-			"alt": "Magically gigantic Mabel sits beside a tree as her three normal-sized friends try to help.",
-			"sourceBytes": 3773690,
-			"sourceSha256": "ee19a2b06fa75843d82ff24d5c67b8391fede20508170b8b16e6631cd33c3932"
+			"id": "14-together-again",
+			"actualVisualReview": "PASS: exactly four normal child faces, Jimmy restored smallest sandy orange vest no adult double, same Flora entrance and draped sculpture from 12. Warm happy reunion, tiny plain ring on Gerald's hand, no extra people or text.",
+			"alt": "At the familiar temple, Kathleen and Mabel welcome Gerald and Jimmy back, with Jimmy once again a little boy.",
+			"sourceBytes": 3535351,
+			"sourceSha256": "f9df72c33a3e3b62049df240242067d9ca8c115be8178226b1401734c801c93f"
 		},
 		{
-			"id": "17-a-more-careful-wish",
-			"actualVisualReview": "PASS: exactly two distinct child girls now fully monochrome veined marble from head to boots, Kathleen bow/buttoned dress and Mabel long hair/pinafore clearly differentiated. Kind curly-haired fully draped Phoebus, silver lake/flowers, no boys yet, no text.",
-			"alt": "Kathleen and Mabel, both now living marble, meet kindly Phoebus on the moonlit island.",
-			"sourceBytes": 3338911,
-			"sourceSha256": "8e61aa8a4e5ff42fc1cbeb110cdd878552d63845b4e816b8f9d062f59e4d59ec"
+			"id": "20-a-friend-for-the-bailiff",
+			"actualVisualReview": "PASS: adult Mademoiselle exact 01 bun/navy/cream and Lord Yalding exact 11 olive coat, moustache and cap, warm non-contact reunion; four distinct ordinary children, estate woodland and same picnic basket. No extra figures/text.",
+			"alt": "Mademoiselle and the estate bailiff recognise one another as the four children watch happily.",
+			"sourceBytes": 3658668,
+			"sourceSha256": "ef4cdb299c60b61936e2e6b5134fd948a2b9a3d0a8902d7635fe207030c49b72"
 		},
 		{
-			"id": "18-four-friends-at-the-feast",
-			"actualVisualReview": "PASS: exactly four identifiable child marble figures in matching stone versions of familiar costumes (Gerald vest, smallest Jimmy knit, Kathleen bow and buttoned dress, Mabel long hair/pinafore). All entirely monochrome veined stone, same Phoebus and two modest draped adult figures, fanciful nectar cups and food on moonlit terrace; no extra child, no danger/text.",
-			"alt": "All four marble children celebrate at a moonlit feast with Phoebus and other living statues.",
-			"sourceBytes": 3437775,
-			"sourceSha256": "3f0036248693ff678379c33b0ebd9ebd21784253117652a06bcf30167f09b716"
+			"id": "22-the-jewels-return",
+			"actualVisualReview": "PASS exact same 03 star ceiling, blue-velvet cupboard, carved oak and period objects, four normal children and exact Mademoiselle/Lord adult identities; returned jewel boxes sparkle, no extra person/text or misplaced ring.",
+			"alt": "The children and the two adults look at the restored jewels in the castle’s reopened treasure room.",
+			"sourceBytes": 3391713,
+			"sourceSha256": "69cead79419af4491bf7e318fdd52e0141d6f2f6adc71bcb825b9d75fb371fbc"
 		},
 		{
-			"id": "21-the-ghost-that-was-too-good",
-			"actualVisualReview": "PASS: exact Gerald and Jimmy in safe doorway, distinct middle-aged Mr Conway with spectacles and travelling coat, fully clothed intact gently translucent knight, room with period bed and moonlight, no gun, injury, extra figures or text.",
-			"alt": "Gerald and Jimmy watch from the doorway as Mr Conway meets a strangely convincing ghost.",
-			"sourceBytes": 3233027,
-			"sourceSha256": "48a5fdee8ac628b00b550fb568f178812084b4f02c0ada9d1d022e8c260b4e28"
+			"id": "23-the-moon-through-the-stone",
+			"actualVisualReview": "PASS: all six distinct anchored humans grouped at respectful distance, rough megalith circle with round opening and visible shaft onto flat stone, distant pale stone creatures and statues, familiar Yalding estate, peaceful magical moonlight, no danger or text.",
+			"alt": "The six friends watch moonlight stream through the hole in an ancient standing stone onto the flat stone below.",
+			"sourceBytes": 3739189,
+			"sourceSha256": "f0a90fab3154ef7fc00b766d2779d7b596034365ad8fa99767c7ef0355dc82d6"
+		},
+		{
+			"id": "24-the-rings-new-magic",
+			"actualVisualReview": "PASS: exact same Hall 19 columns/vault/dream windows/floor/Psyche, same four children and two adult leads, Mademoiselle holds tiny plain transitional glinting ring, Lord holds her hand. No extra humans/statue, no text or oversized ring.",
+			"alt": "In the Hall of Granted Wishes, Mademoiselle makes the final wish while Lord Yalding and the four children watch.",
+			"sourceBytes": 3215011,
+			"sourceSha256": "dd3a7c5b3336081d04b5273779a5a13e4e3a006c75aa0cb3899e9d6c8fd87ded"
+		},
+		{
+			"id": "25-a-real-happily-ever-after",
+			"actualVisualReview": "PASS: exact four normal friends at picnic with original basket/gingham, same Yalding lake/maze/temple, statues still on plinths. Same Mademoiselle and Lord, now cream married-adult clothes, strolling arm-in-arm; ring detail not visible at distance (no incorrect magical ring). Warm closure, no extra people/text.",
+			"alt": "The four friends enjoy a sunny picnic as the newly married couple walks through the now-ordinary castle garden.",
+			"sourceBytes": 3766709,
+			"sourceSha256": "86e9b71e89686f19199d687a0f3d30728b34635747493e6dc84e1200424ecfb2"
 		}
 	]
 }
