@@ -1,0 +1,22 @@
+{
+  "title": "the-jungle-book",
+  "state": "partial selected exact sources",
+  "planned": 27,
+  "staged": 1,
+  "selected": [
+    {
+      "id": "01-a-little-brother",
+      "filename": "everhorn-story-house-b06-the-jungle-book-01-a-little-brother.png",
+      "driveId": "1rVUf8bbjm1CjoEfxrJk4HzAz8K7SqTwc",
+      "sourceSha256": "87e4f12e8f79b9ce0fb9ada0495672bcf4ca1b4d3da689abe57fe1bc13807152",
+      "sourceBytes": 3516617,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Four distinct young wolf siblings, mother and father wolves, clothed toddler and warm den; exact wolf identity established.",
+      "alt": "Little Mowgli smiles at Mother Wolf inside the rocky den as four wolf cubs snuggle beside her and Father Wolf watches."
+    }
+  ]
+}
