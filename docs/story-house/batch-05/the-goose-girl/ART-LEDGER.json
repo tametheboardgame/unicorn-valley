@@ -1,8 +1,9 @@
 {
   "titleId": "the-goose-girl",
-  "status": "source-exact-awaiting-wif",
+  "status": "title-assets-qualified-hidden",
   "selectedCount": 9,
   "retiredCount": 0,
+  "allSelectedExact": true,
   "assets": [
     {
       "scene": "01-mothers-gift",
@@ -27,7 +28,19 @@
       "modernChapter": "mothers-gift",
       "modernBlock": "mothers-gift",
       "classicPlacement": null,
-      "visualReview": "PASS actual selected PNG independently reviewed by producer and root; actual WIF output pending."
+      "visualReview": "Actual selected PNG independently reviewed by producer and root; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+      "materialisedProof": {
+        "scene": "01-mothers-gift",
+        "commit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+        "bytes": 613158,
+        "sha256": "8d14072fefec55d88d43674ff4eb106a8f056090f8faa8dcfdaf495008adf084",
+        "gitBlobSha": "d7eb949d357b84108ca64de1299e98ab663a55e1",
+        "width": 1536,
+        "height": 1024,
+        "file": "the-goose-girl-01-mothers-gift.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "02-lost-handkerchief",
@@ -52,7 +65,19 @@
       "modernChapter": "lost-handkerchief",
       "modernBlock": "lost-handkerchief",
       "classicPlacement": null,
-      "visualReview": "PASS actual selected PNG independently reviewed by producer and root; actual WIF output pending."
+      "visualReview": "Actual selected PNG independently reviewed by producer and root; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+      "materialisedProof": {
+        "scene": "02-lost-handkerchief",
+        "commit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+        "bytes": 575910,
+        "sha256": "e129c0c9e69ef8979155b7585476a6007cc9deec322f75f2a44d513e4f839766",
+        "gitBlobSha": "75de810d1aeb0eb2e69feb5fa657dd01813f68f1",
+        "width": 1536,
+        "height": 1024,
+        "file": "the-goose-girl-02-lost-handkerchief.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "03-false-princess",
@@ -80,7 +105,19 @@
         "chapterId": "page-03",
         "blockId": "p013"
       },
-      "visualReview": "PASS actual selected PNG independently reviewed by producer and root; actual WIF output pending."
+      "visualReview": "Actual selected PNG independently reviewed by producer and root; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+      "materialisedProof": {
+        "scene": "03-false-princess",
+        "commit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+        "bytes": 617302,
+        "sha256": "e12c9acc776cf7731380c884a7d09ccb70f5b9936dcc98119ca97ab281fff8f4",
+        "gitBlobSha": "a22fe155b7b42452339175c2040b9b17d994a407",
+        "width": 1536,
+        "height": 1024,
+        "file": "the-goose-girl-03-false-princess.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "04-friend-by-gate",
@@ -105,7 +142,19 @@
       "modernChapter": "friend-by-gate",
       "modernBlock": "friend-by-gate",
       "classicPlacement": null,
-      "visualReview": "PASS actual selected PNG independently reviewed by producer and root; actual WIF output pending."
+      "visualReview": "Actual selected PNG independently reviewed by producer and root; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+      "materialisedProof": {
+        "scene": "04-friend-by-gate",
+        "commit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+        "bytes": 634190,
+        "sha256": "5d479dbd5248a6f5b8a7767fa00bff568b0ef2ae4d576f7cdd8ac4b568aef311",
+        "gitBlobSha": "71bbf2afdbe293ce635c6df5042070680f858871",
+        "width": 1536,
+        "height": 1024,
+        "file": "the-goose-girl-04-friend-by-gate.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "05-the-wind",
@@ -133,7 +182,19 @@
         "chapterId": "page-05",
         "blockId": "p025"
       },
-      "visualReview": "PASS actual selected PNG independently reviewed by producer and root; actual WIF output pending."
+      "visualReview": "Actual selected PNG independently reviewed by producer and root; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+      "materialisedProof": {
+        "scene": "05-the-wind",
+        "commit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+        "bytes": 639570,
+        "sha256": "ed7e045cafd9ab215bafbe508d1b94195afb3f9d9d01f9bfe16590bc6fec452d",
+        "gitBlobSha": "27f6376ffda5c8a23199e8f419e434c01ada2476",
+        "width": 1536,
+        "height": 1024,
+        "file": "the-goose-girl-05-the-wind.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "06-kings-discovery",
@@ -161,7 +222,19 @@
         "chapterId": "page-06",
         "blockId": "p042"
       },
-      "visualReview": "PASS actual selected PNG independently reviewed by producer and root; actual WIF output pending."
+      "visualReview": "Actual selected PNG independently reviewed by producer and root; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+      "materialisedProof": {
+        "scene": "06-kings-discovery",
+        "commit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+        "bytes": 653470,
+        "sha256": "110fb0a2416b4fd455fd9a93bdce80cc5ea3ea7a24f62b356ba2efa563718b75",
+        "gitBlobSha": "7f9fb50e8b4105bd1aed11cfe3fc73cd4ef5cd65",
+        "width": 1536,
+        "height": 1024,
+        "file": "the-goose-girl-06-kings-discovery.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "07-secret-told-to-iron",
@@ -186,7 +259,19 @@
       "modernChapter": "secret-told-to-iron",
       "modernBlock": "secret-told-to-iron",
       "classicPlacement": null,
-      "visualReview": "PASS actual selected PNG independently reviewed by producer and root; actual WIF output pending."
+      "visualReview": "Actual selected PNG independently reviewed by producer and root; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+      "materialisedProof": {
+        "scene": "07-secret-told-to-iron",
+        "commit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+        "bytes": 466098,
+        "sha256": "780370e8d125d4d181103b42dd3b9c77be43be3beb5802e02478b5009a49106a",
+        "gitBlobSha": "d36d0338f14621c0660e9257eda38642560b6ac9",
+        "width": 1536,
+        "height": 1024,
+        "file": "the-goose-girl-07-secret-told-to-iron.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "08-truth-at-last",
@@ -214,7 +299,19 @@
         "chapterId": "page-08",
         "blockId": "p048"
       },
-      "visualReview": "PASS actual selected PNG independently reviewed by producer and root; actual WIF output pending."
+      "visualReview": "Actual selected PNG independently reviewed by producer and root; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+      "materialisedProof": {
+        "scene": "08-truth-at-last",
+        "commit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+        "bytes": 615478,
+        "sha256": "70a23ea181d3d32ec523395c6b237eacac03007ec4e9389a69a2f931e418fec9",
+        "gitBlobSha": "f0401004220444aee829def8c38abe2ee7f3fcab",
+        "width": 1536,
+        "height": 1024,
+        "file": "the-goose-girl-08-truth-at-last.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "09-free-to-choose",
@@ -239,7 +336,20 @@
       "modernChapter": "free-to-choose",
       "modernBlock": "free-to-choose",
       "classicPlacement": null,
-      "visualReview": "PASS actual selected PNG independently reviewed by producer and root; actual WIF output pending."
+      "visualReview": "Actual selected PNG independently reviewed by producer and root; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+      "materialisedProof": {
+        "scene": "09-free-to-choose",
+        "commit": "21f2e712a51d8b8304d47922878a13a555b687f7",
+        "bytes": 598472,
+        "sha256": "eb043e73e417ca99a750918d98b99f7021109269346b877fbc4e4914dad21d13",
+        "gitBlobSha": "7f259b12adb8b1f5955149d644bc421cdfa05bf8",
+        "width": 1536,
+        "height": 1024,
+        "file": "the-goose-girl-09-free-to-choose.webp",
+        "decoded": true
+      }
     }
-  ]
+  ],
+  "retired": []
 }

@@ -1,3 +1,3 @@
 # Goose Girl B05 helper checkpoint
 
-Nine selected original PNGs visually reviewed independently by root and producer, exact source Drive SHA256, MD5, bytes and approved parent folder verified, expected deterministic output hashes recorded. Atomic nine-manifest push pending WIF output verification. No changes to Modern/Classic manuscript or three previously qualified historic WebPs. No book/catalogue/release.
+Original Modern and Full Classic source manuscripts retained from Grimm preflight. Nine selected exact modern illustrations visually reviewed, Drive→WIF source and output SHA/bytes verified. Three existing Walter Crane historical WebPs independently checked against immutable preflight bytes; horse medallion Classic-only, execution-related tailpiece excluded. Book hidden as draft for root independent grouped reader QA. No canonical catalogue, Bremen, Ozaki or release changes.

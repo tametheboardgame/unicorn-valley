@@ -1,6 +1,6 @@
 {
   "titleId": "the-goose-girl",
-  "status": "pending_imagegen_quota_reset",
+  "status": "title-assets-qualified-hidden",
   "imagegenResetEpoch": 1798678177,
   "imagegenResetUtc": "2026-12-31T00:49:37Z",
   "plannedModernImages": 9,
@@ -28,7 +28,7 @@
       "sourceName": "sh2-b05-the-goose-girl-01-mothers-gift-v01.png",
       "destination": "public/stories/the-goose-girl/illustrations/generated/the-goose-girl-01-mothers-gift.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "materialised_exact",
       "coverCandidate": false
     },
     {
@@ -41,7 +41,7 @@
       "sourceName": "sh2-b05-the-goose-girl-02-lost-handkerchief-v01.png",
       "destination": "public/stories/the-goose-girl/illustrations/generated/the-goose-girl-02-lost-handkerchief.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "materialised_exact",
       "coverCandidate": false
     },
     {
@@ -57,7 +57,7 @@
         "chapterId": "page-03",
         "blockId": "p013"
       },
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "materialised_exact",
       "coverCandidate": false
     },
     {
@@ -70,7 +70,7 @@
       "sourceName": "sh2-b05-the-goose-girl-04-friend-by-gate-v01.png",
       "destination": "public/stories/the-goose-girl/illustrations/generated/the-goose-girl-04-friend-by-gate.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "materialised_exact",
       "coverCandidate": false
     },
     {
@@ -86,7 +86,7 @@
         "chapterId": "page-05",
         "blockId": "p025"
       },
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "materialised_exact",
       "coverCandidate": true
     },
     {
@@ -102,7 +102,7 @@
         "chapterId": "page-06",
         "blockId": "p042"
       },
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "materialised_exact",
       "coverCandidate": false
     },
     {
@@ -115,7 +115,7 @@
       "sourceName": "sh2-b05-the-goose-girl-07-secret-told-to-iron-v01.png",
       "destination": "public/stories/the-goose-girl/illustrations/generated/the-goose-girl-07-secret-told-to-iron.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "materialised_exact",
       "coverCandidate": false
     },
     {
@@ -131,7 +131,7 @@
         "chapterId": "page-08",
         "blockId": "p048"
       },
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "materialised_exact",
       "coverCandidate": false
     },
     {
@@ -144,9 +144,10 @@
       "sourceName": "sh2-b05-the-goose-girl-09-free-to-choose-v01.png",
       "destination": "public/stories/the-goose-girl/illustrations/generated/the-goose-girl-09-free-to-choose.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
+      "stage": "materialised_exact",
       "coverCandidate": false
     }
   ],
-  "notes": "All original scenes generated only after quota reset, visually inspect and independently verify actual originals; planned dimensions provisional. No dummy image. Full Classic Modern mapping only compatible scenes. Goose Girl incompatible living Falada, embroidered hearts and safe cold stove scenes never mapped to Classic; historic wind plate Classic only."
+  "notes": "All original scenes generated only after quota reset, visually inspect and independently verify actual originals; planned dimensions provisional. No dummy image. Full Classic Modern mapping only compatible scenes. Goose Girl incompatible living Falada, embroidered hearts and safe cold stove scenes never mapped to Classic; historic wind plate Classic only.",
+  "committedModernImages": 9
 }
