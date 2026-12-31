@@ -1,0 +1,188 @@
+{
+  "sourcePDFSha256": "35c8f67cf889091b3f8fa58d05aa4f453cc20b70aaabc14a8d4d7e431e63e7cc",
+  "physicalPages": [
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118
+  ],
+  "PDFLeaves": [
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284
+  ],
+  "pgParagraphs": 53,
+  "physicalParagraphs": 54,
+  "pgLexicalTokens": 3907,
+  "classicLexicalTokens": 3906,
+  "changes": [
+    [
+      4,
+      "saying,",
+      "saying,—"
+    ],
+    [
+      7,
+      "“Well”,",
+      "“Well,”"
+    ],
+    [
+      11,
+      "be bound”,",
+      "be bound,”"
+    ],
+    [
+      15,
+      "“Well”,",
+      "“Well,”"
+    ],
+    [
+      16,
+      "“A pretty story”,",
+      "“A pretty story,”"
+    ],
+    [
+      16,
+      "the meadow”;",
+      "the meadow;”"
+    ],
+    [
+      18,
+      "“Ho ho!”",
+      "“Ho! ho!”"
+    ],
+    [
+      18,
+      "your wheel”;",
+      "your wheel;”"
+    ],
+    [
+      19,
+      "tell us”,",
+      "tell us,”"
+    ],
+    [
+      20,
+      "there is”,",
+      "there is,”"
+    ],
+    [
+      24,
+      "dirty, changeling",
+      "dirty changeling"
+    ],
+    [
+      25,
+      "“Very well”,",
+      "“Very well,”"
+    ],
+    [
+      26,
+      "thought to herself: “",
+      "thought to herself—\n\n“"
+    ],
+    [
+      29,
+      "“First of all”,",
+      "“First of all,”"
+    ],
+    [
+      30,
+      "that I should”,",
+      "that I should,”"
+    ],
+    [
+      31,
+      "You; look",
+      "You look"
+    ],
+    [
+      33,
+      "said Boots;” if I go",
+      "said Boots; “if I go"
+    ],
+    [
+      34,
+      "sun-beams",
+      "sunbeams"
+    ],
+    [
+      36,
+      "last of all”,",
+      "last of all,”"
+    ],
+    [
+      38,
+      "“A pretty story”,",
+      "“A pretty story,”"
+    ],
+    [
+      43,
+      "“Ah! “said",
+      "“Ah!” said"
+    ],
+    [
+      45,
+      "“Well”,",
+      "“Well,”"
+    ],
+    [
+      47,
+      "“Oh, yes”,",
+      "“Oh, yes,”"
+    ],
+    [
+      48,
+      "Never mind that”,",
+      "Never mind that,”"
+    ],
+    [
+      50,
+      "“How, now”,",
+      "“How, now,”"
+    ],
+    [
+      51,
+      "Yes, I have”,",
+      "Yes, I have,”"
+    ],
+    [
+      51,
+      "third too”;",
+      "third too;”"
+    ]
+  ],
+  "lexicalDiff": [
+    {
+      "op": "replace",
+      "pg": [
+        "sun",
+        "beams"
+      ],
+      "classic": [
+        "sunbeams"
+      ]
+    }
+  ]
+}

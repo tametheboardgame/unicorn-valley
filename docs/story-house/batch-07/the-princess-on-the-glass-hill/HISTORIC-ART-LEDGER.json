@@ -1,0 +1,65 @@
+{
+  "qualified": [
+    {
+      "printedPage": 333,
+      "boundLeaf": 373,
+      "anchor": "c-p011",
+      "artSet": "classic-only",
+      "alt": "Boots looks out from the timber barn at the grazing horse and its armour.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Blue_Fairy_Book,_p._333.jpg",
+      "exactSourceImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/The_Blue_Fairy_Book%2C_p._333.jpg",
+      "physicalUrl": "https://en.wikisource.org/wiki/Page:Lange_-_The_Blue_Fairy_Book.djvu/373",
+      "sourceSHA256": "09147981c68725ef976ce9010881e36c3d86f0ce80bd7dab5fc4e4c7f9932400",
+      "sourceSize": [
+        1667,
+        1214
+      ],
+      "sourceBytes": 1259790,
+      "boundSHA256": "2a250e5041184d62ed4e7c7572f4d468846981286cbbb5e451102055c2511b4b",
+      "proposedFilename": "ford-1889-01-first-horse.webp",
+      "sha256": "288e773fbe654947c3b1bc39fbe530497de0eadfa5ac5dfce9b0888fd81f7cd9",
+      "bytes": 704382,
+      "width": 1600,
+      "height": 1165,
+      "transform": "Full extracted original image, proportional Lanczos thumbnail max 1600, WebP q92 method6, original signature and frame preserved",
+      "artist": "Henry Justice Ford (1860–1941); printed signed plate",
+      "edition": "Andrew Lang, The Blue Fairy Book (Longmans, Green and Co., London, 1889), separately attributed related edition; not the Dasent 1859 physical source"
+    },
+    {
+      "printedPage": 338,
+      "boundLeaf": 378,
+      "anchor": "c-p035",
+      "artSet": "classic-only",
+      "alt": "A knight on horseback climbs the steep glass hill towards the princess seated above.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Blue_Fairy_Book,_p._338.jpg",
+      "exactSourceImageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/The_Blue_Fairy_Book%2C_p._338.jpg",
+      "physicalUrl": "https://en.wikisource.org/wiki/Page:Lange_-_The_Blue_Fairy_Book.djvu/378",
+      "sourceSHA256": "199abf2ab2185444eccd4765d54fe010b6f0cd076453109ae14b6cb992cc36f2",
+      "sourceSize": [
+        1209,
+        1807
+      ],
+      "sourceBytes": 832116,
+      "boundSHA256": "b9238bc71dbc66bce7353ab86e2c6be18baaa5bd624344ae2bf2823337b93064",
+      "proposedFilename": "ford-1889-02-silver-rider.webp",
+      "sha256": "4e2036c1b4babb5e8202fb4b924b5c129a17abd0a217bc7f0e881610fb9bea30",
+      "bytes": 350838,
+      "width": 1071,
+      "height": 1600,
+      "transform": "Full extracted original image, proportional Lanczos thumbnail max 1600, WebP q92 method6, original signature and frame preserved",
+      "artist": "Henry Justice Ford (1860–1941); printed signed plate",
+      "edition": "Andrew Lang, The Blue Fairy Book (Longmans, Green and Co., London, 1889), separately attributed related edition; not the Dasent 1859 physical source"
+    }
+  ],
+  "held": [
+    {
+      "printedPage": 340,
+      "boundLeaf": 380,
+      "sourceSHA256": "7966663458abec92a3a2ecfa50fe0a7f0150c77252936ec76c8101432927d248",
+      "boundSHA256": "02095021f2d4d747f0787875ff8d7ee6b355d4f04066ddbf02dcb4d9ef146e08",
+      "reason": "No identifiable signature independently observed; also reveals all three apples before narrative reveal in related edition. Retain only as source evidence."
+    }
+  ],
+  "sourceTitleLeafSHA256": "bd9657cdcd20dca7fb65225f3e4a22bdc1ca37df33b4bc73fb89547bdde2ab76",
+  "note": "Source-only checkpoint. No actual image uploaded or published."
+}

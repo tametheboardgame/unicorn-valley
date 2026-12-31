@@ -1,0 +1,62 @@
+{
+  "stage": "source-editorial-only",
+  "title": "The Princess on the Glass Hill",
+  "classicParagraphs": 54,
+  "classicNormalizedTokens": 3906,
+  "pgComparatorTokens": 3907,
+  "modernChapters": 11,
+  "modernParagraphs": 44,
+  "modernWords": 1009,
+  "plannedModernIllustrations": 11,
+  "qualifiedHistoricSourceCandidates": 2,
+  "heldHistoricalArt": 1,
+  "artUploaded": false,
+  "catalogueActivated": false,
+  "files": [
+    {
+      "path": "CLASSIC-DRAFT.json",
+      "sha256": "f807cc23020ccf57baa587063abafb5f65383185056b849f505b0b54fbc69f52",
+      "bytes": 21800
+    },
+    {
+      "path": "CLASSIC.txt",
+      "sha256": "4207d7c3410fcae4abcef78431bd4b7aa4f800e193f12f9baf2c5ad5ed3dc3de",
+      "bytes": 19528
+    },
+    {
+      "path": "COLLATION.json",
+      "sha256": "42e4b84cf46ffaaa53d0b9be8759438b6503aff065eb1709d4bdda7132e735f8",
+      "bytes": 2603
+    },
+    {
+      "path": "MODERN-DRAFT.json",
+      "sha256": "d4753f7340fad903da86a26dc840dc1fd116f5051f45cd26f44c3c1371043df4",
+      "bytes": 10042
+    },
+    {
+      "path": "MODERN.md",
+      "sha256": "d15a9bff067018af9062827fb156e6b629d085f58fe5e1ecacb6be579930730d",
+      "bytes": 5914
+    },
+    {
+      "path": "SCENE-PLAN.json",
+      "sha256": "cd95e4ba69d371c4768231e8911d675d6985619be16a0be8a10605397688e601",
+      "bytes": 2473
+    },
+    {
+      "path": "CONTINUITY-BIBLE.md",
+      "sha256": "a179d8fdf2ffdbd4655d170dc4ecf220fdf3f37aa87b827b0cd8f73cc308e43a",
+      "bytes": 1249
+    },
+    {
+      "path": "SOURCE-RECORD.md",
+      "sha256": "7582a38d5d7ff4eddb1fac9aefcd7736923e0504f5994193b418202e633ba25a",
+      "bytes": 3577
+    },
+    {
+      "path": "HISTORIC-ART-LEDGER.json",
+      "sha256": "9c848fdd0b2a87681c8365c524cff6df4b5c160c7e71dfc0a259e63cbbf97d35",
+      "bytes": 3416
+    }
+  ]
+}
