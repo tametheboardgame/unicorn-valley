@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B10",
+  "status": "source_editorial_only_while_generation_paused",
+  "approvedSlate": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-story-of-a-fierce-bad-rabbit",
+      "title": "The Story of a Fierce Bad Rabbit",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1906",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-potter",
+      "sourceCheckpoint": "79beffd8c39e785900569a3a5be60486cc1e8452",
+      "plannedOriginals": 6,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 2,
+      "id": "appley-dapplys-nursery-rhymes",
+      "title": "Appley Dapply’s Nursery Rhymes",
+      "sourceKey": "AP",
+      "sourceEdition": "Beatrix Potter, Appley Dapply's Nursery Rhymes, 1917",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Appley_Dapply%27s_Nursery_Rhymes",
+      "historicalArtCandidate": "https://en.wikisource.org/wiki/File:Appley-dapply.djvu",
+      "rightsCandidate": "Original 1917 publication; verify exact early scan independently, exclude later copyright notices and new publisher matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-potter",
+      "sourceCheckpoint": "79beffd8c39e785900569a3a5be60486cc1e8452",
+      "plannedOriginals": 7,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 3,
+      "id": "momotaro-the-peach-boy",
+      "title": "Momotaro, the Peach Boy",
+      "sourceKey": "Z",
+      "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+      "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Momotaro, or the Story of the Son of a Peach",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-ozaki",
+      "sourceCheckpoint": "2365991f455ab09f7cb0354743a85d91c60d3e33",
+      "plannedOriginals": 8,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 4,
+      "id": "the-table-the-ass-and-the-stick",
+      "title": "The Table, the Ass and the Stick",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-grimm-jacobs",
+      "sourceCheckpoint": "1bf7487704eade95922b1f9ca390cd8b8027fc8b",
+      "plannedOriginals": 11,
+      "historicSourceQualified": 2,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 5,
+      "id": "the-tongue-cut-sparrow",
+      "title": "The Tongue-Cut Sparrow",
+      "sourceKey": "Z",
+      "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+      "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-ozaki",
+      "sourceCheckpoint": "2365991f455ab09f7cb0354743a85d91c60d3e33",
+      "plannedOriginals": 7,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 6,
+      "id": "the-happy-family",
+      "title": "The Happy Family",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-andersen",
+      "sourceCheckpoint": "5055d123dd3d435084820c6f48c4a82dd62a2951",
+      "plannedOriginals": 12,
+      "historicSourceQualified": 4,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 7,
+      "id": "the-fir-tree",
+      "title": "The Fir Tree",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Pine-Tree",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-andersen",
+      "sourceCheckpoint": "5055d123dd3d435084820c6f48c4a82dd62a2951",
+      "plannedOriginals": 15,
+      "historicSourceQualified": 3,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 8,
+      "id": "the-red-ettin",
+      "title": "The Red Ettin",
+      "sourceKey": "E",
+      "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+      "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-grimm-jacobs",
+      "sourceCheckpoint": "1bf7487704eade95922b1f9ca390cd8b8027fc8b",
+      "plannedOriginals": 9,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 9,
+      "id": "childe-rowland",
+      "title": "Childe Rowland",
+      "sourceKey": "E",
+      "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+      "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-grimm-jacobs",
+      "sourceCheckpoint": "1bf7487704eade95922b1f9ca390cd8b8027fc8b",
+      "plannedOriginals": 10,
+      "historicSourceQualified": 1,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 10,
+      "id": "through-the-looking-glass",
+      "title": "Through the Looking-Glass",
+      "sourceKey": "TL",
+      "sourceEdition": "Lewis Carroll, Through the Looking-Glass, 1871/1872",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/12",
+      "rightsCandidate": "Carroll d.1898; Tenniel d.1914; early printed edition and all poems/diagrams; match Alice from existing book",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "long-form/collection",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b10-looking-glass",
+      "sourceCheckpoint": "573bc379617061a1910bccb74af3fc8faaeccd06",
+      "plannedOriginals": 28,
+      "historicSourceQualified": 0,
+      "historicProvisional": 34,
+      "actualHistoricAssetCount": 0
+    }
+  ],
+  "counts": {
+    "sourceEditorialDrafts": 10,
+    "plannedOriginalIllustrations": 113,
+    "generatedOriginals": 0,
+    "historicSourceQualified": 10,
+    "historicProvisional": 34,
+    "historicBinariesCheckpointed": 0
+  },
+  "holds": [
+    "Potter historical art held, earliest physical attribution not established.",
+    "Ozaki 1908 named witness independently corroborated by 1903 actual source; six Fujiyama plates original verified but UK rights unqualified, all held.",
+    "Through the Looking-Glass: 34 provisional original Tenniel candidates, 14 held, two not located; actual final crop and anchor verification required, original chess diagram and verse preserved.",
+    "Sensitive/uncertain artwork held; no new generation or binary upload while quota pause."
+  ],
+  "activationAllowed": false,
+  "imageGenPausedUntil": "2027-01-06T09:47:21Z",
+  "next": "Only following B07–B09 sequential qualified batch releases, produce and independently review actual artwork and integrate the approved batch. No new spending."
+}
