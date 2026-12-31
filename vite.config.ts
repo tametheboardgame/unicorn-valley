@@ -7,7 +7,25 @@ import { defineConfig } from 'vite';
 // gameConfig enables Arcade physics only. Keep one engine for all scenes.
 const phaserDist = dirname(createRequire(import.meta.url).resolve('phaser'));
 
+// Phaser 4.2.1 interpolates the texture slot across a quad. Exact equality
+// loses fragments on some GPUs, especially when an atlas changes batch order.
+// Accept the nearest slot without reducing the texture count or splitting draws.
+// Remove this workaround when the pinned Arcade shader handles this upstream.
+const textureSlots = {
+  name: 'everhorn-phaser-texture-slots',
+  transform(source: string, id: string) {
+    if (!id.endsWith('/phaser/dist/phaser-arcade-physics.js')) return null;
+    const comparison = 'outTexDatum == float(INDEX)';
+    if (!source.includes(comparison)) {
+      throw new Error('Review the Phaser texture-slot workaround against the new Arcade shader.');
+    }
+    return source.replace(comparison, 'abs(outTexDatum - float(INDEX)) < 0.5');
+  },
+};
+
 export default defineConfig({
+  plugins: [textureSlots],
+  optimizeDeps: { rolldownOptions: { plugins: [textureSlots] } },
   resolve: {
     alias: [
       {

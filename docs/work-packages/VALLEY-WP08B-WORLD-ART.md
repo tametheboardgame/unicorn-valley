@@ -8,7 +8,7 @@ parallel_safe: false
 human_gate: Woods approved, positive Brook and Grotto feedback, resident, wayfinding, Glade and Nook reviews, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards and return.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots.
 ---
 
 # World art and interaction quality
@@ -111,9 +111,19 @@ Run `node scripts/artwork/moonflower/build.mjs` with the repository Playwright C
 
 - The two WebPs add 660 KiB for the Glade and 247 KiB for the Nook at first use, separate from the JavaScript budget. Together they occupy 4,818,944 pixels, about 18.4 MiB decoded at four bytes per pixel before any renderer copies. Confirm memory pressure on a physical tablet.
 - In local software Chromium with touch and the Canvas renderer, Glade children went from 574 to 229 on first entry and from 576 to 231 on the second. The Glade had zero children on both exits. In the sampled moving frame near the tree, Canvas fills fell from 590 to 138 and strokes from 207 to 47. Image draws increased from 47 to 58. These are workload counts, not frame-rate estimates.
-- Production entry was 499,934 of 532,480 bytes. The initial graph was 565,698 of 573,440 bytes compressed. The largest lazy chunk used 32,144 of 32,768 bytes with 111 of 112 chunks. All 13 static smoke assets passed. Keep device checks, owner acceptance and full release qualification open.
+- Production entry was 499,934 of 532,480 bytes. The initial graph was 565,721 of 573,440 bytes compressed. The largest lazy chunk used 32,145 of 32,768 bytes with 111 of 112 chunks. All 13 static smoke assets passed. Keep device checks, owner acceptance and full release qualification open.
 - Local checks covered type checking, architecture, project-state validation, formatting, lint, 1,348 unit tests, and 13 distinct browser checks across the environment, gateways, signage, touch and fresh-save quests. The added portrait check passed twice after the Pip sequence was included. The existing quest test still pushes against all three furniture colliders and the floor boundary. No thresholds changed.
 - On this artwork the local tablet and phone walking and Gallop tests and the 30 Hz Continue test passed. The first local Sunbeam transition missed its 1,000 ms limit at 1,070.5 ms. The unchanged transition suite passed on retest with entry times of 558.6 ms for Sunbeam, 254.3 ms for Meadow and 323.9 ms for Brook. Settled p95 frame times were 25.8, 49.7, 42.3 and 84.9 ms for Glade, Sunbeam, Meadow and Brook respectively. Software Chromium is variable. Confirm the new build in CI and on hardware.
+
+### WebGL sprite visibility
+
+The portrait touch journey passed on the hosted build at `67078a3a`, but separate inspection in Chromium with SwiftShader found missing strips of Starlight. In the Glade after Pip, approach the tree at (2050, 900), return to (890, 1170), then watch the mane, body and tail while idle. Over 13 frames, the purple pixel count in the same 140 × 100 framebuffer window varied from 1,655 to 3,055 with the new atlases. Before the artwork it ranged from 3,051 to 3,063. The player stayed fully opaque with the same frame and texture throughout.
+
+The pinned Phaser 4.2.1 Arcade shader compared an interpolated texture slot with an integer using exact equality. A rounded value could miss every sampler. The Vite transform accepts the nearest slot in both the development dependency build and production. It checks for the expected shader source so a vendor change prompts review. Texture counts, drawing order, quality and chunk groups stay intact. Revisit this when upgrading Phaser.
+
+- On the corrected production build the same 13 samples ranged from 3,055 to 3,063 with no WebGL errors. Use these counts for comparison on this renderer only. Inspect sprites on physical hardware too.
+- Both atlases stayed resident on return. No repeat atlas upload appeared in the WebGL trace. Other uploads on the Glade and Nook revisits totalled 81,311 and 24,709 pixels respectively.
+- Reran the production transition spec and all four Glade interaction tests after the correction. All five passed. Sunbeam, Meadow and Brook entries took 977.0, 476.8 and 795.2 ms in this run. The Sunbeam result is close to the unchanged 1,000 ms limit. Continue checking timing in CI and on a physical tablet.
 
 ## Ripple at the shallows
 
