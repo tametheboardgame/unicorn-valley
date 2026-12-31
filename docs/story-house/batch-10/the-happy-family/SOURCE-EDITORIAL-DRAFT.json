@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B10",
+  "titleId": "the-happy-family",
+  "title": "The Happy Family",
+  "status": "hidden editorial source preflight; not reader build, not released",
+  "source": {
+    "physicalWitness": {
+      "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "item": "https://archive.org/details/fairytalesstorie00ande",
+      "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+      "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "bytes": 32613438,
+      "pdfPages": 564,
+      "library": "New York Public Library",
+      "publisher": "New York: The Century Co.",
+      "published": 1900
+    },
+    "rights": {
+      "author": {
+        "name": "Hans Christian Andersen",
+        "life": "1805–1875",
+        "authority": "https://www.loc.gov/item/17024886/"
+      },
+      "translator": {
+        "name": "Hans Lien Brækstad",
+        "life": "1845–1915",
+        "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+      },
+      "illustrator": {
+        "name": "Hans Christian Harald Tegner",
+        "life": "1853–1932",
+        "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+        "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+      },
+      "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+    },
+    "namedEdition": "Hans Christian Andersen, Fairy Tales and Stories, translated by H. L. Brækstad, illustrated by Hans Tegner, New York: The Century Co., 1900",
+    "printedTitle": "The Happy Family",
+    "digitalWitness": {
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Happy_Family",
+      "htmlSha256": "12d87c2c4b61ac9af703404a764c3b52bb2123da840420ea02782a73d498536c",
+      "role": "Actual named chapter landing page inspected; incomplete digital source, only five page links. No chapter prose is transcluded and leaf 534 page URL returned 404. Full named physical reading therefore manually transcribed from actual PDF and verified visually on all four printed text leaves; embedded OCR corroborates. Digital landing page is an edition/locator witness, not an independent full-text witness."
+    },
+    "collation": [
+      "Physical leaves 533–538, printed pages 499–504; complete body on leaves 535–538, leaf 534 frontispiece, leaf 533 title. Actual complete named physical scan visually read; manual OCR-assisted transcription preserves words and punctuation, join continuous paragraph from 535 to 536 and 537 to 538. Exclude illustration caption and running heads/pages.",
+      "No true internal headings, verse or footnotes identified. Named wiki chapter is incomplete, explicitly no independent text claim."
+    ],
+    "footnotes": "None visible in actual chapter scans."
+  },
+  "classic": {
+    "title": "The Happy Family",
+    "edition": "Full Classic – Brækstad 1900",
+    "pages": [
+      {
+        "pageId": "classic-01",
+        "heading": "The Happy Family",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "kind": "paragraph",
+            "text": "THE biggest green leaf in our country is certainly the burdock leaf. If you hang one in front of you, it is almost large enough for an apron, and if you put it on your head, it would be just as useful in rainy weather as an umbrella, for it is so very big. A burdock never grows alone. No; where one grows there are many more. It is a lovely sight, and all this loveliness is, after all, only food for snails. In olden times grand folks made a fricassee of large white snails, which they thought tasted so delicious that they used to exclaim, \"What a tasty morsel!\" These snails lived on burdock leaves, and that is why burdocks came to be planted."
+          },
+          {
+            "id": "c-p002",
+            "kind": "paragraph",
+            "text": "Now at the time of our story there was an old mansion where there lived people who did not eat snails any longer. The snails had quite died out, but the burdocks had not. They grew all over the walks and the beds in the garden till their growth could no longer be checked. It was a regular forest of burdocks. Here and there stood an apple-tree or a pear-tree; otherwise no one would have thought it was a garden. There were burdocks everywhere, and in among them lived two very old snails, the last survivors of the family."
+          },
+          {
+            "id": "c-p003",
+            "kind": "paragraph",
+            "text": "They did not themselves know how old they were; but they could well remember that there had been many more of them, that they belonged to a family from foreign lands, and that the whole forest had been planted for them and theirs. They had never been outside the place, but they knew that there still existed something in the world which was called the mansion, and that up there one of them was boiled and became black, and was then placed on a silver dish; but what happened afterward they did not know. What it was like to be boiled and placed on a silver dish they could not very well imagine, but it was said to be very delightful and very grand. Neither the cockchafer, the toad, nor the earthworm, of whom they had made inquiries, could give any information. None of them had been boiled or placed on silver dishes."
+          },
+          {
+            "id": "c-p004",
+            "kind": "paragraph",
+            "text": "The old white snails were the grandest beings in the world. This they knew. The forest had been planted for their sake, and the mansion existed so that they might be boiled and placed on a silver dish."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-02",
+        "heading": "The Happy Family",
+        "blocks": [
+          {
+            "id": "c-p005",
+            "kind": "paragraph",
+            "text": "They lived very lonely and happily; and as they had no children of their own, they had adopted a small, common snail, whom they brought up as their own child. But the little one would not grow, for he was only a common snail; but the old people, especially Mother Snail, thought she could see that he grew, and she asked Father Snail, in case he could not see it, if he would just feel the little snail's shell, which he did, and then he found that she was right."
+          },
+          {
+            "id": "c-p006",
+            "kind": "paragraph",
+            "text": "One day it rained hard."
+          },
+          {
+            "id": "c-p007",
+            "kind": "paragraph",
+            "text": "\"Just listen to the pitter-patter on the burdocks,\" said Father Snail."
+          },
+          {
+            "id": "c-p008",
+            "kind": "paragraph",
+            "text": "\"And the drops are coming down,\" said Mother Snail. \"They are running down along the stalk. You'll see, we shall have the place wet. I am glad we have our own house, and the little one has also his. More has certainly been done for us than for all other creatures. One can see that we are the most important in the world. We have houses from our birth, and the burdocks are planted for our sake. I should like to know how far they extend and what there is beyond them.\""
+          },
+          {
+            "id": "c-p009",
+            "kind": "paragraph",
+            "text": "\"There is nothing beyond,\" said Father Snail. \"It could not be better anywhere than here with us, and I have nothing to wish for.\""
+          },
+          {
+            "id": "c-p010",
+            "kind": "paragraph",
+            "text": "\"Well, yes,\" said Mother Snail. \"I should like to go to the mansion, and be boiled and placed on a silver dish, just like all our ancestors. It is a great honor, you may be sure.\""
+          },
+          {
+            "id": "c-p011",
+            "kind": "paragraph",
+            "text": "\"The mansion is very likely in ruins,\" said Father Snail, \"or it may be overgrown by burdocks, so that the people cannot get out. Besides, you need not be so impatient. You are always in such a hurry, and the little one is beginning to be just the same. Has he not for the last three days been trying to creep up that stalk? It makes me giddy when I look up at him.\""
+          },
+          {
+            "id": "c-p012",
+            "kind": "paragraph",
+            "text": "\"You must not scold us,\" said Mother Snail. \"He is very careful how he creeps. He is sure to be a comfort to us, and we old people have nothing else to live for. But have you been thinking where we shall find a wife for him? Don't you think that far away in the burdock forest there may be some of our kin?\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-03",
+        "heading": "The Happy Family",
+        "blocks": [
+          {
+            "id": "c-p013",
+            "kind": "paragraph",
+            "text": "\"I think there are sure to be some black snails,\" said the old snail — \"black snails without houses. But they are a very common lot, and very conceited besides. But we could commission the ants to do it. They are always running backward and forward, as if they had something to do, and they are sure to know of a wife for our little one.\""
+          },
+          {
+            "id": "c-p014",
+            "kind": "paragraph",
+            "text": "\"We know of a most lovely one for him,\" said the ants; \"but we are afraid it would be of no use, for she is a queen.\""
+          },
+          {
+            "id": "c-p015",
+            "kind": "paragraph",
+            "text": "\"That does not matter,\" said the old ones. \"Has she a house?\""
+          },
+          {
+            "id": "c-p016",
+            "kind": "paragraph",
+            "text": "\"She has a palace,\" said the ants; \"the most beautiful ant's palace, with seven hundred passages.\""
+          },
+          {
+            "id": "c-p017",
+            "kind": "paragraph",
+            "text": "\"Thanks,\" said Mother Snail. \"Our son is not going into an ant-hill. If you know of nothing better, we shall commission the white gnats to find him a wife. They fly far and wide, in rain and sunshine, and they know the whole of the burdock forest.\""
+          },
+          {
+            "id": "c-p018",
+            "kind": "paragraph",
+            "text": "\"We have got a wife for him,\" said the gnats. \"A hundred men's paces from here, on a gooseberry bush sits a little snail with a house. She is quite lonely, and old enough to be married. It is only a hundred men's paces from here.\""
+          },
+          {
+            "id": "c-p019",
+            "kind": "paragraph",
+            "text": "\"Well, let her come to him,\" said the old ones. \"He has a whole forest of burdocks; she has only a bush.\" And so they fetched the little lady-snail. It took her eight days to get there; but that was just as it should be. One could then see she was one of the right sort. And then they had the wedding. Six glow-worms provided all the light they could. Otherwise it was a very quiet affair, for the old snail couple could not stand any carousing and merrymaking; but Mother Snail made a lovely speech, as Father Snail was too overcome to say anything. And so they gave the young couple the whole burdock forest as an inheritance, and said what they had always maintained: that it was the finest place in the world, and if they lived honestly and respectably, and multiplied themselves, they and their children might some day be taken to the mansion, and be boiled till they were black and placed on a silver dish."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-04",
+        "heading": "The Happy Family",
+        "blocks": [
+          {
+            "id": "c-p020",
+            "kind": "paragraph",
+            "text": "After the speech had been made, the old couple crept into their house and never came out again. They slept the long sleep. The young snail couple now ruled in the forest, and had a large progeny; but they were never boiled, and were never placed on a silver dish. They therefore came to the conclusion that the mansion was in ruins, and that all the people in the world were dead; and, as nobody contradicted them, it must be true. And the rain fell in heavy drops on the leaves of the burdocks, in order to provide drum-music for their sake; and the sun shone, in order to give the burdock forest color for their sake; and they were very happy, and the whole family was happy, for that they really were."
+          }
+        ]
+      }
+    ],
+    "readerNote": "An ironic historical story whose characters mistake being cooked for a mark of honour. It includes gentle references to the old snails' deaths. Modern makes the satire clear, without depicting harm."
+  },
+  "modern": {
+    "age": "7+",
+    "language": "UK English",
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "The forest of burdock leaves",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "Have you ever seen a burdock leaf? It can be so large that a small creature could hide underneath it like an umbrella. Once upon a time there was an old garden beside a mansion, where the burdocks had grown into a tiny forest."
+          },
+          {
+            "id": "m-p002",
+            "text": "Long ago the people in the mansion had grown those leaves because they liked to eat particular large white snails. They had stopped doing that many years before, but the burdock forest was still there."
+          },
+          {
+            "id": "m-p003",
+            "text": "Two elderly white snails lived in the leaves. They believed the forest had been planted especially for them. They had heard a story about their ancestors being carried to the mansion on silver dishes, and they thought it sounded terribly grand. They had never found out what actually happened afterwards!"
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "A little house of his own",
+        "blocks": [
+          {
+            "id": "m-p004",
+            "text": "The two old snails had adopted a small ordinary snail and loved him as their own child. Mother Snail thought he was growing splendidly; Father Snail checked his shell and agreed."
+          },
+          {
+            "id": "m-p005",
+            "text": "One day the rain pattered on the leaves, and drops ran down the stems. ‘Aren't we lucky to have our own houses?’ said Mother Snail. All three could tuck themselves safely into their shells."
+          },
+          {
+            "id": "m-p006",
+            "text": "Mother Snail wondered whether anything lay beyond the leaves. Father Snail was quite sure that their forest was the best place in the world. Neither of them had travelled far enough to find out."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "The ants and the gnats",
+        "blocks": [
+          {
+            "id": "m-p007",
+            "text": "As their little snail grew into an adult, his parents hoped that he would meet another snail to share the beautiful forest with."
+          },
+          {
+            "id": "m-p008",
+            "text": "They asked the busy ants whether they knew anybody. The ants suggested their queen, who lived in a palace with seven hundred passages. ‘But our son's home is a burdock forest,’ said Mother Snail. ‘An ant's palace would not suit him.’"
+          },
+          {
+            "id": "m-p009",
+            "text": "The white gnats flew far and wide, so the parents asked them for help instead. They found another adult snail sitting all alone on a gooseberry bush, a hundred human steps away. She liked the idea of meeting a new friend, and began the long journey. It took her eight whole days!"
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "A tiny wedding",
+        "blocks": [
+          {
+            "id": "m-p010",
+            "text": "The two young snails were very pleased to meet each other. They enjoyed talking about their homes, and in time they decided to be married."
+          },
+          {
+            "id": "m-p011",
+            "text": "Six glow-worms helped light the wedding, and Mother Snail made a speech. Father Snail was so moved that he could not say a word. The parents gave the pair their beloved burdock forest."
+          },
+          {
+            "id": "m-p012",
+            "text": "After living a very long life together, the old snails grew tired and died peacefully. The young pair missed them, and kept their memories close as they looked after a large family of their own."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "A very happy family",
+        "blocks": [
+          {
+            "id": "m-p013",
+            "text": "The young snails were never carried away to the mansion on silver dishes. That was just as well, although they did not know why! Their safe leafy home was far better than that long-ago custom."
+          },
+          {
+            "id": "m-p014",
+            "text": "They guessed that the old mansion must have disappeared, since they had never seen anybody from it. Of course, no snail had really travelled far enough to know whether that was true."
+          },
+          {
+            "id": "m-p015",
+            "text": "The rain played a little drum song on the leaves. The sun shone and made the burdock forest bright green. The family ate, rested, explored and looked after one another. They were happy, and that much at least the snails had got quite right."
+          }
+        ]
+      }
+    ],
+    "characterContinuity": "Macro botanical scale: two same older white spiral-shelled snails, small brown-shell adopted snail matures, honey-shell adult partner, anatomically plausible eyestalks and foot; true burdock leaves and gooseberry bush. Consistent six glow-worms; no cooking of snails or graphical death, adults choose their partnership. The narrative distinguishes the family's beliefs from facts."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "original-01",
+      "anchor": "cover",
+      "prompt": "Burdock forest at snail scale, two white-shelled older snails and younger small brown-shell snail among huge heart-shaped leaves, distant mansion roof; whimsical botanical storybook no text.",
+      "alt": "Three snails shelter beneath enormous green leaves.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-02",
+      "anchor": "m-p001",
+      "prompt": "Macro view of broad burdock leaves under gentle sunlight like umbrellas, family in foreground.",
+      "alt": "Burdock leaves form a forest for tiny snails.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-03",
+      "anchor": "m-p002",
+      "prompt": "Distant old mansion behind kitchen garden, rows of burdock planted long ago, no food or animals harmed.",
+      "alt": "An old mansion overlooks a garden of burdock leaves.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-04",
+      "anchor": "m-p003",
+      "prompt": "Older white-shelled snails in quiet leaf forest, imagining a gleaming empty silver plate in a soft thought vignette, no cooked animals or threat.",
+      "alt": "The two older snails imagine a shiny silver dish.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-05",
+      "anchor": "m-p004",
+      "prompt": "Two adult white-shelled snails gently check their adopted small brown-shell snail, macro naturalistically posed.",
+      "alt": "The parents look after their little snail.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-06",
+      "anchor": "m-p005",
+      "prompt": "Raindrops drip from huge leaves, three snails safely under leaf, no drowning.",
+      "alt": "The snail family shelters from the rain.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-07",
+      "anchor": "m-p008",
+      "prompt": "Ants beside fascinating underground palace entrance, adult queen and worker ants, parents observing outside.",
+      "alt": "Ants show the snails their underground palace.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-08",
+      "anchor": "m-p009",
+      "prompt": "Tiny white gnats above gooseberry bush, one small adult snail with honey shell setting out.",
+      "alt": "Gnats find a snail on a gooseberry bush.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-09",
+      "anchor": "m-p010",
+      "prompt": "Two adult young snails meet beside burdock leaf, brown and honey spiral shells.",
+      "alt": "The two young snails meet in the leafy forest.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-10",
+      "anchor": "m-p011",
+      "prompt": "Six visible glowing insects illuminate intimate snail wedding in garden, two older snails present, no human wedding costumes.",
+      "alt": "Six glow-worms light the little wedding.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-11",
+      "anchor": "m-p012",
+      "prompt": "Young pair among leaves in soft dawn, two old empty shells sheltered in background only if not morbid; focus on remembrance not death.",
+      "alt": "The young snails remember their parents in the garden.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-12",
+      "anchor": "m-p015",
+      "prompt": "Large multi-generational snail family among leaf forest after rain, glimmering sun and droplets.",
+      "alt": "A happy family of snails lives among the burdocks.",
+      "status": "planned only; no generated asset"
+    }
+  ],
+  "historicArt": [
+    {
+      "pdfLeaf": 534,
+      "printedPage": 500,
+      "description": "Three snail and burdock studies",
+      "classicAnchor": null,
+      "disposition": "qualified Classic cover candidate",
+      "assetStatus": "Physical source image inspected. Crop, exact dimensions and finished reader QA pending."
+    },
+    {
+      "pdfLeaf": 535,
+      "printedPage": 501,
+      "description": "Snails entwined in stylised decorative opening headpiece",
+      "classicAnchor": "c-p001",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Physical source image inspected. Crop, exact dimensions and finished reader QA pending."
+    },
+    {
+      "pdfLeaf": 536,
+      "printedPage": 502,
+      "description": "Three snails sheltered beneath burdock leaves",
+      "classicAnchor": "c-p006",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Physical source image inspected. Crop, exact dimensions and finished reader QA pending."
+    },
+    {
+      "pdfLeaf": 538,
+      "printedPage": 504,
+      "description": "Snails in forest of burdocks with mansion distant",
+      "classicAnchor": "c-p020",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Physical source image inspected. Crop, exact dimensions and finished reader QA pending."
+    }
+  ],
+  "promotionGate": {
+    "publicationEnabled": false,
+    "activationEnabled": false,
+    "requires": "Actual original illustrations, final historic asset crop and continuity review, reader integration and protected CI. Root release authorization."
+  }
+}
