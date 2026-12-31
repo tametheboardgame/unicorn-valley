@@ -1,0 +1,7 @@
+# The Tale of the Bamboo Cutter · SH2-B11 hidden textual preflight
+
+Approved programme title; source actual title *The Bamboo-Cutter and the Moon-Child*. Complete 85-prose-block Classic selected from Ozaki's 1908 E.P. Dutton impression of original 1903 collection (all source leaves validated). 5,794 normalized story tokens; PG 5,766 match (99.52%), independently digitised Cornell 1903 OCR 5,774 match (99.65%) and UNC 1908 OCR 5,784 match (99.83%). 14 Classic draft pages, 10 original Modern scenes with 10 scene-art plans. Source text contains no separate verse/footnote, retains original ending and age chronology. Three actual historical Fujiyama pictures identified and visually matched to early physical source; all held for unresolved UK artist rights. No historical or new art binary, no activation, no production publication.
+
+Classic concerns include period coercive marriage expectations, cruelty to craftspeople and fantasy animal-derived objects. Modern adaptation keeps five quests, deceit exposed, adult princess's autonomy, Emperor's respectful consent, moon return and bittersweet family farewell, magical Mount Fuji origin as folklore. No realistic hazard instructions, child nudity, graphic violence or ethnic caricatures; art respects Japanese cultural design and distinguishes adult Moonlight after magical growth.
+
+SOURCE-PROVENANCE.json gives actual edition and all source receipts. classic-transcription.md and reader-draft/classic contain original text; modern-scenes.md and art-continuity.md preserve the original adaptation and planned artwork.

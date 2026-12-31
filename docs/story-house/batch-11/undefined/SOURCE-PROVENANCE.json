@@ -1,0 +1,799 @@
+{
+  "title": "The Tale of the Bamboo Cutter",
+  "sourceTitle": "The Bamboo-Cutter and the Moon-Child",
+  "collection": "The Japanese Fairy Book (1903), also known as Japanese Fairy Tales",
+  "selectedTextEdition": "New York E.P. Dutton & Company, fourth impression September 1908 (actual UNC title and imprint); London printer Bradbury, Agnew & Co. Ltd.",
+  "editionCaveat": "Archive UNC catalogue date 1903 is original publication, and Wikisource index labels Archibald Constable London. Actual scanned title and copyright leaf identify New York E.P. Dutton and 1908 impression. Cornell independent 1903 E.P. Dutton first-print-era witness is not silently used as selected text. Both physical original title/imprint and actual story pages checked.",
+  "renderedEnglishBy": "Yei Theodora Ozaki (d.1932), who credits tradition and Sazanami Iwaya (1870–1933) in collection, but specifically identifies this tale as the classic Taketari Monogatari (source romanization; commonly Taketori Monogatari). No modern adaptation source used.",
+  "sourceText": {
+    "url": "https://en.wikisource.org/wiki/The_Japanese_Fairy_Book/The_Bamboo-Cutter_and_the_Moon-Child",
+    "sha256": "510165bc7928a607d6507704a4c0fc31bb1c87a0d4c898f46ae0ef57e57c2da3",
+    "bytes": 123550
+  },
+  "sourceIndex": "https://en.wikisource.org/wiki/Index:The_Japanese_Fairy_Book.djvu",
+  "sourceScan": "https://commons.wikimedia.org/wiki/File:The_Japanese_Fairy_Book.djvu",
+  "sourcePages": [
+    {
+      "number": "98",
+      "name": "Page:The Japanese Fairy Book.djvu/113",
+      "index": "113",
+      "quality": "4"
+    },
+    {
+      "number": "99",
+      "name": "Page:The Japanese Fairy Book.djvu/114",
+      "index": "114",
+      "quality": "4"
+    },
+    {
+      "number": "100",
+      "name": "Page:The Japanese Fairy Book.djvu/115",
+      "index": "115",
+      "quality": "4"
+    },
+    {
+      "number": "101",
+      "name": "Page:The Japanese Fairy Book.djvu/116",
+      "index": "116",
+      "quality": "4"
+    },
+    {
+      "number": "102",
+      "name": "Page:The Japanese Fairy Book.djvu/117",
+      "index": "117",
+      "quality": "4"
+    },
+    {
+      "number": "103",
+      "name": "Page:The Japanese Fairy Book.djvu/118",
+      "index": "118",
+      "quality": "4"
+    },
+    {
+      "number": "104",
+      "name": "Page:The Japanese Fairy Book.djvu/119",
+      "index": "119",
+      "quality": "4"
+    },
+    {
+      "number": "105",
+      "name": "Page:The Japanese Fairy Book.djvu/120",
+      "index": "120",
+      "quality": "4"
+    },
+    {
+      "number": "106",
+      "name": "Page:The Japanese Fairy Book.djvu/121",
+      "index": "121",
+      "quality": "4"
+    },
+    {
+      "number": "107",
+      "name": "Page:The Japanese Fairy Book.djvu/122",
+      "index": "122",
+      "quality": "4"
+    },
+    {
+      "number": "108",
+      "name": "Page:The Japanese Fairy Book.djvu/123",
+      "index": "123",
+      "quality": "4"
+    },
+    {
+      "number": "109",
+      "name": "Page:The Japanese Fairy Book.djvu/124",
+      "index": "124",
+      "quality": "4"
+    },
+    {
+      "number": "110",
+      "name": "Page:The Japanese Fairy Book.djvu/125",
+      "index": "125",
+      "quality": "4"
+    },
+    {
+      "number": "111",
+      "name": "Page:The Japanese Fairy Book.djvu/126",
+      "index": "126",
+      "quality": "4"
+    },
+    {
+      "number": "112",
+      "name": "Page:The Japanese Fairy Book.djvu/127",
+      "index": "127",
+      "quality": "4"
+    },
+    {
+      "number": "113",
+      "name": "Page:The Japanese Fairy Book.djvu/128",
+      "index": "128",
+      "quality": "4"
+    },
+    {
+      "number": "114",
+      "name": "Page:The Japanese Fairy Book.djvu/129",
+      "index": "129",
+      "quality": "4"
+    },
+    {
+      "number": "115",
+      "name": "Page:The Japanese Fairy Book.djvu/130",
+      "index": "130",
+      "quality": "4"
+    },
+    {
+      "number": "116",
+      "name": "Page:The Japanese Fairy Book.djvu/131",
+      "index": "131",
+      "quality": "4"
+    },
+    {
+      "number": "117",
+      "name": "Page:The Japanese Fairy Book.djvu/132",
+      "index": "132",
+      "quality": "4"
+    },
+    {
+      "number": "118",
+      "name": "Page:The Japanese Fairy Book.djvu/133",
+      "index": "133",
+      "quality": "4"
+    },
+    {
+      "number": "Plate",
+      "name": "Page:The Japanese Fairy Book.djvu/134",
+      "index": "134",
+      "quality": "4"
+    }
+  ],
+  "classicBlocks": 85,
+  "gutenberg": {
+    "url": "https://www.gutenberg.org/files/4018/4018-h/4018-h.htm",
+    "sha256": "45ed9869d0d7f02d401ae00fb24586c72f2188288c76067ed9555204448536a9",
+    "bytes": 401997
+  },
+  "gutenbergComparison": {
+    "ws": 5794,
+    "pg": 5800,
+    "matched": 5766,
+    "diff": [
+      {
+        "tag": "replace",
+        "ws": [
+          "woodcutter"
+        ],
+        "pg": [
+          "wood",
+          "cutter"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "axe"
+        ],
+        "pg": [
+          "ax"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "splendour"
+        ],
+        "pg": [
+          "splendor"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "marvellous"
+        ],
+        "pg": [
+          "marvelous"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "anyone"
+        ],
+        "pg": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "verandah"
+        ],
+        "pg": [
+          "veranda"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "ardour"
+        ],
+        "pg": [
+          "ardor"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "princess"
+        ],
+        "pg": [
+          "princes"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "hearts"
+        ],
+        "pg": [
+          "heart",
+          "s"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "travelling"
+        ],
+        "pg": [
+          "traveling"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "jewellers"
+        ],
+        "pg": [
+          "jewelers"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "endeavoured"
+        ],
+        "pg": [
+          "endeavored"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "everyone"
+        ],
+        "pg": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "jewelled"
+        ],
+        "pg": [
+          "jeweled"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "centre"
+        ],
+        "pg": [
+          "center"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "where"
+        ],
+        "pg": [
+          "here"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "jewellers"
+        ],
+        "pg": [
+          "jewelers"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "jewelled"
+        ],
+        "pg": [
+          "jeweled"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "were"
+        ],
+        "pg": [
+          "was"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "anyone"
+        ],
+        "pg": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "bye"
+        ],
+        "pg": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "anyone"
+        ],
+        "pg": [
+          "any",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "emperor",
+          "s"
+        ],
+        "pg": [
+          "emperors"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "learnt"
+        ],
+        "pg": [
+          "learned"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "grey"
+        ],
+        "pg": [
+          "gray"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "everyone"
+        ],
+        "pg": [
+          "every",
+          "one"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "bye"
+        ],
+        "pg": [
+          "by"
+        ]
+      }
+    ]
+  },
+  "comparisonNotes": "Normalized word-token LCS, common UK/US spellings normalized. All material prose present; variations are spelling and very small word differences. No actual quoted verse or footnote in this selected story; character poems described in prose. Complete 85 original prose blocks including final Mount Fuji paragraph; source keeps period spelling and unusual dates/age arithmetic without rewriting. Excluded page chrome, headings and picture captions from story prose; preserved actual title as heading.",
+  "physicalWitnesses": [
+    {
+      "edition": "New York E.P. Dutton & Co., 1903, Cornell University Library copy; dated dedication/preface",
+      "archive": "https://archive.org/details/cu31924023423464",
+      "ocr": {
+        "url": "https://archive.org/download/cu31924023423464/cu31924023423464_djvu.txt",
+        "sha256": "aeb11cfce3daa3a62af5b44de1c1a9cbd98f38d8c2dedd446c13aea05fc9ba7c",
+        "bytes": 470419
+      },
+      "physicalTitleEvidence": [
+        {
+          "type": "cu31924023423464",
+          "leaf": 10,
+          "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0010.jp2/full/800,/0/default.jpg",
+          "sha256": "43c8872ab0513b5031477b423cc59e6494734d9f4f6a07a5078a22c32cc0d20a",
+          "bytes": 31457,
+          "size": [
+            801,
+            1083
+          ]
+        }
+      ],
+      "manifest": "https://iiif.archive.org/iiif/3/cu31924023423464/manifest.json",
+      "ocrCollation": {
+        "selected": 5794,
+        "ocr": 5877,
+        "matched": 5774,
+        "ratio": 0.9965481532619952,
+        "longDiff": [
+          {
+            "ws": [],
+            "ocr": [
+              "fel",
+              "v",
+              "h",
+              "2",
+              "loo",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "the",
+              "bamboo",
+              "cutter",
+              "and",
+              "the",
+              "moon",
+              "child",
+              "loi"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "the",
+              "bamboo",
+              "cutter",
+              "and",
+              "the",
+              "moon",
+              "child",
+              "in"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "1",
+              "1",
+              "2",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "f",
+              "b",
+              "i",
+              "i",
+              "1",
+              "4",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "i",
+              "2",
+              "1",
+              "1",
+              "6",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "the",
+              "screens",
+              "slid",
+              "open",
+              "revealing",
+              "the",
+              "princess",
+              "ii8",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          }
+        ]
+      },
+      "excerptBounds": {
+        "start": 156744,
+        "end": 193933
+      },
+      "note": "OCR compared against complete validated 1908 selected text, running heads and image captions excluded where identifiable; residual OCR noise and captions explained. No claim of perfect facsimile or exact first-print punctuation."
+    },
+    {
+      "edition": "New York E.P. Dutton & Company, fourth impression September 1908, UNC copy; title/copyright leaf",
+      "archive": "https://archive.org/details/japanesefairyboo00oza",
+      "ocr": {
+        "url": "https://archive.org/download/japanesefairyboo00oza/japanesefairyboo00oza_djvu.txt",
+        "sha256": "cb67aa65dd15fbf84c784df21269c686d77dc876251d3e9cfb48570f99891af6",
+        "bytes": 472396
+      },
+      "physicalTitleEvidence": [
+        {
+          "type": "japanesefairyboo00oza",
+          "leaf": 9,
+          "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0009.jp2/full/800,/0/default.jpg",
+          "sha256": "7fb9f8b84ac8c87f3ede4a1e2a574eefa43cf80893e5f2783b9e6170a8aa3514",
+          "bytes": 187936,
+          "size": [
+            800,
+            1125
+          ]
+        },
+        {
+          "type": "japanesefairyboo00oza",
+          "leaf": 10,
+          "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0010.jp2/full/800,/0/default.jpg",
+          "sha256": "a15a9b85b09872cee4cf8b037b791eaa7d0d957e8a6bc2ec0efd9ed6ecb39a10",
+          "bytes": 55591,
+          "size": [
+            800,
+            1136
+          ]
+        }
+      ],
+      "manifest": "https://iiif.archive.org/iiif/3/japanesefairyboo00oza/manifest.json",
+      "ocrCollation": {
+        "selected": 5794,
+        "ocr": 5859,
+        "matched": 5784,
+        "ratio": 0.9982740766309975,
+        "longDiff": [
+          {
+            "ws": [],
+            "ocr": [
+              "piftmuih",
+              "ife",
+              "took",
+              "the",
+              "little",
+              "creature",
+              "in",
+              "his",
+              "hand",
+              "h",
+              "2",
+              "ioo",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "the",
+              "bamboo",
+              "cutter",
+              "and",
+              "the",
+              "moon",
+              "child",
+              "1",
+              "1",
+              "1"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "f",
+              "b",
+              "1",
+              "ii4",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "i",
+              "2",
+              "n6",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "av",
+              "mft",
+              "v",
+              "1",
+              "the",
+              "screens",
+              "slid",
+              "open",
+              "revealing",
+              "the",
+              "prince",
+              "u8",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          }
+        ]
+      },
+      "excerptBounds": {
+        "start": 159173,
+        "end": 196391
+      },
+      "note": "OCR compared against complete validated 1908 selected text, running heads and image captions excluded where identifiable; residual OCR noise and captions explained. No claim of perfect facsimile or exact first-print punctuation."
+    }
+  ],
+  "rights": {
+    "text": "Traditional source and Ozaki's original English rendering public domain US/UK: 1903 collection, selected print 1908, Ozaki died 1932 and Iwaya died 1933. NDL authorities https://id.ndl.go.jp/auth/ndlna/01162614 ; https://www.ndl.go.jp/portrait/e/datas/6257/ .",
+    "originalSourcePreface": "https://en.wikisource.org/wiki/Page:The_Japanese_Fairy_Book.djvu/6",
+    "art": "Fujiyama attribution explicitly named in preface; US early publication PD but reliable death date unknown, so all artwork held for UK rights. No substitution or modern picture-book art."
+  },
+  "historicalArt": [
+    {
+      "type": "png",
+      "page": "99",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Japanese_Fairy_Book_-_Ozaki_-_099.png",
+      "sha256": "15d6120df6679439d33acf67a88fcbda57138091f8a4aeb4d369d72195d41e12",
+      "bytes": 557356,
+      "size": [
+        1211,
+        1576
+      ],
+      "metadataPage": "https://commons.wikimedia.org/wiki/File:Japanese_Fairy_Book_-_Ozaki_-_099.png",
+      "sourceCaption": "He took the little Creature in his Hand",
+      "creator": "Kakuzō Fujiyama (藤山覚三)",
+      "rightsAuthority": "https://commons.wikimedia.org/wiki/Creator:Kakuzo_Fujiyama ; VIAF 277346914; LC n92048953; NLA 35236327: no dependable death date documented.",
+      "status": "hold-artist-uk-rights",
+      "anchor": "classic-b003",
+      "visualReview": "Bamboo cutter holding tiny child among upright bamboo stems; peaceful, little figure not detailed.",
+      "physical1908": {
+        "type": "japanesefairyboo00oza",
+        "leaf": 121,
+        "canvas": "https://iiif.archive.org/iiif/japanesefairyboo00oza$120/canvas",
+        "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0121.jp2/full/800,/0/default.jpg",
+        "sha256": "968c90f2c0a9f3eb55d9befc78542fc694f7679305bbeab4b1df8fd003c87e52",
+        "bytes": 156477,
+        "size": [
+          800,
+          1095
+        ]
+      },
+      "physical1903": {
+        "type": "cu31924023423464",
+        "leaf": 120,
+        "canvas": "https://iiif.archive.org/iiif/cu31924023423464$120/canvas",
+        "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0120.jp2/full/800,/0/default.jpg",
+        "sha256": "4de66cfd8fe5328a58c2b7be5655dcb4c7bc171a0481d83bb6002c72a5c2695e",
+        "bytes": 117516,
+        "size": [
+          801,
+          1083
+        ]
+      },
+      "physicalNote": "Original monochrome design visually matched in independently digitised Cornell 1903 and UNC 1908 physical pages; separate Commons PNG has transparent background.",
+      "rights": "US early-publication PD supported; UK artist life-term not established. Hold all historical candidates; no publishing or reproduction."
+    },
+    {
+      "type": "png",
+      "page": "117",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Japanese_Fairy_Book_-_Ozaki_-_117.png",
+      "sha256": "e2bddf269b17ab2a7734d877b6348d05188cfaddb9b407236fa7360d5bec19bb",
+      "bytes": 1034247,
+      "size": [
+        1560,
+        1803
+      ],
+      "metadataPage": "https://commons.wikimedia.org/wiki/File:Japanese_Fairy_Book_-_Ozaki_-_117.png",
+      "sourceCaption": "The Screens slid open, revealing the Princess",
+      "creator": "Kakuzō Fujiyama (藤山覚三)",
+      "rightsAuthority": "https://commons.wikimedia.org/wiki/Creator:Kakuzo_Fujiyama ; VIAF 277346914; LC n92048953; NLA 35236327: no dependable death date documented.",
+      "status": "hold-artist-uk-rights",
+      "anchor": "classic-b077",
+      "visualReview": "Princess revealed through open screens, court attendants and guards outside; no depicted injury, but armed guards present.",
+      "physical1908": {
+        "type": "japanesefairyboo00oza",
+        "leaf": 139,
+        "canvas": "https://iiif.archive.org/iiif/japanesefairyboo00oza$138/canvas",
+        "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0139.jp2/full/800,/0/default.jpg",
+        "sha256": "8ad59012244fe7dfe70452b1eb27ed8099a851102df66014713a050bee6f24aa",
+        "bytes": 239062,
+        "size": [
+          800,
+          1095
+        ]
+      },
+      "physical1903": {
+        "type": "cu31924023423464",
+        "leaf": 138,
+        "canvas": "https://iiif.archive.org/iiif/cu31924023423464$138/canvas",
+        "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0138.jp2/full/800,/0/default.jpg",
+        "sha256": "2befce5bcf0b200abe20184149d2922e368a5e7683ec3d19986f7c22e31ca00b",
+        "bytes": 188489,
+        "size": [
+          801,
+          1083
+        ]
+      },
+      "physicalNote": "Original monochrome design visually matched in independently digitised Cornell 1903 and UNC 1908 physical pages; separate Commons PNG has transparent background.",
+      "rights": "US early-publication PD supported; UK artist life-term not established. Hold all historical candidates; no publishing or reproduction."
+    },
+    {
+      "type": "png",
+      "page": "P118",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Japanese_Fairy_Book_-_Ozaki_-_P118.png",
+      "sha256": "e18925cb1e20575c709294d8106e5f0af998ff316b693c9798bc762cb10d7057",
+      "bytes": 5249379,
+      "size": [
+        1328,
+        1860
+      ],
+      "metadataPage": "https://commons.wikimedia.org/wiki/File:Japanese_Fairy_Book_-_Ozaki_-_P118.png",
+      "sourceCaption": "They all gazed with tearful eyes at the receding Princess",
+      "creator": "Kakuzō Fujiyama (藤山覚三)",
+      "rightsAuthority": "https://commons.wikimedia.org/wiki/Creator:Kakuzo_Fujiyama ; VIAF 277346914; LC n92048953; NLA 35236327: no dependable death date documented.",
+      "status": "hold-artist-uk-rights",
+      "anchor": "classic-b084",
+      "visualReview": "Colour plate shows luminous princess receding in enchanted cloud-carriage over people by the dwelling; ornamental Japanese court robes, armed watchers below.",
+      "physical1908": {
+        "type": "japanesefairyboo00oza",
+        "leaf": 141,
+        "canvas": "https://iiif.archive.org/iiif/japanesefairyboo00oza$140/canvas",
+        "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0141.jp2/full/800,/0/default.jpg",
+        "sha256": "d57845b4e07f76c2029f803a78eb13f8cd0787a979808375ba755435de018b04",
+        "bytes": 205469,
+        "size": [
+          800,
+          1095
+        ]
+      },
+      "physical1903": null,
+      "physicalNote": "Original colour plate visually matched to UNC 1908 physical leaf141 and its list of illustrations. Cornell 1903 list credits plate facing 118, but its digitisation moves directly from printed p118 to p119; no Cornell colour plate match claimed.",
+      "rights": "US early-publication PD supported; UK artist life-term not established. Hold all historical candidates; no publishing or reproduction."
+    }
+  ],
+  "publicationEnabled": false
+}

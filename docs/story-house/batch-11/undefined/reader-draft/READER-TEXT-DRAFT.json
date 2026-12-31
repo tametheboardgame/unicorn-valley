@@ -1,0 +1,296 @@
+{
+  "title": "The Tale of the Bamboo Cutter",
+  "publicationEnabled": false,
+  "status": "hidden-text-preflight",
+  "classic": {
+    "title": "The Bamboo-Cutter and the Moon-Child",
+    "blocks": 85,
+    "pages": [
+      {
+        "id": "classic-p01",
+        "file": "classic/01.md",
+        "blocks": [
+          "classic-b001",
+          "classic-b002",
+          "classic-b003",
+          "classic-b004",
+          "classic-b005"
+        ]
+      },
+      {
+        "id": "classic-p02",
+        "file": "classic/02.md",
+        "blocks": [
+          "classic-b006",
+          "classic-b007",
+          "classic-b008",
+          "classic-b009",
+          "classic-b010"
+        ]
+      },
+      {
+        "id": "classic-p03",
+        "file": "classic/03.md",
+        "blocks": [
+          "classic-b011",
+          "classic-b012",
+          "classic-b013",
+          "classic-b014",
+          "classic-b015"
+        ]
+      },
+      {
+        "id": "classic-p04",
+        "file": "classic/04.md",
+        "blocks": [
+          "classic-b016",
+          "classic-b017",
+          "classic-b018",
+          "classic-b019",
+          "classic-b020",
+          "classic-b021",
+          "classic-b022",
+          "classic-b023"
+        ]
+      },
+      {
+        "id": "classic-p05",
+        "file": "classic/05.md",
+        "blocks": [
+          "classic-b024",
+          "classic-b025",
+          "classic-b026",
+          "classic-b027",
+          "classic-b028",
+          "classic-b029",
+          "classic-b030",
+          "classic-b031",
+          "classic-b032",
+          "classic-b033"
+        ]
+      },
+      {
+        "id": "classic-p06",
+        "file": "classic/06.md",
+        "blocks": [
+          "classic-b034",
+          "classic-b035",
+          "classic-b036",
+          "classic-b037"
+        ]
+      },
+      {
+        "id": "classic-p07",
+        "file": "classic/07.md",
+        "blocks": [
+          "classic-b038",
+          "classic-b039",
+          "classic-b040",
+          "classic-b041",
+          "classic-b042"
+        ]
+      },
+      {
+        "id": "classic-p08",
+        "file": "classic/08.md",
+        "blocks": [
+          "classic-b043",
+          "classic-b044",
+          "classic-b045"
+        ]
+      },
+      {
+        "id": "classic-p09",
+        "file": "classic/09.md",
+        "blocks": [
+          "classic-b046",
+          "classic-b047",
+          "classic-b048",
+          "classic-b049",
+          "classic-b050",
+          "classic-b051"
+        ]
+      },
+      {
+        "id": "classic-p10",
+        "file": "classic/10.md",
+        "blocks": [
+          "classic-b052",
+          "classic-b053",
+          "classic-b054",
+          "classic-b055",
+          "classic-b056",
+          "classic-b057",
+          "classic-b058"
+        ]
+      },
+      {
+        "id": "classic-p11",
+        "file": "classic/11.md",
+        "blocks": [
+          "classic-b059",
+          "classic-b060",
+          "classic-b061",
+          "classic-b062",
+          "classic-b063",
+          "classic-b064",
+          "classic-b065"
+        ]
+      },
+      {
+        "id": "classic-p12",
+        "file": "classic/12.md",
+        "blocks": [
+          "classic-b066",
+          "classic-b067",
+          "classic-b068",
+          "classic-b069",
+          "classic-b070",
+          "classic-b071"
+        ]
+      },
+      {
+        "id": "classic-p13",
+        "file": "classic/13.md",
+        "blocks": [
+          "classic-b072",
+          "classic-b073",
+          "classic-b074",
+          "classic-b075",
+          "classic-b076",
+          "classic-b077",
+          "classic-b078",
+          "classic-b079",
+          "classic-b080",
+          "classic-b081",
+          "classic-b082",
+          "classic-b083"
+        ]
+      },
+      {
+        "id": "classic-p14",
+        "file": "classic/14.md",
+        "blocks": [
+          "classic-b084",
+          "classic-b085"
+        ]
+      }
+    ]
+  },
+  "modern": {
+    "pages": [
+      {
+        "id": "scene-01",
+        "title": "A light among the bamboo",
+        "file": "modern/01.md",
+        "classicAnchors": [
+          "classic-b001",
+          "classic-b003"
+        ],
+        "artBrief": "Peaceful lush bamboo grove with shaft of cool moonlike daylight from open bamboo stem; old man gently cups tiny fully clothed child in soft ivory, wonder not axe."
+      },
+      {
+        "id": "scene-02",
+        "title": "Princess Moonlight",
+        "file": "modern/02.md",
+        "classicAnchors": [
+          "classic-b004",
+          "classic-b008"
+        ],
+        "artBrief": "Grown adult Princess Moonlight in cream and silver-blue layered kimono with pale bamboo embroidery, elderly adoptive parents in simple robes, warm wooden house lit by moonlike glow and lanterns."
+      },
+      {
+        "id": "scene-03",
+        "title": "Five impossible requests",
+        "file": "modern/03.md",
+        "classicAnchors": [
+          "classic-b009",
+          "classic-b033"
+        ],
+        "artBrief": "Adult Princess Moonlight seated behind partially open paper screen, five respectful adult Japanese nobles at distance, magical small vignettes of five legendary objects in airy visual space, no text."
+      },
+      {
+        "id": "scene-04",
+        "title": "A bowl and a branch",
+        "file": "modern/04.md",
+        "classicAnchors": [
+          "classic-b034",
+          "classic-b044"
+        ],
+        "artBrief": "Adult princess inspecting a jewelled branch on lacquer tray, six respectful craftspeople explaining, disappointed adult noble stands behind, ordinary stone bowl separately nearby; calm no violence."
+      },
+      {
+        "id": "scene-05",
+        "title": "Three quests unfinished",
+        "file": "modern/05.md",
+        "classicAnchors": [
+          "classic-b045",
+          "classic-b054"
+        ],
+        "artBrief": "Gently arranged scene of empty lacquer box, a little swallow flying outside, colourful jewel in imagined distant cloud and far-away nobleman's boat in stormy sea painted as soft dreamlike vignette; no real fire or animal harm."
+      },
+      {
+        "id": "scene-06",
+        "title": "A friend at the palace",
+        "file": "modern/06.md",
+        "classicAnchors": [
+          "classic-b055",
+          "classic-b062"
+        ],
+        "artBrief": "Adult princess luminous but intact on engawa cushion, Emperor politely bows at respectful distance holding rolled poem, evening paper screens, no romance close-up."
+      },
+      {
+        "id": "scene-07",
+        "title": "A secret in the sky",
+        "file": "modern/07.md",
+        "classicAnchors": [
+          "classic-b063",
+          "classic-b069"
+        ],
+        "artBrief": "Same grown princess and elderly parents seated on wooden veranda beneath bamboo silhouettes and large silver moon, tender close family moment, no guards visible or weapons."
+      },
+      {
+        "id": "scene-08",
+        "title": "The moon carriage",
+        "file": "modern/08.md",
+        "classicAnchors": [
+          "classic-b070",
+          "classic-b077"
+        ],
+        "artBrief": "Moon carriage descending on glowing cloud above the same wooden dwelling; silver-blue robed moon figures, adult Moonlight at open screens, parents looking up with wonder and sadness; no tense armed guards."
+      },
+      {
+        "id": "scene-09",
+        "title": "A keepsake and a letter",
+        "file": "modern/09.md",
+        "classicAnchors": [
+          "classic-b078",
+          "classic-b084"
+        ],
+        "artBrief": "Adult Moonlight hands same embroidered pale bamboo robe to foster father, mother gently beside him, luminous moon carriage waiting above, letter and sealed fairy vial on lacquer tray; clear emotion without distress."
+      },
+      {
+        "id": "scene-10",
+        "title": "The highest mountain",
+        "file": "modern/10.md",
+        "classicAnchors": [
+          "classic-b085",
+          "classic-b085"
+        ],
+        "artBrief": "Distant serene Mount Fuji at rosy sunrise with wispy cloud plume, foreground symbolic moonlit bamboo and elderly parents viewing fading moon, no ceremony or flame close-up."
+      }
+    ]
+  },
+  "art": {
+    "generated": 0,
+    "originalPlanned": 10,
+    "historicalEligible": 0,
+    "historicalHeld": [
+      "99",
+      "117",
+      "P118"
+    ],
+    "cover": "Reuse selected approved Modern scene."
+  },
+  "qualification": "Non-runtime preflight. No catalogue registration, asset binary, art generation or release."
+}
