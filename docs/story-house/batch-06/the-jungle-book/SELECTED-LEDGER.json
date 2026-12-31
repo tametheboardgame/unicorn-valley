@@ -2,7 +2,7 @@
   "title": "the-jungle-book",
   "state": "partial selected exact sources",
   "planned": 27,
-  "staged": 1,
+  "staged": 7,
   "selected": [
     {
       "id": "01-a-little-brother",
@@ -17,6 +17,90 @@
       "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "actualVisualReview": "PASS: Four distinct young wolf siblings, mother and father wolves, clothed toddler and warm den; exact wolf identity established.",
       "alt": "Little Mowgli smiles at Mother Wolf inside the rocky den as four wolf cubs snuggle beside her and Father Wolf watches."
+    },
+    {
+      "id": "02-council-rock",
+      "filename": "everhorn-story-house-b06-the-jungle-book-02-council-rock.png",
+      "driveId": "1ecSNrvGlK1kaN4Ki4YEjXC8uOPpoy741",
+      "sourceSha256": "30222c408f3e338129e7ba59145223e9bb277fec3a614c58de65152c2ab21c00",
+      "sourceBytes": 3607943,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Same toddler identity matured naturally, exact green/rust outfit, old wolf plus two grown siblings, natural Baloo and Bagheera, broad Council Rock; no threat.",
+      "alt": "Older Mowgli listens to Baloo and Bagheera among the wolves at Council Rock."
+    },
+    {
+      "id": "13-little-seal",
+      "filename": "everhorn-story-house-b06-the-jungle-book-13-little-seal.png",
+      "driveId": "1L31fEbyNflsSz2LHJ4gTwH4Q9_G1ey_6",
+      "sourceSha256": "9e1f63d8102c3e17785de69b27609b0f911c4078d577e7108ed5c6fed24406ca",
+      "sourceBytes": 3213440,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Natural seals, unique white pup beside grey-brown Matkah and older grey-brown Sea Catch; volcanic coast, no harm.",
+      "alt": "White seal pup Kotick rests beside Matkah on the stony shore while Sea Catch watches the sea."
+    },
+    {
+      "id": "14-wide-ocean",
+      "filename": "everhorn-story-house-b06-the-jungle-book-14-wide-ocean.png",
+      "driveId": "1CNTtWU9M5CvlPb7IHbDWssF7jyZMQ5lj",
+      "sourceSha256": "0543c8c402963646ed94fba9264993f49cb6f5b0f7a6c305cb8040d62fce3c00",
+      "sourceBytes": 3083263,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Sleek mature wet ivory Kotick, natural flippers and ear, two much larger sea cows grazing kelp near distant coastal rock passage, no peril.",
+      "alt": "The grown white seal Kotick swims beside two huge gentle sea cows towards the rocky sea passage."
+    },
+    {
+      "id": "17-mongoose-door",
+      "filename": "everhorn-story-house-b06-the-jungle-book-17-mongoose-door.png",
+      "driveId": "1HHHR3WeyGlL_Mg95AWbbcCQuqhkPztcF",
+      "sourceSha256": "05552cc4f35d6e87653b0ff14c813a47727ae0256ce12bdacf78d1b9113d4ba2",
+      "sourceBytes": 3769793,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Exact original human family, dry protected basket, damp natural mongoose dark-tipped tail, period veranda. No child touching or handling; no snake.",
+      "alt": "Teddy and his parents look kindly at the tiny mongoose resting in a warm cloth-lined basket on the veranda."
+    },
+    {
+      "id": "21-little-keeper",
+      "filename": "everhorn-story-house-b06-the-jungle-book-21-little-keeper.png",
+      "driveId": "1TfmX7U886VRCY6gkeTC-GlJRvYeudfbU",
+      "sourceSha256": "ce682bca502bbc4cd8d3347483b25799de7386dcac90b54ef4b6e4f558c8b66e",
+      "sourceBytes": 3488439,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Distinct Indian child/father/Petersen; exact Kala Nag shorter anatomical left tusk and speckled skin, stationary at distance; no tools or chains.",
+      "alt": "Little Toomai and his father look up at elderly Kala Nag at the forest camp, while Petersen Sahib watches nearby."
+    },
+    {
+      "id": "24-rain-camp",
+      "filename": "everhorn-story-house-b06-the-jungle-book-24-rain-camp.png",
+      "driveId": "1X1_dpL_rCOIasJsRaq4AmAWxSqqm_zC1",
+      "sourceSha256": "67490d8e4acab993796a60cf665eab34ce382f00176dc15e83f1c0838a1bed1d",
+      "sourceBytes": 3753068,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: All seven exact natural animals (two mules, chestnut horse, camel, elephant with long symmetric tusks and two bullocks), visitor and terrier, rainy tent warm shelter; no arms or equipment.",
+      "alt": "Vixen and the visitor listen to the mule, young mule, horse, camel, elephant and two bullocks sheltered in the rainy camp."
     }
   ]
 }
