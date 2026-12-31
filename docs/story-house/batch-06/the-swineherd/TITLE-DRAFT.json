@@ -1,0 +1,146 @@
+{
+  "id": "the-swineherd",
+  "title": "The Swineherd",
+  "historicalTitle": "The Swineherd",
+  "status": "title_ready_for_batch_integration",
+  "modern": {
+    "chapters": [
+      {
+        "id": "gifts-from-a-small-kingdom",
+        "title": "Gifts from a Small Kingdom",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "the-musical-pot",
+        "title": "The Musical Pot",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-wonderful-rattle",
+        "title": "The Wonderful Rattle",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "rain-and-revelation",
+        "title": "Rain and Revelation",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "a-closed-door",
+        "title": "A Closed Door",
+        "path": "chapters/05.md"
+      }
+    ],
+    "wordCount": 550
+  },
+  "classic": {
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Swineherd",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "Continued (2)",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "Continued (3)",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "Continued (4)",
+        "path": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "Continued (5)",
+        "path": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "Continued (6)",
+        "path": "editions/full-classic/pages/page-06.md"
+      }
+    ],
+    "wordCount": 1649,
+    "sourceParagraphMap": {
+      "original-p001": "page-01",
+      "original-p002": "page-01",
+      "original-p003": "page-01",
+      "original-p004": "page-01",
+      "original-p005": "page-01",
+      "original-p006": "page-01",
+      "original-p007": "page-01",
+      "original-p008": "page-01",
+      "original-p009": "page-01",
+      "original-p010": "page-01",
+      "original-p011": "page-01",
+      "original-p012": "page-02",
+      "original-p013": "page-02",
+      "original-p014": "page-02",
+      "original-p015": "page-02",
+      "original-p016": "page-02",
+      "original-p017": "page-02",
+      "original-p018": "page-02",
+      "original-p019": "page-02",
+      "original-p020": "page-02",
+      "original-p021": "page-02",
+      "original-p022": "page-02",
+      "original-p023": "page-02",
+      "original-p024": "page-03",
+      "original-p025": "page-03",
+      "original-p026": "page-03",
+      "original-p027": "page-03",
+      "original-p028": "page-03",
+      "original-p029": "page-03",
+      "original-p030": "page-03",
+      "original-p031": "page-03",
+      "original-p032": "page-03",
+      "original-p033": "page-03",
+      "original-p034": "page-03",
+      "original-p035": "page-03",
+      "original-p036": "page-03",
+      "original-p037": "page-03",
+      "original-p038": "page-03",
+      "original-p039": "page-03",
+      "original-p040": "page-04",
+      "original-p041": "page-04",
+      "original-p042": "page-04",
+      "original-p043": "page-04",
+      "original-p044": "page-04",
+      "original-p045": "page-04",
+      "original-p046": "page-04",
+      "original-p047": "page-04",
+      "original-p048": "page-04",
+      "original-p049": "page-04",
+      "original-p050": "page-04",
+      "original-p051": "page-04",
+      "original-p052": "page-05",
+      "original-p053": "page-05",
+      "original-p054": "page-05",
+      "original-p055": "page-05",
+      "original-p056": "page-05",
+      "original-p057": "page-05",
+      "original-p058": "page-05",
+      "original-p059": "page-05",
+      "original-p060": "page-05",
+      "original-p061": "page-06",
+      "original-p062": "page-06",
+      "original-p063": "page-06",
+      "original-p064": "page-06"
+    }
+  },
+  "art": {
+    "historic": 5,
+    "planned": 10,
+    "selectedNew": 10,
+    "coverSceneId": "04-bell-pot",
+    "historicCoverLeaf": 208
+  },
+  "editorialSafeguards": "Original Modern preserves the rose and nightingale, disguise, pigs, magical bell-pot and rattle, escalating ten and hundred payments, emperor's discovery, rain, revealed prince and separation. It replaces coerced kiss transactions with agreed coin prices, avoids racialized disguise and physical punishment, and makes clear that declining a marriage proposal is legitimate and manipulation is not acceptable. The Classic retains historical face-blackening, coercive kiss bargaining, physical punishment and harsh gendered judgment; recommend adult co-reading. Historical kiss plate restricted to Classic. No practical hot-steam handling or music reproduction.",
+  "description": "A prince in disguise discovers that clever inventions and expensive gifts cannot buy kindness or friendship."
+}

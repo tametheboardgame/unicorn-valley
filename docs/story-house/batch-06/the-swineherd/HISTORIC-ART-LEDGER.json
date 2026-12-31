@@ -1,0 +1,134 @@
+[
+  {
+    "titleId": "the-swineherd",
+    "pdfLeaf": 208,
+    "printPage": 176,
+    "cropFractions": [0.205, 0.175, 0.84, 0.695],
+    "path": "the-swineherd/illustrations/historic/tegner-leaf-208.webp",
+    "alt": "The swineherd sits in his little room beside the bell-pot.",
+    "paragraph": 22,
+    "modernBlock": "bell-pot",
+    "classicOnly": false,
+    "coverCandidate": true,
+    "selectionNotes": "Frontispiece, exact caption identifies prince making caldron; no text or kissing.",
+    "outputSha256": "2ddc09e5316e31543b838bfb559dc5c10a05add80fab570099db5bda623a948a",
+    "gitBlobSha": "89ebc25a5171b155865e75d2b79e011c031116e3",
+    "bytes": 81316,
+    "dimensions": [624, 783],
+    "status": "visual_pass",
+    "classicPlacement": {
+      "chapterId": "page-02",
+      "blockId": "original-p022"
+    },
+    "modernPlacement": {
+      "chapterId": "the-musical-pot",
+      "blockId": "bell-pot"
+    },
+    "visualEvidence": "Decoded native crop visually inspected against physical source and narrative anchor; no caption fragments. Historical artwork is separately credited, not generated."
+  },
+  {
+    "titleId": "the-swineherd",
+    "pdfLeaf": 209,
+    "printPage": 177,
+    "cropFractions": [0.065, 0.099, 0.826, 0.408],
+    "path": "the-swineherd/illustrations/historic/tegner-leaf-209.webp",
+    "alt": "The emperor and princess with her attendants examine the nightingale in an opened box.",
+    "paragraph": 12,
+    "modernBlock": "princess-rejects",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Headpiece depicts the second offered gift; placed after nightingale appears.",
+    "outputSha256": "1ad08829390610ff204ce629e2ec3213a4ba95be6d7c1adc1d39d9a4c2f4dfa9",
+    "gitBlobSha": "eb2d2a2b4e236098c4ef0a9a0a311a71cfc097e5",
+    "bytes": 105760,
+    "dimensions": [747, 466],
+    "status": "visual_pass",
+    "classicPlacement": {
+      "chapterId": "page-02",
+      "blockId": "original-p012"
+    },
+    "modernPlacement": {
+      "chapterId": "gifts-from-a-small-kingdom",
+      "blockId": "princess-rejects"
+    },
+    "visualEvidence": "Decoded native crop visually inspected against physical source and narrative anchor; no caption fragments. Historical artwork is separately credited, not generated."
+  },
+  {
+    "titleId": "the-swineherd",
+    "pdfLeaf": 211,
+    "printPage": 179,
+    "cropFractions": [0.091, 0.101, 0.846, 0.786],
+    "path": "the-swineherd/illustrations/historic/tegner-leaf-211.webp",
+    "alt": "The emperor approaches the attendants gathered round the princess and swineherd by the pigsty.",
+    "paragraph": 57,
+    "modernBlock": null,
+    "classicOnly": true,
+    "coverCandidate": false,
+    "selectionNotes": "Classic-only kiss counting scene; no equivalent in noncoercive Modern coin retelling. Source caption identifies emperor unnoticed.",
+    "outputSha256": "6ea9144904a943f1992ea302d93fe5ddde4defee6f736a41cf6a9d62e9b371f7",
+    "gitBlobSha": "c01147e015ae8cf976c54be66b56904d5fac9ab1",
+    "bytes": 138554,
+    "dimensions": [741, 1032],
+    "status": "visual_pass",
+    "classicPlacement": {
+      "chapterId": "page-05",
+      "blockId": "original-p057"
+    },
+    "modernPlacement": null,
+    "visualEvidence": "Decoded native crop visually inspected against physical source and narrative anchor; no caption fragments. Historical artwork is separately credited, not generated."
+  },
+  {
+    "titleId": "the-swineherd",
+    "pdfLeaf": 214,
+    "printPage": 182,
+    "cropFractions": [0.274, 0.27, 0.742, 0.58],
+    "path": "the-swineherd/illustrations/historic/tegner-leaf-214.webp",
+    "alt": "A distressed princess shelters under an umbrella on stone steps.",
+    "paragraph": 59,
+    "modernBlock": "rain",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Original plate placed before the event in source; align to actual rainy exile narrative later.",
+    "outputSha256": "24f2a2680af0a5ddd2365b585873d328ebd515ba20ffc21d64bc9a83dec6447d",
+    "gitBlobSha": "d896801823d1bf9a96fe783d56840c492cad2710",
+    "bytes": 56888,
+    "dimensions": [460, 467],
+    "status": "visual_pass",
+    "classicPlacement": {
+      "chapterId": "page-05",
+      "blockId": "original-p059"
+    },
+    "modernPlacement": {
+      "chapterId": "rain-and-revelation",
+      "blockId": "rain"
+    },
+    "visualEvidence": "Decoded native crop visually inspected against physical source and narrative anchor; no caption fragments. Historical artwork is separately credited, not generated."
+  },
+  {
+    "titleId": "the-swineherd",
+    "pdfLeaf": 215,
+    "printPage": 183,
+    "cropFractions": [0.297, 0.657, 0.643, 0.861],
+    "path": "the-swineherd/illustrations/historic/tegner-leaf-215.webp",
+    "alt": "A symmetrical ornamental tailpiece with curving forms.",
+    "paragraph": 64,
+    "modernBlock": "closed-door",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Historically authentic closing decoration, not narrative; retain only at ending. Initially denied historical transport was requalified by independent root visual provenance and exact blob verification; no generated binary transport.",
+    "outputSha256": "3e2544f55422c13f80517ccb131e7b6dfb04d5a5173f453721c7fd55cb0d5940",
+    "gitBlobSha": "24a93a498e06a468bc598ce021c09ec320997bf6",
+    "bytes": 20036,
+    "dimensions": [340, 308],
+    "status": "visual_pass",
+    "classicPlacement": {
+      "chapterId": "page-06",
+      "blockId": "original-p064"
+    },
+    "modernPlacement": {
+      "chapterId": "a-closed-door",
+      "blockId": "closed-door"
+    },
+    "visualEvidence": "Decoded native crop visually inspected against physical source and narrative anchor; no caption fragments. Historical artwork is separately credited, not generated."
+  }
+]

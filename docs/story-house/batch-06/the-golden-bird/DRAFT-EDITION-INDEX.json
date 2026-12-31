@@ -1,0 +1,145 @@
+{
+  "title": "The Golden Bird",
+  "namedClassicTitle": "The Golden Bird",
+  "modernChapters": [
+    {
+      "id": "golden-apples",
+      "title": "The Golden Apples",
+      "path": "chapters/01.md"
+    },
+    {
+      "id": "the-two-inns",
+      "title": "The Two Inns",
+      "path": "chapters/02.md"
+    },
+    {
+      "id": "the-wooden-cage",
+      "title": "The Wooden Cage",
+      "path": "chapters/03.md"
+    },
+    {
+      "id": "the-plain-saddle",
+      "title": "The Plain Saddle",
+      "path": "chapters/04.md"
+    },
+    {
+      "id": "marigolds-castle",
+      "title": "Marigold's Castle",
+      "path": "chapters/05.md"
+    },
+    {
+      "id": "the-hill-of-magic",
+      "title": "The Hill of Magic",
+      "path": "chapters/06.md"
+    },
+    {
+      "id": "a-friend-rewarded",
+      "title": "A Friend's Wish",
+      "path": "chapters/07.md"
+    },
+    {
+      "id": "brothers-in-trouble",
+      "title": "Brothers in Trouble",
+      "path": "chapters/08.md"
+    },
+    {
+      "id": "the-fox-returns",
+      "title": "The Fox Returns",
+      "path": "chapters/09.md"
+    },
+    {
+      "id": "the-truth-at-last",
+      "title": "The Truth at Last",
+      "path": "chapters/10.md"
+    },
+    {
+      "id": "the-foxs-secret",
+      "title": "The Fox's Secret",
+      "path": "chapters/11.md"
+    }
+  ],
+  "classicChapters": [
+    {
+      "id": "page-01",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-05.md"
+    },
+    {
+      "id": "page-06",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-06.md"
+    },
+    {
+      "id": "page-07",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-07.md"
+    },
+    {
+      "id": "page-08",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-08.md"
+    },
+    {
+      "id": "page-09",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-09.md"
+    },
+    {
+      "id": "page-10",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-10.md"
+    },
+    {
+      "id": "page-11",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-11.md"
+    },
+    {
+      "id": "page-12",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-12.md"
+    },
+    {
+      "id": "page-13",
+      "title": "The Golden Bird",
+      "path": "editions/full-classic/pages/page-13.md"
+    }
+  ],
+  "modernWordCount": 1425,
+  "coverPlan": {
+    "id": "generated-01-golden-apples",
+    "filename": "the-golden-bird-01-golden-apples.webp",
+    "modernAnchor": {
+      "chapterId": "golden-apples",
+      "blockId": "golden-apples"
+    },
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p001"
+    },
+    "prompt": "Moonlit orchard, golden songbird perched in golden apple tree, Rowan quietly stands under branches watching one falling feather, no arrow. Cover scene.",
+    "status": "planned_only_no_generation"
+  },
+  "catalogueBlurb": "A kind young prince follows a fox and learns when to listen to a friend.",
+  "status": "local_source_preflight_only"
+}

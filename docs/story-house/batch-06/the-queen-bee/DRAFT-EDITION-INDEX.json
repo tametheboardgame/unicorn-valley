@@ -1,0 +1,80 @@
+{
+  "title": "The Queen Bee",
+  "namedClassicTitle": "The Queen Bee",
+  "modernChapters": [
+    {
+      "id": "ants-ducks-bees",
+      "title": "Leave the Little Creatures Alone",
+      "path": "chapters/01.md"
+    },
+    {
+      "id": "the-silent-castle",
+      "title": "The Silent Castle",
+      "path": "chapters/02.md"
+    },
+    {
+      "id": "pearls-in-moss",
+      "title": "A Thousand Pearls",
+      "path": "chapters/03.md"
+    },
+    {
+      "id": "lake-key",
+      "title": "The Key at the Bottom of the Lake",
+      "path": "chapters/04.md"
+    },
+    {
+      "id": "three-sleepers",
+      "title": "The Three Sleeping Princesses",
+      "path": "chapters/05.md"
+    },
+    {
+      "id": "castle-awakens",
+      "title": "The Queen Bee's Choice",
+      "path": "chapters/06.md"
+    },
+    {
+      "id": "small-acts-kindness",
+      "title": "The Greatest Adventure",
+      "path": "chapters/07.md"
+    }
+  ],
+  "classicChapters": [
+    {
+      "id": "page-01",
+      "title": "The Queen Bee",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "The Queen Bee",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "The Queen Bee",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "The Queen Bee",
+      "path": "editions/full-classic/pages/page-04.md"
+    }
+  ],
+  "modernWordCount": 812,
+  "coverPlan": {
+    "id": "generated-01-ants-ducks-bees",
+    "filename": "the-queen-bee-01-ants-ducks-bees.webp",
+    "modernAnchor": {
+      "chapterId": "ants-ducks-bees",
+      "blockId": "ants-ducks-bees"
+    },
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p001"
+    },
+    "prompt": "Woodland trail, young adult Finn crouches at intact ant hill, raises polite hand to exact two older brothers; distant ducks on lake and bee tree, little animals safe. Cover scene.",
+    "status": "planned_only_no_generation"
+  },
+  "catalogueBlurb": "A gentle prince learns that even the smallest creatures can help.",
+  "status": "local_source_preflight_only"
+}

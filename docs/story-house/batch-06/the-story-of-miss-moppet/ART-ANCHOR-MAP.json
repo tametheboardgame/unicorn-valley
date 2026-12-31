@@ -1,0 +1,104 @@
+{
+  "historicCover": null,
+  "historicalStoryPlates": [],
+  "generatedPlan": [
+    {
+      "id": "generated-01-mouse-peeps",
+      "filename": "the-story-of-miss-moppet-01-mouse-peeps.webp",
+      "modernAnchor": {
+        "chapterId": "a-little-noise",
+        "blockId": "mouse-peeps"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "panel-02",
+        "sourceLeaf": 16
+      },
+      "alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard.",
+      "prompt": "Full warm cottage cover illustration: small ginger-brown striped kitten pink bow crouches, brown mouse with green jacket red bow peeps around cupboard, curious, both clearly visible, no attack.",
+      "status": "planned_only_no_generation"
+    },
+    {
+      "id": "generated-02-moppet-misses",
+      "filename": "the-story-of-miss-moppet-02-moppet-misses.webp",
+      "modernAnchor": {
+        "chapterId": "a-little-noise",
+        "blockId": "moppet-misses"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "panel-03",
+        "sourceLeaf": 19
+      },
+      "alt": "The mouse darts safely away while Miss Moppet sits rubbing her head beside the hard cupboard.",
+      "prompt": "After missed pounce, kitten sitting beside cupboard rubbing forehead gently, mouse safely above on ledge, natural anatomy, no injury.",
+      "status": "planned_only_no_generation"
+    },
+    {
+      "id": "generated-03-rest-by-fire",
+      "filename": "the-story-of-miss-moppet-03-rest-by-fire.webp",
+      "modernAnchor": {
+        "chapterId": "a-clever-trick",
+        "blockId": "rest-by-fire"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "panel-06",
+        "sourceLeaf": 24
+      },
+      "alt": "Miss Moppet rests on her red cushion with a loose blue cloth on her forehead; the mouse looks down from the bell-pull.",
+      "prompt": "Kitten on red cushion away from fireplace with screen, one loose blue cloth laid across forehead only, face visible, little mouse descends crimson bell-pull, sympathetic mood.",
+      "status": "planned_only_no_generation"
+    },
+    {
+      "id": "generated-04-mouse-comes-close",
+      "filename": "the-story-of-miss-moppet-04-mouse-comes-close.webp",
+      "modernAnchor": {
+        "chapterId": "a-clever-trick",
+        "blockId": "mouse-comes-close"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "panel-09",
+        "sourceLeaf": 31
+      },
+      "alt": "The little green-jacketed mouse ventures nearer while Miss Moppet peeps round the edge of her blue cloth.",
+      "prompt": "Mouse closer at kitten eye level on floor, red cushion, cloth loose in paw beside cheek, head fully uncovered, no contact, expressive curiosity.",
+      "status": "planned_only_no_generation"
+    },
+    {
+      "id": "generated-05-blue-cloth-trick",
+      "filename": "the-story-of-miss-moppet-05-blue-cloth-trick.webp",
+      "modernAnchor": {
+        "chapterId": "mouse-escapes",
+        "blockId": "blue-cloth-trick"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "panel-12",
+        "sourceLeaf": 36
+      },
+      "alt": "The mischievous mouse slips through a small hole in the old blue cloth laid loose on the floor.",
+      "prompt": "Kitten lifts loose cloth corner on wooden floor, small mouse wriggles through single torn hole at bottom, never enclosed or thrown, playful escape.",
+      "status": "planned_only_no_generation"
+    },
+    {
+      "id": "generated-06-mouse-dances",
+      "filename": "the-story-of-miss-moppet-06-mouse-dances.webp",
+      "modernAnchor": {
+        "chapterId": "mouse-escapes",
+        "blockId": "mouse-dances"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "panel-14",
+        "sourceLeaf": 41
+      },
+      "alt": "The mouse dances a jig on the cupboard top as a surprised Miss Moppet watches him below.",
+      "prompt": "Closing cheerful scene, same oak cupboard and room, kitten looking up from floor, blue cloth safely loose at her feet, mouse dancing on cupboard top, green jacket red bow and one continuous tail.",
+      "status": "planned_only_no_generation"
+    }
+  ],
+  "continuityBible": "Miss Moppet is a small tawny ginger-brown striped tabby kitten, cream muzzle/chest/paws, warm amber eyes, pink ribbon bow behind one ear, one tapered striped tail. Same natural-scale tiny warm brown mouse with cream chest, round pink ears, green short jacket and red neck bow, single long thin mouse tail, decidedly different from Thomasina who has housekeeper clothes. Edwardian wood-panelled cottage room, oak cupboard, low red cushion, open hearth with screen, faded blue mending duster with one small visible hole, bell-pull crimson tassel. No tied cloth, enclosing head or mouse, no violent contact or throwing; alternative Modern scene uses loose cloth only. Hand-painted richly detailed soft watercolour, no text, natural anatomy, consistent identities.",
+  "qualifier": "All original artwork omitted because complete early physical version / art provenance unresolved; only new images later."
+}

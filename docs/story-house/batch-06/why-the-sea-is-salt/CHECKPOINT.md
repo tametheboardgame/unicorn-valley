@@ -1,0 +1,3 @@
+# Why the Sea Is Salt B06 title checkpoint
+
+Eight original Modern chapters and seven Full Classic reader pages contain complete 1859 tale with forty stable Classic paragraphs. Eight selected original scenes and exact final WebPs visually inspected; Drive and WIF fingerprints match. Forest spirits absent in family cottage, three-masted vessel consistent between sale scene and seabed. Historical Ford 1889 signed alternate plate only in Classic at c-p012, no historical cover. No original 1859 illustration claimed. Draft hidden pending root independent grouped reader QA. No canonical catalogue or release changes.

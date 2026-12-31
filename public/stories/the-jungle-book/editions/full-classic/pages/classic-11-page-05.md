@@ -1,0 +1,8 @@
+<!-- block:s11-b013 -->
+"Wah!" said Little Toomai, "thou art a big elephant," and he wagged his fluffy head, quoting his father. "The Government may pay for elephants, but they belong to us mahouts. When thou art old, Kala Nag, there will come some rich Rajah, and he will buy thee from the Government, on account of thy size and thy manners, and then thou wilt have nothing to do but to carry gold earrings in thy ears, and a gold howdah on thy back, and a red cloth covered with gold on thy sides, and walk at the head of the processions of the King. Then I shall sit on thy neck, O Kala Nag, with a silver *ankus*, and men will run before us with golden sticks, crying, 'Room for the King's elephant!' That will be good, Kala Nag, but not so good as this hunting in the jungles."
+
+<!-- block:s11-b014 -->
+"Umph!" said Big Toomai. "Thou art a boy, and as wild as a buffalo-calf. This running up and down among the hills is not the best Government service. I am getting old, and I do not love wild elephants. Give me brick elephant-lines, one stall to each elephant, and big stumps to tie them to safely, and flat, broad roads to exercise upon, instead of this come-and-go camping. Aha, the Cawnpore barracks were good. There was a bazaar close by, and only three hours' work a day."
+
+<!-- block:s11-b015 -->
+Little Toomai remembered the Cawnpore elephant-lines and said nothing. He very much preferred the camp life, and hated those broad, flat roads, with the daily grubbing for grass in the forage-reserve, and the long hours when there was nothing to do except to watch Kala Nag fidgeting in his pickets.

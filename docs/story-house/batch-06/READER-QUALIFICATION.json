@@ -1,0 +1,1022 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B06",
+  "qualifiedAgainst": "b662e9abcc0fcc1da06008b3392d9162f6f03ed4",
+  "status": "all_actual_reader_groups_and_cover_review_passed",
+  "scope": {
+    "newTitles": 10,
+    "newEditions": 20,
+    "newPages": 296,
+    "oldEntriesIdentical": 67,
+    "titles": 77,
+    "editions": 145,
+    "pages": 2733
+  },
+  "independentVisualReview": {
+    "actualOriginalPngs": 109,
+    "actualFinalGitWebPs": 109,
+    "actualHistoricImages": 55
+  },
+  "actualReader": {
+    "newTitlePageVisits": 1092,
+    "newTitleDecodedPlacements": 554,
+    "existingTomKittenVisits": 52,
+    "existingTomKittenDecodedPlacements": 136,
+    "fixtures": [
+      {
+        "group": "short-a",
+        "route": "title",
+        "viewport": [800, 1280],
+        "pages": 88,
+        "decodedPlacements": 123,
+        "titles": {
+          "the-story-of-miss-moppet": {
+            "pages": 8,
+            "images": 12,
+            "sets": ["story-house/modern", "full-classic/modern"]
+          },
+          "the-tale-of-the-pie-and-the-patty-pan": {
+            "pages": 32,
+            "images": 83,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/modern",
+              "full-classic/classic"
+            ]
+          },
+          "the-golden-bird": {
+            "pages": 48,
+            "images": 28,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-story-of-miss-moppet",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+              "alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-tale-of-the-pie-and-the-patty-pan",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+              "alt": "Ribby writes a friendly invitation beside her cottage window and a pink-rimmed pie dish.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-golden-bird",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-golden-bird/illustrations/generated/the-golden-bird-01-golden-apples.webp",
+              "alt": "Rowan watches a golden songbird and falling feather in the moonlit apple orchard.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-story-of-miss-moppet",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+              "alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-tale-of-the-pie-and-the-patty-pan",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-cover.webp",
+              "alt": "Butter and milk from the farm: Ribby the striped cat walks across a green field with a dish and jug.",
+              "dims": [767, 1000]
+            }
+          },
+          {
+            "id": "the-golden-bird",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-golden-bird/illustrations/historic/crane-fox-plate.webp",
+              "alt": "The prince and princess on the golden horse hear the fox ask what he will receive for his reward.",
+              "dims": [633, 1013]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-05",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "short-a",
+        "route": "physical",
+        "viewport": [800, 1280],
+        "pages": 88,
+        "decodedPlacements": 123,
+        "titles": {
+          "the-story-of-miss-moppet": {
+            "pages": 8,
+            "images": 12,
+            "sets": ["story-house/modern", "full-classic/modern"]
+          },
+          "the-tale-of-the-pie-and-the-patty-pan": {
+            "pages": 32,
+            "images": 83,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/modern",
+              "full-classic/classic"
+            ]
+          },
+          "the-golden-bird": {
+            "pages": 48,
+            "images": 28,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-story-of-miss-moppet",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+              "alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-tale-of-the-pie-and-the-patty-pan",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+              "alt": "Ribby writes a friendly invitation beside her cottage window and a pink-rimmed pie dish.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-golden-bird",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-golden-bird/illustrations/generated/the-golden-bird-01-golden-apples.webp",
+              "alt": "Rowan watches a golden songbird and falling feather in the moonlit apple orchard.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-story-of-miss-moppet",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+              "alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-tale-of-the-pie-and-the-patty-pan",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-cover.webp",
+              "alt": "Butter and milk from the farm: Ribby the striped cat walks across a green field with a dish and jug.",
+              "dims": [767, 1000]
+            }
+          },
+          {
+            "id": "the-golden-bird",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-golden-bird/illustrations/historic/crane-fox-plate.webp",
+              "alt": "The prince and princess on the golden horse hear the fox ask what he will receive for his reward.",
+              "dims": [633, 1013]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-05",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "short-b",
+        "route": "title",
+        "viewport": [800, 1280],
+        "pages": 61,
+        "decodedPlacements": 63,
+        "titles": {
+          "mother-holle": {
+            "pages": 24,
+            "images": 21,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-queen-bee": {
+            "pages": 15,
+            "images": 14,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "the-swineherd": {
+            "pages": 22,
+            "images": 28,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "mother-holle",
+            "style": "modern",
+            "im": {
+              "path": "/stories/mother-holle/illustrations/generated/mother-holle-01-lost-spindle.webp",
+              "alt": "Lotte stands on the garden path and discovers a glowing root arch; the well has a closed cover and a rooster on its rim.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-queen-bee",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-queen-bee/illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+              "alt": "Finn asks his brothers to leave the little ants alone.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-swineherd",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-swineherd/illustrations/generated/the-swineherd-04-bell-pot.webp",
+              "alt": "The swineherd’s enchanted bell-pot catches the princess’s attention near the pigsty.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "mother-holle",
+            "style": "classic",
+            "im": {
+              "path": "/stories/mother-holle/illustrations/historic/crane-rooster-tailpiece.webp",
+              "alt": "A rooster stands on the rim of a well within an ornate circular frame.",
+              "dims": [480, 589]
+            }
+          },
+          {
+            "id": "the-queen-bee",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-queen-bee/illustrations/historic/crane-three-princesses-tailpiece.webp",
+              "alt": "Three young women in an ornate circular portrait.",
+              "dims": [553, 480]
+            }
+          },
+          {
+            "id": "the-swineherd",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-swineherd/illustrations/historic/tegner-leaf-208.webp",
+              "alt": "The swineherd sits in his little room beside the bell-pot.",
+              "dims": [624, 783]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-01",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "short-b",
+        "route": "physical",
+        "viewport": [800, 1280],
+        "pages": 61,
+        "decodedPlacements": 63,
+        "titles": {
+          "mother-holle": {
+            "pages": 24,
+            "images": 21,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-queen-bee": {
+            "pages": 15,
+            "images": 14,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "the-swineherd": {
+            "pages": 22,
+            "images": 28,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "mother-holle",
+            "style": "modern",
+            "im": {
+              "path": "/stories/mother-holle/illustrations/generated/mother-holle-01-lost-spindle.webp",
+              "alt": "Lotte stands on the garden path and discovers a glowing root arch; the well has a closed cover and a rooster on its rim.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-queen-bee",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-queen-bee/illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+              "alt": "Finn asks his brothers to leave the little ants alone.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-swineherd",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-swineherd/illustrations/generated/the-swineherd-04-bell-pot.webp",
+              "alt": "The swineherd’s enchanted bell-pot catches the princess’s attention near the pigsty.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "mother-holle",
+            "style": "classic",
+            "im": {
+              "path": "/stories/mother-holle/illustrations/historic/crane-rooster-tailpiece.webp",
+              "alt": "A rooster stands on the rim of a well within an ornate circular frame.",
+              "dims": [480, 589]
+            }
+          },
+          {
+            "id": "the-queen-bee",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-queen-bee/illustrations/historic/crane-three-princesses-tailpiece.webp",
+              "alt": "Three young women in an ornate circular portrait.",
+              "dims": [553, 480]
+            }
+          },
+          {
+            "id": "the-swineherd",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-swineherd/illustrations/historic/tegner-leaf-208.webp",
+              "alt": "The swineherd sits in his little room beside the bell-pot.",
+              "dims": [624, 783]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-01",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "short-c",
+        "route": "title",
+        "viewport": [800, 1280],
+        "pages": 65,
+        "decodedPlacements": 53,
+        "titles": {
+          "the-shepherdess-and-the-chimney-sweep": {
+            "pages": 24,
+            "images": 26,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-fish-and-the-ring": {
+            "pages": 19,
+            "images": 11,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "why-the-sea-is-salt": {
+            "pages": 22,
+            "images": 16,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-shepherdess-and-the-chimney-sweep",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+              "alt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-fish-and-the-ring",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-fish-and-the-ring/illustrations/generated/08-the-ring-in-the-fish.webp",
+              "alt": "The young woman recognises the Baron’s gold-and-green ring beside the fish dish.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "why-the-sea-is-salt",
+            "style": "modern",
+            "im": {
+              "path": "/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+              "alt": "The magical hand-mill releases sparkling grains of salt on the seabed, with fish and the sunken ship far beyond.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-shepherdess-and-the-chimney-sweep",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-shepherdess-and-the-chimney-sweep/illustrations/historic/tegner-leaf-364.webp",
+              "alt": "The two little ornaments rest together on a chimney under a sky full of stars.",
+              "dims": [747, 630]
+            }
+          },
+          {
+            "id": "the-fish-and-the-ring",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-fish-and-the-ring/illustrations/historic/batten-letter-at-inn.webp",
+              "alt": "Batten’s original ink drawing of the young woman beside an inn table while the robbers replace the Baron’s letter.",
+              "dims": [769, 515]
+            }
+          },
+          {
+            "id": "why-the-sea-is-salt",
+            "style": "classic",
+            "im": {
+              "path": "/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+              "alt": "The magical hand-mill releases sparkling grains of salt on the seabed, with fish and the sunken ship far beyond.",
+              "dims": [1536, 1024]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-01",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "short-c",
+        "route": "physical",
+        "viewport": [800, 1280],
+        "pages": 65,
+        "decodedPlacements": 53,
+        "titles": {
+          "the-shepherdess-and-the-chimney-sweep": {
+            "pages": 24,
+            "images": 26,
+            "sets": [
+              "story-house/classic",
+              "story-house/modern",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          },
+          "the-fish-and-the-ring": {
+            "pages": 19,
+            "images": 11,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          },
+          "why-the-sea-is-salt": {
+            "pages": 22,
+            "images": 16,
+            "sets": ["story-house/modern", "full-classic/classic", "full-classic/modern"]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-shepherdess-and-the-chimney-sweep",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+              "alt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-fish-and-the-ring",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-fish-and-the-ring/illustrations/generated/08-the-ring-in-the-fish.webp",
+              "alt": "The young woman recognises the Baron’s gold-and-green ring beside the fish dish.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "why-the-sea-is-salt",
+            "style": "modern",
+            "im": {
+              "path": "/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+              "alt": "The magical hand-mill releases sparkling grains of salt on the seabed, with fish and the sunken ship far beyond.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-shepherdess-and-the-chimney-sweep",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-shepherdess-and-the-chimney-sweep/illustrations/historic/tegner-leaf-364.webp",
+              "alt": "The two little ornaments rest together on a chimney under a sky full of stars.",
+              "dims": [747, 630]
+            }
+          },
+          {
+            "id": "the-fish-and-the-ring",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-fish-and-the-ring/illustrations/historic/batten-letter-at-inn.webp",
+              "alt": "Batten’s original ink drawing of the young woman beside an inn table while the robbers replace the Baron’s letter.",
+              "dims": [769, 515]
+            }
+          },
+          {
+            "id": "why-the-sea-is-salt",
+            "style": "classic",
+            "im": {
+              "path": "/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+              "alt": "The magical hand-mill releases sparkling grains of salt on the seabed, with fish and the sunken ship far beyond.",
+              "dims": [1536, 1024]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-01",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "jungle-modern",
+        "route": "title",
+        "viewport": [800, 1280],
+        "pages": 14,
+        "decodedPlacements": 26,
+        "titles": {
+          "the-jungle-book": {
+            "pages": 14,
+            "images": 26,
+            "sets": ["story-house/modern"]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-jungle-book",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          },
+          {
+            "id": "the-jungle-book",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "story-house",
+          "chapter": "modern-14",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "jungle-modern",
+        "route": "physical",
+        "viewport": [800, 1280],
+        "pages": 14,
+        "decodedPlacements": 26,
+        "titles": {
+          "the-jungle-book": {
+            "pages": 14,
+            "images": 26,
+            "sets": ["story-house/modern"]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-jungle-book",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          },
+          {
+            "id": "the-jungle-book",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "story-house",
+          "chapter": "modern-14",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "jungle-classic-historic",
+        "route": "title",
+        "viewport": [800, 1280],
+        "pages": 159,
+        "decodedPlacements": 6,
+        "titles": {
+          "the-jungle-book": {
+            "pages": 159,
+            "images": 6,
+            "sets": ["full-classic/classic"]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-jungle-book",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          },
+          {
+            "id": "the-jungle-book",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "classic-14-page-01",
+          "art": "classic"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "jungle-classic-historic",
+        "route": "physical",
+        "viewport": [800, 1280],
+        "pages": 159,
+        "decodedPlacements": 6,
+        "titles": {
+          "the-jungle-book": {
+            "pages": 159,
+            "images": 6,
+            "sets": ["full-classic/classic"]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-jungle-book",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          },
+          {
+            "id": "the-jungle-book",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "classic-14-page-01",
+          "art": "classic"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "jungle-classic-modern",
+        "route": "title",
+        "viewport": [800, 1280],
+        "pages": 159,
+        "decodedPlacements": 6,
+        "titles": {
+          "the-jungle-book": {
+            "pages": 159,
+            "images": 6,
+            "sets": ["full-classic/modern"]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-jungle-book",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          },
+          {
+            "id": "the-jungle-book",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "classic-14-page-01",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "jungle-classic-modern",
+        "route": "physical",
+        "viewport": [800, 1280],
+        "pages": 159,
+        "decodedPlacements": 6,
+        "titles": {
+          "the-jungle-book": {
+            "pages": 159,
+            "images": 6,
+            "sets": ["full-classic/modern"]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-jungle-book",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          },
+          {
+            "id": "the-jungle-book",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+              "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag.",
+              "dims": [1024, 1536]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "classic-14-page-01",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "existing-tom-kitten",
+        "route": "title",
+        "viewport": [800, 1280],
+        "pages": 26,
+        "decodedPlacements": 68,
+        "titles": {
+          "the-tale-of-tom-kitten": {
+            "pages": 26,
+            "images": 68,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-tale-of-tom-kitten",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+              "alt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-tale-of-tom-kitten",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-frontispiece.webp",
+              "alt": "Mrs Tabitha Twitchit in a pink dress follows her kittens along a flower-bordered garden path.",
+              "dims": [494, 596]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-01",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      },
+      {
+        "group": "existing-tom-kitten",
+        "route": "physical",
+        "viewport": [800, 1280],
+        "pages": 26,
+        "decodedPlacements": 68,
+        "titles": {
+          "the-tale-of-tom-kitten": {
+            "pages": 26,
+            "images": 68,
+            "sets": [
+              "story-house/modern",
+              "story-house/classic",
+              "full-classic/classic",
+              "full-classic/modern"
+            ]
+          }
+        },
+        "coverChecks": [
+          {
+            "id": "the-tale-of-tom-kitten",
+            "style": "modern",
+            "im": {
+              "path": "/stories/the-tale-of-tom-kitten/illustrations/generated/the-tale-of-tom-kitten-01-kittens.webp",
+              "alt": "Mittens, Moppet and Tom Kitten play on the cottage doorstep among garden flowers.",
+              "dims": [1536, 1024]
+            }
+          },
+          {
+            "id": "the-tale-of-tom-kitten",
+            "style": "classic",
+            "im": {
+              "path": "/stories/the-tale-of-tom-kitten/illustrations/full-classic/potter-frontispiece.webp",
+              "alt": "Mrs Tabitha Twitchit in a pink dress follows her kittens along a flower-bordered garden path.",
+              "dims": [494, 596]
+            }
+          }
+        ],
+        "bookmark": {
+          "edition": "full-classic",
+          "chapter": "page-01",
+          "art": "modern"
+        },
+        "actualReopenReloadResponsiveTextResize": true,
+        "strictAdventureSaveUnchanged": true,
+        "browserErrors": []
+      }
+    ],
+    "allStrictAdventureSaveUnchanged": true,
+    "allBrowserErrors": 0
+  },
+  "coverReview": {
+    "utc": "2026-12-31T08:20:40.060519+00:00",
+    "reviewedAllActualScreenshotCrops": true,
+    "actualScreenshotHashes": {
+      "reader-groups/short-a/title-modern-the-story-of-miss-moppet.png": "f1dc235a2bfae1a24b07b528c5e45f5f711b18eb998875fe44fd7b8bd20df038",
+      "reader-groups/short-a/title-modern-the-tale-of-the-pie-and-the-patty-pan.png": "a781f87ba3b5cf976de7ff9dd7fc5527537be6626b797315c367f813a4ccfe12",
+      "reader-groups/short-a/title-modern-the-golden-bird.png": "ee64f0e8729e929b8ad1896b8576a0f96b4714283671d999171b0b3904a7ab4f",
+      "reader-groups/short-a/title-classic-the-story-of-miss-moppet.png": "8f04d8efea94527b065e2660651ac4c38fb5b4b71bc92791ecf9097dfb8b833e",
+      "reader-groups/short-a/title-classic-the-tale-of-the-pie-and-the-patty-pan.png": "4fd50ed77ccd75ffb5f6a4390ffc28a861066cba6bd1a313fb9883745c6ef884",
+      "reader-groups/short-a/title-classic-the-golden-bird.png": "f2a7e27ceba465194e4e22eaa8cd5a4b4455ba51fe780a3355d7685e42a83854",
+      "reader-groups/short-a/physical-modern-the-story-of-miss-moppet.png": "9b53eb5850c797b24bc908354774961ee6b7bb7860a07d0cedca70c7e7434a17",
+      "reader-groups/short-a/physical-modern-the-tale-of-the-pie-and-the-patty-pan.png": "abff14179646504e4b616a264e0ab65aff90c2839de4717ff2bc515792657d04",
+      "reader-groups/short-a/physical-modern-the-golden-bird.png": "0de073ec8375954a71c6fd4035e7880d94996db6e9cb62ac4866fb5a814d81e7",
+      "reader-groups/short-a/physical-classic-the-story-of-miss-moppet.png": "4c4b3bc3e311f3d4a634560a8508a8da7a5dbdbe87f447d776805ebc2536e8c8",
+      "reader-groups/short-a/physical-classic-the-tale-of-the-pie-and-the-patty-pan.png": "f0ac80cd2a45d13223d4bcdd0245c3a8c2370cb5e26ead059854767fbf1b147f",
+      "reader-groups/short-a/physical-classic-the-golden-bird.png": "d72fbe9c5e1bad06499221c6f689b22092ee5d885fb3cb7c14fd1780db2a1abb",
+      "reader-groups/short-b/title-modern-mother-holle.png": "c29872f62e5e616b88092d034a7a5063e19552a74ee2bc6978b2a6c40bfb9919",
+      "reader-groups/short-b/title-modern-the-queen-bee.png": "d0a1d5773aa5ba9a69b1b9629f66bca6e708cc9fac3153e354d8ff8b94fec87e",
+      "reader-groups/short-b/title-modern-the-swineherd.png": "2a875b484630b743c3d38a8365175a91c00676ccd493c3cf842c69106e136848",
+      "reader-groups/short-b/title-classic-mother-holle.png": "d80034fabe664b3bb18d989d59cd0551a361db785eed70b16e47e1f3f8109dd4",
+      "reader-groups/short-b/title-classic-the-queen-bee.png": "b2b5252602e39bcad58157d12321f0c694e54447c59c85f6fe4f4025074bf596",
+      "reader-groups/short-b/title-classic-the-swineherd.png": "51f7f43d99a00c76142946e7385e7ee9d656b053dc5523f58220abd36d60cee3",
+      "reader-groups/short-b/physical-modern-mother-holle.png": "03b75f63a2f21d46637f26580efd285740c38b03d2485739cf55c7c0583d21f4",
+      "reader-groups/short-b/physical-modern-the-queen-bee.png": "de9cf8d389e8c7589ff9dfff923d37a72e4e82a64d508167d9995aacc6330b81",
+      "reader-groups/short-b/physical-modern-the-swineherd.png": "c43c7967ded822b1da848147727c501d950f7c580e086562335e01df668ac875",
+      "reader-groups/short-b/physical-classic-mother-holle.png": "473cfa4425f97d900b7973cc4843ab7c3b6cfd4338fc89bb579d1fa2e8e12601",
+      "reader-groups/short-b/physical-classic-the-queen-bee.png": "b24a727fbba70a1264071f5ca4250444640bb5300f2868d9fbe556573a49ae30",
+      "reader-groups/short-b/physical-classic-the-swineherd.png": "29704847805c29db8d34fa2ed2f220ca049d5a1f6c6333b1e0d663d1d37547ac",
+      "reader-groups/short-c/title-modern-the-shepherdess-and-the-chimney-sweep.png": "eb3f2040d88897e5032aedaecb39313e3a9ecf9cdeb8175f3730619ba3d5d8b6",
+      "reader-groups/short-c/title-modern-the-fish-and-the-ring.png": "88405430f0255ce3acfd0d38effe5ff4423f1f1c2ab5d56542380a5f12729bae",
+      "reader-groups/short-c/title-modern-why-the-sea-is-salt.png": "ff38d583108f7886d6276b3bd81d4d772ea64d3b3580664d15fc5049bc8b20ff",
+      "reader-groups/short-c/title-classic-the-shepherdess-and-the-chimney-sweep.png": "bf0f6978f4fb9035b84303559cfe509ddecaec0ac61057f7d9eae4f5ff8de628",
+      "reader-groups/short-c/title-classic-the-fish-and-the-ring.png": "97e5cda92cb7d1acf2572f8fc3ae390c1c8d4baaf52d1b831b0aefaa64c2f200",
+      "reader-groups/short-c/title-classic-why-the-sea-is-salt.png": "65f3a1da3b0c247700be4e39eab92484995e77523bd34bd9445c6dbda33c2f82",
+      "reader-groups/short-c/physical-modern-the-shepherdess-and-the-chimney-sweep.png": "461522b217382811100e6f2ad8f7e6055f4c0ad251a0efb62982e82bcbad7b1b",
+      "reader-groups/short-c/physical-modern-the-fish-and-the-ring.png": "303dc33e71142448275bde4093d1e333b9a524b41ce0708674d26258e68f6b3f",
+      "reader-groups/short-c/physical-modern-why-the-sea-is-salt.png": "805d5720deb5582ec8772f01ae0e50f68678e5996c4bd602c101e5f61a3cc7c8",
+      "reader-groups/short-c/physical-classic-the-shepherdess-and-the-chimney-sweep.png": "64f8621fc41eb8506c4c8c1d65c78a972ca5ff4b52e08486f3200089c0a443ba",
+      "reader-groups/short-c/physical-classic-the-fish-and-the-ring.png": "e3c1a4dff2ce5e1f88c8bd46d658459c8ea7156b417e934ab12792fa8238175e",
+      "reader-groups/short-c/physical-classic-why-the-sea-is-salt.png": "24b1bfacf3e63da29697652930844c2a07161fe18f5b7c55cba643345621ae5f",
+      "reader-groups/jungle-modern/title-modern-the-jungle-book.png": "f4c2758243b658ae6feb8b554ee9dad89edb6c6bc2ed71852bc64eec7bf26ce1",
+      "reader-groups/jungle-modern/title-classic-the-jungle-book.png": "5c572310b795f18129c4522710543cc6a26138addb4fb86159534531f34210f0",
+      "reader-groups/jungle-modern/physical-modern-the-jungle-book.png": "e72392228cf2270fdf6efb984db9813e1cfa40e0d82efebc034b799e8768498f",
+      "reader-groups/jungle-modern/physical-classic-the-jungle-book.png": "2287ef0ffa5893e266a4f85824c0949b1196bc7b6c28a259715a234c836a5480",
+      "reader-groups/jungle-classic-historic/title-modern-the-jungle-book.png": "f4c2758243b658ae6feb8b554ee9dad89edb6c6bc2ed71852bc64eec7bf26ce1",
+      "reader-groups/jungle-classic-historic/title-classic-the-jungle-book.png": "5c572310b795f18129c4522710543cc6a26138addb4fb86159534531f34210f0",
+      "reader-groups/jungle-classic-historic/physical-modern-the-jungle-book.png": "e72392228cf2270fdf6efb984db9813e1cfa40e0d82efebc034b799e8768498f",
+      "reader-groups/jungle-classic-historic/physical-classic-the-jungle-book.png": "2287ef0ffa5893e266a4f85824c0949b1196bc7b6c28a259715a234c836a5480",
+      "reader-groups/jungle-classic-modern/title-modern-the-jungle-book.png": "f4c2758243b658ae6feb8b554ee9dad89edb6c6bc2ed71852bc64eec7bf26ce1",
+      "reader-groups/jungle-classic-modern/title-classic-the-jungle-book.png": "5c572310b795f18129c4522710543cc6a26138addb4fb86159534531f34210f0",
+      "reader-groups/jungle-classic-modern/physical-modern-the-jungle-book.png": "e72392228cf2270fdf6efb984db9813e1cfa40e0d82efebc034b799e8768498f",
+      "reader-groups/jungle-classic-modern/physical-classic-the-jungle-book.png": "2287ef0ffa5893e266a4f85824c0949b1196bc7b6c28a259715a234c836a5480",
+      "reader-groups/existing-tom-kitten/title-modern-the-tale-of-tom-kitten.png": "ab9ef6167e1a887f69e69a4645b0036c026b56896b044f7b661c3a988c828a58",
+      "reader-groups/existing-tom-kitten/title-classic-the-tale-of-tom-kitten.png": "38535c5e0a73c4080d58ccd7337d0ddfbb24a654025dac2102e7b34967b50d6a",
+      "reader-groups/existing-tom-kitten/physical-modern-the-tale-of-tom-kitten.png": "356ea8e35963c867ac3aa42f45bb18ce45007665639382f7f2f4c95a681ca9b0",
+      "reader-groups/existing-tom-kitten/physical-classic-the-tale-of-tom-kitten.png": "639f2a27632e0bd5c719faa486cb1086f05c12920dd2b33a487091c2acc61ec8"
+    },
+    "groupVisualObservations": {
+      "short-a": "All twelve actual title/physical light/dark Modern and Classic cover crops viewed: matching expected images and legible Modern titles; historic art contained; Miss Moppet matching Modern fallback intentional.",
+      "short-b": "All 12 actual cover crops independently seen; Holle farmhouse and rooster, Queen Bee forest and framed historic vignette, Swineherd pot and historic plate. Modern title labels legible, Classic original art correctly contained; light/dark presentation.",
+      "short-c": "All 12 actual cover crops seen: Shepherdess and chimney-sweep paired in Modern; original roof scene letterboxed Classic; Fish ring held visibly with matching original table scene; Salt underwater quern intentional Modern fallback on Classic shelf. Modern full title labels legible, dark theme dims all consistently.",
+      "jungle-modern": "Four exact actual cover crops viewed; Mowgli, wolf pack, Baloo/Bagheera and secondary tales in top framed vignettes consistent; same intentionally qualified Modern fallback cover in Classic shelf, artwork retained inside Classic. Legible title; dark theme dims.",
+      "jungle-classic-historic": "Four exact actual cover crops viewed; Mowgli, wolf pack, Baloo/Bagheera and secondary tales in top framed vignettes consistent; same intentionally qualified Modern fallback cover in Classic shelf, artwork retained inside Classic. Legible title; dark theme dims.",
+      "jungle-classic-modern": "Four exact actual covers seen; same Modern fallback in Classic shelf, consistent Mowgli and other tale vignettes, legible title, dark dims.",
+      "existing-tom-kitten": "Four exact actual older covers seen; consistent Modern three kittens and original Potter pink-robed figure, light/dark contain, no old cover changes."
+    },
+    "scope": "All actual shelf cover screenshots from actual source UI tests, both entries, light/dark, Modern and Classic; historical contain and intentional fallbacks verified."
+  }
+}

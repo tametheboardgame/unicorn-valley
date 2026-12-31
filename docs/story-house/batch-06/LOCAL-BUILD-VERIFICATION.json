@@ -1,0 +1,2569 @@
+{
+  "utc": "2026-12-31T08:21:12.908887+00:00",
+  "base": "b662e9abcc0fcc1da06008b3392d9162f6f03ed4",
+  "allBuiltTitleFilesMatch": true,
+  "files": [
+    {
+      "path": "why-the-sea-is-salt/book.json",
+      "sha256": "76fcff22f4fef8f54cf765d435f0b713c2672f27b53f71a48338a158facb0a41",
+      "bytes": 19931
+    },
+    {
+      "path": "why-the-sea-is-salt/chapters/01.md",
+      "sha256": "a0f356e097856d214d0cc03314973222b272d5936bc86581a89fef7693ea251f",
+      "bytes": 618
+    },
+    {
+      "path": "why-the-sea-is-salt/chapters/02.md",
+      "sha256": "6bbd14825d3319d3a04ed6c72dfffc8a5a685c23479a29212ae5847d74ef936b",
+      "bytes": 653
+    },
+    {
+      "path": "why-the-sea-is-salt/chapters/03.md",
+      "sha256": "e0ef2cbcdd9ab6b96bee307d27ef9408b44fdb21d351d44d7d1b8e5ea13f3bf0",
+      "bytes": 667
+    },
+    {
+      "path": "why-the-sea-is-salt/chapters/04.md",
+      "sha256": "ffa2b0df8a62118a17d930c03a1ad9acf5372ce6bb97776313aa95232f59cea9",
+      "bytes": 686
+    },
+    {
+      "path": "why-the-sea-is-salt/chapters/05.md",
+      "sha256": "962b2ce0f3c8baf65d7447968bd5ef150e334765ebdb44e371a866b01191a557",
+      "bytes": 638
+    },
+    {
+      "path": "why-the-sea-is-salt/chapters/06.md",
+      "sha256": "67437e7f6c66a2ece7d86033a872cac9d973c8657672752a7b96f346dc7e8671",
+      "bytes": 742
+    },
+    {
+      "path": "why-the-sea-is-salt/chapters/07.md",
+      "sha256": "16bc28173e0db93afb588b1b84a9ca0ee7ff92791cc4014e31136ab8ba0e5350",
+      "bytes": 730
+    },
+    {
+      "path": "why-the-sea-is-salt/chapters/08.md",
+      "sha256": "e0e62cf4f2aa5829cf65a57bac4b5a91c4007dcc861d2e807a0f1fe1c77c04db",
+      "bytes": 682
+    },
+    {
+      "path": "why-the-sea-is-salt/editions/full-classic/pages/page-01.md",
+      "sha256": "cc72e5eda4c31780d7f02d8feb29ff1af1baed0fc032d31da0c6521f239f58d1",
+      "bytes": 1229
+    },
+    {
+      "path": "why-the-sea-is-salt/editions/full-classic/pages/page-02.md",
+      "sha256": "c49450b2ed23b33569504a5ac83aea0cbb4277f7b297de97bad6b5428cbbf738",
+      "bytes": 1799
+    },
+    {
+      "path": "why-the-sea-is-salt/editions/full-classic/pages/page-03.md",
+      "sha256": "bc433ef460eb149a9a676a6356aa57c1b40d69c6b1eff5b0f350e21936edb533",
+      "bytes": 1362
+    },
+    {
+      "path": "why-the-sea-is-salt/editions/full-classic/pages/page-04.md",
+      "sha256": "39a4ef47323d419ebf943f27f8d2b7c5217718373ce99b59355a14d03687e8f1",
+      "bytes": 1244
+    },
+    {
+      "path": "why-the-sea-is-salt/editions/full-classic/pages/page-05.md",
+      "sha256": "055e5014e78fce223f275d738a69f54ace78ffd0d8e0112f91ec5d6b9f09ac49",
+      "bytes": 2007
+    },
+    {
+      "path": "why-the-sea-is-salt/editions/full-classic/pages/page-06.md",
+      "sha256": "dd5c4729b51939fbeb0030d731e7f8abaaa150e5fcd53fa1192b0a4648702067",
+      "bytes": 1993
+    },
+    {
+      "path": "why-the-sea-is-salt/editions/full-classic/pages/page-07.md",
+      "sha256": "5380a0c22ef2a3387586a5312611ef00c6342890652edea2f4dc73e35a245930",
+      "bytes": 557
+    },
+    {
+      "path": "why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-01-a-christmas-wish.webp",
+      "sha256": "1e4424efc12223fea716916c2763f19e416ddf234521ac4f6ae3fa9b121dae73",
+      "bytes": 584210
+    },
+    {
+      "path": "why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-02-the-woodcutter.webp",
+      "sha256": "6d764298b3f4e15c2d56f80042c4d4940928c9392cb17ae3d2d7c63dc399fb31",
+      "bytes": 654640
+    },
+    {
+      "path": "why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-03-a-strange-bargain.webp",
+      "sha256": "a577b9d27d40597c9bf408bb2f82c85bcc9c35136b6dd90d4162da31b7049ef9",
+      "bytes": 642712
+    },
+    {
+      "path": "why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-04-christmas-at-last.webp",
+      "sha256": "e54b4462185038fc89a409e4b5d0953260303461e097c3f5962c2a3053b8637a",
+      "bytes": 585606
+    },
+    {
+      "path": "why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-05-rich-brothers-bargain.webp",
+      "sha256": "bdd735277f838d1216c0a61a6b1abb1687a10511c4a08cb93aff1b638a8d85d7",
+      "bytes": 603632
+    },
+    {
+      "path": "why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-06-flood-of-dinner.webp",
+      "sha256": "07662fdb057841c44d4faafd59f8bfedc9376e64a43a2564b028ac968721cfae",
+      "bytes": 713588
+    },
+    {
+      "path": "why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-07-golden-house.webp",
+      "sha256": "ef306581c629f20e0365318e00cb4561b00db9efd4c217e677470a7745690e68",
+      "bytes": 658616
+    },
+    {
+      "path": "why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-08-salty-sea.webp",
+      "sha256": "65feb29eb8c2f7837aa6ceb2fbdf7899fa8ae00af6ba7255585eaaa134536e06",
+      "bytes": 499472
+    },
+    {
+      "path": "why-the-sea-is-salt/illustrations/historic/ford-1889-quern-barter.webp",
+      "sha256": "1eb44c8e4791a253af2fdba0f4244e129aa4f0dc23775f3be7c9263ad7bc2b15",
+      "bytes": 711704
+    },
+    {
+      "path": "the-fish-and-the-ring/book.json",
+      "sha256": "8f963681dd7142a80a8c0ae5f90b86a1d75c33143b793476a98f0c1cf4ab14ff",
+      "bytes": 17743
+    },
+    {
+      "path": "the-fish-and-the-ring/chapters/01.md",
+      "sha256": "af1b3610de8bf1af3a3007d1e15be984c11e8e0dd7279a1c4c0d0f3e47d29b83",
+      "bytes": 655
+    },
+    {
+      "path": "the-fish-and-the-ring/chapters/02.md",
+      "sha256": "137602cc6febbda49ce73ff976f4ce5a775b35d4dce48d344c33b83a045a68ab",
+      "bytes": 700
+    },
+    {
+      "path": "the-fish-and-the-ring/chapters/03.md",
+      "sha256": "1c2f90fa299120a2d23638efac38d9a4d91e5611b7100a3c83287ca7053ee4a2",
+      "bytes": 707
+    },
+    {
+      "path": "the-fish-and-the-ring/chapters/04.md",
+      "sha256": "7e54a8f280e676229cb4c05d89f82f915383210709c180e1d314002d9996817e",
+      "bytes": 684
+    },
+    {
+      "path": "the-fish-and-the-ring/chapters/05.md",
+      "sha256": "1da747303c4697d5aaee641b2dbb005db0b543c8fe2cb7debc33673c5890ce7a",
+      "bytes": 667
+    },
+    {
+      "path": "the-fish-and-the-ring/chapters/06.md",
+      "sha256": "2580fe31e1fbed9debb523ee3404ef522d32dd88f132f0ce1aeab39a54f6a737",
+      "bytes": 620
+    },
+    {
+      "path": "the-fish-and-the-ring/chapters/07.md",
+      "sha256": "834869f3b2e7d37b36375568445329ae1f09f4ce39a3c050f1269df35eb92d1a",
+      "bytes": 681
+    },
+    {
+      "path": "the-fish-and-the-ring/chapters/08.md",
+      "sha256": "bba62af453049ace296ddd0e0203c5769ca58d985f72b310194fb991867e97c7",
+      "bytes": 627
+    },
+    {
+      "path": "the-fish-and-the-ring/chapters/09.md",
+      "sha256": "d4eda09012bf926ce10e13b27ff0c9f385b1632fde24b3b53bceb2bb9413d998",
+      "bytes": 691
+    },
+    {
+      "path": "the-fish-and-the-ring/editions/full-classic/pages/page-01.md",
+      "sha256": "e9faba3b91885b6599becd5caff16f6ad557e9bc3f6ffcf59440f1466245e6c6",
+      "bytes": 1421
+    },
+    {
+      "path": "the-fish-and-the-ring/editions/full-classic/pages/page-02.md",
+      "sha256": "54084eedd8c47025b73768cde599d6b52d046c7e22c6ee98d3ebb56473f7cb48",
+      "bytes": 1568
+    },
+    {
+      "path": "the-fish-and-the-ring/editions/full-classic/pages/page-03.md",
+      "sha256": "feb7b255d06023a9b64f51ff5fc02234adf48d7ebe6f33ec42f5914e1fbf3199",
+      "bytes": 1572
+    },
+    {
+      "path": "the-fish-and-the-ring/editions/full-classic/pages/page-04.md",
+      "sha256": "309d82145ac67490ac046182a960d13e4a39af5f941db6d7a0bbbf6d8d498eda",
+      "bytes": 1332
+    },
+    {
+      "path": "the-fish-and-the-ring/editions/full-classic/pages/page-05.md",
+      "sha256": "44e9df20acbf1cc121ad4a2e9b460f4786676960cf2309c38d6588fc2ae6d23b",
+      "bytes": 575
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/generated/01-the-book-of-fate.webp",
+      "sha256": "3fd6d09eaa68aee863f6819e8c1fa33ba1ac3eac2b852861336569ba6a0cc08f",
+      "bytes": 572656
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/generated/02-a-home-by-the-river.webp",
+      "sha256": "5a876782dfd41c63589114b7680c205cbcddb3408221b132865b1d20cbd81a3b",
+      "bytes": 600358
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/generated/03-the-fishermans-daughter.webp",
+      "sha256": "7f94a7cd42f2ab3eff83a6dfdac1c3ade1de35a83a9d6dbc85aab4f6d94b6f20",
+      "bytes": 617668
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/generated/04-a-different-letter.webp",
+      "sha256": "bf1fcf162ad6efc9550449608f16543bb6d153939950d572138441af0cf8280d",
+      "bytes": 625586
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/generated/05-at-scarborough.webp",
+      "sha256": "5004065715bbd5341cc182abd13c7b9a8e84baaeb5f4bd9ff787a5e9b9e3f0be",
+      "bytes": 618796
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/generated/06-the-ring-and-the-sea.webp",
+      "sha256": "74b9c7123aa9742d03184f6113a330b451710c795398134719a4a2ed2e1373f9",
+      "bytes": 602072
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/generated/07-a-new-place-to-work.webp",
+      "sha256": "ea2041ff1e8569e55fad0f7ec7e8453b672956095bfb8b1c4a012b2f25c9c7c3",
+      "bytes": 652274
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/generated/08-the-ring-in-the-fish.webp",
+      "sha256": "1a6c4786ed8e0ca38d11ae00903aa64a872f1a5e091c5ae4330a0d54aabb959a",
+      "bytes": 520208
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/generated/09-the-baron-learns.webp",
+      "sha256": "d7d441df1c8998dc7c0b05cd1b11b58c21654f0e1e6e000db6ddd273715606d7",
+      "bytes": 535554
+    },
+    {
+      "path": "the-fish-and-the-ring/illustrations/historic/batten-letter-at-inn.webp",
+      "sha256": "18d60fcad9adf7a686172b1c0cc0fb0355f34dd81c029044542729f6edcd9da6",
+      "bytes": 83912
+    },
+    {
+      "path": "the-story-of-miss-moppet/book.json",
+      "sha256": "5210102fe1c10160b7f7d29084fd5964d801b1b44ab5d45cc8eb8fe024a88f07",
+      "bytes": 14884
+    },
+    {
+      "path": "the-story-of-miss-moppet/chapters/01.md",
+      "sha256": "ca2d2d47e00c9621edcc35a114e1f3c532c3c05d642d53c25e517bf17d4354bf",
+      "bytes": 489
+    },
+    {
+      "path": "the-story-of-miss-moppet/chapters/02.md",
+      "sha256": "6fbaff23ccd62c66d05b511bdd445f8165c90a737b8a38adec3a6cb3eaec458b",
+      "bytes": 598
+    },
+    {
+      "path": "the-story-of-miss-moppet/chapters/03.md",
+      "sha256": "6297ba99f7b8d28902a96c3adb90a6bed925999e18a8ab84d5ac7971fdf247c0",
+      "bytes": 595
+    },
+    {
+      "path": "the-story-of-miss-moppet/editions/full-classic/pages/page-01.md",
+      "sha256": "025f780a1d3554c58f267d6b2848d9a94026cf2faefdfe28a669c89a7b5d1243",
+      "bytes": 343
+    },
+    {
+      "path": "the-story-of-miss-moppet/editions/full-classic/pages/page-02.md",
+      "sha256": "40acad2aac1219fe663a1ca174b7df0a030b504c7cc70ff64bd6ae6bd0aafb68",
+      "bytes": 241
+    },
+    {
+      "path": "the-story-of-miss-moppet/editions/full-classic/pages/page-03.md",
+      "sha256": "e1515e08233c47503b4c9e8aa60ab1e99431b70e64d20fafffb842abfbf53588",
+      "bytes": 343
+    },
+    {
+      "path": "the-story-of-miss-moppet/editions/full-classic/pages/page-04.md",
+      "sha256": "51fc8a756462632531da3fb5d18d2d2eab969fd2a126ecd682b18b849c7c2027",
+      "bytes": 332
+    },
+    {
+      "path": "the-story-of-miss-moppet/editions/full-classic/pages/page-05.md",
+      "sha256": "28416ff0e65194be7d55845a6309d80c8c4543f34266bdd5f3e84d1b14f892de",
+      "bytes": 226
+    },
+    {
+      "path": "the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+      "sha256": "dc1b46400bd0dc7a1bcc8333e04cbeab6a5ab31afadb0a1208365915bfc0b57d",
+      "bytes": 500518
+    },
+    {
+      "path": "the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-02-moppet-misses.webp",
+      "sha256": "75b3aa3803a192ab4cb72ed87ab418a8df190340b4f865c76afa22880586d759",
+      "bytes": 427702
+    },
+    {
+      "path": "the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-03-rest-by-fire.webp",
+      "sha256": "15520d624bf0937dc62218ca7e6360719a8de9116a4d23046bbc408bf59509b8",
+      "bytes": 417962
+    },
+    {
+      "path": "the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-04-mouse-comes-close.webp",
+      "sha256": "3fc3a2cf56e778caa9ac39e57d73fdbb15372bb87ef817e5a7bc434bb7f3f342",
+      "bytes": 413016
+    },
+    {
+      "path": "the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-05-blue-cloth-trick.webp",
+      "sha256": "c6c61fb23350abec795f1b810513a1f24667c98c8eada76572461893418e404f",
+      "bytes": 386652
+    },
+    {
+      "path": "the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-06-mouse-dances.webp",
+      "sha256": "559a4fd28a82dc98ea6f7af7e606d28f8954c357ddb67582a9b15e1ab6cbcf27",
+      "bytes": 351960
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/book.json",
+      "sha256": "05e0fd7346f768ec2949ebea7c3284eab7c5e2a61d5f69008028a26cddeb9cca",
+      "bytes": 55985
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/chapters/01.md",
+      "sha256": "120a6c68b02d27655f99cbbd18bbc1b00441fa885c71857f2ae2670371fe48b9",
+      "bytes": 689
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/chapters/02.md",
+      "sha256": "903e2af0ca9248dab51bfbcaeae37746fb2531a3196eef14509d1d7fd9d2a3b0",
+      "bytes": 752
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/chapters/03.md",
+      "sha256": "ccef341a53f308d256b570f042ee1dc1f43d29df23bd787a0ea00360243027b8",
+      "bytes": 960
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/chapters/04.md",
+      "sha256": "fe3f71d233435c29d43e0816fc38a55febf65afc33813b6c9732a33deda20a1b",
+      "bytes": 608
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/chapters/05.md",
+      "sha256": "01395f4e1cf057e3449f104149896c4c2e8fab8606b6fa4b677db43cab40146f",
+      "bytes": 746
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/chapters/06.md",
+      "sha256": "b9a6dc701ee302f4203614adf559f4caad54aea2834c6e0cc52fdc76d7ca5df3",
+      "bytes": 788
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-01.md",
+      "sha256": "a0d016fcfe7e30a46a2b50c68f1e44e6d888bd983f23045df4fa8505f1068313",
+      "bytes": 2104
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-02.md",
+      "sha256": "889c1ed561ef98ca1d557bfd0cbfebaf576ccdc3479bffe95bbeaefbf769cc8b",
+      "bytes": 1912
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-03.md",
+      "sha256": "adb1f8b3b4455478f7f26ce147dd715912b10ba7f0e237eead4734946d65cfbc",
+      "bytes": 1599
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-04.md",
+      "sha256": "2707dc7d18dc604b26527fecb9d0fb75149f63b32f7d6aa58999fe39b60afc7f",
+      "bytes": 2221
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-05.md",
+      "sha256": "9021b86874b0cb6ad1aed6a1b5e91d66181533532a949e711dd9e3c354bd3276",
+      "bytes": 1674
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-06.md",
+      "sha256": "5ab8f5ebd3faac9d692b571b50d3c36ee0e97a4f87e0cebed8b5fa668a94ab6f",
+      "bytes": 1415
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-07.md",
+      "sha256": "fda706341d2e8d2a6d60e32e91fbf55c5f414925e9af85ac1c5cde2a7b7d1d0b",
+      "bytes": 2489
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-08.md",
+      "sha256": "814c5db2c931f54a604fda7631884a682844e83f7f6db1216294668137b81e44",
+      "bytes": 2132
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-09.md",
+      "sha256": "2e2f788b6164fbb46f96e639a26896e3514982444a22e12c6613c76a02b7dc6f",
+      "bytes": 2328
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/editions/full-classic/pages/page-10.md",
+      "sha256": "17341956d580236320f6b5658c9d6b1a6782a96f6373303ea75126a6a7dee219",
+      "bytes": 596
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-07.webp",
+      "sha256": "063f845f18636705383660bff91a565165f096e6cb4bfc6ae1b7a04309c696af",
+      "bytes": 78784
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-09.webp",
+      "sha256": "a9f20833433219eab84b6095179f51c07ce69f122140269c9eb232943fa3a618",
+      "bytes": 163790
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-11.webp",
+      "sha256": "3f8299fb75a38bfd73f55e97bbb6674df4eb5523521c044ab3f05334d50070ab",
+      "bytes": 72082
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-12.webp",
+      "sha256": "551bcabe17c70bf8060da5a44d0370460476400b5901aaf0f0064faeaf1ceba5",
+      "bytes": 59476
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-16.webp",
+      "sha256": "a661d179aa6f2cdefb159116627dbd1ca3f309f10a0f7ab8070ac093dcfd8780",
+      "bytes": 50356
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-18.webp",
+      "sha256": "74525e24b83d216558553c93f686ab68fa6c6705e16fe695432bd9af7dda0ed8",
+      "bytes": 118050
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-20.webp",
+      "sha256": "6a48bb3f1efb3cdc1c3dae652871a50302feeb07bdb5bf93402960282d897630",
+      "bytes": 152572
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-21.webp",
+      "sha256": "bbd309185beefd6247f74ac76c3b8c0878551e438f542b23062e9be796358828",
+      "bytes": 120980
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-23.webp",
+      "sha256": "7b83b8115804a12f2791572801dd669b3387ff3cfae501da9c9eac706295f7a0",
+      "bytes": 106134
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-25.webp",
+      "sha256": "04e479563f99f2630849b9e91d192d8fede785b5eb3c960a6fea3e8c9a066f28",
+      "bytes": 110902
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-27.webp",
+      "sha256": "18ac5ebff652f9baceb880b2870812b2adf748252176d6837ae202f27e2cd10c",
+      "bytes": 94128
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-29.webp",
+      "sha256": "47e409ce7a561178cf293e652a0d2d7023b774d16824daa5ef2bb6c61be0d974",
+      "bytes": 61610
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-31.webp",
+      "sha256": "b6d9c9f48de873799589dc194f00cbce3c1cacc0de32364a689230d6d9cac335",
+      "bytes": 101500
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-33.webp",
+      "sha256": "95e319e9ff297fb8f4d404b9b8dad1429fe1b946329f7a9df9d359672a482cc4",
+      "bytes": 98466
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-34.webp",
+      "sha256": "33602ee6c71ffe9348dbec549955bbc7b5543a95746b4b4c14618f1f8b84970b",
+      "bytes": 60954
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-35.webp",
+      "sha256": "eee9de1667f991a9c65bd7212337b4b3a594a74996a88d30168bd53d8c0386f6",
+      "bytes": 50304
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-36a.webp",
+      "sha256": "d64a99d2f5e08348683dc193580d40a138fca2d6c7967f2e6173e48a8b3debc4",
+      "bytes": 29280
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-36b.webp",
+      "sha256": "ee2ab051700ac2ddb3e367f2b26ed16ba54507ff3baf460c90573b951ab438bf",
+      "bytes": 32954
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-38.webp",
+      "sha256": "eeb54ad55eaa43edcee047de68af21451a11c008f3cb1d62fb0546f9feb9e107",
+      "bytes": 105772
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-40.webp",
+      "sha256": "22c3aefff9633ba16e332299612116288e90fd8358de5117f8f452b057dc3c72",
+      "bytes": 24348
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-41.webp",
+      "sha256": "ab3d92f7d742febc2fe46a252793844fb1274277a4b215335fa2c08600590872",
+      "bytes": 32770
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-43.webp",
+      "sha256": "02ac02d08224629ad658c8d28e53531130053603379135027cfd16dc8edbe21d",
+      "bytes": 61430
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-45.webp",
+      "sha256": "b75afc60ffe6265a0caea8fc8960c102851f4ad76786ce5074438b06a4073948",
+      "bytes": 40810
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-46.webp",
+      "sha256": "07e5b422a9d4ff648311021f26036fca3999899e0386b9009059e9b739a450a1",
+      "bytes": 39718
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-47.webp",
+      "sha256": "977781fdde3c9a40b8f85a0266d30cd0ea5668b1998bbd3fa42ccb160f42f158",
+      "bytes": 36636
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-48.webp",
+      "sha256": "b25afb9cb1eafcd23681cb0e10ba34abc85d896279815b26ac331f6bad68cd16",
+      "bytes": 48180
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-50.webp",
+      "sha256": "20ea029c6c42eb1dcb02da79a40e40bbff2e95fe4cb74b19b54add232f442052",
+      "bytes": 139592
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-52.webp",
+      "sha256": "3b73fe283bf45101e1f0ee31a0024b8c361cc3a46d1e0453f413038cb6b5ebb5",
+      "bytes": 7300
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-copyright-vignette.webp",
+      "sha256": "dc7bf3d8885dccc868fe5af5835727f2f855a490362e0afeb9e74d0c2d27b16d",
+      "bytes": 16660
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-cover.webp",
+      "sha256": "6a6ab1aa4dad83c4cf51ca91994bfba6292d6a765dad38b2064560e47fabb70f",
+      "bytes": 110498
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+      "sha256": "319aa38161356a2293bf74e0f3cf744b69ea9df81d18e2f7156821fad10efe94",
+      "bytes": 582194
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-02-duchess-plan.webp",
+      "sha256": "68778270885d262d9d97675b30d16acaee3c4fb3f85d4de91df5763d6e69c526",
+      "bytes": 578250
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-03-bottom-oven.webp",
+      "sha256": "905806bda919ad257dfe26f112597b295352237d7d277705c7eefea9b0aa463a",
+      "bytes": 596828
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-04-secret-top-oven.webp",
+      "sha256": "fbb2b27d347cd044046550f838dc21bb5aef7324ca3ad2f3b9f7d17ffe30fe8d",
+      "bytes": 565514
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-05-flowers-at-door.webp",
+      "sha256": "dc70cb1b2fae28f8b06d398e93df02ad29b559f8186c29d78e0b5f5b329d0315",
+      "bytes": 646912
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-06-pie-from-bottom.webp",
+      "sha256": "b2002305229e5d49a49f250a0a0f583684b567dcaedb6f76f1dd236b61fd1cf9",
+      "bytes": 550142
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-07-missing-pan.webp",
+      "sha256": "d81c6440844336f0181fe6bea710fb84b2aadb9aaa3bb2d0b7ef107911aebe1a",
+      "bytes": 563132
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-08-worried-duchess.webp",
+      "sha256": "6b5729f3437eabae422a366d9cc4786bf120b8d28ef6727b60817cbb1bb20987",
+      "bytes": 571372
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-09-doctor-maggotty.webp",
+      "sha256": "c3a1c8292c4d744425774ca8f85b3eada514990f8b6a482712187776069854d5",
+      "bytes": 639420
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-10-top-oven-reveal.webp",
+      "sha256": "38e9fdeda494906a2c74eb1b1c546e93e91e6a288fe0d2550d3ec20d55f12030",
+      "bytes": 545132
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-11-doctor-visits.webp",
+      "sha256": "8c952ff60429628f245de6eafa2567f50d64efffe8b1c8b1417281413bae063d",
+      "bytes": 567526
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-12-birds-find-pie.webp",
+      "sha256": "17b13600acaea5f0edc53c9ea0baa4819238b4bf7732c8a258131327af604b83",
+      "bytes": 629710
+    },
+    {
+      "path": "the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-13-ribby-surprise.webp",
+      "sha256": "1a19229a83aff677ef38cd2df0d729e5d692971a83f9b2bd3ad47decf3607365",
+      "bytes": 545802
+    },
+    {
+      "path": "the-swineherd/book.json",
+      "sha256": "5ed6661574e582f6294fff7192a039b2c79e365b80ae499960bde563bba860dc",
+      "bytes": 28097
+    },
+    {
+      "path": "the-swineherd/chapters/01.md",
+      "sha256": "77f99b18fd518be7600c08e3ca9d88b0e5618f56d61af6f2f20b7c9beafd4b1f",
+      "bytes": 802
+    },
+    {
+      "path": "the-swineherd/chapters/02.md",
+      "sha256": "c9a282891399aacfb703a73178f1a763f40f3d55a281bec845e92d8175a5dc08",
+      "bytes": 702
+    },
+    {
+      "path": "the-swineherd/chapters/03.md",
+      "sha256": "edad5f0c17834fba595552ef6668c24a102d380906f21b281a85d839254eea00",
+      "bytes": 621
+    },
+    {
+      "path": "the-swineherd/chapters/04.md",
+      "sha256": "8f6f668d050e7f5fe339b12b67c0da212dab58fa8327e3a2d4c6be829b8528a8",
+      "bytes": 588
+    },
+    {
+      "path": "the-swineherd/chapters/05.md",
+      "sha256": "14c8142c9db13673bd95573e7fe01c4ced4ffeaf7fc7264fc07d23b78e7dd831",
+      "bytes": 652
+    },
+    {
+      "path": "the-swineherd/editions/full-classic/pages/page-01.md",
+      "sha256": "9ae8d27da1ca9cb5e062e6084a22b25bae82fa84e9504c10b14337cdc3f8c00e",
+      "bytes": 1990
+    },
+    {
+      "path": "the-swineherd/editions/full-classic/pages/page-02.md",
+      "sha256": "563ecd82d1feba4a1cf02014e4aed4e87bed0f9bf4ed26ad228133ba6a1e8298",
+      "bytes": 1930
+    },
+    {
+      "path": "the-swineherd/editions/full-classic/pages/page-03.md",
+      "sha256": "3e2dcd7f8c99a1df28c906780e75be16ba47be6b6c964cd2736f7980446ddb05",
+      "bytes": 2148
+    },
+    {
+      "path": "the-swineherd/editions/full-classic/pages/page-04.md",
+      "sha256": "a6dffbdcc521e21ba4c3c3d1ca9e37a9cc8fa31f9b36f56e0ad8d804b219c335",
+      "bytes": 2020
+    },
+    {
+      "path": "the-swineherd/editions/full-classic/pages/page-05.md",
+      "sha256": "1b616396baebb41373c95baf6e269f234196c5afe6f1b291a1d41525435b26eb",
+      "bytes": 1859
+    },
+    {
+      "path": "the-swineherd/editions/full-classic/pages/page-06.md",
+      "sha256": "8e7c701f2bf3bcbf16cba88da18def7bbb5018a9396076a186989226f977f806",
+      "bytes": 743
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-01-rose-and-bird.webp",
+      "sha256": "56617ac55e7816f2f35bdd8bc20ccba4aab1d260d54ebd4ce222e41c5dc95081",
+      "bytes": 449480
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-02-opened-gifts.webp",
+      "sha256": "a8d9093e94c115ddcd5de3608bd534b84767533fa6a116ecf9487edd6be67b9f",
+      "bytes": 440442
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-03-pigsty.webp",
+      "sha256": "35fb29a0d8c3b647139690ce78dac577a1408b281181c5ab2f973c94a2ad0e20",
+      "bytes": 474558
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-04-bell-pot.webp",
+      "sha256": "d0517c0838bc57975ff6f6508f0c55ac734524d863a06d1d824c932c0d5d870a",
+      "bytes": 487346
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-05-wonderful-rattle.webp",
+      "sha256": "acdc35761ef661db562b2e122c38574e1d0f92f8b2b542c7cd026a86f75500b3",
+      "bytes": 466758
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-06-counting-coins.webp",
+      "sha256": "9a79642e4ae67d7fa9eeba24d3e27dc7f5368c9dfd3c3bc48cfbf99b9e4bf4cc",
+      "bytes": 523352
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-07-emperor-balcony.webp",
+      "sha256": "97b7ca6f728c244bd9094cbfd579be6042531ef391c9268dcc5d77098e478e95",
+      "bytes": 449122
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-08-rainy-princess.webp",
+      "sha256": "cb1827218bb51de170ce42fe63a3568c6ab62f77ea2df9fc78c51aeb6be1f05d",
+      "bytes": 341742
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-09-prince-revealed.webp",
+      "sha256": "403f359c614f293cf05817e33320f38d60af14827e56722b0823a4d005558296",
+      "bytes": 479260
+    },
+    {
+      "path": "the-swineherd/illustrations/generated/the-swineherd-10-closed-gate.webp",
+      "sha256": "f5f5c474123c1c039c98aec8b78926d8707899a7daa34b62793e2702d5a51fb3",
+      "bytes": 406102
+    },
+    {
+      "path": "the-swineherd/illustrations/historic/tegner-leaf-208.webp",
+      "sha256": "2ddc09e5316e31543b838bfb559dc5c10a05add80fab570099db5bda623a948a",
+      "bytes": 81316
+    },
+    {
+      "path": "the-swineherd/illustrations/historic/tegner-leaf-209.webp",
+      "sha256": "1ad08829390610ff204ce629e2ec3213a4ba95be6d7c1adc1d39d9a4c2f4dfa9",
+      "bytes": 105760
+    },
+    {
+      "path": "the-swineherd/illustrations/historic/tegner-leaf-211.webp",
+      "sha256": "6ea9144904a943f1992ea302d93fe5ddde4defee6f736a41cf6a9d62e9b371f7",
+      "bytes": 138554
+    },
+    {
+      "path": "the-swineherd/illustrations/historic/tegner-leaf-214.webp",
+      "sha256": "24f2a2680af0a5ddd2365b585873d328ebd515ba20ffc21d64bc9a83dec6447d",
+      "bytes": 56888
+    },
+    {
+      "path": "the-swineherd/illustrations/historic/tegner-leaf-215.webp",
+      "sha256": "3e2544f55422c13f80517ccb131e7b6dfb04d5a5173f453721c7fd55cb0d5940",
+      "bytes": 20036
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/book.json",
+      "sha256": "665b5bd89114786b1ad67b96e026e6b5755ab7324f9f42458b0b042592358f34",
+      "bytes": 27988
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/chapters/01.md",
+      "sha256": "7552b61668a3127a05b0e53ad328f4994d13a292babc265631a102102e1a55cd",
+      "bytes": 637
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/chapters/02.md",
+      "sha256": "6351c6a88f2f902579d289db07a1084b3439b77e867cf655225e3396c20d4c92",
+      "bytes": 660
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/chapters/03.md",
+      "sha256": "a9a20b7a63afa753d057f2eadebd7a019d47d834c0dddd2f13205622419e9764",
+      "bytes": 691
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/chapters/04.md",
+      "sha256": "62dae2a1e0535b6d1a2af7a4255f2a882cbace4ee5482b8d5fa12315ac842492",
+      "bytes": 596
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/chapters/05.md",
+      "sha256": "e4138f1a8adf1827a9490e9e3a0cd6c23685931bdbfcc7c0e69a7a9b855adb0a",
+      "bytes": 939
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-01.md",
+      "sha256": "803e4d7acbe391aaf801e949e899d0f25b561de7999cc804b11394263dbdde4a",
+      "bytes": 1492
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-02.md",
+      "sha256": "f4fa350b52fa5724bb1f793903be9a45eb1c9c9e96fbee08f08e8bf537c67437",
+      "bytes": 1976
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-03.md",
+      "sha256": "bc8e2ba37dd6c57adbdf1f0d2927b5a740461d98f0dd637014517595b4225b55",
+      "bytes": 1886
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-04.md",
+      "sha256": "47d729e282137e0ebf3a8e5c1bc234ab832b2c776dfd55a7fcb26bbcda34ef9c",
+      "bytes": 1703
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-05.md",
+      "sha256": "a00f0be6b50c5a37f1b9fd9b31003ef33d636c793370d5e1d25ea709eb321d53",
+      "bytes": 1483
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-06.md",
+      "sha256": "4aaa545ad5a260215c1d920e4884b413e8c392fcf0f6be769c486a9057e77cfe",
+      "bytes": 1812
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/editions/full-classic/pages/page-07.md",
+      "sha256": "d58ad94b8bc2eaef56e158a8c6fca2169d736e1a6f0296fe72e485a5a1230340",
+      "bytes": 714
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-01-carved-cupboard.webp",
+      "sha256": "aff97f226d13b0f1c93cedae8345049c94a0f4636033de392f363329112e7b7b",
+      "bytes": 526730
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
+      "sha256": "1a1baa52990e8eecb978c160aa432ca4726fc002e5d5c45641927a1cc7b2a529",
+      "bytes": 387102
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-03-grandfather-nods.webp",
+      "sha256": "2c07fd43144e38cfc27e730429269dcc1e86a9d74a8fc926358dbbfc964c1a3a",
+      "bytes": 400378
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-04-away-from-table.webp",
+      "sha256": "47789a12eb75653123ab8a512c43def03827d9c7891449b1ce4f3de598c45fea",
+      "bytes": 443740
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-05-card-theatre.webp",
+      "sha256": "17c0bf3bacb8f5ad1dff4aa2a77cd5ce15dad8df3f294c59e0169c58129ab823",
+      "bytes": 512876
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-06-distant-star.webp",
+      "sha256": "7d2b8a7a8516a19da4b90cdebca0043160c6f4a59bcb39e98570af6758208f78",
+      "bytes": 245938
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-07-starry-rooftops.webp",
+      "sha256": "d04e3f23771da20b34e13f09648ebf4278ab5194fcd2aaf7c780f9f1444387a2",
+      "bytes": 416646
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-08-return-home.webp",
+      "sha256": "5b940dafb9409b0ac11f65be298e86cdd138b23118cf72cc30db8028ecfc45b7",
+      "bytes": 477102
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-09-broken-figure.webp",
+      "sha256": "dc693910cea3693203484679e7a021205dc0ad5c4b3be22e1ddf56ef8b784560",
+      "bytes": 411128
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.webp",
+      "sha256": "e87f9da83e2d15f13799dd9df04563fd215ff3112d77c273af25bf403ca0716a",
+      "bytes": 479394
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-11-together.webp",
+      "sha256": "befefd61316314785cbe0f7c54d204250885bd356b31f8ed5a9f647202b82c58",
+      "bytes": 442112
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/historic/tegner-leaf-361.webp",
+      "sha256": "bf9429bc686567883061418963653c96e37fd5c46ed77208419d5f48b94f655b",
+      "bytes": 66304
+    },
+    {
+      "path": "the-shepherdess-and-the-chimney-sweep/illustrations/historic/tegner-leaf-364.webp",
+      "sha256": "709ab066f3e5f6e3116f7345cfee29dd1b68589c516afdcb532a8cb3edc59f03",
+      "bytes": 76602
+    },
+    {
+      "path": "the-golden-bird/book.json",
+      "sha256": "dce13d6042fae93d4cb282ab4a2543e70968b32792e594c9897019158026e410",
+      "bytes": 29737
+    },
+    {
+      "path": "the-golden-bird/chapters/01.md",
+      "sha256": "a68a2332e90c9175b0c2b1a4516576d5491557111135d8dda9f439d689f6688c",
+      "bytes": 682
+    },
+    {
+      "path": "the-golden-bird/chapters/02.md",
+      "sha256": "b7bbe9dcbb103324dcad5c47b8e01a5c53ba107ad004f325ea9ec01cf2c0d9c1",
+      "bytes": 715
+    },
+    {
+      "path": "the-golden-bird/chapters/03.md",
+      "sha256": "ed2d5674ba7b8e9059e809b252254406f6bf3806571c206de9f2724fc33ad151",
+      "bytes": 739
+    },
+    {
+      "path": "the-golden-bird/chapters/04.md",
+      "sha256": "05c80aba891ae16e16218f3086b380b97dee2a4579c18ba339112e0f44feb810",
+      "bytes": 740
+    },
+    {
+      "path": "the-golden-bird/chapters/05.md",
+      "sha256": "8979f1ea3161de44192d59ab7bdc9bdc478274f6f41719a485c7f42a722cc489",
+      "bytes": 805
+    },
+    {
+      "path": "the-golden-bird/chapters/06.md",
+      "sha256": "e88b167f917fe84195ffb000ffb8388557940aa77626eb82f332de06ce5cc737",
+      "bytes": 818
+    },
+    {
+      "path": "the-golden-bird/chapters/07.md",
+      "sha256": "a26c269c003f3776962c916cbb81dc5a78bbb4c170b354da9d4be16281981862",
+      "bytes": 739
+    },
+    {
+      "path": "the-golden-bird/chapters/08.md",
+      "sha256": "a77e4a4be31f0fdec506db50e399dd5b2aef67cedbd26fb27db4020d784cf203",
+      "bytes": 796
+    },
+    {
+      "path": "the-golden-bird/chapters/09.md",
+      "sha256": "e7797919427eca165ce0ddd6e677511d46b27a41fb799db679e5524b25df496e",
+      "bytes": 759
+    },
+    {
+      "path": "the-golden-bird/chapters/10.md",
+      "sha256": "1ef6eaadb70e408b2253a946cb4dcdeaf8724446f8f7e2202331e3da21a8b2ce",
+      "bytes": 746
+    },
+    {
+      "path": "the-golden-bird/chapters/11.md",
+      "sha256": "a4736e236f45d9b92a193c4a9481df11ca188d6c752ac349ef27d244d5165f40",
+      "bytes": 750
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-01.md",
+      "sha256": "61174592b4e0b6b901986aa3b6333845976c2563b91f66e357eeea5f3bcfd8c1",
+      "bytes": 1629
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-02.md",
+      "sha256": "95479f90acefdbeff9ec0b9b98e628cc27a154e65fd7fa7391758bcfaa31c4f4",
+      "bytes": 1407
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-03.md",
+      "sha256": "d037d0d5858d329cb818632a91bcad8ce776d854c32f29a5ca8a5f9dd6e19e80",
+      "bytes": 1234
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-04.md",
+      "sha256": "0c53645ef0461c44fdf14ff2507ac5cca4417c40ae4d8ad277b470c7b190d354",
+      "bytes": 1005
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-05.md",
+      "sha256": "36c113a76d8bf1bbebb0b158cf99a16899c2ecbbb82371c5e4f4e7d7ddd96d6d",
+      "bytes": 1272
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-06.md",
+      "sha256": "9582d5d4761b8d282be9162e01cd34ded48df1af267f5a72ad6870ae48316031",
+      "bytes": 1513
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-07.md",
+      "sha256": "3263921daa38370044cbaa638505a465006620f4a9044598d8f4e9877c9b3ae0",
+      "bytes": 655
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-08.md",
+      "sha256": "318f3ac5b8427b3bd3cb8aee87f14f7651b99ab7dce04c4be244cfbdb215cf2b",
+      "bytes": 1456
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-09.md",
+      "sha256": "6c35deb92a3e352db2f76053d0dc8def2b05ee8b252f1f50e4adf02515e5eccf",
+      "bytes": 1521
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-10.md",
+      "sha256": "fe965c3e1bc5a400c1ec116b93354932e52fd19936ee748815795d967dc4b709",
+      "bytes": 1426
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-11.md",
+      "sha256": "fb74d3929342ff4c20a06fd42a36a7ef31cd96367d4604176513ad6ae064f490",
+      "bytes": 1618
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-12.md",
+      "sha256": "7aa892928c62aaff283e32f73cc2ea3d74dfc0e963f8883ccc8f9b5be94c3713",
+      "bytes": 1284
+    },
+    {
+      "path": "the-golden-bird/editions/full-classic/pages/page-13.md",
+      "sha256": "10a676bafc66b806c5d05f7067010efc1ba34538d74a56f7b9984b978e3af85f",
+      "bytes": 1269
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-01-golden-apples.webp",
+      "sha256": "e3e8f92f87f90e7c7f248c7a7f2dfcfd90233db0a6e8354219d3db98d8d89c36",
+      "bytes": 631470
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-02-the-two-inns.webp",
+      "sha256": "a2b37e2a6095ec97c68590410a01d7f8ea909eafb399b1cc1d5cc2202d777931",
+      "bytes": 628544
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-03-the-wooden-cage.webp",
+      "sha256": "5bb4fd81f7fd71d45368f3b7fa5b34ad4bf5ec49a271435101c73111da3de6e0",
+      "bytes": 614794
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-04-the-plain-saddle.webp",
+      "sha256": "9dcbf7f939829ba5a18180ce9f44c0866e8c375004f16f81122befe0a22768de",
+      "bytes": 601242
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-05-marigolds-castle.webp",
+      "sha256": "013ca3c8f7d19af691fffadab9cfcb53a408acb77b2f4732f5d5e156743da97d",
+      "bytes": 666818
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-06-the-hill-of-magic.webp",
+      "sha256": "c34a5ab16ec7fc4bab1d02a9e012c357cd9b7740e72a37f50e13f02b55fc6ae4",
+      "bytes": 644646
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-07-a-friend-rewarded.webp",
+      "sha256": "a6501ecabeee3d98c3701d67ca0cd2b4b1189dd4c0ad50233888e612acf26d8c",
+      "bytes": 605356
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-08-brothers-in-trouble.webp",
+      "sha256": "31fcae5dc686cd523fc0fd8a774fd7882d7b577e2bcdb8b51db202cfe13d2bfe",
+      "bytes": 660498
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-09-the-fox-returns.webp",
+      "sha256": "a52cf2616fd6387a87f744166a53bb9ca782aa58dc93f558731f165a922c9f8e",
+      "bytes": 605050
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-10-the-truth-at-last.webp",
+      "sha256": "377e061f18b656b95e33cf75331c9d53d3e001363a6cd51a47c59d4da43ae340",
+      "bytes": 678656
+    },
+    {
+      "path": "the-golden-bird/illustrations/generated/the-golden-bird-11-the-foxs-secret.webp",
+      "sha256": "51787c415dd5659485453c9898ce79816f9de3ffa30fa8bdc244349a5452f020",
+      "bytes": 568734
+    },
+    {
+      "path": "the-golden-bird/illustrations/historic/crane-fox-plate.webp",
+      "sha256": "a3c2a09bf09af9599d3e47a969ef7397f4a38000977245dcf7a01782cf07e47d",
+      "bytes": 261064
+    },
+    {
+      "path": "the-golden-bird/illustrations/historic/crane-golden-bird-headpiece.webp",
+      "sha256": "c1c1b97362623308802604d9e436c9fa579697280d25ce45234dcf392fa4e94f",
+      "bytes": 49476
+    },
+    {
+      "path": "the-golden-bird/illustrations/historic/crane-orchard-initial.webp",
+      "sha256": "9e4f9e3054d86e5f855a0c8be0a2205c25434bde2ed8bd854312a30c1d5dc3b1",
+      "bytes": 6346
+    },
+    {
+      "path": "the-jungle-book/book.json",
+      "sha256": "dbb545ce457fb0d2ad0c7021c5bb2db917783659ffe43c72545c593730e1c545",
+      "bytes": 60548
+    },
+    {
+      "path": "the-jungle-book/chapters/01.md",
+      "sha256": "f85c713427b2f9d83ceba21846b965388fb1b2a59c4e7bfe8d3a28bb209230c9",
+      "bytes": 3121
+    },
+    {
+      "path": "the-jungle-book/chapters/02.md",
+      "sha256": "24ba256637a8ae853b801abc5bfca50062c09968083992be493fe8a68c22b586",
+      "bytes": 307
+    },
+    {
+      "path": "the-jungle-book/chapters/03.md",
+      "sha256": "424840b0ccff05d96868d2d73f4594d1a9acedae0cce82f9a4890854c11e95ba",
+      "bytes": 2867
+    },
+    {
+      "path": "the-jungle-book/chapters/04.md",
+      "sha256": "67c6463c0c31284c90ef01b82dce2a4e17f64934dbcf94be95f83aca95cdd832",
+      "bytes": 321
+    },
+    {
+      "path": "the-jungle-book/chapters/05.md",
+      "sha256": "43475fb8958051c88ae58b05e75fde19df73c9cc5a3cbd96e110536e7736333d",
+      "bytes": 2536
+    },
+    {
+      "path": "the-jungle-book/chapters/06.md",
+      "sha256": "f2c7f2c635f1894bd627575c4cb7c3f9ab3f95c95db7066c100d01829a12372d",
+      "bytes": 335
+    },
+    {
+      "path": "the-jungle-book/chapters/07.md",
+      "sha256": "f8c082f388911362081a1e4180106aa19f9dded4a9c472dd74ce2ba115e3121b",
+      "bytes": 2730
+    },
+    {
+      "path": "the-jungle-book/chapters/08.md",
+      "sha256": "f6d98b038f0a6e3ab8c1de59ef2ec22032469bc6ef2bb451654d1a018099920c",
+      "bytes": 323
+    },
+    {
+      "path": "the-jungle-book/chapters/09.md",
+      "sha256": "0a477796afc26df96b82e8b0fc30f49b653fdc2ef023ef9f6667134a9e535828",
+      "bytes": 2325
+    },
+    {
+      "path": "the-jungle-book/chapters/10.md",
+      "sha256": "29d099d3fb316dda3b0d3e2daa80c454d508e3fc6f1d31b548b2e1efd09c7628",
+      "bytes": 314
+    },
+    {
+      "path": "the-jungle-book/chapters/11.md",
+      "sha256": "73cff38d3ab3a698c2917b6ec117d46b8e93dfab9298ff5272a4992024f80ad5",
+      "bytes": 2053
+    },
+    {
+      "path": "the-jungle-book/chapters/12.md",
+      "sha256": "6e2e3c640cb94c124a537a698d452cf48f07c0c47a904d2cbd54579313d26678",
+      "bytes": 325
+    },
+    {
+      "path": "the-jungle-book/chapters/13.md",
+      "sha256": "44e3699ac53f270da44cc8cd1d1e16eaa52f9786e7475deaf5fc6e968f2a45fc",
+      "bytes": 2026
+    },
+    {
+      "path": "the-jungle-book/chapters/14.md",
+      "sha256": "c4274aa3333c28436fecca62459c27e3b762ca82838f89f421b51da31881f139",
+      "bytes": 308
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-00-page-01.md",
+      "sha256": "0ebb223b9fd5feb33989078ae2a7c287f1eb903fc51443b3b276a67389d4d307",
+      "bytes": 2064
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-01.md",
+      "sha256": "41234212ffab2b863fe1d9a2d781609b210960271d86566f3c0aba3de380fb89",
+      "bytes": 2178
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-02.md",
+      "sha256": "eee04f4bdf894fc394db9b68fd1105b1e1ced85650fd3e0669f61005e3a7c504",
+      "bytes": 2324
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-03.md",
+      "sha256": "85ecb41e2efb909c96528a43d9e9f2d0b6d7a3da44a75f492bb8fd92a082b8b9",
+      "bytes": 1967
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-04.md",
+      "sha256": "82ca0172f7b5bc42ce682ffaa3d34e5272b3632f6da80ab478dcec2f66829c2c",
+      "bytes": 2216
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-05.md",
+      "sha256": "ccda99103f1fa6955f658a2b4f42f5042d62ef5dc7cb525b02e52e428f4dbfa5",
+      "bytes": 2028
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-06.md",
+      "sha256": "396e873f49d14f1175142e2b0f0a63553b3757f80fe12a7e1ca59cd9b0379f8d",
+      "bytes": 1697
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-07.md",
+      "sha256": "21da1d5ec5af6f25b4cb162f5821f3f857b9bc5f7f35116a867756343d676c31",
+      "bytes": 2031
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-08.md",
+      "sha256": "af91b73165431e2fe36ea7f76a993b1b69a8cbe117042c290dd590ce618eb967",
+      "bytes": 1898
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-09.md",
+      "sha256": "e5c3b90d69bd275147f74fada44dfa1430b5e611d0cc4a36a4ef4a88d62d96bb",
+      "bytes": 2080
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-10.md",
+      "sha256": "27c324e4601fb17943cb909e1768a78e55147b60ea90af345b2abcd169ba1ccf",
+      "bytes": 2012
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-11.md",
+      "sha256": "3b9892fbc882fefb58af7934c9ac7616968df0a4935335538f5699ff09ada934",
+      "bytes": 1753
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-12.md",
+      "sha256": "a8028f93fe0fd6e2b538a9a1644c2217788912e911bf20b4e243a12f00819a51",
+      "bytes": 1973
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-13.md",
+      "sha256": "15899bda9198f165171df6e4f8561cbe11e972c36a9db315cf9c9b657dd6026f",
+      "bytes": 2056
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-14.md",
+      "sha256": "60982bfce8e71d11a09362f9f92cd9484fb30d26f1fbac3109f143915aedcef7",
+      "bytes": 2162
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-15.md",
+      "sha256": "2a927e1e57bc394e71b60d39f3d49ac668551c5ee864b7c46b2cf25bf4c03045",
+      "bytes": 2080
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-16.md",
+      "sha256": "4811940244c3be4294e991f6d5afb3ff68aa8b3265e5e4f0ddfea17818e5fc11",
+      "bytes": 1987
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-17.md",
+      "sha256": "71ba69776b507ca345a9b5c5d9af96d3b487efcdac96546b31f3e911017a0423",
+      "bytes": 1895
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-18.md",
+      "sha256": "7349b83805eacf5aeed92b915aa584d36978ac9da515dc03b051a7fcf0700012",
+      "bytes": 1613
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-19.md",
+      "sha256": "023eaa269eaadff231058aac5f466b3e9c56d69d63e1f3565f358ae7376bf549",
+      "bytes": 1536
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-20.md",
+      "sha256": "ed82fa64ea4ff3eca4f282f23eac22c6d87425e4fda60479d9e5f4d6f2af6fe9",
+      "bytes": 1291
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-21.md",
+      "sha256": "a2fc875985fba694f94bf65dbf3b1166bb9fcc788917d73e9339e15b04dafca8",
+      "bytes": 1759
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-01-page-22.md",
+      "sha256": "0da8ae1bda286ec72379d3808b12e7b94341af71441b5d112893fbb929126f51",
+      "bytes": 2117
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-02-page-01.md",
+      "sha256": "9e2c54b1a520efcf0f437241062e9e82275ad121403f3267f1f1f8e95a746de6",
+      "bytes": 768
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-01.md",
+      "sha256": "ae3fadbb417f3addc7a17e6a5667445e77eebb5ebabc77b5c917a497f09ad2ff",
+      "bytes": 751
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-02.md",
+      "sha256": "34dfcf7c5349a141c8c9a6f5af6be932458fe4003e1df58ea549e3fde2fd71f0",
+      "bytes": 1794
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-03.md",
+      "sha256": "14d3ced62eba2fbbd3090868b550abca62c1dd979c07444d586b09bec7a3d22e",
+      "bytes": 2211
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-04.md",
+      "sha256": "966868d0fb2e293ac18dfaaa59eadc20f36c3a2ce96bd7edcd3df899e27fac26",
+      "bytes": 2411
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-05.md",
+      "sha256": "801e3c18ca3e31aa571eb9fa1310a09f3d8b4146b2aa8d5beb56348b67a91ce1",
+      "bytes": 1614
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-06.md",
+      "sha256": "de3b324577b9dcad6ee7c01fcd596555906bbaf88352f1303cdf78144022000d",
+      "bytes": 1904
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-07.md",
+      "sha256": "3cba075f7d1d2ffc25f06d609884c2e432a6e947688f591bc248f73e5d3ff34e",
+      "bytes": 1306
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-08.md",
+      "sha256": "d16eced8b75f56d9bb34dd2b55a7405ec1962af4c5e993f1b47d3e3221b271aa",
+      "bytes": 1933
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-09.md",
+      "sha256": "44743298dff001204e6d0c197f4f1d8340469349db502ee582a0fb6340eea60a",
+      "bytes": 1232
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-10.md",
+      "sha256": "6a015e94a78310518021eb8545860bdf70cbcb70d9ca003077348e939823fae0",
+      "bytes": 2191
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-11.md",
+      "sha256": "02ab3593cee5933206b6cbd74f922c854f84f7f7b208d71af3e1e9f01875448c",
+      "bytes": 2049
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-12.md",
+      "sha256": "39cf91bfa6b7fec187a1d55e63821f37d736ade4aa275ad4fc1a121e5149f5a4",
+      "bytes": 1807
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-13.md",
+      "sha256": "479d2139ae57cb2200e51c1974d56e0b63e3ff0baf1e9bfb2d647ae82b721b60",
+      "bytes": 2200
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-14.md",
+      "sha256": "a1c9e48b83cd2844be02223aa565925ba695f74ee7d953ccdc919afb5e0b35e9",
+      "bytes": 2168
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-15.md",
+      "sha256": "3718f66420dcffccc7ea117c3f9a67f4e6892074a0afd9b577ce010ea6b758e8",
+      "bytes": 2193
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-16.md",
+      "sha256": "1c01afbb5aca5410eea841b5467e01f6b3074f591c67725247b5f8df29404c4d",
+      "bytes": 2166
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-17.md",
+      "sha256": "14cca325b894913ee25e926d247198cf6367aa84e1cd2012cb751e36ec95dc4b",
+      "bytes": 1382
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-18.md",
+      "sha256": "04a0914903077b553140a6a67924693625059e4bd32807a4276bdaa5f4908e26",
+      "bytes": 1681
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-19.md",
+      "sha256": "4262b011b2becd554618a90b649ba319aa89d0f1e15343553770623b0bcd24e7",
+      "bytes": 1500
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-20.md",
+      "sha256": "32da52e95b6fe748253f038084fa6bb365023a982146107eb8b817ca342034a5",
+      "bytes": 1741
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-21.md",
+      "sha256": "05d31f392aa13f215286c405c77e72776c6ce55c89d5e1ec0f6f2d1ba3ffcc79",
+      "bytes": 1417
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-22.md",
+      "sha256": "cf7ffc6901c8ffda469d516b88b5a58aade5d3f77f2902b7fffa65edda1da624",
+      "bytes": 2151
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-23.md",
+      "sha256": "c357cfdb0298e5bf65658a7b2bc04fc77c842c171819933c5770acc002d767ea",
+      "bytes": 1860
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-24.md",
+      "sha256": "2c612d5c5ab01733bfa63fc411d2bfa88137c843cce424c64b45f708d3807c37",
+      "bytes": 1622
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-25.md",
+      "sha256": "d91d5a114ae225883c35ed91db40f78c9764fd1935862bea5942983b2c669adb",
+      "bytes": 2221
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-26.md",
+      "sha256": "a6530c0f49f12732a572b047bdb057de6f364bc0cdf11ee527ff1d495cabb7c2",
+      "bytes": 2062
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-27.md",
+      "sha256": "4015ecaa617df618033bba7c7e0f3ca50626aaa47aa1279c93cf176e6dd47832",
+      "bytes": 2295
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-28.md",
+      "sha256": "8670d08915b19bb1831494cbb3474c167357044bd350cf2d27c450246e2c3828",
+      "bytes": 2435
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-03-page-29.md",
+      "sha256": "b8cb151004c37e0a6095e6aa913eb6a0a881e895f2c75a2f8f3c76166a1dfa2b",
+      "bytes": 1154
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-04-page-01.md",
+      "sha256": "c9da50f0b28b1b0dc21c4473d1d773f1c8a7f4850de474cde9e9fd64006bb97c",
+      "bytes": 1281
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-01.md",
+      "sha256": "7e9c27851738c76cd196082ad8fc9aea5060b492f56d7f3d9ebae4e41a2c6dbc",
+      "bytes": 1526
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-02.md",
+      "sha256": "bc658dcfc7aff9f84744a91e93ff8fa0bacebb7617aff20ae66d18c4e226cf38",
+      "bytes": 1755
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-03.md",
+      "sha256": "3d4b8159d43bf531d3cb08c51830f870c508b603f798ab9a380401c97917ff07",
+      "bytes": 1876
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-04.md",
+      "sha256": "c26efcd39665febe1fb03a9c181ae564fdd40633feed77482dec0776d75b519a",
+      "bytes": 2111
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-05.md",
+      "sha256": "76e1889619f84c481370de93d178d0848e42a67b42d5e13c9a7fee6c3137e7b0",
+      "bytes": 1154
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-06.md",
+      "sha256": "1135c0d07d8f763cb28bed00b233fbf791cec8e735a883dd10ebc76d3a23089e",
+      "bytes": 2096
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-07.md",
+      "sha256": "92088c64b499d4ae83ce5babdd841ebb89928c883c09295d9ee568833634e532",
+      "bytes": 1904
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-08.md",
+      "sha256": "39fbdf5a07455433efec7cb17ad1a5d81b9d56459ddeaa80ad74f05147dc59e7",
+      "bytes": 2033
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-09.md",
+      "sha256": "139d972a58b134095d7e68204789425592713cf857087f8c21a94e8974316b85",
+      "bytes": 1798
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-10.md",
+      "sha256": "303c78d957cde4633ca230453cb74aff07de9200a806c8e8650f42e063c8096b",
+      "bytes": 2199
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-11.md",
+      "sha256": "ca968eb6dee5cf718ab784666c9c75fe07c077f7cc4cf8321da6130198723601",
+      "bytes": 1938
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-12.md",
+      "sha256": "350edb370f71a7bf619360eaec02d94f6747655361a67592e949d2f7fa3252af",
+      "bytes": 1181
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-13.md",
+      "sha256": "f0a34120104bbe6f19383c85476bd9eea7e7ba5e6a7df4da8b380dc5d6fb1862",
+      "bytes": 1832
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-14.md",
+      "sha256": "513876e45150229affbb9dc17717ea249fbdad2fbb89de5994ab72768c2b708a",
+      "bytes": 2019
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-15.md",
+      "sha256": "23d9103e65b5315f4bd3ce6615f28ad47657948743dd4b96e4556222b26308ac",
+      "bytes": 1914
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-16.md",
+      "sha256": "10ba92c1cdd7af9bce777f88c4d8f4e5853b3b917e9523f832dc6c1c72cbb282",
+      "bytes": 2045
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-17.md",
+      "sha256": "368a47d6dbbdd6f793d6bef0bff6de58cc44771a09f9bc713a96208b6c090977",
+      "bytes": 2124
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-18.md",
+      "sha256": "27dc73dcbfcdd328c140aae757a0edf4ca0af0dda8ac5de92da48fa43bbb6f5e",
+      "bytes": 2135
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-19.md",
+      "sha256": "1f95ff33807bf5874a4307ee24482c61a29907b93a1619c574a5928384c736e0",
+      "bytes": 2121
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-05-page-20.md",
+      "sha256": "04d45cafe9c030d5578f43c07a26d987c299977db60be4455a7ad51672e8ada6",
+      "bytes": 830
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-06-page-01.md",
+      "sha256": "a413f2c5b272aad89ba56c326d196fc8f33c24f7e0a7e7879e4a69a9cb56d7f8",
+      "bytes": 3677
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-01.md",
+      "sha256": "7a1cf489f30b2f0e077c1b14fe77b99bb09c8992905cf66db605cf144bc9d1b6",
+      "bytes": 1297
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-02.md",
+      "sha256": "cacee20ff6d3bf9e947356524602a6920aae4d34bc74c82a70d4c038459174cc",
+      "bytes": 1319
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-03.md",
+      "sha256": "cdbfe0a4b71f55771525b65838cc42727c2bfe816df00cd14b14330989ccfdc8",
+      "bytes": 2234
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-04.md",
+      "sha256": "5169e8ac3ff2e71c5a236e8c8f1cf0ba984de8c86287407890060a40b26164f9",
+      "bytes": 2166
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-05.md",
+      "sha256": "739f402a03e0fd00a8a95cb32d3a8902d9dc511b2c00df9b2612bcb6c4a35590",
+      "bytes": 1889
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-06.md",
+      "sha256": "d0a2d704153dfee6b02436679dab7577f008be3b80546ea09f0deba259d13636",
+      "bytes": 2009
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-07.md",
+      "sha256": "a97c95b3e8ef6d25effddb6cfe17e2451cdc81e081d047405e0c81f2a37eb2cf",
+      "bytes": 1730
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-08.md",
+      "sha256": "60bc904d82eb7073433c2d6da9907ab1cad9e59cec97ffce7184dd99e9634dff",
+      "bytes": 2006
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-09.md",
+      "sha256": "f50e8c56478fb4f47947ccb172eb362f378fc180fec701c0a036b120c4fe5040",
+      "bytes": 2253
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-10.md",
+      "sha256": "b9ab799dd86d058fa0f750295455ef45a08c6e55963a186018dd3e455664a8e8",
+      "bytes": 2122
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-11.md",
+      "sha256": "7e2d1adad7e3992a208512ac9900902f7ebdb9d4dd7e3c665dcca29f0df41bc3",
+      "bytes": 2215
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-12.md",
+      "sha256": "37b096e0797222c0682b452c13a7f4f804c11d90604c22b8f4544069dedbac76",
+      "bytes": 1981
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-13.md",
+      "sha256": "dd76192d910b484411e6164f059b368f2cb64fba5d4fd1d2beb48218b8b31703",
+      "bytes": 1913
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-14.md",
+      "sha256": "5283a077214ba734c0d188c0f60ed49078d4b8d3b70fb31bbb76a7bffcb46ef2",
+      "bytes": 1751
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-15.md",
+      "sha256": "ca51e38b90f2a323961cd5d17cff873d945237a6ff60de37e0fe6d7f384deb44",
+      "bytes": 1720
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-16.md",
+      "sha256": "44166f36eae4065dd342affe4e9c0376330cd0e39a4179b398548e8d10d6d23e",
+      "bytes": 2189
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-17.md",
+      "sha256": "af8b673e39a10961a57a6f5252d781155539112b2116853818561276770b39b5",
+      "bytes": 2035
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-18.md",
+      "sha256": "37d94085c91fb4bec547a37aed4a6ca4fa1e36f7b77a799c474d242206db98c5",
+      "bytes": 2078
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-19.md",
+      "sha256": "97d75f152b40a71279218c089dc67ba7bbad64c0a1ff9666e0960dc5c183e201",
+      "bytes": 1965
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-20.md",
+      "sha256": "0f2ae5c69e44f953794e1f84dce8573425c842409d12a1e1901bcc7db1ab8842",
+      "bytes": 2017
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-07-page-21.md",
+      "sha256": "c96edbed7791a73e6a0b907531ef22a9d011e4cac3af85a05cf6425bd7da2b66",
+      "bytes": 1954
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-08-page-01.md",
+      "sha256": "394dbae2d6809f7dd4d384ea05e0c0725daf529658d22ecc000a3240641d5515",
+      "bytes": 1767
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-01.md",
+      "sha256": "aba668bfbb975c0f688261b4172537e8097045a9492ad6fe8e12122a892e5a4d",
+      "bytes": 2237
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-02.md",
+      "sha256": "43f7dc7fdaf3b62151d7a5f7409d3339992abc9bfa72f1969dfb8ff90afa8a7d",
+      "bytes": 2162
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-03.md",
+      "sha256": "6024cc4382e595a32c5f20e1dd2cad082c7b30cbd55bb40951220e237ca4c18f",
+      "bytes": 2037
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-04.md",
+      "sha256": "8c21ca5d122cd2b3efe7a7becedc565119fb8fa089fccb51a4c5065e016a6b55",
+      "bytes": 2070
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-05.md",
+      "sha256": "b916e58aefad3e1e42316e749b93e72c85eff87d460f827991c810294414f884",
+      "bytes": 1499
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-06.md",
+      "sha256": "779fe9308bb2aa2e31ea2ee9a799f8ff05738104a9c848b3a3aa72d810b3ce59",
+      "bytes": 1985
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-07.md",
+      "sha256": "c64996147bc3ba21cb77997cd24eba19edbd3fd44ecfa9c078db59783b2f4389",
+      "bytes": 1844
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-08.md",
+      "sha256": "6cea3f5dbb8ec81d1ba7fd280b18af98eab6c3015a29fd41c950cc3e12a80992",
+      "bytes": 2376
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-09.md",
+      "sha256": "577f487e8f669a8e244c5c8af96789d6caf8b8e6c9a0c4b46345c7b032b0bd6b",
+      "bytes": 2038
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-10.md",
+      "sha256": "2fb763e215a0133883a79c0aad176b50343405585b5bc18a8f0139047d998b62",
+      "bytes": 1891
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-11.md",
+      "sha256": "150110aa7f1623d5011d3f7c5be73c7b715e5a5cfd428c90c87d1ec8991a60d3",
+      "bytes": 2266
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-12.md",
+      "sha256": "1021240b3dd33ba467c3fd50e0605c7d8e303bc0abacb25fae4687b88d730bb3",
+      "bytes": 2300
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-13.md",
+      "sha256": "98eb26d5b4a1675c6f783540fca7deab96cbaa38fe5ec07a264a939eca5e7980",
+      "bytes": 2276
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-14.md",
+      "sha256": "71d2c565dd78fbd5b9a2072029dbf28710bd7f7de57e99714e8149e2d68a000a",
+      "bytes": 2061
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-15.md",
+      "sha256": "baeb3ebc51d4bda3af1cec4f82f90bcb2c09ae61b1c2dd6933aebb3946ab0f24",
+      "bytes": 1957
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-16.md",
+      "sha256": "2da5631afa3b63ecea58f510f9b2a4856edd2eea6fe9a7f1d4f9dd6b45f09bda",
+      "bytes": 2153
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-09-page-17.md",
+      "sha256": "08d9227c2a7e15f07d31922504b08e8bef1f778d4a6cebc61bbbfbff5e4514b2",
+      "bytes": 618
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-10-page-01.md",
+      "sha256": "9d733b91f4146a19bbd4968c97e17d9bba7b1548a59e2e5fd16eee51d46ff5dd",
+      "bytes": 1185
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-01.md",
+      "sha256": "f8c590699a27b8510b9f1aec184df38f652681d9deb0e0cdd4f3d5f7e678ec88",
+      "bytes": 526
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-02.md",
+      "sha256": "9303c50e0b59b97a7a2ec09630229963b0abcc8e44296b36e22ade91e18c55d2",
+      "bytes": 1946
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-03.md",
+      "sha256": "eec1ea47e5afc133b9ab00ad9d36bad6bad80dc5b71edc31d257f186b1a09d57",
+      "bytes": 1871
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-04.md",
+      "sha256": "abafbec27f0e4fb2dcc8271df5baaf7c75794d6f66fcfda609f7a26a1525043c",
+      "bytes": 1432
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-05.md",
+      "sha256": "e575e80acbeefac85edfe7997a95d1366b6eb4be60bc2573a962c8b073704fbd",
+      "bytes": 1610
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-06.md",
+      "sha256": "64912be4ea9f848d65a0c9a18a993483977b163583b133609c321833ab3a765a",
+      "bytes": 2034
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-07.md",
+      "sha256": "d3d80cf3c024a85cbf762ae181b32c4b5a7bb62610aa6a835b11b5162466d661",
+      "bytes": 1194
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-08.md",
+      "sha256": "8f5165da71740510bc57dbcb97d794b24294d58dbf97e4cf215bbb7c93331869",
+      "bytes": 1970
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-09.md",
+      "sha256": "6be3b442a95c074538ef707f65b91481614866fa6132bcce584c3e497ebc8e67",
+      "bytes": 1866
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-10.md",
+      "sha256": "6c94bcf0d671491ead22bc660ea7ff74142d6341af77b27563df253897445f0c",
+      "bytes": 1912
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-11.md",
+      "sha256": "cbad9ca34b626f01ee35d4af9f22b66ba1e0dc384bc9d16b72007f918f31bd18",
+      "bytes": 2267
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-12.md",
+      "sha256": "0124f4e4b046ca88265b8cea082db3c4e482c9fe9e653bda4d8247e14d133053",
+      "bytes": 1830
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-13.md",
+      "sha256": "7d7eab733dc596676db209ba76b3f852c56f0c8b459540768cd7636f70a7f2d6",
+      "bytes": 1836
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-14.md",
+      "sha256": "d1cbd51f4caf411529df8fad6af9e6378e5bfd9661f57923162bc47ac5fde7f3",
+      "bytes": 1889
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-15.md",
+      "sha256": "6d3dff774078b28159148238658bf3deac5b3f08df4491d74ffbef50aa90cdab",
+      "bytes": 1980
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-16.md",
+      "sha256": "8dce07eeb250ab005d954cade6d758fe6302c43c9b69fb4fdc2a840b34b7c7a7",
+      "bytes": 1556
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-17.md",
+      "sha256": "dc272f3ba19362a30bfa2cfd83fc81888474579af55fcaa8f091ca22a7f3e302",
+      "bytes": 2105
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-18.md",
+      "sha256": "10709ce442bd887e62918de26496b6deb93be810b8a755ad8afc96f06baa7b8e",
+      "bytes": 2057
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-19.md",
+      "sha256": "c3c6cb745a412f2b28d649af641bd1ffbd68041cb89de515ddaafc215c2ede45",
+      "bytes": 1204
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-20.md",
+      "sha256": "8c4c237c4e6c53eaeb4371c8cdecebec4ffeb4a27c2f83a0af0478989e4f8229",
+      "bytes": 1750
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-21.md",
+      "sha256": "63d4071a1602625b673cec4feb2c550ebddb8f1d82ceb9ba1571f7ef82bf66c9",
+      "bytes": 1934
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-22.md",
+      "sha256": "3abb7cb836b4c969cc607415c6d51549211bdcba0d023a6b812f0e2225b7405b",
+      "bytes": 1825
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-23.md",
+      "sha256": "d2cd86aad1f7d7ff1b05c554fa68d1c639573b3236e02dcd555b855a8482ec83",
+      "bytes": 685
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-24.md",
+      "sha256": "d2066f9e93ff5a175c4bd649341a22abb845ade8ac9830925d528c8d90daa029",
+      "bytes": 2019
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-11-page-25.md",
+      "sha256": "f4944b6045264d8901e66097f87d0f7f6d460357aa82ebc766b7b6d9f1675101",
+      "bytes": 194
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-12-page-01.md",
+      "sha256": "0c118ae9dd8c330fca45b380e4a9164f9c09c5a91040b152f633321d94f06f62",
+      "bytes": 1764
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-01.md",
+      "sha256": "8d2f1f2a86319f49f7e2cd8c17dccb21c977daf7d55965e5c651d7d0ad7f2632",
+      "bytes": 1893
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-02.md",
+      "sha256": "9742121b97e7715dab8ddffa2be27a0d3903bee48d047463960295ce96c8b5fd",
+      "bytes": 1848
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-03.md",
+      "sha256": "0c52bf7302377f14a985c91843c77b39eaee574c14b2086427dd63f4b288f07e",
+      "bytes": 2157
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-04.md",
+      "sha256": "b430f387eacd26c4922a8dc822682b41a5669a4bff17818406755b2c9bd850c9",
+      "bytes": 2343
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-05.md",
+      "sha256": "5622fd874c1290737448de23c9529b594be4d219cf7503d77c04f31a95e8a21d",
+      "bytes": 1890
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-06.md",
+      "sha256": "e62e984084d25a41c9b4d7ab7dd259dbf823b484322943e4d1fedf02099c1829",
+      "bytes": 2008
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-07.md",
+      "sha256": "fdba7e6332c3630481ddeed90536f2a551a77df106620bf81926db92bd0b4b4f",
+      "bytes": 2224
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-08.md",
+      "sha256": "9a24fb76913fe447e46a089a1cfe17a890404a7843e4e13e47665a91d2d66107",
+      "bytes": 1802
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-09.md",
+      "sha256": "ed24668da7df852c8a050a6620cdbdff423b0204fc8c53c82ebdce621e80fffd",
+      "bytes": 1891
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-10.md",
+      "sha256": "612ebad6c346e2633ef3f5944d3ccf121be374ba09867db5e537e24af8a6bca1",
+      "bytes": 2396
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-11.md",
+      "sha256": "d59e527a35aba1201ea1a1924df05161e3bfab16080194cd81d0f2a727932e5c",
+      "bytes": 2210
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-12.md",
+      "sha256": "fec431bbb8dd76c1a72d5775f4df2a0abfc9320a1af57f87622db13381e0065f",
+      "bytes": 2126
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-13.md",
+      "sha256": "42281b773cc04b29b33c747b783ff54c23dee6d580b9f6cd634b79d0ada2f6a7",
+      "bytes": 2235
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-14.md",
+      "sha256": "b43f27456d522b9df954bdf0ed66feab0c119aa0fedd0f3133630f68c8ec40d2",
+      "bytes": 2341
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-15.md",
+      "sha256": "77d79400ed098a0c0ca839f77c379f91a4a1ca9ee37b2c664a792720f695e344",
+      "bytes": 1478
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-16.md",
+      "sha256": "9b39cc05cd125debbb675978cd8e79b1486ae5d5ff74a7412e6b6fbc033687da",
+      "bytes": 1803
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-13-page-17.md",
+      "sha256": "51d764ea8f23ed50ed31f0a90684be9be06cddbb61aa25827690831eab217b53",
+      "bytes": 2181
+    },
+    {
+      "path": "the-jungle-book/editions/full-classic/pages/classic-14-page-01.md",
+      "sha256": "5f5531d7aa38c02bee3ae470a4d21f1b2fdc9edcaaba703cab66f9e5163b331b",
+      "bytes": 2816
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-01-a-little-brother.webp",
+      "sha256": "9d1488d7e67767ed785fe7621bd870abbbf3b82156a63898a5d0339683d8cd75",
+      "bytes": 495612
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-02-council-rock.webp",
+      "sha256": "d968a70bcd83d4a7b706dc915f481972d40b742e11d9e93a6a0b88c85c362033",
+      "bytes": 523742
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-03-red-flower.webp",
+      "sha256": "a32bd32a41cb9d00d6951b12ac77af9e6c419e2cf6b79645ced163057c4d12be",
+      "bytes": 506152
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-04-pack-sings.webp",
+      "sha256": "39c362a02e8eb8f8dcd04ba8138b5b78239463f58fb9a978dcaa2604392f955f",
+      "bytes": 531312
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-05-lesson.webp",
+      "sha256": "bf6648abf3cf0fac950f02b507bb38a73e805adee82938bd1b492f8f27b22b5d",
+      "bytes": 578306
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-06-cold-lairs.webp",
+      "sha256": "17b7c69361d63062a90b43a421623c57f6c25762479421f20281b8f2a836a845",
+      "bytes": 593984
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-07-older-friend.webp",
+      "sha256": "d8d6922c8df8f7a870528193aa8b2b9c8794f461f55f9fad189095c23bb07029",
+      "bytes": 559114
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-08-noisy-troop.webp",
+      "sha256": "1c38f151215405d7f29e59022d018f3169b8cf0f1d1a8b0f248d02851112e493",
+      "bytes": 526378
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-09-human-home.webp",
+      "sha256": "3d113b0c3f446ec1998507df448121a76c053d44ef1a5dc92f1de38b8196809e",
+      "bytes": 493770
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-10-grey-brother.webp",
+      "sha256": "5753b45d60291276b95247b3b7e8eeb367125998f88b00eb837cf34c38b84067",
+      "bytes": 521394
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-11-two-homes.webp",
+      "sha256": "1cbfc2b95433f16bfa8aa607a9e1dc88fe5364e4de3983df2e33da0c3073b20f",
+      "bytes": 506810
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-12-mowglis-song.webp",
+      "sha256": "112549fe1e43ae4898b747b4f4a8e34c2d4005d0de73c8b08e478a42d8536e06",
+      "bytes": 555988
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-13-little-seal.webp",
+      "sha256": "87a41ab8490e62d030e41ef30264a8d0f42c6f3192db81b34c462840f7dadf65",
+      "bytes": 395160
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-14-wide-ocean.webp",
+      "sha256": "b9488cd2241d604c532ac5f2fab7f0e96c8d9b4a6ea1c384c3a77b288a504a2a",
+      "bytes": 392614
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-15-seals-beach.webp",
+      "sha256": "f2f7d32e8058feb374f58e202ec5118ab1b2fa0cdc105b084c2d9f4e9b3c6a9c",
+      "bytes": 488350
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-16-lukannon.webp",
+      "sha256": "b20589b0ec128f361285249609e6450d8746326c4ab71f62c544f2e5bc511248",
+      "bytes": 473354
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-17-mongoose-door.webp",
+      "sha256": "f295d42922831f3d32e2a7f2016140dee4da1b04fe7b7451ae2a5933db3ba61a",
+      "bytes": 601716
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-18-garden.webp",
+      "sha256": "37835a71e452fc68ed924773daebed9dc3c952164f77453592fc7155769a3d17",
+      "bytes": 593530
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-19-brave-friend.webp",
+      "sha256": "4a770e1ed5e65f51c74b2dc877abaa372c9936bf1fea2e5380a418afc0ce2986",
+      "bytes": 563540
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-20-tailorbird-sings.webp",
+      "sha256": "179b765023b4ba5c5feeb730a63b382c3131d0dfb4144bd41b87e1fb580cebaf",
+      "bytes": 490504
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-21-little-keeper.webp",
+      "sha256": "eb61db8f3d7d0a0ca52b2b6e7ea3537b7e2209eb12d05f647a551c9823a52716",
+      "bytes": 519616
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-22-secret-dance.webp",
+      "sha256": "aa2dd0e42d4c33200f5facf5cdf87467b6882a28bd461bde097c3c96e0b42f7a",
+      "bytes": 486930
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-23-mothers-song.webp",
+      "sha256": "5c8aade4956865ee5f971ae47137528c6aa68666bb19c822cd4d0649f617c681",
+      "bytes": 426178
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-24-rain-camp.webp",
+      "sha256": "e22330c091b0daa826aa54cd736e2bc3c858c4929438025199e31e44c62c2dfa",
+      "bytes": 588836
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-25-morning-camp.webp",
+      "sha256": "a7381efb80f53d8151cb014ddc533f00e2de2b14dca1b056643c9991b4c681e2",
+      "bytes": 627844
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-26-everyone-part.webp",
+      "sha256": "68d77143b7ee0b02c3aafb751336d6a4a19b76f8b3a8479125e12feeef0e7efa",
+      "bytes": 545776
+    },
+    {
+      "path": "the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+      "sha256": "ce4bf1a9cd912d67996b5b8296c17dd32a3b7f00ebfacbba9e85655083740fcf",
+      "bytes": 664526
+    },
+    {
+      "path": "the-jungle-book/illustrations/historic/gs02.webp",
+      "sha256": "e72ee45972107e4fe083179ed4ad1e8eead167c65c01ed10072e9896eef6b9a4",
+      "bytes": 116920
+    },
+    {
+      "path": "the-jungle-book/illustrations/historic/gs16.webp",
+      "sha256": "f62e528587e1c5778964bf4977fda7724dab79b88c160eae928b55e5ee9e03aa",
+      "bytes": 49148
+    },
+    {
+      "path": "the-jungle-book/illustrations/historic/gs19.webp",
+      "sha256": "4aa76da748a4d26c3b78ddccbc6ecca0b6114087b3a7adf0ee3d9fbed6f43b2f",
+      "bytes": 61470
+    },
+    {
+      "path": "the-jungle-book/illustrations/historic/gs22.webp",
+      "sha256": "fc8b65bb5800a6a1e2400e147467197ff9ad8e008b9de01c6f5f19e3d5e1bf8b",
+      "bytes": 105658
+    },
+    {
+      "path": "the-jungle-book/illustrations/historic/gs26.webp",
+      "sha256": "8650ade0945f1eeca6a334f5ff4a077e5792f2f6693612a4972727b9fa47aeb2",
+      "bytes": 57764
+    },
+    {
+      "path": "the-jungle-book/illustrations/historic/gs27.webp",
+      "sha256": "cc20aaf8610af1ce801bd1bc7af318f6465c39b1434de76c71ae49a24433a5f9",
+      "bytes": 67514
+    },
+    {
+      "path": "the-queen-bee/book.json",
+      "sha256": "5257b94c1e384e4e46f4416305c7f1bffd728eca57ab14ba95df1d8c892786c9",
+      "bytes": 17640
+    },
+    {
+      "path": "the-queen-bee/chapters/01.md",
+      "sha256": "38c1cc5dcf80544028799545a2fcb5048265b5146eb59e6ced49a8b32712a491",
+      "bytes": 726
+    },
+    {
+      "path": "the-queen-bee/chapters/02.md",
+      "sha256": "c71d1ec0b1c6a239ba81b16986c9a7f4d2d7da04cccc4b0c3912c78f36485e5d",
+      "bytes": 758
+    },
+    {
+      "path": "the-queen-bee/chapters/03.md",
+      "sha256": "e5c86d357d6ab12376919e29ab0ba9a457403bead8e39156703e4b1c6f4528d4",
+      "bytes": 691
+    },
+    {
+      "path": "the-queen-bee/chapters/04.md",
+      "sha256": "d5d739d3e270f0c80a4517ce35b27ac288ce00e535d7f114754c3906bcff0797",
+      "bytes": 596
+    },
+    {
+      "path": "the-queen-bee/chapters/05.md",
+      "sha256": "b862516f3e8e80ba392b58856b98989d70f784673f454927595c57c48357dafc",
+      "bytes": 613
+    },
+    {
+      "path": "the-queen-bee/chapters/06.md",
+      "sha256": "c3afa5136bf9e36823e111c5771d74c5b68d5c24a26c6e74d1b6fdf77a228b19",
+      "bytes": 653
+    },
+    {
+      "path": "the-queen-bee/chapters/07.md",
+      "sha256": "f5807b7c0149a47245bb77b3bac347bd02b55b38e282e3a3f0fbc8d56c9e97d2",
+      "bytes": 734
+    },
+    {
+      "path": "the-queen-bee/editions/full-classic/pages/page-01.md",
+      "sha256": "8330389a40210fc12e5373ae1e479dca76a9de7e69a8eacc031ddb4f8e11afa5",
+      "bytes": 1483
+    },
+    {
+      "path": "the-queen-bee/editions/full-classic/pages/page-02.md",
+      "sha256": "f41fa517aa795dbc942ea3720a01379dfcdebed674b392177f72f42ef623cab2",
+      "bytes": 1540
+    },
+    {
+      "path": "the-queen-bee/editions/full-classic/pages/page-03.md",
+      "sha256": "f0b96bade8f1f37444dcfff97c78e1d43578c67c641ea4b32204c2651b37ce1e",
+      "bytes": 1487
+    },
+    {
+      "path": "the-queen-bee/editions/full-classic/pages/page-04.md",
+      "sha256": "b0739bd766d86daf96f5696d2eaf429cf40116636e4a4c851c490fb787a9b11d",
+      "bytes": 182
+    },
+    {
+      "path": "the-queen-bee/illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+      "sha256": "adf93cb61a1f2b21ceffe5ce6e7e34a784e015c4ec53b22271cb8ab29d56b5be",
+      "bytes": 639682
+    },
+    {
+      "path": "the-queen-bee/illustrations/generated/the-queen-bee-02-the-silent-castle.webp",
+      "sha256": "47767977f98b92021d517092b64c0d73fa5a7b527572460210a2ee69dfb4eefe",
+      "bytes": 620282
+    },
+    {
+      "path": "the-queen-bee/illustrations/generated/the-queen-bee-03-pearls-in-moss.webp",
+      "sha256": "db0cb393c49f8b024b218aa243f76413451a96d09c6de1158b77ca3b30367b58",
+      "bytes": 619058
+    },
+    {
+      "path": "the-queen-bee/illustrations/generated/the-queen-bee-04-lake-key.webp",
+      "sha256": "2b604aebfcd432ae64c9363753cebd7cf2bd841dc3b75968652a2de379e5fbda",
+      "bytes": 635936
+    },
+    {
+      "path": "the-queen-bee/illustrations/generated/the-queen-bee-05-three-sleepers.webp",
+      "sha256": "e814921b036fd30c6ae930b6b24e8d1340958e1c51b22fc6430919aced03dda4",
+      "bytes": 604032
+    },
+    {
+      "path": "the-queen-bee/illustrations/generated/the-queen-bee-06-castle-awakens.webp",
+      "sha256": "8cb509572005534046b3ed986b49739aa164d19177d249e05369860b01225c45",
+      "bytes": 599724
+    },
+    {
+      "path": "the-queen-bee/illustrations/generated/the-queen-bee-07-small-acts-kindness.webp",
+      "sha256": "79a979cf0b2493641e2437a5343e24f1ba70c2a9ed99ed4296ea900b9bf345af",
+      "bytes": 643902
+    },
+    {
+      "path": "the-queen-bee/illustrations/historic/crane-ant-headpiece.webp",
+      "sha256": "03c5d844c6d4f6df5664946529c6cc8a8144676306793f5760bd882833ef8176",
+      "bytes": 54060
+    },
+    {
+      "path": "the-queen-bee/illustrations/historic/crane-pearl-initial.webp",
+      "sha256": "fc7e2bac84c15f2b352692c7ca6216ad16a3964f383727851d289a16762ab78a",
+      "bytes": 6286
+    },
+    {
+      "path": "the-queen-bee/illustrations/historic/crane-three-princesses-tailpiece.webp",
+      "sha256": "b5c1042b2ea13e830dcc2150e6d39fba054c190933225a3581edc2cbb51c6060",
+      "bytes": 54020
+    },
+    {
+      "path": "mother-holle/book.json",
+      "sha256": "cd3152520b41ed43e3f7cb21a852cdeaccd2fd03861866442634851c9cb33078",
+      "bytes": 24028
+    },
+    {
+      "path": "mother-holle/chapters/01.md",
+      "sha256": "91e4d1e62087c61268e3c810796e0d65df2459bdd50dd385f10eef07139362f7",
+      "bytes": 672
+    },
+    {
+      "path": "mother-holle/chapters/02.md",
+      "sha256": "413bb5c1b5b92c33f5eaa589319880d3a3d0a85cff2c18c243ccc98a710ed3e9",
+      "bytes": 645
+    },
+    {
+      "path": "mother-holle/chapters/03.md",
+      "sha256": "de2cbe93b7c773fb6cd32058116e57833d85a33f6da52fe901d3438e32974988",
+      "bytes": 640
+    },
+    {
+      "path": "mother-holle/chapters/04.md",
+      "sha256": "acb311e6af1b2dadff35668de95db0c3f9104d320e0760879b368486c2cb274e",
+      "bytes": 623
+    },
+    {
+      "path": "mother-holle/chapters/05.md",
+      "sha256": "612129ebb021bb2826e280dd1608a339336887d7a2ca0fed65d68f0139aa633e",
+      "bytes": 614
+    },
+    {
+      "path": "mother-holle/chapters/06.md",
+      "sha256": "cb88a23a5e13936b61f92207a7dfaf5f4a99e76a6ef54043f73ba56f0dfb00a5",
+      "bytes": 682
+    },
+    {
+      "path": "mother-holle/chapters/07.md",
+      "sha256": "11e2063d2275f9ab0b2eca8325edbbdb842994ea9c76bdb5cd32d40146e2d50a",
+      "bytes": 730
+    },
+    {
+      "path": "mother-holle/editions/full-classic/pages/page-01.md",
+      "sha256": "cf279f8cb234fa509e03bee5b7b18ff4e7b97c1552da4d89af54e163ff7c012f",
+      "bytes": 1297
+    },
+    {
+      "path": "mother-holle/editions/full-classic/pages/page-02.md",
+      "sha256": "a339b60c04ddc2119986cc04a46977640a496b99037df0d6d81252664105a43a",
+      "bytes": 1010
+    },
+    {
+      "path": "mother-holle/editions/full-classic/pages/page-03.md",
+      "sha256": "85cc1c3de1be3c0dce435862a5afccb62d0260c0e648d1fab54e5ae6c5516878",
+      "bytes": 1204
+    },
+    {
+      "path": "mother-holle/editions/full-classic/pages/page-04.md",
+      "sha256": "2d3df80d149809857e75748e1b29405d12831172e46a821f6b86f85752cad643",
+      "bytes": 1561
+    },
+    {
+      "path": "mother-holle/editions/full-classic/pages/page-05.md",
+      "sha256": "770d7267bcb7b1e4b02b68580b6a2d8214d432b5cb14b456779b4337858bfa91",
+      "bytes": 1453
+    },
+    {
+      "path": "mother-holle/illustrations/generated/mother-holle-01-lost-spindle.webp",
+      "sha256": "b7f59a4c6b72b99720568985b882294e299d25ff92e4bd02b9cb5c9762652dde",
+      "bytes": 617092
+    },
+    {
+      "path": "mother-holle/illustrations/generated/mother-holle-02-bread-and-apples.webp",
+      "sha256": "0b67dcff361b8d1afad903c2962404f5d6b72d56c56e810546fa8fbf42c100a9",
+      "bytes": 583020
+    },
+    {
+      "path": "mother-holle/illustrations/generated/mother-holle-03-mother-hulda-house.webp",
+      "sha256": "a1d9ce2836b2d6b56f84c35b414bda8118db648b5c0b35d7cc6a12ac28aad401",
+      "bytes": 560426
+    },
+    {
+      "path": "mother-holle/illustrations/generated/mother-holle-04-snow-feathers.webp",
+      "sha256": "a64f2f2f24532bb2f14be9f81873d22f3b0a66cb9f7a2d83e0efa6d5763b657f",
+      "bytes": 572702
+    },
+    {
+      "path": "mother-holle/illustrations/generated/mother-holle-05-shower-of-gold.webp",
+      "sha256": "51326f517e62b41ac796b1e5ada3d6c890d376682bd76af58b93795170c74504",
+      "bytes": 561188
+    },
+    {
+      "path": "mother-holle/illustrations/generated/mother-holle-06-miras-turn.webp",
+      "sha256": "aa2251b20ad02fd06a2f6b3bafd0c8207251afb90d389541dffb1090d69a457c",
+      "bytes": 614954
+    },
+    {
+      "path": "mother-holle/illustrations/generated/mother-holle-07-home-again.webp",
+      "sha256": "b1538d16f38f04f9b8ce6597a44f8fa1e33d3c4740b28265fca5bec947e1c4dc",
+      "bytes": 650626
+    },
+    {
+      "path": "mother-holle/illustrations/historic/crane-apple-initial.webp",
+      "sha256": "5f747f3f67ba407f0cb712de975191ed27018ed49d440b844591cb6f6e1af4d1",
+      "bytes": 6198
+    },
+    {
+      "path": "mother-holle/illustrations/historic/crane-mother-hulda-headpiece.webp",
+      "sha256": "67cd698c827c2d601311e8666c6ce2b07ec3660df3b5caf37b53fb285210b26a",
+      "bytes": 54602
+    },
+    {
+      "path": "mother-holle/illustrations/historic/crane-rooster-tailpiece.webp",
+      "sha256": "36622a6dc87b2e4e276a67c5d17323c646356360197478e66ab9fa1df94b75f7",
+      "bytes": 68666
+    },
+    {
+      "path": "mother-holle/illustrations/historic/crane-well-plate.webp",
+      "sha256": "25ecb4109a883f418807400949324ce21ab24095881705c1c8dbe2f7eb762155",
+      "bytes": 246064
+    }
+  ],
+  "catalogueSHA256": "4868bfec1bcf31e7b1aac0edfc28de62bd4ab586bcc8125685f3bd211c01586d",
+  "unitFiles": 221,
+  "unitTests": 1338,
+  "static": "passed",
+  "performanceBudget": "passed",
+  "build": "passed",
+  "staticSmoke": "13 assets passed",
+  "performanceReport": {
+    "schemaVersion": 3,
+    "budgets": {
+      "entryRawBytes": 532480,
+      "initialGraphGzipBytes": 573440,
+      "largestLazyChunkGzipBytes": 32768,
+      "javascriptChunkCount": 112
+    },
+    "legacyMetrics": {
+      "totalJavaScriptGzipBytes": 665600,
+      "totalJavaScriptRawBytes": 2457600
+    },
+    "entry": {
+      "key": "index.html",
+      "file": "assets/index-D-E-VQDC.js",
+      "rawBytes": 491435,
+      "gzipBytes": 146570
+    },
+    "initialGraph": {
+      "rawBytes": 2038669,
+      "gzipBytes": 552244,
+      "chunkCount": 11
+    },
+    "largestLazyChunk": {
+      "key": "src/game/scenes/StarlightArcadeScene.ts",
+      "file": "assets/StarlightArcadeScene-CecAlNFL.js",
+      "rawBytes": 90662,
+      "gzipBytes": 32141
+    },
+    "totalJavaScript": {
+      "rawBytes": 3513374,
+      "gzipBytes": 1055322
+    },
+    "javascriptChunkCount": 112,
+    "duplicateJavaScriptGroups": [],
+    "diagnosticsInInitialGraph": false,
+    "diagnosticsChunk": {
+      "key": "src/game/testing/BrowserDiagnostics.ts",
+      "file": "assets/BrowserDiagnostics-CR4wFQV9.js",
+      "rawBytes": 10706,
+      "gzipBytes": 3849
+    },
+    "initialChunks": [
+      {
+        "key": "_phaser-D2hTVrrr.js",
+        "file": "assets/phaser-D2hTVrrr.js",
+        "rawBytes": 1264165,
+        "gzipBytes": 322417
+      },
+      {
+        "key": "index.html",
+        "file": "assets/index-D-E-VQDC.js",
+        "rawBytes": 491435,
+        "gzipBytes": 146570
+      },
+      {
+        "key": "_startup-runtime-forwarders-3pFImhE8.js",
+        "file": "assets/startup-runtime-forwarders-3pFImhE8.js",
+        "rawBytes": 126044,
+        "gzipBytes": 35222
+      },
+      {
+        "key": "_game-core-shared-BC0dNwV9.js",
+        "file": "assets/game-core-shared-BC0dNwV9.js",
+        "rawBytes": 62339,
+        "gzipBytes": 20130
+      },
+      {
+        "key": "_browserSaveService-KNTfg6Yk.js",
+        "file": "assets/browserSaveService-KNTfg6Yk.js",
+        "rawBytes": 36760,
+        "gzipBytes": 10400
+      },
+      {
+        "key": "_valley-progression-BhduHaQx.js",
+        "file": "assets/valley-progression-BhduHaQx.js",
+        "rawBytes": 21498,
+        "gzipBytes": 6746
+      },
+      {
+        "key": "_SceneManifest-Bgy86jBR.js",
+        "file": "assets/SceneManifest-Bgy86jBR.js",
+        "rawBytes": 16121,
+        "gzipBytes": 3678
+      },
+      {
+        "key": "_shared-ui-presentation-DqNInXJX.js",
+        "file": "assets/shared-ui-presentation-DqNInXJX.js",
+        "rawBytes": 7698,
+        "gzipBytes": 2770
+      },
+      {
+        "key": "_MiniGameSession-C77ny4dd.js",
+        "file": "assets/MiniGameSession-C77ny4dd.js",
+        "rawBytes": 8733,
+        "gzipBytes": 2571
+      },
+      {
+        "key": "_DialogueConditions-Cs5ctPFu.js",
+        "file": "assets/DialogueConditions-Cs5ctPFu.js",
+        "rawBytes": 3160,
+        "gzipBytes": 1312
+      },
+      {
+        "key": "_rolldown-runtime-hePW80VL.js",
+        "file": "assets/rolldown-runtime-hePW80VL.js",
+        "rawBytes": 716,
+        "gzipBytes": 428
+      }
+    ],
+    "largestLazyChunks": [
+      {
+        "key": "src/game/scenes/StarlightArcadeScene.ts",
+        "file": "assets/StarlightArcadeScene-CecAlNFL.js",
+        "rawBytes": 90662,
+        "gzipBytes": 32141
+      },
+      {
+        "key": "src/game/activities/ChessPlazaActivityScene.ts",
+        "file": "assets/ChessPlazaActivityScene-rrjiAU-J.js",
+        "rawBytes": 110235,
+        "gzipBytes": 29518
+      },
+      {
+        "key": "src/game/scenes/DeferredStartupScenes.ts",
+        "file": "assets/DeferredStartupScenes-CnbsJMEE.js",
+        "rawBytes": 90497,
+        "gzipBytes": 28729
+      },
+      {
+        "key": "src/game/scenes/R6VillageInteriorScene.ts",
+        "file": "assets/R6VillageInteriorScene--yXppfqf.js",
+        "rawBytes": 86587,
+        "gzipBytes": 26319
+      },
+      {
+        "key": "_arcade-art-and-rules-BZcs-lW4.js",
+        "file": "assets/arcade-art-and-rules-BZcs-lW4.js",
+        "rawBytes": 58153,
+        "gzipBytes": 23627
+      },
+      {
+        "key": "src/game/minigames/crystalarium/CrystalariumActivityScene.ts",
+        "file": "assets/CrystalariumActivityScene-BrUypQDV.js",
+        "rawBytes": 79359,
+        "gzipBytes": 22476
+      },
+      {
+        "key": "src/game/scenes/GrandFinalRaceScene.ts",
+        "file": "assets/GrandFinalRaceScene-CRpEaWvq.js",
+        "rawBytes": 59980,
+        "gzipBytes": 22449
+      },
+      {
+        "key": "src/game/scenes/GrandFinalRailScenes.ts",
+        "file": "assets/GrandFinalRailScenes-6RZHyk_9.js",
+        "rawBytes": 38279,
+        "gzipBytes": 14062
+      },
+      {
+        "key": "src/game/storyLibrary/StoryReaderOverlay.ts",
+        "file": "assets/StoryReaderOverlay-CL19IWyD.js",
+        "rawBytes": 52221,
+        "gzipBytes": 13569
+      },
+      {
+        "key": "_moonbeam-golf-Uh9eHMSH.js",
+        "file": "assets/moonbeam-golf-Uh9eHMSH.js",
+        "rawBytes": 32844,
+        "gzipBytes": 13455
+      },
+      {
+        "key": "src/game/activities/MapleBakingActivityScene.ts",
+        "file": "assets/MapleBakingActivityScene-BqTAh89S.js",
+        "rawBytes": 39403,
+        "gzipBytes": 12375
+      },
+      {
+        "key": "src/game/scenes/StarlightBeachScene.ts",
+        "file": "assets/StarlightBeachScene-BGWPksNm.js",
+        "rawBytes": 32620,
+        "gzipBytes": 11614
+      },
+      {
+        "key": "src/game/activities/RainbowDiscActivityScene.ts",
+        "file": "assets/RainbowDiscActivityScene-BOrqHUrk.js",
+        "rawBytes": 46371,
+        "gzipBytes": 11090
+      },
+      {
+        "key": "src/game/scenes/InventoryScene.ts",
+        "file": "assets/InventoryScene-D_zyeTWA.js",
+        "rawBytes": 30838,
+        "gzipBytes": 10778
+      },
+      {
+        "key": "_R6SupportingResidentContent-DjCPqQum.js",
+        "file": "assets/R6SupportingResidentContent-DjCPqQum.js",
+        "rawBytes": 32649,
+        "gzipBytes": 9286
+      }
+    ],
+    "generatedAt": "2026-12-31T08:20:30.800Z",
+    "failures": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "the-fish-and-the-ring",
+  "title": "The Fish and the Ring",
+  "author": "Joseph Jacobs",
+  "modernByline": "Traditional tale, retold by Quill",
+  "description": "A magical prediction, a kind-hearted young woman and a little gold ring teach a proud baron an important lesson.",
+  "catalogueBlurb": "A mysterious gold ring teaches a proud baron about kindness and fate.",
+  "editorialNote": "Preserve original named North Country, York Minster, River Ouse, Scarborough, Baron Albert, Book of Fate, four-year-old boy grown up, impoverished family, fishing foster family, letter changed by travellers/robbers, grown adult union, symbolic ring demand, independent work at another castle, huge fish and ring recognition, final reconciliation. Modern explicitly agreed foster arrangement and non-dangerous child upbringing, adult protagonist and freely chosen adult marriage, unfair dismissive letter instead of fatal order, safe terrace and no violence, independent adult choice to leave and message husband, non-graphic whole-fish and ring reveal, apology instead of automatic aristocratic authority. Classic separately complete, contains infant abandonment, threatened violence and coercive marriage, with age/content note; historic Batten illustration exclusively Classic. Scene01 only conservative Classic modern reuse, subject to actual image review.",
+  "continuityBible": "Original richly detailed Everhorn Story House watercolor and gouache, old northern England fairy-tale world, gentle ink line details, natural anatomy, expressive faces, historical but not documentary. Baron Albert mature adult light-medium skin, strong nose, dark wavy hair streaked with grey, neat short dark beard, burgundy wool cloak with subtle gold trim over charcoal tunic, leather boots; distinctive single gold signet ring with oval green stone on right hand throughout until scene06 when he tosses it, no other rings similar. His son age four scene01 light-medium skin, dark brown wavy hair, indigo tunic with gold edging, gentle wide brown eyes; grown adult from scene05, same features, short curly dark brown hair, indigo long coat with understated gold trim cream linen shirt, brown leather boots, kind expression. Girl unnamed as Jacobs, infant scene02 safely swaddled cream blanket teal ribbon in adult arms; adult from scene03 explicitly grown up, warm brown skin, chestnut curly hair braided over one shoulder with plain teal ribbon, sea-green/teal linen dress, ivory cream apron, brown boots, small brown satchel. Birth father adult medium brown skin dark cropped hair, plain moss-green wool tunic, respectful humble cottage, no caricature of poverty. Fisher foster father adult pale skin, greying ginger beard, dark blue fisherman coat and cap, simple woven basket; foster mother light-medium skin dark silver-streaked hair under cream headscarf, muted ochre dress and pale apron. Inn robbers adult leader stocky tan complexion dark beard and worn olive coat, two companions adult grey cap/brown coat and blue cap/tan coat, no threats or weapons, all indoors at separate table/reflective. Uncle noble Scarborough knight older mature olive skin grey curl hair and beard, deep navy coat and ochre sash, no armour or weapon. Castle kitchen head cook older adult dark brown skin silver hair under pale cap, plum apron over grey dress. Baron study stone chamber with tall leaded window, thick dark red Book of Fate gilded edge (no readable text); York Minster skyline (medieval fantasy), river Ouse and cosy timber fisherman's hut; Scarborough stone coastal castle, secure wide terrace high parapet with safe distance to edge. Independent noble's castle kitchen warm golden light, tidy worktop, bread and whole fish, no visual gore/cutting. Ring identical round rich gold signet, oval green stone, only one. Reveal scene08 cover central adult girl and bright magical ring safely laid beside whole fish dish, no dissection or open flesh; clear face and ring in portrait crop. Historic source separate, only compatible environment/Baron book scene01 in Classic if exact. No text, logos or franchise design; 1536x1024 landscape.",
+  "historical": {
+    "filename": "batten-letter-at-inn.webp",
+    "classicBlock": 12,
+    "sourcePrintedPage": 192,
+    "physicalLeaf": 225,
+    "caption": "Original illustration by John D. Batten, 1890.",
+    "alt": "Batten’s original ink drawing of the young woman beside an inn table while the robbers replace the Baron’s letter.",
+    "modernReuse": false,
+    "reason": "Independent original historic depiction of adolescent girl and threatening company differs from modern adult and safer meeting; Historic Classic only."
+  },
+  "recoveryNote": "The previous preflight local Modern draft was lost in the executor reset; this is a newly reconstituted original 9-scene manuscript based on the verified same source and prior accepted editorial/visual constraints, not a byte-identical recovery.",
+  "modernChapters": [
+    {
+      "id": "the-book-of-fate",
+      "title": "The Book of Fate",
+      "path": "chapters/01.md"
+    },
+    {
+      "id": "a-home-by-the-river",
+      "title": "A Home by the River",
+      "path": "chapters/02.md"
+    },
+    {
+      "id": "the-fishermans-daughter",
+      "title": "The Fisherman’s Daughter",
+      "path": "chapters/03.md"
+    },
+    {
+      "id": "a-different-letter",
+      "title": "A Different Letter",
+      "path": "chapters/04.md"
+    },
+    {
+      "id": "at-scarborough",
+      "title": "At Scarborough",
+      "path": "chapters/05.md"
+    },
+    {
+      "id": "the-ring-and-the-sea",
+      "title": "The Ring and the Sea",
+      "path": "chapters/06.md"
+    },
+    {
+      "id": "a-new-place-to-work",
+      "title": "A New Place to Work",
+      "path": "chapters/07.md"
+    },
+    {
+      "id": "the-ring-in-the-fish",
+      "title": "The Ring in the Fish",
+      "path": "chapters/08.md"
+    },
+    {
+      "id": "the-baron-learns",
+      "title": "The Baron Learns",
+      "path": "chapters/09.md"
+    }
+  ],
+  "publication": "draft",
+  "status": "complete hidden; all nine generated outputs and original Batten plate verified in Git; integrated visual and reader gate pending"
+}
