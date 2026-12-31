@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B07",
-  "status": "ten_source_editorial_checkpoints_waiting_predecessor_closeout",
+  "status": "source_editorial_packaged_waiting_image_generation_reset",
   "reviewBatchSize": 10,
   "baseline": {
     "productLastReleased": "7884c130f1574b82944a6c210ee5ea7c7edff433",
@@ -31,7 +31,7 @@
       "kind": "short-form/poetry",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-potter",
-      "sourceCheckpoint": "463e24e0cdd8a83f164b19af1864d7a42c68a18c",
+      "sourceCheckpoint": "14a537565fcb3eaca18c145c06bce939e728c865",
       "plannedOriginals": 7,
       "historicEligible": 0,
       "actualHistoricAssetCount": 0
@@ -53,7 +53,7 @@
       "kind": "short-form/poetry",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-potter",
-      "sourceCheckpoint": "463e24e0cdd8a83f164b19af1864d7a42c68a18c",
+      "sourceCheckpoint": "14a537565fcb3eaca18c145c06bce939e728c865",
       "plannedOriginals": 8,
       "historicEligible": 0,
       "actualHistoricAssetCount": 0
@@ -75,7 +75,7 @@
       "kind": "short-form/poetry",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-grimm",
-      "sourceCheckpoint": "2d666bda853f30baf5975ac3ce3161e614f631cc",
+      "sourceCheckpoint": "44e882e3f59d4aac2d717af075b725a89e94dfc7",
       "plannedOriginals": 9,
       "historicEligible": 4,
       "actualHistoricAssetCount": 4
@@ -97,7 +97,7 @@
       "kind": "short-form/poetry",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-grimm",
-      "sourceCheckpoint": "2d666bda853f30baf5975ac3ce3161e614f631cc",
+      "sourceCheckpoint": "44e882e3f59d4aac2d717af075b725a89e94dfc7",
       "plannedOriginals": 10,
       "historicEligible": 3,
       "actualHistoricAssetCount": 3
@@ -119,10 +119,10 @@
       "kind": "short-form/poetry",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-pyle-jacobs",
-      "sourceCheckpoint": "75f0dd13a5cf3549246f09f1c4a44f3231634c05",
+      "sourceCheckpoint": "635e18db37655de518e83bd53cdfe72f1ae35d3b",
       "plannedOriginals": 6,
       "historicEligible": 2,
-      "actualHistoricAssetCount": 0
+      "actualHistoricAssetCount": 2
     },
     {
       "order": 6,
@@ -141,10 +141,10 @@
       "kind": "short-form/poetry",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-andersen",
-      "sourceCheckpoint": "bd62ac2abe78ebead2de7c203ba015127fe7d69d",
+      "sourceCheckpoint": "5987cdafbc6ec565b06bcdf96994a0403efa5b8d",
       "plannedOriginals": 10,
       "historicEligible": 3,
-      "actualHistoricAssetCount": 0
+      "actualHistoricAssetCount": 3
     },
     {
       "order": 7,
@@ -163,10 +163,10 @@
       "kind": "short-form/poetry",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-andersen",
-      "sourceCheckpoint": "bd62ac2abe78ebead2de7c203ba015127fe7d69d",
+      "sourceCheckpoint": "5987cdafbc6ec565b06bcdf96994a0403efa5b8d",
       "plannedOriginals": 14,
       "historicEligible": 5,
-      "actualHistoricAssetCount": 0
+      "actualHistoricAssetCount": 5
     },
     {
       "order": 8,
@@ -184,10 +184,10 @@
       "kind": "short-form/poetry",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-pyle-jacobs",
-      "sourceCheckpoint": "75f0dd13a5cf3549246f09f1c4a44f3231634c05",
+      "sourceCheckpoint": "635e18db37655de518e83bd53cdfe72f1ae35d3b",
       "plannedOriginals": 10,
       "historicEligible": 1,
-      "actualHistoricAssetCount": 0
+      "actualHistoricAssetCount": 1
     },
     {
       "order": 9,
@@ -206,7 +206,7 @@
       "kind": "short-form/poetry",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-princess-glass-hill",
-      "sourceCheckpoint": "37a7ab8c895efef5795702066748711e7d6ebf85",
+      "sourceCheckpoint": "99857248b7c75c7af2e278ae120f076f18e9cec1",
       "plannedOriginals": 11,
       "historicEligible": 2,
       "actualHistoricAssetCount": 0
@@ -227,7 +227,7 @@
       "kind": "long-form/collection",
       "stage": "verified_source_editorial_draft",
       "branch": "agent/story-house-b07-a-little-princess",
-      "sourceCheckpoint": "d306db05b4eb5aa7e148ba7275477ed4e3ab4bd5",
+      "sourceCheckpoint": "2d31176a0557a75ebcb9b88b49b103b4478807ae",
       "plannedOriginals": 27,
       "historicEligible": 0,
       "actualHistoricAssetCount": 0
@@ -238,14 +238,18 @@
     "plannedOriginalIllustrations": 112,
     "actualGeneratedIllustrations": 0,
     "historicEligible": 20,
-    "actualHistoricAlreadyCheckpointed": 7
+    "actualHistoricAlreadyCheckpointed": 18
   },
   "holds": [
     "Ginger and Pickles: named public-domain text witness only, no historical art clearance.",
     "Johnny Town-Mouse: previous physical scan lost; new ordinary LoC PDF access HTTP 403, historical assets held and no access workaround.",
     "A Little Princess: all twelve Betts illustrations withheld on conservative UK rights assessment; no historic illustration claimed.",
-    "Other compatible historic sources qualified as recorded; actual asset and placement proof required before release."
+    "Other compatible historic sources qualified as recorded; actual asset and placement proof required before release.",
+    "18 exact historical WebPs independently viewed; Little Ida royal dance anchored to corrected pages. Two qualified Norse images remain to be materialized.",
+    "Original scene counts are plans; reuse existing approved illustration for cover, avoid separate cover generation by default."
   ],
-  "rootReview": "All ten actual Modern manuscripts independently read; no plot or safety blocker identified. Source/Classic and historical checks at title level; final actual source and WebP comparison, visual continuity and anchors mandatory.",
-  "next": "After predecessor closeout passes normal gates, proceed with title production and retain publication disabled until full batch independently qualified."
+  "rootReview": "All ten actual Modern manuscripts independently read. All 18 checkpointed historic WebPs independently visually reviewed, with Little Ida's royal dance placement corrected. Final exact integrated reader and every original-art placement still require review.",
+  "next": "B06 closeout qualified. Wait until actual image quota reset and privacy-safe WIF engineering qualification; then complete remaining art and full candidate gates. No spend, no publication until exact ten verified.",
+  "imageGenPausedUntil": "2027-01-06T09:47:21Z",
+  "activationAllowed": false
 }
