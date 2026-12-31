@@ -8,5 +8,5 @@
   "prNumber": null,
   "baseMainSha": null,
   "updatedOn": "2026-12-31",
-  "note": "SH2-B05 fully released and verified: 67 books / 125 editions / 2437 pages, 30 of approved 100 additions. Exact product 71d6fd4d, both sites, immutable production smoke and full main CI 52899233606 green. B06 next under standing approval; World unaffected."
+  "note": "SH2-B06 released: 77 books / 145 editions / 2733 pages, 40 of approved 100 additions. Product 7884c130, both catalogues, exact immutable and final main CI 52943432976 green; hosted interactive coverage partial. Reader follow-up #472 9a86a999, exact primary immutable and final CI 53015968942 green, legacy recheck unavailable. B07 next under standing approval; World unaffected."
 }

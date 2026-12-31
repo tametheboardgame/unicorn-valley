@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B06",
+  "release": {
+    "pullRequest": 471,
+    "candidateCommit": "af4386d1e02509f461914f1ef8d955ff1b9d4c06",
+    "productCommit": "7884c130f1574b82944a6c210ee5ea7c7edff433",
+    "tree": "22cfb5d7e189d496c049c7ceee6e60473d05060f",
+    "candidateCI": 52931597541,
+    "immutableSmoke": 52931597582,
+    "productionSmoke": 52943433136,
+    "mainCI": 52943432976,
+    "verifiedAt": "2026-12-31T19:00:00Z",
+    "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
+    "titles": 77,
+    "editions": 145,
+    "pages": 2733,
+    "modernIllustrations": 109,
+    "historicIllustrations": 55,
+    "readerPageVisits": 1092,
+    "decodedPlacements": 554,
+    "hostedReaderQualification": "Both original production deploy checks and exact 77-title catalogues verified. Actual primary production reader sample partial; legacy interactive UI unavailable under access restrictions. David reviewed live new books and explicitly accepted release of reader follow-up. No assertion of full hosted reader coverage.",
+    "readerFollowup": {
+      "pullRequest": 472,
+      "productCommit": "9a86a99975d06bc3d0d145eea5bf0182accef201",
+      "candidateCommit": "07d6d148beed5fa85d289367ec0a3a5118ab6696",
+      "candidateCI": 53009657095,
+      "immutableSmoke": 53009657055,
+      "productionSmoke": 53015968847,
+      "mainCI": 53015968942,
+      "primaryCloudflareCheckId": 164158337008,
+      "primaryImmutable": "https://d5f72f36.everhorn.pages.dev/",
+      "legacyExactRecheck": "unavailable; runtime-equivalent original preview on both hosts passed; no claim of latest legacy deployment verification",
+      "humanAcceptance": "Native preview much better; explicitly approved merge and deploy 31 December 17:34 GMT."
+    }
+  },
+  "localReader": {
+    "newPageVisits": 1092,
+    "newDecodedImagePlacements": 554,
+    "olderTomKittenPageVisits": 52,
+    "olderTomKittenDecodedPlacements": 136,
+    "priorCatalogueEntriesUnchanged": 67,
+    "actualManuscripts": 296,
+    "artworkPairsReviewed": 109,
+    "qualifiedHistoricAssets": 55,
+    "adventureSaveUnchanged": true,
+    "errors": 0,
+    "evidence": "READER-QUALIFICATION.json; CONTINUITY-REVIEW.md; LOCAL-BUILD-VERIFICATION.json; MATERIALISATION-PROVENANCE.json"
+  },
+  "preview": {
+    "primary": {
+      "immutable": "https://dc1e6a05.everhorn.pages.dev/",
+      "cloudflareCheckId": 163876567704,
+      "actualPageVisits": 38,
+      "actualDecodedPlacements": 22,
+      "adventureSaveUnchanged": true,
+      "errors": 0
+    },
+    "legacy": {
+      "cloudflareCheckId": 163876029471,
+      "actualInteractiveReader": "not verified; access restricted; alternate evidence approved 31 December 09:54 GMT"
+    },
+    "catalogueSha256": "4868bfec1bcf31e7b1aac0edfc28de62bd4ab586bcc8125685f3bd211c01586d",
+    "bothCatalogueIdentical": true
+  },
+  "production": {
+    "catalogueSha256": "4868bfec1bcf31e7b1aac0edfc28de62bd4ab586bcc8125685f3bd211c01586d",
+    "bothCatalogueIdentical": true,
+    "bothDeploymentChecks": "success at B06 product SHA",
+    "immutableSmokeJob": 163915045184,
+    "mainCIReconciliationJob": 164090328400,
+    "mainCIMergeGate": 164090328316,
+    "mainCIAttempt": 2,
+    "readerQualification": "Primary Title light/dark partial (Fish and Ring); Modern 9 page visits/9 image placements and Classic Historic 5/1; verified strict save, theme, bookmark and reload, no browser errors before access restriction. Legacy interactive production not tested after restriction. No retry or bypass. David described new texts as excellent, reported dark scroll; follow-up #472 validated and released."
+  },
+  "readerFollowupQualification": {
+    "productionSmokeJob": 164157116188,
+    "mainCIReconciliationJob": 164173507707,
+    "mainCIMergeGate": 164173507824,
+    "testsPassed": 2,
+    "latestLegacy": "not independently rechecked",
+    "changedPaths": 6,
+    "allExactBlobsIdentical": true
+  },
+  "next": "SH2-B07, ten titles under existing 100-title approval; independent World stream unchanged."
+}
