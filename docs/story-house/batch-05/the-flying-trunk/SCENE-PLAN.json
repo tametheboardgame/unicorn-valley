@@ -1,6 +1,6 @@
 {
   "titleId": "the-flying-trunk",
-  "status": "hidden title draft during imagegen quota pause; no originals selected or publication",
+  "status": "all_actual_selected_images_Drive_exact_WIF_pending",
   "coverSceneId": "03-flight",
   "continuityPrinciples": "Original Everhorn softly textured painterly gouache/watercolor, age-appropriate scene content, exact anchor identities, no lettering or later screen adaptation. Inspect every actual image and correct visual issues before staging. Keep actual generated PNGs on approved Drive/WIF route.",
   "scenes": [
@@ -19,7 +19,8 @@
       "continuityPrompt": "Anchor adult young man, wavy chestnut hair, brown eyes, slender warm face, faded forest-green travelling robe, cream shirt and brown slippers. Four copper pennies on small wooden table, once-lavish room now empty with closed curtains and a few old books. Reflective not caricatured. No other money visible.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-01-four-pennies-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-01-four-pennies.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Exactly four distinct pennies on table, consistent green-robed adult and humble remaining possessions."
     },
     {
       "id": "02-old-trunk",
@@ -36,7 +37,8 @@
       "continuityPrompt": "Same young man and robe, older kind friend bringing weathered dark oak rectangular trunk with rounded hinged lid, brass corner plates and simple lock, no text, same modest European doorway. Keep exact trunk silhouette for all later scenes, both figures visible, warm afternoon.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-02-old-trunk-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-02-old-trunk.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Kind older friend delivers same rounded oak brass-corner trunk, adult character exact."
     },
     {
       "id": "03-flight",
@@ -53,7 +55,8 @@
       "continuityPrompt": "Modern cover anchor, centre-safe portrait or landscape with man seated in same dark oak chest with brass corners and rounded open lid; wind lifts robe, blue-gold clouds, rooftops far below. Wonder and delight, clearly fairy-tale magical flight, not a realistic stunt. Keep chest centred and all limbs plausible, no duplicate lid or figures.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-03-flight-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-03-flight.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Centre-safe cover adult green robe in same single-lid trunk, fantastical flight above town."
     },
     {
       "id": "04-turkish-town",
@@ -70,7 +73,8 @@
       "continuityPrompt": "Same adult young man forest-green robe and brown slippers in historically inspired, respectfully imagined Turkish city: natural human variation, İznik-inspired muted turquoise tiles, warm stucco and wooden lattice, domed roofs and shaded gardens. Adult woman carrying her child wearing modest woven blue dress and light patterned scarf, no exaggerated costumes or features. Natural interactions, distant palace. No false historical claim.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-04-turkish-town-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-04-turkish-town.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Respectful dignified conversation with mother and child in Turkish-inspired courtyard-town; no caricature."
     },
     {
       "id": "05-palace-window",
@@ -87,7 +91,8 @@
       "continuityPrompt": "Adult young princess with dark brown eyes and black braid, modest elegant sage gown, cream embroidered shawl, delicate jewellery. Same young man respectfully seated on separate cushions at conversational distance; open window, tiled Ottoman-inspired courtyard and trunk visible safely at side. Both awake, smiling politely, no kissing, secrecy glamour, or coercion. Same trunk and man; preserve princess look for later scenes.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-05-palace-window-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-05-palace-window.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Both adults awake and seated separately, exact princess black braid sage gown cream shawl, trunk safely closed behind."
     },
     {
       "id": "06-forest-story",
@@ -104,7 +109,8 @@
       "continuityPrompt": "Same adult man, now finer midnight teal robe with cream woven edge acquired after first visit, brass-corner dark oak trunk beside him under leaves, open notebook with no legible writing, autumn green-gold woodland, thinking and working. Same hairstyle and eyes, no extra props or arms.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-06-forest-story-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-06-forest-story.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Same adult now midnight teal and cream trim, book in forest clearing, trunk identical."
     },
     {
       "id": "07-royal-tea",
@@ -121,7 +127,8 @@
       "continuityPrompt": "Same princess sage gown and cream shawl, adult man midnight teal robe, older mother in deep plum dignified modest dress, father silver beard and dark indigo coat, realistic ages and faces. Turkish-inspired palace reception with blue patterned tiles, cushions, low table with cups and pastries, welcoming light. All grown adults, family attentive, respectful no caricature, no anthropomorphising religion.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-07-royal-tea-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-07-royal-tea.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Exactly four adults including same princess and traveller now teal, mother plum father indigo, respectful Turkish-inspired tea."
     },
     {
       "id": "08-proud-matches",
@@ -138,7 +145,8 @@
       "continuityPrompt": "Inset story distinct palette, quaint Danish kitchen shelves; tiny anthropomorphised red-tipped match bundle with expressive harmless faces beside a round iron pot and closed simple brass tinderbox, green fir tree reflected in imagined thought vignette, playfully proud posture. No lighting, no ignition, no fire instructions. Object faces subtle and friendly, no human scale.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-08-proud-matches-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-08-proud-matches.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Comical unlit match bundle, plain closed brass tinderbox and iron pot, no ignition."
     },
     {
       "id": "09-kitchen-argument",
@@ -155,7 +163,8 @@
       "continuityPrompt": "Same illustrated kitchen and match bundle, round iron pot topped with small parsley sprig crown, broom, water pail, plates, rounded tongs in playful dancing pose, blue ceramic tea-urn and quill. Natural object count, avoid strange humanoid appendages; no text, no flames, no dangerous handling. Comedic painterly warm palette.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-09-kitchen-argument-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-09-kitchen-argument.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Same kitchen objects, pot parsley crown, celebration with broom, pail, plates, rounded tongs, teaurn/quill; no flame."
     },
     {
       "id": "10-fireworks-sky",
@@ -172,7 +181,8 @@
       "continuityPrompt": "Same dark oak chest safely floating among abstract distant gold and pastel fireworks, man in midnight teal robe; city domes and turquoise tiles below, wide atmospheric fantasy view. No attached fireworks apparatus, no depiction of launching or operational mechanisms, not a real-world encouragement of dangerous trick. Focus on spectacle at distance and subtle uneasy expression.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-10-fireworks-sky-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-10-fireworks-sky.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Teal-robed traveller in same flying trunk, distant abstract fireworks with no apparatus or operational details, dignified town."
     },
     {
       "id": "11-burned-trunk",
@@ -189,7 +199,8 @@
       "continuityPrompt": "Same exact forest clearing as 06, morning light, adult man in midnight teal robe kneeling sadly at safe distance from fully cold ash and a few charred recognizable brass-corner trunk fragments. No active flames, no smoke suffocation, no physical injury. Calm and sorrowful moral consequence.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-11-burned-trunk-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-11-burned-trunk.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Same woodland clearing and robe, fully cold ash and recognisable fragmented brass trunk corners, no fire/smoke."
     },
     {
       "id": "12-waiting-princess",
@@ -206,7 +217,8 @@
       "continuityPrompt": "Same adult princess sage gown cream embroidered shawl and dark braid, dignified thoughtful expression, modest silhouette at stone balustrade in historically inspired Turkish palace roof garden, sunset and empty sky, turquoise tiled domes and distant wooded horizon. No male figure, no enforced distress, bittersweet contemplative lighting.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-12-waiting-princess-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-12-waiting-princess.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Princess same clothing and braid sits thoughtfully alone on protected palace roof garden, empty sky and no trunk."
     }
   ]
 }

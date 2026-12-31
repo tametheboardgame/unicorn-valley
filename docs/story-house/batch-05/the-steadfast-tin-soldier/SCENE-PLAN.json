@@ -1,6 +1,6 @@
 {
   "titleId": "the-steadfast-tin-soldier",
-  "status": "hidden title draft during imagegen quota pause; no originals selected or publication",
+  "status": "all_actual_selected_images_Drive_exact_WIF_pending",
   "coverSceneId": "02-paper-dancer",
   "continuityPrinciples": "Original Everhorn softly textured painterly gouache/watercolor, age-appropriate scene content, exact anchor identities, no lettering or later screen adaptation. Inspect every actual image and correct visual issues before staging. Keep actual generated PNGs on approved Drive/WIF route.",
   "scenes": [
@@ -19,7 +19,8 @@
       "continuityPrompt": "Show a miniature cast tin toy soldier with exactly one right leg (left leg absent from the smooth toy casting, not a wound), flat integral tin stand, red jacket, navy trousers and tall dark blue toy shako with gold stripe. Face painted with tiny brown eyes and russet hair, calm smile. Two or three identical two-legged toy brothers nearby, open birthday box behind with other figures partly obscured (avoid count mismatch). Human child hands oversized in background, warmly lit tabletop, storybook painterly gouache, no weapons focus.",
       "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-01-tin-brothers-v01.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-01-tin-brothers.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "One-leg figure with three two-legged toy brothers, birthday box; exact red/navy and russet identity."
     },
     {
       "id": "02-paper-dancer",
@@ -36,7 +37,8 @@
       "continuityPrompt": "Modern cover continuity anchor: toy soldier same red/navy and exactly one right leg, smooth rectangular tin base, no wound or prosthetic, small passive toy shoulder prop only if appropriate, two visibly toy-scale figures. Paper dancer has both legs, left foot folded back behind skirt in ballet pose, cream gauze layered dress, thin sky-blue shoulder ribbon, one distinct round silver spangle at chest, painted paper face, chestnut hair bun. Cardboard ivory castle gate, mirror lake and exactly two wax swans. Centre-safe close composition keeps both faces, soldier's single leg and spangle in crop. Rich warm pastel light, no actual human depiction or romance pose.",
       "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-02-paper-dancer-v01.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-02-paper-dancer.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Cover: exact one-leg soldier, two-legged paper dancer, blue ribbons and single round silver spangle, two wax swans."
     },
     {
       "id": "03-midnight",
@@ -53,7 +55,8 @@
       "continuityPrompt": "Same miniatures and castle tabletop from 02, dim amber lamplight/moonlight. One nutcracker tumbles playfully, pencil near small slate, tiny canary in cage at distant upper area; dancer in fixed pose, one-leg tin soldier standing steady near a shut decorated toy box. Toy scale, no duplicate soldier or ballerina.",
       "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-03-midnight-v01.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-03-midnight.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Same fixed toys and castle, moonlight, dancing nutcracker, slate pencil, closed decorated box and tiny canary."
     },
     {
       "id": "04-jack-in-box",
@@ -70,7 +73,8 @@
       "continuityPrompt": "One little carved wooden jack-in-the-box goblin with spring, moss-green costume and comically cross face, not frightening human caricature. One-legged toy soldier from 02 remains calm, paper dancer in distance at castle gate, same moonlit table. No violence, no looming creepy horror.",
       "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-04-jack-in-box-v01.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-04-jack-in-box.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Comically cross moss-green jack-in-box, same single-leg soldier and distant dancer."
     },
     {
       "id": "05-window",
@@ -85,9 +89,10 @@
       },
       "alt": "The tiny soldier is lost between paving stones below a high open window.",
       "continuityPrompt": "Same tin figure, red/navy slightly scuffed, exactly one leg, lying/standing upside-down between cobbled paving stones, toy scale clear, safe perspective no human falling. Open distant upper window PC-friendly. Boy and helper blurred searching nearby, soft rainclouds, no depiction of real bayonet mechanics.",
-      "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-05-window-v01.png",
+      "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-05-window-v02.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-05-window.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Rejected v01 copied toy castle/swans outdoors; v02 shows wet brick town street, upright window, toy one leg upside down safely among stones."
     },
     {
       "id": "06-gutter-boat",
@@ -104,7 +109,8 @@
       "continuityPrompt": "Same toy soldier red jacket, navy trousers, one right leg and tiny base, balanced upright in simple folded newspaper boat (no detailed folding tutorial, no legible text), rainy cobbled street edge, looking brave. Two boys in distance away from roadway, rain has stopped, droplets shimmer. No real child near drain.",
       "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-06-gutter-boat-v01.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-06-gutter-boat.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "One leg soldier in cream paper boat, rainwater gutter, boys on safe pavement."
     },
     {
       "id": "07-water-rat",
@@ -121,7 +127,8 @@
       "continuityPrompt": "Tiny one-legged red/navy toy in paper boat, clothed anthropomorphic gray rat with small whiskers at side, dramatic stream of water but no horror or physical harm, warm shaft of light at tunnel opening, same soldier exactly one leg and boat from 06. Avoid weapons prominent.",
       "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-07-water-rat-v01.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-07-water-rat.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Same paper boat and soldier in brick tunnel, surprised gray rat on dry ledge, no injury."
     },
     {
       "id": "08-fish-and-return",
@@ -138,7 +145,8 @@
       "continuityPrompt": "Warm period kitchen, adult cook in simple cream apron holds exactly one tiny tin soldier with one right leg, red/navy colours now a little scuffed, gentle surprise; table basket behind, no fish being cut, no knife, no blood. Same face/shako scale and no graphic elements.",
       "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-08-fish-and-return-v01.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-08-fish-and-return.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Cook amazed at tiny one-leg scuffed soldier on open palm, no fish cutting."
     },
     {
       "id": "09-reunion",
@@ -155,7 +163,8 @@
       "continuityPrompt": "Same castle, mirror lake/two wax swans, same toy paper dancer cream gauze blue ribbon silver spangle, one leg raised, both legs intact. Same one-legged toy soldier now damp/scuffed, happy painted face, same warm daylight table as cover; no human-size characters, no duplicates.",
       "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-09-reunion-v01.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-09-reunion.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Same two toy characters, silver spangle and two swans, scuffed one-leg soldier returning, distinct three-quarter view."
     },
     {
       "id": "10-tin-heart",
@@ -172,7 +181,8 @@
       "continuityPrompt": "Very gentle bittersweet final symbolic still life: a tiny irregular tin heart and a single darkened circular silver sequin side-by-side on a wooden mantelpiece in morning sunlight, toy castle softly blurred in background. Cold fireplace far below, no actual flames, no burning bodies or toys, no child putting objects in fire. Tender reflective image.",
       "expectedSourceName": "sh2-b05-the-steadfast-tin-soldier-10-tin-heart-v01.png",
       "expectedDestination": "public/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-10-tin-heart.webp",
-      "status": "local_plan_only"
+      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+      "reviewEvidence": "Symbolic tin heart and darkened spangle, cold fireplace, no burning toys or flames."
     }
   ]
 }
