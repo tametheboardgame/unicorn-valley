@@ -1,0 +1,106 @@
+{
+  "historicalSource": "1907 Dutton physical edition OCR title and list of illustrations pp11–14, 48 credited H.R. Millar illustrations; listed full-page plates and inline drawings; source 1906 London original catalogue separately credits 48",
+  "sourceUrl": "https://archive.org/details/storyofamulet00nesb_0",
+  "sourceOCRSha256": "866c21f235d6df3301488d14ecf6babf07c9b2a1bb85fca5423ac960781a3753",
+  "rights": "E. Nesbit 1858–1924, Harold Robert Millar 1869–1942. Original 1906/1907 publication UK and US public domain. No modern publisher designs.",
+  "actualEligiblePlates": 0,
+  "actualViewedIntegralFigures": 4,
+  "accessBlock": "Attempt to retrieve first candidate Commons p28 direct public source returned HTTP403 Forbidden. Stopped immediately, no alternate route or other attempts. Prior source files missing; no assertion of earlier eligibility. Indiana 1906 direct human verification and Wikisource 403 likewise not bypassed.",
+  "candidatePages": [
+    28,
+    48,
+    58,
+    63,
+    78,
+    84,
+    90,
+    95,
+    100,
+    104,
+    111,
+    114,
+    132,
+    134,
+    142,
+    158,
+    162,
+    168,
+    171,
+    183,
+    190,
+    194,
+    197,
+    213,
+    217,
+    221,
+    227,
+    241,
+    245,
+    249,
+    252,
+    265,
+    276,
+    281,
+    286,
+    295,
+    298,
+    303,
+    310,
+    312,
+    323,
+    329,
+    339,
+    342,
+    353,
+    363,
+    369
+  ],
+  "allPlatesHeldUntilActualPixelsAndSourceMatched": true,
+  "captionRiskHolds": [
+    {
+      "page": 95,
+      "reason": "fight/approaching aggressor"
+    },
+    {
+      "page": 100,
+      "reason": "angry confrontation"
+    },
+    {
+      "page": 104,
+      "reason": "collective kneeling/hierarchy, historical depiction review"
+    },
+    {
+      "page": 114,
+      "reason": "racialised descriptor in historical caption"
+    },
+    {
+      "page": 162,
+      "reason": "threatening ruler confrontation"
+    },
+    {
+      "page": 227,
+      "reason": "Atlantis catastrophe and frightened children"
+    },
+    {
+      "page": 252,
+      "reason": "gun explanation, inappropriate for Modern and hold pending actual visual review"
+    },
+    {
+      "page": 310,
+      "reason": "disturbing faces in caption"
+    },
+    {
+      "page": 329,
+      "reason": "naked person cleaving water in caption, hold"
+    },
+    {
+      "page": 339,
+      "reason": "storm at sea and deliberate shipwreck narrative"
+    },
+    {
+      "page": 353,
+      "reason": "binding priest with rope, hold"
+    }
+  ],
+  "note": "Caption-based risk screening only, not visual verification and not asserted exact prior ten held. All 48 plates (including frontispiece and any inline plates absent from OCR list) remain held; individually inspect actual physical edition and image before qualifying anything. The four actual source diagrams were visually inspected separately but even those are not yet materialised or mapped as actual reader assets."
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "chapter": "chapter-02",
+    "anchorAfter": "c02-b063",
+    "figureSource": "https://www.gutenberg.org/cache/epub/837/images/fig01.jpg",
+    "visualDescription": "Red half-amulet silhouette, looped upper part and fork-like lower shape",
+    "stage": "actual visual reviewed, materialization held"
+  },
+  {
+    "chapter": "chapter-02",
+    "anchorAfter": "c02-b122",
+    "figureSource": "https://www.gutenberg.org/cache/epub/837/images/fig02.jpg",
+    "visualDescription": "Original Egyptian-style hieroglyphic inscription image; do not invent/transliterate these marks",
+    "stage": "actual visual reviewed, materialization held"
+  },
+  {
+    "chapter": "chapter-05",
+    "anchorAfter": "c05-b039",
+    "figureSource": "https://www.gutenberg.org/cache/epub/837/images/fig03.jpg",
+    "visualDescription": "Village enclosure layout shown as concentric broken circular thorn hedges and central round symbol",
+    "stage": "actual visual reviewed, materialization held"
+  },
+  {
+    "chapter": "chapter-08",
+    "anchorAfter": "c08-b020",
+    "figureSource": "https://www.gutenberg.org/cache/epub/837/images/fig04.jpg",
+    "visualDescription": "Original embroidery lettering arranged as the Psammead’s travel-car label",
+    "stage": "actual visual reviewed, materialization held"
+  }
+]
