@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1At9wnWCwiSIJe_uBROda3_2Za5AW2CRy"
+  },
+  "expectedSourceName": "everhorn-story-house-b05-the-three-heads-of-the-well-01-the-colchester-princess.png",
+  "destination": "public/stories/the-three-heads-of-the-well/illustrations/generated/01-the-colchester-princess.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

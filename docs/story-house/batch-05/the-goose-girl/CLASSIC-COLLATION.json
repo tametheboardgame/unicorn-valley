@@ -1,0 +1,128 @@
+{
+  "title": "The Goose Girl",
+  "sourceTitle": "The Goose Girl",
+  "sourceHtml": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+  "sourceHtmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+  "printedEditionScan": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+  "printedScanSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+  "printedScanPhysicalLeaves": [38, 41, 42, 43, 44, 45],
+  "printedPages": "20–25, plate facing 20",
+  "narrativeBlocks": 51,
+  "transcriptionLexicalTokens": 2147,
+  "rawScanOCRLexicalTokens": 2152,
+  "rawLexicalAgreementRatio": 0.9946499185857176,
+  "visuallyCheckedDifferences": [
+    {
+      "type": "replace",
+      "transcriptionTokens": ["gentlewoman"],
+      "scanOCRTokens": ["gentle", "woman"],
+      "printedFormVerified": "gentle-woman line break p20"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["waiting"],
+      "scanOCRTokens": ["wait", "ing"],
+      "printedFormVerified": "wait-ing line break p21"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["woman"],
+      "scanOCRTokens": ["wornan"],
+      "printedFormVerified": "woman, OCR wornan, p21"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["princess"],
+      "scanOCRTokens": ["prin", "cess"],
+      "printedFormVerified": "Prin-cess line break p21"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["bethought"],
+      "scanOCRTokens": ["be", "thought"],
+      "printedFormVerified": "be-thought line break p22"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["hanging"],
+      "scanOCRTokens": ["hang", "ing"],
+      "printedFormVerified": "hang-ing line break p24"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["thou"],
+      "scanOCRTokens": ["them"],
+      "printedFormVerified": "thou, OCR them, p24"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["morning"],
+      "scanOCRTokens": ["morn", "ing"],
+      "printedFormVerified": "morn-ing line break p24"
+    },
+    {
+      "type": "delete",
+      "transcriptionTokens": ["said"],
+      "scanOCRTokens": [],
+      "printedFormVerified": "said, printed on last line p24 but omitted by OCR"
+    }
+  ],
+  "lexicalAgreementAfterScanOcrCorrections": 1.0,
+  "comparisonMethod": "Apply lexical comparison of entire named 1886 PG text against independently scanned original 1882 print. Inspect each difference visually against original print; correct only OCR/line-wrap noise. Preserve attributed PG punctuation, spelling and all prose and verse. Not a facsimile typography claim.",
+  "pageCount": 9,
+  "completeBlocks": 51,
+  "completeNarrativeSha256": "1af9280a0995af5b78858b339f155a9c0f2da7248a14cbdf0097055270b67968",
+  "blockPageMap": {
+    "p001": "page-01",
+    "p002": "page-01",
+    "p003": "page-01",
+    "p004": "page-02",
+    "p005": "page-02",
+    "p006": "page-02",
+    "p007": "page-02",
+    "p008": "page-02",
+    "p009": "page-02",
+    "p010": "page-02",
+    "p011": "page-03",
+    "p012": "page-03",
+    "p013": "page-03",
+    "p014": "page-04",
+    "p015": "page-04",
+    "p016": "page-04",
+    "p017": "page-04",
+    "p018": "page-04",
+    "p019": "page-04",
+    "p020": "page-04",
+    "p021": "page-04",
+    "p022": "page-04",
+    "p023": "page-05",
+    "p024": "page-05",
+    "p025": "page-05",
+    "p026": "page-05",
+    "p027": "page-05",
+    "p028": "page-05",
+    "p029": "page-05",
+    "p030": "page-05",
+    "p031": "page-05",
+    "p032": "page-05",
+    "p033": "page-06",
+    "p034": "page-06",
+    "p035": "page-06",
+    "p036": "page-06",
+    "p037": "page-06",
+    "p038": "page-06",
+    "p039": "page-06",
+    "p040": "page-06",
+    "p041": "page-06",
+    "p042": "page-06",
+    "p043": "page-06",
+    "p044": "page-07",
+    "p045": "page-07",
+    "p046": "page-07",
+    "p047": "page-07",
+    "p048": "page-08",
+    "p049": "page-08",
+    "p050": "page-08",
+    "p051": "page-09"
+  }
+}

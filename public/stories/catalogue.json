@@ -973,6 +973,71 @@
       ]
     },
     {
+      "id": "the-bremen-town-musicians",
+      "title": "The Bremen Town Musicians",
+      "description": "Four older animal friends find a new home and make the greatest noise.",
+      "catalogueBlurb": "Four older animal friends find a new home and make the greatest noise.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+      "coverAlt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-bremen-town-musicians/illustrations/historic/crane-woodland-headpiece.webp",
+          "coverAlt": "The rooster, cat, hound and donkey gather near the stone window of the robbers’ house."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+          "coverAlt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "courage",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1882
+      },
+      "chapterCount": 8,
+      "manifestPath": "/stories/the-bremen-town-musicians/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
       "id": "the-duck-bread-baker",
       "title": "The Duck Bread Baker",
       "description": "Join Duck on his delicious journey as he sets out to satisfy his love for bread. But when all his feathered friends fall ill, he learns that a diet of just bread isn’t the way to go.",
@@ -1156,6 +1221,135 @@
       ]
     },
     {
+      "id": "the-enchanted-castle",
+      "title": "The Enchanted Castle",
+      "description": "An unexpected summer holiday brings Gerald, Jimmy, Kathleen and Mabel to a castle where a little ring makes wishes come true. But magic is much harder to manage than they expect. Explore their funny and wonderful adventures in an original illustrated retelling, or read E. Nesbit’s complete 1907 novel with the original artwork.",
+      "catalogueBlurb": "Four friends, one mysterious ring, and wishes with surprising consequences.",
+      "author": "E. Nesbit, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-cover.webp",
+      "coverAlt": "Gerald, Kathleen, Jimmy and Mabel with the mysterious ring on a sunny terrace overlooking the enchanted castle and its lake.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-enchanted-castle/illustrations/historic/coverpage.webp",
+          "coverAlt": "The original red cloth binding with gilt lettering and gold garden vignette."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-cover.webp",
+          "coverAlt": "Gerald, Kathleen, Jimmy and Mabel with the mysterious ring on a sunny terrace overlooking the enchanted castle and its lake."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "magic",
+        "friendship",
+        "classics",
+        "adventure",
+        "wish",
+        "castle",
+        "family"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Longer Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1907
+      },
+      "chapterCount": 12,
+      "manifestPath": "/stories/the-enchanted-castle/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
+      "id": "the-flying-trunk",
+      "title": "The Flying Trunk",
+      "description": "A merchant’s son discovers an enchanted trunk, journeys to a Turkish city and learns the cost of showing off.",
+      "catalogueBlurb": "A magic trunk, a curious princess and a boast with unexpected consequences.",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-03-flight.webp",
+      "coverAlt": "The merchant's son soars through the clouds in his magical wooden trunk.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-flying-trunk/illustrations/historic/tegner-leaf-275.webp",
+          "coverAlt": "A flying trunk glitters among fireworks above the illuminated city."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-03-flight.webp",
+          "coverAlt": "The merchant's son soars through the clouds in his magical wooden trunk."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "illustrated",
+        "choices"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1839
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-flying-trunk/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-frog-prince",
       "title": "The Frog Prince",
       "description": "A princess drops her golden ball, makes a promise to a helpful frog, and discovers a magical friendship.",
@@ -1272,6 +1466,71 @@
       },
       "chapterCount": 10,
       "manifestPath": "/stories/the-golden-goose/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
+      "id": "the-goose-girl",
+      "title": "The Goose Girl",
+      "description": "A brave princess, a magical horse and a flock of geese help uncover a secret.",
+      "catalogueBlurb": "A brave princess, a magical horse and a flock of geese help uncover a secret.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/the-goose-girl/illustrations/generated/the-goose-girl-01-mothers-gift.webp",
+      "coverAlt": "The queen gives her golden-haired daughter a white handkerchief embroidered with three red hearts, with the two horses and waiting-woman nearby.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-goose-girl/illustrations/historic/crane-geese-headpiece.webp",
+          "coverAlt": "The princess and Conrad guide a flock of geese beneath trees."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-goose-girl/illustrations/generated/the-goose-girl-01-mothers-gift.webp",
+          "coverAlt": "The queen gives her golden-haired daughter a white handkerchief embroidered with three red hearts, with the two horses and waiting-woman nearby."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "courage",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1882
+      },
+      "chapterCount": 9,
+      "manifestPath": "/stories/the-goose-girl/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {
@@ -2355,6 +2614,69 @@
       ]
     },
     {
+      "id": "the-steadfast-tin-soldier",
+      "title": "The Steadfast Tin Soldier",
+      "description": "A brave little tin soldier goes on an unexpected journey, longing to return to a paper dancer.",
+      "catalogueBlurb": "A tiny toy shows courage and devotion through an extraordinary journey.",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-09-reunion.webp",
+      "coverAlt": "The scuffed tin soldier sees the same paper dancer and cardboard castle again.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-steadfast-tin-soldier/illustrations/historic/tegner-leaf-491.webp",
+          "coverAlt": "A toy goblin springs out of its box while a paper dancer stands by a cardboard castle."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-steadfast-tin-soldier/illustrations/generated/the-steadfast-tin-soldier-09-reunion.webp",
+          "coverAlt": "The scuffed tin soldier sees the same paper dancer and cardboard castle again."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "illustrated",
+        "courage"
+      ],
+      "discovery": {
+        "format": "Chapter Book",
+        "genres": [
+          "Fantasy",
+          "Classics"
+        ],
+        "audiences": [
+          "Read Together",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1838
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-steadfast-tin-soldier/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-tailor-of-gloucester",
       "title": "The Tailor of Gloucester",
       "description": "A kind elderly tailor frees a family of mice, then discovers a Christmas miracle of tiny stitches, richly embroidered silk and a repentant cat.",
@@ -2680,6 +3002,69 @@
       ]
     },
     {
+      "id": "the-tale-of-mrs-tittlemouse",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "description": "A tidy little mouse learns to welcome friends without losing her peace.",
+      "catalogueBlurb": "A tidy little mouse learns to welcome friends without losing her peace.",
+      "author": "Beatrix Potter, retold by Quill",
+      "readingMode": "paged-prose",
+      "coverPath": "/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+      "coverAlt": "Mrs Tittlemouse stands outside her little wooden door in a flowering hedge.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-cover.webp",
+          "coverAlt": "Mrs Tittlemouse watches bumblebees in a sandy tunnel."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+          "coverAlt": "Mrs Tittlemouse stands outside her little wooden door in a flowering hedge."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "animal-story",
+        "friendship",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Classics",
+          "Adventure"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1910
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-tale-of-mrs-tittlemouse/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
       "id": "the-tale-of-peter-rabbit",
       "title": "The Tale of Peter Rabbit",
       "description": "Peter Rabbit ignores his mother's warning, slips into Mr McGregor's garden and discovers that stealing vegetables is much easier than escaping with them.",
@@ -2796,6 +3181,70 @@
       },
       "chapterCount": 4,
       "manifestPath": "/stories/the-tale-of-squirrel-nutkin/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-tale-of-the-flopsy-bunnies",
+      "title": "The Tale of the Flopsy Bunnies",
+      "description": "Six hungry little rabbits fall asleep among McGregor’s lettuces, but their parents and a clever little woodmouse hatch a daring rescue.",
+      "catalogueBlurb": "Six hungry bunnies, a clever mouse and a gardener’s unexpected surprise.",
+      "author": "Beatrix Potter, retold by Quill",
+      "readingMode": "flowing",
+      "coverPath": "/stories/the-tale-of-the-flopsy-bunnies/illustrations/generated/the-tale-of-the-flopsy-bunnies-01-flopsy-family.webp",
+      "coverAlt": "Benjamin and Flopsy with six small rabbits in a sunny English garden.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-cover.webp",
+          "coverAlt": "Mr McGregor walking away in a leafy garden with rabbits visible among cabbages."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-tale-of-the-flopsy-bunnies/illustrations/generated/the-tale-of-the-flopsy-bunnies-01-flopsy-family.webp",
+          "coverAlt": "Benjamin and Flopsy with six small rabbits in a sunny English garden."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "rabbits",
+        "mice",
+        "friendship",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Classics",
+          "Adventure"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1909
+      },
+      "chapterCount": 5,
+      "manifestPath": "/stories/the-tale-of-the-flopsy-bunnies/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {
@@ -3001,6 +3450,70 @@
       ]
     },
     {
+      "id": "the-three-heads-of-the-well",
+      "title": "The Three Heads of the Well",
+      "description": "Two sisters meet three enchanted golden guardians and discover that kindness can change a whole kingdom.",
+      "catalogueBlurb": "Three magical heads at a well reward kindness and teach a lesson in care.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/the-three-heads-of-the-well/illustrations/generated/05-three-kind-gifts.webp",
+      "coverAlt": "Three miniature golden guardian sculptures rise in a warm magical glow beside the princess.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-three-heads-of-the-well/illustrations/historic/batten-princess-and-well.webp",
+          "coverAlt": "Batten’s original ink drawing of the princess beside the stone well as an enchanted crowned head rises from the water."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-three-heads-of-the-well/illustrations/generated/05-three-kind-gifts.webp",
+          "coverAlt": "Three miniature golden guardian sculptures rise in a warm magical glow beside the princess."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1890
+      },
+      "chapterCount": 9,
+      "manifestPath": "/stories/the-three-heads-of-the-well/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
       "id": "the-three-little-pigs",
       "title": "The Three Little Pigs",
       "description": "Three little pigs try different ways of building houses, and a wise little pig helps them face a determined wolf.",
@@ -3052,6 +3565,70 @@
       },
       "chapterCount": 7,
       "manifestPath": "/stories/the-three-little-pigs/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic"
+        }
+      ]
+    },
+    {
+      "id": "the-three-sillies",
+      "title": "The Three Sillies",
+      "description": "Three worried people and a very puzzled traveller discover that the simplest answer is sometimes the best one.",
+      "catalogueBlurb": "A traveller searches for three people sillier than his own friends.",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "coverPath": "/stories/the-three-sillies/illustrations/generated/05-the-moon-in-the-pond.webp",
+      "coverAlt": "The traveller gestures towards the full moon above a pond while the villagers look up in surprise.",
+      "coverSets": [
+        {
+          "id": "classic",
+          "label": "Classic Covers",
+          "coverPath": "/stories/the-three-sillies/illustrations/historic/batten-cow-and-ladder.webp",
+          "coverAlt": "Batten’s original black-and-white drawing of the woman attempting to persuade her cow to climb a ladder beside a grassy roof."
+        },
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/the-three-sillies/illustrations/generated/05-the-moon-in-the-pond.webp",
+          "coverAlt": "The traveller gestures towards the full moon above a pond while the villagers look up in surprise."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1890
+      },
+      "chapterCount": 6,
+      "manifestPath": "/stories/the-three-sillies/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {
@@ -3631,6 +4208,65 @@
       },
       "chapterCount": 6,
       "manifestPath": "/stories/thumbelina/book.json",
+      "defaultEditionId": "story-house",
+      "editions": [
+        {
+          "id": "story-house",
+          "label": "Story House Edition"
+        },
+        {
+          "id": "full-classic",
+          "label": "Full Classic Text"
+        }
+      ]
+    },
+    {
+      "id": "urashima-taro-the-fisher-lad",
+      "title": "Urashima Taro, the Fisher Lad",
+      "description": "A kind Japanese fisherman saves a turtle and discovers an enchanted palace beneath the sea, where time passes in a wondrous and sorrowful way.",
+      "catalogueBlurb": "A rescue, an underwater kingdom and a sealed box change a young fisherman.",
+      "author": "Traditional Japanese tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "coverPath": "/stories/urashima-taro-the-fisher-lad/illustrations/generated/urashima-taro-the-fisher-lad-03-underwater-journey.webp",
+      "coverAlt": "The huge enchanted turtle carries Urashima through the blue water towards the palace.",
+      "coverSets": [
+        {
+          "id": "modern",
+          "label": "Modern Covers",
+          "coverPath": "/stories/urashima-taro-the-fisher-lad/illustrations/generated/urashima-taro-the-fisher-lad-03-underwater-journey.webp",
+          "coverAlt": "The huge enchanted turtle carries Urashima through the blue water towards the palace."
+        }
+      ],
+      "series": null,
+      "tags": [
+        "classic-retelling",
+        "fairy-tale",
+        "magic",
+        "kindness",
+        "illustrated"
+      ],
+      "discovery": {
+        "format": "Picture Book",
+        "genres": [
+          "Adventure",
+          "Classics",
+          "Fantasy"
+        ],
+        "audiences": [
+          "Read Together",
+          "Early Reader",
+          "Independent Reader"
+        ],
+        "length": "Quick Read"
+      },
+      "rightsSummary": {
+        "text": "original",
+        "illustrations": "original",
+        "edition": "original",
+        "originalPublicationYear": 1903
+      },
+      "chapterCount": 9,
+      "manifestPath": "/stories/urashima-taro-the-fisher-lad/book.json",
       "defaultEditionId": "story-house",
       "editions": [
         {

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1EGVvm7vMzf7LwqsyyNX2L7QKEgcdFLKK"
+  },
+  "expectedSourceName": "sh2-b05-the-bremen-town-musicians-04-light-in-woods-v01.png",
+  "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

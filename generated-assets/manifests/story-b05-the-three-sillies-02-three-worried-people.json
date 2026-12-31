@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1nYSmIhgyxDrZAF_KwIHCknG_0McVFLuK"
+  },
+  "expectedSourceName": "everhorn-story-house-b05-the-three-sillies-02-three-worried-people.png",
+  "destination": "public/stories/the-three-sillies/illustrations/generated/02-three-worried-people.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

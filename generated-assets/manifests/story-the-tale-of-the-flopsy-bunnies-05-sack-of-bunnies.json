@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1MHAjJp_lsVA1xQ0weYPN3IB4fuFqFh3C"
+  },
+  "expectedSourceName": "story-the-tale-of-the-flopsy-bunnies-05-sack-of-bunnies.png",
+  "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/generated/the-tale-of-the-flopsy-bunnies-05-sack-of-bunnies.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

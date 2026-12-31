@@ -1,0 +1,910 @@
+{
+  "historicCover": {
+    "printedPage": null,
+    "sourceLeaf": 19,
+    "sourceScan": "tittle-original.djvu",
+    "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+    "sourceRenderSize": [960, 1242],
+    "cropLTRB": [258, 250, 825, 932],
+    "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-cover.webp",
+    "webpSize": [567, 682],
+    "webpBytes": 74954,
+    "webpSha256": "692bdd2bfaf8c00ff8ff9d874dcfce6f6a1c755877b39bca714eac5d41dcc5c8",
+    "gitBlobSha": "bcbfef1b0c53d85e12a94cd9216078184658bcf2",
+    "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+    "sourceLeafSha256": "c233d7fb6d0ed90b1ed448070fd26dba1eabcf820f42d6585a92fd601c8eaa49",
+    "role": "historic cover (original frontispiece, not publisher cover facsimile)",
+    "alt": "Mrs Tittlemouse watches bumblebees in a sandy tunnel."
+  },
+  "historicalStoryPlates": [
+    {
+      "printedPage": 8,
+      "sourceLeaf": 23,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [207, 253, 810, 925],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-08.webp",
+      "webpSize": [603, 672],
+      "webpBytes": 75542,
+      "webpSha256": "d756bea9ea8e6e1327706cebb0687dba25241c086c4967031e6e95d9ed6cd398",
+      "gitBlobSha": "e805c015f2c17cbfba816a66036dbaac17853186",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "cc78cf1643316d8fdf2e7fecf67f16adba4e2f6cdda813f90d5d2d33f039523c",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p09-b02",
+        "sourceTextPage": 9
+      },
+      "modernAnchor": {
+        "chapterId": "tidy-mouse",
+        "blockId": "hedge-house"
+      },
+      "alt": "Mrs Tittlemouse stands at the leafy hedge doorway.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 11,
+      "sourceLeaf": 26,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [179, 271, 777, 953],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-11.webp",
+      "webpSize": [598, 682],
+      "webpBytes": 70272,
+      "webpSha256": "2fdea948e66ee5d3bed21d8e13617c0e426c1a1174a1b50f29c61fa95d5dfb2d",
+      "gitBlobSha": "2c60f257251cc0e867b2b8ce8c0cd0b80cee1c0f",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "2224517b72c39d1b58bac5367ad95770f14559c630a487bfa94f874379673c46",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p10-b01",
+        "sourceTextPage": 10
+      },
+      "modernAnchor": {
+        "chapterId": "tidy-mouse",
+        "blockId": "hedge-house"
+      },
+      "alt": "Mrs Tittlemouse opens a little wooden door in a sandy root tunnel.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 14,
+      "sourceLeaf": 29,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [245, 268, 858, 950],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-14.webp",
+      "webpSize": [613, 682],
+      "webpBytes": 63334,
+      "webpSha256": "40be45942d456e9dc21264a50ee7adb029640a91402bdf6924494107d0526f46",
+      "gitBlobSha": "d0fe63441de900770a4bebefd879c477a9fac144",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "669b3a1b52087e41cea45fba178a4966adb68b3190c0f0881e84785782be2e4e",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p15-b02",
+        "sourceTextPage": 15
+      },
+      "modernAnchor": {
+        "chapterId": "tidy-mouse",
+        "blockId": "hedge-house"
+      },
+      "alt": "Mrs Tittlemouse tucked into her little curtained box bed.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 17,
+      "sourceLeaf": 32,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [164, 268, 671, 904],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-17.webp",
+      "webpSize": [507, 636],
+      "webpBytes": 50952,
+      "webpSha256": "152287c04341cc3a4848cbffb6acf9d3065a0995238d003878b34e84be1b7a63",
+      "gitBlobSha": "76fa7d745ad7a4cbdbcc5109076874f828d444ee",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "cefa50d4a26ec2173f5f133a539ef1ba99d80379ec7677dc29aaefd50dc62b27",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p16-b03",
+        "sourceTextPage": 16
+      },
+      "modernAnchor": {
+        "chapterId": "tidy-mouse",
+        "blockId": "uninvited-guests"
+      },
+      "alt": "Mrs Tittlemouse with dustpan and brush beside a shiny beetle.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 20,
+      "sourceLeaf": 35,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [207, 253, 820, 909],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-20.webp",
+      "webpSize": [613, 656],
+      "webpBytes": 77324,
+      "webpSha256": "0dbf6a17c941352e29b27eac8052de74ef37a006ba8665a9d9d715cac064e526",
+      "gitBlobSha": "f9b09e0130b6edb922385871f13a90847ebc265d",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "6430230da0b4b3744db28f9dff95ebf2291f5b8be9fe1842bfc4e6ae2cf2d28a",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p21-b01",
+        "sourceTextPage": 21
+      },
+      "modernAnchor": {
+        "chapterId": "tidy-mouse",
+        "blockId": "uninvited-guests"
+      },
+      "alt": "A red spotted ladybird hurries away down the tunnel.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 23,
+      "sourceLeaf": 38,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [179, 243, 762, 940],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-23.webp",
+      "webpSize": [583, 697],
+      "webpBytes": 79874,
+      "webpSha256": "f8092b682ece3f04d2e5f3bc823002f13114a4e21a8207f7b809cd6d67079118",
+      "gitBlobSha": "13147dd82f8daf9f32aff587f090131b5efaef2b",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "36611542580c73c7954249e20f0ce20343f179b9b14dbc536cc546b1bc861850",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p22-b01",
+        "sourceTextPage": 22
+      },
+      "modernAnchor": {
+        "chapterId": "tidy-mouse",
+        "blockId": "uninvited-guests"
+      },
+      "alt": "The large spider encounters Mrs Tittlemouse beneath green hedge leaves.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 26,
+      "sourceLeaf": 41,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [255, 266, 802, 927],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-26.webp",
+      "webpSize": [547, 661],
+      "webpBytes": 58516,
+      "webpSha256": "ba4d5457d0501c4f8fe877c8a2d1ecb6bc0efd30a1ca6135277263511a066011",
+      "gitBlobSha": "e1daadcd31a156445f8e20e3726d9229ba3bcf1e",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "644565f0dc6bc1b0ceeb3b19aa05faa90e1261dc82137b9572b96e1dc041e3e6",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p27-b02",
+        "sourceTextPage": 27
+      },
+      "modernAnchor": {
+        "chapterId": "tidy-mouse",
+        "blockId": "uninvited-guests"
+      },
+      "alt": "The spider lets itself down from the hedge window on a thread.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 29,
+      "sourceLeaf": 44,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [154, 253, 721, 909],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-29.webp",
+      "webpSize": [567, 656],
+      "webpBytes": 59682,
+      "webpSha256": "ed63805ea1522cb91af456b9fdd20f642405dca06f59bd9b9554af0d28ce4d3e",
+      "gitBlobSha": "da22a694e47f05a18d928ace7bfcad2770e33275",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "2c7ebd03e1cf8695e15de29c08d844063db9aa6cf103130a6f3db951a5a734a7",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p28-b01",
+        "sourceTextPage": 28
+      },
+      "modernAnchor": {
+        "chapterId": "mystery-honey",
+        "blockId": "honey-trail"
+      },
+      "alt": "Mrs Tittlemouse carrying a round basket as she goes to fetch dinner.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 32,
+      "sourceLeaf": 47,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [238, 238, 810, 909],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-32.webp",
+      "webpSize": [572, 671],
+      "webpBytes": 68472,
+      "webpSha256": "89488bb2e271cd7a7f18116b0d041c101c8e1b69ef703c736fe5bbc2166a81f7",
+      "gitBlobSha": "83ae578a6538df75d75a1238bcf7f95f7763860a",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "2062dccf225584a3e861adfb900413f131bfcaa5610a9898e24bf9843f34b188",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p33-b01",
+        "sourceTextPage": 33
+      },
+      "modernAnchor": {
+        "chapterId": "mystery-honey",
+        "blockId": "honey-trail"
+      },
+      "alt": "Mrs Tittlemouse meets Babbitty Bumble in the sandy passage.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 35,
+      "sourceLeaf": 50,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [157, 281, 759, 909],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-35.webp",
+      "webpSize": [602, 628],
+      "webpBytes": 64182,
+      "webpSha256": "722fa5d0be1ed73fc2e134f4180e7440100110df0eae4b0f611b3a447315fdf4",
+      "gitBlobSha": "a4db6e232ac36ddcdfb5a844e3b1e281765ed9bc",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "57ae9b4070fe55d2420e8bb9f42c82d65b964ee2f6db17bf28939fe4f9ec0f6b",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p34-b01",
+        "sourceTextPage": 34
+      },
+      "modernAnchor": {
+        "chapterId": "mystery-honey",
+        "blockId": "bees-nest"
+      },
+      "alt": "Mrs Tittlemouse looks into a dark moss-filled storeroom as the bee disappears.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 38,
+      "sourceLeaf": 53,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [192, 299, 792, 912],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-38.webp",
+      "webpSize": [600, 613],
+      "webpBytes": 67340,
+      "webpSha256": "02bd6189783e8e78d4bd5c4e8c68e25c5fd6dacc83c0aaa228cfa0816ff8b325",
+      "gitBlobSha": "a9232f56c53dfdc845b5d53bffa03d2f65d6e1e2",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "bfd45a08849a55953925d282cc1136375a4fcdeb668c192398ffabc130756433",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p39-b01",
+        "sourceTextPage": 39
+      },
+      "modernAnchor": {
+        "chapterId": "mystery-honey",
+        "blockId": "bees-nest"
+      },
+      "alt": "Mrs Tittlemouse reaches into untidy moss while bees peep out.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 41,
+      "sourceLeaf": 56,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [174, 266, 714, 879],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-41.webp",
+      "webpSize": [540, 613],
+      "webpBytes": 54188,
+      "webpSha256": "f4e54b00041af2cfbd730c1fd7decb96da4df78b680007d6176977a8818eccb2",
+      "gitBlobSha": "3e33070ff36c4b504e5b804c9a31a8d1586cbaf9",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "a70508e71a5bed6ce60b432826e319c2f3be399fd27a84d2840d5a3f05891543",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p40-b02",
+        "sourceTextPage": 40
+      },
+      "modernAnchor": {
+        "chapterId": "wet-visitor",
+        "blockId": "toad-in-chair"
+      },
+      "alt": "Mrs Tittlemouse finds the large toad seated by her hearth.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 44,
+      "sourceLeaf": 59,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [233, 372, 767, 833],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-44.webp",
+      "webpSize": [534, 461],
+      "webpBytes": 35272,
+      "webpSha256": "2f8e0a4b3de9fc1c1db40a3c4d5cad43726197f8e0ea9e72c7cbc27ad91e7e52",
+      "gitBlobSha": "7d7fac658281941d8183ef558789ba8e10b8e639",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "6d399f52d1f09bf30a1a88061bb72762363f80b845d060bc462685c1abffd510",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p45-b03",
+        "sourceTextPage": 45
+      },
+      "modernAnchor": {
+        "chapterId": "wet-visitor",
+        "blockId": "toad-in-chair"
+      },
+      "alt": "Mr Jackson in a plum coat sitting with wet feet on the fender.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 47,
+      "sourceLeaf": 62,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [182, 268, 767, 932],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-47.webp",
+      "webpSize": [585, 664],
+      "webpBytes": 67330,
+      "webpSha256": "25a65b4487dbce2fc5a6215e2e6ecf40f44e46c2d25f904bea5441b6d735f780",
+      "gitBlobSha": "c2138642e597649e7466b8c9125dd37af7a2cd3e",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "f06ec5318f837b0fbae9206e2969fbac1927d76d275dc635ad1ee16944e0f05a",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p46-b02",
+        "sourceTextPage": 46
+      },
+      "modernAnchor": {
+        "chapterId": "wet-visitor",
+        "blockId": "dinner-mess"
+      },
+      "alt": "Mrs Tittlemouse offers cherry stones to Mr Jackson at her dinner table.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 50,
+      "sourceLeaf": 65,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [273, 372, 820, 821],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-50.webp",
+      "webpSize": [547, 449],
+      "webpBytes": 31122,
+      "webpSha256": "3c6ec00568e5d3ee749e2cd6831a6ce13ca55e1eabaaa73d2ed0a2648db6cd27",
+      "gitBlobSha": "3dc9e927c2e9ee849294f74b40edfb736d0af55d",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "f460097b0bfa35c9c1e76362b44cc2686723270bcf003362d448f2c2681871a8",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p51-b01",
+        "sourceTextPage": 51
+      },
+      "modernAnchor": {
+        "chapterId": "wet-visitor",
+        "blockId": "dinner-mess"
+      },
+      "alt": "Mr Jackson puffs thistledown seeds across the table.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 53,
+      "sourceLeaf": 68,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [151, 202, 726, 887],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-53.webp",
+      "webpSize": [575, 685],
+      "webpBytes": 71590,
+      "webpSha256": "691458ba462fa99d4d536921935f41d468a84591a702e8a70402cb1d9c2e4575",
+      "gitBlobSha": "40d6f6a032f8eb04ba614fa606677b0b0a0d8fac",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "45e85b81ac3fadf184c5e2bc261877d7eca3ebb90ec165f2950078499ad1ba3e",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p52-b04",
+        "sourceTextPage": 52
+      },
+      "modernAnchor": {
+        "chapterId": "wet-visitor",
+        "blockId": "dinner-mess"
+      },
+      "alt": "Mrs Tittlemouse wipes wet footprints while the toad looks into cupboards.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 56,
+      "sourceLeaf": 71,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [217, 276, 805, 902],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-56.webp",
+      "webpSize": [588, 626],
+      "webpBytes": 49128,
+      "webpSha256": "9884a7f60be13ec68b342f9ba2ff12b983f0a7801add7261c74f1d1139a9c1bd",
+      "gitBlobSha": "a8aecb60f4195edff2394a00a3d24b33bd964de8",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "b0907b43f2d69643c60d815e87a29d0ce0103d4f7de8582f776b5eb7f9e636f3",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p57-b02",
+        "sourceTextPage": 57
+      },
+      "modernAnchor": {
+        "chapterId": "too-many-guests",
+        "blockId": "toad-search"
+      },
+      "alt": "The big toad squeezes into a sandy passage with Mrs Tittlemouse following.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 59,
+      "sourceLeaf": 74,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [157, 212, 770, 973],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-59.webp",
+      "webpSize": [613, 761],
+      "webpBytes": 77080,
+      "webpSha256": "1aeb91c0c5b09441f57a99d85fb8829d9bfdd543b13fbd837632736c3142bece",
+      "gitBlobSha": "d0664cf64cc0b147d78db9d91051adb4316ba9c3",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "80545c32eebdcdd2b5dfcccf95f1a52539e5368efa94f5eab4546bb5c462cf2f",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p58-b03",
+        "sourceTextPage": 58
+      },
+      "modernAnchor": {
+        "chapterId": "too-many-guests",
+        "blockId": "toad-search"
+      },
+      "alt": "Small creepy-crawly creatures hiding by the plate rack.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 62,
+      "sourceLeaf": 77,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [202, 281, 813, 958],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-62.webp",
+      "webpSize": [611, 677],
+      "webpBytes": 49044,
+      "webpSha256": "209efcc7b48dd36f7bb3988b07d85fae72465e58e2acdb355e761aa89a3eb72d",
+      "gitBlobSha": "93ed2f6c7b37ce80adc8ea269171ae6a06cbc1df",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "3a5e14137f01a5c376bf8043c6eb7069fab97128f1c2b5bcd42e794cbe536399",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p63-b01",
+        "sourceTextPage": 63
+      },
+      "modernAnchor": {
+        "chapterId": "too-many-guests",
+        "blockId": "toad-search"
+      },
+      "alt": "A red admiral butterfly tasting sugar in a dish.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 65,
+      "sourceLeaf": 80,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [162, 332, 744, 803],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-65.webp",
+      "webpSize": [582, 471],
+      "webpBytes": 46504,
+      "webpSha256": "b0517dd6eb2236b3cc2c0dbba71c6a68ca4c0ebc4f6d32a02d7195bb2b3d80fd",
+      "gitBlobSha": "91e20134566ce56c8ac51bfb198d0359a46d3b0d",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "cf8df979253a665fdf5bf9306eeefa7411cb893cf596fcc4bc1081f4088109f3",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p64-b03",
+        "sourceTextPage": 64
+      },
+      "modernAnchor": {
+        "chapterId": "too-many-guests",
+        "blockId": "toad-search"
+      },
+      "alt": "Mr Jackson wipes his mouth while Babbitty Bumble faces him and the mouse peeps behind.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 68,
+      "sourceLeaf": 83,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [217, 266, 835, 899],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-68.webp",
+      "webpSize": [618, 633],
+      "webpBytes": 58652,
+      "webpSha256": "f9be829e83d486e6685082f07b91a5e9dd66e74194455b10996ce3a36bf65ff5",
+      "gitBlobSha": "b249530dcc688751722e3d0cb9d3efe680b08f95",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "77a215245cb7150c04c2304c788d8d3d8fa1f9ed981e7090342661cdf13f9b10",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p69-b01",
+        "sourceTextPage": 69
+      },
+      "modernAnchor": {
+        "chapterId": "too-many-guests",
+        "blockId": "after-bees"
+      },
+      "alt": "Mrs Tittlemouse shelters in a nut cellar among large stored nuts.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 71,
+      "sourceLeaf": 86,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [179, 278, 716, 904],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-71.webp",
+      "webpSize": [537, 626],
+      "webpBytes": 52944,
+      "webpSha256": "5128ff3d1fc01a3acca9c8797cae0fa9b4d45377481e93567e40caae0e201a2d",
+      "gitBlobSha": "e8fd92c699f1227e269d6ce10c61423dfc500563",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "471c79e6e73ed1c8d26905f93a7194f59f5322d42597e3dddc41c467ca6ce1bb",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p70-b02",
+        "sourceTextPage": 70
+      },
+      "modernAnchor": {
+        "chapterId": "too-many-guests",
+        "blockId": "little-door"
+      },
+      "alt": "Mrs Tittlemouse adds twigs to make the entrance smaller.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 74,
+      "sourceLeaf": 89,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [212, 281, 805, 907],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-74.webp",
+      "webpSize": [593, 626],
+      "webpBytes": 48756,
+      "webpSha256": "2accda944bb5ed85c7a6c6e4cadace88d463a9b0299b121fc5229491d18b6b15",
+      "gitBlobSha": "eee5999bfa8b518878b5091b11fc363d81ddf7cb",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "a1de67cd614ca4e9373f2b00bb37c7eaaa0a97630b425116d5d80fea1a6c4186",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p75-b01",
+        "sourceTextPage": 75
+      },
+      "modernAnchor": {
+        "chapterId": "too-many-guests",
+        "blockId": "little-door"
+      },
+      "alt": "Mrs Tittlemouse has fallen asleep in her rocking chair.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 77,
+      "sourceLeaf": 92,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [157, 273, 737, 889],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-77.webp",
+      "webpSize": [580, 616],
+      "webpBytes": 60122,
+      "webpSha256": "ab1146afd6083401471f7cf067181050720946ff43daff9206dbf909b126d42a",
+      "gitBlobSha": "84e84a179506324c0be74bd68792f3adfa334073",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "fd3d6d30f2d822b69dd3fc663ac8df296543943a410f6a65d93a47c93bd3308c",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p76-b02",
+        "sourceTextPage": 76
+      },
+      "modernAnchor": {
+        "chapterId": "tea-party",
+        "blockId": "spring-clean"
+      },
+      "alt": "Mrs Tittlemouse polishes the tiny spoons at a little wooden table.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 81,
+      "sourceLeaf": 96,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [162, 228, 782, 922],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-81.webp",
+      "webpSize": [620, 694],
+      "webpBytes": 70208,
+      "webpSha256": "c0ff2495225ae3495ca8ce04f19904b5f9d405fed3785b2b360054c48dc3ea48",
+      "gitBlobSha": "2bbe36e97dfc814058c165791fed97e96840ce7c",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "c199573367e056d4e56f176b848f693afddf27b0932a8a933b1ba3c14de8fc1b",
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p80-b01",
+        "sourceTextPage": 80
+      },
+      "modernAnchor": {
+        "chapterId": "tea-party",
+        "blockId": "tea-with-friends"
+      },
+      "alt": "Mrs Tittlemouse’s guests in their party clothes with the toad’s face visible at the opening.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 84,
+      "sourceLeaf": 99,
+      "sourceScan": "tittle-original.djvu",
+      "sourceScanSha256": "2aa343941cd88301c5abb4b5b6515b5adb43f55995d8649176c5240b806ea9b8",
+      "sourceRenderSize": [960, 1242],
+      "cropLTRB": [141, 276, 820, 897],
+      "webpPath": "/tmp/b05-potter/tittle-historic-candidates/potter-84.webp",
+      "webpSize": [679, 621],
+      "webpBytes": 64986,
+      "webpSha256": "7238bb7f26df2d472309c2683b719f00fc105135ff0fa80dc16e75520528c8e0",
+      "gitBlobSha": "b3f6817a9a1ddb05dc0114c7803c7a39623f3470",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "sourceLeafSha256": "c04973934c61d3fb3e8aabb3f6ad9bcb40cc4398c0e33706151b5d205a70c94c",
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p85-b01",
+        "sourceTextPage": 85
+      },
+      "modernAnchor": {
+        "chapterId": "tea-party",
+        "blockId": "tea-with-friends"
+      },
+      "alt": "Mice raise cups of honeydew and pass one to Mr Jackson outside the window.",
+      "role": "original story plate"
+    }
+  ],
+  "generatedPlan": [
+    {
+      "id": "generated-01-hedge-house",
+      "filename": "the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+      "modernAnchor": {
+        "chapterId": "tidy-mouse",
+        "blockId": "hedge-house"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p09-b01",
+        "sourceTextPage": 9
+      },
+      "prompt": "Cover: petite warm honey-brown woodmouse Thomasina, cream bib apron, pale blue striped skirt, pink-and-white striped blouse with white ruff and red bow at nape, round ears and one long thin tail, standing in leafy hedge doorway, tiny house decor.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-01-hedge-house-v01.png",
+      "sourceSha256": "a9f3500a7b91aa211192806bb414a2652e81f329ba2a1a7bfb84c0ac4ec8c592",
+      "driveFileId": "1JuA9tdYc5CJtMd_HrZXLQqiPJHth5B6b",
+      "gitBlobSha": "eed006fbe2e4ad6756e3921bf6c16889716b96cb",
+      "outputBytes": 582178,
+      "outputDimensions": [1536, 1024]
+    },
+    {
+      "id": "generated-02-uninvited-guests",
+      "filename": "the-tale-of-mrs-tittlemouse-02-uninvited-guests.webp",
+      "modernAnchor": {
+        "chapterId": "tidy-mouse",
+        "blockId": "uninvited-guests"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p16-b03",
+        "sourceTextPage": 16
+      },
+      "prompt": "Mouse-sized sandy tunnel, same Mrs Tittlemouse with dustpan beside little black beetle's footprint tracks; ladybird on moss outside window, single visitor at a time foreground, no confrontation.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-02-uninvited-guests-v01.png",
+      "sourceSha256": "9d28c17d42a10e0c443a091bb2ec415289a1077791e675478d749766ae18ac30",
+      "driveFileId": "1tSd4yutmyhFCMGR2JDDAKBevTYVxQyId",
+      "gitBlobSha": "b9e905af793b0f3e3d40c590e1338a7d9190bd4f",
+      "outputBytes": 460738,
+      "outputDimensions": [1536, 1024]
+    },
+    {
+      "id": "generated-03-honey-trail",
+      "filename": "the-tale-of-mrs-tittlemouse-03-honey-trail.webp",
+      "modernAnchor": {
+        "chapterId": "mystery-honey",
+        "blockId": "honey-trail"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p33-b01",
+        "sourceTextPage": 33
+      },
+      "prompt": "Warm narrow under-hedge passage with sandy floor and roots, same mouse meets fuzzy yellow-black Babbitty Bumble; gentle surprised expressions.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-03-honey-trail-v01.png",
+      "sourceSha256": "4a951716d2ce881e90c1997ea335b539edb9c20f680d8f6af6674ed1bf4207fb",
+      "driveFileId": "1jcsfdEKczddNDAptkjuVxDKytbqCz_Lf",
+      "gitBlobSha": "207f24bdef4870895d55e26e0e1e9fdc6511cc20",
+      "outputBytes": 502188,
+      "outputDimensions": [1536, 1024]
+    },
+    {
+      "id": "generated-04-bees-nest",
+      "filename": "the-tale-of-mrs-tittlemouse-04-bees-nest.webp",
+      "modernAnchor": {
+        "chapterId": "mystery-honey",
+        "blockId": "bees-nest"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p39-b01",
+        "sourceTextPage": 39
+      },
+      "prompt": "Mouse at acorn storeroom full of moss with several yellow-black bumblebees peeping out; no attack, visual scale consistent.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-04-bees-nest-v01.png",
+      "sourceSha256": "c14c928b1c7f02286796764285c7fdf692c16074df157a2a3a2a630836a0bf1b",
+      "driveFileId": "1je5gKRRDf-cfGfFINartQXKuYK9Y0eu8",
+      "gitBlobSha": "b74ace278c4e6129fecdbffb83f1cc7bedbd95e5",
+      "outputBytes": 551886,
+      "outputDimensions": [1536, 1024]
+    },
+    {
+      "id": "generated-05-toad-in-chair",
+      "filename": "the-tale-of-mrs-tittlemouse-05-toad-in-chair.webp",
+      "modernAnchor": {
+        "chapterId": "wet-visitor",
+        "blockId": "toad-in-chair"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p40-b02",
+        "sourceTextPage": 40
+      },
+      "prompt": "Large round mottled tan/olive toad Mr Jackson wearing plum-purple coat over dark sage waistcoat, sitting in tiny rocking chair with wet feet, petite Thomasina in same dress holding mop; clearly friendly but untidy.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-05-toad-in-chair-v01.png",
+      "sourceSha256": "0e345cb6e72f98e468073a9629006005514ee4de6a6499019f8a54b9c47fe474",
+      "driveFileId": "1ixp4wR8hlvWqiE_e6FmYaxDqX7bL0Up0",
+      "gitBlobSha": "a4c740f83da1c606d6ef2db26688cbb1ff4b53c0",
+      "outputBytes": 667432,
+      "outputDimensions": [1536, 1024]
+    },
+    {
+      "id": "generated-06-dinner-mess",
+      "filename": "the-tale-of-mrs-tittlemouse-06-dinner-mess.webp",
+      "modernAnchor": {
+        "chapterId": "wet-visitor",
+        "blockId": "dinner-mess"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p51-b01",
+        "sourceTextPage": 51
+      },
+      "prompt": "Same toad and mouse at little wooden dinner table, pale thistledown seeds floating harmlessly, same damp coat, jar-free table, mouse exasperated.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-06-dinner-mess-v01.png",
+      "sourceSha256": "d7c5fc461829e6b5ee9a3be53712ce49a5e2a931eacb290892b25b373fd839dd",
+      "driveFileId": "1KrudOV6bQ35iqLrSfjYNzVidZa2hKgUR",
+      "gitBlobSha": "b1a4d2463da2dbe432378a76372a65e1bb9f2e54",
+      "outputBytes": 596228,
+      "outputDimensions": [1536, 1024]
+    },
+    {
+      "id": "generated-07-after-bees",
+      "filename": "the-tale-of-mrs-tittlemouse-07-after-bees.webp",
+      "modernAnchor": {
+        "chapterId": "too-many-guests",
+        "blockId": "after-bees"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p69-b02",
+        "sourceTextPage": 69
+      },
+      "prompt": "Thomasina alone in messy storeroom/ passage after visitors gone, moss and honey drops on sandy floor, wistful expression, no bees or toad present.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-07-after-bees-v01.png",
+      "sourceSha256": "726bf0acc4c001b111cd6fdb422450ac8cab3c1a3c96e0220dc228b8e5df6d19",
+      "driveFileId": "1olnw7cTp_V0xHZYOM-S3hvJdwQ3ZNNEZ",
+      "gitBlobSha": "9c053a7a96bb55a6241cd8422577d64228dd73db",
+      "outputBytes": 552572,
+      "outputDimensions": [1536, 1024]
+    },
+    {
+      "id": "generated-08-little-door",
+      "filename": "the-tale-of-mrs-tittlemouse-08-little-door.webp",
+      "modernAnchor": {
+        "chapterId": "too-many-guests",
+        "blockId": "little-door"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p70-b03",
+        "sourceTextPage": 70
+      },
+      "prompt": "Mouse carrying small bundle of twigs across doorway from hedge, carefully making opening mouse-sized, same house as cover.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-08-little-door-v01.png",
+      "sourceSha256": "3bb5fc77cf089e155854023c2e08a7f39d9b582fb1fa1c18d7ec1a5dee2fd901",
+      "driveFileId": "1f9_AaAV1AS0cbuZBlyGaxqNL1eYDA2d-",
+      "gitBlobSha": "61b059c78c0625d1cb0c9dcf6c582cf883b2b3ac",
+      "outputBytes": 530072,
+      "outputDimensions": [1536, 1024]
+    },
+    {
+      "id": "generated-09-spring-clean",
+      "filename": "the-tale-of-mrs-tittlemouse-09-spring-clean.webp",
+      "modernAnchor": {
+        "chapterId": "tea-party",
+        "blockId": "spring-clean"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p76-b02",
+        "sourceTextPage": 76
+      },
+      "prompt": "Same woodmouse dusts polished tiny spoons beside cosy furniture, clean sandy floors, gentle sunlight through little window.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-09-spring-clean-v01.png",
+      "sourceSha256": "365cd811e22bdb63cdb85476394edbb640638083a5a3effb0c4a3bb88e105545",
+      "driveFileId": "1GFtiVeAlmeIla2VnG-k30PzoE_zQEVyP",
+      "gitBlobSha": "43b1e8609c692a04fa45c76546067af4bea841b5",
+      "outputBytes": 576506,
+      "outputDimensions": [1536, 1024]
+    },
+    {
+      "id": "generated-10-tea-with-friends",
+      "filename": "the-tale-of-mrs-tittlemouse-10-tea-with-friends.webp",
+      "modernAnchor": {
+        "chapterId": "tea-party",
+        "blockId": "tea-with-friends"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p85-b01",
+        "sourceTextPage": 85
+      },
+      "prompt": "Warm sunny tea party; Thomasina and exactly five other mice inside tiny clean house, hands little acorn cup of honeydew through window to same big smiling mottled toad sitting outside in sun, narrow twig door visible.",
+      "status": "selected_visual_pass_exact_wif",
+      "sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-10-tea-with-friends-v01.png",
+      "sourceSha256": "2ade04362386173ce28400eea7661f2c67773abf08249e98e2fbef691c259fd6",
+      "driveFileId": "16A1PyrgrS7Ag0--sh69ZxRGum2DGzcOB",
+      "gitBlobSha": "d7f598026c542b1ad03136f950855be8306827a4",
+      "outputBytes": 643908,
+      "outputDimensions": [1536, 1024]
+    }
+  ],
+  "crossTitleContinuity": "Thomasina is the same tiny honey-brown woodmouse, cream belly, round ears and one long thin tail. In Flopsy Bunnies she is unadorned outdoors and receives soft wool attire only at Christmas. In her own housekeeper story the original pink-and-white stripe blouse with white ruff, red bow at nape, cream bib apron and blue striped skirt. Mr Jackson is substantially larger, mottled tan/olive toad, plum-purple coat and dark sage waistcoat. Flopsy cream shoulder wrap/soft blue apron, Benjamin russet red jacket, Peter blue jacket. Six small rabbits throughout; only explicitly show full count where composition allows. No repeated tail, ears, extra animals, clothing changes, text or graphic injury."
+}

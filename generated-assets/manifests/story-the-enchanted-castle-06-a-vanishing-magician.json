@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1GIBKTFCbzCAibzEUpKgtKJeJ5BHB8QjJ"
+  },
+  "expectedSourceName": "everhorn-story-house-b05-the-enchanted-castle-06-a-vanishing-magician.png",
+  "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-06-a-vanishing-magician.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

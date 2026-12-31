@@ -1,0 +1,129 @@
+[
+  {
+    "titleId": "the-flying-trunk",
+    "pdfLeaf": 268,
+    "printPage": 236,
+    "cropFractions": [0.17, 0.215, 0.84, 0.645],
+    "path": "the-flying-trunk/illustrations/historic/tegner-leaf-268.webp",
+    "alt": "A fanciful wooden trunk surrounded by leafy tendrils and flames.",
+    "paragraph": 48,
+    "modernBlock": "burned-trunk",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Original symbolic introductory ornament forecasts the burnt trunk; anchor near actual loss rather than prematurely spoiling ending.",
+    "outputSha256": "73a22e4c5c4940a62736ed26cb6eb89b10af0d8239511990f84f558289e69453",
+    "gitBlobSha": "9788e021697986f1865febb34a055ac5624c4aea",
+    "bytes": 61896,
+    "dimensions": [658, 648],
+    "status": "visual_pass",
+    "visualEvidence": "Actual crop viewed at decoded native dimensions; no scene mismatch. Source art retained as historically attributed, not a modern generated illustration.",
+    "classicPlacement": {
+      "chapterId": "page-08",
+      "blockId": "original-p048"
+    },
+    "modernPlacement": {
+      "chapterId": "the-show-in-the-sky",
+      "blockId": "burned-trunk"
+    }
+  },
+  {
+    "titleId": "the-flying-trunk",
+    "pdfLeaf": 269,
+    "printPage": 237,
+    "cropFractions": [0.403, 0.428, 0.855, 0.723],
+    "path": "the-flying-trunk/illustrations/historic/tegner-leaf-269.webp",
+    "alt": "A man in a robe receives an old travelling trunk at his door.",
+    "paragraph": 2,
+    "modernBlock": "old-trunk",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Narrative inset at the delivery paragraph. Decorative coin header not selected.",
+    "outputSha256": "9a44b0e5006619d7a6f3733e5f20fd9b9f8d0ba33308bd48e3382933ba241f47",
+    "gitBlobSha": "e9a3a1c9cd5bd809eec072d45e85606926ca1917",
+    "bytes": 33744,
+    "dimensions": [444, 445],
+    "status": "visual_pass",
+    "visualEvidence": "Actual crop viewed at decoded native dimensions; no scene mismatch. Source art retained as historically attributed, not a modern generated illustration.",
+    "classicPlacement": {
+      "chapterId": "page-01",
+      "blockId": "original-p002b"
+    },
+    "modernPlacement": {
+      "chapterId": "the-four-pennies",
+      "blockId": "old-trunk"
+    }
+  },
+  {
+    "titleId": "the-flying-trunk",
+    "pdfLeaf": 271,
+    "printPage": 239,
+    "cropFractions": [0.086, 0.063, 0.861, 0.824],
+    "path": "the-flying-trunk/illustrations/historic/tegner-leaf-271.webp",
+    "alt": "The merchant’s son tells a story to a royal family at a tea table.",
+    "paragraph": 15,
+    "modernBlock": "royal-tea",
+    "classicOnly": true,
+    "coverCandidate": false,
+    "selectionNotes": "Original Danish/European royal dress, not an accurate Turkish court; Classic-only historical attribution, modern composition separately culturally grounded.",
+    "outputSha256": "5ddeb4316af8c6676ba5e7a7ba0770226cda6171524a2654ec1a2dc81c27b1e5",
+    "gitBlobSha": "2e1958099d2959d5d3cbb7d442ca13af893a95e7",
+    "bytes": 150032,
+    "dimensions": [760, 1146],
+    "status": "visual_pass",
+    "visualEvidence": "Actual crop viewed at decoded native dimensions; no scene mismatch. Source art retained as historically attributed, not a modern generated illustration.",
+    "classicPlacement": {
+      "chapterId": "page-03",
+      "blockId": "original-p015"
+    }
+  },
+  {
+    "titleId": "the-flying-trunk",
+    "pdfLeaf": 275,
+    "printPage": 243,
+    "cropFractions": [0.081, 0.249, 0.835, 0.637],
+    "path": "the-flying-trunk/illustrations/historic/tegner-leaf-275.webp",
+    "alt": "A flying trunk glitters among fireworks above the illuminated city.",
+    "paragraph": 43,
+    "modernBlock": "fireworks-sky",
+    "classicOnly": false,
+    "coverCandidate": true,
+    "selectionNotes": "Stylised fireworks as distant sky scene, no operational details.",
+    "outputSha256": "87e5c785535da06d3cc70464d413c3f9c9fada18e6eff3d982442b57f950f7c4",
+    "gitBlobSha": "9a6b42defe0c788242e452a137fabc13dba8f759",
+    "bytes": 121074,
+    "dimensions": [740, 585],
+    "status": "visual_pass",
+    "visualEvidence": "Actual crop viewed at decoded native dimensions; no scene mismatch. Source art retained as historically attributed, not a modern generated illustration.",
+    "classicPlacement": {
+      "chapterId": "page-08",
+      "blockId": "original-p043"
+    },
+    "modernPlacement": {
+      "chapterId": "the-show-in-the-sky",
+      "blockId": "fireworks-sky"
+    }
+  },
+  {
+    "titleId": "the-flying-trunk",
+    "pdfLeaf": 276,
+    "printPage": 244,
+    "cropFractions": [0.348, 0.532, 0.693, 0.791],
+    "path": "the-flying-trunk/illustrations/historic/tegner-leaf-276.webp",
+    "alt": "A princess and attendant look out from a palace roof.",
+    "paragraph": 49,
+    "modernBlock": "waiting-princess",
+    "classicOnly": true,
+    "coverCandidate": false,
+    "selectionNotes": "Period tailpiece is narrative but European clothing, Classic-only to preserve respectful Modern Turkish setting.",
+    "outputSha256": "f2e07ab992b42374b157ad5257a6b2c38ab3587727592dd6fae15bc1ebf749bc",
+    "gitBlobSha": "0082cabfe7bbaf641eec839d1229748efe5d0c56",
+    "bytes": 20964,
+    "dimensions": [339, 390],
+    "status": "visual_pass",
+    "visualEvidence": "Actual crop viewed at decoded native dimensions; no scene mismatch. Source art retained as historically attributed, not a modern generated illustration.",
+    "classicPlacement": {
+      "chapterId": "page-08",
+      "blockId": "original-p049"
+    }
+  }
+]

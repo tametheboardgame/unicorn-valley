@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1atf-X490KDjW7L-UOsSiP2tAXzMhVRzX"
+  },
+  "expectedSourceName": "sh2-b05-urashima-taro-the-fisher-lad-04-palace-v01.png",
+  "destination": "public/stories/urashima-taro-the-fisher-lad/illustrations/generated/urashima-taro-the-fisher-lad-04-palace.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

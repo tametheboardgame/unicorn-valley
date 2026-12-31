@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1APD4m9Lsz68X1HGu9t0tKtBlV5wDf--o"
+  },
+  "expectedSourceName": "everhorn-story-house-b05-the-enchanted-castle-19-a-room-beneath-the-island.png",
+  "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-19-a-room-beneath-the-island.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,93 @@
+{
+  "title": "The Bremen Town Musicians",
+  "sourceTitle": "The Bremen Town Musicians",
+  "sourceHtml": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+  "sourceHtmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+  "printedEditionScan": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+  "printedScanSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+  "printedScanPhysicalLeaves": [164, 165, 166, 167],
+  "printedPages": "136–139",
+  "narrativeBlocks": 22,
+  "transcriptionLexicalTokens": 1285,
+  "rawScanOCRLexicalTokens": 1290,
+  "rawLexicalAgreementRatio": 0.9910679611650486,
+  "visuallyCheckedDifferences": [
+    {
+      "type": "replace",
+      "transcriptionTokens": ["bremen"],
+      "scanOCRTokens": ["bre", "men"],
+      "printedFormVerified": "Bre-men line break p136"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["determined"],
+      "scanOCRTokens": ["deter", "mined"],
+      "printedFormVerified": "deter-mined line break p137"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["uncomfortable"],
+      "scanOCRTokens": ["uncom", "fortable"],
+      "printedFormVerified": "uncom-fortable line break p137"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["in"],
+      "scanOCRTokens": ["ia"],
+      "printedFormVerified": "in, OCR ia, p137"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["perform"],
+      "scanOCRTokens": ["per", "form"],
+      "printedFormVerified": "per-form line break p138"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["reconnoitre"],
+      "scanOCRTokens": ["recon", "noitre"],
+      "printedFormVerified": "recon-noitre line break p138"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["captain"],
+      "scanOCRTokens": ["cap", "tain"],
+      "printedFormVerified": "cap-tain line break p139"
+    },
+    {
+      "type": "replace",
+      "transcriptionTokens": ["as", "you"],
+      "scanOCRTokens": ["as'you"],
+      "printedFormVerified": "as you, typographic speck between words on p139; named transcription uses ordinary spacing"
+    }
+  ],
+  "lexicalAgreementAfterScanOcrCorrections": 1.0,
+  "comparisonMethod": "Apply lexical comparison of entire named 1886 PG text against independently scanned original 1882 print. Inspect each difference visually against original print; correct only OCR/line-wrap noise. Preserve attributed PG punctuation, spelling and all prose and verse. Not a facsimile typography claim.",
+  "pageCount": 6,
+  "completeBlocks": 22,
+  "completeNarrativeSha256": "ae2993ddb3b00b134c2b7a2ecf0c99e45ec8cdffbeb68b623df1c438225e0a22",
+  "blockPageMap": {
+    "p001": "page-01",
+    "p002": "page-01",
+    "p003": "page-01",
+    "p004": "page-01",
+    "p005": "page-01",
+    "p006": "page-01",
+    "p007": "page-02",
+    "p008": "page-02",
+    "p009": "page-02",
+    "p010": "page-02",
+    "p011": "page-02",
+    "p012": "page-02",
+    "p013": "page-02",
+    "p014": "page-03",
+    "p015": "page-03",
+    "p016": "page-03",
+    "p017": "page-03",
+    "p018": "page-03",
+    "p019": "page-04",
+    "p020": "page-05",
+    "p021": "page-05",
+    "p022": "page-06"
+  }
+}

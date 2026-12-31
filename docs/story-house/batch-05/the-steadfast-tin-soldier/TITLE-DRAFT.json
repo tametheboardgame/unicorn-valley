@@ -1,0 +1,103 @@
+{
+  "id": "the-steadfast-tin-soldier",
+  "title": "The Steadfast Tin Soldier",
+  "historicalTitle": "The Gallant Tin Soldier",
+  "status": "title_ready_for_batch_integration",
+  "modern": {
+    "chapters": [
+      {
+        "id": "birthday-box",
+        "title": "The Birthday Box",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "midnight-toys",
+        "title": "The Toys at Midnight",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-paper-boat",
+        "title": "The Paper Boat",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-drain-and-the-fish",
+        "title": "The Drain and the Fish",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "a-little-tin-heart",
+        "title": "A Little Tin Heart",
+        "path": "chapters/05.md"
+      }
+    ],
+    "wordCount": 517
+  },
+  "classic": {
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Gallant Tin Soldier",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "Continued (2)",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "Continued (3)",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "Continued (4)",
+        "path": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "Continued (5)",
+        "path": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "Continued (6)",
+        "path": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "Continued (7)",
+        "path": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "Continued (8)",
+        "path": "editions/full-classic/pages/page-08.md"
+      }
+    ],
+    "wordCount": 1760,
+    "sourceParagraphMap": {
+      "original-p001": "page-01",
+      "original-p002": "page-02",
+      "original-p003": "page-03",
+      "original-p004": "page-03",
+      "original-p005a": "page-04",
+      "original-p005b": "page-05",
+      "original-p006": "page-06",
+      "original-p007": "page-06",
+      "original-p008a": "page-07",
+      "original-p008b": "page-07",
+      "original-p008c": "page-07",
+      "original-p009": "page-08"
+    }
+  },
+  "art": {
+    "historic": 4,
+    "planned": 10,
+    "selectedNew": 10,
+    "coverSceneId": "02-paper-dancer",
+    "historicCoverLeaf": 491
+  },
+  "editorialSafeguards": "Modern preserves the one-legged tin toy’s courage, dancer, goblin, paper boat, rat, fish, return, tragic loss, heart and blackened spangle; no disability stigma or injury imagery, no graphic fire/fish preparation, child-appropriate empathy and fires are never play. Classic includes historical gender language, soldier’s shame about crying/calling help, a brief death rhyme and bittersweet toy loss; recommend adult co-reading if needed."
+}

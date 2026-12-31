@@ -1,0 +1,82 @@
+{
+  "runId": 52879892145,
+  "workflow": "Materialise Generated Asset from Drive",
+  "sourceManifestHead": "9373dc2fa78b932ba88f3927f41a302bc053e0be",
+  "materialisedHead": "1c7cd3a5ec75e54ddd5e19a08f480b00a4514bde",
+  "materialisedTree": "78903ea6cf74fc55fea57548c43b7cf191db0d39",
+  "result": "success: exact Git object SHA and byte count equal independently decoded expected output",
+  "assets": [
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/01-the-colchester-princess.webp",
+      "sha256": "34efaa4965689ff0217203a4c50c0b9fc04601ff7d716ad730c47feac58d96b0",
+      "gitBlobSha": "db4319e38ed043dca3a0e6a474de18f210e4de4e",
+      "bytes": 622966,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1At9wnWCwiSIJe_uBROda3_2Za5AW2CRy"
+    },
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/02-a-shared-meal.webp",
+      "sha256": "d86be716a288e0f61397bd8d44257190513aa26a9d4c2080dc6d5ead5d45e489",
+      "gitBlobSha": "201b8e5ff179cff3553e7e3cb919b5fa30386476",
+      "bytes": 535686,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1VK60OCXz652o9AlvdqDUXVRw6dXMx2_X"
+    },
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/03-the-thorn-hedge.webp",
+      "sha256": "96e401c73b7faac4217c07d9790c05118e13cd716964ec33b75415909524d696",
+      "gitBlobSha": "42528d3ee900d4e9298296a3d203ef2114eea477",
+      "bytes": 664696,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1MnP6WC6JEyrIJ5_oADZqVitsEn75yxeE"
+    },
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/04-three-golden-guardians.webp",
+      "sha256": "bd7b6f598a2d594594de29618bf49ba35b86d42adda491ea862665a9032d1829",
+      "gitBlobSha": "36cb910ddf97f0cd26fdf8af66c0c6f35f3225c7",
+      "bytes": 590980,
+      "dimensions": [1199, 1312],
+      "sourceDriveId": "1oO9bnutfnWCjzUzyHORxxfBcszXyQKBq"
+    },
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/05-three-kind-gifts.webp",
+      "sha256": "11eba7fa4367f34d8420c37972f2762efa43f14eed7ea5aef4f5cdd2d430455e",
+      "gitBlobSha": "768dacf41e8d6a9c221cbb5eb30b3f26670be111",
+      "bytes": 610600,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1_GyBzGuXdLSltk0t6EUFvg5hVcZU8QZM"
+    },
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/06-a-new-friend.webp",
+      "sha256": "fbbea70b3951dddbadf4316022fa5a22d557c6f5f550bf996d3fd85afc887dfa",
+      "gitBlobSha": "d337ce93677c9f590ce6ecd36be6c9eb2f781d0e",
+      "bytes": 611906,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1MO_Q4jaPM-dQe56-Bqyo8XPcHL7jIfwl"
+    },
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/07-a-different-journey.webp",
+      "sha256": "71fe9e958d42825942fa9aa786f0bdf26630f362c073eeaa749c7bdf287ca3ce",
+      "gitBlobSha": "6e0bcb67dbfa44f98dadb0c7fb76741b07f8b7c9",
+      "bytes": 565634,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1uV7gD4KIf2fszmbqKLc1hSxbCUa5jZU4"
+    },
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/08-the-cobbler.webp",
+      "sha256": "d9f0fc8d0ca65ab1ca8810057da9fb07da432fa06598c86f019e36af5a0561ce",
+      "gitBlobSha": "ec6b1011910db911e833f894f1dc136ddcb838aa",
+      "bytes": 636152,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1f0_LGGlZHbSnDXbYIIoT9yqh0NRvS-FQ"
+    },
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/generated/09-two-happy-homes.webp",
+      "sha256": "a699b4bee87ae59099bcda2e4254203a59081798f64e904f0587e3719c7db77d",
+      "gitBlobSha": "f643cc67a7112ebd35de0583753c4f5357c3b631",
+      "bytes": 631238,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1tuLBILqhAIQqXyUrB_03HBN9FVHLx2fH"
+    }
+  ]
+}

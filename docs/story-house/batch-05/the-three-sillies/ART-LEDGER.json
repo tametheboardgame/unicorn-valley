@@ -1,0 +1,156 @@
+{
+  "title": "the-three-sillies",
+  "status": "Selected all originals, exact approved Drive readback and actual WIF output hashes verified; integrated release pending",
+  "assets": [
+    {
+      "scene": "01-a-worry-in-the-cellar",
+      "chapterId": "a-worry-in-the-cellar",
+      "blockId": "mallet-worry",
+      "alt": "The farmer’s daughter notices an old wooden mallet stored in the cellar beam beside the apple-juice cask.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3774878,
+        "sha256": "40ac956dab9219ddb8000205183342dd8e419814b0ad80c9131ebcf3c57f0740",
+        "md5": "6e8273be8770c19248ed9065e3152227",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1Wto_tcZLX5En2ap--nuEX0-8tVxlUGT8",
+      "driveName": "everhorn-story-house-b05-the-three-sillies-01-a-worry-in-the-cellar.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Anchor adult daughter with dark side braid, blue dress, rust sash, wooden mallet secured overhead, cask and puddle, same scene and safe imagery.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-sillies-01-a-worry-in-the-cellar.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-sillies/illustrations/generated/01-a-worry-in-the-cellar.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 589848,
+        "sha256": "bbff1cc1d3c8086c3673b070d6bec3c94bebef68e6e5b23fee5c86f89607bc07",
+        "gitBlobSha": "1e1465490992c34c7d99693ded05617f67f7d523"
+      }
+    },
+    {
+      "scene": "02-three-worried-people",
+      "chapterId": "three-worried-people",
+      "blockId": "the-simple-answer",
+      "alt": "The traveller finds three worried adults sitting beside the cask and reassures them.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3799106,
+        "sha256": "d4b42d5ca0562152de942b06ad31c703856038a8dbd62aea5168e02d1559ca31",
+        "md5": "6a72fd50b0a387c65603ea79a48a8586",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1nYSmIhgyxDrZAF_KwIHCknG_0McVFLuK",
+      "driveName": "everhorn-story-house-b05-the-three-sillies-02-three-worried-people.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact daughter, parents and ginger traveller anchor; reassuring group, mallet visible safely stored on shelf and/or secured in the beam, no falling object; depicts discovery/reassurance within the passage, no claim of a specific removal moment.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-sillies-02-three-worried-people.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-sillies/illustrations/generated/02-three-worried-people.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 618668,
+        "sha256": "5f30fc69a5b168604bd1161c1b15c7b35beb4dcf4772e84ed6cd0541ebf080c2",
+        "gitBlobSha": "26ed95158302be1dda33de730e12bf83cd9fbfe3"
+      }
+    },
+    {
+      "scene": "03-cow-and-roof",
+      "chapterId": "cow-and-roof",
+      "blockId": "grass-on-the-roof",
+      "alt": "A woman and her cow stand beside a cottage with grass growing on its thatched roof.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3851227,
+        "sha256": "f2cd53942102be3bec6db22a90a3d4b0ee52089f4ed8530362fff84526a67461",
+        "md5": "feedceac57528cbfdfca6b533de5b541",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1vK1u5kFmbED_1eKh_PFa6WHh7aRcoC3d",
+      "driveName": "everhorn-story-house-b05-the-three-sillies-03-cow-and-roof.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact solo traveller, distinct mustard/green-apron cow woman, one brown-and-white cow with four feet safely on ground, small roof grass and unused ladder, no ropes.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-sillies-03-cow-and-roof.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-sillies/illustrations/generated/03-cow-and-roof.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 664716,
+        "sha256": "3a37a71bc20b4ebac10380fb6d43f6098a7bdc216440a4067a4bce509c5978c2",
+        "gitBlobSha": "0c7e92a3df07429e955d108cc1b39726926df6b2"
+      }
+    },
+    {
+      "scene": "04-troublesome-trousers",
+      "chapterId": "troublesome-trousers",
+      "blockId": "trousers",
+      "alt": "An inn guest examines the trousers he has hung on the chest of drawers while the traveller shows him an easier way.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3619841,
+        "sha256": "90a229e9fd90d8b000e0fc15325c6bc0efe9c075b7891ea6b1c97c440478e32a",
+        "md5": "df928d63642bef65a7b034c54875dbbb",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1KcB2tRuEPW__Xba9QD8f_VHCmEfrCVtm",
+      "driveName": "everhorn-story-house-b05-the-three-sillies-04-troublesome-trousers.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact traveller and distinct fully clothed inn guest, spare pair hung on drawer knobs, two separate adult figures, no exposure.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-sillies-04-troublesome-trousers.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-sillies/illustrations/generated/04-troublesome-trousers.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 595914,
+        "sha256": "dd74d65b245f55a5f33f3c4c7735216df069b77a095ef2a2a9c54f0f3d928692",
+        "gitBlobSha": "cad07be69119e34199377fbf9a8de98f71f89ff4"
+      }
+    },
+    {
+      "scene": "05-the-moon-in-the-pond",
+      "chapterId": "the-moon-in-the-pond",
+      "blockId": "moon-reflection",
+      "alt": "The traveller gestures towards the full moon above a pond while the villagers look up in surprise.",
+      "selectedRevision": 2,
+      "sourcePng": {
+        "size": 3512333,
+        "sha256": "2559155a4dfdf3b5fe5cb7b17aa567b5777ad05863b9c9a8ff4a8fe4eb43f523",
+        "md5": "dfceeaff8eda1b4affcce985f428a270",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "16zCTDtwz0qWHM1-d50DAyXaGkFBs87-9",
+      "driveName": "everhorn-story-house-b05-the-three-sillies-05-the-moon-in-the-pond.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Revised second output: first incorrectly included his family; rejected. New four unrelated villagers with distinct faces/clothes, traveller exact, one moon and matching reflection directly below, everyone dry bank. Cover portrait center retains traveller and moon/reflection.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-sillies-05-the-moon-in-the-pond.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-sillies/illustrations/generated/05-the-moon-in-the-pond.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 556008,
+        "sha256": "029a0a6f0046dbe9a3f559850b5391e03845e9b4746895e25775f202e54d4e37",
+        "gitBlobSha": "95265c5898bdec0eb54c23d9afec3ed6e83e3f6f"
+      }
+    },
+    {
+      "scene": "06-home-again",
+      "chapterId": "home-again",
+      "blockId": "home-and-laughter",
+      "alt": "The traveller and farmer’s daughter smile at one another around a farmhouse supper table with her parents.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3556778,
+        "sha256": "142e5d3edd5b8d36cf12c7fb347dec841b1c463e1d2330ad153f7ca89a42b4b3",
+        "md5": "6416c03f858c60de6bd68893169c2cf1",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1eO-yy3pr8oP6HBTQsbxUDLdZSU7K8-kJ",
+      "driveName": "everhorn-story-house-b05-the-three-sillies-06-home-again.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact original family four adults reunited at supper table, same faces/hair/clothing, different upstairs kitchen, jug and supper.",
+      "sourceManifest": "generated-assets/manifests/story-b05-the-three-sillies-06-home-again.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-three-sillies/illustrations/generated/06-home-again.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 594282,
+        "sha256": "12ac9f9ca0577c61cf57563533629a1d6e6343cd9c73762221fc5a6cd931fe9e",
+        "gitBlobSha": "2dbdac049f36740a5b85cafc5ae6b4aca7b72083"
+      }
+    }
+  ]
+}

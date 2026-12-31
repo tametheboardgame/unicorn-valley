@@ -1,0 +1,147 @@
+{
+  "titleId": "the-bremen-town-musicians",
+  "status": "all_actual_art_wif_materialised_exact",
+  "imagegenResetEpoch": 1798678177,
+  "imagegenResetUtc": "2026-12-31T00:49:37Z",
+  "plannedModernImages": 8,
+  "coverScene": "05-greatest-noise",
+  "referenceOrder": [
+    "05-greatest-noise",
+    "01-new-plan",
+    "02-friend-on-road",
+    "03-cat-and-cockerel",
+    "04-light-in-woods",
+    "06-warm-supper",
+    "07-footsteps-in-dark",
+    "08-own-home"
+  ],
+  "visualBible": "**Character bible**: Donkey, elderly medium grey coat, dark charcoal mane short and upright, long ears with black tips, white muzzle, pale belly, four natural hooves (no anthropomorphic clothes). Holdfast, elderly medium-large hound, warm russet-and-white patches, floppy ears, greying nose, long tail, gentle dark eyes (natural four paws, no collar). Cat, older small black-and-ivory cat, black ears and tail, ivory chest, green eyes, natural four paws and one tail. Chanticleer, adult rooster, red comb and wattles, chestnut and gold neck feathers, black-green arched tail, natural wings, two feet. Relative size: donkey largest, hound medium, cat small, rooster smallest; coherent anatomy. Never duplicate an animal or add a fifth companion. Old mill of pale sandstone and weathered wooden wheel, winding road to Bremen, gently dramatic twilight forest, stone-and-timber cottage with glowing tall window, fireplace and stable; no film/game aesthetics. Robbers are ordinary adult humans, not monsters except their own imagined account, avoid caricature and graphic violence. \n**Editorial**: retain all four threatened old animals escaping and forming a band, companions joining in exact order, camp in woods, discovery of robbers’ meal, signature four-animal stack and sounds (no copyrighted melody or audio), robbers frightened away, safe meal, returning robber terrified of shadows and sounds, home instead of reaching Bremen. No animal death, bites, kicks, glass-breaking, weapons or instructional confrontation; the clever animals make noise rather than hurt anyone. Community confirmation cottage abandoned and belongings returned; no encouragement to enter occupied houses. Protect dignity of older companions.",
+  "scenes": [
+    {
+      "scene": "01-new-plan",
+      "chapterId": "new-plan",
+      "blockId": "new-plan",
+      "title": "The Donkey's New Plan",
+      "alt": "Old grey donkey leaving sandstone mill on sunlit path, sacks piled by wheel, donkey carries no heavy sacks, expressive hopeful eyes.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Character bible**: Donkey, elderly medium grey coat, dark charcoal mane short and upright, long ears with black tips, white muzzle, pale belly, four natural hooves (no anthropomorphic clothes). Holdfast, elderly medium-large hound, warm russet-and-white patches, floppy ears, greying nose, long tail, gentle dark eyes (natural four paws, no collar). Cat, older small black-and-ivory cat, black ears and tail, ivory chest, green eyes, natural four paws and one tail. Chanticleer, adult rooster, red comb and wattles, chestnut and gold neck feathers, black-green arched tail, natural wings, two feet. Relative size: donkey largest, hound medium, cat small, rooster smallest; coherent anatomy. Never duplicate an animal or add a fifth companion. Old mill of pale sandstone and weathered wooden wheel, winding road to Bremen, gently dramatic twilight forest, stone-and-timber cottage with glowing tall window, fireplace and stable; no film/game aesthetics. Robbers are ordinary adult humans, not monsters except their own imagined account, avoid caricature and graphic violence. \n**Editorial**: retain all four threatened old animals escaping and forming a band, companions joining in exact order, camp in woods, discovery of robbers’ meal, signature four-animal stack and sounds (no copyrighted melody or audio), robbers frightened away, safe meal, returning robber terrified of shadows and sounds, home instead of reaching Bremen. No animal death, bites, kicks, glass-breaking, weapons or instructional confrontation; the clever animals make noise rather than hurt anyone. Community confirmation cottage abandoned and belongings returned; no encouragement to enter occupied houses. Protect dignity of older companions. Scene: old grey donkey leaving sandstone mill on sunlit path, sacks piled by wheel, donkey carries no heavy sacks, expressive hopeful eyes. Classic p001; cover not needed.",
+      "sourceName": "sh2-b05-the-bremen-town-musicians-01-new-plan-v01.png",
+      "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-01-new-plan.webp",
+      "classicPlacement": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "stage": "selected_actual_wif_output_exact",
+      "coverCandidate": false
+    },
+    {
+      "scene": "02-friend-on-road",
+      "chapterId": "friend-on-road",
+      "blockId": "friend-on-road",
+      "title": "A Friend on the Road",
+      "alt": "Donkey beside tired russet-and-white hound on broad woodland road, dog rising with happy wag, exactly two animals.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Character bible**: Donkey, elderly medium grey coat, dark charcoal mane short and upright, long ears with black tips, white muzzle, pale belly, four natural hooves (no anthropomorphic clothes). Holdfast, elderly medium-large hound, warm russet-and-white patches, floppy ears, greying nose, long tail, gentle dark eyes (natural four paws, no collar). Cat, older small black-and-ivory cat, black ears and tail, ivory chest, green eyes, natural four paws and one tail. Chanticleer, adult rooster, red comb and wattles, chestnut and gold neck feathers, black-green arched tail, natural wings, two feet. Relative size: donkey largest, hound medium, cat small, rooster smallest; coherent anatomy. Never duplicate an animal or add a fifth companion. Old mill of pale sandstone and weathered wooden wheel, winding road to Bremen, gently dramatic twilight forest, stone-and-timber cottage with glowing tall window, fireplace and stable; no film/game aesthetics. Robbers are ordinary adult humans, not monsters except their own imagined account, avoid caricature and graphic violence. \n**Editorial**: retain all four threatened old animals escaping and forming a band, companions joining in exact order, camp in woods, discovery of robbers’ meal, signature four-animal stack and sounds (no copyrighted melody or audio), robbers frightened away, safe meal, returning robber terrified of shadows and sounds, home instead of reaching Bremen. No animal death, bites, kicks, glass-breaking, weapons or instructional confrontation; the clever animals make noise rather than hurt anyone. Community confirmation cottage abandoned and belongings returned; no encouragement to enter occupied houses. Protect dignity of older companions. Scene: donkey beside tired russet-and-white hound on broad woodland road, dog rising with happy wag, exactly two animals. Classic p004.",
+      "sourceName": "sh2-b05-the-bremen-town-musicians-02-friend-on-road-v01.png",
+      "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
+      "classicPlacement": {
+        "chapterId": "page-01",
+        "blockId": "p004"
+      },
+      "stage": "selected_actual_wif_output_exact",
+      "coverCandidate": false
+    },
+    {
+      "scene": "03-cat-and-cockerel",
+      "chapterId": "cat-and-cockerel",
+      "blockId": "cat-and-cockerel",
+      "title": "A Cat and a Cockerel",
+      "alt": "Donkey, holdfast and black-and-white cat look up at chestnut rooster with red comb on wooden farm gate; exactly four animals and no other birds or humans.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Character bible**: Donkey, elderly medium grey coat, dark charcoal mane short and upright, long ears with black tips, white muzzle, pale belly, four natural hooves (no anthropomorphic clothes). Holdfast, elderly medium-large hound, warm russet-and-white patches, floppy ears, greying nose, long tail, gentle dark eyes (natural four paws, no collar). Cat, older small black-and-ivory cat, black ears and tail, ivory chest, green eyes, natural four paws and one tail. Chanticleer, adult rooster, red comb and wattles, chestnut and gold neck feathers, black-green arched tail, natural wings, two feet. Relative size: donkey largest, hound medium, cat small, rooster smallest; coherent anatomy. Never duplicate an animal or add a fifth companion. Old mill of pale sandstone and weathered wooden wheel, winding road to Bremen, gently dramatic twilight forest, stone-and-timber cottage with glowing tall window, fireplace and stable; no film/game aesthetics. Robbers are ordinary adult humans, not monsters except their own imagined account, avoid caricature and graphic violence. \n**Editorial**: retain all four threatened old animals escaping and forming a band, companions joining in exact order, camp in woods, discovery of robbers’ meal, signature four-animal stack and sounds (no copyrighted melody or audio), robbers frightened away, safe meal, returning robber terrified of shadows and sounds, home instead of reaching Bremen. No animal death, bites, kicks, glass-breaking, weapons or instructional confrontation; the clever animals make noise rather than hurt anyone. Community confirmation cottage abandoned and belongings returned; no encouragement to enter occupied houses. Protect dignity of older companions. Scene: donkey, Holdfast and black-and-white cat look up at chestnut rooster with red comb on wooden farm gate; exactly four animals and no other birds or humans. Classic p013.",
+      "sourceName": "sh2-b05-the-bremen-town-musicians-03-cat-and-cockerel-v01.png",
+      "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
+      "classicPlacement": {
+        "chapterId": "page-02",
+        "blockId": "p013"
+      },
+      "stage": "selected_actual_wif_output_exact",
+      "coverCandidate": false
+    },
+    {
+      "scene": "04-light-in-woods",
+      "chapterId": "light-in-woods",
+      "blockId": "light-in-woods",
+      "title": "A Light in the Woods",
+      "alt": "Night forest, donkey looks through warmly lit stone cottage window, three friends nearby, exactly four animals, silhouettes of seated ordinary robbers inside optional.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Character bible**: Donkey, elderly medium grey coat, dark charcoal mane short and upright, long ears with black tips, white muzzle, pale belly, four natural hooves (no anthropomorphic clothes). Holdfast, elderly medium-large hound, warm russet-and-white patches, floppy ears, greying nose, long tail, gentle dark eyes (natural four paws, no collar). Cat, older small black-and-ivory cat, black ears and tail, ivory chest, green eyes, natural four paws and one tail. Chanticleer, adult rooster, red comb and wattles, chestnut and gold neck feathers, black-green arched tail, natural wings, two feet. Relative size: donkey largest, hound medium, cat small, rooster smallest; coherent anatomy. Never duplicate an animal or add a fifth companion. Old mill of pale sandstone and weathered wooden wheel, winding road to Bremen, gently dramatic twilight forest, stone-and-timber cottage with glowing tall window, fireplace and stable; no film/game aesthetics. Robbers are ordinary adult humans, not monsters except their own imagined account, avoid caricature and graphic violence. \n**Editorial**: retain all four threatened old animals escaping and forming a band, companions joining in exact order, camp in woods, discovery of robbers’ meal, signature four-animal stack and sounds (no copyrighted melody or audio), robbers frightened away, safe meal, returning robber terrified of shadows and sounds, home instead of reaching Bremen. No animal death, bites, kicks, glass-breaking, weapons or instructional confrontation; the clever animals make noise rather than hurt anyone. Community confirmation cottage abandoned and belongings returned; no encouragement to enter occupied houses. Protect dignity of older companions. Scene: night forest, donkey looks through warmly lit stone cottage window, three friends nearby, exactly four animals, silhouettes of seated ordinary robbers inside optional. Historic matching headpiece at Classic p015 and Modern alternate scene04. No instrumental scene.",
+      "sourceName": "sh2-b05-the-bremen-town-musicians-04-light-in-woods-v01.png",
+      "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp",
+      "classicPlacement": {
+        "chapterId": "page-03",
+        "blockId": "p015"
+      },
+      "stage": "selected_actual_wif_output_exact",
+      "coverCandidate": false
+    },
+    {
+      "scene": "05-greatest-noise",
+      "chapterId": "greatest-noise",
+      "blockId": "greatest-noise",
+      "title": "The Greatest Noise",
+      "alt": "Exactly one natural donkey at bottom front hooves on sill, one russet hound standing securely on donkey’s back, one small black-and-white cat standing on hound's back and one chestnut rooster perched on cat, all four heads and bodies legible; vertical stack in centre of 1536×1024, full figure within portrait-safe crop, stone cottage window warm glow, no damaged glass, no people necessary, no limbs merged.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Character bible**: Donkey, elderly medium grey coat, dark charcoal mane short and upright, long ears with black tips, white muzzle, pale belly, four natural hooves (no anthropomorphic clothes). Holdfast, elderly medium-large hound, warm russet-and-white patches, floppy ears, greying nose, long tail, gentle dark eyes (natural four paws, no collar). Cat, older small black-and-ivory cat, black ears and tail, ivory chest, green eyes, natural four paws and one tail. Chanticleer, adult rooster, red comb and wattles, chestnut and gold neck feathers, black-green arched tail, natural wings, two feet. Relative size: donkey largest, hound medium, cat small, rooster smallest; coherent anatomy. Never duplicate an animal or add a fifth companion. Old mill of pale sandstone and weathered wooden wheel, winding road to Bremen, gently dramatic twilight forest, stone-and-timber cottage with glowing tall window, fireplace and stable; no film/game aesthetics. Robbers are ordinary adult humans, not monsters except their own imagined account, avoid caricature and graphic violence. \n**Editorial**: retain all four threatened old animals escaping and forming a band, companions joining in exact order, camp in woods, discovery of robbers’ meal, signature four-animal stack and sounds (no copyrighted melody or audio), robbers frightened away, safe meal, returning robber terrified of shadows and sounds, home instead of reaching Bremen. No animal death, bites, kicks, glass-breaking, weapons or instructional confrontation; the clever animals make noise rather than hurt anyone. Community confirmation cottage abandoned and belongings returned; no encouragement to enter occupied houses. Protect dignity of older companions. Scene: exactly one natural donkey at bottom front hooves on sill, one russet hound standing securely on donkey’s back, one small black-and-white cat standing on hound's back and one chestnut rooster perched on cat, all four heads and bodies legible; vertical stack in centre of 1536×1024, full figure within portrait-safe crop, stone cottage window warm glow, no damaged glass, no people necessary, no limbs merged. Classic p019. Strict visual rejection if any fifth animal, impossible anatomy, swapped ordering, missing rooster, or clipped stack.",
+      "sourceName": "sh2-b05-the-bremen-town-musicians-05-greatest-noise-v01.png",
+      "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+      "classicPlacement": {
+        "chapterId": "page-04",
+        "blockId": "p019"
+      },
+      "stage": "selected_actual_wif_output_exact",
+      "coverCandidate": true
+    },
+    {
+      "scene": "06-warm-supper",
+      "chapterId": "warm-supper",
+      "blockId": "warm-supper",
+      "title": "A Warm Supper",
+      "alt": "Exactly four animal friends eating the safe meal together around rustic wooden kitchen table after robbers' departure, donkey head near table, hound and cat from plates on ground, rooster pecking grains, warm candlelight, no human diners.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Character bible**: Donkey, elderly medium grey coat, dark charcoal mane short and upright, long ears with black tips, white muzzle, pale belly, four natural hooves (no anthropomorphic clothes). Holdfast, elderly medium-large hound, warm russet-and-white patches, floppy ears, greying nose, long tail, gentle dark eyes (natural four paws, no collar). Cat, older small black-and-ivory cat, black ears and tail, ivory chest, green eyes, natural four paws and one tail. Chanticleer, adult rooster, red comb and wattles, chestnut and gold neck feathers, black-green arched tail, natural wings, two feet. Relative size: donkey largest, hound medium, cat small, rooster smallest; coherent anatomy. Never duplicate an animal or add a fifth companion. Old mill of pale sandstone and weathered wooden wheel, winding road to Bremen, gently dramatic twilight forest, stone-and-timber cottage with glowing tall window, fireplace and stable; no film/game aesthetics. Robbers are ordinary adult humans, not monsters except their own imagined account, avoid caricature and graphic violence. \n**Editorial**: retain all four threatened old animals escaping and forming a band, companions joining in exact order, camp in woods, discovery of robbers’ meal, signature four-animal stack and sounds (no copyrighted melody or audio), robbers frightened away, safe meal, returning robber terrified of shadows and sounds, home instead of reaching Bremen. No animal death, bites, kicks, glass-breaking, weapons or instructional confrontation; the clever animals make noise rather than hurt anyone. Community confirmation cottage abandoned and belongings returned; no encouragement to enter occupied houses. Protect dignity of older companions. Scene: exactly four animal friends eating the safe meal together around rustic wooden kitchen table after robbers' departure, donkey head near table, hound and cat from plates on ground, rooster pecking grains, warm candlelight, no human diners. Classic p019 (meal).",
+      "sourceName": "sh2-b05-the-bremen-town-musicians-06-warm-supper-v01.png",
+      "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp",
+      "classicPlacement": {
+        "chapterId": "page-04",
+        "blockId": "p019"
+      },
+      "stage": "selected_actual_wif_output_exact",
+      "coverCandidate": false
+    },
+    {
+      "scene": "07-footsteps-in-dark",
+      "chapterId": "footsteps-in-dark",
+      "blockId": "footsteps-in-dark",
+      "title": "Footsteps in the Dark",
+      "alt": "Dark cottage door with startled robber retreating, black-and-white cat's eyes reflecting light beside hearth, dog barking from safe distance, other animals not required in frame.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Character bible**: Donkey, elderly medium grey coat, dark charcoal mane short and upright, long ears with black tips, white muzzle, pale belly, four natural hooves (no anthropomorphic clothes). Holdfast, elderly medium-large hound, warm russet-and-white patches, floppy ears, greying nose, long tail, gentle dark eyes (natural four paws, no collar). Cat, older small black-and-ivory cat, black ears and tail, ivory chest, green eyes, natural four paws and one tail. Chanticleer, adult rooster, red comb and wattles, chestnut and gold neck feathers, black-green arched tail, natural wings, two feet. Relative size: donkey largest, hound medium, cat small, rooster smallest; coherent anatomy. Never duplicate an animal or add a fifth companion. Old mill of pale sandstone and weathered wooden wheel, winding road to Bremen, gently dramatic twilight forest, stone-and-timber cottage with glowing tall window, fireplace and stable; no film/game aesthetics. Robbers are ordinary adult humans, not monsters except their own imagined account, avoid caricature and graphic violence. \n**Editorial**: retain all four threatened old animals escaping and forming a band, companions joining in exact order, camp in woods, discovery of robbers’ meal, signature four-animal stack and sounds (no copyrighted melody or audio), robbers frightened away, safe meal, returning robber terrified of shadows and sounds, home instead of reaching Bremen. No animal death, bites, kicks, glass-breaking, weapons or instructional confrontation; the clever animals make noise rather than hurt anyone. Community confirmation cottage abandoned and belongings returned; no encouragement to enter occupied houses. Protect dignity of older companions. Scene: dark cottage door with startled robber retreating, black-and-white cat's eyes reflecting light beside hearth, dog barking from safe distance, other animals not required in frame. No contact, bite, kick, scratching, fire-setting or weapon. Modern adapts Classic p020–21; no generated illustration in Classic if inconsistent count or event. Actual historic dream-like robber tailpiece Classic only.",
+      "sourceName": "sh2-b05-the-bremen-town-musicians-07-footsteps-in-dark-v01.png",
+      "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp",
+      "classicPlacement": null,
+      "stage": "selected_actual_wif_output_exact",
+      "coverCandidate": false
+    },
+    {
+      "scene": "08-own-home",
+      "chapterId": "own-home",
+      "blockId": "own-home",
+      "title": "Their Own Little Home",
+      "alt": "Four friends together outside cottage in sunny garden, natural postures, one lute and drum may lean decoratively unused against wall, no musical score/text, exactly four animals, cottage recognisable from previous scenes.",
+      "prompt": "Original age-seven illustrated fairy-tale picture book; natural richly layered traditional gouache and watercolour, fine ink details, gentle expressive faces, subtle paper grain, period-appropriate clothing, richly detailed composition. Landscape 1536x1024. Centre-safe only where cover candidate. No visible lettering, film styling, logos, watermark, borders or proprietary character designs. **Character bible**: Donkey, elderly medium grey coat, dark charcoal mane short and upright, long ears with black tips, white muzzle, pale belly, four natural hooves (no anthropomorphic clothes). Holdfast, elderly medium-large hound, warm russet-and-white patches, floppy ears, greying nose, long tail, gentle dark eyes (natural four paws, no collar). Cat, older small black-and-ivory cat, black ears and tail, ivory chest, green eyes, natural four paws and one tail. Chanticleer, adult rooster, red comb and wattles, chestnut and gold neck feathers, black-green arched tail, natural wings, two feet. Relative size: donkey largest, hound medium, cat small, rooster smallest; coherent anatomy. Never duplicate an animal or add a fifth companion. Old mill of pale sandstone and weathered wooden wheel, winding road to Bremen, gently dramatic twilight forest, stone-and-timber cottage with glowing tall window, fireplace and stable; no film/game aesthetics. Robbers are ordinary adult humans, not monsters except their own imagined account, avoid caricature and graphic violence. \n**Editorial**: retain all four threatened old animals escaping and forming a band, companions joining in exact order, camp in woods, discovery of robbers’ meal, signature four-animal stack and sounds (no copyrighted melody or audio), robbers frightened away, safe meal, returning robber terrified of shadows and sounds, home instead of reaching Bremen. No animal death, bites, kicks, glass-breaking, weapons or instructional confrontation; the clever animals make noise rather than hurt anyone. Community confirmation cottage abandoned and belongings returned; no encouragement to enter occupied houses. Protect dignity of older companions. Scene: four friends together outside cottage in sunny garden, natural postures, one lute and drum may lean decoratively unused against wall, no musical score/text, exactly four animals, cottage recognisable from previous scenes. Classic p022; modern details about returned belongings and music are original.",
+      "sourceName": "sh2-b05-the-bremen-town-musicians-08-own-home-v01.png",
+      "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
+      "classicPlacement": {
+        "chapterId": "page-06",
+        "blockId": "p022"
+      },
+      "stage": "selected_actual_wif_output_exact",
+      "coverCandidate": false
+    }
+  ],
+  "notes": "All eight exact actual sources recovered and Drive verified, WIF exact size and Git blob matches; independent root preliminary visual passed, final immutable and grouped reader gates pending."
+}

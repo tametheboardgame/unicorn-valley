@@ -1,0 +1,41 @@
+{
+  "id": "the-tale-of-the-flopsy-bunnies",
+  "title": "The Tale of the Flopsy Bunnies",
+  "edition": "Beatrix Potter, The Tale of the Flopsy Bunnies (London, Frederick Warne and Co., and New York, 1909), Spencer Research Library, University of Kansas, Children 2976A. Dated early issue with original Peter Rabbit & Mother Florists noticeboard intact; exact first printing not asserted.",
+  "catalogue": "https://digital.lib.ku.edu/ku-speccoll/10454",
+  "scan": "https://digital.lib.ku.edu/islandora/object/ku-speccoll:10454/datastream/PDF/download",
+  "local": "flopsy-ku.pdf",
+  "offset": 4,
+  "dedication": "FOR ALL LITTLE FRIENDS OF MR. McGREGOR & PETER & BENJAMIN.",
+  "dedicationLeaf": 6,
+  "titleLeaf": 9,
+  "copyrightLeaf": 10,
+  "frontispieceLeaf": 8,
+  "pg": "https://www.gutenberg.org/ebooks/14220",
+  "ws": "https://en.wikisource.org/wiki/Index:Flopsy-bunnies.djvu",
+  "wsNote": "Later 1991 impression of 1987 new colour reproductions; comparison only, no later artwork used.",
+  "rights": "KU item states free of known copyright restrictions (Public Domain Mark); original 1909 publication, Potter died 1943: UK term life+70 expired end 2013, US 1909 publication public domain. All art cropped only from historical KU PDF; no later impression art.",
+  "notes": [
+    "WS compressed later print page numbering differs; original printed p9,10,15,16 etc mapped by actual source leaves, not later page numbers.",
+    "Original p22 old boot (not later WS boat); p39 McGregor (not WS McGrcgor); all scanned spelling preserved, including apologized, soporific, leetle, clacketty.",
+    "Original p85 closes on warm mittens with no printed THE END; dedication retained. Original italic I and old recorded in rendered markdown."
+  ],
+  "sourceSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+  "sourceBytes": 85019492,
+  "textLeaves": [
+    13, 14, 19, 20, 25, 26, 31, 32, 37, 38, 43, 44, 49, 50, 55, 56, 61, 62, 67, 68, 73, 74, 79, 80,
+    84, 89
+  ],
+  "artLeaves": [
+    12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81,
+    85, 88
+  ],
+  "printedTextPages": [
+    9, 10, 15, 16, 21, 22, 27, 28, 33, 34, 39, 40, 45, 46, 51, 52, 57, 58, 63, 64, 69, 70, 75, 76,
+    80, 85
+  ],
+  "printedArtPages": [
+    8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59, 62, 65, 68, 71, 74, 77,
+    81, 84
+  ]
+}

@@ -1,0 +1,245 @@
+[
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-cover.webp",
+    "sha": "48d9c2f63f834b6e50dbf9875c2b3a2922294cb5",
+    "bytes": 144032,
+    "actualGitBlobSha": "48d9c2f63f834b6e50dbf9875c2b3a2922294cb5",
+    "actualGitBytes": 144032,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-08.webp",
+    "sha": "f8d80c181b16037b5baa3af654b1d1fa6554f640",
+    "bytes": 124128,
+    "actualGitBlobSha": "f8d80c181b16037b5baa3af654b1d1fa6554f640",
+    "actualGitBytes": 124128,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-11.webp",
+    "sha": "e6df7d02fb94693b17b12de6b108be7be10b5042",
+    "bytes": 211516,
+    "actualGitBlobSha": "e6df7d02fb94693b17b12de6b108be7be10b5042",
+    "actualGitBytes": 211516,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-14.webp",
+    "sha": "6d6376cb39e42ebd0d28023b8d57da5067cb4f82",
+    "bytes": 187978,
+    "actualGitBlobSha": "6d6376cb39e42ebd0d28023b8d57da5067cb4f82",
+    "actualGitBytes": 187978,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-17.webp",
+    "sha": "2079d490d265d1f9751b764a93057ef6cd7c312e",
+    "bytes": 206044,
+    "actualGitBlobSha": "2079d490d265d1f9751b764a93057ef6cd7c312e",
+    "actualGitBytes": 206044,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-20.webp",
+    "sha": "5cb3e7c861e9556da787a285c05a5dc3deff8418",
+    "bytes": 136682,
+    "actualGitBlobSha": "5cb3e7c861e9556da787a285c05a5dc3deff8418",
+    "actualGitBytes": 136682,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-23.webp",
+    "sha": "7bf30af1295b5aacd4ccc366a606fa61c52642f9",
+    "bytes": 174620,
+    "actualGitBlobSha": "7bf30af1295b5aacd4ccc366a606fa61c52642f9",
+    "actualGitBytes": 174620,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-26.webp",
+    "sha": "21f450af2dad84bbe55730ec45c934a4b913437f",
+    "bytes": 163654,
+    "actualGitBlobSha": "21f450af2dad84bbe55730ec45c934a4b913437f",
+    "actualGitBytes": 163654,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-29.webp",
+    "sha": "737ab55eb3dda2e3169524012ab9dcfe5caa77ff",
+    "bytes": 155804,
+    "actualGitBlobSha": "737ab55eb3dda2e3169524012ab9dcfe5caa77ff",
+    "actualGitBytes": 155804,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-32.webp",
+    "sha": "c6bb97c36f6a8509bc0087d04f8fca14bb18efa6",
+    "bytes": 135918,
+    "actualGitBlobSha": "c6bb97c36f6a8509bc0087d04f8fca14bb18efa6",
+    "actualGitBytes": 135918,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-35.webp",
+    "sha": "5ec7ca780fd11b53585952857683ac16d2d183ac",
+    "bytes": 158330,
+    "actualGitBlobSha": "5ec7ca780fd11b53585952857683ac16d2d183ac",
+    "actualGitBytes": 158330,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-38.webp",
+    "sha": "6768fe61d33a99eee861823bc904b387198863d5",
+    "bytes": 126384,
+    "actualGitBlobSha": "6768fe61d33a99eee861823bc904b387198863d5",
+    "actualGitBytes": 126384,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-41.webp",
+    "sha": "98211968a81aa43c88f9e2c62d56e763d6f2de1e",
+    "bytes": 154342,
+    "actualGitBlobSha": "98211968a81aa43c88f9e2c62d56e763d6f2de1e",
+    "actualGitBytes": 154342,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-44.webp",
+    "sha": "348e469a805f46d7cf50f2476657c52105c86f8a",
+    "bytes": 182712,
+    "actualGitBlobSha": "348e469a805f46d7cf50f2476657c52105c86f8a",
+    "actualGitBytes": 182712,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-47.webp",
+    "sha": "8643e1bb11706a2c0e4a2794d6e3782896e74bdd",
+    "bytes": 196150,
+    "actualGitBlobSha": "8643e1bb11706a2c0e4a2794d6e3782896e74bdd",
+    "actualGitBytes": 196150,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-50.webp",
+    "sha": "2db7bab9b13d99d3828dbd89443ffcd02c7e882e",
+    "bytes": 178666,
+    "actualGitBlobSha": "2db7bab9b13d99d3828dbd89443ffcd02c7e882e",
+    "actualGitBytes": 178666,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-53.webp",
+    "sha": "4a27dc6bbd6e5e4215be745b21cc213a2f7cdb55",
+    "bytes": 205368,
+    "actualGitBlobSha": "4a27dc6bbd6e5e4215be745b21cc213a2f7cdb55",
+    "actualGitBytes": 205368,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-56.webp",
+    "sha": "36f544badc190d364110abca9df9bb594a25036e",
+    "bytes": 194524,
+    "actualGitBlobSha": "36f544badc190d364110abca9df9bb594a25036e",
+    "actualGitBytes": 194524,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-59.webp",
+    "sha": "320d2d906ac0817c4b42ee435dbbf1a27b2202fa",
+    "bytes": 156512,
+    "actualGitBlobSha": "320d2d906ac0817c4b42ee435dbbf1a27b2202fa",
+    "actualGitBytes": 156512,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-62.webp",
+    "sha": "a692a6a22d7c3f06863d26611eedc929d1458638",
+    "bytes": 163072,
+    "actualGitBlobSha": "a692a6a22d7c3f06863d26611eedc929d1458638",
+    "actualGitBytes": 163072,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-65.webp",
+    "sha": "38f6d4ba1520b67bef55dfff02db24a9c19ec55a",
+    "bytes": 127968,
+    "actualGitBlobSha": "38f6d4ba1520b67bef55dfff02db24a9c19ec55a",
+    "actualGitBytes": 127968,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-68.webp",
+    "sha": "a4406159490117e2371f1cb564568f7c92fec6cf",
+    "bytes": 193944,
+    "actualGitBlobSha": "a4406159490117e2371f1cb564568f7c92fec6cf",
+    "actualGitBytes": 193944,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-71.webp",
+    "sha": "618f9b3fd5e4c5bf83f1aa7027a67c1f910c3dd0",
+    "bytes": 129726,
+    "actualGitBlobSha": "618f9b3fd5e4c5bf83f1aa7027a67c1f910c3dd0",
+    "actualGitBytes": 129726,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-74.webp",
+    "sha": "0aa5eb907aadef7222817fa01642449e02e37022",
+    "bytes": 152662,
+    "actualGitBlobSha": "0aa5eb907aadef7222817fa01642449e02e37022",
+    "actualGitBytes": 152662,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-77.webp",
+    "sha": "9758f1de42c8ae928a35f9b8d2503c9d06dec49d",
+    "bytes": 165104,
+    "actualGitBlobSha": "9758f1de42c8ae928a35f9b8d2503c9d06dec49d",
+    "actualGitBytes": 165104,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-81.webp",
+    "sha": "23d036c39f50fa9ff46cee428fbb9f6d54b28e61",
+    "bytes": 165472,
+    "actualGitBlobSha": "23d036c39f50fa9ff46cee428fbb9f6d54b28e61",
+    "actualGitBytes": 165472,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  },
+  {
+    "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-84.webp",
+    "sha": "15d49e99dc0fb7a6749078b74e2b057adddd149b",
+    "bytes": 113344,
+    "actualGitBlobSha": "15d49e99dc0fb7a6749078b74e2b057adddd149b",
+    "actualGitBytes": 113344,
+    "verified": true,
+    "verifiedAtCommit": "c0fb542d8aae5b03320dedf61834995527bf463e"
+  }
+]

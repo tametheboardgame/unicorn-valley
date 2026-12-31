@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1vK1u5kFmbED_1eKh_PFa6WHh7aRcoC3d"
+  },
+  "expectedSourceName": "everhorn-story-house-b05-the-three-sillies-03-cow-and-roof.png",
+  "destination": "public/stories/the-three-sillies/illustrations/generated/03-cow-and-roof.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

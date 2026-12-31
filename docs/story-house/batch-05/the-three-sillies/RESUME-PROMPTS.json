@@ -1,0 +1,76 @@
+{
+  "continuityBible": "Original warm richly textured watercolor/gouache with ink line details, rural old England, expressive faces, gentle humour and deep natural perspective. Adult farmer daughter: warm medium-brown skin, expressive dark eyes, thick dark-brown curly hair in low side braid, ivory blouse under cornflower-blue wool dress, rust waist sash, brown boots. Adult suitor/traveller: fair skin, dark ginger short curls, freckles, dark moss-green travelling coat, tan waistcoat, deep brown trousers, brown boots and plain leather satchel. Farmer father: grey beard, knitted dark red waistcoat over cream shirt; farmer mother: rounded face, grey curls under white cap, muted plum apron over grey dress. Three visibly distinct adults. Rustic farmhouse cellar same low dark wood beam with one mallet tucked above, stone wall, apple juice cask/tap, empty wooden jug and spilled juice; no hazardous overhead action depicted. Cow woman: elderly, silver hair in white headscarf, green plaid apron over mustard dress. Cow: natural white/brown cow, one tail, four feet; always on safe ground. Thatched cottage has small green tuft of roof grass, unused ladder leaning nearby, other green grass at ground. Inn traveller: adult stocky kindly man with round cheeks and bald crown, fully clothed cream long-sleeve shirt and separate brown trousers resting over drawer (not undressed). Moon scene twilight, one bright full circular moon visibly reflected in oval pond; crowd on dry bank, no unsafe tools or child near water. Cover scene05 centre-safe moon, traveller and crowd. Preserve identities and outfits across scenes; scene06 farmer/parents as scene01/02. Landscape 1536x1024, no logos, typography, franchise art, gore, or nudity.",
+  "scenes": [
+    {
+      "id": "a-worry-in-the-cellar",
+      "title": "A Worry in the Cellar",
+      "block": "mallet-worry",
+      "classicBlock": 1,
+      "cover": false,
+      "alt": "The farmer’s daughter notices an old wooden mallet stored in the cellar beam beside the apple-juice cask.",
+      "text": "Once upon a time, a farmer and his wife had a grown-up daughter. Every evening her sweetheart came to visit, and they all ate supper together.\n\nOne evening the daughter went down to the cellar to fetch some apple juice. She looked up and noticed an old wooden mallet tucked into a beam.\n\n“What if my sweetheart and I get married one day?” she thought. “What if we have a child, and the child grows up, and one day that mallet falls and bumps his head?”\n\nThe more she imagined, the more worried she became. She put down the jug, sat on the bench and began to cry. And all the while, the juice ran out of the cask!",
+      "prompt": "Cellar scene with exact adult daughter identity, sitting worried on wooden bench at floor level, looking up at a single old mallet stored securely in dark beam, apple juice cask and spilled puddle, wooden jug on floor, candle lamp safe on shelf. Warm light and gently humorous expression, no falling mallet or injury. Anchor daughter outfit and face, cellar geometry.",
+      "classicReuse": "review actual scene before reuse: Modern juice replaces beer; image of worried daughter, stable mallet, cask and jug compatible if liquid not explicitly labelled.",
+      "classicReusePolicy": "inspect_then_decide"
+    },
+    {
+      "id": "three-worried-people",
+      "title": "Three Worried People",
+      "block": "the-simple-answer",
+      "classicBlock": 4,
+      "cover": false,
+      "alt": "The traveller smiles reassuringly at the three worried adults while the spilled juice is safely stopped.",
+      "text": "Her mother came to see what was wrong. The daughter told her about the child she didn't even have yet and the mallet that might one day fall.\n\n“Oh dear!” said her mother, and sat down beside her. Then her father came. He heard the story and sat beside them too.\n\nWhen the sweetheart found all three crying, he turned off the tap. “Why, there is a simple answer!” he said, and put the mallet away.\n\nHe smiled, then said, “I wonder if there are three people sillier than you? I'll travel and see. When I find them, I'll come home.”\n\nHe set off with his little leather satchel.",
+      "prompt": "Exact same cellar from scene01, daughter same face and outfit, grey-bearded father in dark red waistcoat and mother grey curls/plum apron sit side-by-side on bench; adult ginger traveller wearing moss coat and tan waistcoat stands reassuringly beside them, tap already shut, mallet stored safely on low shelf. Exactly four adults, no falling object, no distress beyond comical worried expressions; keep clothing consistent.",
+      "classicReusePolicy": "compatible_if_visual_exact"
+    },
+    {
+      "id": "cow-and-roof",
+      "title": "The Cow and the Roof",
+      "block": "grass-on-the-roof",
+      "classicReuse": "excluded: safe Modern solution differs from fatal source outcome",
+      "cover": false,
+      "alt": "A woman and her cow stand beside a cottage with grass growing on its thatched roof.",
+      "text": "After travelling many miles, the gentleman reached a cottage with fresh green grass growing on its roof. A woman was puzzling over a ladder while her cow waited beside it.\n\n“I'm trying to decide how to get my cow up there to eat that lovely grass,” she explained.\n\nThe traveller chuckled. “Wouldn't it be easier to bring the grass down to the cow?”\n\nThe woman thought about it. “Well, of course!” she laughed. She decided to find some grass for the cow in the meadow instead.\n\nThe cow gave a contented moo. The traveller counted one silly idea, and continued on his way.",
+      "prompt": "Exact adult ginger traveller from scene02, woman in white headscarf, mustard dress and green plaid apron, natural-size brown/white cow with four feet all on flat safe grass, single tail. Small patch of grass on thatched roof, unused ladder beside cottage; no person or cow climbing, no ropes. Woman looks puzzled then smiles, traveller gestures toward safe meadow, soft sunny country scene.",
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "troublesome-trousers",
+      "title": "Troublesome Trousers",
+      "block": "trousers",
+      "classicBlock": 7,
+      "cover": false,
+      "alt": "An inn guest examines the trousers he has hung on the chest of drawers while the traveller shows him an easier way.",
+      "text": "That evening the gentleman stopped at a crowded inn. In the morning he met a cheerful fellow who was complaining about his trousers.\n\n“I tie myself in knots trying to put these things on!” said the fellow. He had hung a spare pair from the knobs of a chest of drawers and thought he needed to jump into them.\n\n“What if you sit down, take them off the drawer and put one leg in at a time?” suggested the traveller.\n\nThe fellow laughed. “Fancy not thinking of that!”\n\nThe gentleman counted another silly idea, ate his breakfast and walked on.",
+      "prompt": "Same ginger traveller fully dressed, in warm wooden inn room with bed and chest of drawers; second ADULT man round-cheeked, bald crown, cream shirt and full brown trousers already wearing normal clothes, holding a distinct spare loose pair of dark trousers hung over drawer knobs. Both fully clothed, warm funny expressions, no exposed body, no jumping. Natural perspective and clear separate spare pair.",
+      "classicReusePolicy": "compatible_if_visual_exact"
+    },
+    {
+      "id": "the-moon-in-the-pond",
+      "title": "The Moon in the Pond",
+      "block": "moon-reflection",
+      "classicBlock": 9,
+      "cover": true,
+      "alt": "The traveller points towards the full moon in the sky as the villagers look at its reflection in the pond.",
+      "text": "At twilight he came to a village. A crowd had gathered on the dry bank beside a pond. They were very upset.\n\n“The moon has fallen into the water!” they cried. “How shall we get her back into the sky?”\n\nThe gentleman looked at the water. A beautiful round moon shone on its surface. Then he looked upwards. The real moon was shining high above them!\n\n“Look!” he said. “The moon is safe. That's only her reflection.”\n\nThe villagers blinked. Then they began to laugh, and soon everybody was laughing. The gentleman knew that he had found not just three silly ideas, but a whole crowd of them.",
+      "prompt": "Twilight country village pond, same ginger traveller in moss coat and tan waistcoat standing on wide dry grassy bank, gently pointing toward a single full moon shining high in blue sky; one matching round reflection in pond below. Cluster of adults in country clothes safely on dry bank looking up, cheerful surprise. No people in water, no dangerous implements, no extra moon. Centre-safe composition places traveller and both distinct moon/reflection close to central portrait crop, lush painterly-lit trees and cottage silhouettes.",
+      "classicReuse": "review actual scene before reuse: original crowd refuses to listen; if villagers visibly celebrating, omit from Classic. Pointing to moon itself is compatible.",
+      "classicReusePolicy": "inspect_then_decide"
+    },
+    {
+      "id": "home-again",
+      "title": "Home Again",
+      "block": "home-and-laughter",
+      "classicBlock": 10,
+      "cover": false,
+      "alt": "The traveller and farmer’s daughter smile at one another around a farmhouse supper table with her parents.",
+      "text": "Back he went, all the way home to the farmhouse. He told the daughter and her parents about the cow, the trousers and the moon in the pond.\n\n“Everyone has a silly idea sometimes,” he said. “I expect I shall have a few of my own.”\n\nThey laughed and shared their supper. In time the sweetheart and the farmer's daughter decided to marry, and nobody spent any more evenings worrying about the old mallet.\n\nAnd whether they lived happily ever after? Well, that is nothing to do with you or me!",
+      "prompt": "Same four adults as scene02, exact faces, hair, clothing: adult daughter in cornflower-blue dress and braid; ginger traveller moss coat; father grey beard red waistcoat and mother white cap/plum apron, seated around cosy farmhouse supper table with warm lamplight. All smiling together, simple jug of apple juice, same farmhouse stone interior. No wedding or extra characters; happy familial conclusion.",
+      "classicReuse": "exclude: invented family supper scene and mutual homecoming conversation not described in source.",
+      "classicReusePolicy": "excluded"
+    }
+  ],
+  "quotaResetEpoch": 1798678176,
+  "selected": []
+}

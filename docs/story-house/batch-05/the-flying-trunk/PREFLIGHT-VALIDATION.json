@@ -1,0 +1,16 @@
+{
+  "titleId": "the-flying-trunk",
+  "scope": "local source preflight",
+  "modernPages": 5,
+  "classicPages": 8,
+  "classicTextTokensExactAfterReflow": true,
+  "classicWords": 2248,
+  "classicBlocks": 50,
+  "allPlannedSceneAnchorsPresent": true,
+  "sceneCount": 12,
+  "historicalAssetHashesAndDimensionsVerified": 5,
+  "historicalClassicPlacements": 5,
+  "historicalModernPlacements": 3,
+  "publication": false,
+  "generatedArt": 0
+}

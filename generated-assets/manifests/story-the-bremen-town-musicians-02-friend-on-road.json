@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1-YNuHWbBwZUz6DFMPR3x1YarAIs2gm7E"
+  },
+  "expectedSourceName": "sh2-b05-the-bremen-town-musicians-02-friend-on-road-v01.png",
+  "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 2,
+  "id": "the-three-sillies",
+  "title": "The Three Sillies",
+  "description": "Three worried people and a very puzzled traveller discover that the simplest answer is sometimes the best one.",
+  "catalogueBlurb": "A traveller searches for three people sillier than his own friends.",
+  "cover": {
+    "path": "illustrations/generated/05-the-moon-in-the-pond.webp",
+    "alt": "The traveller gestures towards the full moon above a pond while the villagers look up in surprise."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/batten-cow-and-ladder.webp",
+        "alt": "Batten’s original black-and-white drawing of the woman attempting to persuade her cow to climb a ladder beside a grassy roof."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "John D. Batten, English Fairy Tales, London David Nutt 1890",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+        "notes": "Original 1890 physical-source illustration by John D. Batten (d.1932); original text source by Joseph Jacobs (d.1916). Qualified UK and US public domain, exact original print and crop provenance separately recorded. Classic-only."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/05-the-moon-in-the-pond.webp",
+        "alt": "The traveller gestures towards the full moon above a pond while the villagers look up in surprise."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+        "notes": "Selected original images visually reviewed for scene accuracy and character continuity. Exact source PNGs staged in the approved Drive folder and verified by SHA-256, MD5 and byte count; distinct 1890 historic illustration separately attributed."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Joseph Jacobs, English Fairy Tales, London David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Preserves Jacobs's farmer, wife and daughter, suitor, cellar mallet and spilled drink, journey to find three sillier people, cow and grass roof, trousers, moon reflection, homecoming and playful final narrator. All characters considering marriage are adults. Modern uses apple juice, imagined far-future bump rather than death, and cow stays safely on the ground instead of being killed with the woman. Traveller helps rather than humiliates; moon misunderstanding is resolved and engagement is mutual. Historic narrative independently complete: includes imagined death and actual death of animal and woman. Historical cow-on-ladder illustration is Historic Classic only, not reused in Modern (coercion and unsafe animal placement contradict adapted scene). No illustration depicts injury, nudity or a hazardous act."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Selected original images visually reviewed for scene accuracy and character continuity. Exact source PNGs staged in the approved Drive folder and verified by SHA-256, MD5 and byte count; distinct 1890 historic illustration separately attributed."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1890,
+        "curatorNotes": "Preserves Jacobs's farmer, wife and daughter, suitor, cellar mallet and spilled drink, journey to find three sillier people, cow and grass roof, trousers, moon reflection, homecoming and playful final narrator. All characters considering marriage are adults. Modern uses apple juice, imagined far-future bump rather than death, and cow stays safely on the ground instead of being killed with the woman. Traveller helps rather than humiliates; moon misunderstanding is resolved and engagement is mutual. Historic narrative independently complete: includes imagined death and actual death of animal and woman. Historical cow-on-ladder illustration is Historic Classic only, not reused in Modern (coercion and unsafe animal placement contradict adapted scene). No illustration depicts injury, nudity or a hazardous act."
+      },
+      "chapters": [
+        {
+          "id": "a-worry-in-the-cellar",
+          "title": "A Worry in the Cellar",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "three-worried-people",
+          "title": "Three Worried People",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "cow-and-roof",
+          "title": "The Cow and the Roof",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "troublesome-trousers",
+          "title": "Troublesome Trousers",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-moon-in-the-pond",
+          "title": "The Moon in the Pond",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "home-again",
+          "title": "Home Again",
+          "path": "chapters/06.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "Selected original images visually reviewed for scene accuracy and character continuity. Exact source PNGs staged in the approved Drive folder and verified by SHA-256, MD5 and byte count; distinct 1890 historic illustration separately attributed."
+          },
+          "chapters": [
+            {
+              "chapterId": "a-worry-in-the-cellar",
+              "illustrations": [
+                {
+                  "id": "generated-01-a-worry-in-the-cellar",
+                  "blockId": "mallet-worry",
+                  "path": "illustrations/generated/01-a-worry-in-the-cellar.webp",
+                  "alt": "The farmer’s daughter notices an old wooden mallet stored in the cellar beam beside the apple-juice cask.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-worried-people",
+              "illustrations": [
+                {
+                  "id": "generated-02-three-worried-people",
+                  "blockId": "the-simple-answer",
+                  "path": "illustrations/generated/02-three-worried-people.webp",
+                  "alt": "The traveller finds three worried adults sitting beside the cask and reassures them.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "cow-and-roof",
+              "illustrations": [
+                {
+                  "id": "generated-03-cow-and-roof",
+                  "blockId": "grass-on-the-roof",
+                  "path": "illustrations/generated/03-cow-and-roof.webp",
+                  "alt": "A woman and her cow stand beside a cottage with grass growing on its thatched roof.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "troublesome-trousers",
+              "illustrations": [
+                {
+                  "id": "generated-04-troublesome-trousers",
+                  "blockId": "trousers",
+                  "path": "illustrations/generated/04-troublesome-trousers.webp",
+                  "alt": "An inn guest examines the trousers he has hung on the chest of drawers while the traveller shows him an easier way.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-moon-in-the-pond",
+              "illustrations": [
+                {
+                  "id": "generated-05-the-moon-in-the-pond",
+                  "blockId": "moon-reflection",
+                  "path": "illustrations/generated/05-the-moon-in-the-pond.webp",
+                  "alt": "The traveller gestures towards the full moon above a pond while the villagers look up in surprise.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-again",
+              "illustrations": [
+                {
+                  "id": "generated-06-home-again",
+                  "blockId": "home-and-laughter",
+                  "path": "illustrations/generated/06-home-again.webp",
+                  "alt": "The traveller and farmer’s daughter smile at one another around a farmhouse supper table with her parents.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Joseph Jacobs",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Complete attributed Joseph Jacobs, English Fairy Tales, London David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Complete named source tale collated 100% lexical agreement with physical 1890 print; original paragraph and verse grouping preserved, not claim of exact typography. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "John D. Batten, English Fairy Tales, London David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Original 1890 physical-source illustration by John D. Batten (d.1932); original text source by Joseph Jacobs (d.1916). Qualified UK and US public domain, exact original print and crop provenance separately recorded. Classic-only."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete attributed classic text arrangement"
+        },
+        "originalPublicationYear": 1890,
+        "curatorNotes": "Historic source includes imagined death and fatal harm to animals and people; Modern is child-friendly and independently selectable."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Three Sillies",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "John D. Batten, English Fairy Tales, London David Nutt 1890",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "Original 1890 physical-source illustration by John D. Batten (d.1932); original text source by Joseph Jacobs (d.1916). Qualified UK and US public domain, exact original print and crop provenance separately recorded. Classic-only."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "batten-cow-and-ladder",
+                  "blockId": "p005",
+                  "path": "illustrations/historic/batten-cow-and-ladder.webp",
+                  "alt": "Batten’s original black-and-white drawing of the woman attempting to persuade her cow to climb a ladder beside a grassy roof.",
+                  "placement": "full-width",
+                  "width": 822,
+                  "height": 708,
+                  "caption": "Original illustration by John D. Batten, 1890."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "Selected original images visually reviewed for scene accuracy and character continuity. Exact source PNGs staged in the approved Drive folder and verified by SHA-256, MD5 and byte count; distinct 1890 historic illustration separately attributed."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-a-worry-in-the-cellar",
+                  "blockId": "p001",
+                  "path": "illustrations/generated/01-a-worry-in-the-cellar.webp",
+                  "alt": "The farmer’s daughter notices an old wooden mallet stored in the cellar beam beside the apple-juice cask.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-04-troublesome-trousers",
+                  "blockId": "p007",
+                  "path": "illustrations/generated/04-troublesome-trousers.webp",
+                  "alt": "An inn guest examines the trousers he has hung on the chest of drawers while the traveller shows him an easier way.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

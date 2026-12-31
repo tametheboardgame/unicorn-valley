@@ -1,0 +1,106 @@
+{
+  "title": "the-three-heads-of-the-well",
+  "status": "offline decoded exact output and text/block anchors; root integrated browser gate separate",
+  "classicCompleteSha256": "87405836ae095f689c0226ddf30f3f2b6ba136bb00cbd4030ad94627f71258c1",
+  "placements": [
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-colchester-princess",
+      "block": "the-journey",
+      "path": "illustrations/generated/01-the-colchester-princess.webp",
+      "sha256": "34efaa4965689ff0217203a4c50c0b9fc04601ff7d716ad730c47feac58d96b0",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "a-shared-meal",
+      "block": "the-old-man",
+      "path": "illustrations/generated/02-a-shared-meal.webp",
+      "sha256": "d86be716a288e0f61397bd8d44257190513aa26a9d4c2080dc6d5ead5d45e489",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-thorn-hedge",
+      "block": "the-willow-wand",
+      "path": "illustrations/generated/03-the-thorn-hedge.webp",
+      "sha256": "96e401c73b7faac4217c07d9790c05118e13cd716964ec33b75415909524d696",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "three-golden-guardians",
+      "block": "three-guardians",
+      "path": "illustrations/generated/04-three-golden-guardians.webp",
+      "sha256": "bd7b6f598a2d594594de29618bf49ba35b86d42adda491ea862665a9032d1829",
+      "dimensions": [1199, 1312]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "three-kind-gifts",
+      "block": "the-gifts",
+      "path": "illustrations/generated/05-three-kind-gifts.webp",
+      "sha256": "11eba7fa4367f34d8420c37972f2762efa43f14eed7ea5aef4f5cdd2d430455e",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "a-new-friend",
+      "block": "the-return",
+      "path": "illustrations/generated/06-a-new-friend.webp",
+      "sha256": "fbbea70b3951dddbadf4316022fa5a22d557c6f5f550bf996d3fd85afc887dfa",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "a-different-journey",
+      "block": "the-stepsister",
+      "path": "illustrations/generated/07-a-different-journey.webp",
+      "sha256": "71fe9e958d42825942fa9aa786f0bdf26630f362c073eeaa749c7bdf287ca3ce",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-cobbler",
+      "block": "a-kindness-returned",
+      "path": "illustrations/generated/08-the-cobbler.webp",
+      "sha256": "d9f0fc8d0ca65ab1ca8810057da9fb07da432fa06598c86f019e36af5a0561ce",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "two-happy-homes",
+      "block": "home-with-kindness",
+      "path": "illustrations/generated/09-two-happy-homes.webp",
+      "sha256": "a699b4bee87ae59099bcda2e4254203a59081798f64e904f0587e3719c7db77d",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "classic",
+      "chapter": "page-02",
+      "block": "p008",
+      "path": "illustrations/historic/batten-princess-and-well.webp",
+      "sha256": "e703485390d7af6b2626c6e30a8925798742dc341600e4016cdef33bba79e5dd",
+      "dimensions": [779, 569]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "modern",
+      "chapter": "page-02",
+      "block": "p006",
+      "path": "illustrations/generated/03-the-thorn-hedge.webp",
+      "sha256": "96e401c73b7faac4217c07d9790c05118e13cd716964ec33b75415909524d696",
+      "dimensions": [1536, 1024]
+    }
+  ]
+}

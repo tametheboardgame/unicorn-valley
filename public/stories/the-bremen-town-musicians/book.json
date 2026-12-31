@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 2,
+  "id": "the-bremen-town-musicians",
+  "title": "The Bremen Town Musicians",
+  "description": "Four older animal friends find a new home and make the greatest noise.",
+  "catalogueBlurb": "Four older animal friends find a new home and make the greatest noise.",
+  "cover": {
+    "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+    "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-woodland-headpiece.webp",
+        "alt": "The rooster, cat, hound and donkey gather near the stone window of the robbers’ house."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+        "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+        "notes": "Eight selected original illustrations visually reviewed by title worker and root preliminary review for story/character continuity. Exact source PNG, Drive metadata and actual WIF Git WebPs match independently decoded deterministic outputs. Root final immutable visual and grouped reader qualification required before publication."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "courage", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original age-seven Everhorn retelling based on Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+          "notes": "Eight selected original illustrations visually reviewed by title worker and root preliminary review for story/character continuity. Exact source PNG, Drive metadata and actual WIF Git WebPs match independently decoded deterministic outputs. Root final immutable visual and grouped reader qualification required before publication."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+      },
+      "chapters": [
+        {
+          "id": "new-plan",
+          "title": "The Donkey's New Plan",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "friend-on-road",
+          "title": "A Friend on the Road",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "cat-and-cockerel",
+          "title": "A Cat and a Cockerel",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "light-in-woods",
+          "title": "A Light in the Woods",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "greatest-noise",
+          "title": "The Greatest Noise",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "warm-supper",
+          "title": "A Warm Supper",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "footsteps-in-dark",
+          "title": "Footsteps in the Dark",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "own-home",
+          "title": "Their Own Little Home",
+          "path": "chapters/08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Eight selected original illustrations visually reviewed by title worker and root preliminary review for story/character continuity. Exact source PNG, Drive metadata and actual WIF Git WebPs match independently decoded deterministic outputs. Root final immutable visual and grouped reader qualification required before publication."
+          },
+          "chapters": [
+            {
+              "chapterId": "new-plan",
+              "illustrations": [
+                {
+                  "id": "generated-01-new-plan",
+                  "blockId": "new-plan",
+                  "path": "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp",
+                  "alt": "An older grey donkey leaves a sunlit stone mill behind and sets out along a country road.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "friend-on-road",
+              "illustrations": [
+                {
+                  "id": "generated-02-friend-on-road",
+                  "blockId": "friend-on-road",
+                  "path": "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
+                  "alt": "The donkey meets Holdfast, the friendly russet-and-white hound, on a woodland path.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "cat-and-cockerel",
+              "illustrations": [
+                {
+                  "id": "generated-03-cat-and-cockerel",
+                  "blockId": "cat-and-cockerel",
+                  "path": "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
+                  "alt": "The donkey, hound and black-and-white cat greet Chanticleer on a farm gate.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "light-in-woods",
+              "illustrations": [
+                {
+                  "id": "generated-04-light-in-woods",
+                  "blockId": "light-in-woods",
+                  "path": "illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp",
+                  "alt": "Four animal friends peer at a warmly lit cottage where three men are eating supper.",
+                  "placement": "full-width",
+                  "width": 1600,
+                  "height": 819,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "greatest-noise",
+              "illustrations": [
+                {
+                  "id": "generated-05-greatest-noise",
+                  "blockId": "greatest-noise",
+                  "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+                  "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "warm-supper",
+              "illustrations": [
+                {
+                  "id": "generated-06-warm-supper",
+                  "blockId": "warm-supper",
+                  "path": "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp",
+                  "alt": "The four animal friends share supper around a rustic table by candlelight.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "footsteps-in-dark",
+              "illustrations": [
+                {
+                  "id": "generated-07-footsteps-in-dark",
+                  "blockId": "footsteps-in-dark",
+                  "path": "illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp",
+                  "alt": "A startled robber retreats from the dark cottage as the dog barks and the cat hisses beside dying embers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "own-home",
+              "illustrations": [
+                {
+                  "id": "generated-08-own-home",
+                  "blockId": "own-home",
+                  "path": "illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
+                  "alt": "The four friends relax in the sunny cottage garden, with a lute and drum beside the wall.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Modern images with separately attributed 1882 Walter Crane illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Historic + Modern alternate uses actual compatible source artwork; historical credit displayed per image."
+          },
+          "chapters": [
+            {
+              "chapterId": "new-plan",
+              "illustrations": [
+                {
+                  "id": "generated-01-new-plan",
+                  "blockId": "new-plan",
+                  "path": "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp",
+                  "alt": "An older grey donkey leaves a sunlit stone mill behind and sets out along a country road.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "friend-on-road",
+              "illustrations": [
+                {
+                  "id": "generated-02-friend-on-road",
+                  "blockId": "friend-on-road",
+                  "path": "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
+                  "alt": "The donkey meets Holdfast, the friendly russet-and-white hound, on a woodland path.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "cat-and-cockerel",
+              "illustrations": [
+                {
+                  "id": "generated-03-cat-and-cockerel",
+                  "blockId": "cat-and-cockerel",
+                  "path": "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
+                  "alt": "The donkey, hound and black-and-white cat greet Chanticleer on a farm gate.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "light-in-woods",
+              "illustrations": [
+                {
+                  "id": "crane-woodland-headpiece",
+                  "path": "illustrations/historic/crane-woodland-headpiece.webp",
+                  "alt": "The rooster, cat, hound and donkey gather near the stone window of the robbers’ house.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 214,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "light-in-woods"
+                }
+              ]
+            },
+            {
+              "chapterId": "greatest-noise",
+              "illustrations": [
+                {
+                  "id": "generated-05-greatest-noise",
+                  "blockId": "greatest-noise",
+                  "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+                  "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "warm-supper",
+              "illustrations": [
+                {
+                  "id": "generated-06-warm-supper",
+                  "blockId": "warm-supper",
+                  "path": "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp",
+                  "alt": "The four animal friends share supper around a rustic table by candlelight.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "footsteps-in-dark",
+              "illustrations": [
+                {
+                  "id": "generated-07-footsteps-in-dark",
+                  "blockId": "footsteps-in-dark",
+                  "path": "illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp",
+                  "alt": "A startled robber retreats from the dark cottage as the dog barks and the cat hisses beside dying embers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "own-home",
+              "illustrations": [
+                {
+                  "id": "generated-08-own-home",
+                  "blockId": "own-home",
+                  "path": "illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
+                  "alt": "The four friends relax in the sunny cottage garden, with a lute and drum beside the wall.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Jacob and Wilhelm Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan, complete The Bremen Town Musicians text",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "All attributed source prose and verse retained, visually compared to original print; punctuation from named PG transcription. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Historical language and original events remain unchanged, including coercion, threatening events and historical punishments. The Modern edition is age-appropriate default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Bremen Town Musicians",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Bremen Town Musicians (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Bremen Town Musicians (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Bremen Town Musicians (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Bremen Town Musicians (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Bremen Town Musicians (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "crane-woodland-headpiece",
+                  "path": "illustrations/historic/crane-woodland-headpiece.webp",
+                  "alt": "The rooster, cat, hound and donkey gather near the stone window of the robbers’ house.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 214,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p015"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-donkey-initial",
+                  "path": "illustrations/historic/crane-donkey-initial.webp",
+                  "alt": "Ornamental initial T depicting a donkey at the mill.",
+                  "placement": "full-width",
+                  "width": 116,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p001"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "crane-robber-tailpiece",
+                  "path": "illustrations/historic/crane-robber-tailpiece.webp",
+                  "alt": "The frightened robber amid the creatures he imagined, with a rooster above a decorative horn-shaped frame.",
+                  "placement": "full-width",
+                  "width": 613,
+                  "height": 480,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p021"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Eight selected original illustrations visually reviewed by title worker and root preliminary review for story/character continuity. Exact source PNG, Drive metadata and actual WIF Git WebPs match independently decoded deterministic outputs. Root final immutable visual and grouped reader qualification required before publication."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-new-plan",
+                  "blockId": "p001",
+                  "path": "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp",
+                  "alt": "An older grey donkey leaves a sunlit stone mill behind and sets out along a country road.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-friend-on-road",
+                  "blockId": "p004",
+                  "path": "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
+                  "alt": "The donkey meets Holdfast, the friendly russet-and-white hound, on a woodland path.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-03-cat-and-cockerel",
+                  "blockId": "p013",
+                  "path": "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
+                  "alt": "The donkey, hound and black-and-white cat greet Chanticleer on a farm gate.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-04-light-in-woods",
+                  "blockId": "p015",
+                  "path": "illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp",
+                  "alt": "Four animal friends peer at a warmly lit cottage where three men are eating supper.",
+                  "placement": "full-width",
+                  "width": 1600,
+                  "height": 819,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-05-greatest-noise",
+                  "blockId": "p019",
+                  "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+                  "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-warm-supper",
+                  "blockId": "p019",
+                  "path": "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp",
+                  "alt": "The four animal friends share supper around a rustic table by candlelight.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-08-own-home",
+                  "blockId": "p022",
+                  "path": "illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
+                  "alt": "The four friends relax in the sunny cottage garden, with a lute and drum beside the wall.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
