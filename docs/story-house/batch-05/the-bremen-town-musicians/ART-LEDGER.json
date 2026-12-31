@@ -1,6 +1,6 @@
 {
   "titleId": "the-bremen-town-musicians",
-  "status": "actual_sources_drive_verified_wif_pending",
+  "status": "all_actual_WIF_outputs_exact",
   "coverScene": "05-greatest-noise",
   "assets": [
     {
@@ -44,7 +44,20 @@
         "sha256_checksum": "949acd5c1f94435c3981afb4225278f7a177f8083b94576e52fb2acf9d2fc1d5"
       },
       "visualReview": "PASS actual selected PNG; independent root pending",
-      "reviewEvidence": "Only old grey donkey walks from stone mill, wheel, sacks, no added companions."
+      "reviewEvidence": "Only old grey donkey walks from stone mill, wheel, sacks, no added companions.",
+      "materialisedOutput": {
+        "scene": "01-new-plan",
+        "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-01-new-plan.webp",
+        "actualGitBlob": "acee8f8a55201c7c95fe7d98fa788495cffa36b3",
+        "actualSize": 614790,
+        "exact": true,
+        "expectedWebPSHA256": "142bdbef41d2b9c3a8200882ad9e1ced9838c9700bcaf27d197fc807f2acc343",
+        "decodedDimensions": [1536, 1024],
+        "sourceSHA256": "949acd5c1f94435c3981afb4225278f7a177f8083b94576e52fb2acf9d2fc1d5",
+        "actualWifOutputVerified": true,
+        "sourceRun": 52878821068
+      },
+      "independentVisualReview": "Root preliminary pass of exact selected original contact sheets; final immutable root validation pending."
     },
     {
       "title": "the-bremen-town-musicians",
@@ -87,7 +100,20 @@
         "sha256_checksum": "58f6f2b14f9f11fb7a9f77ca70706bd9cfc547e3e4715a3f14ccc4c5e89bb9f5"
       },
       "visualReview": "PASS actual selected PNG; independent root pending",
-      "reviewEvidence": "Exact two matching donkey and hound greet woodland, natural forms."
+      "reviewEvidence": "Exact two matching donkey and hound greet woodland, natural forms.",
+      "materialisedOutput": {
+        "scene": "02-friend-on-road",
+        "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
+        "actualGitBlob": "326dda89073ce3d7c7ae525524cad02cad0dcd26",
+        "actualSize": 568732,
+        "exact": true,
+        "expectedWebPSHA256": "cd3a16f20516ac82381601f6096409803f88589ce3f2962ce2a556e6b637a639",
+        "decodedDimensions": [1536, 1024],
+        "sourceSHA256": "58f6f2b14f9f11fb7a9f77ca70706bd9cfc547e3e4715a3f14ccc4c5e89bb9f5",
+        "actualWifOutputVerified": true,
+        "sourceRun": 52878821068
+      },
+      "independentVisualReview": "Root preliminary pass of exact selected original contact sheets; final immutable root validation pending."
     },
     {
       "title": "the-bremen-town-musicians",
@@ -130,7 +156,20 @@
         "sha256_checksum": "5ffedf162564828e4d591bb52c6bf10ed388252b8c1db99e342feb2b9970e08a"
       },
       "visualReview": "PASS actual selected PNG; independent root pending",
-      "reviewEvidence": "Exactly four distinct natural animals, rooster perched on gate; matching coats, daylight."
+      "reviewEvidence": "Exactly four distinct natural animals, rooster perched on gate; matching coats, daylight.",
+      "materialisedOutput": {
+        "scene": "03-cat-and-cockerel",
+        "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
+        "actualGitBlob": "9cc32d0d0b2fdf21bffc067d6c251c1ecd6898b4",
+        "actualSize": 624876,
+        "exact": true,
+        "expectedWebPSHA256": "356d6a7030647b8c3ae0e475907b339abd38d1490c83e2f049eca3b9cb279910",
+        "decodedDimensions": [1536, 1024],
+        "sourceSHA256": "5ffedf162564828e4d591bb52c6bf10ed388252b8c1db99e342feb2b9970e08a",
+        "actualWifOutputVerified": true,
+        "sourceRun": 52878821068
+      },
+      "independentVisualReview": "Root preliminary pass of exact selected original contact sheets; final immutable root validation pending."
     },
     {
       "title": "the-bremen-town-musicians",
@@ -173,7 +212,20 @@
         "sha256_checksum": "619a3ce59800706159e1cf13e1b20487737ab64c1fe69acfe00e724c1d465602"
       },
       "visualReview": "PASS actual selected PNG; independent root pending",
-      "reviewEvidence": "Corrected first empty table; four separate animals and three clearly visible adult diners in cottage, moonlit setting; exact 1752x897 source transformed to 1600x819."
+      "reviewEvidence": "Corrected first empty table; four separate animals and three clearly visible adult diners in cottage, moonlit setting; exact 1752x897 source transformed to 1600x819.",
+      "materialisedOutput": {
+        "scene": "04-light-in-woods",
+        "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp",
+        "actualGitBlob": "56c10c6976cb92279b64c246283a76c316ab4181",
+        "actualSize": 505360,
+        "exact": true,
+        "expectedWebPSHA256": "b6a1bbd9f1bc5190158a2be8497fe7925150358ca9f3bb0803f564a1b4f67caf",
+        "decodedDimensions": [1600, 819],
+        "sourceSHA256": "619a3ce59800706159e1cf13e1b20487737ab64c1fe69acfe00e724c1d465602",
+        "actualWifOutputVerified": true,
+        "sourceRun": 52878821068
+      },
+      "independentVisualReview": "Root preliminary pass of exact selected original contact sheets; final immutable root validation pending."
     },
     {
       "title": "the-bremen-town-musicians",
@@ -216,7 +268,20 @@
         "sha256_checksum": "98f3b741ef29fbd431d99a48131d551d7eb7b98d6ddcde01fe40fecfa82a7aea"
       },
       "visualReview": "PASS actual selected PNG; independent root pending",
-      "reviewEvidence": "Exact stack order donkey, hound, cat, rooster with full faces and body forms; no extra/fused animals, no broken glass."
+      "reviewEvidence": "Exact stack order donkey, hound, cat, rooster with full faces and body forms; no extra/fused animals, no broken glass.",
+      "materialisedOutput": {
+        "scene": "05-greatest-noise",
+        "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
+        "actualGitBlob": "2c7c523aa45d6ad146974b6432054a5ba4b4b1a6",
+        "actualSize": 572184,
+        "exact": true,
+        "expectedWebPSHA256": "854db7143b3522db8a73b3e7dd74b5a1acd29ce24496f1ee6180bf363d273294",
+        "decodedDimensions": [1536, 1024],
+        "sourceSHA256": "98f3b741ef29fbd431d99a48131d551d7eb7b98d6ddcde01fe40fecfa82a7aea",
+        "actualWifOutputVerified": true,
+        "sourceRun": 52878821068
+      },
+      "independentVisualReview": "Root preliminary pass of exact selected original contact sheets; final immutable root validation pending."
     },
     {
       "title": "the-bremen-town-musicians",
@@ -259,7 +324,20 @@
         "sha256_checksum": "daec4a204c3abbc566ca3f26f87febc39a13c04162a45e3583cc06b2752c963d"
       },
       "visualReview": "PASS actual selected PNG; independent root pending",
-      "reviewEvidence": "Exact four animal friends safely sharing supper, same coat colours, natural bodies, no people."
+      "reviewEvidence": "Exact four animal friends safely sharing supper, same coat colours, natural bodies, no people.",
+      "materialisedOutput": {
+        "scene": "06-warm-supper",
+        "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp",
+        "actualGitBlob": "9ffef43d6997b53512092d99602c218a535db18b",
+        "actualSize": 592492,
+        "exact": true,
+        "expectedWebPSHA256": "773150ee9b04b35a3b8f03aae76cb3828643a468c1d2160d94ed40adca8d5a59",
+        "decodedDimensions": [1536, 1024],
+        "sourceSHA256": "daec4a204c3abbc566ca3f26f87febc39a13c04162a45e3583cc06b2752c963d",
+        "actualWifOutputVerified": true,
+        "sourceRun": 52878821068
+      },
+      "independentVisualReview": "Root preliminary pass of exact selected original contact sheets; final immutable root validation pending."
     },
     {
       "title": "the-bremen-town-musicians",
@@ -302,7 +380,20 @@
         "sha256_checksum": "54f6517a5d980f28b9be5a426f4f48d1e5808fb82502a0c78a6443dd31dc9798"
       },
       "visualReview": "PASS actual selected PNG; independent root pending",
-      "reviewEvidence": "Corrected blazing fire to faint dying embers and dark room, cat safely outside hearth, hound barks, one fleeing adult robber, no contact."
+      "reviewEvidence": "Corrected blazing fire to faint dying embers and dark room, cat safely outside hearth, hound barks, one fleeing adult robber, no contact.",
+      "materialisedOutput": {
+        "scene": "07-footsteps-in-dark",
+        "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp",
+        "actualGitBlob": "97e723c879e39916baeaac6b59f0dc5e1c6baf88",
+        "actualSize": 420146,
+        "exact": true,
+        "expectedWebPSHA256": "defe867c21e57978af4c51d601f8120aac79b819a4ed94bf482547338a98a476",
+        "decodedDimensions": [1536, 1024],
+        "sourceSHA256": "54f6517a5d980f28b9be5a426f4f48d1e5808fb82502a0c78a6443dd31dc9798",
+        "actualWifOutputVerified": true,
+        "sourceRun": 52878821068
+      },
+      "independentVisualReview": "Root preliminary pass of exact selected original contact sheets; final immutable root validation pending."
     },
     {
       "title": "the-bremen-town-musicians",
@@ -345,7 +436,20 @@
         "sha256_checksum": "d677b0b850b7fec599f9e8feba32e31bb61435d1c090db4c137d9e1db84c2661"
       },
       "visualReview": "PASS actual selected PNG; independent root pending",
-      "reviewEvidence": "Exact four familiar animal friends outside same cottage in daylight, lute and drum resting unused."
+      "reviewEvidence": "Exact four familiar animal friends outside same cottage in daylight, lute and drum resting unused.",
+      "materialisedOutput": {
+        "scene": "08-own-home",
+        "path": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
+        "actualGitBlob": "d8183ecc7c7a3899946b9f6f8330b516a0c8826c",
+        "actualSize": 650054,
+        "exact": true,
+        "expectedWebPSHA256": "fd8dee0850ba95b35724d2b4a0e5fc5fb60d38d1dfe2ad1cb5ccbb00e411d544",
+        "decodedDimensions": [1536, 1024],
+        "sourceSHA256": "d677b0b850b7fec599f9e8feba32e31bb61435d1c090db4c137d9e1db84c2661",
+        "actualWifOutputVerified": true,
+        "sourceRun": 52878821068
+      },
+      "independentVisualReview": "Root preliminary pass of exact selected original contact sheets; final immutable root validation pending."
     }
   ],
   "rejectedRevisions": [
@@ -358,5 +462,6 @@
       "reason": "Initial rendered bright roaring flames inconsistent with dark coals; corrected before upload."
     }
   ],
-  "resetRecovery": "Executor reset erased local scratch during source transfer, exact stored generated outputs preserved and recovered without regeneration; cover SHA matched original pre-reset receipt."
+  "resetRecovery": "Executor reset erased local scratch during source transfer, exact stored generated outputs preserved and recovered without regeneration; cover SHA matched original pre-reset receipt.",
+  "next": "Root prelim visual pass all eight exact candidates; final immutable check, grouped actual reader and protected CI required before publication."
 }

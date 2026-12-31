@@ -6,7 +6,7 @@
   "catalogueBlurb": "Four older animal friends find a new home and make the greatest noise.",
   "cover": {
     "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
-    "alt": "Exactly one natural donkey at bottom front hooves on sill, one russet hound standing securely on donkey’s back, one small black-and-white cat standing on hound's back and one chestnut rooster perched on cat, all four heads and bodies legible; vertical stack in centre of 1536×1024, full figure within portrait-safe crop, stone cottage window warm glow, no damaged glass, no people necessary, no limbs merged."
+    "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise."
   },
   "coverSets": [
     {
@@ -28,12 +28,12 @@
       "label": "Modern Covers",
       "cover": {
         "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
-        "alt": "Exactly one natural donkey at bottom front hooves on sill, one russet hound standing securely on donkey’s back, one small black-and-white cat standing on hound's back and one chestnut rooster perched on cat, all four heads and bodies legible; vertical stack in centre of 1536×1024, full figure within portrait-safe crop, stone cottage window warm glow, no damaged glass, no people necessary, no limbs merged."
+        "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise."
       },
       "rights": {
         "status": "original",
-        "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-        "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+        "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+        "notes": "Eight selected original illustrations visually reviewed by title worker and root preliminary review for story/character continuity. Exact source PNG, Drive metadata and actual WIF Git WebPs match independently decoded deterministic outputs. Root final immutable visual and grouped reader qualification required before publication."
       }
     }
   ],
@@ -64,8 +64,8 @@
         },
         "illustrations": {
           "status": "original",
-          "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-          "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+          "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+          "notes": "Eight selected original illustrations visually reviewed by title worker and root preliminary review for story/character continuity. Exact source PNG, Drive metadata and actual WIF Git WebPs match independently decoded deterministic outputs. Root final immutable visual and grouped reader qualification required before publication."
         },
         "edition": {
           "status": "original",
@@ -123,8 +123,8 @@
           "label": "Modern",
           "rights": {
             "status": "original",
-            "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-            "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Eight selected original illustrations visually reviewed by title worker and root preliminary review for story/character continuity. Exact source PNG, Drive metadata and actual WIF Git WebPs match independently decoded deterministic outputs. Root final immutable visual and grouped reader qualification required before publication."
           },
           "chapters": [
             {
@@ -134,7 +134,7 @@
                   "id": "generated-01-new-plan",
                   "blockId": "new-plan",
                   "path": "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp",
-                  "alt": "Old grey donkey leaving sandstone mill on sunlit path, sacks piled by wheel, donkey carries no heavy sacks, expressive hopeful eyes.",
+                  "alt": "An older grey donkey leaves a sunlit stone mill behind and sets out along a country road.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -149,7 +149,7 @@
                   "id": "generated-02-friend-on-road",
                   "blockId": "friend-on-road",
                   "path": "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
-                  "alt": "Donkey beside tired russet-and-white hound on broad woodland road, dog rising with happy wag, exactly two animals.",
+                  "alt": "The donkey meets Holdfast, the friendly russet-and-white hound, on a woodland path.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -164,7 +164,7 @@
                   "id": "generated-03-cat-and-cockerel",
                   "blockId": "cat-and-cockerel",
                   "path": "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
-                  "alt": "Donkey, holdfast and black-and-white cat look up at chestnut rooster with red comb on wooden farm gate; exactly four animals and no other birds or humans.",
+                  "alt": "The donkey, hound and black-and-white cat greet Chanticleer on a farm gate.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -179,10 +179,10 @@
                   "id": "generated-04-light-in-woods",
                   "blockId": "light-in-woods",
                   "path": "illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp",
-                  "alt": "Night forest, donkey looks through warmly lit stone cottage window, three friends nearby, exactly four animals, silhouettes of seated ordinary robbers inside optional.",
+                  "alt": "Four animal friends peer at a warmly lit cottage where three men are eating supper.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1600,
+                  "height": 819,
                   "caption": "Generated for Everhorn Story House."
                 }
               ]
@@ -194,7 +194,7 @@
                   "id": "generated-05-greatest-noise",
                   "blockId": "greatest-noise",
                   "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
-                  "alt": "Exactly one natural donkey at bottom front hooves on sill, one russet hound standing securely on donkey’s back, one small black-and-white cat standing on hound's back and one chestnut rooster perched on cat, all four heads and bodies legible; vertical stack in centre of 1536×1024, full figure within portrait-safe crop, stone cottage window warm glow, no damaged glass, no people necessary, no limbs merged.",
+                  "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -209,7 +209,7 @@
                   "id": "generated-06-warm-supper",
                   "blockId": "warm-supper",
                   "path": "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp",
-                  "alt": "Exactly four animal friends eating the safe meal together around rustic wooden kitchen table after robbers' departure, donkey head near table, hound and cat from plates on ground, rooster pecking grains, warm candlelight, no human diners.",
+                  "alt": "The four animal friends share supper around a rustic table by candlelight.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -224,7 +224,7 @@
                   "id": "generated-07-footsteps-in-dark",
                   "blockId": "footsteps-in-dark",
                   "path": "illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp",
-                  "alt": "Dark cottage door with startled robber retreating, black-and-white cat's eyes reflecting light beside hearth, dog barking from safe distance, other animals not required in frame.",
+                  "alt": "A startled robber retreats from the dark cottage as the dog barks and the cat hisses beside dying embers.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -239,7 +239,7 @@
                   "id": "generated-08-own-home",
                   "blockId": "own-home",
                   "path": "illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
-                  "alt": "Four friends together outside cottage in sunny garden, natural postures, one lute and drum may lean decoratively unused against wall, no musical score/text, exactly four animals, cottage recognisable from previous scenes.",
+                  "alt": "The four friends relax in the sunny cottage garden, with a lute and drum beside the wall.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -266,7 +266,7 @@
                   "id": "generated-01-new-plan",
                   "blockId": "new-plan",
                   "path": "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp",
-                  "alt": "Old grey donkey leaving sandstone mill on sunlit path, sacks piled by wheel, donkey carries no heavy sacks, expressive hopeful eyes.",
+                  "alt": "An older grey donkey leaves a sunlit stone mill behind and sets out along a country road.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -281,7 +281,7 @@
                   "id": "generated-02-friend-on-road",
                   "blockId": "friend-on-road",
                   "path": "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
-                  "alt": "Donkey beside tired russet-and-white hound on broad woodland road, dog rising with happy wag, exactly two animals.",
+                  "alt": "The donkey meets Holdfast, the friendly russet-and-white hound, on a woodland path.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -296,7 +296,7 @@
                   "id": "generated-03-cat-and-cockerel",
                   "blockId": "cat-and-cockerel",
                   "path": "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
-                  "alt": "Donkey, holdfast and black-and-white cat look up at chestnut rooster with red comb on wooden farm gate; exactly four animals and no other birds or humans.",
+                  "alt": "The donkey, hound and black-and-white cat greet Chanticleer on a farm gate.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -326,7 +326,7 @@
                   "id": "generated-05-greatest-noise",
                   "blockId": "greatest-noise",
                   "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
-                  "alt": "Exactly one natural donkey at bottom front hooves on sill, one russet hound standing securely on donkey’s back, one small black-and-white cat standing on hound's back and one chestnut rooster perched on cat, all four heads and bodies legible; vertical stack in centre of 1536×1024, full figure within portrait-safe crop, stone cottage window warm glow, no damaged glass, no people necessary, no limbs merged.",
+                  "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -341,7 +341,7 @@
                   "id": "generated-06-warm-supper",
                   "blockId": "warm-supper",
                   "path": "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp",
-                  "alt": "Exactly four animal friends eating the safe meal together around rustic wooden kitchen table after robbers' departure, donkey head near table, hound and cat from plates on ground, rooster pecking grains, warm candlelight, no human diners.",
+                  "alt": "The four animal friends share supper around a rustic table by candlelight.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -356,7 +356,7 @@
                   "id": "generated-07-footsteps-in-dark",
                   "blockId": "footsteps-in-dark",
                   "path": "illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp",
-                  "alt": "Dark cottage door with startled robber retreating, black-and-white cat's eyes reflecting light beside hearth, dog barking from safe distance, other animals not required in frame.",
+                  "alt": "A startled robber retreats from the dark cottage as the dog barks and the cat hisses beside dying embers.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -371,7 +371,7 @@
                   "id": "generated-08-own-home",
                   "blockId": "own-home",
                   "path": "illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
-                  "alt": "Four friends together outside cottage in sunny garden, natural postures, one lute and drum may lean decoratively unused against wall, no musical score/text, exactly four animals, cottage recognisable from previous scenes.",
+                  "alt": "The four friends relax in the sunny cottage garden, with a lute and drum beside the wall.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -504,8 +504,8 @@
           "label": "Modern",
           "rights": {
             "status": "original",
-            "source": "Original ChatGPT-generated artwork planned for Everhorn Story House",
-            "notes": "Pending actual generation, visual review, source staging and materialisation. No placeholder or review claim."
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Eight selected original illustrations visually reviewed by title worker and root preliminary review for story/character continuity. Exact source PNG, Drive metadata and actual WIF Git WebPs match independently decoded deterministic outputs. Root final immutable visual and grouped reader qualification required before publication."
           },
           "chapters": [
             {
@@ -515,7 +515,7 @@
                   "id": "generated-01-new-plan",
                   "blockId": "p001",
                   "path": "illustrations/generated/the-bremen-town-musicians-01-new-plan.webp",
-                  "alt": "Old grey donkey leaving sandstone mill on sunlit path, sacks piled by wheel, donkey carries no heavy sacks, expressive hopeful eyes.",
+                  "alt": "An older grey donkey leaves a sunlit stone mill behind and sets out along a country road.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -525,7 +525,7 @@
                   "id": "generated-02-friend-on-road",
                   "blockId": "p004",
                   "path": "illustrations/generated/the-bremen-town-musicians-02-friend-on-road.webp",
-                  "alt": "Donkey beside tired russet-and-white hound on broad woodland road, dog rising with happy wag, exactly two animals.",
+                  "alt": "The donkey meets Holdfast, the friendly russet-and-white hound, on a woodland path.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -540,7 +540,7 @@
                   "id": "generated-03-cat-and-cockerel",
                   "blockId": "p013",
                   "path": "illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
-                  "alt": "Donkey, holdfast and black-and-white cat look up at chestnut rooster with red comb on wooden farm gate; exactly four animals and no other birds or humans.",
+                  "alt": "The donkey, hound and black-and-white cat greet Chanticleer on a farm gate.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -555,10 +555,10 @@
                   "id": "generated-04-light-in-woods",
                   "blockId": "p015",
                   "path": "illustrations/generated/the-bremen-town-musicians-04-light-in-woods.webp",
-                  "alt": "Night forest, donkey looks through warmly lit stone cottage window, three friends nearby, exactly four animals, silhouettes of seated ordinary robbers inside optional.",
+                  "alt": "Four animal friends peer at a warmly lit cottage where three men are eating supper.",
                   "placement": "full-width",
-                  "width": 1536,
-                  "height": 1024,
+                  "width": 1600,
+                  "height": 819,
                   "caption": "Generated for Everhorn Story House."
                 }
               ]
@@ -570,7 +570,7 @@
                   "id": "generated-05-greatest-noise",
                   "blockId": "p019",
                   "path": "illustrations/generated/the-bremen-town-musicians-05-greatest-noise.webp",
-                  "alt": "Exactly one natural donkey at bottom front hooves on sill, one russet hound standing securely on donkey’s back, one small black-and-white cat standing on hound's back and one chestnut rooster perched on cat, all four heads and bodies legible; vertical stack in centre of 1536×1024, full figure within portrait-safe crop, stone cottage window warm glow, no damaged glass, no people necessary, no limbs merged.",
+                  "alt": "A donkey, dog, cat and rooster stack themselves outside the cottage window and make a tremendous noise.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -580,7 +580,7 @@
                   "id": "generated-06-warm-supper",
                   "blockId": "p019",
                   "path": "illustrations/generated/the-bremen-town-musicians-06-warm-supper.webp",
-                  "alt": "Exactly four animal friends eating the safe meal together around rustic wooden kitchen table after robbers' departure, donkey head near table, hound and cat from plates on ground, rooster pecking grains, warm candlelight, no human diners.",
+                  "alt": "The four animal friends share supper around a rustic table by candlelight.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
@@ -595,7 +595,7 @@
                   "id": "generated-08-own-home",
                   "blockId": "p022",
                   "path": "illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
-                  "alt": "Four friends together outside cottage in sunny garden, natural postures, one lute and drum may lean decoratively unused against wall, no musical score/text, exactly four animals, cottage recognisable from previous scenes.",
+                  "alt": "The four friends relax in the sunny cottage garden, with a lute and drum beside the wall.",
                   "placement": "full-width",
                   "width": 1536,
                   "height": 1024,
