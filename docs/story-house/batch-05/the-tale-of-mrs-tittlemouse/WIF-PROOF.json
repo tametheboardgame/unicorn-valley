@@ -1,0 +1,411 @@
+{
+	"inputHead": "92beff0dbc2278973a3fc81743c7eaec919e4d2e",
+	"materializationRun": 52882674712,
+	"conclusion": "success",
+	"materializedHead": "28f332944c675e31c7151e5c56fb5c796f898d68",
+	"verifiedGitTree": "35dfb84f145d5d9f20982bb0a10a20769152b10c",
+	"verifiedTitleTree": "17fd610a4e81e2aa33359410fad3bfb0867b2873",
+	"generated": [
+		{
+			"scene": "01-hedge-house",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-01-hedge-house-v01.png",
+			"sourceSha256": "a9f3500a7b91aa211192806bb414a2652e81f329ba2a1a7bfb84c0ac4ec8c592",
+			"sourceBytes": 3739144,
+			"sourceMD5": "33aac3cca77bb18e90ce1660bc67c82f",
+			"driveFileId": "1JuA9tdYc5CJtMd_HrZXLQqiPJHth5B6b",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 3.275201161702474,
+				"sha256": "67a9112a0eb3773ed45d145976f47bbe711dae17c6d382186ff6ae28ad25c9cd",
+				"md5": "b9fe4873a281374d8f16185aa222e2f8",
+				"sizeBytes": 582178,
+				"gitBlobSha": "eed006fbe2e4ad6756e3921bf6c16889716b96cb"
+			},
+			"actualGitBlobSha": "eed006fbe2e4ad6756e3921bf6c16889716b96cb",
+			"actualGitBytes": 582178
+		},
+		{
+			"scene": "02-uninvited-guests",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-02-uninvited-guests-v01.png",
+			"sourceSha256": "9d28c17d42a10e0c443a091bb2ec415289a1077791e675478d749766ae18ac30",
+			"sourceBytes": 3406911,
+			"sourceMD5": "16ef27f231cd4753b1305c3d7b1dc686",
+			"driveFileId": "1tSd4yutmyhFCMGR2JDDAKBevTYVxQyId",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-02-uninvited-guests.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-02-uninvited-guests.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 2.771634207831489,
+				"sha256": "55b2ba9c885693e3ae5d9340e59c5ab873783d4d3cbe003abd4fade17e11d10f",
+				"md5": "e689df2144110f6305b8ad81ef614854",
+				"sizeBytes": 460738,
+				"gitBlobSha": "b9e905af793b0f3e3d40c590e1338a7d9190bd4f"
+			},
+			"actualGitBlobSha": "b9e905af793b0f3e3d40c590e1338a7d9190bd4f",
+			"actualGitBytes": 460738
+		},
+		{
+			"scene": "03-honey-trail",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-03-honey-trail-v01.png",
+			"sourceSha256": "4a951716d2ce881e90c1997ea335b539edb9c20f680d8f6af6674ed1bf4207fb",
+			"sourceBytes": 3525416,
+			"sourceMD5": "20463b54a0933948e8be3f32e0f7fd5f",
+			"driveFileId": "1jcsfdEKczddNDAptkjuVxDKytbqCz_Lf",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-03-honey-trail.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-03-honey-trail.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 2.9849864112006297,
+				"sha256": "f698372e6b41bdc52d3ae1738aed2a15aa591f575a7a1d426991774b98ec27a3",
+				"md5": "a88652976a01451a70f1cd9e4a2e4180",
+				"sizeBytes": 502188,
+				"gitBlobSha": "207f24bdef4870895d55e26e0e1e9fdc6511cc20"
+			},
+			"actualGitBlobSha": "207f24bdef4870895d55e26e0e1e9fdc6511cc20",
+			"actualGitBytes": 502188
+		},
+		{
+			"scene": "04-bees-nest",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-04-bees-nest-v01.png",
+			"sourceSha256": "c14c928b1c7f02286796764285c7fdf692c16074df157a2a3a2a630836a0bf1b",
+			"sourceBytes": 3647223,
+			"sourceMD5": "df530015fcb1f72b61b5d5f190fd99b7",
+			"driveFileId": "1je5gKRRDf-cfGfFINartQXKuYK9Y0eu8",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-04-bees-nest.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-04-bees-nest.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 2.969575881958008,
+				"sha256": "5d21cdde7803392bbdb565d4809eba4f6eb910a77ea27eed681d4cd9a7d99a33",
+				"md5": "9eb3818d65fb899f8b3588410b81c67e",
+				"sizeBytes": 551886,
+				"gitBlobSha": "b74ace278c4e6129fecdbffb83f1cc7bedbd95e5"
+			},
+			"actualGitBlobSha": "b74ace278c4e6129fecdbffb83f1cc7bedbd95e5",
+			"actualGitBytes": 551886
+		},
+		{
+			"scene": "05-toad-in-chair",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-05-toad-in-chair-v01.png",
+			"sourceSha256": "0e345cb6e72f98e468073a9629006005514ee4de6a6499019f8a54b9c47fe474",
+			"sourceBytes": 4009310,
+			"sourceMD5": "802607d7bf7a26391eedb2f86f0ad8d2",
+			"driveFileId": "1ixp4wR8hlvWqiE_e6FmYaxDqX7bL0Up0",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-05-toad-in-chair.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-05-toad-in-chair.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 3.4166497124565978,
+				"sha256": "5b81bc8ec364a059093037eb561d7692ae9739a1bd1c5cda3784fed088c1ae1b",
+				"md5": "8e8c4907fb10d1ba1a80cde398e3b94e",
+				"sizeBytes": 667432,
+				"gitBlobSha": "a4c740f83da1c606d6ef2db26688cbb1ff4b53c0"
+			},
+			"actualGitBlobSha": "a4c740f83da1c606d6ef2db26688cbb1ff4b53c0",
+			"actualGitBytes": 667432
+		},
+		{
+			"scene": "06-dinner-mess",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-06-dinner-mess-v01.png",
+			"sourceSha256": "d7c5fc461829e6b5ee9a3be53712ce49a5e2a931eacb290892b25b373fd839dd",
+			"sourceBytes": 3771632,
+			"sourceMD5": "8f5397f8efb6548b1953539a3edd43f8",
+			"driveFileId": "1KrudOV6bQ35iqLrSfjYNzVidZa2hKgUR",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-06-dinner-mess.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-06-dinner-mess.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 3.252173105875651,
+				"sha256": "c7026233bcadc54307d9a6884fd32c11bcd1c7fd1ad6e9046a2f4c8ef1ff0059",
+				"md5": "289fdffd136bcb4fe94df1193ed17fef",
+				"sizeBytes": 596228,
+				"gitBlobSha": "b1a4d2463da2dbe432378a76372a65e1bb9f2e54"
+			},
+			"actualGitBlobSha": "b1a4d2463da2dbe432378a76372a65e1bb9f2e54",
+			"actualGitBytes": 596228
+		},
+		{
+			"scene": "07-after-bees",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-07-after-bees-v01.png",
+			"sourceSha256": "726bf0acc4c001b111cd6fdb422450ac8cab3c1a3c96e0220dc228b8e5df6d19",
+			"sourceBytes": 3641200,
+			"sourceMD5": "425426b961ab48af6a9b4517ca3b76f8",
+			"driveFileId": "1olnw7cTp_V0xHZYOM-S3hvJdwQ3ZNNEZ",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-07-after-bees.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-07-after-bees.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 2.9670355055067272,
+				"sha256": "673324285974ffb806f3f53c8a17a6fecde81346855d44c509be1d44dc5ef28d",
+				"md5": "d78c4c551d2979a1a03524eca569d7de",
+				"sizeBytes": 552572,
+				"gitBlobSha": "9c053a7a96bb55a6241cd8422577d64228dd73db"
+			},
+			"actualGitBlobSha": "9c053a7a96bb55a6241cd8422577d64228dd73db",
+			"actualGitBytes": 552572
+		},
+		{
+			"scene": "08-little-door",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-08-little-door-v01.png",
+			"sourceSha256": "3bb5fc77cf089e155854023c2e08a7f39d9b582fb1fa1c18d7ec1a5dee2fd901",
+			"sourceBytes": 3568638,
+			"sourceMD5": "c87f7eb435f23e69b192dd18c5048469",
+			"driveFileId": "1f9_AaAV1AS0cbuZBlyGaxqNL1eYDA2d-",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-08-little-door.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-08-little-door.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 3.278673383924696,
+				"sha256": "9f2f6c2da5a50ea77bc213c7befc804a3e39bcb80003baac6a00d80cc72fec76",
+				"md5": "bf2e915c0480827ac36d04b558ceec12",
+				"sizeBytes": 530072,
+				"gitBlobSha": "61b059c78c0625d1cb0c9dcf6c582cf883b2b3ac"
+			},
+			"actualGitBlobSha": "61b059c78c0625d1cb0c9dcf6c582cf883b2b3ac",
+			"actualGitBytes": 530072
+		},
+		{
+			"scene": "09-spring-clean",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-09-spring-clean-v01.png",
+			"sourceSha256": "365cd811e22bdb63cdb85476394edbb640638083a5a3effb0c4a3bb88e105545",
+			"sourceBytes": 3613869,
+			"sourceMD5": "e360949e511cff271e6b3ad8f1bd4b1a",
+			"driveFileId": "1GFtiVeAlmeIla2VnG-k30PzoE_zQEVyP",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-09-spring-clean.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-09-spring-clean.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 3.408779568142361,
+				"sha256": "526df672ba769457abea3471baa9ef70817b7bbba7610b2ffa425f232c12df9f",
+				"md5": "9a903f7391114cb1774a9f56d35dcc85",
+				"sizeBytes": 576506,
+				"gitBlobSha": "43b1e8609c692a04fa45c76546067af4bea841b5"
+			},
+			"actualGitBlobSha": "43b1e8609c692a04fa45c76546067af4bea841b5",
+			"actualGitBytes": 576506
+		},
+		{
+			"scene": "10-tea-with-friends",
+			"sourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-10-tea-with-friends-v01.png",
+			"sourceSha256": "2ade04362386173ce28400eea7661f2c67773abf08249e98e2fbef691c259fd6",
+			"sourceBytes": 3900472,
+			"sourceMD5": "5913db63df26ca422322dc6c264f5053",
+			"driveFileId": "16A1PyrgrS7Ag0--sh69ZxRGum2DGzcOB",
+			"driveParent": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+			"expectedOutput": {
+				"path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-10-tea-with-friends.webp",
+				"localPath": "/tmp/b05-tittlemouse/expected/public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-10-tea-with-friends.webp",
+				"dimensions": [1536, 1024],
+				"meanColourDifference": 3.551528294881185,
+				"sha256": "fde4266badb907f339a83f0294d2eb66e2b54af2745097b3e88163f3b3335ff7",
+				"md5": "a91943efe49c89ff20d9af5dc10851ec",
+				"sizeBytes": 643908,
+				"gitBlobSha": "d7f598026c542b1ad03136f950855be8306827a4"
+			},
+			"actualGitBlobSha": "d7f598026c542b1ad03136f950855be8306827a4",
+			"actualGitBytes": 643908
+		}
+	],
+	"historic": [
+		{
+			"path": "illustrations/full-classic/potter-cover.webp",
+			"gitBlobSha": "bcbfef1b0c53d85e12a94cd9216078184658bcf2",
+			"sizeBytes": 74954,
+			"sha256": "692bdd2bfaf8c00ff8ff9d874dcfce6f6a1c755877b39bca714eac5d41dcc5c8",
+			"dimensions": [567, 682]
+		},
+		{
+			"path": "illustrations/full-classic/potter-08.webp",
+			"gitBlobSha": "e805c015f2c17cbfba816a66036dbaac17853186",
+			"sizeBytes": 75542,
+			"sha256": "d756bea9ea8e6e1327706cebb0687dba25241c086c4967031e6e95d9ed6cd398",
+			"dimensions": [603, 672]
+		},
+		{
+			"path": "illustrations/full-classic/potter-11.webp",
+			"gitBlobSha": "2c60f257251cc0e867b2b8ce8c0cd0b80cee1c0f",
+			"sizeBytes": 70272,
+			"sha256": "2fdea948e66ee5d3bed21d8e13617c0e426c1a1174a1b50f29c61fa95d5dfb2d",
+			"dimensions": [598, 682]
+		},
+		{
+			"path": "illustrations/full-classic/potter-14.webp",
+			"gitBlobSha": "d0fe63441de900770a4bebefd879c477a9fac144",
+			"sizeBytes": 63334,
+			"sha256": "40be45942d456e9dc21264a50ee7adb029640a91402bdf6924494107d0526f46",
+			"dimensions": [613, 682]
+		},
+		{
+			"path": "illustrations/full-classic/potter-17.webp",
+			"gitBlobSha": "76fa7d745ad7a4cbdbcc5109076874f828d444ee",
+			"sizeBytes": 50952,
+			"sha256": "152287c04341cc3a4848cbffb6acf9d3065a0995238d003878b34e84be1b7a63",
+			"dimensions": [507, 636]
+		},
+		{
+			"path": "illustrations/full-classic/potter-20.webp",
+			"gitBlobSha": "f9b09e0130b6edb922385871f13a90847ebc265d",
+			"sizeBytes": 77324,
+			"sha256": "0dbf6a17c941352e29b27eac8052de74ef37a006ba8665a9d9d715cac064e526",
+			"dimensions": [613, 656]
+		},
+		{
+			"path": "illustrations/full-classic/potter-23.webp",
+			"gitBlobSha": "13147dd82f8daf9f32aff587f090131b5efaef2b",
+			"sizeBytes": 79874,
+			"sha256": "f8092b682ece3f04d2e5f3bc823002f13114a4e21a8207f7b809cd6d67079118",
+			"dimensions": [583, 697]
+		},
+		{
+			"path": "illustrations/full-classic/potter-26.webp",
+			"gitBlobSha": "e1daadcd31a156445f8e20e3726d9229ba3bcf1e",
+			"sizeBytes": 58516,
+			"sha256": "ba4d5457d0501c4f8fe877c8a2d1ecb6bc0efd30a1ca6135277263511a066011",
+			"dimensions": [547, 661]
+		},
+		{
+			"path": "illustrations/full-classic/potter-29.webp",
+			"gitBlobSha": "da22a694e47f05a18d928ace7bfcad2770e33275",
+			"sizeBytes": 59682,
+			"sha256": "ed63805ea1522cb91af456b9fdd20f642405dca06f59bd9b9554af0d28ce4d3e",
+			"dimensions": [567, 656]
+		},
+		{
+			"path": "illustrations/full-classic/potter-32.webp",
+			"gitBlobSha": "83ae578a6538df75d75a1238bcf7f95f7763860a",
+			"sizeBytes": 68472,
+			"sha256": "89488bb2e271cd7a7f18116b0d041c101c8e1b69ef703c736fe5bbc2166a81f7",
+			"dimensions": [572, 671]
+		},
+		{
+			"path": "illustrations/full-classic/potter-35.webp",
+			"gitBlobSha": "a4db6e232ac36ddcdfb5a844e3b1e281765ed9bc",
+			"sizeBytes": 64182,
+			"sha256": "722fa5d0be1ed73fc2e134f4180e7440100110df0eae4b0f611b3a447315fdf4",
+			"dimensions": [602, 628]
+		},
+		{
+			"path": "illustrations/full-classic/potter-38.webp",
+			"gitBlobSha": "a9232f56c53dfdc845b5d53bffa03d2f65d6e1e2",
+			"sizeBytes": 67340,
+			"sha256": "02bd6189783e8e78d4bd5c4e8c68e25c5fd6dacc83c0aaa228cfa0816ff8b325",
+			"dimensions": [600, 613]
+		},
+		{
+			"path": "illustrations/full-classic/potter-41.webp",
+			"gitBlobSha": "3e33070ff36c4b504e5b804c9a31a8d1586cbaf9",
+			"sizeBytes": 54188,
+			"sha256": "f4e54b00041af2cfbd730c1fd7decb96da4df78b680007d6176977a8818eccb2",
+			"dimensions": [540, 613]
+		},
+		{
+			"path": "illustrations/full-classic/potter-44.webp",
+			"gitBlobSha": "7d7fac658281941d8183ef558789ba8e10b8e639",
+			"sizeBytes": 35272,
+			"sha256": "2f8e0a4b3de9fc1c1db40a3c4d5cad43726197f8e0ea9e72c7cbc27ad91e7e52",
+			"dimensions": [534, 461]
+		},
+		{
+			"path": "illustrations/full-classic/potter-47.webp",
+			"gitBlobSha": "c2138642e597649e7466b8c9125dd37af7a2cd3e",
+			"sizeBytes": 67330,
+			"sha256": "25a65b4487dbce2fc5a6215e2e6ecf40f44e46c2d25f904bea5441b6d735f780",
+			"dimensions": [585, 664]
+		},
+		{
+			"path": "illustrations/full-classic/potter-50.webp",
+			"gitBlobSha": "3dc9e927c2e9ee849294f74b40edfb736d0af55d",
+			"sizeBytes": 31122,
+			"sha256": "3c6ec00568e5d3ee749e2cd6831a6ce13ca55e1eabaaa73d2ed0a2648db6cd27",
+			"dimensions": [547, 449]
+		},
+		{
+			"path": "illustrations/full-classic/potter-53.webp",
+			"gitBlobSha": "40d6f6a032f8eb04ba614fa606677b0b0a0d8fac",
+			"sizeBytes": 71590,
+			"sha256": "691458ba462fa99d4d536921935f41d468a84591a702e8a70402cb1d9c2e4575",
+			"dimensions": [575, 685]
+		},
+		{
+			"path": "illustrations/full-classic/potter-56.webp",
+			"gitBlobSha": "a8aecb60f4195edff2394a00a3d24b33bd964de8",
+			"sizeBytes": 49128,
+			"sha256": "9884a7f60be13ec68b342f9ba2ff12b983f0a7801add7261c74f1d1139a9c1bd",
+			"dimensions": [588, 626]
+		},
+		{
+			"path": "illustrations/full-classic/potter-59.webp",
+			"gitBlobSha": "d0664cf64cc0b147d78db9d91051adb4316ba9c3",
+			"sizeBytes": 77080,
+			"sha256": "1aeb91c0c5b09441f57a99d85fb8829d9bfdd543b13fbd837632736c3142bece",
+			"dimensions": [613, 761]
+		},
+		{
+			"path": "illustrations/full-classic/potter-62.webp",
+			"gitBlobSha": "93ed2f6c7b37ce80adc8ea269171ae6a06cbc1df",
+			"sizeBytes": 49044,
+			"sha256": "209efcc7b48dd36f7bb3988b07d85fae72465e58e2acdb355e761aa89a3eb72d",
+			"dimensions": [611, 677]
+		},
+		{
+			"path": "illustrations/full-classic/potter-65.webp",
+			"gitBlobSha": "91e20134566ce56c8ac51bfb198d0359a46d3b0d",
+			"sizeBytes": 46504,
+			"sha256": "b0517dd6eb2236b3cc2c0dbba71c6a68ca4c0ebc4f6d32a02d7195bb2b3d80fd",
+			"dimensions": [582, 471]
+		},
+		{
+			"path": "illustrations/full-classic/potter-68.webp",
+			"gitBlobSha": "b249530dcc688751722e3d0cb9d3efe680b08f95",
+			"sizeBytes": 58652,
+			"sha256": "f9be829e83d486e6685082f07b91a5e9dd66e74194455b10996ce3a36bf65ff5",
+			"dimensions": [618, 633]
+		},
+		{
+			"path": "illustrations/full-classic/potter-71.webp",
+			"gitBlobSha": "e8fd92c699f1227e269d6ce10c61423dfc500563",
+			"sizeBytes": 52944,
+			"sha256": "5128ff3d1fc01a3acca9c8797cae0fa9b4d45377481e93567e40caae0e201a2d",
+			"dimensions": [537, 626]
+		},
+		{
+			"path": "illustrations/full-classic/potter-74.webp",
+			"gitBlobSha": "eee5999bfa8b518878b5091b11fc363d81ddf7cb",
+			"sizeBytes": 48756,
+			"sha256": "2accda944bb5ed85c7a6c6e4cadace88d463a9b0299b121fc5229491d18b6b15",
+			"dimensions": [593, 626]
+		},
+		{
+			"path": "illustrations/full-classic/potter-77.webp",
+			"gitBlobSha": "84e84a179506324c0be74bd68792f3adfa334073",
+			"sizeBytes": 60122,
+			"sha256": "ab1146afd6083401471f7cf067181050720946ff43daff9206dbf909b126d42a",
+			"dimensions": [580, 616]
+		},
+		{
+			"path": "illustrations/full-classic/potter-81.webp",
+			"gitBlobSha": "2bbe36e97dfc814058c165791fed97e96840ce7c",
+			"sizeBytes": 70208,
+			"sha256": "c0ff2495225ae3495ca8ce04f19904b5f9d405fed3785b2b360054c48dc3ea48",
+			"dimensions": [620, 694]
+		},
+		{
+			"path": "illustrations/full-classic/potter-84.webp",
+			"gitBlobSha": "b3f6817a9a1ddb05dc0114c7803c7a39623f3470",
+			"sizeBytes": 64986,
+			"sha256": "7238bb7f26df2d472309c2683b719f00fc105135ff0fa80dc16e75520528c8e0",
+			"dimensions": [679, 621]
+		}
+	]
+}

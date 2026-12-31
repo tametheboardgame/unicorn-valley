@@ -1,0 +1,1086 @@
+{
+	"schemaVersion": 2,
+	"id": "the-tale-of-mrs-tittlemouse",
+	"title": "The Tale of Mrs. Tittlemouse",
+	"description": "A tidy little mouse learns to welcome friends without losing her peace.",
+	"catalogueBlurb": "A tidy little mouse learns to welcome friends without losing her peace.",
+	"cover": {
+		"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+		"alt": "Mrs Tittlemouse stands outside her little wooden door in a flowering hedge."
+	},
+	"coverSets": [
+		{
+			"id": "classic",
+			"label": "Classic Covers",
+			"cover": {
+				"path": "illustrations/full-classic/potter-cover.webp",
+				"alt": "Mrs Tittlemouse watches bumblebees in a sandy tunnel."
+			},
+			"rights": {
+				"status": "public-domain",
+				"source": "Beatrix Potter, The Tale of Mrs. Tittlemouse (London, Frederick Warne and Co., and New York, 1910), University of Michigan Library copy, HathiTrust record 001418591, Google digitization; exact first printing not asserted.",
+				"sourceUrl": "https://commons.wikimedia.org/wiki/File:MrsTittlemouse.djvu",
+				"notes": "Original 1910 colour artworks by Beatrix Potter, died 1943. UK life+70 expired end 2013; US 1910 publication is public domain. 26 full story plates from actual scan and original frontispiece reused as alternate cover, not a publisher-cover facsimile."
+			}
+		},
+		{
+			"id": "modern",
+			"label": "Modern Covers",
+			"cover": {
+				"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+				"alt": "Mrs Tittlemouse stands outside her little wooden door in a flowering hedge."
+			},
+			"rights": {
+				"status": "original",
+				"source": "Original ChatGPT-generated artwork for Everhorn Story House",
+				"notes": "Ten original generated images, source PNGs actually viewed by worker and independent root, continuity with Flopsy Bunnies Thomasina verified. Mouse and toad anchor references preserve identities; six mice exactly and Mr Jackson outside in finale. Exact Drive checks and deterministic WIF transport; final root reader/CI pending."
+			}
+		}
+	],
+	"series": null,
+	"tags": ["classic-retelling", "animal-story", "friendship", "illustrated"],
+	"discovery": {
+		"format": "Picture Book",
+		"genres": ["Classics", "Adventure"],
+		"audiences": ["Read Together", "Early Reader", "Independent Reader"],
+		"length": "Quick Read"
+	},
+	"publication": {
+		"status": "draft"
+	},
+	"defaultEditionId": "story-house",
+	"editions": [
+		{
+			"id": "story-house",
+			"label": "Story House Edition",
+			"author": "Beatrix Potter, retold by Quill",
+			"readingMode": "paged-prose",
+			"rights": {
+				"text": {
+					"status": "original",
+					"source": "Original Everhorn age-seven adaptation of Beatrix Potter, The Tale of Mrs. Tittlemouse (London, Frederick Warne and Co., and New York, 1910), University of Michigan Library copy, HathiTrust record 001418591, Google digitization; exact first printing not asserted.",
+					"sourceUrl": "https://commons.wikimedia.org/wiki/File:MrsTittlemouse.djvu",
+					"notes": "Original gentle retelling for reading together around age seven; preserves visitors, boundaries, spring cleaning and a welcoming tea party. The complete text of the named 1910 source is available separately."
+				},
+				"illustrations": {
+					"status": "original",
+					"source": "Original ChatGPT-generated artwork for Everhorn Story House",
+					"notes": "Ten original generated images, source PNGs actually viewed by worker and independent root, continuity with Flopsy Bunnies Thomasina verified. Mouse and toad anchor references preserve identities; six mice exactly and Mr Jackson outside in finale. Exact Drive checks and deterministic WIF transport; final root reader/CI pending."
+				},
+				"edition": {
+					"status": "original",
+					"source": "Everhorn Story House Edition"
+				},
+				"originalPublicationYear": 1910,
+				"curatorNotes": "Original gentle retelling for reading together around age seven; preserves visitors, boundaries, spring cleaning and a welcoming tea party. The complete text of the named 1910 source is available separately."
+			},
+			"chapters": [
+				{
+					"id": "tidy-mouse",
+					"title": "A Very Tidy Little House",
+					"path": "chapters/01.md"
+				},
+				{
+					"id": "mystery-honey",
+					"title": "A Buzz in the Storeroom",
+					"path": "chapters/02.md"
+				},
+				{
+					"id": "wet-visitor",
+					"title": "Mr Jackson Comes to Call",
+					"path": "chapters/03.md"
+				},
+				{
+					"id": "too-many-guests",
+					"title": "What a Terrible Mess!",
+					"path": "chapters/04.md"
+				},
+				{
+					"id": "tea-party",
+					"title": "A Party at the Window",
+					"path": "chapters/05.md"
+				}
+			],
+			"defaultIllustrationSetId": "modern",
+			"illustrationSets": [
+				{
+					"id": "modern",
+					"label": "Modern",
+					"rights": {
+						"status": "original",
+						"source": "Original ChatGPT-generated artwork for Everhorn Story House",
+						"notes": "Ten original generated images, source PNGs actually viewed by worker and independent root, continuity with Flopsy Bunnies Thomasina verified. Mouse and toad anchor references preserve identities; six mice exactly and Mr Jackson outside in finale. Exact Drive checks and deterministic WIF transport; final root reader/CI pending."
+					},
+					"chapters": [
+						{
+							"chapterId": "tidy-mouse",
+							"illustrations": [
+								{
+									"id": "generated-01-hedge-house",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+									"alt": "Mrs Tittlemouse stands outside her little wooden door in a flowering hedge.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "hedge-house",
+									"placement": "full-width"
+								},
+								{
+									"id": "generated-02-uninvited-guests",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-02-uninvited-guests.webp",
+									"alt": "Mrs Tittlemouse sweeps tiny beetle footprints towards a black beetle at the open doorway.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "uninvited-guests",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "mystery-honey",
+							"illustrations": [
+								{
+									"id": "generated-03-honey-trail",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-03-honey-trail.webp",
+									"alt": "Mrs Tittlemouse follows golden honey droplets and meets a fuzzy bumblebee in the winding tunnel.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "honey-trail",
+									"placement": "full-width"
+								},
+								{
+									"id": "generated-04-bees-nest",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-04-bees-nest.webp",
+									"alt": "Mrs Tittlemouse discovers three bumblebees peeping from a mossy nest in her acorn storeroom.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "bees-nest",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "wet-visitor",
+							"illustrations": [
+								{
+									"id": "generated-05-toad-in-chair",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-05-toad-in-chair.webp",
+									"alt": "Mr Jackson sits in the rocking chair with wet feet while Mrs Tittlemouse holds her mop.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "toad-in-chair",
+									"placement": "full-width"
+								},
+								{
+									"id": "generated-06-dinner-mess",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-06-dinner-mess.webp",
+									"alt": "Mrs Tittlemouse folds her arms while Mr Jackson scatters fluffy seeds above their little dinner table.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "dinner-mess",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "too-many-guests",
+							"illustrations": [
+								{
+									"id": "generated-07-after-bees",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-07-after-bees.webp",
+									"alt": "Mrs Tittlemouse looks tired in the storeroom after her visitors have gone, with spilled acorns, moss and honey drops.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "after-bees",
+									"placement": "full-width"
+								},
+								{
+									"id": "generated-08-little-door",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-08-little-door.webp",
+									"alt": "Mrs Tittlemouse weaves twigs around her little doorway to make the entrance narrower.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "little-door",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "tea-party",
+							"illustrations": [
+								{
+									"id": "generated-09-spring-clean",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-09-spring-clean.webp",
+									"alt": "Mrs Tittlemouse polishes a small spoon in her beautifully clean, sunlit room.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "spring-clean",
+									"placement": "full-width"
+								},
+								{
+									"id": "generated-10-tea-with-friends",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-10-tea-with-friends.webp",
+									"alt": "Mrs Tittlemouse passes an acorn cup to Mr Jackson outside the window while five mouse friends enjoy tea inside.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "tea-with-friends",
+									"placement": "full-width"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "classic",
+					"label": "Historic",
+					"rights": {
+						"status": "public-domain",
+						"source": "Beatrix Potter, The Tale of Mrs. Tittlemouse (London, Frederick Warne and Co., and New York, 1910), University of Michigan Library copy, HathiTrust record 001418591, Google digitization; exact first printing not asserted.",
+						"sourceUrl": "https://commons.wikimedia.org/wiki/File:MrsTittlemouse.djvu",
+						"notes": "Original 1910 colour artworks by Beatrix Potter, died 1943. UK life+70 expired end 2013; US 1910 publication is public domain. 26 full story plates from actual scan and original frontispiece reused as alternate cover, not a publisher-cover facsimile."
+					},
+					"chapters": [
+						{
+							"chapterId": "tidy-mouse",
+							"illustrations": [
+								{
+									"id": "potter-08",
+									"path": "illustrations/full-classic/potter-08.webp",
+									"alt": "Mrs Tittlemouse stands at the leafy hedge doorway.",
+									"width": 603,
+									"height": 672,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "hedge-house",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-11",
+									"path": "illustrations/full-classic/potter-11.webp",
+									"alt": "Mrs Tittlemouse opens a little wooden door in a sandy root tunnel.",
+									"width": 598,
+									"height": 682,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "hedge-house",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-14",
+									"path": "illustrations/full-classic/potter-14.webp",
+									"alt": "Mrs Tittlemouse tucked into her little curtained box bed.",
+									"width": 613,
+									"height": 682,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "hedge-house",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-17",
+									"path": "illustrations/full-classic/potter-17.webp",
+									"alt": "Mrs Tittlemouse with dustpan and brush beside a shiny beetle.",
+									"width": 507,
+									"height": 636,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "uninvited-guests",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-20",
+									"path": "illustrations/full-classic/potter-20.webp",
+									"alt": "A red spotted ladybird hurries away down the tunnel.",
+									"width": 613,
+									"height": 656,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "uninvited-guests",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-23",
+									"path": "illustrations/full-classic/potter-23.webp",
+									"alt": "The large spider encounters Mrs Tittlemouse beneath green hedge leaves.",
+									"width": 583,
+									"height": 697,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "uninvited-guests",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-26",
+									"path": "illustrations/full-classic/potter-26.webp",
+									"alt": "The spider lets itself down from the hedge window on a thread.",
+									"width": 547,
+									"height": 661,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "uninvited-guests",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "mystery-honey",
+							"illustrations": [
+								{
+									"id": "potter-29",
+									"path": "illustrations/full-classic/potter-29.webp",
+									"alt": "Mrs Tittlemouse carrying a round basket as she goes to fetch dinner.",
+									"width": 567,
+									"height": 656,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "honey-trail",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-32",
+									"path": "illustrations/full-classic/potter-32.webp",
+									"alt": "Mrs Tittlemouse meets Babbitty Bumble in the sandy passage.",
+									"width": 572,
+									"height": 671,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "honey-trail",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-35",
+									"path": "illustrations/full-classic/potter-35.webp",
+									"alt": "Mrs Tittlemouse looks into a dark moss-filled storeroom as the bee disappears.",
+									"width": 602,
+									"height": 628,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "bees-nest",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-38",
+									"path": "illustrations/full-classic/potter-38.webp",
+									"alt": "Mrs Tittlemouse reaches into untidy moss while bees peep out.",
+									"width": 600,
+									"height": 613,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "bees-nest",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "wet-visitor",
+							"illustrations": [
+								{
+									"id": "potter-41",
+									"path": "illustrations/full-classic/potter-41.webp",
+									"alt": "Mrs Tittlemouse finds the large toad seated by her hearth.",
+									"width": 540,
+									"height": 613,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "toad-in-chair",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-44",
+									"path": "illustrations/full-classic/potter-44.webp",
+									"alt": "Mr Jackson in a plum coat sitting with wet feet on the fender.",
+									"width": 534,
+									"height": 461,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "toad-in-chair",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-47",
+									"path": "illustrations/full-classic/potter-47.webp",
+									"alt": "Mrs Tittlemouse offers cherry stones to Mr Jackson at her dinner table.",
+									"width": 585,
+									"height": 664,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "dinner-mess",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-50",
+									"path": "illustrations/full-classic/potter-50.webp",
+									"alt": "Mr Jackson puffs thistledown seeds across the table.",
+									"width": 547,
+									"height": 449,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "dinner-mess",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-53",
+									"path": "illustrations/full-classic/potter-53.webp",
+									"alt": "Mrs Tittlemouse wipes wet footprints while the toad looks into cupboards.",
+									"width": 575,
+									"height": 685,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "dinner-mess",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "too-many-guests",
+							"illustrations": [
+								{
+									"id": "potter-56",
+									"path": "illustrations/full-classic/potter-56.webp",
+									"alt": "The big toad squeezes into a sandy passage with Mrs Tittlemouse following.",
+									"width": 588,
+									"height": 626,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "toad-search",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-59",
+									"path": "illustrations/full-classic/potter-59.webp",
+									"alt": "Small creepy-crawly creatures hiding by the plate rack.",
+									"width": 613,
+									"height": 761,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "toad-search",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-62",
+									"path": "illustrations/full-classic/potter-62.webp",
+									"alt": "A red admiral butterfly tasting sugar in a dish.",
+									"width": 611,
+									"height": 677,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "toad-search",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-65",
+									"path": "illustrations/full-classic/potter-65.webp",
+									"alt": "Mr Jackson wipes his mouth while Babbitty Bumble faces him and the mouse peeps behind.",
+									"width": 582,
+									"height": 471,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "toad-search",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-68",
+									"path": "illustrations/full-classic/potter-68.webp",
+									"alt": "Mrs Tittlemouse shelters in a nut cellar among large stored nuts.",
+									"width": 618,
+									"height": 633,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "after-bees",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-71",
+									"path": "illustrations/full-classic/potter-71.webp",
+									"alt": "Mrs Tittlemouse adds twigs to make the entrance smaller.",
+									"width": 537,
+									"height": 626,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "little-door",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-74",
+									"path": "illustrations/full-classic/potter-74.webp",
+									"alt": "Mrs Tittlemouse has fallen asleep in her rocking chair.",
+									"width": 593,
+									"height": 626,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "little-door",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "tea-party",
+							"illustrations": [
+								{
+									"id": "potter-77",
+									"path": "illustrations/full-classic/potter-77.webp",
+									"alt": "Mrs Tittlemouse polishes the tiny spoons at a little wooden table.",
+									"width": 580,
+									"height": 616,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "spring-clean",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-81",
+									"path": "illustrations/full-classic/potter-81.webp",
+									"alt": "Mrs Tittlemouse’s guests in their party clothes with the toad’s face visible at the opening.",
+									"width": 620,
+									"height": 694,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "tea-with-friends",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-84",
+									"path": "illustrations/full-classic/potter-84.webp",
+									"alt": "Mice raise cups of honeydew and pass one to Mr Jackson outside the window.",
+									"width": 679,
+									"height": 621,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "tea-with-friends",
+									"placement": "full-width"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "full-classic",
+			"label": "Full Classic Text",
+			"author": "Beatrix Potter",
+			"readingMode": "paged-prose",
+			"rights": {
+				"text": {
+					"status": "public-domain",
+					"source": "Beatrix Potter, The Tale of Mrs. Tittlemouse (London, Frederick Warne and Co., and New York, 1910), University of Michigan Library copy, HathiTrust record 001418591, Google digitization; exact first printing not asserted.",
+					"sourceUrl": "https://commons.wikimedia.org/wiki/File:MrsTittlemouse.djvu",
+					"notes": "Complete attributed original text from actual 1910 source leaves (including original British spelling and final THE END), not later edited transcription. Reflow and block anchors only. Historical language and feeding/wildlife behaviour preserved in Full Classic; Modern is age-appropriate default."
+				},
+				"illustrations": {
+					"status": "public-domain",
+					"source": "Beatrix Potter, The Tale of Mrs. Tittlemouse (London, Frederick Warne and Co., and New York, 1910), University of Michigan Library copy, HathiTrust record 001418591, Google digitization; exact first printing not asserted.",
+					"sourceUrl": "https://commons.wikimedia.org/wiki/File:MrsTittlemouse.djvu",
+					"notes": "Original 1910 colour artworks by Beatrix Potter, died 1943. UK life+70 expired end 2013; US 1910 publication is public domain. 26 full story plates from actual scan and original frontispiece reused as alternate cover, not a publisher-cover facsimile."
+				},
+				"edition": {
+					"status": "original",
+					"source": "Everhorn Story House complete attributed text arrangement"
+				},
+				"originalPublicationYear": 1910,
+				"curatorNotes": "Complete attributed original text from actual 1910 source leaves (including original British spelling and final THE END), not later edited transcription. Reflow and block anchors only. Historical language and feeding/wildlife behaviour preserved in Full Classic; Modern is age-appropriate default."
+			},
+			"chapters": [
+				{
+					"id": "page-01",
+					"title": "The Tale of Mrs. Tittlemouse",
+					"path": "editions/full-classic/pages/page-01.md"
+				},
+				{
+					"id": "page-02",
+					"title": "The Tale of Mrs. Tittlemouse",
+					"path": "editions/full-classic/pages/page-02.md"
+				},
+				{
+					"id": "page-03",
+					"title": "The Tale of Mrs. Tittlemouse",
+					"path": "editions/full-classic/pages/page-03.md"
+				},
+				{
+					"id": "page-04",
+					"title": "The Tale of Mrs. Tittlemouse",
+					"path": "editions/full-classic/pages/page-04.md"
+				},
+				{
+					"id": "page-05",
+					"title": "The Tale of Mrs. Tittlemouse",
+					"path": "editions/full-classic/pages/page-05.md"
+				},
+				{
+					"id": "page-06",
+					"title": "The Tale of Mrs. Tittlemouse",
+					"path": "editions/full-classic/pages/page-06.md"
+				},
+				{
+					"id": "page-07",
+					"title": "The Tale of Mrs. Tittlemouse",
+					"path": "editions/full-classic/pages/page-07.md"
+				},
+				{
+					"id": "page-08",
+					"title": "The Tale of Mrs. Tittlemouse",
+					"path": "editions/full-classic/pages/page-08.md"
+				},
+				{
+					"id": "page-09",
+					"title": "The Tale of Mrs. Tittlemouse",
+					"path": "editions/full-classic/pages/page-09.md"
+				}
+			],
+			"defaultIllustrationSetId": "classic",
+			"illustrationSets": [
+				{
+					"id": "classic",
+					"label": "Historic",
+					"rights": {
+						"status": "public-domain",
+						"source": "Beatrix Potter, The Tale of Mrs. Tittlemouse (London, Frederick Warne and Co., and New York, 1910), University of Michigan Library copy, HathiTrust record 001418591, Google digitization; exact first printing not asserted.",
+						"sourceUrl": "https://commons.wikimedia.org/wiki/File:MrsTittlemouse.djvu",
+						"notes": "Original 1910 colour artworks by Beatrix Potter, died 1943. UK life+70 expired end 2013; US 1910 publication is public domain. 26 full story plates from actual scan and original frontispiece reused as alternate cover, not a publisher-cover facsimile."
+					},
+					"chapters": [
+						{
+							"chapterId": "page-01",
+							"illustrations": [
+								{
+									"id": "potter-08",
+									"path": "illustrations/full-classic/potter-08.webp",
+									"alt": "Mrs Tittlemouse stands at the leafy hedge doorway.",
+									"width": 603,
+									"height": 672,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p09-b02",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-11",
+									"path": "illustrations/full-classic/potter-11.webp",
+									"alt": "Mrs Tittlemouse opens a little wooden door in a sandy root tunnel.",
+									"width": 598,
+									"height": 682,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p10-b01",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-14",
+									"path": "illustrations/full-classic/potter-14.webp",
+									"alt": "Mrs Tittlemouse tucked into her little curtained box bed.",
+									"width": 613,
+									"height": 682,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p15-b02",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-02",
+							"illustrations": [
+								{
+									"id": "potter-17",
+									"path": "illustrations/full-classic/potter-17.webp",
+									"alt": "Mrs Tittlemouse with dustpan and brush beside a shiny beetle.",
+									"width": 507,
+									"height": 636,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p16-b03",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-20",
+									"path": "illustrations/full-classic/potter-20.webp",
+									"alt": "A red spotted ladybird hurries away down the tunnel.",
+									"width": 613,
+									"height": 656,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p21-b01",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-23",
+									"path": "illustrations/full-classic/potter-23.webp",
+									"alt": "The large spider encounters Mrs Tittlemouse beneath green hedge leaves.",
+									"width": 583,
+									"height": 697,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p22-b01",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-03",
+							"illustrations": [
+								{
+									"id": "potter-26",
+									"path": "illustrations/full-classic/potter-26.webp",
+									"alt": "The spider lets itself down from the hedge window on a thread.",
+									"width": 547,
+									"height": 661,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p27-b02",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-29",
+									"path": "illustrations/full-classic/potter-29.webp",
+									"alt": "Mrs Tittlemouse carrying a round basket as she goes to fetch dinner.",
+									"width": 567,
+									"height": 656,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p28-b01",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-32",
+									"path": "illustrations/full-classic/potter-32.webp",
+									"alt": "Mrs Tittlemouse meets Babbitty Bumble in the sandy passage.",
+									"width": 572,
+									"height": 671,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p33-b01",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-04",
+							"illustrations": [
+								{
+									"id": "potter-35",
+									"path": "illustrations/full-classic/potter-35.webp",
+									"alt": "Mrs Tittlemouse looks into a dark moss-filled storeroom as the bee disappears.",
+									"width": 602,
+									"height": 628,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p34-b01",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-38",
+									"path": "illustrations/full-classic/potter-38.webp",
+									"alt": "Mrs Tittlemouse reaches into untidy moss while bees peep out.",
+									"width": 600,
+									"height": 613,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p39-b01",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-41",
+									"path": "illustrations/full-classic/potter-41.webp",
+									"alt": "Mrs Tittlemouse finds the large toad seated by her hearth.",
+									"width": 540,
+									"height": 613,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p40-b02",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-05",
+							"illustrations": [
+								{
+									"id": "potter-44",
+									"path": "illustrations/full-classic/potter-44.webp",
+									"alt": "Mr Jackson in a plum coat sitting with wet feet on the fender.",
+									"width": 534,
+									"height": 461,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p45-b03",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-47",
+									"path": "illustrations/full-classic/potter-47.webp",
+									"alt": "Mrs Tittlemouse offers cherry stones to Mr Jackson at her dinner table.",
+									"width": 585,
+									"height": 664,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p46-b02",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-50",
+									"path": "illustrations/full-classic/potter-50.webp",
+									"alt": "Mr Jackson puffs thistledown seeds across the table.",
+									"width": 547,
+									"height": 449,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p51-b01",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-06",
+							"illustrations": [
+								{
+									"id": "potter-53",
+									"path": "illustrations/full-classic/potter-53.webp",
+									"alt": "Mrs Tittlemouse wipes wet footprints while the toad looks into cupboards.",
+									"width": 575,
+									"height": 685,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p52-b04",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-56",
+									"path": "illustrations/full-classic/potter-56.webp",
+									"alt": "The big toad squeezes into a sandy passage with Mrs Tittlemouse following.",
+									"width": 588,
+									"height": 626,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p57-b02",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-59",
+									"path": "illustrations/full-classic/potter-59.webp",
+									"alt": "Small creepy-crawly creatures hiding by the plate rack.",
+									"width": 613,
+									"height": 761,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p58-b03",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-07",
+							"illustrations": [
+								{
+									"id": "potter-62",
+									"path": "illustrations/full-classic/potter-62.webp",
+									"alt": "A red admiral butterfly tasting sugar in a dish.",
+									"width": 611,
+									"height": 677,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p63-b01",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-65",
+									"path": "illustrations/full-classic/potter-65.webp",
+									"alt": "Mr Jackson wipes his mouth while Babbitty Bumble faces him and the mouse peeps behind.",
+									"width": 582,
+									"height": 471,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p64-b03",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-68",
+									"path": "illustrations/full-classic/potter-68.webp",
+									"alt": "Mrs Tittlemouse shelters in a nut cellar among large stored nuts.",
+									"width": 618,
+									"height": 633,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p69-b01",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-08",
+							"illustrations": [
+								{
+									"id": "potter-71",
+									"path": "illustrations/full-classic/potter-71.webp",
+									"alt": "Mrs Tittlemouse adds twigs to make the entrance smaller.",
+									"width": 537,
+									"height": 626,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p70-b02",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-74",
+									"path": "illustrations/full-classic/potter-74.webp",
+									"alt": "Mrs Tittlemouse has fallen asleep in her rocking chair.",
+									"width": 593,
+									"height": 626,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p75-b01",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-77",
+									"path": "illustrations/full-classic/potter-77.webp",
+									"alt": "Mrs Tittlemouse polishes the tiny spoons at a little wooden table.",
+									"width": 580,
+									"height": 616,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p76-b02",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-09",
+							"illustrations": [
+								{
+									"id": "potter-81",
+									"path": "illustrations/full-classic/potter-81.webp",
+									"alt": "Mrs Tittlemouse’s guests in their party clothes with the toad’s face visible at the opening.",
+									"width": 620,
+									"height": 694,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p80-b01",
+									"placement": "full-width"
+								},
+								{
+									"id": "potter-84",
+									"path": "illustrations/full-classic/potter-84.webp",
+									"alt": "Mice raise cups of honeydew and pass one to Mr Jackson outside the window.",
+									"width": 679,
+									"height": 621,
+									"caption": "Original illustration by Beatrix Potter, published 1910.",
+									"blockId": "p85-b01",
+									"placement": "full-width"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "modern",
+					"label": "Modern",
+					"rights": {
+						"status": "original",
+						"source": "Original ChatGPT-generated artwork for Everhorn Story House",
+						"notes": "Ten original generated images, source PNGs actually viewed by worker and independent root, continuity with Flopsy Bunnies Thomasina verified. Mouse and toad anchor references preserve identities; six mice exactly and Mr Jackson outside in finale. Exact Drive checks and deterministic WIF transport; final root reader/CI pending."
+					},
+					"chapters": [
+						{
+							"chapterId": "page-01",
+							"illustrations": [
+								{
+									"id": "generated-01-hedge-house",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+									"alt": "Mrs Tittlemouse stands outside her little wooden door in a flowering hedge.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p09-b01",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-02",
+							"illustrations": [
+								{
+									"id": "generated-02-uninvited-guests",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-02-uninvited-guests.webp",
+									"alt": "Mrs Tittlemouse sweeps tiny beetle footprints towards a black beetle at the open doorway.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p16-b03",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-03",
+							"illustrations": [
+								{
+									"id": "generated-03-honey-trail",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-03-honey-trail.webp",
+									"alt": "Mrs Tittlemouse follows golden honey droplets and meets a fuzzy bumblebee in the winding tunnel.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p33-b01",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-04",
+							"illustrations": [
+								{
+									"id": "generated-04-bees-nest",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-04-bees-nest.webp",
+									"alt": "Mrs Tittlemouse discovers three bumblebees peeping from a mossy nest in her acorn storeroom.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p39-b01",
+									"placement": "full-width"
+								},
+								{
+									"id": "generated-05-toad-in-chair",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-05-toad-in-chair.webp",
+									"alt": "Mr Jackson sits in the rocking chair with wet feet while Mrs Tittlemouse holds her mop.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p40-b02",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-05",
+							"illustrations": [
+								{
+									"id": "generated-06-dinner-mess",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-06-dinner-mess.webp",
+									"alt": "Mrs Tittlemouse folds her arms while Mr Jackson scatters fluffy seeds above their little dinner table.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p51-b01",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-07",
+							"illustrations": [
+								{
+									"id": "generated-07-after-bees",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-07-after-bees.webp",
+									"alt": "Mrs Tittlemouse looks tired in the storeroom after her visitors have gone, with spilled acorns, moss and honey drops.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p69-b02",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-08",
+							"illustrations": [
+								{
+									"id": "generated-08-little-door",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-08-little-door.webp",
+									"alt": "Mrs Tittlemouse weaves twigs around her little doorway to make the entrance narrower.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p70-b03",
+									"placement": "full-width"
+								},
+								{
+									"id": "generated-09-spring-clean",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-09-spring-clean.webp",
+									"alt": "Mrs Tittlemouse polishes a small spoon in her beautifully clean, sunlit room.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p76-b02",
+									"placement": "full-width"
+								}
+							]
+						},
+						{
+							"chapterId": "page-09",
+							"illustrations": [
+								{
+									"id": "generated-10-tea-with-friends",
+									"path": "illustrations/generated/the-tale-of-mrs-tittlemouse-10-tea-with-friends.webp",
+									"alt": "Mrs Tittlemouse passes an acorn cup to Mr Jackson outside the window while five mouse friends enjoy tea inside.",
+									"width": 1536,
+									"height": 1024,
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p85-b01",
+									"placement": "full-width"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

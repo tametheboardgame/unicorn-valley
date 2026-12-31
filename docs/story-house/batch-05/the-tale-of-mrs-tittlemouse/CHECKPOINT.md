@@ -1,6 +1,7 @@
-# the-tale-of-mrs-tittlemouse — B05 historical+manuscript checkpoint
+# Mrs Tittlemouse — B05 hidden title checkpoint
 
-- Exact approved B05 title only, from product 88ef7df3c32e7f15e5e4aaaa88d9f25857c26331. Complete verified source manuscript and age-appropriate Modern prepared locally; see SOURCE-PREFLIGHT and CLASSIC-COLLATION.
-- 27 original historical candidates individually source/decoded WebP reviewed and exact Git byte/blob verified at c0fb542d8aae5b03320dedf61834995527bf463e; no later edition art. Source plates and cover role/anchor, source SHA and crop coordinates captured in HISTORIC-ART-LEDGER.
-- Actual first imagegen attempt returned HTTP429; reset 2026-12-31 00:49:36 UTC. Ten planned new illustrations remain; no generated images, no Drive uploads or WIF manifests created. No alternate provider or spend.
-- No book.json, catalogue or release changes. Modern and Full Classic reader manuscripts only, hidden until generated artwork, complete title-local and root QA.
+- Named original 1910 Frederick Warne University of Michigan / HathiTrust scan; UK and US public domain. Complete 26 printed text pages reflowed into nine Classic pages; original spellings and final THE END retained. Five original gentle modern chapters.
+- Original frontispiece and all 26 actual original colour illustrations: exact downloaded decoded WebPs match prior source ledger and Git SHA/size. Both editions offer Historic and Modern illustrations, with exact block anchors; alternate cover is the original frontispiece, not a publisher cover facsimile.
+- Ten generated images independently inspected by title worker and root. Thomasina retains her exact Flopsy Bunnies identity plus dress; scenes 05/06/10 Jackson consistent; exactly six mice including hostess and Jackson outside in closing scene. No rejected assets.
+- Existing authorized Drive parent and all ten source SHA256/MD5/bytes verified; WIF run 52882674712 success, exact bot head `28f332944c675e31c7151e5c56fb5c796f898d68`; all deterministic WebP hashes, Git objects, dimensions identical.
+- Fourteen chapter texts compared exact Git bytes; 72 image placements and both covers decoded and matched anchors; official one-title generator and check passed in isolated probe. Modern uses paged-prose because two stable content blocks/illustrations per chapter. Title remains draft; grouped actual reader, CI and production by root only.

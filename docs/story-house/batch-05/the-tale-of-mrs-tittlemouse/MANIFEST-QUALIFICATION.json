@@ -1,0 +1,122 @@
+{
+	"chapters": [
+		{
+			"chapterId": "tidy-mouse",
+			"path": "chapters/01.md",
+			"sha256": "d7137b75161e18088767f4ab581d476f8d5b3233ad6a6623bd662e9b041f5f17",
+			"gitBlobSha": "4e1e4e0178fc33311d9cd9650dc095095e7a81aa",
+			"sizeBytes": 709,
+			"blockCount": 2
+		},
+		{
+			"chapterId": "mystery-honey",
+			"path": "chapters/02.md",
+			"sha256": "49faf6d2200c2d525e5e17366517d040c9a424f0d6ee083e021dd219080ff812",
+			"gitBlobSha": "bad748de78eedd6df46e77749b289c55ad904d9d",
+			"sizeBytes": 707,
+			"blockCount": 2
+		},
+		{
+			"chapterId": "wet-visitor",
+			"path": "chapters/03.md",
+			"sha256": "3eec4662649d16f585e47322603608877924b2f5f09b5bfd4a80514c0cc4ce60",
+			"gitBlobSha": "3bb9813c9149032e9a42148f0ea34cf60856703a",
+			"sizeBytes": 685,
+			"blockCount": 2
+		},
+		{
+			"chapterId": "too-many-guests",
+			"path": "chapters/04.md",
+			"sha256": "f40f27b319162df49e1a72177d7ab111f482f00355c55aef64cd05b416d9bb63",
+			"gitBlobSha": "52269dd2914604d7362c5a7af17c8f137d912d6f",
+			"sizeBytes": 1023,
+			"blockCount": 3
+		},
+		{
+			"chapterId": "tea-party",
+			"path": "chapters/05.md",
+			"sha256": "c55ff1d42a13e3c9e797f8bdb8c6e4f3e5703ef41a4d5258ae7a1a1a3d52683f",
+			"gitBlobSha": "ac113827f08a3415e1567f1566833477fe8eb36c",
+			"sizeBytes": 729,
+			"blockCount": 2
+		},
+		{
+			"chapterId": "page-01",
+			"path": "editions/full-classic/pages/page-01.md",
+			"sha256": "6ea1958d0648fd6dcab313f7f3a6698209bb468b43cbbbc9775632be5b150284",
+			"gitBlobSha": "8b72e8494bdd5342831ac16926c8ec648252b9f8",
+			"sizeBytes": 578,
+			"blockCount": 6
+		},
+		{
+			"chapterId": "page-02",
+			"path": "editions/full-classic/pages/page-02.md",
+			"sha256": "3493438aaa8a58b5364e9130288fe592945e0fdc80eb3cb06f380c5c952bed56",
+			"gitBlobSha": "0c66b6ade57834a76ea2030ffd4e1e9546ee41a4",
+			"sizeBytes": 773,
+			"blockCount": 8
+		},
+		{
+			"chapterId": "page-03",
+			"path": "editions/full-classic/pages/page-03.md",
+			"sha256": "c1ff2a1a0d81fac77d6525722c047a9d684fecf5268e852bc2214e1f34ffaed7",
+			"gitBlobSha": "227c720d87392678c75fda172423b394f8aa626d",
+			"sizeBytes": 961,
+			"blockCount": 8
+		},
+		{
+			"chapterId": "page-04",
+			"path": "editions/full-classic/pages/page-04.md",
+			"sha256": "7eb281c5ef37c93644d5ef729890b97e6b7c3ca1f7c24e5290c4592fec9ad383",
+			"gitBlobSha": "872c3042f58318db6e3d5a028a3bb9230afe8863",
+			"sizeBytes": 1246,
+			"blockCount": 10
+		},
+		{
+			"chapterId": "page-05",
+			"path": "editions/full-classic/pages/page-05.md",
+			"sha256": "81365de8dbb32e53bc0273591b5aa0b442b651e00a50bd3fb25871dd558b9297",
+			"gitBlobSha": "7c8d2f07ea3136cef61d0aac9a63f3cf9c1ff1b1",
+			"sizeBytes": 1024,
+			"blockCount": 8
+		},
+		{
+			"chapterId": "page-06",
+			"path": "editions/full-classic/pages/page-06.md",
+			"sha256": "be70754871943ffb723a735f8fc70de8a88ee106557ce03a21dc9907943efd0e",
+			"gitBlobSha": "5f84f2dee329742d67549782138af7c5d5e5e1ec",
+			"sizeBytes": 1038,
+			"blockCount": 10
+		},
+		{
+			"chapterId": "page-07",
+			"path": "editions/full-classic/pages/page-07.md",
+			"sha256": "8aa062bfb5f78257b1ea9c12d13d0fc4310037774c6f1f3b7d3f4bbc3023cb0b",
+			"gitBlobSha": "61a388d89b52e92e6278f0629abe1d5205ee9fe1",
+			"sizeBytes": 1276,
+			"blockCount": 11
+		},
+		{
+			"chapterId": "page-08",
+			"path": "editions/full-classic/pages/page-08.md",
+			"sha256": "d4f783eb93bd306f9306e8ef836ab4d6e6b4ef569b5cd8f273e9158ff68041b8",
+			"gitBlobSha": "18096af5d0185d1183b4810c111730a5245be8f3",
+			"sizeBytes": 793,
+			"blockCount": 7
+		},
+		{
+			"chapterId": "page-09",
+			"path": "editions/full-classic/pages/page-09.md",
+			"sha256": "490ca8a273dc50acbf0f80d0ec6487163fdb298cf76624dfcad6b330b6aa0896",
+			"gitBlobSha": "6a61bf1cc9b42dce921f84053a0204d96391a987",
+			"sizeBytes": 525,
+			"blockCount": 5
+		}
+	],
+	"placements": 72,
+	"covers": 2,
+	"generated": 10,
+	"historic": 27,
+	"oneTitleCatalogue": "PASS generator + --check",
+	"status": "Hidden title, grouped actual runtime and CI pending"
+}

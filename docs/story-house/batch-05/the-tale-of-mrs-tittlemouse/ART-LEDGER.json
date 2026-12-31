@@ -1,6 +1,6 @@
 {
 	"title": "the-tale-of-mrs-tittlemouse",
-	"status": "selected_source_verified_pending_wif",
+	"status": "selected_visual_pass_and_exact_wif_verified",
 	"crossTitleAnchor": {
 		"path": "/tmp/b05-potter/b05-flopsy-04.png",
 		"sha256": "2f148f2903246a9b1fde293fbb3e6fb042f22137ee2b14e07cb49931de50a471",
@@ -46,7 +46,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "33aac3cca77bb18e90ce1660bc67c82f",
 				"sha256_checksum": "a9f3500a7b91aa211192806bb414a2652e81f329ba2a1a7bfb84c0ac4ec8c592"
-			}
+			},
+			"actualGitBlobSha": "eed006fbe2e4ad6756e3921bf6c16889716b96cb",
+			"actualGitBytes": 582178
 		},
 		{
 			"title": "the-tale-of-mrs-tittlemouse",
@@ -86,7 +88,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "16ef27f231cd4753b1305c3d7b1dc686",
 				"sha256_checksum": "9d28c17d42a10e0c443a091bb2ec415289a1077791e675478d749766ae18ac30"
-			}
+			},
+			"actualGitBlobSha": "b9e905af793b0f3e3d40c590e1338a7d9190bd4f",
+			"actualGitBytes": 460738
 		},
 		{
 			"title": "the-tale-of-mrs-tittlemouse",
@@ -126,7 +130,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "20463b54a0933948e8be3f32e0f7fd5f",
 				"sha256_checksum": "4a951716d2ce881e90c1997ea335b539edb9c20f680d8f6af6674ed1bf4207fb"
-			}
+			},
+			"actualGitBlobSha": "207f24bdef4870895d55e26e0e1e9fdc6511cc20",
+			"actualGitBytes": 502188
 		},
 		{
 			"title": "the-tale-of-mrs-tittlemouse",
@@ -166,7 +172,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "df530015fcb1f72b61b5d5f190fd99b7",
 				"sha256_checksum": "c14c928b1c7f02286796764285c7fdf692c16074df157a2a3a2a630836a0bf1b"
-			}
+			},
+			"actualGitBlobSha": "b74ace278c4e6129fecdbffb83f1cc7bedbd95e5",
+			"actualGitBytes": 551886
 		},
 		{
 			"title": "the-tale-of-mrs-tittlemouse",
@@ -206,7 +214,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "802607d7bf7a26391eedb2f86f0ad8d2",
 				"sha256_checksum": "0e345cb6e72f98e468073a9629006005514ee4de6a6499019f8a54b9c47fe474"
-			}
+			},
+			"actualGitBlobSha": "a4c740f83da1c606d6ef2db26688cbb1ff4b53c0",
+			"actualGitBytes": 667432
 		},
 		{
 			"title": "the-tale-of-mrs-tittlemouse",
@@ -246,7 +256,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "8f5397f8efb6548b1953539a3edd43f8",
 				"sha256_checksum": "d7c5fc461829e6b5ee9a3be53712ce49a5e2a931eacb290892b25b373fd839dd"
-			}
+			},
+			"actualGitBlobSha": "b1a4d2463da2dbe432378a76372a65e1bb9f2e54",
+			"actualGitBytes": 596228
 		},
 		{
 			"title": "the-tale-of-mrs-tittlemouse",
@@ -286,7 +298,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "425426b961ab48af6a9b4517ca3b76f8",
 				"sha256_checksum": "726bf0acc4c001b111cd6fdb422450ac8cab3c1a3c96e0220dc228b8e5df6d19"
-			}
+			},
+			"actualGitBlobSha": "9c053a7a96bb55a6241cd8422577d64228dd73db",
+			"actualGitBytes": 552572
 		},
 		{
 			"title": "the-tale-of-mrs-tittlemouse",
@@ -326,7 +340,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "c87f7eb435f23e69b192dd18c5048469",
 				"sha256_checksum": "3bb5fc77cf089e155854023c2e08a7f39d9b582fb1fa1c18d7ec1a5dee2fd901"
-			}
+			},
+			"actualGitBlobSha": "61b059c78c0625d1cb0c9dcf6c582cf883b2b3ac",
+			"actualGitBytes": 530072
 		},
 		{
 			"title": "the-tale-of-mrs-tittlemouse",
@@ -366,7 +382,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "e360949e511cff271e6b3ad8f1bd4b1a",
 				"sha256_checksum": "365cd811e22bdb63cdb85476394edbb640638083a5a3effb0c4a3bb88e105545"
-			}
+			},
+			"actualGitBlobSha": "43b1e8609c692a04fa45c76546067af4bea841b5",
+			"actualGitBytes": 576506
 		},
 		{
 			"title": "the-tale-of-mrs-tittlemouse",
@@ -406,7 +424,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "5913db63df26ca422322dc6c264f5053",
 				"sha256_checksum": "2ade04362386173ce28400eea7661f2c67773abf08249e98e2fbef691c259fd6"
-			}
+			},
+			"actualGitBlobSha": "d7f598026c542b1ad03136f950855be8306827a4",
+			"actualGitBytes": 643908
 		}
 	]
 }
