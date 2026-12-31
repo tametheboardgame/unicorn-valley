@@ -1,15 +1,9 @@
+import { expect, type Page, test } from '@playwright/test';
 import {
-  catchEightClockedFireflies,
-  freezeFireflyClock,
-  waitForClockedFireflyObject,
-} from '../support/fireflyClock';
-import { createDefaultSave } from '../../src/game/save/createDefaultSave';
-import {
-  FIREFLY_LANTERN_FIRST_COMPLETION_MEMORY,
   FIREFLY_LANTERN_ENDLESS_ACTIVITY_ID,
+  FIREFLY_LANTERN_FIRST_COMPLETION_MEMORY,
 } from '../../src/game/activities/FireflyLanternActivity';
-import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
-import { expect, test, type Page } from '@playwright/test';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -17,6 +11,12 @@ import {
   waitForNamedObject as waitForControl,
   waitForScene,
 } from '../support/browserDiagnostics';
+import {
+  catchEightClockedFireflies,
+  freezeFireflyClock,
+  waitForClockedFireflyObject,
+} from '../support/fireflyClock';
+import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 
 interface DiagnosticObject {
   name: string;
@@ -112,27 +112,39 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   await openDiagnostics(page);
   const read = () => page.evaluate(() => localStorage.getItem('unicorn-valley.save'));
   const before = await read();
+  // The CI trace showed Normal still highlighted after the Endless click.
+  // Let each real pointer input receive a frame before reading/clicking the
+  // next control; visibility alone does not prove the input has been handled.
   for (const [scene, name] of [
     ['TitleScene', 'title-menu-just-games'],
     ['JustGamesScene', 'just-games-card:firefly-lantern'],
     ['JustGamesScene', 'just-games-variant:endless'],
-    ['JustGamesScene', 'just-games-play'],
   ]) {
     await waitForControl(page, scene, name);
     await clickNamedObject(page, scene, name);
+    await page.clock.runFor(64);
   }
+  await waitForControl(page, 'JustGamesScene', 'just-games-play');
+  await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
   await waitForNamedObject(page, 'firefly-lantern-target');
+  const launched = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === lamp);
+  expect(
+    launched?.objects.find((object) => object.name === 'firefly-instructions')?.text,
+  ).toContain('Catch every star');
+  expect(launched?.objects.find((object) => object.name === 'firefly-status')?.text).toContain(
+    'Streak 0',
+  );
+  // Let the actual Endless opportunity expire on the real game clock.
   await waitForNamedObject(page, 'firefly-result-panel');
   const click = async (name: string) => {
     await waitForNamedObject(page, name);
     await clickNamedObject(page, lamp, name);
+    await page.clock.runFor(64);
   };
   await click('lantern-choose');
   await waitForNamedObject(page, 'firefly-mode-selector');
   await click('r5-final-firefly-selector-button:1');
   await waitForNamedObject(page, 'firefly-difficulty-selector');
-  // Freeze before starting Swift: a diagnostics read plus a pointer click must
-  // not consume the short live target lifetime on a busy CI runner.
   await freezeFireflyClock(page);
   await clickNamedObject(page, lamp, 'r5-final-firefly-selector-button:3');
   await waitForClockedFireflyObject(page, 'firefly-lantern-target');
