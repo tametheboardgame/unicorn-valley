@@ -1387,6 +1387,107 @@
               ]
             }
           ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Selected compatible original artwork for Everhorn Story House",
+            "notes": "Six selected compatible Modern interpretations only, independently mapped to exact complete original text/poem anchors. Optional sparse set, not the 1894 original illustrations and not a claim that all 159 pages are illustrated. The six individually qualified historic Drake illustrations remain the separate default Classic set."
+          },
+          "chapters": [
+            {
+              "chapterId": "classic-04-page-01",
+              "illustrations": [
+                {
+                  "id": "classic-modern-08-noisy-troop",
+                  "blockId": "s04-b004",
+                  "path": "illustrations/generated/the-jungle-book-08-noisy-troop.webp",
+                  "alt": "A playful troop of grey langurs chatter and swing among the old stone arches and branches.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation of the Bandar-log’s playful company; not 1894 artwork."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-07-page-18",
+              "illustrations": [
+                {
+                  "id": "classic-modern-14-wide-ocean",
+                  "blockId": "s07-b090",
+                  "path": "illustrations/generated/the-jungle-book-14-wide-ocean.webp",
+                  "alt": "The grown white seal Kotick swims beside two huge gentle sea cows towards the rocky sea passage.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation: Kotick follows the sea cows."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-07-page-21",
+              "illustrations": [
+                {
+                  "id": "classic-modern-15-seals-beach",
+                  "blockId": "s07-b114",
+                  "path": "illustrations/generated/the-jungle-book-15-seals-beach.webp",
+                  "alt": "The white seal Kotick leads brown seal families to a sheltered sandy cove where their young can play safely.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation: Kotick’s new sheltered nursery."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-09-page-16",
+              "illustrations": [
+                {
+                  "id": "classic-modern-19-brave-friend",
+                  "blockId": "s09-b116",
+                  "path": "illustrations/generated/the-jungle-book-19-brave-friend.webp",
+                  "alt": "Teddy and his parents smile at Rikki, safe again on the sunlit veranda.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation: the relieved family welcomes Rikki back."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-10-page-01",
+              "illustrations": [
+                {
+                  "id": "classic-modern-20-tailorbird-sings",
+                  "blockId": "s10-b009",
+                  "path": "illustrations/generated/the-jungle-book-20-tailorbird-sings.webp",
+                  "alt": "Darzee and his mate sing above their sewn-leaf nest as Rikki the mongoose rests below in the bright garden.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern interpretation: Darzee’s praise, with his mate and Rikki in the garden."
+                }
+              ]
+            },
+            {
+              "chapterId": "classic-12-page-01",
+              "illustrations": [
+                {
+                  "id": "classic-modern-23-mothers-song",
+                  "blockId": "s12-b004",
+                  "path": "illustrations/generated/the-jungle-book-23-mothers-song.webp",
+                  "alt": "Little Toomai’s mother watches her sleeping baby while a grasshopper quietly nibbles a leaf.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Original Modern illustration of the mother’s lullaby."
+                }
+              ]
+            }
+          ]
         }
       ]
     }

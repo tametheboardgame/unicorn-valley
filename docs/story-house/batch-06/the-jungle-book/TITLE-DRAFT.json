@@ -387,5 +387,7 @@
       "revision": 1,
       "actualWebpSha256": "ce4bf1a9cd912d67996b5b8296c17dd32a3b7f00ebfacbba9e85655083740fcf"
     }
-  ]
+  ],
+  "classicOptionalModernPlacements": 6,
+  "allEditionIllustrationPlacements": 38
 }
