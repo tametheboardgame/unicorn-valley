@@ -1,0 +1,161 @@
+{
+  "stage": "source-preflight-only",
+  "author": "Everhorn original retelling",
+  "language": "en-GB",
+  "scenes": [
+    {
+      "id": "a-busy-pig-family",
+      "title": "A Busy Pig Family",
+      "sourceBlocks": [
+        1,
+        10
+      ],
+      "classicArtAnchor": "b001",
+      "paragraphs": [
+        "Aunt Pettitoes lived with eight lively little pigs. Six of them were always getting into scrapes, from muddy clothes to carrots pulled out of the garden. The sensible Pigling Bland and helpful Spot were the quiet ones.",
+        "Aunt Pettitoes found that her growing family needed new homes. Spot stayed to help her, while some of the other pigs rode away in a cart or wheelbarrow. Pigling and his brother Alexander were going to market."
+      ],
+      "artPlan": "Aunt Pettitoes, eight pink piglets (some black spots), Pigling thoughtful, family in cosy farmyard with carrots, laundry and a cart; no punishment."
+    },
+    {
+      "id": "two-licences",
+      "title": "Two Licences",
+      "sourceBlocks": [
+        11,
+        20
+      ],
+      "classicArtAnchor": "b019",
+      "paragraphs": [
+        "Before the brothers set off, their mother gave them a big hug and told them to stay together. They had clean Sunday clothes, a bundle of food each and eight peppermints wrapped in paper.",
+        "Their pig licences were pinned safely inside their waistcoats. Pigling listened carefully to the advice about signposts and the market road. Alexander was far too busy giggling to pay attention."
+      ],
+      "artPlan": "Pink Pigling in moss-green coat/cream waistcoat, pink Alexander in rust-red coat; Aunt Pettitoes in shawl hands bundles, licences tucked inside waistcoats; Spot nearby."
+    },
+    {
+      "id": "a-mixed-up-pocket",
+      "title": "A Mixed-up Pocket",
+      "sourceBlocks": [
+        21,
+        31
+      ],
+      "classicArtAnchor": "b028",
+      "paragraphs": [
+        "Alexander skipped and danced along the road while Pigling walked steadily. At dinner-time their papers got mixed up. Neither brother realised what a muddle they had made.",
+        "Round the corner stood a policeman. Pigling handed him the right paper, but Alexander only had a sweet-shop bill! The policeman kindly took Alexander back towards home. Pigling gave him a peppermint and watched sadly as he went."
+      ],
+      "artPlan": "Roadside policeman calmly examining licence; Pigling green coat and Alexander red coat holding wrappers, no threatening expression; gentle rain."
+    },
+    {
+      "id": "lost-in-the-wood",
+      "title": "Lost in the Wood",
+      "sourceBlocks": [
+        32,
+        44
+      ],
+      "classicArtAnchor": "b036",
+      "paragraphs": [
+        "Pigling did not really want to go to market. He dreamed of having a little garden and growing potatoes. Then he discovered Alexander's licence in his own pocket! He hurried back, hoping to catch his brother.",
+        "But he took the wrong road and lost his way in the dark wood. The wind blew and the trees creaked. Eventually the moon appeared over a wide valley. A little hen-house offered Pigling a dry place to rest."
+      ],
+      "artPlan": "Pigling holding two folded papers at damp crossroads, then moonlit distant white valley and small wooden hen-house; quiet suspense, no menace."
+    },
+    {
+      "id": "a-strange-kitchen",
+      "title": "A Strange Kitchen",
+      "sourceBlocks": [
+        45,
+        59
+      ],
+      "classicArtAnchor": "b050",
+      "paragraphs": [
+        "Before morning, the owner of the hen-house came to collect his hens. He found Pigling and took him along in a basket to his cottage.",
+        "Mr Piperson was not a very friendly man, though he gave the hungry little pig some porridge and a rug to sleep on. Pigling heard a strange noise at the far end of the kitchen. Next morning Mr Piperson went away to market, and Pigling wondered what was making that sound."
+      ],
+      "artPlan": "Pigling drying by hearth on stool, Mr Piperson plain old farmer set down porridge, old kitchen and closed cupboard, hamper with six curious hens. No restraint or violent depiction."
+    },
+    {
+      "id": "a-voice-behind-the-door",
+      "title": "A Voice Behind the Door",
+      "sourceBlocks": [
+        60,
+        70
+      ],
+      "classicArtAnchor": "b067",
+      "paragraphs": [
+        "While washing the bowls, Pigling sang to himself. A little voice sang back! He tiptoed round the kitchen and listened at a locked cupboard. Nobody answered when he knocked.",
+        "Pigling gently slipped a peppermint under the door. It disappeared at once! During the day he shared all his remaining sweets with the hidden visitor. When Mr Piperson returned, he closed the cupboard carelessly and went to bed early."
+      ],
+      "artPlan": "Pigling kneeling gently beside cupboard with peppermint wrapper slid under tiny gap; quiet hearth glow, suggest hidden friend not fearful imprisonment."
+    },
+    {
+      "id": "meet-pig-wig",
+      "title": "Meet Pig-wig",
+      "sourceBlocks": [
+        71,
+        83
+      ],
+      "classicArtAnchor": "b073",
+      "paragraphs": [
+        "That evening a little black pig appeared beside Pigling. She had bright eyes and a very cheerful smile. Her name was Pig-wig, and she was hungry. Pigling made extra porridge for her without hesitation.",
+        "Pig-wig had been brought there against her wishes. She wanted to go home, but it was dark outside. Pigling had two licences in his pocket and promised to help her reach the bridge in the morning."
+      ],
+      "artPlan": "Lovely small solid black Berkshire pig Pig-wig in rose-pink dress and cream apron, smiling near hearth, Pigling hands her bowl; two folded papers on stool."
+    },
+    {
+      "id": "a-quiet-night",
+      "title": "A Quiet Night",
+      "sourceBlocks": [
+        84,
+        98
+      ],
+      "classicArtAnchor": "b096",
+      "paragraphs": [
+        "Pig-wig still had some peppermints and was delighted to have company. She sang a silly little song, growing sleepier and sleepier with every verse.",
+        "When she curled up on the hearth-rug, Pigling covered her with a little cloth. He stayed awake listening to the crickets and the snores upstairs, ready to leave as soon as dawn came."
+      ],
+      "artPlan": "Pig-wig curled peacefully on hearth rug beneath little lace cover, Pigling sits nearby keeping quiet watch, warm low fire; no danger."
+    },
+    {
+      "id": "over-the-moor",
+      "title": "Over the Moor",
+      "sourceBlocks": [
+        99,
+        110
+      ],
+      "classicArtAnchor": "b105",
+      "paragraphs": [
+        "Before the hens woke the house, Pigling and Pig-wig slipped quietly outside. At first the road was dark, and Pig-wig felt frightened. Pigling held her hand, and together they found their way.",
+        "Sunrise painted the tops of the hills. Far below were little white cottages and green gardens. Pig-wig danced with excitement. Pigling told her of his dream of growing potatoes, but they still had to reach the bridge."
+      ],
+      "artPlan": "Two pigs hand in hand beneath sunrise over moor, lush peaceful green valley and white cottages; Pig-wig rose dress, Pigling green coat, same bundle."
+    },
+    {
+      "id": "the-grocers-cart",
+      "title": "The Grocer's Cart",
+      "sourceBlocks": [
+        111,
+        121
+      ],
+      "classicArtAnchor": "b118",
+      "paragraphs": [
+        "They heard cart wheels coming up the road. Pigling pretended his leg was sore, hoping to look like a weary traveller. The grocer stopped and asked for their papers.",
+        "He noticed that one licence belonged to Alexander, not Pig-wig. Then he spotted a notice about a missing pig in the newspaper. He drove on to speak to a man in the field. Pigling waited until he had turned away."
+      ],
+      "artPlan": "Grocer on horse cart holds open newspaper with no readable print, Pigling leaning on Pig-wig, distant bridge visible; calm suspense, horse healthy not injured, no whip aggression."
+    },
+    {
+      "id": "a-place-of-their-own",
+      "title": "A Place of Their Own",
+      "sourceBlocks": [
+        122,
+        125
+      ],
+      "classicArtAnchor": "b125",
+      "paragraphs": [
+        "'Now!' whispered Pigling, and the two friends ran down the hill as fast as their little feet could carry them. They ran across the grass and reached the river.",
+        "Hand in hand they crossed the bridge into the hills. With the market and cottage behind them, Pigling and Pig-wig danced towards their new adventure. Perhaps Pigling would finally find a little garden for his potatoes."
+      ],
+      "artPlan": "Two pig friends dancing across stone bridge into golden hills, petticoat and coat flutter, no invented house, vegetable garden only as hopeful distant detail."
+    }
+  ]
+}

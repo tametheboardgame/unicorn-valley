@@ -1,0 +1,311 @@
+{
+  "stage": "source-editorial-preflight-art-held",
+  "publication": {
+    "status": "draft"
+  },
+  "notice": "Not a runtime book.json. No actual assets or cover declared. No catalogue activation. Original text and proposed reading presentation only.",
+  "id": "the-tale-of-timmy-tiptoes",
+  "title": "The Tale of Timmy Tiptoes",
+  "description": "A silly misunderstanding separates two squirrels until kindness and an unexpected storm bring them together.",
+  "catalogueBlurb": "Two squirrels, a hollow tree full of nuts and one very misunderstood bird.",
+  "tags": [
+    "classic-retelling",
+    "animals",
+    "woodland",
+    "friendship"
+  ],
+  "year": 1911,
+  "defaultEditionId": "story-house",
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/14797/14797-h/14797-h.htm",
+    "sha256": "8b21befac80806152a0b3422b39f104832be90fe140721c199c7e4f819ab8253",
+    "blocks": 47,
+    "words": 1297
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapterCount": 8,
+    "chapters": [
+      {
+        "id": "a-snug-nest",
+        "title": "A Snug Nest",
+        "path": "chapters/01.md",
+        "markdown": "<!-- block:a-snug-nest-p1 -->\nTimmy Tiptoes was a cheerful grey squirrel who lived high in a leafy tree with his wife Goody. Their cosy nest was lined with soft moss.\n\n<!-- block:a-snug-nest-p2 -->\nAutumn had arrived, and the nuts were ripe. Timmy thought they should collect plenty of food for spring, when their winter store might be empty. The two squirrels set off together.\n"
+      },
+      {
+        "id": "a-tree-full-of-nuts",
+        "title": "A Tree Full of Nuts",
+        "path": "chapters/02.md",
+        "markdown": "<!-- block:a-tree-full-of-nuts-p1 -->\nEvery day Timmy and Goody gathered nuts. They filled sacks and hid their treasures in hollow stumps.\n\n<!-- block:a-tree-full-of-nuts-p2 -->\nWhen the stumps were full, they found an old woodpecker's hole high in a tree. The nuts rattled down inside like coins in a money box. Goody wondered how they would ever get them out again, but Timmy was sure he could manage.\n"
+      },
+      {
+        "id": "a-troublesome-misunderstanding",
+        "title": "A Troublesome Misunderstanding",
+        "path": "chapters/03.md",
+        "markdown": "<!-- block:a-troublesome-misunderstanding-p1 -->\nSilvertail, another squirrel, could not remember where he had buried his nuts. Soon the other squirrels were all searching and arguing.\n\n<!-- block:a-troublesome-misunderstanding-p2 -->\nAt that moment a little bird sang a tune which sounded like someone asking who had dug up his nuts. The squirrels misunderstood and blamed Timmy, although he had done nothing wrong. The bird was only singing.\n"
+      },
+      {
+        "id": "the-hollow-tree",
+        "title": "The Hollow Tree",
+        "path": "chapters/04.md",
+        "markdown": "<!-- block:the-hollow-tree-p1 -->\nThe angry squirrels chased Timmy to the woodpecker's tree and pushed him into the opening. Poor Timmy fell inside among his own nuts. The whole muddle had started with a song that meant nothing at all.\n\n<!-- block:the-hollow-tree-p2 -->\nGoody took the nut bags home and made tea, but Timmy never came. She searched the woodland and called his name. She missed him terribly.\n"
+      },
+      {
+        "id": "a-kind-chipmunk",
+        "title": "A Kind Chipmunk",
+        "path": "chapters/05.md",
+        "markdown": "<!-- block:a-kind-chipmunk-p1 -->\nWhen Timmy woke, he was tucked into a little bed of moss. A striped chipmunk appeared with a night light and asked how he felt. The chipmunk kindly shared his nightcap and his food.\n\n<!-- block:a-kind-chipmunk-p2 -->\nTimmy was worried he might not fit through the little hole again. But Chippy loved cracking nuts, and encouraged his new friend to eat more and more. The two grew very comfortable in their hidden home.\n"
+      },
+      {
+        "id": "two-worried-friends",
+        "title": "Two Worried Friends",
+        "path": "chapters/06.md",
+        "markdown": "<!-- block:two-worried-friends-p1 -->\nGoody tried storing more nuts under a tree root. Suddenly a striped chipmunk popped out. 'My home is filling with nuts!' she said. 'My husband Chippy has gone away.'\n\n<!-- block:two-worried-friends-p2 -->\nThe two worried friends discovered that Timmy and Chippy were both inside the old woodpecker tree. From down below came the cheerful sounds of cracking nuts and singing. At last they knew where their missing husbands were.\n"
+      },
+      {
+        "id": "a-storm-opens-the-tree",
+        "title": "A Storm Opens the Tree",
+        "path": "chapters/07.md",
+        "markdown": "<!-- block:a-storm-opens-the-tree-p1 -->\nGoody called into the hole, and there was Timmy! They were both very glad to see each other, but Timmy had eaten so many nuts that he could not squeeze out. Chippy could have left, but he decided to stay a little longer.\n\n<!-- block:a-storm-opens-the-tree-p2 -->\nOne day a great wind broke open the top of the old tree. Rain poured inside. At last Timmy could get out, and he hurried home under an umbrella to Goody.\n"
+      },
+      {
+        "id": "home-again",
+        "title": "Home Again",
+        "path": "chapters/08.md",
+        "markdown": "<!-- block:home-again-p1 -->\nChippy stayed in the little tree house for another week, until a big bear came sniffing around the woodland. Then Chippy decided that home sounded much nicer and went back to his wife.\n\n<!-- block:home-again-p2 -->\nTimmy and Goody put a little padlock on their nut store. Whenever the bird sang its familiar song near the chipmunks, nobody tried to answer it. They all knew that birds were only making bird sounds.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "chapterCount": 6,
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Tale of Timmy Tiptoes",
+        "path": "editions/full-classic/pages/page-01.md",
+        "markdown": "<!-- block:b001 -->\nOnce upon a time there was a little fat comfortable grey squirrel, called Timmy Tiptoes. He had a nest thatched with leaves in the top of a tall tree; and he had a little squirrel wife called Goody.\n\n<!-- block:b002 -->\nTimmy Tiptoes sat out, enjoying the breeze; he whisked his tail and chuckled—\"Little wife Goody, the nuts are ripe; we must lay up a store for winter and spring.\" Goody Tiptoes was busy pushing moss under the thatch—\"The nest is so snug, we shall be sound asleep all winter.\" \"Then we shall wake up all the thinner, when there is nothing to eat in spring-time,\" replied prudent Timothy.\n\n<!-- block:b003 -->\nWhen Timmy and Goody Tiptoes came to the nut thicket, they found other squirrels were there already.\n\n<!-- block:b004 -->\nTimmy took off his jacket and hung it on a twig; they worked away quietly by themselves.\n\n<!-- block:b005 -->\nEvery day they made several journeys and picked quantities of nuts. They carried them away in bags, and stored them in several hollow stumps near the tree where they had built their nest.\n\n<!-- block:b006 -->\nWhen these stumps were full, they began to empty the bags into a hole high up a tree, that had belonged to a wood-pecker; the nuts rattled down—down—down inside.\n\n<!-- block:b007 -->\n\"How shall you ever get them out again? It is like a money-box!\" said Goody.\n\n<!-- block:b008 -->\n\"I shall be much thinner before spring-time, my love,\" said Timmy Tiptoes, peeping into the hole.\n\n<!-- block:b009 -->\nThey did collect quantities—because they did not lose them! Squirrels who bury their nuts in the ground lose more than half, because they cannot remember the place.\n",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004",
+          "b005",
+          "b006",
+          "b007",
+          "b008",
+          "b009"
+        ]
+      },
+      {
+        "id": "page-02",
+        "title": "The Tale of Timmy Tiptoes",
+        "path": "editions/full-classic/pages/page-02.md",
+        "markdown": "<!-- block:b010 -->\nThe most forgetful squirrel in the wood was called Silvertail. He began to dig, and he could not remember. And then he dug again and found some nuts that did not belong to him; and there was a fight. And other squirrels began to dig,—the whole wood was in commotion!\n\n<!-- block:b011 -->\nUnfortunately, just at this time a flock of little birds flew by, from bush to bush, searching for green caterpillars and spiders. There were several sorts of little birds, twittering different songs.\n\n<!-- block:b012 -->\nThe first one sang—\"Who's bin digging-up my nuts? Who's-been-digging-up my nuts?\"\n\n<!-- block:b013 -->\nAnd another sang—\"Little bita bread and-no-cheese! Little bit-a-bread an'-no-cheese!\"\n\n<!-- block:b014 -->\nThe squirrels followed and listened. The first little bird flew into the bush where Timmy and Goody Tiptoes were quietly tying up their bags, and it sang—\"Who's-bin digging-up my nuts? Who's been digging-up my-nuts?\"\n\n<!-- block:b015 -->\nTimmy Tiptoes went on with his work without replying; indeed, the little bird did not expect an answer. It was only singing its natural song, and it meant nothing at all.\n\n<!-- block:b016 -->\nBut when the other squirrels heard that song, they rushed upon Timmy Tiptoes and cuffed and scratched him, and upset his bag of nuts. The innocent little bird which had caused all the mischief, flew away in a fright!\n\n<!-- block:b017 -->\nTimmy rolled over and over, and then turned tail and fled towards his nest, followed by a crowd of squirrels shouting—\"Who's-been digging-up my-nuts?\"\n",
+        "blockIds": [
+          "b010",
+          "b011",
+          "b012",
+          "b013",
+          "b014",
+          "b015",
+          "b016",
+          "b017"
+        ]
+      },
+      {
+        "id": "page-03",
+        "title": "The Tale of Timmy Tiptoes",
+        "path": "editions/full-classic/pages/page-03.md",
+        "markdown": "<!-- block:b018 -->\nThey caught him and dragged him up the very same tree, where there was the little round hole, and they pushed him in. The hole was much too small for Timmy Tiptoes' figure. They squeezed him dreadfully, it was a wonder they did not break his ribs. \"We will leave him here till he confesses,\" said Silvertail Squirrel, and he shouted into the hole—\n\n<!-- block:b019 -->\n\"Who's-been-digging-up my-nuts?\"\n\n<!-- block:b020 -->\nTimmy Tiptoes made no reply; he had tumbled down inside the tree, upon half a peck of nuts belonging to himself. He lay quite stunned and still.\n\n<!-- block:b021 -->\nGoody Tiptoes picked up the nut bags and went home. She made a cup of tea for Timmy; but he didn't come and didn't come.\n\n<!-- block:b022 -->\nGoody Tiptoes passed a lonely and unhappy night. Next morning she ventured back to the nut-bushes to look for him; but the other unkind squirrels drove her away.\n\n<!-- block:b023 -->\nShe wandered all over the wood, calling—\n\n<!-- block:b024 -->\n\"Timmy Tiptoes! Timmy Tiptoes! Oh, where is Timmy Tiptoes?\"\n\n<!-- block:b025 -->\nIn the meantime Timmy Tiptoes came to his senses. He found himself tucked up in a little moss bed, very much in the dark, feeling sore; it seemed to be under ground. Timmy coughed and groaned, because his ribs hurted him. There was a chirpy noise, and a small striped Chipmunk appeared with a night light, and hoped he felt better?\n\n<!-- block:b026 -->\nIt was most kind to Timmy Tiptoes; it lent him its night-cap; and the house was full of provisions.\n",
+        "blockIds": [
+          "b018",
+          "b019",
+          "b020",
+          "b021",
+          "b022",
+          "b023",
+          "b024",
+          "b025",
+          "b026"
+        ]
+      },
+      {
+        "id": "page-04",
+        "title": "The Tale of Timmy Tiptoes",
+        "path": "editions/full-classic/pages/page-04.md",
+        "markdown": "<!-- block:b027 -->\nThe Chipmunk explained that it had rained nuts through the top of the tree—\"Besides, I found a few buried!\" It laughed and chuckled when it heard Timmy's story. While Timmy was confined to bed, it 'ticed him to eat quantities—\"But how shall I ever get out through that hole unless I thin myself? My wife will be anxious!\" \"Just another nut—or two nuts; let me crack them for you,\" said the Chipmunk. Timmy Tiptoes grew fatter and fatter!\n\n<!-- block:b028 -->\nNow Goody Tiptoes had set to work again by herself. She did not put any more nuts into the woodpecker's hole, because she had always doubted how they could be got out again. She hid them under a tree root; they rattled down, down, down. Once when Goody emptied an extra big bagful, there was a decided squeak; and next time Goody brought another bagful, a little striped Chipmunk scrambled out in a hurry.\n\n<!-- block:b029 -->\n\"It is getting perfectly full-up down-stairs; the sitting-room is full, and they are rolling along the passage; and my husband, Chippy Hackee, has run away and left me. What is the explanation of these showers of nuts?\"\n\n<!-- block:b030 -->\n\"I am sure I beg your pardon; I did not know that anybody lived here,\" said Mrs. Goody Tiptoes; \"but where is Chippy Hackee? My husband, Timmy Tiptoes, has run away too.\" \"I know where Chippy is; a little bird told me,\" said Mrs. Chippy Hackee.\n\n<!-- block:b031 -->\nShe led the way to the woodpecker's tree, and they listened at the hole.\n",
+        "blockIds": [
+          "b027",
+          "b028",
+          "b029",
+          "b030",
+          "b031"
+        ]
+      },
+      {
+        "id": "page-05",
+        "title": "The Tale of Timmy Tiptoes",
+        "path": "editions/full-classic/pages/page-05.md",
+        "markdown": "<!-- block:b032 -->\nDown below there was a noise of nut crackers, and a fat squirrel voice and a thin squirrel voice were singing together—\n\n<!-- block:b033 -->\n\"My little old man and I fell out, How shall we bring this matter about? Bring it about as well as you can, And get you gone, you little old man!\"\n\n<!-- block:b034 -->\n\"You could squeeze in, through that little round hole,\" said Goody Tiptoes. \"Yes, I could,\" said the Chipmunk, \"but my husband, Chippy Hackee, bites!\"\n\n<!-- block:b035 -->\nDown below there was a noise of cracking nuts and nibbling; and then the fat squirrel voice and the thin squirrel voice sang—\n\n<!-- block:b036 -->\n\"For the diddlum day Day diddle dum di! Day diddle diddle dum day!\"\n\n<!-- block:b037 -->\nThen Goody peeped in at the hole, and called down—\"Timmy Tiptoes! Oh fie, Timmy Tiptoes!\" And Timmy replied, \"Is that you, Goody Tiptoes? Why, certainly!\"\n\n<!-- block:b038 -->\nHe came up and kissed Goody through the hole; but he was so fat that he could not get out.\n\n<!-- block:b039 -->\nChippy Hackee was not too fat, but he did not want to come; he stayed down below and chuckled.\n\n<!-- block:b040 -->\nAnd so it went on for a fortnight; till a big wind blew off the top of the tree, and opened up the hole and let in the rain.\n\n<!-- block:b041 -->\nThen Timmy Tiptoes came out, and went home with an umbrella.\n\n<!-- block:b042 -->\nBut Chippy Hackee continued to camp out for another week, although it was uncomfortable.\n\n<!-- block:b043 -->\nAt last a large bear came walking through the wood. Perhaps he also was looking for nuts; he seemed to be sniffing around.\n",
+        "blockIds": [
+          "b032",
+          "b033",
+          "b034",
+          "b035",
+          "b036",
+          "b037",
+          "b038",
+          "b039",
+          "b040",
+          "b041",
+          "b042",
+          "b043"
+        ]
+      },
+      {
+        "id": "page-06",
+        "title": "The Tale of Timmy Tiptoes",
+        "path": "editions/full-classic/pages/page-06.md",
+        "markdown": "<!-- block:b044 -->\nChippy Hackee went home in a hurry!\n\n<!-- block:b045 -->\nAnd when Chippy Hackee got home, he found he had caught a cold in his head; and he was more uncomfortable still.\n\n<!-- block:b046 -->\nAnd now Timmy and Goody Tiptoes keep their nut-store fastened up with a little padlock.\n\n<!-- block:b047 -->\nAnd whenever that little bird sees the Chipmunks, he sings—\"Who's-been-digging-up my-nuts? Who's been digging-up my-nuts?\" But nobody ever answers!\n",
+        "blockIds": [
+          "b044",
+          "b045",
+          "b046",
+          "b047"
+        ]
+      }
+    ]
+  },
+  "visualBible": "Original landscape 3:2 painterly watercolor/gouache Edwardian woodland; autumn amber leaves, green moss, warm wood. Timmy rounded grey squirrel with blue coat, tufted ears and big grey tail, Goody smaller grey squirrel with cream apron and burgundy shawl, distinct shape. Chippy Hackee paler small brown striped chipmunk, long thin tail, blue-green cap; Mrs Chippy Hackee striped chipmunk lavender bonnet. Silvertail slender grey squirrel long silver tail. Same tall old tree with small round hole, leafy nest, moss bed, sacks and padlocked store. No graphic or threatening violence; no visual injury, distress depicted gently. Bear distant natural woodland visitor, no chase or attack. No title lettering, no modern objects.",
+  "plannedArt": [
+    {
+      "id": "generated-01-a-snug-nest",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-timmy-tiptoes-01-a-snug-nest.webp",
+      "scene": "Timmy rounded grey squirrel in blue coat, Goody graceful grey squirrel cream apron and burgundy shawl, soft leaf-and-moss treetop nest, autumn nuts.",
+      "modern": {
+        "chapterId": "a-snug-nest",
+        "blockId": "a-snug-nest-p1"
+      },
+      "classic": {
+        "chapterId": "page-01",
+        "blockId": "b002"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-02-a-tree-full-of-nuts",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-timmy-tiptoes-02-a-tree-full-of-nuts.webp",
+      "scene": "Same squirrels carrying bags, old thick woodpecker tree with tiny round hole, stash of nuts inside imagined gentle cross-section.",
+      "modern": {
+        "chapterId": "a-tree-full-of-nuts",
+        "blockId": "a-tree-full-of-nuts-p1"
+      },
+      "classic": {
+        "chapterId": "page-01",
+        "blockId": "b006"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-03-a-troublesome-misunderstanding",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-timmy-tiptoes-03-a-troublesome-misunderstanding.webp",
+      "scene": "Silvertail confused beside disturbed soil; innocent little bird on twig; Timmy and Goody tying bags away from others. No aggressive attack.",
+      "modern": {
+        "chapterId": "a-troublesome-misunderstanding",
+        "blockId": "a-troublesome-misunderstanding-p1"
+      },
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "b014"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-04-the-hollow-tree",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-timmy-tiptoes-04-the-hollow-tree.webp",
+      "scene": "Goody holding sack and looking up at hollow tree, empty moss nest with untouched cup of tea as vignette; no physical aggression, no injury.",
+      "modern": {
+        "chapterId": "the-hollow-tree",
+        "blockId": "the-hollow-tree-p1"
+      },
+      "classic": {
+        "chapterId": "page-03",
+        "blockId": "b021"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-05-a-kind-chipmunk",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-timmy-tiptoes-05-a-kind-chipmunk.webp",
+      "scene": "Inside old tree, comforting stripe-backed Chippy in cap beside Timmy in moss bed, nuts and tiny lamp; cosy not claustrophobic, no illness or injury signs.",
+      "modern": {
+        "chapterId": "a-kind-chipmunk",
+        "blockId": "a-kind-chipmunk-p1"
+      },
+      "classic": {
+        "chapterId": "page-03",
+        "blockId": "b025"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-06-two-worried-friends",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-timmy-tiptoes-06-two-worried-friends.webp",
+      "scene": "Goody apologetically talks to Mrs Chippy Hackee (striped chipmunk with lavender bonnet), nut sacks and root burrow, then both listen by familiar round hole.",
+      "modern": {
+        "chapterId": "two-worried-friends",
+        "blockId": "two-worried-friends-p1"
+      },
+      "classic": {
+        "chapterId": "page-04",
+        "blockId": "b029"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-07-a-storm-opens-the-tree",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-timmy-tiptoes-07-a-storm-opens-the-tree.webp",
+      "scene": "Rain clearing, old tree opened at top, Timmy safely comes down branch carrying small umbrella, Goody welcomes him. No falling timber or threat.",
+      "modern": {
+        "chapterId": "a-storm-opens-the-tree",
+        "blockId": "a-storm-opens-the-tree-p1"
+      },
+      "classic": {
+        "chapterId": "page-05",
+        "blockId": "b040"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-08-home-again",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-timmy-tiptoes-08-home-again.webp",
+      "scene": "Timmy and Goody fastening small padlock to safe nut store, two chipmunks together, little bird singing overhead, distant friendly bear not menacing. Autumn woodland.",
+      "modern": {
+        "chapterId": "home-again",
+        "blockId": "home-again-p1"
+      },
+      "classic": {
+        "chapterId": "page-06",
+        "blockId": "b046"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    }
+  ],
+  "coverCandidateIds": [
+    "generated-01-a-snug-nest",
+    "generated-08-home-again"
+  ],
+  "historicArt": "held; no actual source assets retained",
+  "knownBlocker": "Imagegen allowance reset not before 2027-01-06T09:47:21Z; no artwork generated; await predecessor qualification."
+}

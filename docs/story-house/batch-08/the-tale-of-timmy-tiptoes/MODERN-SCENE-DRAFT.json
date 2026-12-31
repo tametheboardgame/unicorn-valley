@@ -1,0 +1,119 @@
+{
+  "stage": "source-preflight-only",
+  "author": "Everhorn original retelling",
+  "language": "en-GB",
+  "scenes": [
+    {
+      "id": "a-snug-nest",
+      "title": "A Snug Nest",
+      "sourceBlocks": [
+        1,
+        4
+      ],
+      "classicArtAnchor": "b002",
+      "paragraphs": [
+        "Timmy Tiptoes was a cheerful grey squirrel who lived high in a leafy tree with his wife Goody. Their cosy nest was lined with soft moss.",
+        "Autumn had arrived, and the nuts were ripe. Timmy thought they should collect plenty of food for spring, when their winter store might be empty. The two squirrels set off together."
+      ],
+      "artPlan": "Timmy rounded grey squirrel in blue coat, Goody graceful grey squirrel cream apron and burgundy shawl, soft leaf-and-moss treetop nest, autumn nuts."
+    },
+    {
+      "id": "a-tree-full-of-nuts",
+      "title": "A Tree Full of Nuts",
+      "sourceBlocks": [
+        5,
+        9
+      ],
+      "classicArtAnchor": "b006",
+      "paragraphs": [
+        "Every day Timmy and Goody gathered nuts. They filled sacks and hid their treasures in hollow stumps.",
+        "When the stumps were full, they found an old woodpecker's hole high in a tree. The nuts rattled down inside like coins in a money box. Goody wondered how they would ever get them out again, but Timmy was sure he could manage."
+      ],
+      "artPlan": "Same squirrels carrying bags, old thick woodpecker tree with tiny round hole, stash of nuts inside imagined gentle cross-section."
+    },
+    {
+      "id": "a-troublesome-misunderstanding",
+      "title": "A Troublesome Misunderstanding",
+      "sourceBlocks": [
+        10,
+        15
+      ],
+      "classicArtAnchor": "b014",
+      "paragraphs": [
+        "Silvertail, another squirrel, could not remember where he had buried his nuts. Soon the other squirrels were all searching and arguing.",
+        "At that moment a little bird sang a tune which sounded like someone asking who had dug up his nuts. The squirrels misunderstood and blamed Timmy, although he had done nothing wrong. The bird was only singing."
+      ],
+      "artPlan": "Silvertail confused beside disturbed soil; innocent little bird on twig; Timmy and Goody tying bags away from others. No aggressive attack."
+    },
+    {
+      "id": "the-hollow-tree",
+      "title": "The Hollow Tree",
+      "sourceBlocks": [
+        16,
+        24
+      ],
+      "classicArtAnchor": "b021",
+      "paragraphs": [
+        "The angry squirrels chased Timmy to the woodpecker's tree and pushed him into the opening. Poor Timmy fell inside among his own nuts. The whole muddle had started with a song that meant nothing at all.",
+        "Goody took the nut bags home and made tea, but Timmy never came. She searched the woodland and called his name. She missed him terribly."
+      ],
+      "artPlan": "Goody holding sack and looking up at hollow tree, empty moss nest with untouched cup of tea as vignette; no physical aggression, no injury."
+    },
+    {
+      "id": "a-kind-chipmunk",
+      "title": "A Kind Chipmunk",
+      "sourceBlocks": [
+        25,
+        27
+      ],
+      "classicArtAnchor": "b025",
+      "paragraphs": [
+        "When Timmy woke, he was tucked into a little bed of moss. A striped chipmunk appeared with a night light and asked how he felt. The chipmunk kindly shared his nightcap and his food.",
+        "Timmy was worried he might not fit through the little hole again. But Chippy loved cracking nuts, and encouraged his new friend to eat more and more. The two grew very comfortable in their hidden home."
+      ],
+      "artPlan": "Inside old tree, comforting stripe-backed Chippy in cap beside Timmy in moss bed, nuts and tiny lamp; cosy not claustrophobic, no illness or injury signs."
+    },
+    {
+      "id": "two-worried-friends",
+      "title": "Two Worried Friends",
+      "sourceBlocks": [
+        28,
+        36
+      ],
+      "classicArtAnchor": "b029",
+      "paragraphs": [
+        "Goody tried storing more nuts under a tree root. Suddenly a striped chipmunk popped out. 'My home is filling with nuts!' she said. 'My husband Chippy has gone away.'",
+        "The two worried friends discovered that Timmy and Chippy were both inside the old woodpecker tree. From down below came the cheerful sounds of cracking nuts and singing. At last they knew where their missing husbands were."
+      ],
+      "artPlan": "Goody apologetically talks to Mrs Chippy Hackee (striped chipmunk with lavender bonnet), nut sacks and root burrow, then both listen by familiar round hole."
+    },
+    {
+      "id": "a-storm-opens-the-tree",
+      "title": "A Storm Opens the Tree",
+      "sourceBlocks": [
+        37,
+        41
+      ],
+      "classicArtAnchor": "b040",
+      "paragraphs": [
+        "Goody called into the hole, and there was Timmy! They were both very glad to see each other, but Timmy had eaten so many nuts that he could not squeeze out. Chippy could have left, but he decided to stay a little longer.",
+        "One day a great wind broke open the top of the old tree. Rain poured inside. At last Timmy could get out, and he hurried home under an umbrella to Goody."
+      ],
+      "artPlan": "Rain clearing, old tree opened at top, Timmy safely comes down branch carrying small umbrella, Goody welcomes him. No falling timber or threat."
+    },
+    {
+      "id": "home-again",
+      "title": "Home Again",
+      "sourceBlocks": [
+        42,
+        47
+      ],
+      "classicArtAnchor": "b046",
+      "paragraphs": [
+        "Chippy stayed in the little tree house for another week, until a big bear came sniffing around the woodland. Then Chippy decided that home sounded much nicer and went back to his wife.",
+        "Timmy and Goody put a little padlock on their nut store. Whenever the bird sang its familiar song near the chipmunks, nobody tried to answer it. They all knew that birds were only making bird sounds."
+      ],
+      "artPlan": "Timmy and Goody fastening small padlock to safe nut store, two chipmunks together, little bird singing overhead, distant friendly bear not menacing. Autumn woodland."
+    }
+  ]
+}

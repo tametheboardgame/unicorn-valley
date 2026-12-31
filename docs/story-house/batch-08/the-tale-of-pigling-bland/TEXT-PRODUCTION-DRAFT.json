@@ -1,0 +1,524 @@
+{
+  "stage": "source-editorial-preflight-art-held",
+  "publication": {
+    "status": "draft"
+  },
+  "notice": "Not a runtime book.json. No actual assets or cover declared. No catalogue activation. Original text and proposed reading presentation only.",
+  "id": "the-tale-of-pigling-bland",
+  "title": "The Tale of Pigling Bland",
+  "description": "A cautious little pig and a cheerful friend find courage on their journey beyond the hills.",
+  "catalogueBlurb": "A little pig, two mixed-up licences and a brave escape to the hills.",
+  "tags": [
+    "classic-retelling",
+    "animals",
+    "friendship",
+    "adventure"
+  ],
+  "year": 1913,
+  "defaultEditionId": "story-house",
+  "classicSource": {
+    "url": "https://www.gutenberg.org/cache/epub/582/pg582-images.html",
+    "sha256": "d16fb23bcc49a2091de5e122d0e145a66b12bb81baabc155f3cbd9eb7eadb112",
+    "blocks": 125,
+    "words": 3371
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapterCount": 11,
+    "chapters": [
+      {
+        "id": "a-busy-pig-family",
+        "title": "A Busy Pig Family",
+        "path": "chapters/01.md",
+        "markdown": "<!-- block:a-busy-pig-family-p1 -->\nAunt Pettitoes lived with eight lively little pigs. Six of them were always getting into scrapes, from muddy clothes to carrots pulled out of the garden. The sensible Pigling Bland and helpful Spot were the quiet ones.\n\n<!-- block:a-busy-pig-family-p2 -->\nAunt Pettitoes found that her growing family needed new homes. Spot stayed to help her, while some of the other pigs rode away in a cart or wheelbarrow. Pigling and his brother Alexander were going to market.\n"
+      },
+      {
+        "id": "two-licences",
+        "title": "Two Licences",
+        "path": "chapters/02.md",
+        "markdown": "<!-- block:two-licences-p1 -->\nBefore the brothers set off, their mother gave them a big hug and told them to stay together. They had clean Sunday clothes, a bundle of food each and eight peppermints wrapped in paper.\n\n<!-- block:two-licences-p2 -->\nTheir pig licences were pinned safely inside their waistcoats. Pigling listened carefully to the advice about signposts and the market road. Alexander was far too busy giggling to pay attention.\n"
+      },
+      {
+        "id": "a-mixed-up-pocket",
+        "title": "A Mixed-up Pocket",
+        "path": "chapters/03.md",
+        "markdown": "<!-- block:a-mixed-up-pocket-p1 -->\nAlexander skipped and danced along the road while Pigling walked steadily. At dinner-time their papers got mixed up. Neither brother realised what a muddle they had made.\n\n<!-- block:a-mixed-up-pocket-p2 -->\nRound the corner stood a policeman. Pigling handed him the right paper, but Alexander only had a sweet-shop bill! The policeman kindly took Alexander back towards home. Pigling gave him a peppermint and watched sadly as he went.\n"
+      },
+      {
+        "id": "lost-in-the-wood",
+        "title": "Lost in the Wood",
+        "path": "chapters/04.md",
+        "markdown": "<!-- block:lost-in-the-wood-p1 -->\nPigling did not really want to go to market. He dreamed of having a little garden and growing potatoes. Then he discovered Alexander's licence in his own pocket! He hurried back, hoping to catch his brother.\n\n<!-- block:lost-in-the-wood-p2 -->\nBut he took the wrong road and lost his way in the dark wood. The wind blew and the trees creaked. Eventually the moon appeared over a wide valley. A little hen-house offered Pigling a dry place to rest.\n"
+      },
+      {
+        "id": "a-strange-kitchen",
+        "title": "A Strange Kitchen",
+        "path": "chapters/05.md",
+        "markdown": "<!-- block:a-strange-kitchen-p1 -->\nBefore morning, the owner of the hen-house came to collect his hens. He found Pigling and took him along in a basket to his cottage.\n\n<!-- block:a-strange-kitchen-p2 -->\nMr Piperson was not a very friendly man, though he gave the hungry little pig some porridge and a rug to sleep on. Pigling heard a strange noise at the far end of the kitchen. Next morning Mr Piperson went away to market, and Pigling wondered what was making that sound.\n"
+      },
+      {
+        "id": "a-voice-behind-the-door",
+        "title": "A Voice Behind the Door",
+        "path": "chapters/06.md",
+        "markdown": "<!-- block:a-voice-behind-the-door-p1 -->\nWhile washing the bowls, Pigling sang to himself. A little voice sang back! He tiptoed round the kitchen and listened at a locked cupboard. Nobody answered when he knocked.\n\n<!-- block:a-voice-behind-the-door-p2 -->\nPigling gently slipped a peppermint under the door. It disappeared at once! During the day he shared all his remaining sweets with the hidden visitor. When Mr Piperson returned, he closed the cupboard carelessly and went to bed early.\n"
+      },
+      {
+        "id": "meet-pig-wig",
+        "title": "Meet Pig-wig",
+        "path": "chapters/07.md",
+        "markdown": "<!-- block:meet-pig-wig-p1 -->\nThat evening a little black pig appeared beside Pigling. She had bright eyes and a very cheerful smile. Her name was Pig-wig, and she was hungry. Pigling made extra porridge for her without hesitation.\n\n<!-- block:meet-pig-wig-p2 -->\nPig-wig had been brought there against her wishes. She wanted to go home, but it was dark outside. Pigling had two licences in his pocket and promised to help her reach the bridge in the morning.\n"
+      },
+      {
+        "id": "a-quiet-night",
+        "title": "A Quiet Night",
+        "path": "chapters/08.md",
+        "markdown": "<!-- block:a-quiet-night-p1 -->\nPig-wig still had some peppermints and was delighted to have company. She sang a silly little song, growing sleepier and sleepier with every verse.\n\n<!-- block:a-quiet-night-p2 -->\nWhen she curled up on the hearth-rug, Pigling covered her with a little cloth. He stayed awake listening to the crickets and the snores upstairs, ready to leave as soon as dawn came.\n"
+      },
+      {
+        "id": "over-the-moor",
+        "title": "Over the Moor",
+        "path": "chapters/09.md",
+        "markdown": "<!-- block:over-the-moor-p1 -->\nBefore the hens woke the house, Pigling and Pig-wig slipped quietly outside. At first the road was dark, and Pig-wig felt frightened. Pigling held her hand, and together they found their way.\n\n<!-- block:over-the-moor-p2 -->\nSunrise painted the tops of the hills. Far below were little white cottages and green gardens. Pig-wig danced with excitement. Pigling told her of his dream of growing potatoes, but they still had to reach the bridge.\n"
+      },
+      {
+        "id": "the-grocers-cart",
+        "title": "The Grocer's Cart",
+        "path": "chapters/10.md",
+        "markdown": "<!-- block:the-grocers-cart-p1 -->\nThey heard cart wheels coming up the road. Pigling pretended his leg was sore, hoping to look like a weary traveller. The grocer stopped and asked for their papers.\n\n<!-- block:the-grocers-cart-p2 -->\nHe noticed that one licence belonged to Alexander, not Pig-wig. Then he spotted a notice about a missing pig in the newspaper. He drove on to speak to a man in the field. Pigling waited until he had turned away.\n"
+      },
+      {
+        "id": "a-place-of-their-own",
+        "title": "A Place of Their Own",
+        "path": "chapters/11.md",
+        "markdown": "<!-- block:a-place-of-their-own-p1 -->\n'Now!' whispered Pigling, and the two friends ran down the hill as fast as their little feet could carry them. They ran across the grass and reached the river.\n\n<!-- block:a-place-of-their-own-p2 -->\nHand in hand they crossed the bridge into the hills. With the market and cottage behind them, Pigling and Pig-wig danced towards their new adventure. Perhaps Pigling would finally find a little garden for his potatoes.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "chapterCount": 15,
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-01.md",
+        "markdown": "<!-- block:b001 -->\nONCE upon a time there was an old pig called Aunt Pettitoes. She had eight of a family: four little girl pigs, called Cross-patch, Suck-suck, Yock-yock and Spot;\n\n<!-- block:b002 -->\nand four little boy pigs, called Alexander, Pigling Bland, Chin-chin and Stumpy. Stumpy had had an accident to his tail.\n\n<!-- block:b003 -->\nThe eight little pigs had very fine appetites. \"Yus, yus, yus! they eat and indeed they DO eat!\" said Aunt Pettitoes, looking at her family with pride. Suddenly there were fearful squeals; Alexander had squeezed inside the hoops of the pig trough and stuck.\n\n<!-- block:b004 -->\nAunt Pettitoes and I dragged him out by the hind legs.\n\n<!-- block:b005 -->\nChin-chin was already in disgrace; it was washing day, and he had eaten a piece of soap. And presently in a basket of clean clothes, we found another dirty little pig. \"Tchut, tut, tut! whichever is this?\" grunted Aunt Pettitoes.\n\n<!-- block:b006 -->\nNow all the pig family are pink, or pink with black spots, but this pig child was smutty black all over; when it had been popped into a tub, it proved to be Yock-yock.\n\n<!-- block:b007 -->\nI went into the garden; there I found Cross-patch and Suck-suck rooting up carrots. I whipped them myself and led them out by the ears. Cross-patch tried to bite me.\n\n<!-- block:b008 -->\n\"Aunt Pettitoes, Aunt Pettitoes! you are a worthy person, but your family is not well brought up. Every one of them has been in mischief except Spot and Pigling Bland.\"\n",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004",
+          "b005",
+          "b006",
+          "b007",
+          "b008"
+        ]
+      },
+      {
+        "id": "page-02",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-02.md",
+        "markdown": "<!-- block:b009 -->\n\"Yus, yus!\" sighed Aunt Pettitoes. \"And they drink bucketfuls of milk; I shall have to get another cow! Good little Spot shall stay at home to do the housework; but the others must go. Four little boy pigs and four little girl pigs are too many altogether.\" \"Yus, yus, yus,\" said Aunt Pettitoes, \"there will be more to eat without them.\"\n\n<!-- block:b010 -->\nSo Chin-chin and Suck-suck went away in a wheel-barrow, and Stumpy, Yock-yock and Cross-patch rode away in a cart.\n\n<!-- block:b011 -->\nAnd the other two little boy pigs, Pigling Bland and Alexander, went to market. We brushed their coats, we curled their tails and washed their little faces, and wished them good-bye in the yard.\n\n<!-- block:b012 -->\nAunt Pettitoes wiped her eyes with a large pocket handkerchief, then she wiped Pigling Bland's nose and shed tears; then she wiped Alexander's nose and shed tears; then she passed the handkerchief to Spot. Aunt Pettitoes sighed and grunted, and addressed those little pigs as follows:\n\n<!-- block:b013 -->\n\"Now Pigling Bland, son Pigling Bland, you must go to market. Take your brother Alexander by the hand. Mind your Sunday clothes, and remember to blow your nose\"—\n\n<!-- block:b014 -->\n(Aunt Pettitoes passed round the handkerchief again)—\"beware of traps, hen roosts, bacon and eggs; always walk upon your hind legs.\" Pigling Bland, who was a sedate little pig, looked solemnly at his mother, a tear trickled down his cheek.\n",
+        "blockIds": [
+          "b009",
+          "b010",
+          "b011",
+          "b012",
+          "b013",
+          "b014"
+        ]
+      },
+      {
+        "id": "page-03",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-03.md",
+        "markdown": "<!-- block:b015 -->\nAunt Pettitoes turned to the other—\"Now son Alexander take the hand\"—\"Wee, wee, wee!\" giggled Alexander—\"take the hand of your brother Pigling Bland, you must go to market. Mind—\" \"Wee, wee, wee!\" interrupted Alexander again. \"You put me out,\" said Aunt Pettitoes.\n\n<!-- block:b016 -->\n\"Observe sign-posts and milestones; do not gobble herring bones—\" \"And remember,\" said I impressively, \"if you once cross the county boundary you cannot come back.\n\n<!-- block:b017 -->\nAlexander, you are not attending. Here are two licences permitting two pigs to go to market in Lancashire. Attend, Alexander. I have had no end of trouble in getting these papers from the policeman.\"\n\n<!-- block:b018 -->\nPigling Bland listened gravely; Alexander was hopelessly volatile.\n\n<!-- block:b019 -->\nI pinned the papers, for safety, inside their waistcoat pockets;\n\n<!-- block:b020 -->\nAunt Pettitoes gave to each a little bundle, and eight conversation peppermints with appropriate moral sentiments in screws of paper. Then they started.\n\n<!-- block:b021 -->\nPigling Bland and Alexander trotted along steadily for a mile; at least Pigling Bland did. Alexander made the road half as long again by skipping from side to side. He danced about and pinched his brother, singing—\n\n<!-- block:b022 -->\n\"This pig went to market, this pig stayed at home, \"This pig had a bit of meat—\n\n<!-- block:b023 -->\nlet's see what they have given US for dinner, Pigling?\"\n\n<!-- block:b024 -->\nPigling Bland and Alexander sat down and untied their bundles. Alexander gobbled up his dinner in no time; he had already eaten all his own peppermints. \"Give me one of yours, please, Pigling.\"\n",
+        "blockIds": [
+          "b015",
+          "b016",
+          "b017",
+          "b018",
+          "b019",
+          "b020",
+          "b021",
+          "b022",
+          "b023",
+          "b024"
+        ]
+      },
+      {
+        "id": "page-04",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-04.md",
+        "markdown": "<!-- block:b025 -->\n\"But I wish to preserve them for emergencies,\" said Pigling Bland doubtfully. Alexander went into squeals of laughter. Then he pricked Pigling with the pin that had fastened his pig paper; and when Pigling slapped him he dropped the pin, and tried to take Pigling's pin, and the papers got mixed up. Pigling Bland reproved Alexander.\n\n<!-- block:b026 -->\nBut presently they made it up again, and trotted away together, singing—\n\n<!-- block:b027 -->\n\"Tom, Tom, the piper's son, stole a pig and away he ran! \"But all the tune that he could play, was 'Over the hills and far away!'\"\n\n<!-- block:b028 -->\n\"What's that, young sirs? Stole a pig? Where are your licences?\" said the policeman. They had nearly run against him round a corner. Pigling Bland pulled out his paper; Alexander, after fumbling, handed over something scrumply—\n\n<!-- block:b029 -->\n\"To 2 1/2 oz. conversation sweeties at three farthings\"—\"What's this? This ain't a licence.\" Alexander's nose lengthened visibly, he had lost it. \"I had one, indeed I had, Mr. Policeman!\"\n\n<!-- block:b030 -->\n\"It's not likely they let you start without. I am passing the farm. You may walk with me.\" \"Can I come back too?\" inquired Pigling Bland. \"I see no reason, young sir; your paper is all right.\" Pigling Bland did not like going on alone, and it was beginning to rain. But it is unwise to argue with the police; he gave his brother a peppermint, and watched him out of sight.\n",
+        "blockIds": [
+          "b025",
+          "b026",
+          "b027",
+          "b028",
+          "b029",
+          "b030"
+        ]
+      },
+      {
+        "id": "page-05",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-05.md",
+        "markdown": "<!-- block:b031 -->\nTo conclude the adventures of Alexander—the policeman sauntered up to the house about tea time, followed by a damp subdued little pig. I disposed of Alexander in the neighbourhood; he did fairly well when he had settled down.\n\n<!-- block:b032 -->\nPigling Bland went on alone dejectedly; he came to cross-roads and a sign-post—\"To Market Town, 5 miles,\" \"Over the Hills, 4 miles,\" \"To Pettitoes Farm, 3 miles.\"\n\n<!-- block:b033 -->\nPigling Bland was shocked, there was little hope of sleeping in Market Town, and to-morrow was the hiring fair; it was deplorable to think how much time had been wasted by the frivolity of Alexander.\n\n<!-- block:b034 -->\nHe glanced wistfully along the road towards the hills, and then set off walking obediently the other way, buttoning up his coat against the rain. He had never wanted to go; and the idea of standing all by himself in a crowded market, to be stared at, pushed, and hired by some big strange farmer was very disagreeable—\n\n<!-- block:b035 -->\n\"I wish I could have a little garden and grow potatoes,\" said Pigling Bland.\n\n<!-- block:b036 -->\nHe put his cold hand in his pocket and felt his paper, he put his other hand in his other pocket and felt another paper—Alexander's! Pigling squealed; then ran back frantically, hoping to overtake Alexander and the policeman.\n\n<!-- block:b037 -->\nHe took a wrong turn—several wrong turns, and was quite lost.\n\n<!-- block:b038 -->\nIt grew dark, the wind whistled, the trees creaked and groaned.\n\n<!-- block:b039 -->\nPigling Bland became frightened and cried \"Wee, wee, wee! I can't find my way home!\"\n",
+        "blockIds": [
+          "b031",
+          "b032",
+          "b033",
+          "b034",
+          "b035",
+          "b036",
+          "b037",
+          "b038",
+          "b039"
+        ]
+      },
+      {
+        "id": "page-06",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-06.md",
+        "markdown": "<!-- block:b040 -->\nAfter an hour's wandering he got out of the wood; the moon shone through the clouds, and Pigling Bland saw a country that was new to him.\n\n<!-- block:b041 -->\nThe road crossed a moor; below was a wide valley with a river twinkling in the moonlight, and beyond, in misty distance, lay the hills.\n\n<!-- block:b042 -->\nHe saw a small wooden hut, made his way to it, and crept inside—\"I am afraid it IS a hen house, but what can I do?\" said Pigling Bland, wet and cold and quite tired out.\n\n<!-- block:b043 -->\n\"Bacon and eggs, bacon and eggs!\" clucked a hen on a perch.\n\n<!-- block:b044 -->\n\"Trap, trap, trap! cackle, cackle, cackle!\" scolded the disturbed cockerel. \"To market, to market! jiggetty jig!\" clucked a broody white hen roosting next to him. Pigling Bland, much alarmed, determined to leave at daybreak. In the meantime, he and the hens fell asleep.\n\n<!-- block:b045 -->\nIn less than an hour they were all awakened. The owner, Mr. Peter Thomas Piperson, came with a lantern and a hamper to catch six fowls to take to market in the morning.\n\n<!-- block:b046 -->\nHe grabbed the white hen roosting next to the cock; then his eye fell upon Pigling Bland, squeezed up in a corner. He made a singular remark—\"Hallo, here's another!\"—seized Pigling by the scruff of the neck, and dropped him into the hamper. Then he dropped in five more dirty, kicking, cackling hens upon the top of Pigling Bland.\n",
+        "blockIds": [
+          "b040",
+          "b041",
+          "b042",
+          "b043",
+          "b044",
+          "b045",
+          "b046"
+        ]
+      },
+      {
+        "id": "page-07",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-07.md",
+        "markdown": "<!-- block:b047 -->\nThe hamper containing six fowls and a young pig was no light weight; it was taken down hill, unsteadily, with jerks. Pigling, although nearly scratched to pieces, contrived to hide the papers and peppermints inside his clothes.\n\n<!-- block:b048 -->\nAt last the hamper was bumped down upon a kitchen floor, the lid was opened, and Pigling was lifted out. He looked up, blinking, and saw an offensively ugly elderly man, grinning from ear to ear.\n\n<!-- block:b049 -->\n\"This one's come of himself, whatever,\" said Mr. Piperson, turning Pigling's pockets inside out. He pushed the hamper into a corner, threw a sack over it to keep the hens quiet, put a pot on the fire, and unlaced his boots.\n\n<!-- block:b050 -->\nPigling Bland drew forward a coppy stool, and sat on the edge of it, shyly warming his hands. Mr. Piperson pulled off a boot and threw it against the wainscot at the further end of the kitchen. There was a smothered noise—\"Shut up!\" said Mr. Piperson. Pigling Bland warmed his hands, and eyed him.\n\n<!-- block:b051 -->\nMr. Piperson pulled off the other boot and flung it after the first, there was again a curious noise—\"Be quiet, will ye?\" said Mr. Piperson. Pigling Bland sat on the very edge of the coppy stool.\n\n<!-- block:b052 -->\nMr. Piperson fetched meal from a chest and made porridge. It seemed to Pigling that something at the further end of the kitchen was taking a suppressed interest in the cooking, but he was too hungry to be troubled by noises.\n",
+        "blockIds": [
+          "b047",
+          "b048",
+          "b049",
+          "b050",
+          "b051",
+          "b052"
+        ]
+      },
+      {
+        "id": "page-08",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-08.md",
+        "markdown": "<!-- block:b053 -->\nMr. Piperson poured out three platefuls: for himself, for Pigling, and a third—after glaring at Pigling—he put away with much scuffling, and locked up. Pigling Bland ate his supper discreetly.\n\n<!-- block:b054 -->\nAfter supper Mr. Piperson consulted an almanac, and felt Pigling's ribs; it was too late in the season for curing bacon, and he grudged his meal. Besides, the hens had seen this pig.\n\n<!-- block:b055 -->\nHe looked at the small remains of a flitch, and then looked undecidedly at Pigling. \"You may sleep on the rug,\" said Mr. Peter Thomas Piperson.\n\n<!-- block:b056 -->\nPigling Bland slept like a top. In the morning Mr. Piperson made more porridge; the weather was warmer. He looked to see how much meal was left in the chest, and seemed dissatisfied—\"You'll likely be moving on again?\" said he to Pigling Bland.\n\n<!-- block:b057 -->\nBefore Pigling could reply, a neighbour, who was giving Mr. Piperson and the hens a lift, whistled from the gate. Mr. Piperson hurried out with the hamper, enjoining Pigling to shut the door behind him and not meddle with nought; or \"I'll come back and skin ye!\" said Mr. Piperson.\n\n<!-- block:b058 -->\nIt crossed Pigling's mind that if HE had asked for a lift, too, he might still have been in time for market.\n\n<!-- block:b059 -->\nBut he distrusted Peter Thomas.\n\n<!-- block:b060 -->\nAfter finishing breakfast at his leisure, Pigling had a look round the cottage; everything was locked up. He found some potato peelings in a bucket in the back kitchen. Pigling ate the peel, and washed up the porridge plates in the bucket. He sang while he worked—\n",
+        "blockIds": [
+          "b053",
+          "b054",
+          "b055",
+          "b056",
+          "b057",
+          "b058",
+          "b059",
+          "b060"
+        ]
+      },
+      {
+        "id": "page-09",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-09.md",
+        "markdown": "<!-- block:b061 -->\n\"Tom with his pipe made such a noise, He called up all the girls and boys— \"And they all ran to hear him play \"'Over the hills and far away!'\"\n\n<!-- block:b062 -->\nSuddenly a little smothered voice chimed in—\n\n<!-- block:b063 -->\n\"Over the hills and a great way off, The wind shall blow my top knot off!\"\n\n<!-- block:b064 -->\nPigling Bland put down a plate which he was wiping, and listened.\n\n<!-- block:b065 -->\nAfter a long pause, Pigling went on tip-toe and peeped round the door into the front kitchen. There was nobody there.\n\n<!-- block:b066 -->\nAfter another pause, Pigling approached the door of the locked cupboard, and snuffed at the key-hole. It was quite quiet.\n\n<!-- block:b067 -->\nAfter another long pause, Pigling pushed a peppermint under the door. It was sucked in immediately.\n\n<!-- block:b068 -->\nIn the course of the day Pigling pushed in all the remaining six peppermints.\n\n<!-- block:b069 -->\nWhen Mr. Piperson returned, he found Pigling sitting before the fire; he had brushed up the hearth and put on the pot to boil; the meal was not get-at-able.\n\n<!-- block:b070 -->\nMr. Piperson was very affable; he slapped Pigling on the back, made lots of porridge and forgot to lock the meal chest. He did lock the cupboard door; but without properly shutting it. He went to bed early, and told Pigling upon no account to disturb him next day before twelve o'clock.\n\n<!-- block:b071 -->\nPigling Bland sat by the fire, eating his supper.\n\n<!-- block:b072 -->\nAll at once at his elbow, a little voice spoke—\"My name is Pig-wig. Make me more porridge, please!\" Pigling Bland jumped, and looked round.\n",
+        "blockIds": [
+          "b061",
+          "b062",
+          "b063",
+          "b064",
+          "b065",
+          "b066",
+          "b067",
+          "b068",
+          "b069",
+          "b070",
+          "b071",
+          "b072"
+        ]
+      },
+      {
+        "id": "page-10",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-10.md",
+        "markdown": "<!-- block:b073 -->\nA perfectly lovely little black Berkshire pig stood smiling beside him. She had twinkly little screwed up eyes, a double chin, and a short turned up nose.\n\n<!-- block:b074 -->\nShe pointed at Pigling's plate; he hastily gave it to her, and fled to the meal chest. \"How did you come here?\" asked Pigling Bland.\n\n<!-- block:b075 -->\n\"Stolen,\" replied Pig-wig, with her mouth full. Pigling helped himself to meal without scruple. \"What for?\" \"Bacon, hams,\" replied Pig-wig cheerfully. \"Why on earth don't you run away?\" exclaimed the horrified Pigling.\n\n<!-- block:b076 -->\n\"I shall after supper,\" said Pig-wig decidedly.\n\n<!-- block:b077 -->\nPigling Bland made more porridge and watched her shyly.\n\n<!-- block:b078 -->\nShe finished a second plate, got up, and looked about her, as though she were going to start.\n\n<!-- block:b079 -->\n\"You can't go in the dark,\" said Pigling Bland.\n\n<!-- block:b080 -->\nPig-wig looked anxious.\n\n<!-- block:b081 -->\n\"Do you know your way by daylight?\"\n\n<!-- block:b082 -->\n\"I know we can see this little white house from the hills across the river. Which way are YOU going, Mr. Pig?\"\n\n<!-- block:b083 -->\n\"To market—I have two pig papers. I might take you to the bridge; if you have no objection,\" said Pigling much confused and sitting on the edge of his coppy stool. Pig-wig's gratitude was such and she asked so many questions that it became embarrassing to Pigling Bland.\n\n<!-- block:b084 -->\nHe was obliged to shut his eyes and pretend to sleep. She became quiet, and there was a smell of peppermint.\n\n<!-- block:b085 -->\n\"I thought you had eaten them,\" said Pigling, waking suddenly.\n\n<!-- block:b086 -->\n\"Only the corners,\" replied Pig-wig, studying the sentiments with much interest by the firelight.\n",
+        "blockIds": [
+          "b073",
+          "b074",
+          "b075",
+          "b076",
+          "b077",
+          "b078",
+          "b079",
+          "b080",
+          "b081",
+          "b082",
+          "b083",
+          "b084",
+          "b085",
+          "b086"
+        ]
+      },
+      {
+        "id": "page-11",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-11.md",
+        "markdown": "<!-- block:b087 -->\n\"I wish you wouldn't; he might smell them through the ceiling,\" said the alarmed Pigling.\n\n<!-- block:b088 -->\nPig-wig put back the sticky peppermints into her pocket; \"Sing something,\" she demanded.\n\n<!-- block:b089 -->\n\"I am sorry … I have tooth-ache,\" said Pigling much dismayed.\n\n<!-- block:b090 -->\n\"Then I will sing,\" replied Pig-wig. \"You will not mind if I say iddy tidditty? I have forgotten some of the words.\"\n\n<!-- block:b091 -->\nPigling Bland made no objection; he sat with his eyes half shut, and watched her.\n\n<!-- block:b092 -->\nShe wagged her head and rocked about, clapping time and singing in a sweet little grunty voice—\n\n<!-- block:b093 -->\n\"A funny old mother pig lived in a stye, and three little piggies had she; \"(Ti idditty idditty) umph, umph, umph! and the little pigs said, wee, wee!\"\n\n<!-- block:b094 -->\nShe sang successfully through three or four verses, only at every verse her head nodded a little lower, and her little twinkly eyes closed up.\n\n<!-- block:b095 -->\n\"Those three little piggies grew peaky and lean, and lean they might very well be; \"For somehow they couldn't say umph, umph, umph! and they wouldn't say wee, wee, wee! \"For somehow they couldn't say—\n\n<!-- block:b096 -->\nPig-wig's head bobbed lower and lower, until she rolled over, a little round ball, fast asleep on the hearth-rug.\n\n<!-- block:b097 -->\nPigling Bland, on tip-toe, covered her up with an antimacassar.\n\n<!-- block:b098 -->\nHe was afraid to go to sleep himself; for the rest of the night he sat listening to the chirping of the crickets and to the snores of Mr. Piperson overhead.\n",
+        "blockIds": [
+          "b087",
+          "b088",
+          "b089",
+          "b090",
+          "b091",
+          "b092",
+          "b093",
+          "b094",
+          "b095",
+          "b096",
+          "b097",
+          "b098"
+        ]
+      },
+      {
+        "id": "page-12",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-12.md",
+        "markdown": "<!-- block:b099 -->\nEarly in the morning, between dark and daylight, Pigling tied up his little bundle and woke up Pig-wig. She was excited and half-frightened. \"But it's dark! How can we find our way?\"\n\n<!-- block:b100 -->\n\"The cock has crowed; we must start before the hens come out; they might shout to Mr. Piperson.\"\n\n<!-- block:b101 -->\nPig-wig sat down again, and commenced to cry.\n\n<!-- block:b102 -->\n\"Come away Pig-wig; we can see when we get used to it. Come! I can hear them clucking!\"\n\n<!-- block:b103 -->\nPigling had never said shuh! to a hen in his life, being peaceable; also he remembered the hamper.\n\n<!-- block:b104 -->\nHe opened the house door quietly and shut it after them. There was no garden; the neighbourhood of Mr. Piperson's was all scratched up by fowls. They slipped away hand in hand across an untidy field to the road.\n\n<!-- block:b105 -->\nThe sun rose while they were crossing the moor, a dazzle of light over the tops of the hills. The sunshine crept down the slopes into the peaceful green valleys, where little white cottages nestled in gardens and orchards.\n\n<!-- block:b106 -->\n\"That's Westmorland,\" said Pig-wig. She dropped Pigling's hand and commenced to dance, singing—\n\n<!-- block:b107 -->\n\"Tom, Tom, the piper's son, stole a pig and away he ran!\n\n<!-- block:b108 -->\n\"But all the tune that he could play, was 'Over the hills and far away!'\"\n",
+        "blockIds": [
+          "b099",
+          "b100",
+          "b101",
+          "b102",
+          "b103",
+          "b104",
+          "b105",
+          "b106",
+          "b107",
+          "b108"
+        ]
+      },
+      {
+        "id": "page-13",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-13.md",
+        "markdown": "<!-- block:b109 -->\n\"Come, Pig-wig, we must get to the bridge before folks are stirring.\" \"Why do you want to go to market, Pigling?\" inquired Pig-wig presently. \"I don't want; I want to grow potatoes.\" \"Have a peppermint?\" said Pig-wig. Pigling Bland refused quite crossly. \"Does your poor toothy hurt?\" inquired Pig-wig. Pigling Bland grunted.\n\n<!-- block:b110 -->\nPig-wig ate the peppermint herself and followed the opposite side of the road. \"Pig-wig! keep under the wall, there's a man ploughing.\" Pig-wig crossed over, they hurried down hill towards the county boundary.\n\n<!-- block:b111 -->\nSuddenly Pigling stopped; he heard wheels.\n\n<!-- block:b112 -->\nSlowly jogging up the road below them came a tradesman's cart. The reins flapped on the horse's back, the grocer was reading a newspaper.\n\n<!-- block:b113 -->\n\"Take that peppermint out of your mouth, Pig-wig, we may have to run. Don't say one word. Leave it to me. And in sight of the bridge!\" said poor Pigling, nearly crying. He began to walk frightfully lame, holding Pig-wig's arm.\n\n<!-- block:b114 -->\nThe grocer, intent upon his news-paper, might have passed them, if his horse had not shied and snorted. He pulled the cart crossways, and held down his whip. \"Hallo! Where are YOU going to?\"—Pigling Bland stared at him vacantly.\n\n<!-- block:b115 -->\n\"Are you deaf? Are you going to market?\" Pigling nodded slowly.\n\n<!-- block:b116 -->\n\"I thought as much. It was yesterday. Show me your licence?\"\n\n<!-- block:b117 -->\nPigling stared at the off hind shoe of the grocer's horse which had picked up a stone.\n",
+        "blockIds": [
+          "b109",
+          "b110",
+          "b111",
+          "b112",
+          "b113",
+          "b114",
+          "b115",
+          "b116",
+          "b117"
+        ]
+      },
+      {
+        "id": "page-14",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-14.md",
+        "markdown": "<!-- block:b118 -->\nThe grocer flicked his whip—\"Papers? Pig licence?\" Pigling fumbled in all his pockets, and handed up the papers. The grocer read them, but still seemed dissatisfied. \"This here pig is a young lady; is her name Alexander?\" Pig-wig opened her mouth and shut it again; Pigling coughed asthmatically.\n\n<!-- block:b119 -->\nThe grocer ran his finger down the advertisement column of his newspaper—\"Lost, stolen or strayed, 10s. reward.\" He looked suspiciously at Pig-wig. Then he stood up in the trap, and whistled for the ploughman.\n\n<!-- block:b120 -->\n\"You wait here while I drive on and speak to him,\" said the grocer, gathering up the reins. He knew that pigs are slippery; but surely, such a VERY lame pig could never run!\n\n<!-- block:b121 -->\n\"Not yet, Pig-wig, he will look back.\" The grocer did so; he saw the two pigs stock-still in the middle of the road. Then he looked over at his horse's heels; it was lame also; the stone took some time to knock out, after he got to the ploughman.\n\n<!-- block:b122 -->\n\"Now, Pig-wig, NOW!\" said Pigling Bland.\n\n<!-- block:b123 -->\nNever did any pigs run as these pigs ran! They raced and squealed and pelted down the long white hill towards the bridge. Little fat Pig-wig's petticoats fluttered, and her feet went pitter, patter, pitter, as she bounded and jumped.\n\n<!-- block:b124 -->\nThey ran, and they ran, and they ran down the hill, and across a short cut on level green turf at the bottom, between pebble beds and rushes.\n",
+        "blockIds": [
+          "b118",
+          "b119",
+          "b120",
+          "b121",
+          "b122",
+          "b123",
+          "b124"
+        ]
+      },
+      {
+        "id": "page-15",
+        "title": "The Tale of Pigling Bland",
+        "path": "editions/full-classic/pages/page-15.md",
+        "markdown": "<!-- block:b125 -->\nThey came to the river, they came to the bridge—they crossed it hand in hand—then over the hills and far away she danced with Pigling Bland!\n",
+        "blockIds": [
+          "b125"
+        ]
+      }
+    ]
+  },
+  "visualBible": "Original landscape 3:2 watercolor/gouache Edwardian storybook, muted warm earth palette. Pigling Bland small pink pig, thoughtful face, consistent moss-green coat and cream waistcoat, curled tail and red-brown bundle; Alexander pink pig with rust-red coat. Aunt Pettitoes older pink pig with shawl; Spot one black spot. Pig-wig small solid black Berkshire pig (clearly distinct from pink pigs), round face, rose-pink dress and cream apron throughout. Farmer Piperson plain elderly human with old coat; grocer in brown coat on cart. Same pair of folded papers; same wicker hamper, cottage hearth and road. No threaten/hit/whip/butchery imagery, no extra limbs, no title lettering, no modern objects.",
+  "plannedArt": [
+    {
+      "id": "generated-01-a-busy-pig-family",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-01-a-busy-pig-family.webp",
+      "scene": "Aunt Pettitoes, eight pink piglets (some black spots), Pigling thoughtful, family in cosy farmyard with carrots, laundry and a cart; no punishment.",
+      "modern": {
+        "chapterId": "a-busy-pig-family",
+        "blockId": "a-busy-pig-family-p1"
+      },
+      "classic": {
+        "chapterId": "page-01",
+        "blockId": "b001"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-02-two-licences",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-02-two-licences.webp",
+      "scene": "Pink Pigling in moss-green coat/cream waistcoat, pink Alexander in rust-red coat; Aunt Pettitoes in shawl hands bundles, licences tucked inside waistcoats; Spot nearby.",
+      "modern": {
+        "chapterId": "two-licences",
+        "blockId": "two-licences-p1"
+      },
+      "classic": {
+        "chapterId": "page-03",
+        "blockId": "b019"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-03-a-mixed-up-pocket",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-03-a-mixed-up-pocket.webp",
+      "scene": "Roadside policeman calmly examining licence; Pigling green coat and Alexander red coat holding wrappers, no threatening expression; gentle rain.",
+      "modern": {
+        "chapterId": "a-mixed-up-pocket",
+        "blockId": "a-mixed-up-pocket-p1"
+      },
+      "classic": {
+        "chapterId": "page-04",
+        "blockId": "b028"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-04-lost-in-the-wood",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-04-lost-in-the-wood.webp",
+      "scene": "Pigling holding two folded papers at damp crossroads, then moonlit distant white valley and small wooden hen-house; quiet suspense, no menace.",
+      "modern": {
+        "chapterId": "lost-in-the-wood",
+        "blockId": "lost-in-the-wood-p1"
+      },
+      "classic": {
+        "chapterId": "page-05",
+        "blockId": "b036"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-05-a-strange-kitchen",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-05-a-strange-kitchen.webp",
+      "scene": "Pigling drying by hearth on stool, Mr Piperson plain old farmer set down porridge, old kitchen and closed cupboard, hamper with six curious hens. No restraint or violent depiction.",
+      "modern": {
+        "chapterId": "a-strange-kitchen",
+        "blockId": "a-strange-kitchen-p1"
+      },
+      "classic": {
+        "chapterId": "page-07",
+        "blockId": "b050"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-06-a-voice-behind-the-door",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-06-a-voice-behind-the-door.webp",
+      "scene": "Pigling kneeling gently beside cupboard with peppermint wrapper slid under tiny gap; quiet hearth glow, suggest hidden friend not fearful imprisonment.",
+      "modern": {
+        "chapterId": "a-voice-behind-the-door",
+        "blockId": "a-voice-behind-the-door-p1"
+      },
+      "classic": {
+        "chapterId": "page-09",
+        "blockId": "b067"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-07-meet-pig-wig",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-07-meet-pig-wig.webp",
+      "scene": "Lovely small solid black Berkshire pig Pig-wig in rose-pink dress and cream apron, smiling near hearth, Pigling hands her bowl; two folded papers on stool.",
+      "modern": {
+        "chapterId": "meet-pig-wig",
+        "blockId": "meet-pig-wig-p1"
+      },
+      "classic": {
+        "chapterId": "page-10",
+        "blockId": "b073"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-08-a-quiet-night",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-08-a-quiet-night.webp",
+      "scene": "Pig-wig curled peacefully on hearth rug beneath little lace cover, Pigling sits nearby keeping quiet watch, warm low fire; no danger.",
+      "modern": {
+        "chapterId": "a-quiet-night",
+        "blockId": "a-quiet-night-p1"
+      },
+      "classic": {
+        "chapterId": "page-11",
+        "blockId": "b096"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-09-over-the-moor",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-09-over-the-moor.webp",
+      "scene": "Two pigs hand in hand beneath sunrise over moor, lush peaceful green valley and white cottages; Pig-wig rose dress, Pigling green coat, same bundle.",
+      "modern": {
+        "chapterId": "over-the-moor",
+        "blockId": "over-the-moor-p1"
+      },
+      "classic": {
+        "chapterId": "page-12",
+        "blockId": "b105"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-10-the-grocers-cart",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-10-the-grocers-cart.webp",
+      "scene": "Grocer on horse cart holds open newspaper with no readable print, Pigling leaning on Pig-wig, distant bridge visible; calm suspense, horse healthy not injured, no whip aggression.",
+      "modern": {
+        "chapterId": "the-grocers-cart",
+        "blockId": "the-grocers-cart-p1"
+      },
+      "classic": {
+        "chapterId": "page-14",
+        "blockId": "b118"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    },
+    {
+      "id": "generated-11-a-place-of-their-own",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-pigling-bland-11-a-place-of-their-own.webp",
+      "scene": "Two pig friends dancing across stone bridge into golden hills, petticoat and coat flutter, no invented house, vegetable garden only as hopeful distant detail.",
+      "modern": {
+        "chapterId": "a-place-of-their-own",
+        "blockId": "a-place-of-their-own-p1"
+      },
+      "classic": {
+        "chapterId": "page-15",
+        "blockId": "b125"
+      },
+      "note": "provisional planned anchor only; adjust only after actual image review"
+    }
+  ],
+  "coverCandidateIds": [
+    "generated-01-a-busy-pig-family",
+    "generated-11-a-place-of-their-own"
+  ],
+  "historicArt": "held; no actual source assets retained",
+  "knownBlocker": "Imagegen allowance reset not before 2027-01-06T09:47:21Z; no artwork generated; await predecessor qualification."
+}
