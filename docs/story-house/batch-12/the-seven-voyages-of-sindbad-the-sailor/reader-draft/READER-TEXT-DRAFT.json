@@ -1,0 +1,975 @@
+{
+  "id": "the-seven-voyages-of-sindbad-the-sailor",
+  "publicationEnabled": false,
+  "sourceOnly": true,
+  "classic": {
+    "complete": true,
+    "chapters": [
+      {
+        "id": "00",
+        "heading": "The Seven Voyages of Sindbad the Sailor",
+        "classicPath": "reader-draft/classic/00.md",
+        "modernPath": "reader-draft/modern/00.md",
+        "classicBlocks": 13,
+        "classicWhitespaceWords": 984,
+        "classicPages": [
+          {
+            "id": "classic-00-p01",
+            "blocks": [
+              "classic-00-b001",
+              "classic-00-b002",
+              "classic-00-b003"
+            ],
+            "words": 314
+          },
+          {
+            "id": "classic-00-p02",
+            "blocks": [
+              "classic-00-b004",
+              "classic-00-b005",
+              "classic-00-b006",
+              "classic-00-b007",
+              "classic-00-b008"
+            ],
+            "words": 345
+          },
+          {
+            "id": "classic-00-p03",
+            "blocks": [
+              "classic-00-b009",
+              "classic-00-b010",
+              "classic-00-b011",
+              "classic-00-b012",
+              "classic-00-b013"
+            ],
+            "words": 325
+          }
+        ],
+        "modernScenes": [
+          "modern-00-s01"
+        ]
+      },
+      {
+        "id": "01",
+        "heading": "First Voyage",
+        "classicPath": "reader-draft/classic/01.md",
+        "modernPath": "reader-draft/modern/01.md",
+        "classicBlocks": 17,
+        "classicWhitespaceWords": 1732,
+        "classicPages": [
+          {
+            "id": "classic-01-p01",
+            "blocks": [
+              "classic-01-b001",
+              "classic-01-b002"
+            ],
+            "words": 169
+          },
+          {
+            "id": "classic-01-p02",
+            "blocks": [
+              "classic-01-b003"
+            ],
+            "words": 300
+          },
+          {
+            "id": "classic-01-p03",
+            "blocks": [
+              "classic-01-b004"
+            ],
+            "words": 226
+          },
+          {
+            "id": "classic-01-p04",
+            "blocks": [
+              "classic-01-b005",
+              "classic-01-b006"
+            ],
+            "words": 357
+          },
+          {
+            "id": "classic-01-p05",
+            "blocks": [
+              "classic-01-b007",
+              "classic-01-b008",
+              "classic-01-b009",
+              "classic-01-b010",
+              "classic-01-b011",
+              "classic-01-b012"
+            ],
+            "words": 308
+          },
+          {
+            "id": "classic-01-p06",
+            "blocks": [
+              "classic-01-b013",
+              "classic-01-b014",
+              "classic-01-b015",
+              "classic-01-b016",
+              "classic-01-b017"
+            ],
+            "words": 372
+          }
+        ],
+        "modernScenes": [
+          "modern-01-s01",
+          "modern-01-s02",
+          "modern-01-s03"
+        ]
+      },
+      {
+        "id": "02",
+        "heading": "Second Voyage",
+        "classicPath": "reader-draft/classic/02.md",
+        "modernPath": "reader-draft/modern/02.md",
+        "classicBlocks": 11,
+        "classicWhitespaceWords": 1981,
+        "classicPages": [
+          {
+            "id": "classic-02-p01",
+            "blocks": [
+              "classic-02-b001",
+              "classic-02-b002",
+              "classic-02-b003"
+            ],
+            "words": 311
+          },
+          {
+            "id": "classic-02-p02",
+            "blocks": [
+              "classic-02-b004",
+              "classic-02-b005"
+            ],
+            "words": 384
+          },
+          {
+            "id": "classic-02-p03",
+            "blocks": [
+              "classic-02-b006",
+              "classic-02-b007"
+            ],
+            "words": 296
+          },
+          {
+            "id": "classic-02-p04",
+            "blocks": [
+              "classic-02-b008"
+            ],
+            "words": 492
+          },
+          {
+            "id": "classic-02-p05",
+            "blocks": [
+              "classic-02-b009"
+            ],
+            "words": 191
+          },
+          {
+            "id": "classic-02-p06",
+            "blocks": [
+              "classic-02-b010",
+              "classic-02-b011"
+            ],
+            "words": 307
+          }
+        ],
+        "modernScenes": [
+          "modern-02-s01",
+          "modern-02-s02",
+          "modern-02-s03"
+        ]
+      },
+      {
+        "id": "03",
+        "heading": "Third Voyage",
+        "classicPath": "reader-draft/classic/03.md",
+        "modernPath": "reader-draft/modern/03.md",
+        "classicBlocks": 26,
+        "classicWhitespaceWords": 2581,
+        "classicPages": [
+          {
+            "id": "classic-03-p01",
+            "blocks": [
+              "classic-03-b001",
+              "classic-03-b002",
+              "classic-03-b003",
+              "classic-03-b004"
+            ],
+            "words": 373
+          },
+          {
+            "id": "classic-03-p02",
+            "blocks": [
+              "classic-03-b005"
+            ],
+            "words": 231
+          },
+          {
+            "id": "classic-03-p03",
+            "blocks": [
+              "classic-03-b006",
+              "classic-03-b007"
+            ],
+            "words": 361
+          },
+          {
+            "id": "classic-03-p04",
+            "blocks": [
+              "classic-03-b008",
+              "classic-03-b009"
+            ],
+            "words": 250
+          },
+          {
+            "id": "classic-03-p05",
+            "blocks": [
+              "classic-03-b010"
+            ],
+            "words": 282
+          },
+          {
+            "id": "classic-03-p06",
+            "blocks": [
+              "classic-03-b011"
+            ],
+            "words": 195
+          },
+          {
+            "id": "classic-03-p07",
+            "blocks": [
+              "classic-03-b012",
+              "classic-03-b013"
+            ],
+            "words": 377
+          },
+          {
+            "id": "classic-03-p08",
+            "blocks": [
+              "classic-03-b014",
+              "classic-03-b015",
+              "classic-03-b016",
+              "classic-03-b017",
+              "classic-03-b018",
+              "classic-03-b019",
+              "classic-03-b020",
+              "classic-03-b021",
+              "classic-03-b022",
+              "classic-03-b023",
+              "classic-03-b024"
+            ],
+            "words": 352
+          },
+          {
+            "id": "classic-03-p09",
+            "blocks": [
+              "classic-03-b025",
+              "classic-03-b026"
+            ],
+            "words": 160
+          }
+        ],
+        "modernScenes": [
+          "modern-03-s01",
+          "modern-03-s02",
+          "modern-03-s03"
+        ]
+      },
+      {
+        "id": "04",
+        "heading": "Fourth Voyage",
+        "classicPath": "reader-draft/classic/04.md",
+        "modernPath": "reader-draft/modern/04.md",
+        "classicBlocks": 23,
+        "classicWhitespaceWords": 2624,
+        "classicPages": [
+          {
+            "id": "classic-04-p01",
+            "blocks": [
+              "classic-04-b001"
+            ],
+            "words": 171
+          },
+          {
+            "id": "classic-04-p02",
+            "blocks": [
+              "classic-04-b002"
+            ],
+            "words": 326
+          },
+          {
+            "id": "classic-04-p03",
+            "blocks": [
+              "classic-04-b003"
+            ],
+            "words": 196
+          },
+          {
+            "id": "classic-04-p04",
+            "blocks": [
+              "classic-04-b004",
+              "classic-04-b005"
+            ],
+            "words": 335
+          },
+          {
+            "id": "classic-04-p05",
+            "blocks": [
+              "classic-04-b006",
+              "classic-04-b007",
+              "classic-04-b008",
+              "classic-04-b009",
+              "classic-04-b010",
+              "classic-04-b011",
+              "classic-04-b012"
+            ],
+            "words": 362
+          },
+          {
+            "id": "classic-04-p06",
+            "blocks": [
+              "classic-04-b013",
+              "classic-04-b014",
+              "classic-04-b015",
+              "classic-04-b016",
+              "classic-04-b017",
+              "classic-04-b018"
+            ],
+            "words": 305
+          },
+          {
+            "id": "classic-04-p07",
+            "blocks": [
+              "classic-04-b019"
+            ],
+            "words": 214
+          },
+          {
+            "id": "classic-04-p08",
+            "blocks": [
+              "classic-04-b020"
+            ],
+            "words": 312
+          },
+          {
+            "id": "classic-04-p09",
+            "blocks": [
+              "classic-04-b021",
+              "classic-04-b022"
+            ],
+            "words": 376
+          },
+          {
+            "id": "classic-04-p10",
+            "blocks": [
+              "classic-04-b023"
+            ],
+            "words": 27
+          }
+        ],
+        "modernScenes": [
+          "modern-04-s01",
+          "modern-04-s02",
+          "modern-04-s03"
+        ]
+      },
+      {
+        "id": "05",
+        "heading": "Fifth Voyage",
+        "classicPath": "reader-draft/classic/05.md",
+        "modernPath": "reader-draft/modern/05.md",
+        "classicBlocks": 10,
+        "classicWhitespaceWords": 1859,
+        "classicPages": [
+          {
+            "id": "classic-05-p01",
+            "blocks": [
+              "classic-05-b001"
+            ],
+            "words": 216
+          },
+          {
+            "id": "classic-05-p02",
+            "blocks": [
+              "classic-05-b002"
+            ],
+            "words": 302
+          },
+          {
+            "id": "classic-05-p03",
+            "blocks": [
+              "classic-05-b003"
+            ],
+            "words": 435
+          },
+          {
+            "id": "classic-05-p04",
+            "blocks": [
+              "classic-05-b004",
+              "classic-05-b005"
+            ],
+            "words": 258
+          },
+          {
+            "id": "classic-05-p05",
+            "blocks": [
+              "classic-05-b006",
+              "classic-05-b007"
+            ],
+            "words": 203
+          },
+          {
+            "id": "classic-05-p06",
+            "blocks": [
+              "classic-05-b008"
+            ],
+            "words": 193
+          },
+          {
+            "id": "classic-05-p07",
+            "blocks": [
+              "classic-05-b009",
+              "classic-05-b010"
+            ],
+            "words": 252
+          }
+        ],
+        "modernScenes": [
+          "modern-05-s01",
+          "modern-05-s02",
+          "modern-05-s03"
+        ]
+      },
+      {
+        "id": "06",
+        "heading": "Sixth Voyage",
+        "classicPath": "reader-draft/classic/06.md",
+        "modernPath": "reader-draft/modern/06.md",
+        "classicBlocks": 25,
+        "classicWhitespaceWords": 2343,
+        "classicPages": [
+          {
+            "id": "classic-06-p01",
+            "blocks": [
+              "classic-06-b001",
+              "classic-06-b002",
+              "classic-06-b003"
+            ],
+            "words": 316
+          },
+          {
+            "id": "classic-06-p02",
+            "blocks": [
+              "classic-06-b004"
+            ],
+            "words": 251
+          },
+          {
+            "id": "classic-06-p03",
+            "blocks": [
+              "classic-06-b005"
+            ],
+            "words": 490
+          },
+          {
+            "id": "classic-06-p04",
+            "blocks": [
+              "classic-06-b006",
+              "classic-06-b007",
+              "classic-06-b008",
+              "classic-06-b009",
+              "classic-06-b010",
+              "classic-06-b011",
+              "classic-06-b012"
+            ],
+            "words": 360
+          },
+          {
+            "id": "classic-06-p05",
+            "blocks": [
+              "classic-06-b013"
+            ],
+            "words": 298
+          },
+          {
+            "id": "classic-06-p06",
+            "blocks": [
+              "classic-06-b014",
+              "classic-06-b015",
+              "classic-06-b016",
+              "classic-06-b017"
+            ],
+            "words": 322
+          },
+          {
+            "id": "classic-06-p07",
+            "blocks": [
+              "classic-06-b018",
+              "classic-06-b019",
+              "classic-06-b020",
+              "classic-06-b021",
+              "classic-06-b022",
+              "classic-06-b023",
+              "classic-06-b024",
+              "classic-06-b025"
+            ],
+            "words": 306
+          }
+        ],
+        "modernScenes": [
+          "modern-06-s01",
+          "modern-06-s02",
+          "modern-06-s03"
+        ]
+      },
+      {
+        "id": "07",
+        "heading": "Seventh and Last Voyage",
+        "classicPath": "reader-draft/classic/07.md",
+        "modernPath": "reader-draft/modern/07.md",
+        "classicBlocks": 27,
+        "classicWhitespaceWords": 2046,
+        "classicPages": [
+          {
+            "id": "classic-07-p01",
+            "blocks": [
+              "classic-07-b001",
+              "classic-07-b002",
+              "classic-07-b003",
+              "classic-07-b004",
+              "classic-07-b005",
+              "classic-07-b006",
+              "classic-07-b007",
+              "classic-07-b008"
+            ],
+            "words": 367
+          },
+          {
+            "id": "classic-07-p02",
+            "blocks": [
+              "classic-07-b009",
+              "classic-07-b010",
+              "classic-07-b011",
+              "classic-07-b012"
+            ],
+            "words": 321
+          },
+          {
+            "id": "classic-07-p03",
+            "blocks": [
+              "classic-07-b013",
+              "classic-07-b014"
+            ],
+            "words": 220
+          },
+          {
+            "id": "classic-07-p04",
+            "blocks": [
+              "classic-07-b015"
+            ],
+            "words": 321
+          },
+          {
+            "id": "classic-07-p05",
+            "blocks": [
+              "classic-07-b016",
+              "classic-07-b017",
+              "classic-07-b018",
+              "classic-07-b019",
+              "classic-07-b020",
+              "classic-07-b021"
+            ],
+            "words": 335
+          },
+          {
+            "id": "classic-07-p06",
+            "blocks": [
+              "classic-07-b022",
+              "classic-07-b023",
+              "classic-07-b024",
+              "classic-07-b025"
+            ],
+            "words": 390
+          },
+          {
+            "id": "classic-07-p07",
+            "blocks": [
+              "classic-07-b026",
+              "classic-07-b027"
+            ],
+            "words": 92
+          }
+        ],
+        "modernScenes": [
+          "modern-07-s01",
+          "modern-07-s02",
+          "modern-07-s03",
+          "modern-07-s04"
+        ]
+      }
+    ],
+    "notice": "Original Victorian version contains violence, death, enslavement and outdated descriptions; adult-guided reading recommended. No abridgement of source text. Draft page boundaries derived from whole paragraphs; two long paragraphs up to 492 words retained intact in manuscript."
+  },
+  "modern": {
+    "complete": true,
+    "scenes": [
+      {
+        "id": "modern-00-s01",
+        "chapter": "00",
+        "title": "A porter at the gate",
+        "classicFirst": "classic-00-b001",
+        "classicLast": "classic-00-b013",
+        "art": {
+          "id": "art-00-01",
+          "status": "planned-not-generated",
+          "brief": "Shaded Abbasid-inspired Baghdad courtyard, dignified older Sindbad offers Hindbad dates and water at low table, porter's bundle by doorway; friendly equals, warm light.",
+          "alt": "Shaded Abbasid-inspired Baghdad courtyard, dignified older Sindbad offers Hindbad dates and water at low table, porter's bundle by doorway"
+        }
+      },
+      {
+        "id": "modern-01-s01",
+        "chapter": "01",
+        "title": "An island that moved",
+        "classicFirst": "classic-01-b001",
+        "classicLast": "classic-01-b003",
+        "art": {
+          "id": "art-01-01",
+          "status": "planned-not-generated",
+          "brief": "Wide ocean scene, gigantic whale rising gently from emerald surface, merchant vessel safely distant, Sindbad on floating wood, whimsical not distressing.",
+          "alt": "Wide ocean scene, gigantic whale rising gently from emerald surface, merchant vessel safely distant, Sindbad on floating wood, whimsical not distressing"
+        }
+      },
+      {
+        "id": "modern-01-s02",
+        "chapter": "01",
+        "title": "The king's horses",
+        "classicFirst": "classic-01-b004",
+        "classicLast": "classic-01-b005",
+        "art": {
+          "id": "art-01-02",
+          "status": "planned-not-generated",
+          "brief": "Sindbad meeting friendly royal grooms by grazing horse in lush island meadow, shaded coastal palace far away, warm respectful clothing.",
+          "alt": "Sindbad meeting friendly royal grooms by grazing horse in lush island meadow, shaded coastal palace far away, warm respectful clothing"
+        }
+      },
+      {
+        "id": "modern-01-s03",
+        "chapter": "01",
+        "title": "A cargo found again",
+        "classicFirst": "classic-01-b006",
+        "classicLast": "classic-01-b017",
+        "art": {
+          "id": "art-01-03",
+          "status": "planned-not-generated",
+          "brief": "Busy coastal harbour, old captain and younger Sindbad recognising each other beside ochre-tied bales of goods, mixed spices and merchant shipping, not stereotype.",
+          "alt": "Busy coastal harbour, old captain and younger Sindbad recognising each other beside ochre-tied bales of goods, mixed spices and merchant shipping, not stereotype"
+        }
+      },
+      {
+        "id": "modern-02-s01",
+        "chapter": "02",
+        "title": "The empty shore",
+        "classicFirst": "classic-02-b001",
+        "classicLast": "classic-02-b004",
+        "art": {
+          "id": "art-02-01",
+          "status": "planned-not-generated",
+          "brief": "Sindbad seeing huge smooth white roc egg in tropical clearing, magnificent bird silhouette spreading wings above, seashore empty but not alarming.",
+          "alt": "Sindbad seeing huge smooth white roc egg in tropical clearing, magnificent bird silhouette spreading wings above, seashore empty but not alarming"
+        }
+      },
+      {
+        "id": "modern-02-s02",
+        "chapter": "02",
+        "title": "The valley of diamonds",
+        "classicFirst": "classic-02-b005",
+        "classicLast": "classic-02-b007",
+        "art": {
+          "id": "art-02-02",
+          "status": "planned-not-generated",
+          "brief": "Vast crystalline valley, Sindbad tiny against cliffs, daylight shafts, serpentine silhouette far inside cave, no danger close-up.",
+          "alt": "Vast crystalline valley, Sindbad tiny against cliffs, daylight shafts, serpentine silhouette far inside cave, no danger close-up"
+        }
+      },
+      {
+        "id": "modern-02-s03",
+        "chapter": "02",
+        "title": "A friend on the mountain",
+        "classicFirst": "classic-02-b008",
+        "classicLast": "classic-02-b011",
+        "art": {
+          "id": "art-02-03",
+          "status": "planned-not-generated",
+          "brief": "Merchant and Sindbad together on safe rocky ledge beside distant eagle nest and glittering gem, broad sunlit mountain landscape; no imitable rescue mechanics.",
+          "alt": "Merchant and Sindbad together on safe rocky ledge beside distant eagle nest and glittering gem, broad sunlit mountain landscape"
+        }
+      },
+      {
+        "id": "modern-03-s01",
+        "chapter": "03",
+        "title": "The island of giants",
+        "classicFirst": "classic-03-b001",
+        "classicLast": "classic-03-b007",
+        "art": {
+          "id": "art-03-01",
+          "status": "planned-not-generated",
+          "brief": "Fantastical giant's distant castle with enormous door, little furry non-human sprites in forest, Sindbad and companions observing from safe clearing; no human caricature.",
+          "alt": "Fantastical giant's distant castle with enormous door, little furry non-human sprites in forest, Sindbad and companions observing from safe clearing"
+        }
+      },
+      {
+        "id": "modern-03-s02",
+        "chapter": "03",
+        "title": "A narrow escape",
+        "classicFirst": "classic-03-b008",
+        "classicLast": "classic-03-b012",
+        "art": {
+          "id": "art-03-02",
+          "status": "planned-not-generated",
+          "brief": "Raft receding safely from giant silhouettes and distant splash, island and ocean, no casualties or rocks targeting people.",
+          "alt": "Raft receding safely from giant silhouettes and distant splash, island and ocean, no casualties or rocks targeting people"
+        }
+      },
+      {
+        "id": "modern-03-s03",
+        "chapter": "03",
+        "title": "An honest captain",
+        "classicFirst": "classic-03-b013",
+        "classicLast": "classic-03-b026",
+        "art": {
+          "id": "art-03-03",
+          "status": "planned-not-generated",
+          "brief": "Same captain and Sindbad reunited aboard ship, cargo bales, bowls of cinnamon and cloves, warm friendly faces; no imitation of historic plate.",
+          "alt": "Same captain and Sindbad reunited aboard ship, cargo bales, bowls of cinnamon and cloves, warm friendly faces"
+        }
+      },
+      {
+        "id": "modern-04-s01",
+        "chapter": "04",
+        "title": "The pepper island",
+        "classicFirst": "classic-04-b001",
+        "classicLast": "classic-04-b004",
+        "art": {
+          "id": "art-04-01",
+          "status": "planned-not-generated",
+          "brief": "Sindbad meeting dignified pepper merchants among lush pepper vines and coastal market, no enemy people pictured.",
+          "alt": "Sindbad meeting dignified pepper merchants among lush pepper vines and coastal market, no enemy people pictured"
+        }
+      },
+      {
+        "id": "modern-04-s02",
+        "chapter": "04",
+        "title": "An unfair law",
+        "classicFirst": "classic-04-b005",
+        "classicLast": "classic-04-b018",
+        "art": {
+          "id": "art-04-02",
+          "status": "planned-not-generated",
+          "brief": "Adult Sindbad in subdued indigo robe sitting sadly by a window, empty cushion and gently folded scarf symbolise loss, distant coastal rocky hills, no corpse or confinement imagery.",
+          "alt": "Adult Sindbad in subdued indigo robe sitting sadly by a window, empty cushion and gently folded scarf symbolise loss, distant coastal rocky hills, no corpse or confinement imagery"
+        }
+      },
+      {
+        "id": "modern-04-s03",
+        "chapter": "04",
+        "title": "Light at the end",
+        "classicFirst": "classic-04-b019",
+        "classicLast": "classic-04-b023",
+        "art": {
+          "id": "art-04-03",
+          "status": "planned-not-generated",
+          "brief": "Sindbad emerging into golden daylight at sea cave mouth, small woodland animal at distance, merchant vessel approaching on horizon, hopeful gentle illustration.",
+          "alt": "Sindbad emerging into golden daylight at sea cave mouth, small woodland animal at distance, merchant vessel approaching on horizon, hopeful gentle illustration"
+        }
+      },
+      {
+        "id": "modern-05-s01",
+        "chapter": "05",
+        "title": "The angry rocs",
+        "classicFirst": "classic-05-b001",
+        "classicLast": "classic-05-b002",
+        "art": {
+          "id": "art-05-01",
+          "status": "planned-not-generated",
+          "brief": "Two enormous rocs silhouetted high over distant vessel on open sea, wind and waves, nest safely distant, no injured animals or people.",
+          "alt": "Two enormous rocs silhouetted high over distant vessel on open sea, wind and waves, nest safely distant, no injured animals or people"
+        }
+      },
+      {
+        "id": "modern-05-s02",
+        "chapter": "05",
+        "title": "The Old Man of the Sea",
+        "classicFirst": "classic-05-b003",
+        "classicLast": "classic-05-b006",
+        "art": {
+          "id": "art-05-02",
+          "status": "planned-not-generated",
+          "brief": "Mythical whimsical moss-green sea goblin seated asleep under fruit trees, Sindbad walking toward bright beach in distance, no offensive age or disability depiction.",
+          "alt": "Mythical whimsical moss-green sea goblin seated asleep under fruit trees, Sindbad walking toward bright beach in distance, no offensive age or disability depiction"
+        }
+      },
+      {
+        "id": "modern-05-s03",
+        "chapter": "05",
+        "title": "The coconut harvest",
+        "classicFirst": "classic-05-b007",
+        "classicLast": "classic-05-b010",
+        "art": {
+          "id": "art-05-03",
+          "status": "planned-not-generated",
+          "brief": "Lush coconut grove, playful macaques in high palms dropping ripe coconuts, adult traders gathering fallen nuts peacefully, port market and ship beyond.",
+          "alt": "Lush coconut grove, playful macaques in high palms dropping ripe coconuts, adult traders gathering fallen nuts peacefully, port market and ship beyond"
+        }
+      },
+      {
+        "id": "modern-06-s01",
+        "chapter": "06",
+        "title": "The mountain shore",
+        "classicFirst": "classic-06-b001",
+        "classicLast": "classic-06-b004",
+        "art": {
+          "id": "art-06-01",
+          "status": "planned-not-generated",
+          "brief": "Wide island cliffs, wrecked merchant vessel resting on shore, clear river disappearing into rock arch, older Sindbad watches from safe bank, no remains.",
+          "alt": "Wide island cliffs, wrecked merchant vessel resting on shore, clear river disappearing into rock arch, older Sindbad watches from safe bank, no remains"
+        }
+      },
+      {
+        "id": "modern-06-s02",
+        "chapter": "06",
+        "title": "The river underground",
+        "classicFirst": "classic-06-b005",
+        "classicLast": "classic-06-b008",
+        "art": {
+          "id": "art-06-02",
+          "status": "planned-not-generated",
+          "brief": "Magical underground river opens into sunny fertile landscape, calm little raft near bank with friendly local rescuers, not realistic instructional technique.",
+          "alt": "Magical underground river opens into sunny fertile landscape, calm little raft near bank with friendly local rescuers, not realistic instructional technique"
+        }
+      },
+      {
+        "id": "modern-06-s03",
+        "chapter": "06",
+        "title": "A letter of friendship",
+        "classicFirst": "classic-06-b009",
+        "classicLast": "classic-06-b025",
+        "art": {
+          "id": "art-06-03",
+          "status": "planned-not-generated",
+          "brief": "Serendib-inspired dignified royal audience with Sindbad, king in South Asian textile clothing, red ruby vessel and pearl objects on tray, letter with no readable invented writing, no people depicted as gifts.",
+          "alt": "Serendib-inspired dignified royal audience with Sindbad, king in South Asian textile clothing, red ruby vessel and pearl objects on tray, letter with no readable invented writing, no people depicted as gifts"
+        }
+      },
+      {
+        "id": "modern-07-s01",
+        "chapter": "07",
+        "title": "One last duty",
+        "classicFirst": "classic-07-b001",
+        "classicLast": "classic-07-b009",
+        "art": {
+          "id": "art-07-01",
+          "status": "planned-not-generated",
+          "brief": "Older Sindbad accepting respectful diplomatic letter from same Baghdad Caliph, rich embroidered cloth gifts, seagoing vessel framed in background, no enslaved person or weapons.",
+          "alt": "Older Sindbad accepting respectful diplomatic letter from same Baghdad Caliph, rich embroidered cloth gifts, seagoing vessel framed in background, no enslaved person or weapons"
+        }
+      },
+      {
+        "id": "modern-07-s02",
+        "chapter": "07",
+        "title": "The wise elephants",
+        "classicFirst": "classic-07-b010",
+        "classicLast": "classic-07-b018",
+        "art": {
+          "id": "art-07-02",
+          "status": "planned-not-generated",
+          "brief": "Wide serene elephant herd in lush forest, older Sindbad walking at a respectful distance near gentle wise elephant, quiet hills beyond, no hunters, weapons, tusks or remains.",
+          "alt": "Wide serene elephant herd in lush forest, older Sindbad walking at a respectful distance near gentle wise elephant, quiet hills beyond, no hunters, weapons, tusks or remains"
+        }
+      },
+      {
+        "id": "modern-07-s03",
+        "chapter": "07",
+        "title": "A journey home",
+        "classicFirst": "classic-07-b019",
+        "classicLast": "classic-07-b023",
+        "art": {
+          "id": "art-07-03",
+          "status": "planned-not-generated",
+          "brief": "Older Sindbad arriving with camel caravan carrying cloth and spice bales near Abbasid Baghdad gate, familiar family welcoming him, no ivory.",
+          "alt": "Older Sindbad arriving with camel caravan carrying cloth and spice bales near Abbasid Baghdad gate, familiar family welcoming him, no ivory"
+        }
+      },
+      {
+        "id": "modern-07-s04",
+        "chapter": "07",
+        "title": "The sailor and the porter",
+        "classicFirst": "classic-07-b024",
+        "classicLast": "classic-07-b027",
+        "art": {
+          "id": "art-07-04",
+          "status": "planned-not-generated",
+          "brief": "Return to opening exact courtyard: older Sindbad and Hindbad seated side by side as equal friends, warm lamps and evening tea, softly patterned textiles, peaceful conclusion.",
+          "alt": "Return to opening exact courtyard: older Sindbad and Hindbad seated side by side as equal friends, warm lamps and evening tea, softly patterned textiles, peaceful conclusion"
+        }
+      }
+    ],
+    "cover": {
+      "id": "art-cover",
+      "status": "planned-not-generated",
+      "brief": "Original warm painterly storybook cover; elderly merchant Sindbad and porter Hindbad seated as equals in Baghdad courtyard, a distant fantastical roc above Indian Ocean lateen sailing ship motifs in an ornamental border, age-appropriate adventure, no lettering, no modern-film design.",
+      "alt": "Sindbad shares tales with Hindbad in a sunlit courtyard, with a sailing ship and mythic roc in the border."
+    }
+  },
+  "historicArt": [
+    {
+      "page": 123,
+      "anchor": "classic-00-b003",
+      "status": "eligible-classic-only-pending-crop-review"
+    },
+    {
+      "page": 133,
+      "anchor": "classic-02-b005",
+      "status": "eligible-classic-only-pending-crop-review"
+    },
+    {
+      "page": 137,
+      "anchor": "classic-02-b006",
+      "status": "hold-child-visual-suitability"
+    },
+    {
+      "page": 143,
+      "anchor": "classic-03-b005",
+      "status": "hold-child-visual-suitability"
+    },
+    {
+      "page": 147,
+      "anchor": "classic-03-b010",
+      "status": "hold-child-visual-suitability"
+    },
+    {
+      "page": 157,
+      "anchor": "classic-04-b019",
+      "status": "hold-child-visual-suitability"
+    },
+    {
+      "page": 165,
+      "anchor": "classic-05-b002",
+      "status": "eligible-classic-only-pending-crop-review"
+    },
+    {
+      "page": 169,
+      "anchor": "classic-05-b003",
+      "status": "hold-child-visual-suitability"
+    },
+    {
+      "page": 183,
+      "anchor": "classic-07-b015",
+      "status": "hold-child-visual-suitability"
+    }
+  ],
+  "releaseBlockers": [
+    "Actual new artwork generation and review",
+    "Historic eligible source materialization and final crop review",
+    "Production schema integration, continuity review and protected CI",
+    "Sequential batch approval gate"
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "id": "the-seven-voyages-of-sindbad-the-sailor",
+  "sourceCode": "L",
+  "programme": "SH2-B12",
+  "title": "The Seven Voyages of Sindbad the Sailor",
+  "editor": "Andrew Lang (1844–1912)",
+  "edition": "The Arabian Nights Entertainments, Longmans Green & Co, London, New York and Bombay, 1898",
+  "textWitness": "Project Gutenberg #128 HTML transcription; not represented as literal first-edition facsimile",
+  "sourceReceipts": {
+    "pg": {
+      "url": "https://www.gutenberg.org/files/128/128-h/128-h.htm",
+      "sha256": "6116e7f87e585d03889c2e0c03f4dc724e1d2a6b3b686e089c56011fb22f1a70",
+      "bytes": 633397
+    },
+    "first": {
+      "url": "https://archive.org/download/arabiannightsen00fordgoog/arabiannightsen00fordgoog_djvu.txt",
+      "sha256": "89186887809cca8bdc6572acf2af22e7031953201975fb64a9ee3ed8c2de6a2b",
+      "bytes": 738091
+    },
+    "loc": {
+      "url": "https://archive.org/download/abrabiannightsen00lang/abrabiannightsen00lang_djvu.txt",
+      "sha256": "62ad4c7edcd56d82e97046360edd81abc29f81d9bfaadbeb55d4420b89d30ead",
+      "bytes": 756668
+    },
+    "crown": {
+      "url": "https://archive.org/download/arabiannightsent00lang/arabiannightsent00lang_djvu.txt",
+      "sha256": "8941b791a135d8189d07516d44c841929ebbf132f5d7c3ed423ae8cb37c4ceea",
+      "bytes": 735617
+    }
+  },
+  "physicalWitnesses": [
+    {
+      "role": "original 1898 edition, NYPL Google digitisation; title page inspected, text collation only",
+      "url": "https://archive.org/details/arabiannightsen00fordgoog"
+    },
+    {
+      "role": "1902 Library of Congress reprint; actual title and imprint inspected; preferred historical art source",
+      "url": "https://archive.org/details/abrabiannightsen00lang"
+    },
+    {
+      "role": "1929 NYPL Crown impression, imprint OCR checked; independent corroboration only",
+      "url": "https://archive.org/details/arabiannightsent00lang"
+    }
+  ],
+  "scope": "pp122–186; exact internal Hindbad frame plus seven voyage headings and conclusion, ends before The Little Hunchback p187. No whole-volume outer Scheherazade frame, no unrelated tales; prose chant retained. No source images in PG HTML.",
+  "printedHeadings": [
+    122,
+    126,
+    131,
+    141,
+    153,
+    163,
+    173,
+    180
+  ],
+  "counts": {
+    "classicBlocks": 152,
+    "classicWhitespaceWords": 16150,
+    "modernScenes": 23,
+    "modernWhitespaceWords": 2228,
+    "classicDraftPages": 55
+  },
+  "collation": {
+    "method": "Token normalisation and per-heading ordered LCS against scan OCR; running heads and non-prose noise removed, headings and complete beginnings/endings confirmed; long unmatched witness runs checked as page captions/OCR noise. Not character-identical diplomatic transcription.",
+    "ratios": {
+      "first": {
+        "pgTokens": 16207,
+        "ocrTokens": 16370,
+        "lcsMatched": 16055,
+        "matchRate": 0.9906213364595545,
+        "sections": [
+          {
+            "title": "The Seven Voyages of Sindbad the Sailor",
+            "pg": 989,
+            "ocr": 1007,
+            "matched": 978
+          },
+          {
+            "title": "First Voyage",
+            "pg": 1740,
+            "ocr": 1744,
+            "matched": 1728
+          },
+          {
+            "title": "Second Voyage",
+            "pg": 1985,
+            "ocr": 2008,
+            "matched": 1965
+          },
+          {
+            "title": "Third Voyage",
+            "pg": 2589,
+            "ocr": 2618,
+            "matched": 2567
+          },
+          {
+            "title": "Fourth Voyage",
+            "pg": 2632,
+            "ocr": 2658,
+            "matched": 2613
+          },
+          {
+            "title": "Fifth Voyage",
+            "pg": 1867,
+            "ocr": 1896,
+            "matched": 1846
+          },
+          {
+            "title": "Sixth Voyage",
+            "pg": 2351,
+            "ocr": 2369,
+            "matched": 2325
+          },
+          {
+            "title": "Seventh and Last Voyage",
+            "pg": 2054,
+            "ocr": 2070,
+            "matched": 2033
+          }
+        ]
+      },
+      "loc": {
+        "pgTokens": 16207,
+        "ocrTokens": 16344,
+        "lcsMatched": 16112,
+        "matchRate": 0.9941383352872216,
+        "sections": [
+          {
+            "title": "The Seven Voyages of Sindbad the Sailor",
+            "pg": 989,
+            "ocr": 1010,
+            "matched": 984
+          },
+          {
+            "title": "First Voyage",
+            "pg": 1740,
+            "ocr": 1742,
+            "matched": 1732
+          },
+          {
+            "title": "Second Voyage",
+            "pg": 1985,
+            "ocr": 1992,
+            "matched": 1972
+          },
+          {
+            "title": "Third Voyage",
+            "pg": 2589,
+            "ocr": 2615,
+            "matched": 2568
+          },
+          {
+            "title": "Fourth Voyage",
+            "pg": 2632,
+            "ocr": 2653,
+            "matched": 2620
+          },
+          {
+            "title": "Fifth Voyage",
+            "pg": 1867,
+            "ocr": 1886,
+            "matched": 1856
+          },
+          {
+            "title": "Sixth Voyage",
+            "pg": 2351,
+            "ocr": 2370,
+            "matched": 2343
+          },
+          {
+            "title": "Seventh and Last Voyage",
+            "pg": 2054,
+            "ocr": 2076,
+            "matched": 2037
+          }
+        ]
+      },
+      "crown": {
+        "pgTokens": 16207,
+        "ocrTokens": 16297,
+        "lcsMatched": 16132,
+        "matchRate": 0.995372369963596,
+        "sections": [
+          {
+            "title": "The Seven Voyages of Sindbad the Sailor",
+            "pg": 989,
+            "ocr": 1001,
+            "matched": 986
+          },
+          {
+            "title": "First Voyage",
+            "pg": 1740,
+            "ocr": 1748,
+            "matched": 1736
+          },
+          {
+            "title": "Second Voyage",
+            "pg": 1985,
+            "ocr": 2006,
+            "matched": 1972
+          },
+          {
+            "title": "Third Voyage",
+            "pg": 2589,
+            "ocr": 2604,
+            "matched": 2575
+          },
+          {
+            "title": "Fourth Voyage",
+            "pg": 2632,
+            "ocr": 2636,
+            "matched": 2623
+          },
+          {
+            "title": "Fifth Voyage",
+            "pg": 1867,
+            "ocr": 1885,
+            "matched": 1860
+          },
+          {
+            "title": "Sixth Voyage",
+            "pg": 2351,
+            "ocr": 2352,
+            "matched": 2335
+          },
+          {
+            "title": "Seventh and Last Voyage",
+            "pg": 2054,
+            "ocr": 2065,
+            "matched": 2045
+          }
+        ]
+      }
+    }
+  },
+  "rights": {
+    "classic": "Lang version 1898 US publication public domain; Lang died 1912, UK term expired; traditional tale; Project Gutenberg wrapper excluded.",
+    "editorAuthority": "https://academic.oup.com/reference/62420/reference-article-abstract/556025577",
+    "artist": "Henry Justice Ford (1860–1941), original illustrated edition 1898; copyright terms expired in UK and US",
+    "artistAuthorities": [
+      "https://www.royalacademy.org.uk/art-artists/name/henry-justice-ford",
+      "https://www.getty.edu/vow/ULANFullDisplay?subjectid=500003944"
+    ],
+    "historicArt": "No modern adaptation or later colour plate; Google scans are reference only. All nine print plates reviewed in first edition and LOC reprint at 800px; only three provisional eligible Classic-only regions, six held. No actual crop uploaded or hash claimed.",
+    "plateIndex": "https://en.wikisource.org/wiki/Page:The_Arabian_nights%27_entertainments_-_Longman_1898_Crown_edition.djvu/22",
+    "plates": [
+      {
+        "page": 123,
+        "anchor": "classic-00-b003",
+        "status": "eligible-classic-only-pending-crop-review",
+        "reason": "Hindbad, the porter, rests by Sindbad's entrance. The original caption misnames him; anchor is to the actual Hindbad passage. Crop illustration frame only; retain dignity; no reused narrative label.",
+        "artist": "Henry Justice Ford (1860–1941)",
+        "sourceScans": [],
+        "preferredSource": "Library of Congress 1902 reprint, original 1898 artwork; actual crop not made"
+      },
+      {
+        "page": 133,
+        "anchor": "classic-02-b005",
+        "status": "eligible-classic-only-pending-crop-review",
+        "reason": "Mythic giant roc carries sailor across craggy mountains; adventure peril without visible injury. Crop full illustration frame only.",
+        "artist": "Henry Justice Ford (1860–1941)",
+        "sourceScans": [],
+        "preferredSource": "Library of Congress 1902 reprint, original 1898 artwork; actual crop not made"
+      },
+      {
+        "page": 137,
+        "anchor": "classic-02-b006",
+        "status": "hold-child-visual-suitability",
+        "reason": "Huge threatening serpents around Sindbad; intense frightening imagery.",
+        "artist": "Henry Justice Ford (1860–1941)",
+        "sourceScans": [],
+        "preferredSource": "Library of Congress 1902 reprint, original 1898 artwork; actual crop not made"
+      },
+      {
+        "page": 143,
+        "anchor": "classic-03-b005",
+        "status": "hold-child-visual-suitability",
+        "reason": "One-eyed giant threatening captives; frightening imagery and potentially racialised figure. Do not reproduce.",
+        "artist": "Henry Justice Ford (1860–1941)",
+        "sourceScans": [],
+        "preferredSource": "Library of Congress 1902 reprint, original 1898 artwork; actual crop not made"
+      },
+      {
+        "page": 147,
+        "anchor": "classic-03-b010",
+        "status": "hold-child-visual-suitability",
+        "reason": "Giants throw stones at escaping sailors; explicit assault/peril.",
+        "artist": "Henry Justice Ford (1860–1941)",
+        "sourceScans": [],
+        "preferredSource": "Library of Congress 1902 reprint, original 1898 artwork; actual crop not made"
+      },
+      {
+        "page": 157,
+        "anchor": "classic-04-b019",
+        "status": "hold-child-visual-suitability",
+        "reason": "Burial/cavern lowering; visible coffin, bodies and frightening death imagery.",
+        "artist": "Henry Justice Ford (1860–1941)",
+        "sourceScans": [],
+        "preferredSource": "Library of Congress 1902 reprint, original 1898 artwork; actual crop not made"
+      },
+      {
+        "page": 165,
+        "anchor": "classic-05-b002",
+        "status": "eligible-classic-only-pending-crop-review",
+        "reason": "Giant rocs above a sailing vessel, one carrying rock. Fantasy storm-like peril; no visible injury or victims; crop entire illustration frame only.",
+        "artist": "Henry Justice Ford (1860–1941)",
+        "sourceScans": [],
+        "preferredSource": "Library of Congress 1902 reprint, original 1898 artwork; actual crop not made"
+      },
+      {
+        "page": 169,
+        "anchor": "classic-05-b003",
+        "status": "hold-child-visual-suitability",
+        "reason": "Old Man of the Sea riding and coercing Sindbad, threatening body contact; no reproduction.",
+        "artist": "Henry Justice Ford (1860–1941)",
+        "sourceScans": [],
+        "preferredSource": "Library of Congress 1902 reprint, original 1898 artwork; actual crop not made"
+      },
+      {
+        "page": 183,
+        "anchor": "classic-07-b015",
+        "status": "hold-child-visual-suitability",
+        "reason": "Elephants, tusks and resting/burial ground; avoid skeletal remains and ivory-hunting scene.",
+        "artist": "Henry Justice Ford (1860–1941)",
+        "sourceScans": [],
+        "preferredSource": "Library of Congress 1902 reprint, original 1898 artwork; actual crop not made"
+      }
+    ]
+  },
+  "physicalPageReceipts": [
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 11,
+      "page": null,
+      "type": "Title",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$11/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0011.jp2/full/800,/0/default.jpg",
+      "sha256": "b0ff6b606049e3d24afd95423e52c80f16f747bd06234dca6ada6e5763a4fe18",
+      "bytes": 76352,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 144,
+      "page": "122",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$144/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0144.jp2/full/800,/0/default.jpg",
+      "sha256": "57b4f8992d8a1fd65b3b647a371294b5e1dc5fc5e407fa9fb35d35c059dac5c7",
+      "bytes": 165524,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 145,
+      "page": "123",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$145/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0145.jp2/full/800,/0/default.jpg",
+      "sha256": "6dac6debd7a7e9bb2da32d640b4b308ffdb83c90afdee0ed7504a7c03f95730b",
+      "bytes": 152835,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 155,
+      "page": "133",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$155/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0155.jp2/full/800,/0/default.jpg",
+      "sha256": "ba13ca0e3d9d681db019d489fb498477e55fbcc3fd0bccc1858b1fb48c017eeb",
+      "bytes": 134315,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 159,
+      "page": "137",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$159/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0159.jp2/full/800,/0/default.jpg",
+      "sha256": "ac38835479b1e2680cf18978232ed44ca67d7984cafff96557a4d2313e4e57ed",
+      "bytes": 166588,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 165,
+      "page": "143",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$165/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0165.jp2/full/800,/0/default.jpg",
+      "sha256": "1c185c3e0d1577ae512b2ca82ff3aa369bced963a7c261c81ef41fd43b5028ef",
+      "bytes": 162255,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 169,
+      "page": "147",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$169/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0169.jp2/full/800,/0/default.jpg",
+      "sha256": "d5cd1ad8dfb502e6ef5b1724e2f6e1e4a370526cdcecc9a2dfc9c599b5fcce7b",
+      "bytes": 134390,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 179,
+      "page": "157",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$179/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0179.jp2/full/800,/0/default.jpg",
+      "sha256": "e9afde232a86355ef022fb6e1b3941e28ff0e12060825f1d75b7288e58682daa",
+      "bytes": 176929,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 187,
+      "page": "165",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$187/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0187.jp2/full/800,/0/default.jpg",
+      "sha256": "cede7c1bc47218975a2c4ba2c88ccd33229c8195cbfb9bd8cc2f7e9ed42a92cb",
+      "bytes": 149596,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 191,
+      "page": "169",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$191/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0191.jp2/full/800,/0/default.jpg",
+      "sha256": "778167a354a23dedfd08638a52ed5ff093c6e112796607251451cb071375c139",
+      "bytes": 172361,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 205,
+      "page": "183",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$205/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0205.jp2/full/800,/0/default.jpg",
+      "sha256": "4948966681bd5ab57a376697500f2eb770420cfa68e116cad93834e01c9862e3",
+      "bytes": 169588,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "arabiannightsen00fordgoog",
+      "leaf": 208,
+      "page": "186",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/arabiannightsen00fordgoog/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/arabiannightsen00fordgoog$208/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/arabiannightsen00fordgoog%2Farabiannightsen00fordgoog_jp2.zip%2Farabiannightsen00fordgoog_jp2%2Farabiannightsen00fordgoog_0208.jp2/full/800,/0/default.jpg",
+      "sha256": "96b056b1394649cff14dc73213b4146cfe678b8accc6eef845817c15f90d3936",
+      "bytes": 144184,
+      "size": [
+        800,
+        1226
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 13,
+      "page": null,
+      "type": "Title",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$12/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0013.jp2/full/800,/0/default.jpg",
+      "sha256": "06207b7c413bf2eb90ae33d3c3aec41c4cfd00ad67d14f378ab2b0ec8e057c18",
+      "bytes": 145507,
+      "size": [
+        800,
+        1375
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 14,
+      "page": null,
+      "type": "Copyright",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$13/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0014.jp2/full/800,/0/default.jpg",
+      "sha256": "638efb3ba0fb6526b3614ef6e2b8ba60546df0d3d9466806358e15c93923dc29",
+      "bytes": 93148,
+      "size": [
+        801,
+        1385
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 146,
+      "page": "122",
+      "type": "Chapter",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$145/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0146.jp2/full/800,/0/default.jpg",
+      "sha256": "b05836ca737c29a25f6f379ff991510f5d91f516554bc592d0e7dbb6b05640b2",
+      "bytes": 190302,
+      "size": [
+        800,
+        1386
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 147,
+      "page": "123",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$146/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0147.jp2/full/800,/0/default.jpg",
+      "sha256": "286290114639b5b847b45169e0c1c0ff27a681405136810a1b73e859f249d2e8",
+      "bytes": 236801,
+      "size": [
+        800,
+        1409
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 157,
+      "page": "133",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$156/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0157.jp2/full/800,/0/default.jpg",
+      "sha256": "a9b3fc075030baa2bd26fa3cd70bb4e487d876eb0ecec56685abbbc6e8d5d571",
+      "bytes": 243233,
+      "size": [
+        800,
+        1409
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 161,
+      "page": "137",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$160/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0161.jp2/full/800,/0/default.jpg",
+      "sha256": "8f629b489dcbdac27d28a57d6af42e965cf7c4c3baa5e5145afaa8ec091fafab",
+      "bytes": 294916,
+      "size": [
+        800,
+        1409
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 167,
+      "page": "143",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$166/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0167.jp2/full/800,/0/default.jpg",
+      "sha256": "ba1cd357e1580fdfa0f9b745c093446dfc17b1c21b9e0734d84f8fcfc3e805ab",
+      "bytes": 301550,
+      "size": [
+        800,
+        1409
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 171,
+      "page": "147",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$170/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0171.jp2/full/800,/0/default.jpg",
+      "sha256": "b27dbbff81b0b1f10c4f1af5a5ecd91a06636078a4e882669a91a8d81993341f",
+      "bytes": 240879,
+      "size": [
+        800,
+        1409
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 181,
+      "page": "157",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$180/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0181.jp2/full/800,/0/default.jpg",
+      "sha256": "83079e618a628ec015be29d09e0632a395289cd6cd6489aeb00dacd336593530",
+      "bytes": 318517,
+      "size": [
+        800,
+        1409
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 189,
+      "page": "165",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$188/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0189.jp2/full/800,/0/default.jpg",
+      "sha256": "9f8b2a433bbdcea3a1afcd2d5a01c4b482722f057046bad2b186bbadfee9b9f6",
+      "bytes": 257765,
+      "size": [
+        800,
+        1409
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 193,
+      "page": "169",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$192/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0193.jp2/full/800,/0/default.jpg",
+      "sha256": "4a049962074030545b94c9ba6d0b7542b91f91990359866bec614547db1882c5",
+      "bytes": 308257,
+      "size": [
+        800,
+        1409
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 207,
+      "page": "183",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$206/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0207.jp2/full/800,/0/default.jpg",
+      "sha256": "64856097c0758a00e0ef8190d9005d23acec23e07297ca44b25766fd04718ab0",
+      "bytes": 279962,
+      "size": [
+        800,
+        1409
+      ]
+    },
+    {
+      "id": "abrabiannightsen00lang",
+      "leaf": 210,
+      "page": "186",
+      "type": "Normal",
+      "manifest": "https://iiif.archive.org/iiif/3/abrabiannightsen00lang/manifest.json",
+      "canvas": "https://iiif.archive.org/iiif/abrabiannightsen00lang$209/canvas",
+      "url": "https://iiif.archive.org/image/iiif/3/abrabiannightsen00lang%2Fabrabiannightsen00lang_jp2.zip%2Fabrabiannightsen00lang_jp2%2Fabrabiannightsen00lang_0210.jp2/full/800,/0/default.jpg",
+      "sha256": "d97f238d5d34a7193f0b27c708c7be389e92529e5b14c25acb42d975a82e531a",
+      "bytes": 176377,
+      "size": [
+        800,
+        1386
+      ]
+    }
+  ],
+  "publicationEnabled": false
+}
