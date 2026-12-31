@@ -1,0 +1,172 @@
+{
+  "title": "Little Brother and Little Sister",
+  "sourceTitle": "The Brother and Sister",
+  "bible": "Mira dark curly hair, chestnut skin, golden belt/teal cloak; little brother Rowan warm brown skin and curls, moss-green tunic, transforms into tawny white-spotted fawn with golden collar. Adult Mira same hair and golden motif; king Elias dark blue regalia, gentle, age-adult marriage only; baby in cream wrap. Stepmother and adult stepdaughter distinct plum/grey, no appearance-based moral judgment. No hunting injury, death, fire, violence, or dangerous water scene.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-the-long-road",
+      "filename": "little-brother-and-little-sister-01-the-long-road.webp",
+      "modernAnchor": {
+        "chapterId": "the-long-road",
+        "blockId": "the-long-road"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Two children in teal cloak and green tunic, woodland trail; rain gently falling.",
+      "alt": "Two children in teal cloak and green tunic, woodland trail.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-three-brooks",
+      "filename": "little-brother-and-little-sister-02-three-brooks.webp",
+      "modernAnchor": {
+        "chapterId": "three-brooks",
+        "blockId": "three-brooks"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p007"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p007"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Three stream motifs; final magical transformation as tawny fawn, no frightening effects.",
+      "alt": "Three stream motifs.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-the-golden-collar",
+      "filename": "little-brother-and-little-sister-03-the-golden-collar.webp",
+      "modernAnchor": {
+        "chapterId": "the-golden-collar",
+        "blockId": "the-golden-collar"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p024"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p024"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Adult Mira and fawn with golden collar outside repaired cottage; seasonal garden suggests time.",
+      "alt": "Adult Mira and fawn with golden collar outside repaired cottage.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-the-horns",
+      "filename": "little-brother-and-little-sister-04-the-horns.webp",
+      "modernAnchor": {
+        "chapterId": "the-horns",
+        "blockId": "the-horns"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p027"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Fawn resting while adult Mira wraps hoof, safe cozy cottage, no wound.",
+      "alt": "Fawn resting while adult Mira wraps hoof, safe cozy cottage, no wound.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-the-king-at-the-door",
+      "filename": "little-brother-and-little-sister-05-the-king-at-the-door.webp",
+      "modernAnchor": {
+        "chapterId": "the-king-at-the-door",
+        "blockId": "the-king-at-the-door"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p043"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Adult king and Mira chatting respectfully at cottage door, fawn beside her.",
+      "alt": "Adult king and Mira chatting respectfully at cottage door, fawn beside her.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-a-new-home",
+      "filename": "little-brother-and-little-sister-06-a-new-home.webp",
+      "modernAnchor": {
+        "chapterId": "a-new-home",
+        "blockId": "a-new-home"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p050"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Family together with baby cradle, fawn, castle garden; villains separate subtle doorway.",
+      "alt": "Family together with baby cradle, fawn, castle garden.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-07-the-midnight-visitor",
+      "filename": "little-brother-and-little-sister-07-the-midnight-visitor.webp",
+      "modernAnchor": {
+        "chapterId": "the-midnight-visitor",
+        "blockId": "the-midnight-visitor"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p060"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p060"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Gentle luminous queen beside cradle, nurse observing, fawn beside bed; calm, not frightening.",
+      "alt": "Gentle luminous queen beside cradle, nurse observing, fawn beside bed.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-08-the-right-words",
+      "filename": "little-brother-and-little-sister-08-the-right-words.webp",
+      "modernAnchor": {
+        "chapterId": "the-right-words",
+        "blockId": "the-right-words"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p069"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Mira restored, Elias, baby, fawn, nurse; magic warm gold, no villain punishment depiction.",
+      "alt": "Mira restored, Elias, baby, fawn, nurse.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-09-rowan-again",
+      "filename": "little-brother-and-little-sister-09-rowan-again.webp",
+      "modernAnchor": {
+        "chapterId": "rowan-again",
+        "blockId": "rowan-again"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p071"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Human Rowan wearing golden bracelet embraces adult Mira near three trees; baby and Elias nearby.",
+      "alt": "Human Rowan wearing golden bracelet embraces adult Mira near three trees.",
+      "status": "planned_not_generated"
+    }
+  ]
+}

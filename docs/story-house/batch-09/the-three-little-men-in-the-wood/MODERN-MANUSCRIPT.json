@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "the-three-little-men-in-the-wood",
+  "title": "The Three Little Men in the Wood",
+  "author": "Traditional tale, retold by Quill",
+  "status": "source-only; not activated",
+  "chapters": [
+    {
+      "id": "the-paper-apron",
+      "title": "The Paper Apron",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:the-paper-apron -->\nClara's father married a woman who had a daughter named Ivy. At first everyone shared the chores and meals, but the woman soon began giving Ivy more and Clara less. One snowy morning she handed Clara a paper apron and demanded a basket of strawberries. Clara put the apron over her warm coat and took a basket. She knew strawberries would be hard to find in winter, but hoped the woodland neighbours might help.\n"
+    },
+    {
+      "id": "three-little-men",
+      "title": "Three Little Men",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:three-little-men -->\nIn the deep woods Clara found a tiny house. Three little men in bright caps peeped from the window. She knocked politely. They welcomed her to their warm kitchen. When they asked if she could share some bread, Clara happily divided her lunch. 'Would you help us sweep the step?' they asked. Clara took the broom and went outside.\n"
+    },
+    {
+      "id": "strawberries-in-the-snow",
+      "title": "Strawberries in the Snow",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:strawberries-in-the-snow -->\nBeneath the swept snow, ruby-red strawberries shone as if summer had left a secret behind. Clara filled her basket and thanked her hosts. The men had given her a gift: whenever she used her words kindly, a little golden coin would appear. They also wished her a bright future among people who valued her. Clara tucked the berries safely into her basket and set off home.\n"
+    },
+    {
+      "id": "ivy-tries",
+      "title": "Ivy Tries",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:ivy-tries -->\nIvy heard the story and wanted golden coins too. She wore a warm violet coat and carried a feast. She did not say hello, share her food or help with sweeping. The three men gently refused to give her gold. Instead, whenever she said something unkind, a little magical toad appeared nearby. Ivy went home grumbling, with one small toad hopping after her.\n"
+    },
+    {
+      "id": "the-royal-carriage",
+      "title": "The Royal Carriage",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:the-royal-carriage -->\nYears passed, and Clara grew into a clever young woman. She was carrying a basket of wool past the frozen river when King Leo's carriage stopped. Clara told him about the cold work and unfair chores at home. He offered her a safe position helping the castle's weavers. She accepted, and proved a brilliant designer. In time she and Leo became friends, then chose to marry.\n"
+    },
+    {
+      "id": "the-queen-and-the-duck",
+      "title": "The Queen and the Duck",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:the-queen-and-the-duck -->\nClara and Leo welcomed a baby. When Ivy and her mother heard the news, they visited the castle. An old magic trick turned Clara into a gentle duck and made Ivy look like the queen. Clara paddled in the sheltered palace garden pond, entirely safe but unable to speak except at midnight. The real queen's friends noticed that Ivy's unkind words made tiny toads appear.\n"
+    },
+    {
+      "id": "the-kitchen-helper",
+      "title": "The Kitchen Helper",
+      "targetPath": "chapters/07.md",
+      "markdown": "<!-- block:the-kitchen-helper -->\nAt midnight a kitchen helper named Robin heard the duck ask about the baby. He followed her to the nursery, where she changed back into Clara long enough to tuck the little one in. Robin promised to fetch help. 'Tell Leo to wave the golden ribbon three times at the doorway,' Clara said. Robin hurried to the king.\n"
+    },
+    {
+      "id": "three-waves",
+      "title": "Three Waves",
+      "targetPath": "chapters/08.md",
+      "markdown": "<!-- block:three-waves -->\nLeo met the duck by the palace threshold and waved the ribbon three times. With the third wave, Clara stood before him, laughing with relief. Robin told everyone what had happened. The two visitors' magic was taken away, and they were sent home under supervision. Ivy chose to apologise and learn how to treat people kindly.\n"
+    },
+    {
+      "id": "a-warm-welcome",
+      "title": "A Warm Welcome",
+      "targetPath": "chapters/09.md",
+      "markdown": "<!-- block:a-warm-welcome -->\nClara remembered the three men who had helped her in the snowy woods. She invited them to the castle, where she shared a hearty meal and planted strawberries in the garden. The golden coins she received were used to buy warm clothes and food for neighbours. When winter returned, she made sure there was always a welcome for someone who knocked politely at the door.\n"
+    }
+  ]
+}

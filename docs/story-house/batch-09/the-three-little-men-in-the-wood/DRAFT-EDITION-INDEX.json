@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "the-three-little-men-in-the-wood",
+  "title": "The Three Little Men in the Wood",
+  "classicSourceTitle": "The Three Little Men in the Wood",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Brothers Grimm, translated by Lucy Crane",
+    "blockCount": 69,
+    "verseCount": 5,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "The Three Little Men in the Wood",
+        "targetPath": "editions/full-classic/pages/page-10.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "the-paper-apron",
+        "title": "The Paper Apron",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "three-little-men",
+        "title": "Three Little Men",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "strawberries-in-the-snow",
+        "title": "Strawberries in the Snow",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "ivy-tries",
+        "title": "Ivy Tries",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "the-royal-carriage",
+        "title": "The Royal Carriage",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "the-queen-and-the-duck",
+        "title": "The Queen and the Duck",
+        "targetPath": "chapters/06.md"
+      },
+      {
+        "id": "the-kitchen-helper",
+        "title": "The Kitchen Helper",
+        "targetPath": "chapters/07.md"
+      },
+      {
+        "id": "three-waves",
+        "title": "Three Waves",
+        "targetPath": "chapters/08.md"
+      },
+      {
+        "id": "a-warm-welcome",
+        "title": "A Warm Welcome",
+        "targetPath": "chapters/09.md"
+      }
+    ],
+    "words": 572
+  },
+  "historicCandidateCount": 3,
+  "historicUploadedCount": 0,
+  "generatedPlannedCount": 9
+}

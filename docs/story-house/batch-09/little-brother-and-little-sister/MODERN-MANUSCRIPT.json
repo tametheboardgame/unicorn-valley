@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "little-brother-and-little-sister",
+  "title": "Little Brother and Little Sister",
+  "author": "Traditional tale, retold by Quill",
+  "status": "source-only; not activated",
+  "chapters": [
+    {
+      "id": "the-long-road",
+      "title": "The Long Road",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:the-long-road -->\nMira and her little brother Rowan missed their mother. Their new home had become unkind, so one morning they set off to find a safer place with people who could help them. They crossed meadows and followed the woodland path. When the rain began, Mira shared her cloak. By evening they found shelter beneath a great tree and watched the stars through its branches.\n"
+    },
+    {
+      "id": "three-brooks",
+      "title": "Three Brooks",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:three-brooks -->\nThe next morning Rowan was thirsty. The first brook whispered that anyone drinking would become a tiger. The second whispered of a wolf. Mira asked Rowan to wait at both. At the third, its silvery voice promised the shape of a fawn. Before she could finish warning him, Rowan tasted the water. His hands became hooves and his green tunic vanished in a shimmer.\n"
+    },
+    {
+      "id": "the-golden-collar",
+      "title": "The Golden Collar",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:the-golden-collar -->\nThe fawn blinked at his sister. 'It's still me!' he said. Mira wrapped her golden belt into a loose collar so she would recognise him. They found a little empty cottage near the forest edge. Kindly neighbours from a nearby village helped them repair it. Years passed. Mira grew up, learning the names of every flower, and Rowan explored the woodland whenever he wished.\n"
+    },
+    {
+      "id": "the-horns",
+      "title": "The Horns",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:the-horns -->\nOne day horns sounded through the forest. Rowan wanted to see the riders playing a woodland search game. Mira agreed, asking him to come home safely and use their special words at the door. 'Little sister, let me in!' he called that evening. The following day he tangled a hoof in a bramble and limped back. Mira gently washed it and wrapped it until he felt better.\n"
+    },
+    {
+      "id": "the-king-at-the-door",
+      "title": "The King at the Door",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:the-king-at-the-door -->\nElias, the king, had spotted the golden-collared fawn and asked his riders to leave it alone. A guide showed him the cottage. He knocked, explained who he was, and asked if the fawn needed help. Mira thanked him. Over many visits they became friends. They explored the woods together, and when they were both sure of their feelings, they decided to marry. Rowan came to live in the castle too.\n"
+    },
+    {
+      "id": "a-new-home",
+      "title": "A New Home",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:a-new-home -->\nMira loved the castle garden because Rowan could run among the flowers. Later, she and Elias welcomed a baby boy. Rowan watched the cradle with his large curious eyes. When the old stepmother learned where Mira lived, she came to the castle with her daughter. The pair used a disguise spell to make the daughter resemble Mira and hid the real queen in a locked, comfortable room.\n"
+    },
+    {
+      "id": "the-midnight-visitor",
+      "title": "The Midnight Visitor",
+      "targetPath": "chapters/07.md",
+      "markdown": "<!-- block:the-midnight-visitor -->\nThe spell let Mira leave her hidden room at midnight, though she appeared as a glowing visitor. Each night she went to the nursery, checked that the baby was warm, and stroked Rowan's golden collar. A caring nurse noticed that something was wrong. 'I must tell the king,' she thought. She made sure the baby was safe and sought help at daylight.\n"
+    },
+    {
+      "id": "the-right-words",
+      "title": "The Right Words",
+      "targetPath": "chapters/08.md",
+      "markdown": "<!-- block:the-right-words -->\nElias listened carefully to the nurse. At midnight he waited in the nursery. When Mira appeared, he recognised the golden embroidery and the familiar way she comforted their child. 'You are Mira,' he said. 'Whatever has happened, we will help you.' The spell dissolved. Mira stepped into the lamplight, herself again. She revealed the deception, and the king made sure the two visitors could never repeat it.\n"
+    },
+    {
+      "id": "rowan-again",
+      "title": "Rowan Again",
+      "targetPath": "chapters/09.md",
+      "markdown": "<!-- block:rowan-again -->\nThe castle magicians lifted the last woodland spell. Rowan's little hooves became hands and feet, and his golden collar turned into a bracelet. Mira laughed with delight and hugged her brother. The pair visited their old cottage often, remembering the kindness of their neighbours. They planted three beautiful trees beside the path and welcomed anyone who needed a safe place to rest.\n"
+    }
+  ]
+}

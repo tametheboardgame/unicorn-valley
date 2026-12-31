@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "id": "the-three-little-men-in-the-wood",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+    "digitalEdition": "Project Gutenberg eBook 19068, 2006 transcription of 1963 Dover unabridged republication of named Macmillan 1886 Household Stories from the Collection of the Bros. Grimm",
+    "htmlBytes": 578064,
+    "htmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "physicalUrl": "https://archive.org/details/householdstories00grimrich",
+    "physicalPdf": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "physicalEdition": "London Macmillan 1882, University of California Libraries scan",
+    "physicalBytes": 19244175,
+    "physicalSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "translator": "Lucy Crane (d. 1882)",
+    "illustrator": "Walter Crane (d. 1915)",
+    "rights": "Public domain UK and US; 1882/1886 publication and creators' deaths. Modern original retellings authored for Story House. No art generated."
+  },
+  "physicalRange": "leaves100–105, printed76–81",
+  "digitalWhitespaceWords": 2051,
+  "digitalLexicalTokens": 2063,
+  "physicalOcrTokens": 2068,
+  "matchedLexicalTokens": 2042,
+  "gaps": [
+    {
+      "sourceIndex": 47,
+      "physicalIndex": 47,
+      "source": [
+        "said"
+      ],
+      "physical": [
+        "saic"
+      ]
+    },
+    {
+      "sourceIndex": 59,
+      "physicalIndex": 59,
+      "source": [
+        "i"
+      ],
+      "physical": []
+    },
+    {
+      "sourceIndex": 72,
+      "physicalIndex": 71,
+      "source": [
+        "every"
+      ],
+      "physical": [
+        "ever"
+      ]
+    },
+    {
+      "sourceIndex": 83,
+      "physicalIndex": 82,
+      "source": [
+        "water"
+      ],
+      "physical": [
+        "wate"
+      ]
+    },
+    {
+      "sourceIndex": 101,
+      "physicalIndex": 100,
+      "source": [
+        "woman"
+      ],
+      "physical": [
+        "womar"
+      ]
+    },
+    {
+      "sourceIndex": 131,
+      "physicalIndex": 130,
+      "source": [
+        "his"
+      ],
+      "physical": [
+        "hi"
+      ]
+    },
+    {
+      "sourceIndex": 151,
+      "physicalIndex": 150,
+      "source": [
+        "it"
+      ],
+      "physical": [
+        "i"
+      ]
+    },
+    {
+      "sourceIndex": 166,
+      "physicalIndex": 165,
+      "source": [
+        "if"
+      ],
+      "physical": [
+        "i"
+      ]
+    },
+    {
+      "sourceIndex": 181,
+      "physicalIndex": 180,
+      "source": [
+        "lets"
+      ],
+      "physical": [
+        "let"
+      ]
+    },
+    {
+      "sourceIndex": 201,
+      "physicalIndex": 200,
+      "source": [
+        "hole"
+      ],
+      "physical": [
+        "hoi"
+      ]
+    },
+    {
+      "sourceIndex": 214,
+      "physicalIndex": 213,
+      "source": [
+        "went"
+      ],
+      "physical": [
+        "wen"
+      ]
+    },
+    {
+      "sourceIndex": 228,
+      "physicalIndex": 227,
+      "source": [
+        "with"
+      ],
+      "physical": [
+        "wit"
+      ]
+    },
+    {
+      "sourceIndex": 242,
+      "physicalIndex": 241,
+      "source": [
+        "to"
+      ],
+      "physical": [
+        "t"
+      ]
+    },
+    {
+      "sourceIndex": 263,
+      "physicalIndex": 262,
+      "source": [
+        "stood"
+      ],
+      "physical": [
+        "stoo"
+      ]
+    },
+    {
+      "sourceIndex": 275,
+      "physicalIndex": 274,
+      "source": [
+        "and"
+      ],
+      "physical": [
+        "an"
+      ]
+    },
+    {
+      "sourceIndex": 447,
+      "physicalIndex": 446,
+      "source": [],
+      "physical": [
+        "i"
+      ]
+    },
+    {
+      "sourceIndex": 551,
+      "physicalIndex": 551,
+      "source": [
+        "during"
+      ],
+      "physical": [
+        "duriog"
+      ]
+    },
+    {
+      "sourceIndex": 640,
+      "physicalIndex": 640,
+      "source": [],
+      "physical": [
+        "i"
+      ]
+    },
+    {
+      "sourceIndex": 724,
+      "physicalIndex": 725,
+      "source": [
+        "strawberries"
+      ],
+      "physical": [
+        "straw",
+        "berries"
+      ]
+    },
+    {
+      "sourceIndex": 868,
+      "physicalIndex": 870,
+      "source": [
+        "strawberries"
+      ],
+      "physical": [
+        "straw",
+        "berries"
+      ]
+    },
+    {
+      "sourceIndex": 1097,
+      "physicalIndex": 1100,
+      "source": [
+        "herself"
+      ],
+      "physical": [
+        "her",
+        "self"
+      ]
+    },
+    {
+      "sourceIndex": 1773,
+      "physicalIndex": 1777,
+      "source": [
+        "thou"
+      ],
+      "physical": [
+        "them"
+      ]
+    },
+    {
+      "sourceIndex": 1963,
+      "physicalIndex": 1967,
+      "source": [
+        "baptized"
+      ],
+      "physical": [
+        "bap",
+        "tized"
+      ]
+    }
+  ],
+  "interpretation": "Named physical source matches plot and text; first leaf100 OCR right-margin clipping creates truncated words. Final stanza ‘thou’ visually confirmed on actual leaf104 despite OCR ‘them’. Other spacing/hyphenation and stray i characters are scan artifacts; damaged margin is not an exact independent reading of those words.",
+  "verseBlocks": [
+    "p052",
+    "p054",
+    "p056",
+    "p058",
+    "p060"
+  ]
+}

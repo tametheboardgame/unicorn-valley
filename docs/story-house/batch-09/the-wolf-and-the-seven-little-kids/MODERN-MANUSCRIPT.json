@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "the-wolf-and-the-seven-little-kids",
+  "title": "The Wolf and the Seven Little Kids",
+  "author": "Traditional tale, retold by Quill",
+  "status": "source-only; not activated",
+  "chapters": [
+    {
+      "id": "the-seven-kids",
+      "title": "The Seven Kids",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:the-seven-kids -->\nSeven little goats lived with their mother in a cottage among the trees. On market day she counted them, kissed each nose and reminded them to keep the door shut. 'You know my voice,' she said, 'but if anyone comes, ask for our family's secret: what do we stir into our breakfast?' All seven laughed. The answer was clover honey. Mother waved from the path and the kids began their games.\n"
+    },
+    {
+      "id": "a-rough-voice",
+      "title": "A Rough Voice",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:a-rough-voice -->\nA knock interrupted the game. 'It's your mother!' called a voice as rough as dry leaves. The eldest shook her head. 'Our mother sounds nothing like you.' They kept the door firmly locked. Outside, a wolf rubbed his chin. He had hoped to borrow their toys without asking. He did not know their secret, and decided to practise a softer voice.\n"
+    },
+    {
+      "id": "the-dark-paws",
+      "title": "The Dark Paws",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:the-dark-paws -->\nWhen the knock came again, the voice sounded rather sweet. But charcoal paws appeared at the window. 'Mother's paws are cream,' said another kid. 'We aren't opening the door.' The wolf stomped away in frustration. The kids congratulated one another. Then he stopped by the mill, where a dusting of flour settled on his paws.\n"
+    },
+    {
+      "id": "the-third-knock",
+      "title": "The Third Knock",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:the-third-knock -->\nThe third voice was gentle, and the paws looked white. 'I have brought you a surprise!' called the wolf. The kids forgot to ask their special question and opened the door. When they recognised him, six scampered into the garden. The smallest hid inside the tall, empty clock-case. The wolf made straight for the toy basket and tipped it upside down.\n"
+    },
+    {
+      "id": "the-empty-cottage",
+      "title": "The Empty Cottage",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:the-empty-cottage -->\nMother returned to an untidy house. She called each name until a tiny voice answered from the clock-case. The youngest explained what had happened. 'You did well to find somewhere safe,' Mother said, giving him a hug. Together they followed the trail of little hoofprints. Where could the other six be?\n"
+    },
+    {
+      "id": "under-the-tree",
+      "title": "Under the Tree",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:under-the-tree -->\nIn the meadow they found the wolf dozing beside a sack of borrowed toys. Six little goats peeked from a nearby hedge. Mother called quietly, and they all rushed into her arms. She counted carefully: one, two, three, four, five, six, seven! Every little goat was safe. They sat together until their hearts stopped racing.\n"
+    },
+    {
+      "id": "the-heavy-sack",
+      "title": "The Heavy Sack",
+      "targetPath": "chapters/07.md",
+      "markdown": "<!-- block:the-heavy-sack -->\nMother asked the wolf to return the toys. He woke and tried to hurry away, but the sack was heavy. At the brook he sat down with a sigh. 'These aren't mine, are they?' he admitted. Mother agreed. 'You could have asked to play.' The wolf looked at his flour-covered paws and felt rather silly. He gave back everything and offered to help tidy the cottage.\n"
+    },
+    {
+      "id": "home-again",
+      "title": "Home Again",
+      "targetPath": "chapters/08.md",
+      "markdown": "<!-- block:home-again -->\nThat evening the seven kids counted their toys, locked the door and practised their secret question. Mother read a story while the youngest snuggled in her shawl. The wolf, who now knew how to ask politely, left a little basket of berries on the garden gate as an apology. Next time they would decide together whether to invite him in.\n"
+    }
+  ]
+}

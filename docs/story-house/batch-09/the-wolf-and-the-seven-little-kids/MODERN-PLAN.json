@@ -1,0 +1,155 @@
+{
+  "title": "The Wolf and the Seven Little Kids",
+  "sourceTitle": "The Wolf and the Seven Little Goats",
+  "bible": "Mother goat ivory fur, sage-green shawl; exactly seven cream goat kids, distinguish eldest red scarf, blue cap, yellow waistcoat, lilac ribbon, green vest, orange scarf, youngest tiny white kid with teal bow. Wolf charcoal fur, russet waistcoat; no ingestion, injuries or dangerous rescue. Cozy woodland cottage, clock-case, meadow, brook. No written text in art.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-the-seven-kids",
+      "filename": "the-wolf-and-the-seven-little-kids-01-the-seven-kids.webp",
+      "modernAnchor": {
+        "chapterId": "the-seven-kids",
+        "blockId": "the-seven-kids"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Mother in sage shawl waving; seven clearly individual kids at cottage door.",
+      "alt": "Mother in sage shawl waving.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-a-rough-voice",
+      "filename": "the-wolf-and-the-seven-little-kids-02-a-rough-voice.webp",
+      "modernAnchor": {
+        "chapterId": "a-rough-voice",
+        "blockId": "a-rough-voice"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p004"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p004"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Four kids at window, three behind, wolf outside visibly separate, no confrontation.",
+      "alt": "Four kids at window, three behind, wolf outside visibly separate, no confrontation.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-the-dark-paws",
+      "filename": "the-wolf-and-the-seven-little-kids-03-the-dark-paws.webp",
+      "modernAnchor": {
+        "chapterId": "the-dark-paws",
+        "blockId": "the-dark-paws"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p010"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p010"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Kids safely behind window; wolf's dark paws outside; flour mill suggested distant.",
+      "alt": "Kids safely behind window.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-the-third-knock",
+      "filename": "the-wolf-and-the-seven-little-kids-04-the-third-knock.webp",
+      "modernAnchor": {
+        "chapterId": "the-third-knock",
+        "blockId": "the-third-knock"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p018"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Door open, six kids rushing into garden, youngest beside clock-case, wolf at toy basket.",
+      "alt": "Door open, six kids rushing into garden, youngest beside clock-case, wolf at toy basket.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-the-empty-cottage",
+      "filename": "the-wolf-and-the-seven-little-kids-05-the-empty-cottage.webp",
+      "modernAnchor": {
+        "chapterId": "the-empty-cottage",
+        "blockId": "the-empty-cottage"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p021"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p021"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Mother embraces youngest next to empty clock-case; cluttered room, no distress detail.",
+      "alt": "Mother embraces youngest next to empty clock-case.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-under-the-tree",
+      "filename": "the-wolf-and-the-seven-little-kids-06-under-the-tree.webp",
+      "modernAnchor": {
+        "chapterId": "under-the-tree",
+        "blockId": "under-the-tree"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p023"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Exactly seven kids reunited with mother; sleeping wolf near sack in background.",
+      "alt": "Exactly seven kids reunited with mother.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-07-the-heavy-sack",
+      "filename": "the-wolf-and-the-seven-little-kids-07-the-heavy-sack.webp",
+      "modernAnchor": {
+        "chapterId": "the-heavy-sack",
+        "blockId": "the-heavy-sack"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p027"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Wolf seated on safe grassy bank, sack beside him; mother and kids at distance, never in water.",
+      "alt": "Wolf seated on safe grassy bank, sack beside him.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-08-home-again",
+      "filename": "the-wolf-and-the-seven-little-kids-08-home-again.webp",
+      "modernAnchor": {
+        "chapterId": "home-again",
+        "blockId": "home-again"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p030"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Seven kids gathered around mother reading; toy basket and berries visible, warm lamplight.",
+      "alt": "Seven kids gathered around mother reading.",
+      "status": "planned_not_generated"
+    }
+  ]
+}

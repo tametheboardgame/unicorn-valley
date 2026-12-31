@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "id": "the-wolf-and-the-seven-little-kids",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+    "digitalEdition": "Project Gutenberg eBook 19068, 2006 transcription of 1963 Dover unabridged republication of named Macmillan 1886 Household Stories from the Collection of the Bros. Grimm",
+    "htmlBytes": 578064,
+    "htmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "physicalUrl": "https://archive.org/details/householdstories00grimrich",
+    "physicalPdf": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "physicalEdition": "London Macmillan 1882, University of California Libraries scan",
+    "physicalBytes": 19244175,
+    "physicalSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "translator": "Lucy Crane (d. 1882)",
+    "illustrator": "Walter Crane (d. 1915)",
+    "rights": "Public domain UK and US; 1882/1886 publication and creators' deaths. Modern original retellings authored for Story House. No art generated."
+  },
+  "physicalRange": "leaves60–62, printed40–42",
+  "digitalWhitespaceWords": 1043,
+  "digitalLexicalTokens": 1049,
+  "physicalOcrTokens": 1047,
+  "matchedLexicalTokens": 1031,
+  "gaps": [
+    {
+      "sourceIndex": 5,
+      "physicalIndex": 5,
+      "source": [
+        "goat"
+      ],
+      "physical": [
+        "goose"
+      ]
+    },
+    {
+      "sourceIndex": 107,
+      "physicalIndex": 107,
+      "source": [
+        "kids"
+      ],
+      "physical": [
+        "goslings"
+      ]
+    },
+    {
+      "sourceIndex": 172,
+      "physicalIndex": 172,
+      "source": [
+        "kids"
+      ],
+      "physical": [
+        "geese"
+      ]
+    },
+    {
+      "sourceIndex": 252,
+      "physicalIndex": 252,
+      "source": [
+        "dear"
+      ],
+      "physical": [
+        "ear"
+      ]
+    },
+    {
+      "sourceIndex": 279,
+      "physicalIndex": 279,
+      "source": [
+        "kids"
+      ],
+      "physical": [
+        "goslings"
+      ]
+    },
+    {
+      "sourceIndex": 329,
+      "physicalIndex": 329,
+      "source": [
+        "baker",
+        "had"
+      ],
+      "physical": [
+        "bakerhad"
+      ]
+    },
+    {
+      "sourceIndex": 337,
+      "physicalIndex": 336,
+      "source": [
+        "the",
+        "miller"
+      ],
+      "physical": [
+        "themiller"
+      ]
+    },
+    {
+      "sourceIndex": 432,
+      "physicalIndex": 430,
+      "source": [
+        "kids"
+      ],
+      "physical": [
+        "goslings"
+      ]
+    },
+    {
+      "sourceIndex": 587,
+      "physicalIndex": 585,
+      "source": [
+        "goat"
+      ],
+      "physical": [
+        "goose"
+      ]
+    },
+    {
+      "sourceIndex": 711,
+      "physicalIndex": 709,
+      "source": [
+        "kid"
+      ],
+      "physical": [
+        "gosling"
+      ]
+    },
+    {
+      "sourceIndex": 739,
+      "physicalIndex": 737,
+      "source": [
+        "goat"
+      ],
+      "physical": [
+        "goose"
+      ]
+    },
+    {
+      "sourceIndex": 785,
+      "physicalIndex": 783,
+      "source": [
+        "kid"
+      ],
+      "physical": [
+        "gosling"
+      ]
+    },
+    {
+      "sourceIndex": 823,
+      "physicalIndex": 821,
+      "source": [
+        "kids"
+      ],
+      "physical": [
+        "goslings"
+      ]
+    },
+    {
+      "sourceIndex": 837,
+      "physicalIndex": 835,
+      "source": [
+        "kids"
+      ],
+      "physical": [
+        "goslings"
+      ]
+    },
+    {
+      "sourceIndex": 983,
+      "physicalIndex": 981,
+      "source": [
+        "kids"
+      ],
+      "physical": [
+        "geese"
+      ]
+    },
+    {
+      "sourceIndex": 1020,
+      "physicalIndex": 1018,
+      "source": [
+        "kids"
+      ],
+      "physical": [
+        "geese"
+      ]
+    }
+  ],
+  "interpretation": "Physical 1882 witness is The Wolf and the Seven Goslings, not the approved 1886 goat text: materially different creature species repeated 13 places and verse ‘geese’ vs ‘kids’. Preserve named 1886 source verbatim; 1882 is a parallel variant, not exact corroboration. OCR dear and joined words are scan artifacts. Physical art likewise goslings not goats.",
+  "verseBlocks": [
+    "p028"
+  ]
+}

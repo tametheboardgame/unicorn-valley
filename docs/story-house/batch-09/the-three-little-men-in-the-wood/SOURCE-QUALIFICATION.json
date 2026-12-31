@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only; not release ready",
+  "classicBlocks": 69,
+  "classicPages": 10,
+  "verseBlocks": 5,
+  "allClassicTextExactlyMatchesNamedDigitalSource": true,
+  "modernChapters": 9,
+  "modernWords": 572,
+  "modernPlans": 9,
+  "classicCompatibleModernPlans": 4,
+  "historicEligibleCandidateCount": 3,
+  "historicUploadedCount": 0,
+  "allAnchorsVerified": true,
+  "physicalVariant": "Named physical source matches plot and text; first leaf100 OCR right-margin clipping creates truncated words. Final stanza ‘thou’ visually confirmed on actual leaf104 despite OCR ‘them’. Other spacing/hyphenation and stray i characters are scan artifacts; damaged margin is not an exact independent reading of those words.",
+  "publicationStatus": "source-only; no manifest or public files",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "the-wolf-and-the-seven-little-kids",
+  "title": "The Wolf and the Seven Little Kids",
+  "classicSourceTitle": "The Wolf and the Seven Little Goats",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Brothers Grimm, translated by Lucy Crane",
+    "blockCount": 30,
+    "verseCount": 1,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Wolf and the Seven Little Goats",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Wolf and the Seven Little Goats",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Wolf and the Seven Little Goats",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Wolf and the Seven Little Goats",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Wolf and the Seven Little Goats",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The Wolf and the Seven Little Goats",
+        "targetPath": "editions/full-classic/pages/page-06.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "the-seven-kids",
+        "title": "The Seven Kids",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "a-rough-voice",
+        "title": "A Rough Voice",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "the-dark-paws",
+        "title": "The Dark Paws",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "the-third-knock",
+        "title": "The Third Knock",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "the-empty-cottage",
+        "title": "The Empty Cottage",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "under-the-tree",
+        "title": "Under the Tree",
+        "targetPath": "chapters/06.md"
+      },
+      {
+        "id": "the-heavy-sack",
+        "title": "The Heavy Sack",
+        "targetPath": "chapters/07.md"
+      },
+      {
+        "id": "home-again",
+        "title": "Home Again",
+        "targetPath": "chapters/08.md"
+      }
+    ],
+    "words": 480
+  },
+  "historicCandidateCount": 0,
+  "historicUploadedCount": 0,
+  "generatedPlannedCount": 8
+}

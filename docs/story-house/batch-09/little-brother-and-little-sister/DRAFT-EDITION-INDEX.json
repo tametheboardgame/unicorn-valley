@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "little-brother-and-little-sister",
+  "title": "Little Brother and Little Sister",
+  "classicSourceTitle": "The Brother and Sister",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Brothers Grimm, translated by Lucy Crane",
+    "blockCount": 71,
+    "verseCount": 6,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-10.md"
+      },
+      {
+        "id": "page-11",
+        "title": "The Brother and Sister",
+        "targetPath": "editions/full-classic/pages/page-11.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "the-long-road",
+        "title": "The Long Road",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "three-brooks",
+        "title": "Three Brooks",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "the-golden-collar",
+        "title": "The Golden Collar",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "the-horns",
+        "title": "The Horns",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "the-king-at-the-door",
+        "title": "The King at the Door",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "a-new-home",
+        "title": "A New Home",
+        "targetPath": "chapters/06.md"
+      },
+      {
+        "id": "the-midnight-visitor",
+        "title": "The Midnight Visitor",
+        "targetPath": "chapters/07.md"
+      },
+      {
+        "id": "the-right-words",
+        "title": "The Right Words",
+        "targetPath": "chapters/08.md"
+      },
+      {
+        "id": "rowan-again",
+        "title": "Rowan Again",
+        "targetPath": "chapters/09.md"
+      }
+    ],
+    "words": 587
+  },
+  "historicCandidateCount": 3,
+  "historicUploadedCount": 0,
+  "generatedPlannedCount": 9
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "the-three-little-men-in-the-wood",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+    "digitalEdition": "Project Gutenberg eBook 19068, 2006 transcription of 1963 Dover unabridged republication of named Macmillan 1886 Household Stories from the Collection of the Bros. Grimm",
+    "htmlBytes": 578064,
+    "htmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "physicalUrl": "https://archive.org/details/householdstories00grimrich",
+    "physicalPdf": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "physicalEdition": "London Macmillan 1882, University of California Libraries scan",
+    "physicalBytes": 19244175,
+    "physicalSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "translator": "Lucy Crane (d. 1882)",
+    "illustrator": "Walter Crane (d. 1915)",
+    "rights": "Public domain UK and US; 1882/1886 publication and creators' deaths. Modern original retellings authored for Story House. No art generated."
+  },
+  "eligibleCandidates": [
+    {
+      "id": "crane-winter-wood-headpiece",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-091.jpg",
+      "physicalLeaf": 100,
+      "alt": "A girl with a basket approaches a little cottage in a snowy wood.",
+      "source": "illus-091.jpg",
+      "width": 640,
+      "height": 210,
+      "bytes": 90138,
+      "sha256": "8f6e6f0710711f9b23acb974ffe12a1e495ae388451fd83c6cd3204de81d2989",
+      "blob": "970ddd2f387feb4287fc9ff776e0e42895bf807c",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "eligibility": "Visually qualified candidate; actual source and physical specimen seen, lossless WebP candidate verified in memory; NO binary uploaded or durably staged.",
+      "placementNote": "Classic original opening panel; Modern later winter path candidate only, clothing and context checked after generation."
+    },
+    {
+      "id": "crane-ornamental-initial-t",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-091t.jpg",
+      "physicalLeaf": 100,
+      "alt": "Two stylised adult figures inside an ornamental letter T.",
+      "source": "illus-091t.jpg",
+      "width": 120,
+      "height": 120,
+      "bytes": 10418,
+      "sha256": "89f604677e85d2dcf2211f4d12944267232244ccce05828af394da793e5a7e90",
+      "blob": "99eb449769be700f1dce56c3cbda2c5fb920aee2",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "eligibility": "Visually qualified candidate; actual source and physical specimen seen, lossless WebP candidate verified in memory; NO binary uploaded or durably staged.",
+      "placementNote": "Classic original opening initial; no Modern reuse."
+    },
+    {
+      "id": "crane-scales-and-sword-tailpiece",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-096.jpg",
+      "physicalLeaf": 105,
+      "alt": "Ornamental scales and a sword surrounded by curling leaves.",
+      "source": "illus-096.jpg",
+      "width": 640,
+      "height": 425,
+      "bytes": 95958,
+      "sha256": "6284f10a6ba18f82748f90b2b1b3f9604813afd0cbaf332d59679a64e02925db",
+      "blob": "373159ea277e9b7b978cdbd5f8beb20ca8bfca78",
+      "classicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p069"
+      },
+      "modernAnchor": null,
+      "eligibility": "Visually qualified candidate; actual source and physical specimen seen, lossless WebP candidate verified in memory; NO binary uploaded or durably staged.",
+      "placementNote": "Classic-only final ornament, no literal punishment depicted; no Modern reuse."
+    }
+  ],
+  "held": [],
+  "binaryState": "No binary upload or durable file. Source images actually viewed and candidate lossless transforms checked in memory only; commit only this metadata. Retrieve anew upon authorization."
+}

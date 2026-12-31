@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only; not release ready",
+  "classicBlocks": 71,
+  "classicPages": 11,
+  "verseBlocks": 6,
+  "allClassicTextExactlyMatchesNamedDigitalSource": true,
+  "modernChapters": 9,
+  "modernWords": 587,
+  "modernPlans": 9,
+  "classicCompatibleModernPlans": 4,
+  "historicEligibleCandidateCount": 3,
+  "historicUploadedCount": 0,
+  "allAnchorsVerified": true,
+  "physicalVariant": "Named physical source matches plot and text; opening decorated initial/header OCR contamination, morning/watch-ing splits. No confirmed substantive variant.",
+  "publicationStatus": "source-only; no manifest or public files",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}

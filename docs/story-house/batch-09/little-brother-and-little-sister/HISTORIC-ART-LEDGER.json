@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "little-brother-and-little-sister",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+    "digitalEdition": "Project Gutenberg eBook 19068, 2006 transcription of 1963 Dover unabridged republication of named Macmillan 1886 Household Stories from the Collection of the Bros. Grimm",
+    "htmlBytes": 578064,
+    "htmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "physicalUrl": "https://archive.org/details/householdstories00grimrich",
+    "physicalPdf": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "physicalEdition": "London Macmillan 1882, University of California Libraries scan",
+    "physicalBytes": 19244175,
+    "physicalSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "translator": "Lucy Crane (d. 1882)",
+    "illustrator": "Walter Crane (d. 1915)",
+    "rights": "Public domain UK and US; 1882/1886 publication and creators' deaths. Modern original retellings authored for Story House. No art generated."
+  },
+  "eligibleCandidates": [
+    {
+      "id": "crane-woodland-hunt-headpiece",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-078.jpg",
+      "physicalLeaf": 87,
+      "alt": "Woodland riders pursue a deer among trees in a decorative black-and-white panel.",
+      "source": "illus-078.jpg",
+      "width": 640,
+      "height": 212,
+      "bytes": 102442,
+      "sha256": "68f346f78d5d3d06b74b310fd649f2a776602f2416aa6426f09a62d39b5913f4",
+      "blob": "5f9a1982086e3586b55d83889458ea7eebbfe964",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "eligibility": "Visually qualified candidate; actual source and physical specimen seen, lossless WebP candidate verified in memory; NO binary uploaded or durably staged.",
+      "placementNote": "Classic-only; original opening panel depicts pursuit, no visible gore; no Modern hunt reuse."
+    },
+    {
+      "id": "crane-fawn-initial-t",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-078t.jpg",
+      "physicalLeaf": 87,
+      "alt": "A stylised fawn bends towards a stream inside an ornamental letter T.",
+      "source": "illus-078t.jpg",
+      "width": 120,
+      "height": 117,
+      "bytes": 10484,
+      "sha256": "f465085e79df52e8992159b70c37b339dc7c8fd5a4f2e8fb04ecf72585eb063a",
+      "blob": "e42e52e0ac521cf7ada5f1018ae705eda82d297a",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "eligibility": "Visually qualified candidate; actual source and physical specimen seen, lossless WebP candidate verified in memory; NO binary uploaded or durably staged.",
+      "placementNote": "Classic original opening initial. Candidate Modern after transformation only, never opening."
+    },
+    {
+      "id": "crane-fawn-tailpiece",
+      "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-084.jpg",
+      "physicalLeaf": 93,
+      "alt": "A running deer entwined with oak leaves and a hunting horn.",
+      "source": "illus-084.jpg",
+      "width": 480,
+      "height": 495,
+      "bytes": 153722,
+      "sha256": "74b494dc4b0cd2c3a0fc42282a8234646fa6b3df7f7d780091523c6d382a1da3",
+      "blob": "0a9998617977165bb5b20ca0aec2ff0cceb59aca",
+      "classicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p071"
+      },
+      "modernAnchor": null,
+      "eligibility": "Visually qualified candidate; actual source and physical specimen seen, lossless WebP candidate verified in memory; NO binary uploaded or durably staged.",
+      "placementNote": "Classic-only at conclusion; alternate Classic cover candidate, no Modern hunt implication."
+    }
+  ],
+  "held": [],
+  "binaryState": "No binary upload or durable file. Source images actually viewed and candidate lossless transforms checked in memory only; commit only this metadata. Retrieve anew upon authorization."
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only; not release ready",
+  "classicBlocks": 30,
+  "classicPages": 6,
+  "verseBlocks": 1,
+  "allClassicTextExactlyMatchesNamedDigitalSource": true,
+  "modernChapters": 8,
+  "modernWords": 480,
+  "modernPlans": 8,
+  "classicCompatibleModernPlans": 4,
+  "historicEligibleCandidateCount": 0,
+  "historicUploadedCount": 0,
+  "allAnchorsVerified": true,
+  "physicalVariant": "Physical 1882 witness is The Wolf and the Seven Goslings, not the approved 1886 goat text: materially different creature species repeated 13 places and verse ‘geese’ vs ‘kids’. Preserve named 1886 source verbatim; 1882 is a parallel variant, not exact corroboration. OCR dear and joined words are scan artifacts. Physical art likewise goslings not goats.",
+  "publicationStatus": "source-only; no manifest or public files",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}

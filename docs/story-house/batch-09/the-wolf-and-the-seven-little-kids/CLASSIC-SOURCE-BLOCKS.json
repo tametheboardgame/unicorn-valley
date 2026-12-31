@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "the-wolf-and-the-seven-little-kids",
+  "sourceTitle": "The Wolf and the Seven Little Goats",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+    "digitalEdition": "Project Gutenberg eBook 19068, 2006 transcription of 1963 Dover unabridged republication of named Macmillan 1886 Household Stories from the Collection of the Bros. Grimm",
+    "htmlBytes": 578064,
+    "htmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "physicalUrl": "https://archive.org/details/householdstories00grimrich",
+    "physicalPdf": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "physicalEdition": "London Macmillan 1882, University of California Libraries scan",
+    "physicalBytes": 19244175,
+    "physicalSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "translator": "Lucy Crane (d. 1882)",
+    "illustrator": "Walter Crane (d. 1915)",
+    "rights": "Public domain UK and US; 1882/1886 publication and creators' deaths. Modern original retellings authored for Story House. No art generated."
+  },
+  "blocks": [
+    {
+      "id": "p001",
+      "type": "prose",
+      "text": "There was once an old goat who had seven little ones, and was as fond of them as ever mother was of her children. One day she had to go into the wood to fetch food for them, so she called them all round her."
+    },
+    {
+      "id": "p002",
+      "type": "prose",
+      "text": "\"Dear children,\" said she, \"I am going out into the wood; and while I am gone, be on your guard against the wolf, for if he were once to get inside he would eat you up, skin, bones, and all. The wretch often disguises himself, but he may always be known by his hoarse voice and black paws.\""
+    },
+    {
+      "id": "p003",
+      "type": "prose",
+      "text": "\"Dear mother,\" answered the kids, \"you need not be afraid, we will take good care of ourselves.\" And the mother bleated good-bye, and went on her way with an easy mind."
+    },
+    {
+      "id": "p004",
+      "type": "prose",
+      "text": "It was not long before some one came knocking at the house-door, and crying out,"
+    },
+    {
+      "id": "p005",
+      "type": "prose",
+      "text": "\"Open the door, my dear children, your mother is come back, and has brought each of you something.\""
+    },
+    {
+      "id": "p006",
+      "type": "prose",
+      "text": "But the little kids knew it was the wolf by the hoarse voice."
+    },
+    {
+      "id": "p007",
+      "type": "prose",
+      "text": "\"We will not open the door,\" cried they; \"you are not our mother, she has a delicate and sweet voice, and your voice is hoarse; you must be the wolf.\""
+    },
+    {
+      "id": "p008",
+      "type": "prose",
+      "text": "Then off went the wolf to a shop and bought a big lump of chalk, and ate it up to make his voice soft. And then he came back, knocked at the house-door, and cried,"
+    },
+    {
+      "id": "p009",
+      "type": "prose",
+      "text": "\"Open the door, my dear children, your mother is here, and has brought each of you something.\""
+    },
+    {
+      "id": "p010",
+      "type": "prose",
+      "text": "But the wolf had put up his black paws against the window, and the kids seeing this, cried out,"
+    },
+    {
+      "id": "p011",
+      "type": "prose",
+      "text": "\"We will not open the door; our mother has no black paws like you; you must be the wolf.\""
+    },
+    {
+      "id": "p012",
+      "type": "prose",
+      "text": "The wolf then ran to a baker."
+    },
+    {
+      "id": "p013",
+      "type": "prose",
+      "text": "\"Baker,\" said he, \"I am hurt in the foot; pray spread some dough over the place.\""
+    },
+    {
+      "id": "p014",
+      "type": "prose",
+      "text": "And when the baker had plastered his feet, he ran to the miller."
+    },
+    {
+      "id": "p015",
+      "type": "prose",
+      "text": "\"Miller,\" said he, \"strew me some white meal over my paws.\" But the miller refused, thinking the wolf must be meaning harm to some one."
+    },
+    {
+      "id": "p016",
+      "type": "prose",
+      "text": "\"If you don't do it,\" cried the wolf, \"I'll eat you up!\""
+    },
+    {
+      "id": "p017",
+      "type": "prose",
+      "text": "And the miller was afraid and did as he was told. And that just shows what men are."
+    },
+    {
+      "id": "p018",
+      "type": "prose",
+      "text": "And now came the rogue the third time to the door and knocked. \"Open, children!\" cried he. \"Your dear mother has come home, and brought you each something from the wood.\""
+    },
+    {
+      "id": "p019",
+      "type": "prose",
+      "text": "\"First show us your paws,\" said the kids, \"so that we may know if you are really our mother or not.\""
+    },
+    {
+      "id": "p020",
+      "type": "prose",
+      "text": "And he put up his paws against the window, and when they saw that they were white, all seemed right, and they opened the door; and when he was inside they saw it was the wolf, and they were terrified and tried to hide themselves. One ran under the table, the second got into the bed, the third into the oven, the fourth in the kitchen, the fifth in the cupboard, the sixth under the sink, the seventh in the clock-case. But the wolf found them all, and gave them short shrift; one after the other he swallowed down, all but the youngest, who was hid in the clock-case. And so the wolf, having got what he wanted, strolled forth into the green meadows, and laying himself down under a tree, he fell asleep."
+    },
+    {
+      "id": "p021",
+      "type": "prose",
+      "text": "Not long after, the mother goat came back from the wood; and, oh! what a sight met her eyes! the door was standing wide open, table, chairs, and stools, all thrown about, dishes broken, quilt and pillows torn off the bed. She sought her children, they were nowhere to be found. She called to each of them by name, but nobody answered, until she came to the name of the youngest."
+    },
+    {
+      "id": "p022",
+      "type": "prose",
+      "text": "\"Here I am, mother,\" a little voice cried, \"here, in the clock-case.\""
+    },
+    {
+      "id": "p023",
+      "type": "prose",
+      "text": "And so she helped him out, and heard how the wolf had come, and eaten all the rest. And you may think how she cried for the loss of her dear children. At last in her grief she wandered out of doors, and the youngest kid with her; and when they came into the meadow, there they saw the wolf lying under a tree, and snoring so that the branches shook. The mother goat looked at him carefully on all sides and she noticed how something inside his body was moving and struggling."
+    },
+    {
+      "id": "p024",
+      "type": "prose",
+      "text": "\"Dear me!\" thought she, \"can it be that my poor children that he devoured for his evening meal are still alive?\" And she sent the little kid back to the house for a pair of shears, and needle, and thread. Then she cut the wolf's body open, and no sooner had she made one snip than out came the head of one of the kids, and then another snip, and then one after the other the six little kids all jumped out alive and well, for in his greediness the rogue had swallowed them down whole. How delightful this was! so they comforted their dear mother and hopped about like tailors at a wedding."
+    },
+    {
+      "id": "p025",
+      "type": "prose",
+      "text": "\"Now fetch some good hard stones,\" said the mother, \"and we will fill his body with them, as he lies asleep.\""
+    },
+    {
+      "id": "p026",
+      "type": "prose",
+      "text": "And so they fetched some in all haste, and put them inside him, and the mother sewed him up so quickly again that he was none the wiser."
+    },
+    {
+      "id": "p027",
+      "type": "prose",
+      "text": "When the wolf at last awoke, and got up, the stones inside him made him feel very thirsty, and as he was going to the brook to drink, they struck and rattled one against another. And so he cried out:"
+    },
+    {
+      "id": "p028",
+      "type": "verse",
+      "text": "\"What is this I feel inside me\nKnocking hard against my bones?\nHow should such a thing betide me!\nThey were kids, and now they're stones.\""
+    },
+    {
+      "id": "p029",
+      "type": "prose",
+      "text": "So he came to the brook, and stooped to drink, but the heavy stones weighed him down, so he fell over into the water and was drowned. And when the seven little kids saw it they came up running."
+    },
+    {
+      "id": "p030",
+      "type": "prose",
+      "text": "\"The wolf is dead, the wolf is dead!\" they cried, and taking hands, they danced with their mother all about the place."
+    }
+  ]
+}

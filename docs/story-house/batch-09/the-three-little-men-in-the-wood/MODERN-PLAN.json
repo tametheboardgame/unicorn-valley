@@ -1,0 +1,172 @@
+{
+  "title": "The Three Little Men in the Wood",
+  "sourceTitle": "The Three Little Men in the Wood",
+  "bible": "Clara dark brown braided hair, warm tan skin, blue dress with white paper pinafore over warm red coat; stepsister Ivy light skin and dark copper hair, violet coat. Three adult woodland folk: short men in sage, ochre, burgundy caps (always exactly three). Adult Clara retains blue-gold palette; king Leo gentle navy; baby cream. No judgement by beauty/disability, no cruelty illustrations, no repeated toads from mouth, danger/violent endings replaced with safe enchantment and accountability.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-the-paper-apron",
+      "filename": "the-three-little-men-in-the-wood-01-the-paper-apron.webp",
+      "modernAnchor": {
+        "chapterId": "the-paper-apron",
+        "blockId": "the-paper-apron"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p010"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Clara warm red coat and white paper apron, basket; snow outside cottage.",
+      "alt": "Clara warm red coat and white paper apron, basket.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-three-little-men",
+      "filename": "the-three-little-men-in-the-wood-02-three-little-men.webp",
+      "modernAnchor": {
+        "chapterId": "three-little-men",
+        "blockId": "three-little-men"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p016"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p016"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Exactly three woodland men in sage, ochre, burgundy; warm kitchen and shared bread.",
+      "alt": "Exactly three woodland men in sage, ochre, burgundy.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-strawberries-in-the-snow",
+      "filename": "the-three-little-men-in-the-wood-03-strawberries-in-the-snow.webp",
+      "modernAnchor": {
+        "chapterId": "strawberries-in-the-snow",
+        "blockId": "strawberries-in-the-snow"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p025"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p025"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Clara kneeling by bright strawberries under snow, three men at door, golden glint.",
+      "alt": "Clara kneeling by bright strawberries under snow, three men at door, golden glint.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-ivy-tries",
+      "filename": "the-three-little-men-in-the-wood-04-ivy-tries.webp",
+      "modernAnchor": {
+        "chapterId": "ivy-tries",
+        "blockId": "ivy-tries"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p029"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p029"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Ivy in warm violet coat, three men calmly at cottage, one cute toad beside path.",
+      "alt": "Ivy in warm violet coat, three men calmly at cottage, one cute toad beside path.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-the-royal-carriage",
+      "filename": "the-three-little-men-in-the-wood-05-the-royal-carriage.webp",
+      "modernAnchor": {
+        "chapterId": "the-royal-carriage",
+        "blockId": "the-royal-carriage"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p041"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Adult Clara with blue-gold coat and wool basket, carriage safe path beside river.",
+      "alt": "Adult Clara with blue-gold coat and wool basket, carriage safe path beside river.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-the-queen-and-the-duck",
+      "filename": "the-three-little-men-in-the-wood-06-the-queen-and-the-duck.webp",
+      "modernAnchor": {
+        "chapterId": "the-queen-and-the-duck",
+        "blockId": "the-queen-and-the-duck"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p048"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. White duck with golden feather motif on safe palace pond; adult Ivy disguised at distant window.",
+      "alt": "White duck with golden feather motif on safe palace pond.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-07-the-kitchen-helper",
+      "filename": "the-three-little-men-in-the-wood-07-the-kitchen-helper.webp",
+      "modernAnchor": {
+        "chapterId": "the-kitchen-helper",
+        "blockId": "the-kitchen-helper"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p051"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p051"
+      },
+      "classicCompatibility": "Candidate only, scene-compatible subject to rendered image/placement review.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Clara in nursery beside sleeping baby, Robin attentive, golden ribbon, gentle moonlight.",
+      "alt": "Clara in nursery beside sleeping baby, Robin attentive, golden ribbon, gentle moonlight.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-08-three-waves",
+      "filename": "the-three-little-men-in-the-wood-08-three-waves.webp",
+      "modernAnchor": {
+        "chapterId": "three-waves",
+        "blockId": "three-waves"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p062"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Safe transformation at doorway with golden ribbon; Clara and Leo reunited; Robin nearby.",
+      "alt": "Safe transformation at doorway with golden ribbon.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-09-a-warm-welcome",
+      "filename": "the-three-little-men-in-the-wood-09-a-warm-welcome.webp",
+      "modernAnchor": {
+        "chapterId": "a-warm-welcome",
+        "blockId": "a-warm-welcome"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p069"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety changes or action differs, no automatic placement.",
+      "prompt": "Gentle original hand-painted picture-book watercolour age seven, attractive expressive compositions, no lettering, consistent character bible. Three men dining with Clara and Leo, baby; strawberry plants near warm window, generous ending.",
+      "alt": "Three men dining with Clara and Leo, baby.",
+      "status": "planned_not_generated"
+    }
+  ]
+}
