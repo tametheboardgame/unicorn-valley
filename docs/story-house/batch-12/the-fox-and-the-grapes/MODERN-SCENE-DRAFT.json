@@ -1,0 +1,55 @@
+{
+  "id": "the-fox-and-the-grapes",
+  "title": "The Fox and the Grapes",
+  "stage": "hidden-editorial-draft",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original warm storybook watercolour with gentle light and coherent settings; no tracing or artist imitation",
+    "characters": "Rust-red fox with cream chest and tail tip, moss-green waistcoat; purple grapes, same orchard vine.",
+    "safety": "No dangerous jumps or falls; gentle humour."
+  },
+  "scenes": [
+    {
+      "id": "a-bunch-of-grapes",
+      "title": "A Bunch of Grapes",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b001"
+      },
+      "classicArtAnchor": "b001",
+      "paragraphs": [
+        "On a warm day a thirsty fox wandered into an orchard. Above him hung a lovely bunch of purple grapes, shining in the sun.",
+        "‘Those look delicious!’ he thought."
+      ],
+      "artPlan": "Rust-red fox with cream chest and tail tip, moss-green waistcoat matching earlier Fox/Crow, purple grapes overhead on vine along old orchard branch, warm sunlight."
+    },
+    {
+      "id": "too-high",
+      "title": "Too High",
+      "sourceBlocks": {
+        "first": "b002",
+        "last": "b002"
+      },
+      "classicArtAnchor": "b002",
+      "paragraphs": [
+        "The fox jumped and jumped, but the grapes were too high. He tried again, and again, until his paws were tired.",
+        "Sometimes a thing is simply out of reach, no matter how much we want it."
+      ],
+      "artPlan": "Same fox beneath same vine, safe low jump over grass, grapes clearly out of reach; comic expression, no fall or injury."
+    },
+    {
+      "id": "sour-grapes",
+      "title": "Sour Grapes",
+      "sourceBlocks": {
+        "first": "b003",
+        "last": "b004"
+      },
+      "classicArtAnchor": "b003",
+      "paragraphs": [
+        "At last he walked away. ‘I didn't want them anyway,’ he said. ‘They were probably sour!’",
+        "But he had never tasted them. It is better to admit we are disappointed than pretend something is bad just because we cannot have it."
+      ],
+      "artPlan": "Fox walking down orchard path with sheepish upward nose, grapes still on same vine in background, no contemptuous expression."
+    }
+  ]
+}

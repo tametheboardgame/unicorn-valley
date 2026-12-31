@@ -1,0 +1,195 @@
+{
+  "id": "aladdin-or-the-magic-lamp",
+  "title": "Aladdin, or the Magic Lamp",
+  "stage": "hidden-editorial-draft",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original warm storybook watercolour with gentle light and coherent settings; no tracing or artist imitation",
+    "characters": "Aladdin adult East Asian man, indigo tunic ochre sash; mother sage jacket; Princess Buddir adult East Asian woman jade-blue gown gold trim; elderly Sultan cream-gold robes; magician dark plum robe neutral features. Ring spirit nonhuman silver-teal light, lamp spirit warm gold light. Same bronze oil lamp with rounded handle, no modern film motifs.",
+    "safety": "Imagined China as stated in this particular 1918 source, not a documentary portrait; respectful Chinese-inspired setting, diverse adult characters, no racialised evil, slavery, exoticising costume or caricature. No forced marriage, threat of execution, poisoning, child confinement, instructions for hazardous acts, or modern film design."
+  },
+  "scenes": [
+    {
+      "id": "a-stranger-in-the-city",
+      "title": "A Stranger in the City",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b015"
+      },
+      "classicArtAnchor": "b013",
+      "paragraphs": [
+        "In a faraway city in the story's imagined China, a young man named Aladdin lived with his widowed mother. They had very little money, but she worked hard to care for him.",
+        "One day a richly dressed stranger claimed to be his uncle. He promised gifts and a better home. Aladdin and his mother hoped the story was true, though they did not know that he was a magician with a secret plan."
+      ],
+      "artPlan": "Storybook imagined China inspired by historic Chinese urban architecture: tiled roofs, paved market, timber storefronts; Aladdin young adult East Asian man, indigo tunic and ochre sash, mother sage-green jacket; stranger adult dark-plum robe neutral features, no villain ethnicity coding."
+    },
+    {
+      "id": "the-secret-cave",
+      "title": "The Secret Cave",
+      "sourceBlocks": {
+        "first": "b016",
+        "last": "b029"
+      },
+      "classicArtAnchor": "b022",
+      "paragraphs": [
+        "The magician led Aladdin into a lonely valley, where an enchanted doorway opened in the earth. He told Aladdin that a very old lamp was hidden below, and gave him a magic ring.",
+        "Aladdin felt uneasy. He soon realised that the stranger cared more about finding the lamp than about him."
+      ],
+      "artPlan": "Rock valley, glowing stone arch open to harmless magical cavern, Aladdin at entrance with ring, magician at distance, no coercion close-ups, no procedural spell or dangerous fire."
+    },
+    {
+      "id": "the-lamp-and-the-garden",
+      "title": "The Lamp and the Garden",
+      "sourceBlocks": {
+        "first": "b030",
+        "last": "b042"
+      },
+      "classicArtAnchor": "b031",
+      "paragraphs": [
+        "Beneath the ground, Aladdin found rooms filled with strange treasures and trees whose fruit glittered like jewels. At last he discovered the little bronze lamp.",
+        "The magician demanded the lamp before helping him out. When Aladdin asked to leave first, the magician angrily sealed the entrance and went away."
+      ],
+      "artPlan": "Enchanting jewel-tree garden underground, bronze oil lamp with rounded handle (not modern film design), Aladdin gazing at jewel fruit, faint magical light, no threat or confinement mechanism."
+    },
+    {
+      "id": "the-ring-spirit",
+      "title": "The Ring Spirit",
+      "sourceBlocks": {
+        "first": "b043",
+        "last": "b052"
+      },
+      "classicArtAnchor": "b047",
+      "paragraphs": [
+        "Aladdin was frightened, but found that the ring contained a friendly magical spirit. He asked it to take him home to his mother.",
+        "In an instant he was safe beside her. He explained everything that had happened, and they understood that the stranger had deceived them."
+      ],
+      "artPlan": "Friendly nonhuman ring spirit as luminous pearly silver/teal swirl, not human skin or racial caricature; Aladdin home reunion with mother, ring visible."
+    },
+    {
+      "id": "the-spirit-of-the-lamp",
+      "title": "The Spirit of the Lamp",
+      "sourceBlocks": {
+        "first": "b053",
+        "last": "b066"
+      },
+      "classicArtAnchor": "b057",
+      "paragraphs": [
+        "Aladdin and his mother had no food left, so she gently polished the lamp, hoping to sell it. A different magical spirit appeared. It brought them a delicious meal and offered to help when needed.",
+        "From then on they had enough. Aladdin also discovered that the sparkling fruit from the cave was really precious gems."
+      ],
+      "artPlan": "Same family home, gentle golden translucent nonhuman lamp spirit, bronze lamp on table, healthy food, jewel-fruit in bowl, no chains or master/slave symbolism."
+    },
+    {
+      "id": "princess-buddir",
+      "title": "Princess Buddir al Baddoor",
+      "sourceBlocks": {
+        "first": "b067",
+        "last": "b079"
+      },
+      "classicArtAnchor": "b078",
+      "paragraphs": [
+        "As Aladdin grew into a thoughtful and capable young adult, he saw Princess Buddir al Baddoor at a public celebration. He hoped to meet her properly and asked his mother to visit the palace.",
+        "He offered a beautiful dish filled with the jewels from the enchanted garden as a greeting, rather than expecting that a gift could buy someone's affection."
+      ],
+      "artPlan": "Public city celebration, adult Princess Buddir East Asian appearance in jade-blue silk long gown with gold embroidered trim, respectful distance, Aladdin with mother and gems, nobody spying or forced."
+    },
+    {
+      "id": "a-royal-visit",
+      "title": "A Royal Visit",
+      "sourceBlocks": {
+        "first": "b080",
+        "last": "b097"
+      },
+      "classicArtAnchor": "b097",
+      "paragraphs": [
+        "His mother patiently waited for a chance to speak with the Sultan. When he saw the sparkling gems, he agreed to consider Aladdin's request, though his advisor had other plans.",
+        "The lamp spirit helped Aladdin prepare gifts of gold and jewels, and a group of willing helpers carried them to the court. Aladdin was welcomed as a guest."
+      ],
+      "artPlan": "Imagined palace hall with Chinese-inspired carved timber and gardens, dignified Sultan elderly man cream/gold robes, mother speaks freely, consenting diverse adult courtiers carry gifts, no enslaved people."
+    },
+    {
+      "id": "the-magic-palace",
+      "title": "The Magic Palace",
+      "sourceBlocks": {
+        "first": "b098",
+        "last": "b108"
+      },
+      "classicArtAnchor": "b106",
+      "paragraphs": [
+        "Aladdin wished for a beautiful home, and the lamp spirit created a palace by morning. It stood opposite the Sultan's palace with bright windows, gardens and a great shining courtyard.",
+        "Aladdin and Princess Buddir met, liked each other and chose to marry. They were happy, and Aladdin welcomed his mother to share in their good fortune."
+      ],
+      "artPlan": "Same princess jade-blue, Aladdin indigo/gold formal jacket, architecture consistent tiled roofs, lantern courtyard, garden, mutually happy adult celebration, no opulence as personal worth."
+    },
+    {
+      "id": "new-lamps-for-old",
+      "title": "New Lamps for Old",
+      "sourceBlocks": {
+        "first": "b109",
+        "last": "b119"
+      },
+      "classicArtAnchor": "b118",
+      "paragraphs": [
+        "Far away, the magician heard about Aladdin's palace and guessed that he had the missing lamp. He returned disguised as a travelling lamp seller, calling, ‘New lamps for old!’",
+        "Princess Buddir did not know the old lamp's secret. She exchanged it for a shiny new one, and the magician hurried away with the lamp."
+      ],
+      "artPlan": "Palace courtyard, magician as ordinary travelling seller with tray of bronze lamps, Buddir and attendant exchange old bronze lamp for shiny one, no sinister ethnic shorthand."
+    },
+    {
+      "id": "the-vanishing-palace",
+      "title": "The Vanishing Palace",
+      "sourceBlocks": {
+        "first": "b120",
+        "last": "b130"
+      },
+      "classicArtAnchor": "b124",
+      "paragraphs": [
+        "With the lamp in his possession, the magician asked its spirit to carry the palace and everyone in it far away. When Aladdin and the Sultan returned, there was only an empty courtyard.",
+        "Both were terribly worried for Princess Buddir. Aladdin promised that he would search for her, and the Sultan gave him time to do so."
+      ],
+      "artPlan": "Empty palace foundation where familiar building stood, Aladdin and Sultan concerned but calm, warm evening, distant magical gold shimmer; no execution threat."
+    },
+    {
+      "id": "the-ring-returns",
+      "title": "The Ring Returns",
+      "sourceBlocks": {
+        "first": "b131",
+        "last": "b137"
+      },
+      "classicArtAnchor": "b136",
+      "paragraphs": [
+        "Aladdin searched high and low until he reached the sea. Then he remembered his magic ring. The ring spirit could not undo the greater spell, but it could carry him to the missing palace.",
+        "It took him across the sea to a faraway place, where Princess Buddir was delighted to see him. They were reunited and began to plan together."
+      ],
+      "artPlan": "Coastal cliff path safe distance, ring spirit pearly teal arcs transporting Aladdin to same palace in a faraway garden setting; reunites adult Princess Buddir, no generic portrayal of Africa."
+    },
+    {
+      "id": "a-clever-plan",
+      "title": "A Clever Plan",
+      "sourceBlocks": {
+        "first": "b138",
+        "last": "b147"
+      },
+      "classicArtAnchor": "b147",
+      "paragraphs": [
+        "Princess Buddir explained how the magician had tricked her. Together she and Aladdin made a clever plan. While she kept the magician talking in the sitting room, Aladdin quietly recovered the hidden lamp.",
+        "No one needed to be hurt. As soon as the lamp was safely back in their hands, they were able to ask for help."
+      ],
+      "artPlan": "Princess Buddir calmly converses with magician at table, Aladdin nearby with recovered bronze lamp, nonviolent teamwork; no drink, powder, contamination, or actionable concealment mechanism."
+    },
+    {
+      "id": "home-again",
+      "title": "Home Again",
+      "sourceBlocks": {
+        "first": "b148",
+        "last": "b153"
+      },
+      "classicArtAnchor": "b153",
+      "paragraphs": [
+        "The lamp spirit carried the magician far away, where he could not trouble them again. At last it returned the palace to its familiar garden opposite the Sultan's home.",
+        "The Sultan embraced his daughter, and everyone was glad they were safe. Aladdin and Princess Buddir remembered that cleverness, courage and kindness mattered more than jewels or palaces."
+      ],
+      "artPlan": "Same palace garden and family celebration, spirits gentle silver-teal and gold light in sky, old bronze lamp on table, Aladdin and Buddir happy adults with mother and Sultan, no film motifs."
+    }
+  ]
+}

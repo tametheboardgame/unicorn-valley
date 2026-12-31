@@ -1,0 +1,51 @@
+{
+  "id": "the-boy-who-cried-wolf",
+  "stage": "hidden-source-draft",
+  "source": {
+    "url": "https://www.gutenberg.org/files/28/28-h/28-h.htm",
+    "sha256": "f89603530843d0fdaa66af495ce67a1b2a64a8e94eab2e74bd5180787ca89e0e",
+    "byteCount": 126859,
+    "edition": "Named PG28 Jacobs 1894 Macmillan digital witness",
+    "extraction": "Exact chapter chap43 two source paragraphs, split first at exact sentence boundaries for reader anchor handling. Original paragraph rejoin equals named source. Preserve concluding moral.",
+    "title": "The Shepherd’s Boy",
+    "author": "Aesop; retold by Joseph Jacobs",
+    "originalPublication": 1894,
+    "rights": "Original Jacobs 1894 retelling (Jacobs died 1916) and original Richard Heighway artwork (death after 1900 but before 1920) PD UK/US; later apparatus excluded."
+  },
+  "counts": {
+    "blocks": 5,
+    "sourceParagraphs": 2,
+    "words": 192
+  },
+  "originalParagraphs": [
+    "There was once a young Shepherd Boy who tended his sheep at the foot of a mountain near a dark forest. It was rather lonely for him all day, so he thought upon a plan by which he could get a little company and some excitement. He rushed down towards the village calling out “Wolf, Wolf,” and the villagers came out to meet him, and some of them stopped with him for a considerable time. This pleased the boy so much that a few days afterwards he tried the same trick, and again the villagers came to his help. But shortly after this a Wolf actually did come out from the forest, and began to worry the sheep, and the boy of course cried out “Wolf, Wolf,” still louder than before. But this time the villagers, who had been fooled twice before, thought the boy was again deceiving them, and nobody stirred to come to his help. So the Wolf made a good meal off the boy’s flock, and when the boy complained, the wise man of the village said:",
+    "“A liar will not be believed, even when he speaks the truth.”"
+  ],
+  "blocks": [
+    {
+      "id": "b001",
+      "text": "There was once a young Shepherd Boy who tended his sheep at the foot of a mountain near a dark forest. It was rather lonely for him all day, so he thought upon a plan by which he could get a little company and some excitement.",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b002",
+      "text": "He rushed down towards the village calling out “Wolf, Wolf,” and the villagers came out to meet him, and some of them stopped with him for a considerable time. This pleased the boy so much that a few days afterwards he tried the same trick, and again the villagers came to his help.",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b003",
+      "text": "But shortly after this a Wolf actually did come out from the forest, and began to worry the sheep, and the boy of course cried out “Wolf, Wolf,” still louder than before.",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b004",
+      "text": "But this time the villagers, who had been fooled twice before, thought the boy was again deceiving them, and nobody stirred to come to his help. So the Wolf made a good meal off the boy’s flock, and when the boy complained, the wise man of the village said:",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b005",
+      "text": "“A liar will not be believed, even when he speaks the truth.”",
+      "sourceParagraph": 2
+    }
+  ]
+}

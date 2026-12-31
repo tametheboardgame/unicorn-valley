@@ -1,0 +1,32 @@
+{
+  "status": "hidden source-only review receipt, zero materialized assets",
+  "source": {
+    "edition": "Mother’s Nursery Tales, Katharine Pyle, author/illustrator, E.P. Dutton & Co 1918",
+    "url": "https://archive.org/download/mothersnurseryta00pyle_1/mothersnurseryta00pyle_1.pdf",
+    "catalogue": "https://archive.org/details/mothersnurseryta00pyle_1",
+    "bytes": 20174761,
+    "sha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+    "leaves": 402,
+    "artist": "Katharine Pyle (died 1938), original 1918 illustrations PD UK/US; actual named Library of Congress scan, no later adaptation."
+  },
+  "candidates": [
+    {
+      "url": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_105.jpg",
+      "sha256": "4b9ca1a1cce7030b2dc12497348053218818f74e4d32a4ffd6ac7c7c49d88797",
+      "bytes": 70005,
+      "dims": [
+        432,
+        537
+      ],
+      "pixelSha256": "f65a394e5493d2429cfbb84baa352be9e4fcd879f4520b3158ba8e0b63297c0f",
+      "alt": "Prince, standing by large hobby horse, looking down at cat",
+      "physicalLeaf": 119,
+      "printedPage": 105,
+      "classicAnchor": "b020",
+      "description": "Pyle's actual black-and-white original drawing of Prince standing beside large wooden hobby horse and White Cat; physical page visually matched to actual named standalone PG image. Original image no caption text, no violent action visible; Classic only.",
+      "status": "Source- and rights-qualified actual historic candidate visually verified. No file imported; reacquire and independently verify exact hash prior to use.",
+      "plannedDestination": "illustrations/historic/1918-pyle-white-cat-p105.webp"
+    }
+  ],
+  "holds": "Other collection art unrelated; no beheading or hunting action depiction."
+}

@@ -1,0 +1,62 @@
+{
+  "status": "hidden source-only review receipt, zero materialized assets",
+  "source": {
+    "edition": "The Fables of Aesop, Joseph Jacobs, Macmillan 1894, Boston Public Library Rare Book copy",
+    "url": "https://archive.org/download/fablesofsopsel00kely/fablesofsopsel00kely.pdf",
+    "catalogue": "https://archive.org/details/fablesofsopsel00kely",
+    "bytes": 15145304,
+    "sha256": "7bbd4e3d600077ebf341b2e0c3a0d61511ac6cbcf9b9be0a98f00c7b92977f7f",
+    "leaves": 268,
+    "artist": "Richard Heighway, illustrations credited in named 1894 edition; conflicting authority death 1901/1917 both PD UK/US; no later binder imagery."
+  },
+  "render": "PyMuPDF RGB alpha false Matrix(2,2), Pillow RGB crop, x0,y0,x1,y1; source/crop pixel and PNG SHA receipts.",
+  "candidates": [
+    {
+      "leaf": 109,
+      "sourceRenderDimensions": [
+        754,
+        1208
+      ],
+      "sourcePixelSha256": "bad9988c79e053e43252ef34e70e61fc2218f011693f287d82d4602a864ceacf",
+      "cropPx": [
+        42,
+        720,
+        710,
+        1030
+      ],
+      "cropDimensions": [
+        668,
+        310
+      ],
+      "cropPixelSha256": "d963fa038f83e0b72c6b76a1dce70e3492c6a1e471144057a507c68f5440edcd",
+      "cropPngSha256": "b1be51355693f98e3605aea8891180ac956e78a89378a95312726d8bc48dff8e",
+      "classicAnchor": "b003",
+      "description": "Original lower vignette, fox departing with integrated 'Sour Grapes' speech lettering. Full original graphic, no additional heading or surrounding page text.",
+      "status": "Original source/crop visually verified and source rights-qualified, not materialized; reproduce and independently recheck.",
+      "plannedDestination": "illustrations/historic/1894-jacobs-leaf-109-fox.webp"
+    }
+  ],
+  "holds": [
+    {
+      "leaf": 109,
+      "sourceRenderDimensions": [
+        754,
+        1208
+      ],
+      "sourcePixelSha256": "bad9988c79e053e43252ef34e70e61fc2218f011693f287d82d4602a864ceacf",
+      "cropPx": [
+        45,
+        150,
+        710,
+        345
+      ],
+      "cropDimensions": [
+        665,
+        195
+      ],
+      "cropPixelSha256": "b6dd2bdf6427d0a0b3657ec39345fe52311de9bb9752d5bb2cc293594fe30aa7",
+      "cropPngSha256": "adfbad8104b2616e2ffa2e7321daafc35f34e8a984cf74877a5057194164f11b",
+      "reason": "Partial crop of decorative grape foliage top edge; hold instead of clipping artwork. Other art not qualified."
+    }
+  ]
+}

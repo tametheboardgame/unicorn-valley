@@ -1,0 +1,168 @@
+{
+  "notice": "Hidden source/editorial checkpoint, not runtime book.json. No generated or imported artwork and no publication.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "the-boy-who-cried-wolf",
+  "title": "The Boy Who Cried Wolf",
+  "originalPublication": 1894,
+  "defaultEdition": "story-house",
+  "description": "A shepherd learns that people need to be able to trust what he says.",
+  "tags": [
+    "classic",
+    "adventure",
+    "fable"
+  ],
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/28/28-h/28-h.htm",
+    "sha256": "f89603530843d0fdaa66af495ce67a1b2a64a8e94eab2e74bd5180787ca89e0e",
+    "byteCount": 126859,
+    "edition": "Named PG28 Jacobs 1894 Macmillan digital witness",
+    "extraction": "Exact chapter chap43 two source paragraphs, split first at exact sentence boundaries for reader anchor handling. Original paragraph rejoin equals named source. Preserve concluding moral.",
+    "title": "The Shepherd’s Boy",
+    "author": "Aesop; retold by Joseph Jacobs",
+    "originalPublication": 1894,
+    "rights": "Original Jacobs 1894 retelling (Jacobs died 1916) and original Richard Heighway artwork (death after 1900 but before 1920) PD UK/US; later apparatus excluded."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "the-lonely-shepherd",
+        "title": "The Lonely Shepherd",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "the-lonely-shepherd-p1",
+          "the-lonely-shepherd-p2"
+        ],
+        "markdown": "<!-- block:the-lonely-shepherd-p1 -->\nA young shepherd looked after sheep on a sunny hillside. He liked the sheep, but sometimes he felt lonely while everyone else was in the village.\n\n<!-- block:the-lonely-shepherd-p2 -->\nInstead of asking for company, he thought of a prank.\n"
+      },
+      {
+        "id": "a-false-alarm",
+        "title": "A False Alarm",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "a-false-alarm-p1",
+          "a-false-alarm-p2"
+        ],
+        "markdown": "<!-- block:a-false-alarm-p1 -->\n‘Wolf! Wolf!’ he shouted. The villagers hurried up the hill to help. There was no wolf. The boy laughed, but the villagers were disappointed.\n\n<!-- block:a-false-alarm-p2 -->\nA few days later he did it again. Again, the villagers left their work to help, only to discover another false alarm.\n"
+      },
+      {
+        "id": "a-real-wolf",
+        "title": "A Real Wolf",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "a-real-wolf-p1",
+          "a-real-wolf-p2"
+        ],
+        "markdown": "<!-- block:a-real-wolf-p1 -->\nThen one afternoon a real wolf came out of the forest. The sheep huddled together behind the fence.\n\n<!-- block:a-real-wolf-p2 -->\n‘Wolf! Wolf!’ called the boy, but the villagers remembered the other times and did not believe him.\n"
+      },
+      {
+        "id": "trust-takes-time",
+        "title": "Trust Takes Time",
+        "path": "chapters/04.md",
+        "blockIds": [
+          "trust-takes-time-p1",
+          "trust-takes-time-p2"
+        ],
+        "markdown": "<!-- block:trust-takes-time-p1 -->\nThe boy hurried towards the village, and the frightened sheep scattered into the safe pasture. Later, with help from an adult, he found the flock again.\n\n<!-- block:trust-takes-time-p2 -->\nHe was sorry he had tricked everyone. He promised to tell the truth. Trust is precious, and when it is lost, it takes time to earn it back.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "genuineSourceTitle": "The Shepherd’s Boy",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Shepherd’s Boy",
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004",
+          "b005"
+        ],
+        "markdown": "<!-- block:b001 -->\nThere was once a young Shepherd Boy who tended his sheep at the foot of a mountain near a dark forest. It was rather lonely for him all day, so he thought upon a plan by which he could get a little company and some excitement.\n\n<!-- block:b002 -->\nHe rushed down towards the village calling out “Wolf, Wolf,” and the villagers came out to meet him, and some of them stopped with him for a considerable time. This pleased the boy so much that a few days afterwards he tried the same trick, and again the villagers came to his help.\n\n<!-- block:b003 -->\nBut shortly after this a Wolf actually did come out from the forest, and began to worry the sheep, and the boy of course cried out “Wolf, Wolf,” still louder than before.\n\n<!-- block:b004 -->\nBut this time the villagers, who had been fooled twice before, thought the boy was again deceiving them, and nobody stirred to come to his help. So the Wolf made a good meal off the boy’s flock, and when the boy complained, the wise man of the village said:\n\n<!-- block:b005 -->\n“A liar will not be believed, even when he speaks the truth.”\n"
+      }
+    ],
+    "contentNote": "The original fable, titled The Shepherd’s Boy, includes a wolf attacking the flock. The Modern story uses a gentler ending."
+  },
+  "visualBible": {
+    "style": "Original warm storybook watercolour with gentle light and coherent settings; no tracing or artist imitation",
+    "characters": "Child shepherd in indigo wool coat and ochre scarf, white sheep, grey distant wolf, same green hillside and village.",
+    "safety": "No animal attack, no chasing or injury, safe flock and adult support; trust lesson not humiliation."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-the-lonely-shepherd",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-boy-who-cried-wolf-01-the-lonely-shepherd.webp",
+      "scenePlan": "Shepherd child in indigo wool coat and ochre scarf, seven visible white sheep as representative flock, grassy hillside and village below, forest fringe.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "the-lonely-shepherd-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b001"
+      }
+    },
+    {
+      "id": "generated-02-a-false-alarm",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-boy-who-cried-wolf-02-a-false-alarm.webp",
+      "scenePlan": "Villagers approach shepherd and safe flock, mild disappointed expressions, no angry closeups. Same hillside, boy clothes and village.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "a-false-alarm-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b002"
+      }
+    },
+    {
+      "id": "generated-03-a-real-wolf",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-boy-who-cried-wolf-03-a-real-wolf.webp",
+      "scenePlan": "Distant grey wolf at forest edge, sheep behind closed fence, boy calling from safe position, no chase or snarling closeup.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "a-real-wolf-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b003"
+      }
+    },
+    {
+      "id": "generated-04-trust-takes-time",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-boy-who-cried-wolf-04-trust-takes-time.webp",
+      "scenePlan": "Same boy with adult shepherd and safe gathered flock, peaceful pasture, wolf absent, apologetic conversation.",
+      "modern": {
+        "chapter": "chapters/04.md",
+        "blockId": "trust-takes-time-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b004"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-the-lonely-shepherd",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "All historic imagery held.",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 0,
+    "classicOnly": true,
+    "receipt": "HISTORIC-CANDIDATE-REVIEW.json"
+  }
+}

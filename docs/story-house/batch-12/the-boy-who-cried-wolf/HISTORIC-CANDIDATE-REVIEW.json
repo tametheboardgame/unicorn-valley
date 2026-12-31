@@ -1,0 +1,38 @@
+{
+  "status": "hidden source-only review receipt, zero materialized assets",
+  "source": {
+    "edition": "The Fables of Aesop, Joseph Jacobs, Macmillan 1894, Boston Public Library Rare Book copy",
+    "url": "https://archive.org/download/fablesofsopsel00kely/fablesofsopsel00kely.pdf",
+    "catalogue": "https://archive.org/details/fablesofsopsel00kely",
+    "bytes": 15145304,
+    "sha256": "7bbd4e3d600077ebf341b2e0c3a0d61511ac6cbcf9b9be0a98f00c7b92977f7f",
+    "leaves": 268,
+    "artist": "Richard Heighway, illustrations credited in named 1894 edition; conflicting authority death 1901/1917 both PD UK/US; no later binder imagery."
+  },
+  "render": "PyMuPDF RGB alpha false Matrix(2,2), Pillow RGB crop; actual source/crop hashes.",
+  "candidates": [],
+  "holds": [
+    {
+      "leaf": 135,
+      "sourceRenderDimensions": [
+        754,
+        1208
+      ],
+      "sourcePixelSha256": "3f83652ff9ef291d2afdfdd1fcf9248262ee1e08350d50fa0d337ffc9adc7772",
+      "cropPx": [
+        120,
+        640,
+        690,
+        1160
+      ],
+      "cropDimensions": [
+        570,
+        520
+      ],
+      "cropPixelSha256": "2f8f41b1ff032d9d218470b7f39f518b7035a78d9580c05c69c8976d869ee611",
+      "cropPngSha256": "27d10e1d5fbbc777216ecb0b343fc6f6f7caf86eb6d5fb73564dae3b8d04aae6",
+      "reason": "Original multi-panel depicts distressed shepherd and wolf/fatal-flock context; partial crop clipped the first panel and lower frame is dark. Hold entire art rather than truncating or depicting distress/violence."
+    }
+  ],
+  "note": "The original upper title illustration includes heading text; not selected."
+}

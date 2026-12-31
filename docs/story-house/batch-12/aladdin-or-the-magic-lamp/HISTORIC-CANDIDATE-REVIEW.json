@@ -1,0 +1,29 @@
+{
+  "status": "hidden source-only review receipt, zero materialized assets",
+  "source": {
+    "edition": "Mother’s Nursery Tales, Katharine Pyle, author/illustrator, E.P. Dutton & Co 1918",
+    "url": "https://archive.org/download/mothersnurseryta00pyle_1/mothersnurseryta00pyle_1.pdf",
+    "catalogue": "https://archive.org/details/mothersnurseryta00pyle_1",
+    "bytes": 20174761,
+    "sha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+    "leaves": 402,
+    "artist": "Katharine Pyle (died 1938), original 1918 illustrations PD UK/US; actual named Library of Congress scan, no later adaptation."
+  },
+  "candidates": [],
+  "holds": [
+    {
+      "url": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_291.jpg",
+      "sha256": "aea2c367c228e0ca5fb09795dc1c60b53cc6507750cba94c6d49178b67735c54",
+      "bytes": 44962,
+      "dims": [
+        424,
+        600
+      ],
+      "pixelSha256": "b2bf0a29a3c151327da61d8dbf3af52ea93f3a40fdefc74fea67c4e3e9793c85",
+      "alt": "Aladdin or The Magic Lamp",
+      "physicalLeaf": 311,
+      "printedPage": 291,
+      "reason": "Original half-title full art visually matched to physical scan, depicts dated ethnically stylised figure and dark menacing spirit, includes title lettering. Rights original 1918 PD, but explicitly hold for cultural sensitivity and to avoid racialised genie design. No other original art identified for this tale."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "the-white-cat",
+  "title": "The White Cat",
+  "stage": "hidden-editorial-draft",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original warm storybook watercolour with gentle light and coherent settings; no tracing or artist imitation",
+    "characters": "Elderly king burgundy robes, adult princes youngest teal, older olive and coral; white cat lavender collar and gold charm, princess white/lavender gown same charm, toy wooden horse on wheels.",
+    "safety": "No hunting, weapon, beheading, animal harm, forced marriage or beauty contest framing; magical transformation and consensual relationship."
+  },
+  "scenes": [
+    {
+      "id": "three-princes",
+      "title": "Three Princes",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b007"
+      },
+      "classicArtAnchor": "b005",
+      "paragraphs": [
+        "A kindly king had three sons and could not decide who should inherit his kingdom. His councilor suggested three tasks, so the king asked each prince to find the smallest, loveliest little dog he could.",
+        "The older princes set off for busy towns. The youngest rode far through the countryside, determined to do his best."
+      ],
+      "artPlan": "A fairy-tale European court, elderly silver-haired king burgundy robes and three adult princes, youngest in teal travelling coat, two elder princes in olive and coral, distinct faces; small dog motif no pets yet."
+    },
+    {
+      "id": "the-palace-in-the-forest",
+      "title": "The Palace in the Forest",
+      "sourceBlocks": {
+        "first": "b008",
+        "last": "b013"
+      },
+      "classicArtAnchor": "b010",
+      "paragraphs": [
+        "A storm caught the youngest prince in the forest. Through the rain he saw a glowing palace and knocked at the door. Invisible helpers dried his clothes and offered him dinner.",
+        "Then a procession entered. At its head walked an elegant white cat who spoke kindly and invited him to sit beside her."
+      ],
+      "artPlan": "Twilight forest palace with warmly lit doors; inside elegant white cat in pale lavender collar with tiny gold bell, youngest teal coat now dry, magical floating tray, no disembodied body parts."
+    },
+    {
+      "id": "a-most-unusual-host",
+      "title": "A Most Unusual Host",
+      "sourceBlocks": {
+        "first": "b014",
+        "last": "b022"
+      },
+      "classicArtAnchor": "b020",
+      "paragraphs": [
+        "The White Cat was clever, friendly and delightful company. The next day she invited him on a woodland outing. Her court had a playful wooden horse on wheels, which carried the prince along as if by magic.",
+        "There was music, dancing and laughter at the palace. Nearly a year slipped by, until the prince remembered his father's task."
+      ],
+      "artPlan": "Forest path near palace, white cat and attendants travelling freely on decorated miniature carriage, youngest prince riding whimsical wooden toy horse on wheels; no hunting, weapons or animal exploitation."
+    },
+    {
+      "id": "a-dog-in-an-acorn",
+      "title": "A Dog in an Acorn",
+      "sourceBlocks": {
+        "first": "b023",
+        "last": "b032"
+      },
+      "classicArtAnchor": "b031",
+      "paragraphs": [
+        "The White Cat gave the prince an acorn. From inside came a tiny bark! She said that he should open it only when he reached his father's court.",
+        "The brothers laughed when he arrived with an ordinary dog beside him. But the acorn held a little cushion, and on it sat the tiniest puppy anyone had ever seen. The king was delighted."
+      ],
+      "artPlan": "Court interior as before, youngest opens oversized enchanted acorn over velvet cushion revealing tiny fluffy dog, king amazed, brothers surprised, ordinary friendly dog nearby, all animals safe."
+    },
+    {
+      "id": "the-finest-cloth",
+      "title": "The Finest Cloth",
+      "sourceBlocks": {
+        "first": "b033",
+        "last": "b040"
+      },
+      "classicArtAnchor": "b040",
+      "paragraphs": [
+        "For the second task the king asked for cloth fine enough to pass through a needle's eye. Again the prince visited his friend. After another happy year the White Cat gave him a walnut.",
+        "Inside the walnut was a hazelnut, then still smaller treasures, until he found a wonderfully delicate folded cloth. It slipped through a needle's eye as easily as a thread."
+      ],
+      "artPlan": "White cat beside prince at court-like table with walnut, smaller shells and airy silk cloth, decorative needle held by adult king only, focus fabric glow, no instructional action."
+    },
+    {
+      "id": "the-third-task",
+      "title": "The Third Task",
+      "sourceBlocks": {
+        "first": "b041",
+        "last": "b045"
+      },
+      "classicArtAnchor": "b043",
+      "paragraphs": [
+        "The king's final task was to bring home a beautiful bride. The prince returned to the White Cat's palace and asked her advice. She welcomed him, but looked sad as the year drew to its close.",
+        "‘There is one more thing I need your help with,’ she said. ‘Will you trust me?’"
+      ],
+      "artPlan": "White cat and prince sitting in palace garden, pale lavender collar, warm evening, thoughtful respectful expressions, no bride competition imagery."
+    },
+    {
+      "id": "a-spell-undone",
+      "title": "A Spell Undone",
+      "sourceBlocks": {
+        "first": "b046",
+        "last": "b050"
+      },
+      "classicArtAnchor": "b049",
+      "paragraphs": [
+        "The White Cat explained that she was under a fairy spell and asked him to help break it. He was afraid he might hurt his dear friend, but she reassured him.",
+        "Together they stood in a swirl of gentle golden light. When the light faded, a kind princess stood there. The spell was broken! She explained that she had been taken by fairies long ago, and now her own kingdoms were hers again."
+      ],
+      "artPlan": "Gentle transformation in soft golden light, cat silhouette changing to adult princess with white-lavender gown and same tiny gold charm, prince respectfully standing back; no sword, harm, or body-part imagery."
+    },
+    {
+      "id": "a-kindly-ending",
+      "title": "A Kindly Ending",
+      "sourceBlocks": {
+        "first": "b051",
+        "last": "b053"
+      },
+      "classicArtAnchor": "b053",
+      "paragraphs": [
+        "The prince and princess rode home on the enchanted wooden horse. They chose to marry because they cared for each other, not because of a competition.",
+        "The princess already had two kingdoms, and suggested that the king share his kingdom between the other two sons. Everyone agreed. Friendship and kindness had brought them more happiness than winning ever could."
+      ],
+      "artPlan": "Happy adult prince and princess at courtyard reunion, king and brothers, same wooden horse in background, warm flowers and celebratory feast, no crown comparison."
+    }
+  ]
+}

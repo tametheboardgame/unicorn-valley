@@ -1,0 +1,408 @@
+{
+  "notice": "Hidden source/editorial checkpoint, not runtime book.json. No generated or imported artwork and no publication.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "the-white-cat",
+  "title": "The White Cat",
+  "originalPublication": 1918,
+  "defaultEdition": "story-house",
+  "description": "A prince discovers a magical palace and the power of friendship and kindness.",
+  "tags": [
+    "classic",
+    "adventure",
+    "fairy-tale"
+  ],
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+    "sha256": "35503075612996d0879daa33067b402b66116c1c330ac2fd6b288aae1a11510a",
+    "byteCount": 428622,
+    "edition": "Katharine Pyle, Mother’s Nursery Tales, E.P. Dutton & Company, 1918, author and illustrator; actual named digital witness PG49001",
+    "extraction": "Direct narrative p children of chapter-beginning div with heading THE WHITE CAT; remove nested page-number spans preserving tail text and fold whitespace; omit page-only and image-only blocks, retain all narrative paragraphs. No other tale or collection apparatus.",
+    "title": "The White Cat",
+    "author": "Katharine Pyle",
+    "originalPublication": 1918,
+    "rights": "Katharine Pyle, author and illustrator, died 1938; original 1918 text and artwork public domain UK and US. Later apparatus excluded."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "three-princes",
+        "title": "Three Princes",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "three-princes-p1",
+          "three-princes-p2"
+        ],
+        "markdown": "<!-- block:three-princes-p1 -->\nA kindly king had three sons and could not decide who should inherit his kingdom. His councilor suggested three tasks, so the king asked each prince to find the smallest, loveliest little dog he could.\n\n<!-- block:three-princes-p2 -->\nThe older princes set off for busy towns. The youngest rode far through the countryside, determined to do his best.\n"
+      },
+      {
+        "id": "the-palace-in-the-forest",
+        "title": "The Palace in the Forest",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "the-palace-in-the-forest-p1",
+          "the-palace-in-the-forest-p2"
+        ],
+        "markdown": "<!-- block:the-palace-in-the-forest-p1 -->\nA storm caught the youngest prince in the forest. Through the rain he saw a glowing palace and knocked at the door. Invisible helpers dried his clothes and offered him dinner.\n\n<!-- block:the-palace-in-the-forest-p2 -->\nThen a procession entered. At its head walked an elegant white cat who spoke kindly and invited him to sit beside her.\n"
+      },
+      {
+        "id": "a-most-unusual-host",
+        "title": "A Most Unusual Host",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "a-most-unusual-host-p1",
+          "a-most-unusual-host-p2"
+        ],
+        "markdown": "<!-- block:a-most-unusual-host-p1 -->\nThe White Cat was clever, friendly and delightful company. The next day she invited him on a woodland outing. Her court had a playful wooden horse on wheels, which carried the prince along as if by magic.\n\n<!-- block:a-most-unusual-host-p2 -->\nThere was music, dancing and laughter at the palace. Nearly a year slipped by, until the prince remembered his father's task.\n"
+      },
+      {
+        "id": "a-dog-in-an-acorn",
+        "title": "A Dog in an Acorn",
+        "path": "chapters/04.md",
+        "blockIds": [
+          "a-dog-in-an-acorn-p1",
+          "a-dog-in-an-acorn-p2"
+        ],
+        "markdown": "<!-- block:a-dog-in-an-acorn-p1 -->\nThe White Cat gave the prince an acorn. From inside came a tiny bark! She said that he should open it only when he reached his father's court.\n\n<!-- block:a-dog-in-an-acorn-p2 -->\nThe brothers laughed when he arrived with an ordinary dog beside him. But the acorn held a little cushion, and on it sat the tiniest puppy anyone had ever seen. The king was delighted.\n"
+      },
+      {
+        "id": "the-finest-cloth",
+        "title": "The Finest Cloth",
+        "path": "chapters/05.md",
+        "blockIds": [
+          "the-finest-cloth-p1",
+          "the-finest-cloth-p2"
+        ],
+        "markdown": "<!-- block:the-finest-cloth-p1 -->\nFor the second task the king asked for cloth fine enough to pass through a needle's eye. Again the prince visited his friend. After another happy year the White Cat gave him a walnut.\n\n<!-- block:the-finest-cloth-p2 -->\nInside the walnut was a hazelnut, then still smaller treasures, until he found a wonderfully delicate folded cloth. It slipped through a needle's eye as easily as a thread.\n"
+      },
+      {
+        "id": "the-third-task",
+        "title": "The Third Task",
+        "path": "chapters/06.md",
+        "blockIds": [
+          "the-third-task-p1",
+          "the-third-task-p2"
+        ],
+        "markdown": "<!-- block:the-third-task-p1 -->\nThe king's final task was to bring home a beautiful bride. The prince returned to the White Cat's palace and asked her advice. She welcomed him, but looked sad as the year drew to its close.\n\n<!-- block:the-third-task-p2 -->\n‘There is one more thing I need your help with,’ she said. ‘Will you trust me?’\n"
+      },
+      {
+        "id": "a-spell-undone",
+        "title": "A Spell Undone",
+        "path": "chapters/07.md",
+        "blockIds": [
+          "a-spell-undone-p1",
+          "a-spell-undone-p2"
+        ],
+        "markdown": "<!-- block:a-spell-undone-p1 -->\nThe White Cat explained that she was under a fairy spell and asked him to help break it. He was afraid he might hurt his dear friend, but she reassured him.\n\n<!-- block:a-spell-undone-p2 -->\nTogether they stood in a swirl of gentle golden light. When the light faded, a kind princess stood there. The spell was broken! She explained that she had been taken by fairies long ago, and now her own kingdoms were hers again.\n"
+      },
+      {
+        "id": "a-kindly-ending",
+        "title": "A Kindly Ending",
+        "path": "chapters/08.md",
+        "blockIds": [
+          "a-kindly-ending-p1",
+          "a-kindly-ending-p2"
+        ],
+        "markdown": "<!-- block:a-kindly-ending-p1 -->\nThe prince and princess rode home on the enchanted wooden horse. They chose to marry because they cared for each other, not because of a competition.\n\n<!-- block:a-kindly-ending-p2 -->\nThe princess already had two kingdoms, and suggested that the king share his kingdom between the other two sons. Everyone agreed. Friendship and kindness had brought them more happiness than winning ever could.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "genuineSourceTitle": "The White Cat",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004",
+          "b005"
+        ],
+        "markdown": "<!-- block:b001 -->\nThere was once a king who had three sons, and he loved them all so tenderly that each one was dearer to him than the others. He loved them all so well that he could not make up his mind to which one to leave his kingdom. He thought and thought, and then he called his wise old councilor to him and asked his advice.\n\n<!-- block:b002 -->\n“Your Majesty,” said the Councilor, “you love all three of the princes equally, and so my advice is to leave the kingdom to the one who loves you best.”\n\n<!-- block:b003 -->\n“But I do not know which one loves me best,” said the King.\n\n<!-- block:b004 -->\n“Then set them three tasks. The one who performs the tasks the best, and who takes the most trouble to please you,—he must be the one who bears you the most love.”\n\n<!-- block:b005 -->\nThis advice pleased the King, and he sent for his three sons, and told them what he had decided to do. “I have,” said he, “a great wish for a little dog to amuse me. I will give you a year in which to find me the smallest and prettiest little dog in the world. Whichever of you will bring me such a dog shall receive a third of my kingdom.”\n"
+      },
+      {
+        "id": "page-02",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-02.md",
+        "blockIds": [
+          "b006",
+          "b007",
+          "b008"
+        ],
+        "markdown": "<!-- block:b006 -->\nAs soon as the princes heard this they were eager to set out in search of such a dog. The two older brothers were sure one of them would find it, for they did not think much of their younger brother. Each one rode away to a great city, and went to the best dog dealers there. The eldest son bought a little white dog no larger than a small kitten, and very pretty and playful. The second son bought a red dog so small it could curl up in the palm of his hand. Each was content with his choice, and rode home without searching further.\n\n<!-- block:b007 -->\nThe King was delighted with the dogs they brought, and his sons wished him to decide at once as to which of them deserved the kingdom, but this the King would not do. “No, no,” said he, “we must wait until your brother comes. He can hardly find another dog as pretty as these, but still it is only right to wait until he returns, or until the year is up.”\n\n<!-- block:b008 -->\nMeanwhile the youngest prince had ridden on and on, much farther than either of his other brothers. Everywhere he asked for dogs, and hundreds of them were brought to him, big and little, fat and thin, black and white, and gray and red and yellow. But not one of them was what the Prince wanted.\n"
+      },
+      {
+        "id": "page-03",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-03.md",
+        "blockIds": [
+          "b009",
+          "b010",
+          "b011"
+        ],
+        "markdown": "<!-- block:b009 -->\nAt last one day he came to a deep forest. A storm had risen; the Prince was wet to the skin with rain, and covered with mud. He saw a light before him shining through the trees, and he rode toward it. He hoped he might find there some shelter for the night.\n\n<!-- block:b010 -->\nWhat was his surprise, as he drew near the light, to see it came from a magnificent palace that had been built here in the deep forest far away from any city. The Prince knocked at the door and at once it opened before him. He went in and looked about him, but he saw no one, though invisible hands closed the door behind him. An unseen hand took his and he was led through several rooms to a handsome chamber that seemed to have been made ready for him. His wet and muddy clothes were removed and he was dressed in a suit of white and silver; but with all this he still saw no one.\n\n<!-- block:b011 -->\nHe was then led to a banquet hall where a fine feast was laid out.\n"
+      },
+      {
+        "id": "page-04",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-04.md",
+        "blockIds": [
+          "b012",
+          "b013",
+          "b014",
+          "b015",
+          "b016",
+          "b017"
+        ],
+        "markdown": "<!-- block:b012 -->\nSuddenly, while the Prince stood looking about him there was a sound of trumpets; the doors opposite to him swung open, and a strange procession marched into the room. First, walking upright came a small and very pretty white cat. She was dressed all in black, and wore a long black veil, and an ebony crown. She was followed by other cats. Some of these were dressed as ladies-in-waiting, some as courtiers, and some as trumpeters.\n\n<!-- block:b013 -->\nThe White Cat came up to the Prince and bade him welcome. “I saw you as you rode through the forest,” she said, “and this feast was made ready for you. Come, Prince, let us take our places at the table and eat.”\n\n<!-- block:b014 -->\nThe cat then seated herself at the head of the table and motioned the Prince to sit beside her.\n\n<!-- block:b015 -->\nUnseen hands at once served them with the most rare and delicious dishes. The cat ate daintily, and the Prince noticed that she touched nothing but some oddly cooked birds, and some cream.\n\n<!-- block:b016 -->\nHe himself was hungry and ate of everything, and while he ate the White Cat talked to him with so much sense and wit that he was delighted with her.\n\n<!-- block:b017 -->\nAfter supper the White Cat left him and he was led by invisible hands to a magnificent chamber, where he spent the night.\n"
+      },
+      {
+        "id": "page-05",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-05.md",
+        "blockIds": [
+          "b018",
+          "b019",
+          "b020"
+        ],
+        "markdown": "<!-- block:b018 -->\nThe next morning when he awoke he found a hunting-suit of green laid out for him, and high riding-boots and a plumed hat. Unseen hands dressed him, and food was served to him in a breakfast-room hung about with curtains of satin embroidered with gold.\n\n<!-- block:b019 -->\nAfter he had eaten, the Prince went in search of the White Cat. He found her in the courtyard. She and her attendants and several cats dressed as huntsmen were about to set out on a hunt. She invited the Prince to go with them, and he gladly accepted.\n\n<!-- block:b020 -->\nA troop of monkeys all saddled and bridled were led up to the palace steps. The Prince looked on in wonder while the White Cat sprang upon the back of the largest and finest monkey. The other cats also mounted, but as the Prince was too large to ride a monkey a large wooden horse on wheels was brought for him to ride. This seemed so absurd to the Prince that he was about to refuse, but the White Cat motioned him to it so politely that he was ashamed to say no. He sprang to the back of the wooden steed, and at once he felt it move and stir under him as though it were alive. The cat-huntsmen sounded their horns, and away the hunting-party went. The White Cat and the Prince rode first, and the Prince found the wooden horse rolled along so smoothly and swiftly that nothing could have been pleasanter.\n"
+      },
+      {
+        "id": "page-06",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-06.md",
+        "blockIds": [
+          "b021",
+          "b022",
+          "b023",
+          "b024"
+        ],
+        "markdown": "<!-- block:b021 -->\nThe day was spent in hunting through the forest, and in the evening there was another grand feast at the palace, this time with music and dancing. The dancers were six large black cats dressed in spangled clothes, and their leaps and bounds and twirlings were wonderful. The Prince had never been so well amused in his life before.\n\n<!-- block:b022 -->\nDay after day slipped by, and still the Prince stayed at the White Cat’s palace, and he was so happy there that he quite forgot his father and the kingdom he had hoped to win. The year had passed, all but three days, when suddenly the Prince remembered his errand. He was filled with dismay, for now it was too late for him to seek for a little dog, and he feared he had lost all chance of winning the kingdom.\n\n<!-- block:b023 -->\nBut the White Cat saw his trouble. “Do not be dismayed, Prince,” she said. “I know the errand that brought you here, and I am ready to help you.” She then handed him an acorn. “Here,” she said, “take this and you will find in it the thing you seek.”\n\n<!-- block:b024 -->\nThe Prince thought the cat was mocking him, but she bade him put the acorn to his ear and listen. When he did this he could hear from within the acorn a sound of barking as thin and small as the squeaking of a mouse.\n"
+      },
+      {
+        "id": "page-07",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-07.md",
+        "blockIds": [
+          "b025",
+          "b026",
+          "b027",
+          "b028",
+          "b029",
+          "b030",
+          "b031"
+        ],
+        "markdown": "<!-- block:b025 -->\n“Do not open it until you reach home,” said the White Cat. “Then, when your father sees what is inside of it he will know that you are the one who deserves the kingdom.”\n\n<!-- block:b026 -->\nThe Prince thanked the cat, and mounted his own horse, which had been brought from the stables, and rode on home. Just before he reached his father’s palace he bought an ugly dog from a beggar, and took it with him.\n\n<!-- block:b027 -->\nWhen he entered the palace he went at once to the room where his father sat upon his throne with his two elder sons by him.\n\n<!-- block:b028 -->\nWhen the two princes saw their younger brother enter the court with the ugly dog at his heels they laughed aloud with scorn. They felt very sure that now the kingdom would belong to them.\n\n<!-- block:b029 -->\nThe King was very much offended. He spoke to the young Prince harshly. “Why do you bring such an ugly cur to my court?” he asked. “Have you no more respect for my wishes than to present me with such a dog as that?”\n\n<!-- block:b030 -->\nThe Prince, however, answered gently, “Dear father, have patience for a moment and I may offer you something that will please you better.”\n\n<!-- block:b031 -->\nHe then drew out the acorn and opened it. Inside it was a tiny satin cushion, and upon this cushion lay a dog so small and so exquisite that the King was filled with wonder. He could scarcely believe his eyes.\n"
+      },
+      {
+        "id": "page-08",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-08.md",
+        "blockIds": [
+          "b032",
+          "b033",
+          "b034",
+          "b035",
+          "b036"
+        ],
+        "markdown": "<!-- block:b032 -->\n“Truly you deserve to have the kingdom at once,” cried he, “but I have promised that there shall be three trials before I give the kingdom to any one of you.”\n\n<!-- block:b033 -->\nThe King then told the princes that he wished them to bring him a piece of muslin so fine and delicate that it could be drawn through the eye of a needle. Whichever one succeeded best should receive at least a part of the kingdom.\n\n<!-- block:b034 -->\nThe three princes at once set out on this new errand. The elder brothers sought out the dealers in great cities as before, but the youngest Prince rode straight to the castle of the White Cat.\n\n<!-- block:b035 -->\nThe cat received him kindly. “I know what is required of you,” she said. “Do not trouble yourself in the matter. Stay here with me, and when the proper time arrives you shall have what is needed.”\n\n<!-- block:b036 -->\nSo the Prince stayed there in the White Cat’s palace for a year, all but three days, and the time passed even more pleasantly than before. At the end of that time the White Cat gave a walnut to the Prince. “Take this,” she said, “and do not open it until you are at home again. Within it you will find what you desire.”\n"
+      },
+      {
+        "id": "page-09",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-09.md",
+        "blockIds": [
+          "b037",
+          "b038",
+          "b039"
+        ],
+        "markdown": "<!-- block:b037 -->\nThe Prince took the walnut and rode away. When he reached the court his brothers were already there. Each had brought with him a piece of muslin so fine that it would pass through the eye of a darning-needle, but they could not draw it through the eye of a cambric needle.\n\n<!-- block:b038 -->\nThen the third Prince took out the walnut and cracked it. Within it he expected to see a piece of muslin, but instead he found only a hazel-nut. He cracked the hazel-nut and inside of it was a cherry-stone. He cracked the cherry-stone and inside of it was a grain of wheat. The Prince began to fear the White Cat had deceived him, and that he must lose the kingdom. As for his brothers, they laughed aloud and mocked at him.\n\n<!-- block:b039 -->\n“What trick is this that you are playing on us?” they asked. “If you have the muslin show it to us, and if not then confess to our father that you have failed.”\n"
+      },
+      {
+        "id": "page-10",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-10.md",
+        "blockIds": [
+          "b040",
+          "b041",
+          "b042"
+        ],
+        "markdown": "<!-- block:b040 -->\nWithout answering, the Prince cracked the grain of wheat, and inside it was a millet-seed. His heart sank. However, he cracked the millet seed, and there was the piece of muslin the cat had promised to him. He shook it out and there were ells and ells of it and all as fine as gossamer. Never had such a piece of cloth been seen before. The King looked and wondered and admired. The muslin was so fine it could be drawn not only through the eye of a darning-needle, but through the eye of a cambric needle as well.\n\n<!-- block:b041 -->\n“This is a wonderful piece of cloth,” said the King to the young Prince. “You have indeed again deserved the kingdom, but there is one more task to be performed before I can give it to anyone. I wish you to bring to me the most beautiful princess in the world. Whichever of you can do this shall receive at least a half of the kingdom.”\n\n<!-- block:b042 -->\nWhen the elder brothers heard this they were in haste to set out. The youngest brother had already brought to their father the smallest and prettiest dog in the world, and the finest piece of muslin, but with good luck one of them might still bring to him the most beautiful princess. They journeyed away to far kingdoms where there were princesses who were famed for their beauty; but the youngest prince rode no place at all but to the palace of the White Cat.\n"
+      },
+      {
+        "id": "page-11",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-11.md",
+        "blockIds": [
+          "b043",
+          "b044",
+          "b045",
+          "b046",
+          "b047"
+        ],
+        "markdown": "<!-- block:b043 -->\nThe cat welcomed him even more kindly than before. “I know what you have come to seek,” said she. “This matter is not so easy as the others were. But do not be downhearted. I will help you when the proper time comes.”\n\n<!-- block:b044 -->\nAgain the days passed pleasantly in the White Cat’s castle, and the Prince was well content to stay there. He was so happy that a whole year, all but a day, slipped by before he thought about it. Then one morning he awoke, and remembered that the next day he must be back at the King’s palace with the most beautiful princess in the world, if he were to win the kingdom. “Alas, alas!” he cried. “The kingdom is certainly lost to me. I have no time left to seek for a princess, and moreover it is a three days’ journey back to the palace. Before I reach there the kingdom will certainly have been divided between my brothers.”\n\n<!-- block:b045 -->\n“Have I not promised to help you?” asked the cat. “Why do you trouble yourself? If you do exactly as I tell you the kingdom will be yours; and not that kingdom only, but others beside.”\n\n<!-- block:b046 -->\nThe cat then told the Prince to draw his sword and cut off her head, but the Prince refused to do such an act. He was filled with horror at the bare thought of it.\n\n<!-- block:b047 -->\nThe White Cat began to weep bitterly. “What have I not done for you?” she cried; “and you will not do even this one thing for me.”\n"
+      },
+      {
+        "id": "page-12",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-12.md",
+        "blockIds": [
+          "b048",
+          "b049",
+          "b050"
+        ],
+        "markdown": "<!-- block:b048 -->\nShe wept and lamented so bitterly that at last the Prince could refuse no longer. He drew his sword to cut off the cat’s head, but at the same time he closed his eyes that he might not see the cruel deed.\n\n<!-- block:b049 -->\nWhen he opened his eyes again what was his wonder to see no cat, but a beautiful princess who stood before him smiling. Never had he seen such beauty before.\n\n<!-- block:b050 -->\n“Prince,” said the Princess, “you have saved me from a cruel fate. I was taken by the fairies when I was a baby and lived with them as a daughter until I grew up. Then I made them angry because I would not marry a very rich and ugly dwarf who was a friend of theirs. They then changed me and all my companions into cats, and we were obliged to live in these shapes until some young and kind-hearted prince would cut off my head. This you have done, and now we are all restored to our proper shapes again. This shows me that the fairies have forgiven me and will give me back the two kingdoms that were mine by rights.”\n"
+      },
+      {
+        "id": "page-13",
+        "title": "The White Cat",
+        "path": "editions/full-classic/pages/page-13.md",
+        "blockIds": [
+          "b051",
+          "b052",
+          "b053"
+        ],
+        "markdown": "<!-- block:b051 -->\nThe Princess, a cat no longer, then ordered the wooden horse to be brought to the door. She and the Prince mounted upon it, and away they went, so fast that the wind whistled past their ears. The three day’s journey was made in less than a day, and when the Prince led the Princess into court, everyone was obliged to own that now he had indeed fairly won the kingdom. His two brothers had also brought home with them beautiful princesses, but neither could compare in beauty with the bride of the youngest Prince; for his bride she had promised to be.\n\n<!-- block:b052 -->\nAs soon as a feast could be prepared, she and the young Prince were married.\n\n<!-- block:b053 -->\nAs the Princess had already two kingdoms of her own she begged the old King to divide his kingdom between his two elder sons. This was done, the older princes were married to the beauties they had brought home with them, and they all lived in love and happiness forever after.\n"
+      }
+    ],
+    "contentNote": "The original 1918 fairy tale includes a cat asking the prince to perform a violent action to break a spell, and older ideas about marriage and kingship. The Modern edition uses a gentle magical transformation and mutual choice."
+  },
+  "visualBible": {
+    "style": "Original warm storybook watercolour with gentle light and coherent settings; no tracing or artist imitation",
+    "characters": "Elderly king burgundy robes, adult princes youngest teal, older olive and coral; white cat lavender collar and gold charm, princess white/lavender gown same charm, toy wooden horse on wheels.",
+    "safety": "No hunting, weapon, beheading, animal harm, forced marriage or beauty contest framing; magical transformation and consensual relationship."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-three-princes",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-white-cat-01-three-princes.webp",
+      "scenePlan": "A fairy-tale European court, elderly silver-haired king burgundy robes and three adult princes, youngest in teal travelling coat, two elder princes in olive and coral, distinct faces; small dog motif no pets yet.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "three-princes-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b005"
+      }
+    },
+    {
+      "id": "generated-02-the-palace-in-the-forest",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-white-cat-02-the-palace-in-the-forest.webp",
+      "scenePlan": "Twilight forest palace with warmly lit doors; inside elegant white cat in pale lavender collar with tiny gold bell, youngest teal coat now dry, magical floating tray, no disembodied body parts.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "the-palace-in-the-forest-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-03.md",
+        "blockId": "b010"
+      }
+    },
+    {
+      "id": "generated-03-a-most-unusual-host",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-white-cat-03-a-most-unusual-host.webp",
+      "scenePlan": "Forest path near palace, white cat and attendants travelling freely on decorated miniature carriage, youngest prince riding whimsical wooden toy horse on wheels; no hunting, weapons or animal exploitation.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "a-most-unusual-host-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-05.md",
+        "blockId": "b020"
+      }
+    },
+    {
+      "id": "generated-04-a-dog-in-an-acorn",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-white-cat-04-a-dog-in-an-acorn.webp",
+      "scenePlan": "Court interior as before, youngest opens oversized enchanted acorn over velvet cushion revealing tiny fluffy dog, king amazed, brothers surprised, ordinary friendly dog nearby, all animals safe.",
+      "modern": {
+        "chapter": "chapters/04.md",
+        "blockId": "a-dog-in-an-acorn-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-07.md",
+        "blockId": "b031"
+      }
+    },
+    {
+      "id": "generated-05-the-finest-cloth",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-white-cat-05-the-finest-cloth.webp",
+      "scenePlan": "White cat beside prince at court-like table with walnut, smaller shells and airy silk cloth, decorative needle held by adult king only, focus fabric glow, no instructional action.",
+      "modern": {
+        "chapter": "chapters/05.md",
+        "blockId": "the-finest-cloth-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-10.md",
+        "blockId": "b040"
+      }
+    },
+    {
+      "id": "generated-06-the-third-task",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-white-cat-06-the-third-task.webp",
+      "scenePlan": "White cat and prince sitting in palace garden, pale lavender collar, warm evening, thoughtful respectful expressions, no bride competition imagery.",
+      "modern": {
+        "chapter": "chapters/06.md",
+        "blockId": "the-third-task-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-11.md",
+        "blockId": "b043"
+      }
+    },
+    {
+      "id": "generated-07-a-spell-undone",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-white-cat-07-a-spell-undone.webp",
+      "scenePlan": "Gentle transformation in soft golden light, cat silhouette changing to adult princess with white-lavender gown and same tiny gold charm, prince respectfully standing back; no sword, harm, or body-part imagery.",
+      "modern": {
+        "chapter": "chapters/07.md",
+        "blockId": "a-spell-undone-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-12.md",
+        "blockId": "b049"
+      }
+    },
+    {
+      "id": "generated-08-a-kindly-ending",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-white-cat-08-a-kindly-ending.webp",
+      "scenePlan": "Happy adult prince and princess at courtyard reunion, king and brothers, same wooden horse in background, warm flowers and celebratory feast, no crown comparison.",
+      "modern": {
+        "chapter": "chapters/08.md",
+        "blockId": "a-kindly-ending-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-13.md",
+        "blockId": "b053"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-three-princes",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "One actual source-qualified historic image candidate, zero files materialized.",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 1,
+    "classicOnly": true,
+    "receipt": "HISTORIC-CANDIDATE-REVIEW.json"
+  }
+}

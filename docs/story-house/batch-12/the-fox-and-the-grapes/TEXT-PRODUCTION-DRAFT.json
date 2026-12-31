@@ -1,0 +1,143 @@
+{
+  "notice": "Hidden source/editorial checkpoint, not runtime book.json. No generated or imported artwork and no publication.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "the-fox-and-the-grapes",
+  "title": "The Fox and the Grapes",
+  "originalPublication": 1894,
+  "defaultEdition": "story-house",
+  "description": "A thirsty fox learns to be honest about disappointment.",
+  "tags": [
+    "classic",
+    "adventure",
+    "fable"
+  ],
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/28/28-h/28-h.htm",
+    "sha256": "f89603530843d0fdaa66af495ce67a1b2a64a8e94eab2e74bd5180787ca89e0e",
+    "byteCount": 126859,
+    "edition": "Named PG28 Jacobs 1894 Macmillan digital witness",
+    "extraction": "Exact chapter chap31 two source paragraphs, split first at exact sentence boundaries for reader anchor handling. Original paragraph rejoin equals named source. Preserve concluding moral.",
+    "title": "The Fox and the Grapes",
+    "author": "Aesop; retold by Joseph Jacobs",
+    "originalPublication": 1894,
+    "rights": "Original Jacobs 1894 retelling (Jacobs died 1916) and original Richard Heighway artwork (death after 1900 but before 1920) PD UK/US; later apparatus excluded."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "a-bunch-of-grapes",
+        "title": "A Bunch of Grapes",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "a-bunch-of-grapes-p1",
+          "a-bunch-of-grapes-p2"
+        ],
+        "markdown": "<!-- block:a-bunch-of-grapes-p1 -->\nOn a warm day a thirsty fox wandered into an orchard. Above him hung a lovely bunch of purple grapes, shining in the sun.\n\n<!-- block:a-bunch-of-grapes-p2 -->\n‘Those look delicious!’ he thought.\n"
+      },
+      {
+        "id": "too-high",
+        "title": "Too High",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "too-high-p1",
+          "too-high-p2"
+        ],
+        "markdown": "<!-- block:too-high-p1 -->\nThe fox jumped and jumped, but the grapes were too high. He tried again, and again, until his paws were tired.\n\n<!-- block:too-high-p2 -->\nSometimes a thing is simply out of reach, no matter how much we want it.\n"
+      },
+      {
+        "id": "sour-grapes",
+        "title": "Sour Grapes",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "sour-grapes-p1",
+          "sour-grapes-p2"
+        ],
+        "markdown": "<!-- block:sour-grapes-p1 -->\nAt last he walked away. ‘I didn't want them anyway,’ he said. ‘They were probably sour!’\n\n<!-- block:sour-grapes-p2 -->\nBut he had never tasted them. It is better to admit we are disappointed than pretend something is bad just because we cannot have it.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "genuineSourceTitle": "The Fox and the Grapes",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Fox and the Grapes",
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004"
+        ],
+        "markdown": "<!-- block:b001 -->\nOne hot summer’s day a Fox was strolling through an orchard till he came to a bunch of Grapes just ripening on a vine which had been trained over a lofty branch. “Just the thing to quench my thirst,” quoth he.\n\n<!-- block:b002 -->\nDrawing back a few paces, he took a run and a jump, and just missed the bunch. Turning round again with a One, Two, Three, he jumped up, but with no greater success.\n\n<!-- block:b003 -->\nAgain and again he tried after the tempting morsel, but at last had to give it up, and walked away with his nose in the air, saying: “I am sure they are sour.”\n\n<!-- block:b004 -->\nIt is easy to despise what you cannot get.\n"
+      }
+    ],
+    "contentNote": null
+  },
+  "visualBible": {
+    "style": "Original warm storybook watercolour with gentle light and coherent settings; no tracing or artist imitation",
+    "characters": "Rust-red fox with cream chest and tail tip, moss-green waistcoat; purple grapes, same orchard vine.",
+    "safety": "No dangerous jumps or falls; gentle humour."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-a-bunch-of-grapes",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-fox-and-the-grapes-01-a-bunch-of-grapes.webp",
+      "scenePlan": "Rust-red fox with cream chest and tail tip, moss-green waistcoat matching earlier Fox/Crow, purple grapes overhead on vine along old orchard branch, warm sunlight.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "a-bunch-of-grapes-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b001"
+      }
+    },
+    {
+      "id": "generated-02-too-high",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-fox-and-the-grapes-02-too-high.webp",
+      "scenePlan": "Same fox beneath same vine, safe low jump over grass, grapes clearly out of reach; comic expression, no fall or injury.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "too-high-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b002"
+      }
+    },
+    {
+      "id": "generated-03-sour-grapes",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-fox-and-the-grapes-03-sour-grapes.webp",
+      "scenePlan": "Fox walking down orchard path with sheepish upward nose, grapes still on same vine in background, no contemptuous expression.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "sour-grapes-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b003"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-a-bunch-of-grapes",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "One actual source-qualified historic image candidate, zero files materialized.",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 1,
+    "classicOnly": true,
+    "receipt": "HISTORIC-CANDIDATE-REVIEW.json"
+  }
+}

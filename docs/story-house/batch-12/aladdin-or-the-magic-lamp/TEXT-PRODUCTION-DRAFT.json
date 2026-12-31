@@ -1,0 +1,724 @@
+{
+  "notice": "Hidden source/editorial checkpoint, not runtime book.json. No generated or imported artwork and no publication.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "aladdin-or-the-magic-lamp",
+  "title": "Aladdin, or the Magic Lamp",
+  "originalPublication": 1918,
+  "defaultEdition": "story-house",
+  "description": "Aladdin and Princess Buddir use courage and kindness to put right a magician’s trick.",
+  "tags": [
+    "classic",
+    "adventure",
+    "fairy-tale"
+  ],
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+    "sha256": "35503075612996d0879daa33067b402b66116c1c330ac2fd6b288aae1a11510a",
+    "byteCount": 428622,
+    "edition": "Katharine Pyle, Mother’s Nursery Tales, E.P. Dutton & Company, 1918, author and illustrator; actual named digital witness PG49001",
+    "extraction": "Direct narrative p children of chapter-beginning div with heading ALADDIN, OR THE MAGIC LAMP; remove nested page-number spans preserving tail text and fold whitespace; omit page-only and image-only blocks, retain all narrative paragraphs. No other tale or collection apparatus.",
+    "title": "Aladdin, or the Magic Lamp",
+    "author": "Katharine Pyle",
+    "originalPublication": 1918,
+    "rights": "Katharine Pyle, author and illustrator, died 1938; original 1918 text and artwork public domain UK and US. Later apparatus excluded."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "a-stranger-in-the-city",
+        "title": "A Stranger in the City",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "a-stranger-in-the-city-p1",
+          "a-stranger-in-the-city-p2"
+        ],
+        "markdown": "<!-- block:a-stranger-in-the-city-p1 -->\nIn a faraway city in the story's imagined China, a young man named Aladdin lived with his widowed mother. They had very little money, but she worked hard to care for him.\n\n<!-- block:a-stranger-in-the-city-p2 -->\nOne day a richly dressed stranger claimed to be his uncle. He promised gifts and a better home. Aladdin and his mother hoped the story was true, though they did not know that he was a magician with a secret plan.\n"
+      },
+      {
+        "id": "the-secret-cave",
+        "title": "The Secret Cave",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "the-secret-cave-p1",
+          "the-secret-cave-p2"
+        ],
+        "markdown": "<!-- block:the-secret-cave-p1 -->\nThe magician led Aladdin into a lonely valley, where an enchanted doorway opened in the earth. He told Aladdin that a very old lamp was hidden below, and gave him a magic ring.\n\n<!-- block:the-secret-cave-p2 -->\nAladdin felt uneasy. He soon realised that the stranger cared more about finding the lamp than about him.\n"
+      },
+      {
+        "id": "the-lamp-and-the-garden",
+        "title": "The Lamp and the Garden",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "the-lamp-and-the-garden-p1",
+          "the-lamp-and-the-garden-p2"
+        ],
+        "markdown": "<!-- block:the-lamp-and-the-garden-p1 -->\nBeneath the ground, Aladdin found rooms filled with strange treasures and trees whose fruit glittered like jewels. At last he discovered the little bronze lamp.\n\n<!-- block:the-lamp-and-the-garden-p2 -->\nThe magician demanded the lamp before helping him out. When Aladdin asked to leave first, the magician angrily sealed the entrance and went away.\n"
+      },
+      {
+        "id": "the-ring-spirit",
+        "title": "The Ring Spirit",
+        "path": "chapters/04.md",
+        "blockIds": [
+          "the-ring-spirit-p1",
+          "the-ring-spirit-p2"
+        ],
+        "markdown": "<!-- block:the-ring-spirit-p1 -->\nAladdin was frightened, but found that the ring contained a friendly magical spirit. He asked it to take him home to his mother.\n\n<!-- block:the-ring-spirit-p2 -->\nIn an instant he was safe beside her. He explained everything that had happened, and they understood that the stranger had deceived them.\n"
+      },
+      {
+        "id": "the-spirit-of-the-lamp",
+        "title": "The Spirit of the Lamp",
+        "path": "chapters/05.md",
+        "blockIds": [
+          "the-spirit-of-the-lamp-p1",
+          "the-spirit-of-the-lamp-p2"
+        ],
+        "markdown": "<!-- block:the-spirit-of-the-lamp-p1 -->\nAladdin and his mother had no food left, so she gently polished the lamp, hoping to sell it. A different magical spirit appeared. It brought them a delicious meal and offered to help when needed.\n\n<!-- block:the-spirit-of-the-lamp-p2 -->\nFrom then on they had enough. Aladdin also discovered that the sparkling fruit from the cave was really precious gems.\n"
+      },
+      {
+        "id": "princess-buddir",
+        "title": "Princess Buddir al Baddoor",
+        "path": "chapters/06.md",
+        "blockIds": [
+          "princess-buddir-p1",
+          "princess-buddir-p2"
+        ],
+        "markdown": "<!-- block:princess-buddir-p1 -->\nAs Aladdin grew into a thoughtful and capable young adult, he saw Princess Buddir al Baddoor at a public celebration. He hoped to meet her properly and asked his mother to visit the palace.\n\n<!-- block:princess-buddir-p2 -->\nHe offered a beautiful dish filled with the jewels from the enchanted garden as a greeting, rather than expecting that a gift could buy someone's affection.\n"
+      },
+      {
+        "id": "a-royal-visit",
+        "title": "A Royal Visit",
+        "path": "chapters/07.md",
+        "blockIds": [
+          "a-royal-visit-p1",
+          "a-royal-visit-p2"
+        ],
+        "markdown": "<!-- block:a-royal-visit-p1 -->\nHis mother patiently waited for a chance to speak with the Sultan. When he saw the sparkling gems, he agreed to consider Aladdin's request, though his advisor had other plans.\n\n<!-- block:a-royal-visit-p2 -->\nThe lamp spirit helped Aladdin prepare gifts of gold and jewels, and a group of willing helpers carried them to the court. Aladdin was welcomed as a guest.\n"
+      },
+      {
+        "id": "the-magic-palace",
+        "title": "The Magic Palace",
+        "path": "chapters/08.md",
+        "blockIds": [
+          "the-magic-palace-p1",
+          "the-magic-palace-p2"
+        ],
+        "markdown": "<!-- block:the-magic-palace-p1 -->\nAladdin wished for a beautiful home, and the lamp spirit created a palace by morning. It stood opposite the Sultan's palace with bright windows, gardens and a great shining courtyard.\n\n<!-- block:the-magic-palace-p2 -->\nAladdin and Princess Buddir met, liked each other and chose to marry. They were happy, and Aladdin welcomed his mother to share in their good fortune.\n"
+      },
+      {
+        "id": "new-lamps-for-old",
+        "title": "New Lamps for Old",
+        "path": "chapters/09.md",
+        "blockIds": [
+          "new-lamps-for-old-p1",
+          "new-lamps-for-old-p2"
+        ],
+        "markdown": "<!-- block:new-lamps-for-old-p1 -->\nFar away, the magician heard about Aladdin's palace and guessed that he had the missing lamp. He returned disguised as a travelling lamp seller, calling, ‘New lamps for old!’\n\n<!-- block:new-lamps-for-old-p2 -->\nPrincess Buddir did not know the old lamp's secret. She exchanged it for a shiny new one, and the magician hurried away with the lamp.\n"
+      },
+      {
+        "id": "the-vanishing-palace",
+        "title": "The Vanishing Palace",
+        "path": "chapters/10.md",
+        "blockIds": [
+          "the-vanishing-palace-p1",
+          "the-vanishing-palace-p2"
+        ],
+        "markdown": "<!-- block:the-vanishing-palace-p1 -->\nWith the lamp in his possession, the magician asked its spirit to carry the palace and everyone in it far away. When Aladdin and the Sultan returned, there was only an empty courtyard.\n\n<!-- block:the-vanishing-palace-p2 -->\nBoth were terribly worried for Princess Buddir. Aladdin promised that he would search for her, and the Sultan gave him time to do so.\n"
+      },
+      {
+        "id": "the-ring-returns",
+        "title": "The Ring Returns",
+        "path": "chapters/11.md",
+        "blockIds": [
+          "the-ring-returns-p1",
+          "the-ring-returns-p2"
+        ],
+        "markdown": "<!-- block:the-ring-returns-p1 -->\nAladdin searched high and low until he reached the sea. Then he remembered his magic ring. The ring spirit could not undo the greater spell, but it could carry him to the missing palace.\n\n<!-- block:the-ring-returns-p2 -->\nIt took him across the sea to a faraway place, where Princess Buddir was delighted to see him. They were reunited and began to plan together.\n"
+      },
+      {
+        "id": "a-clever-plan",
+        "title": "A Clever Plan",
+        "path": "chapters/12.md",
+        "blockIds": [
+          "a-clever-plan-p1",
+          "a-clever-plan-p2"
+        ],
+        "markdown": "<!-- block:a-clever-plan-p1 -->\nPrincess Buddir explained how the magician had tricked her. Together she and Aladdin made a clever plan. While she kept the magician talking in the sitting room, Aladdin quietly recovered the hidden lamp.\n\n<!-- block:a-clever-plan-p2 -->\nNo one needed to be hurt. As soon as the lamp was safely back in their hands, they were able to ask for help.\n"
+      },
+      {
+        "id": "home-again",
+        "title": "Home Again",
+        "path": "chapters/13.md",
+        "blockIds": [
+          "home-again-p1",
+          "home-again-p2"
+        ],
+        "markdown": "<!-- block:home-again-p1 -->\nThe lamp spirit carried the magician far away, where he could not trouble them again. At last it returned the palace to its familiar garden opposite the Sultan's home.\n\n<!-- block:home-again-p2 -->\nThe Sultan embraced his daughter, and everyone was glad they were safe. Aladdin and Princess Buddir remembered that cleverness, courage and kindness mattered more than jewels or palaces.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "genuineSourceTitle": "Aladdin, or the Magic Lamp",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004",
+          "b005",
+          "b006",
+          "b007"
+        ],
+        "markdown": "<!-- block:b001 -->\nIn a far city in China there once lived a lad named Aladdin. Aladdin’s mother was a widow, and the boy had never had a father’s care. He did as he pleased, and played in the streets all day, and was so idle that he was of no use to anyone.\n\n<!-- block:b002 -->\nOne day, as Aladdin was playing with a band of companions, a tall man, richly dressed, stopped to watch them. Suddenly he called to Aladdin, “Come here, boy; I wish to speak to you.”\n\n<!-- block:b003 -->\nThe lad came, wondering.\n\n<!-- block:b004 -->\n“Are you not the son of Mustapha the tailor?” asked the stranger.\n\n<!-- block:b005 -->\nAladdin said that he was.\n\n<!-- block:b006 -->\n“I knew it,” cried the stranger. “I knew it from your likeness to your dear father.” He then embraced the boy tenderly. “I, dear lad, am your uncle,” said he. “I have spent many years in strange countries, and have made a fortune. I came back here in search of you, for I heard your father was dead, and I wish to take his place and be a father to you.”\n\n<!-- block:b007 -->\nAladdin was very much surprised. He had never known he had an uncle. And indeed he had not. The stranger was a magician who had need of a stout and active lad to help in a certain adventure. He had noticed Aladdin playing in the streets and had found out the lad’s name and the name of his father, so as to pass himself off as Aladdin’s uncle.\n"
+      },
+      {
+        "id": "page-02",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-02.md",
+        "blockIds": [
+          "b008",
+          "b009",
+          "b010",
+          "b011",
+          "b012",
+          "b013",
+          "b014"
+        ],
+        "markdown": "<!-- block:b008 -->\nAladdin was eager to believe the story the stranger told, for he thought it would be a fine thing to have a rich uncle to help him along in the world.\n\n<!-- block:b009 -->\n“Lead me to your mother’s house, Aladdin,” said the magician. “I wish to talk with her, and to weep with her over the memory of my dear brother.”\n\n<!-- block:b010 -->\nAladdin took the stranger’s hand and led him away through one street after another, each meaner and dirtier than the other. At last he stopped before a miserable looking hovel.\n\n<!-- block:b011 -->\n“This is where I live,” said the boy.\n\n<!-- block:b012 -->\n“Here!” cried the magician. “Oh, what a miserable place for my brother’s child to live. But I will soon change all this. You must move into a handsome house, and you must have some better clothes than those you have on. I will make your fortune for you.”\n\n<!-- block:b013 -->\nAladdin was more delighted than ever when he heard this. He made haste to open the door and lead the magician to his mother, and to repeat to her the story he had been told.\n\n<!-- block:b014 -->\nThe widow was even more surprised than her son over the magician’s story, but she was quite as eager to believe it as he. It would indeed be a fine thing if the stranger would lift them out of their poverty. She begged him to sit down and share their evening meal, but this he would not do. He said he had business with some merchants, and went away, after promising to come back the next day.\n"
+      },
+      {
+        "id": "page-03",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-03.md",
+        "blockIds": [
+          "b015",
+          "b016",
+          "b017",
+          "b018",
+          "b019",
+          "b020",
+          "b021"
+        ],
+        "markdown": "<!-- block:b015 -->\nOn the morrow, as he had promised, the magician returned, and he took Aladdin out with him, and bought him fine clothes, and sweetmeats to eat, and he talked so much of all he meant to do for his dear nephew that the boy’s head was quite turned.\n\n<!-- block:b016 -->\nThe following morning he came again, and asked Aladdin whether he would not like to take a walk in the country, as it was such a fine day.\n\n<!-- block:b017 -->\nAladdin gladly agreed to this plan. It was pleasant to be with his new uncle, and to hear him talk of all the grand things he intended to do.\n\n<!-- block:b018 -->\nThe magician led the boy out of the city, talking pleasantly all the while, and on and on into the country, so far that at last the lad began to grow weary and to wonder when they would turn back.\n\n<!-- block:b019 -->\nIn time they came to a lonely valley shut in by high hills, and here the stranger stopped. “My dear nephew, I wish to show you something here that is very curious,” said the false uncle. “But first gather together a few dry sticks and build a little fire.”\n\n<!-- block:b020 -->\nThis Aladdin did.\n\n<!-- block:b021 -->\nWhen the fire was burning brightly the magician drew from under his robe a small box. He opened it, and taking from it a pinch of powder he threw it into the fire, at the same time saying some magic words.\n"
+      },
+      {
+        "id": "page-04",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-04.md",
+        "blockIds": [
+          "b022",
+          "b023",
+          "b024",
+          "b025",
+          "b026",
+          "b027"
+        ],
+        "markdown": "<!-- block:b022 -->\nImmediately there was a loud noise like a clap of thunder, and the ground opened before them, showing a great stone in which was a brass ring.\n\n<!-- block:b023 -->\nAladdin was so frightened by these happenings that he would have run away, but the stranger caught him roughly by the arm.\n\n<!-- block:b024 -->\n“Stay where you are,” he cried. “I have brought you here to do a special thing for me, and if you refuse you shall not escape alive. If, however, you are obedient I will make you rich for life.”\n\n<!-- block:b025 -->\n“What do you wish of me?” asked Aladdin in a trembling voice.\n\n<!-- block:b026 -->\n“First lift this stone for me.”\n\n<!-- block:b027 -->\nAladdin caught hold of the brass ring and tried to lift the stone, but it was too heavy for him, and the magician was obliged to help him. Together they dragged away the stone and showed an opening and a flight of stairs leading down into the earth.\n"
+      },
+      {
+        "id": "page-05",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-05.md",
+        "blockIds": [
+          "b028",
+          "b029"
+        ],
+        "markdown": "<!-- block:b028 -->\n“Now,” said the pretended uncle, “you must go down these steps and they will bring you into a palace divided into three halls. You will see in these halls great chests filled with gold and silver, but for your life do not touch them; do not even brush against the walls or touch them either, for if you do you will surely perish. Go straight through the halls and you will come to a garden; it is full of fruit-trees, and if you should wish to gather some of the fruit you may safely do so; no harm will come to you from so doing. At the farthest side of the garden is a wall; in this wall is a niche; in this niche is a small bronze lamp. Take it and empty out the oil and bring it to me.”\n\n<!-- block:b029 -->\nAladdin had no wish to descend the stairs into the earth, but the stranger frightened him, and he dared not refuse. He started down, but the magician called him back. “Here! take this,” he said, and slipping a ring from his finger he placed it on Aladdin’s hand. “It will protect you from any dangers you may meet with.”\n"
+      },
+      {
+        "id": "page-06",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-06.md",
+        "blockIds": [
+          "b030",
+          "b031",
+          "b032",
+          "b033",
+          "b034",
+          "b035"
+        ],
+        "markdown": "<!-- block:b030 -->\nAladdin now went on down the stairs, and at the foot of them he found the palace halls the stranger had told him of. Everywhere he saw chests of silver and gold, but he was careful to touch none of them. He walked on very warily and out into the garden. He found the lamp without any trouble, emptied out the oil, and thrust it into the sash that was twisted about his waist.\n\n<!-- block:b031 -->\nAll about him were fruit-trees loaded with the most beautiful fruits he had ever seen. They were of all colors, and shone as though polished. Aladdin picked some of them, but instead of being juicy and delicious as he had expected, they were so hard he could neither bite nor break them. They seemed indeed to be made of glass, only much harder and brighter; they were so pretty the boy gathered a great quantity of them; he filled his pockets and sleeves and shirt with the fruit and then hurried back through the hall and up the steps. He saw his pretended uncle stooping over and watching for him impatiently.\n\n<!-- block:b032 -->\n“Did you get the lamp?” cried the magician eagerly.\n\n<!-- block:b033 -->\n“Yes, I have it here.”\n\n<!-- block:b034 -->\nThe magician’s eyes sparkled with triumph. He reached down his hand. “Give it to me, quick, quick!” he cried.\n\n<!-- block:b035 -->\n“In a moment,” said Aladdin; “but my hands are full of fruit and it is in my waistband. First help me out, and then I will give it to you.”\n"
+      },
+      {
+        "id": "page-07",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-07.md",
+        "blockIds": [
+          "b036",
+          "b037",
+          "b038",
+          "b039",
+          "b040",
+          "b041",
+          "b042",
+          "b043",
+          "b044",
+          "b045"
+        ],
+        "markdown": "<!-- block:b036 -->\n“No, no! Give it to me now,” cried the magician sharply. He did not, indeed, intend to let Aladdin ever come out alive. He meant as soon as he had the lamp to push the stone back into place and fasten the lad in.\n\n<!-- block:b037 -->\nAladdin did not guess this, but for some reason he felt suddenly afraid.\n\n<!-- block:b038 -->\n“I cannot give you the lamp,” he cried, “until you let me out.”\n\n<!-- block:b039 -->\n“Give it to me I tell you.”\n\n<!-- block:b040 -->\n“Not until you let me out.”\n\n<!-- block:b041 -->\nSuddenly the magician flew into a black rage. “Then stay where you are,” he cried fiercely.\n\n<!-- block:b042 -->\nHe threw another pinch of powder into the fire which was still burning, and muttered a magic charm. At once the stone rose and dropped back into its place, and Aladdin found himself shut in, in darkness.\n\n<!-- block:b043 -->\nFilled with terror, he beat upon the stone, and called to the magician to let him out. But there was no answer. He put his shoulders under the stone and tried to lift it, but it would not stir. Aladdin sat down and wept bitter tears. He felt he was a prisoner forever. Suddenly he remembered the garden. Perhaps he could find some way out through it.\n\n<!-- block:b044 -->\nHe made his way slowly down the steps, feeling his way through the darkness. As he did this he happened to rub the magician’s ring against the wall.\n\n<!-- block:b045 -->\nAt once a horrible genie appeared before him, as black as pitch, but with eyes that shone like a red fire, and lightened up the darkness.\n"
+      },
+      {
+        "id": "page-08",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-08.md",
+        "blockIds": [
+          "b046",
+          "b047",
+          "b048",
+          "b049",
+          "b050",
+          "b051",
+          "b052",
+          "b053",
+          "b054"
+        ],
+        "markdown": "<!-- block:b046 -->\n“What wouldst thou have?” asked this terrible being. “I and the other slaves of the ring upon thy finger stand ready to serve thee.”\n\n<!-- block:b047 -->\nAladdin was astonished beyond measure, but he made shift to say, “If you are able, take me away from here and back to my mother’s house.”\n\n<!-- block:b048 -->\n“To hear is to obey,” answered the genie.\n\n<!-- block:b049 -->\nAt once Aladdin felt himself caught up and carried through the air swifter than the wind, and almost before he could draw breath he was back in his mother’s house, and the genie had disappeared.\n\n<!-- block:b050 -->\nHis mother could hardly believe her eyes when Aladdin appeared so suddenly before her.\n\n<!-- block:b051 -->\n“My dear son, where did you come from, and where is your uncle?” she asked.\n\n<!-- block:b052 -->\nAs soon as Aladdin could get his breath he told her the whole story. His mother listened and wondered. “Without doubt,” said she, “this man is not your uncle at all, but a magician who wished to use you for some wicked purpose.”\n\n<!-- block:b053 -->\nTo this Aladdin agreed, but he was so hungry that he begged his mother to get him something to eat before they talked further.\n\n<!-- block:b054 -->\nHis mother began to weep. “Alas!” said she, “I have not a morsel of food in the house, and no money with which to buy any.”\n"
+      },
+      {
+        "id": "page-09",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-09.md",
+        "blockIds": [
+          "b055",
+          "b056",
+          "b057",
+          "b058",
+          "b059",
+          "b060",
+          "b061"
+        ],
+        "markdown": "<!-- block:b055 -->\nAladdin remembered the lamp which was still in his waist-band. He drew it out. “Look!” said he. “This lamp must be worth something since the magician was so anxious to have it. Take it to some shop, or to one of the neighbors, and perhaps they will pay you enough for it for us to buy some rice.”\n\n<!-- block:b056 -->\nThis seemed to the mother a wise plan. “I will do as you say,” said she, “but first I will brighten the lamp, for it is very black and dirty.”\n\n<!-- block:b057 -->\nShe took some sand and water to polish it, but scarcely had she begun to rub it when a genie, even more terrible looking than the genie of the ring, appeared before them.\n\n<!-- block:b058 -->\n“What dost thou wish?” he asked in a voice of thunder. “I and the other slaves of the lamp stand ready to serve thee in all things.”\n\n<!-- block:b059 -->\nThe widow was so terrified at the sight of the genie, and at the sound of his voice, that she fell down on her face and lay there. But Aladdin caught the lamp from her hand.\n\n<!-- block:b060 -->\n“If you would serve me bring us something to eat,” he cried.\n\n<!-- block:b061 -->\n“To hear is to obey,” answered the genie. At once he disappeared, but scarcely was he gone before he appeared again with a great silver tray and a number of silver dishes and cups full of all sorts of delicious things to eat and drink. The genie set it upon a table. “Hast thou any further commands?” he asked in a voice of thunder.\n"
+      },
+      {
+        "id": "page-10",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-10.md",
+        "blockIds": [
+          "b062",
+          "b063",
+          "b064",
+          "b065",
+          "b066",
+          "b067"
+        ],
+        "markdown": "<!-- block:b062 -->\n“Not at present,” answered Aladdin.\n\n<!-- block:b063 -->\nAt once the genie disappeared.\n\n<!-- block:b064 -->\nAladdin called to his mother, and when she looked up and saw the genie had gone she was able to raise herself from the floor, though she still shook and trembled. She and her son sat down and ate and drank to their hearts’ content, and there was enough food left over to serve them another day. Aladdin then took the silver tray and the dishes out to a merchant he knew and sold them for a good price; so in this way he had money to spend.\n\n<!-- block:b065 -->\nAfter this Aladdin and his mother lived very comfortably. Whenever they were hungry Aladdin had only to rub the lamp and command the genie to bring them food, and it was served to them immediately. It was always brought to them in silver dishes and upon a silver tray, and as Aladdin could sell these for a good price he and his mother lacked for nothing.\n\n<!-- block:b066 -->\nAladdin now began to go about among the merchants of the city and talk with them, and before long he learned to his surprise that the fruits he had brought with him from the garden were not glass at all, but jewels, and jewels so rare and magnificent that they were not to be equaled anywhere.\n\n<!-- block:b067 -->\nNow the Sultan of that country had one daughter, the Princess Buddir al Baddoor, and she was the most beautiful princess in the world.\n"
+      },
+      {
+        "id": "page-11",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-11.md",
+        "blockIds": [
+          "b068",
+          "b069",
+          "b070",
+          "b071",
+          "b072",
+          "b073",
+          "b074"
+        ],
+        "markdown": "<!-- block:b068 -->\nNo man was ever allowed to see her face. When she rode through the city to the public baths the Sultan commanded that all the houses should be closed and that the people should stay indoors and not look out, upon pain of death.\n\n<!-- block:b069 -->\nNow Aladdin was very curious, as well as bold. One day when the Princess was to pass through the city he hid himself near the door of the baths without anyone knowing it.\n\n<!-- block:b070 -->\nThe Princess came riding down the street with all her guards and ladies-in-waiting about her, and just as she reached the door near which Aladdin was hiding she dropped her veil, and he saw her face. At once he was filled with a violent love for her. It seemed to him he could not live unless he could have the Princess for a wife.\n\n<!-- block:b071 -->\nWhen he returned home his mother noticed that he was very thoughtful. She did not know what had happened to him. At last she asked, “My son, what ails you? Why are you so thoughtful and silent.”\n\n<!-- block:b072 -->\n“My mother,” answered Aladdin, “I have seen the Princess Buddir al Baddoor, and unless I can marry her I no longer wish to live.”\n\n<!-- block:b073 -->\nWhen the widow heard these words she thought her son must be crazy.\n\n<!-- block:b074 -->\n“How can you think of such a thing?” she cried. “Have you forgotten that your father was nothing but a tailor? How can a tailor’s son hope to marry a princess?”\n"
+      },
+      {
+        "id": "page-12",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-12.md",
+        "blockIds": [
+          "b075",
+          "b076",
+          "b077",
+          "b078",
+          "b079"
+        ],
+        "markdown": "<!-- block:b075 -->\n“Nevertheless that is what I intend to do,” said Aladdin. He then urged and entreated his mother to go to the palace and ask the Sultan to give the Princess to him. The widow was very loth to do this, but she loved her son so tenderly that at last she consented.\n\n<!-- block:b076 -->\n“But have you forgotten,” said she, “that no one can come before the Sultan without bringing him a present?”\n\n<!-- block:b077 -->\n“I have not forgotten,” said Aladdin, “and I mean to send the Sultan such a gift as he has never seen before.”\n\n<!-- block:b078 -->\nHe then fetched from the cupboard a porcelain dish, and he also brought out the fruits he had brought from the garden. He arranged the fruits in the dish in a pyramid according to their colors, and when he had done this his mother was amazed at their beauty. They shone so brightly that it dazzled the eyes to look at them. “Now I will tell you,” said Aladdin, “that these fruits are jewels so rare and magnificent that not the greatest ruler on earth has any that can equal them.”\n\n<!-- block:b079 -->\nThe widow was amazed when she heard this. She could hardly believe it, and it was with fear and trembling that she set out at length for the Sultan’s palace. She carried the dish of jewels with her, covered over with a fine napkin.\n"
+      },
+      {
+        "id": "page-13",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-13.md",
+        "blockIds": [
+          "b080",
+          "b081",
+          "b082",
+          "b083",
+          "b084",
+          "b085"
+        ],
+        "markdown": "<!-- block:b080 -->\nWhen she reached the palace she went into the audience chamber with the rest of the crowd who had come to bring their cases before the Sultan. She sat down near the wall and stayed there all day, but she found no chance to speak to the Sultan or to offer her gift. And so it was day after day. Every morning she came to the audience chamber with the jewels, and every evening she returned home without having spoken to him.\n\n<!-- block:b081 -->\nBut it so chanced the Sultan noticed how she came day after day with the covered dish in her hands, and he grew curious as to who she was and what she wanted. At last he spoke to his Grand Vizier about her, and commanded that she should be brought before him.\n\n<!-- block:b082 -->\nThis was done, but the poor woman was so frightened by the honor done her that she stood there trembling and unable to say a word.\n\n<!-- block:b083 -->\nThe Sultan saw her terror and spoke to her gently. “My good woman,” said he, “do not be afraid. Tell me why you have come here day after day. Is there something you wish to ask of me?”\n\n<!-- block:b084 -->\n“There is indeed something that I wish to ask, and yet I dare not,” said the widow.\n\n<!-- block:b085 -->\nThe Sultan, however, encouraged her. “Speak,” said he. “Do not be afraid. Tell me what you wish.”\n"
+      },
+      {
+        "id": "page-14",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-14.md",
+        "blockIds": [
+          "b086",
+          "b087",
+          "b088"
+        ],
+        "markdown": "<!-- block:b086 -->\n“My son,” said the widow, “wishes to marry the Princess Buddir al Baddoor, and I have come here to ask you to give her to him as a wife; and my son also sends this small present, which he begs you to accept.”\n\n<!-- block:b087 -->\nWhen this widow, so poor and meanly dressed, said that her son wished to marry the Princess the Sultan could hardly keep from laughing; but when she uncovered the dish of jewels he was amazed. He took up one after another and examined it with admiration. He turned to the Vizier, who stood beside him: “Never in all my life before,” said he, “have I seen such beautiful jewels. Truly a man who can send me such a gift as this is worthy to have a princess for a wife. Do you not agree with me?”\n\n<!-- block:b088 -->\nWhen the Grand Vizier heard this he was troubled. He had indeed hoped that his own son might marry the Princess. Now he said, “Your Majesty, these jewels are indeed very wonderful; but we know nothing of the man who sent them. He may be only some beggarly rogue who has stolen them.”\n"
+      },
+      {
+        "id": "page-15",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-15.md",
+        "blockIds": [
+          "b089",
+          "b090",
+          "b091",
+          "b092",
+          "b093"
+        ],
+        "markdown": "<!-- block:b089 -->\n“That is true,” said the Sultan. He thought for a moment, still turning the jewels with his fingers. Then he said to the woman, “I am indeed very much pleased with the gift your son has sent me. Go back and tell him I am inclined to give him the Princess for a wife, but first he must send me forty basins of massy gold filled with the same sort of jewels as these. If he can do this I will gladly have him for a son-in-law.”\n\n<!-- block:b090 -->\nThe widow returned home and told her son what the Sultan had said. Aladdin was overjoyed when he heard the message. He now felt sure that before long he would be married to the Princess. He took the lamp and rubbed it, and at once the genie appeared.\n\n<!-- block:b091 -->\n“What dost thou wish?” asked the genie. “I and the other slaves of the lamp are ready to serve thee in all things.”\n\n<!-- block:b092 -->\n“I wish,” said Aladdin, “for forty basins of massy gold, filled with jewels such as I gathered in the garden. I also wish for forty black slaves, magnificently dressed, to carry the basins, and forty white slaves, also magnificently dressed and mounted on fine horses, to ride before them and behind.”\n\n<!-- block:b093 -->\n“To hear is to obey,” answered the genie.\n"
+      },
+      {
+        "id": "page-16",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-16.md",
+        "blockIds": [
+          "b094",
+          "b095",
+          "b096",
+          "b097"
+        ],
+        "markdown": "<!-- block:b094 -->\nAt once he disappeared, but almost in a moment of time a long procession of slaves appeared in the street where Aladdin lived and gathered before his house. There were forty black slaves, magnificently dressed, and each bearing on his head a golden basin filled with jewels even more magnificent than those Aladdin had gathered for himself, and there were also forty white slaves, mounted on horses, to ride before them and behind.\n\n<!-- block:b095 -->\nWhen Aladdin saw these slaves and the jewels they bore his eyes sparkled with joy. He at once commanded them to march to the palace and present the jewels to the Sultan, and the widow herself hastened away, so as to reach the palace at the same time that they did.\n\n<!-- block:b096 -->\nThe slaves set out through the city; a great crowd followed them, shouting and rejoicing, for never had such a sight been seen there before.\n\n<!-- block:b097 -->\nThe Sultan heard the sound of huzzahing and wondered what was the reason for it. But when the slaves entered the palace bearing their basins of jewels he himself was filled with wonder and admiration. He turned to his Vizier. “Surely,” said he, “anyone who can send me such a gift as this is worthy of the Princess Buddir al Baddoor;” and though the Vizier could hardly hide his envy he was obliged to agree with his master.\n"
+      },
+      {
+        "id": "page-17",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-17.md",
+        "blockIds": [
+          "b098",
+          "b099",
+          "b100",
+          "b101",
+          "b102"
+        ],
+        "markdown": "<!-- block:b098 -->\nWhen Aladdin heard that the Sultan had consented to his marriage with the Princess he could hardly contain his joy. He at once rubbed the lamp, and when the genie appeared he commanded him to bring him the most magnificent clothes, such as were suitable for a Sultan’s son to wear, also a handsome horse for him to ride upon, and a troop of horsemen, handsomely dressed to ride with him.\n\n<!-- block:b099 -->\nAll this the genie did, and after Aladdin had bathed in a scented bath, and had dressed himself in his magnificent garments he was so handsome and noble-looking that his old friends would not have known him.\n\n<!-- block:b100 -->\nHe rode away to the palace, and there the Sultan received him with the greatest respect and honor. He would have married Aladdin to his daughter at once, but this Aladdin did not wish.\n\n<!-- block:b101 -->\n“Your Majesty,” said he, “greatly as I long to see the Princess Buddir al Baddoor I wish first to provide a palace for us to live in when we are married. For this purpose I beg of your Majesty to give me a plot of ground where I can build it.”\n\n<!-- block:b102 -->\nThe Sultan was surprised and disappointed when he heard this. He thought it would take years to build a palace, and he could not understand how Aladdin could want to wait that long before marrying the Princess. However, he gave him the ground he asked for.\n"
+      },
+      {
+        "id": "page-18",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-18.md",
+        "blockIds": [
+          "b103",
+          "b104",
+          "b105",
+          "b106",
+          "b107"
+        ],
+        "markdown": "<!-- block:b103 -->\nAladdin then returned home and rubbed the lamp. At once the genie appeared before him, and asked him what were his commands.\n\n<!-- block:b104 -->\n“I command you,” said Aladdin, “to build me immediately a castle twice as handsome as that of the Sultan. I wish it to be furnished throughout in the most magnificent manner, and I also wish for a proper number of servants and guards to take charge of it. There must also be gardens around it with fountains and trees and flowers, and stables full of handsome horses, and above all there must be a treasure-house filled with gold and silver and precious stones.”\n\n<!-- block:b105 -->\n“To hear is to obey,” answered the genie; and at once he disappeared.\n\n<!-- block:b106 -->\nThe next morning, when the Sultan awoke and looked from the window, he could hardly believe his eyes. He stared, and rubbed his eyes, and looked again. There, upon the bare piece of ground he had given to Aladdin, stood a great palace glittering with gold and silver and precious stones. It was far more magnificent than his own, and it had been built in one single night.\n\n<!-- block:b107 -->\nThe Sultan at once sent for Aladdin, and when he came the Sultan made the tailor’s son sit beside him, and talked with him as an equal. “My dear Aladdin,” said he, “you are indeed a very wonderful man, and it is only fitting that the most beautiful princess in the world should be your wife, and you shall be as dear to me as though you were my own son.”\n"
+      },
+      {
+        "id": "page-19",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-19.md",
+        "blockIds": [
+          "b108",
+          "b109",
+          "b110",
+          "b111"
+        ],
+        "markdown": "<!-- block:b108 -->\nThat very day Aladdin and the Princess were married, and went to live in the magic palace, and as they loved each other dearly nothing could equal their happiness. Aladdin felt so secure in his good fortune that he never even thought of the magician or wondered whether he might some day come to claim the lamp.\n\n<!-- block:b109 -->\nThe magician had indeed left China soon after his adventure with Aladdin. He journeyed back and forth over the earth in many places, and at last in his wanderings he came again to the city where he had met Aladdin. There he heard much talk of how a poor lad had married the daughter of the Sultan, and of the magnificent palace he had built. The magician never thought that Aladdin might be that poor lad, for he supposed he had perished in the hidden garden.\n\n<!-- block:b110 -->\nAt last the magician became curious to see the palace that everyone was talking about, and he hired a horse and rode out to where it stood. As soon as he saw it he knew at once that it had been built by the genie of the lamp. He hastened home and got out his magic books, and from them learned that Aladdin was still alive, and that it was he who owned the palace and had become the Sultan’s son-in-law.\n\n<!-- block:b111 -->\nWhen the magician learned this he was filled with rage and at once began to plot and plan as to how he could get the lamp for himself, and destroy Aladdin.\n"
+      },
+      {
+        "id": "page-20",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-20.md",
+        "blockIds": [
+          "b112",
+          "b113",
+          "b114",
+          "b115",
+          "b116"
+        ],
+        "markdown": "<!-- block:b112 -->\nIn order to carry out this purpose he bought a number of fine new lamps and disguised himself in poor, mean clothing. He waited until one time when Aladdin had gone hunting with the Sultan, and then he started out through the city with his tray of lamps, calling, “New lamps for old! New lamps for old!”\n\n<!-- block:b113 -->\nMany people heard his cry and came hurrying out of their houses with old broken lamps, and offered them to the magician to exchange. He took them willingly, and for all of these old lamps he gave in return fine new ones. The people thought he must be crazy. A great crowd followed him, shouting and laughing.\n\n<!-- block:b114 -->\nAt last the magician arrived in front of Aladdin’s castle. The Princess was sitting in an upper room with her attendants and yawning and feeling quite dull, because Aladdin was away. When she heard the noise and hubbub in the street she became curious. She sent one of her women to find out what the noise was about. She hoped it might be something amusing.\n\n<!-- block:b115 -->\nPresently the woman came back laughing. “Fancy!” cried she. “It is an old man with a tray of the most beautiful new lamps, and he is trading them for old ones.”\n\n<!-- block:b116 -->\nThe Princess was much amused at this idea. “Where is that old blackened lamp that I have seen your master have?” asked she. “Look about and see if you can find it?”\n"
+      },
+      {
+        "id": "page-21",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-21.md",
+        "blockIds": [
+          "b117",
+          "b118",
+          "b119",
+          "b120",
+          "b121",
+          "b122",
+          "b123",
+          "b124",
+          "b125"
+        ],
+        "markdown": "<!-- block:b117 -->\nHer woman began to search the palace, and at last they found the magic lamp hidden away in a corner of the treasure-room. They brought it to the Princess, and she at once caused the magician to be brought before her. “Here, old man,” said she, laughing. “Here is an old lamp. Will you give me a new one for it?”\n\n<!-- block:b118 -->\nWhen the magician saw the lamp he could hardly hide his joy. “Gladly, madam,” he answered. “Choose whichever of the lamps you will, and it shall be yours.”\n\n<!-- block:b119 -->\nThe Princess chose one that pleased her well, and the magician took the old lamp and hurried away with it.\n\n<!-- block:b120 -->\nNo sooner had he reached home than he shut himself up alone in his room and rubbed the lamp. At once the genie appeared.\n\n<!-- block:b121 -->\n“What do you wish?” cried he. “I and the other slaves of the lamp stand ready to serve you.”\n\n<!-- block:b122 -->\n“I wish,” cried the magician in a terrible voice, “that the palace of Aladdin and all that are in it shall be carried away to Africa.”\n\n<!-- block:b123 -->\n“To hear is to obey,” answered the genie, and immediately disappeared.\n\n<!-- block:b124 -->\nThat evening the Sultan and Aladdin came home from their hunt. They rode along together, talking pleasantly, until they came within sight of the Sultan’s palace. Suddenly the Sultan drew rein and stared with blank surprise. The castle that Aladdin had built in a single night was gone. Not a sign of it was left.\n\n<!-- block:b125 -->\n“Your palace!” cried the Sultan. “Where is your palace?”\n"
+      },
+      {
+        "id": "page-22",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-22.md",
+        "blockIds": [
+          "b126",
+          "b127",
+          "b128",
+          "b129",
+          "b130",
+          "b131",
+          "b132",
+          "b133",
+          "b134"
+        ],
+        "markdown": "<!-- block:b126 -->\nAladdin, too, stared thunderstruck. “I—I do not know!” he faltered.\n\n<!-- block:b127 -->\n“You do not know?” cried the Sultan. “And my daughter! Where is she?”\n\n<!-- block:b128 -->\n“I do not know,” answered Aladdin again.\n\n<!-- block:b129 -->\nThe Sultan was filled with rage. “You do not know!” he thundered. “Miserable wretch! was your castle only the work of enchantment? Have you carried off my daughter by your magic? Now unless you bring her back at once you shall surely die.”\n\n<!-- block:b130 -->\nAladdin was in despair. He begged the Sultan to allow him forty days in which to search for the Princess, and to this the Sultan at last consented.\n\n<!-- block:b131 -->\nAladdin at once set out on the search, but he did not know in which direction to go. He wandered about from one place to another, without learning anything about the fate of the Princess or his palace.\n\n<!-- block:b132 -->\nAt last one day he found himself in a rocky spot beside the sea. In descending the rocks he slipped and caught his hand on a sharp point, and in so doing he rubbed the magician’s ring which he still wore, but which he had forgotten.\n\n<!-- block:b133 -->\nAt once the genie of the ring appeared before him. “Master,” said he, “what wouldst thou have? I and the other slaves of the ring stand ready to serve thee.”\n\n<!-- block:b134 -->\nAladdin was overjoyed to find that the ring still kept its magic powers. “I wish,” said he, “that you would bring back my palace and the Princess, or else take me where they are.”\n"
+      },
+      {
+        "id": "page-23",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-23.md",
+        "blockIds": [
+          "b135",
+          "b136",
+          "b137",
+          "b138",
+          "b139",
+          "b140",
+          "b141"
+        ],
+        "markdown": "<!-- block:b135 -->\n“I cannot bring them back,” answered the slave of the ring, “for they have been carried away by the genie of the lamp, who is mightier than I, but I can take you where they are.”\n\n<!-- block:b136 -->\nThe slave of the ring then caught up Aladdin, and in less time than it takes to tell he had carried him to Africa and had set him down in the apartment in the palace where the Princess was.\n\n<!-- block:b137 -->\nWhen the Princess saw Aladdin thus suddenly appear before her she gave a cry of joy and threw herself into his arms.\n\n<!-- block:b138 -->\n“The lamp!” cried Aladdin. “Where is the lamp?” for he wished to protect himself against the power of the magician.\n\n<!-- block:b139 -->\n“Alas,” cried the Princess, “I do not know where it is. Already I feared that all our misfortunes had come from my trading off that lamp to a beggar.” She then told Aladdin the whole story of how one had come offering new lamps for old, and of how her women had hunted up the old blackened lamp, and she had given it away for a new one.\n\n<!-- block:b140 -->\nAladdin at once guessed that the beggar must have been the magician in disguise. “We will never be safe,” said he, “until we have that lamp in our possession again. Does the magician ever come here?”\n\n<!-- block:b141 -->\n“Oh, yes,” said the Princess; “he comes here every day and wearies me with his pretty speeches. He wishes me to marry him, but that I will never do.”\n"
+      },
+      {
+        "id": "page-24",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-24.md",
+        "blockIds": [
+          "b142",
+          "b143",
+          "b144",
+          "b145",
+          "b146"
+        ],
+        "markdown": "<!-- block:b142 -->\n“Now, listen,” said Aladdin. “The next time the magician comes greet him pleasantly. Talk to him for awhile, and then offer him a glass of sherbet. In this sherbet you must first put a powder that I will give you. It is a sleeping-powder. After the magician drinks it he will fall into a deep sleep. You must then at once call me. Together we will search his clothing, for I feel sure he is afraid to leave the lamp anywhere, and carries it always about him. If we can once get hold of the lamp all of our troubles are at an end.”\n\n<!-- block:b143 -->\nThe Princess promised to do exactly as Aladdin bade her, and then he gave her the powder, and hid himself in a room near by.\n\n<!-- block:b144 -->\nNot long after this the magician came, as usual, to sit and talk with the Princess. She met him with smiling looks, and was so pleasant and friendly that the magician was delighted. He hoped the Princess was beginning to love him and that before long she would consent to be his wife.\n\n<!-- block:b145 -->\nPresently the Princess took up a glass of sherbet in which she had already dissolved the powder. “I thought you might be thirsty,” said she, “and I prepared this sherbet for you; will you not drink it?”\n\n<!-- block:b146 -->\nThe magician thanked her, and taking the goblet he drank the sherbet at one draught. Almost at once his head dropped back on the cushions and he sank in a deep sleep.\n"
+      },
+      {
+        "id": "page-25",
+        "title": "Aladdin, or the Magic Lamp",
+        "path": "editions/full-classic/pages/page-25.md",
+        "blockIds": [
+          "b147",
+          "b148",
+          "b149",
+          "b150",
+          "b151",
+          "b152",
+          "b153"
+        ],
+        "markdown": "<!-- block:b147 -->\nThe Princess did not delay a moment in calling Aladdin. He came in haste, and together they searched the garments of the magician. It did not take them long to find the lamp, which was hidden in his vest.\n\n<!-- block:b148 -->\nAladdin rubbed it, and the genie of the lamp appeared before him.\n\n<!-- block:b149 -->\n“What dost thou wish?” he cried. “I and all the other slaves of the lamp stand ready to obey thee.”\n\n<!-- block:b150 -->\n“First,” said Aladdin, “I wish this magician carried away to the uttermost parts of the earth, and I wish him never to be allowed to come within a hundred miles of the lamp again. Secondly, I wish my palace to be returned to the place from which it was taken.”\n\n<!-- block:b151 -->\n“To hear is to obey,” answered the genie.\n\n<!-- block:b152 -->\nHe disappeared with the magician, and as the magician never was seen again he probably never escaped from the ends of the earth.\n\n<!-- block:b153 -->\nAs for the palace it and all that was in it were returned to the place where it first stood, and the Sultan was so delighted to see his daughter again that he gladly forgave Aladdin. The tailor’s son was raised to the greatest honors in the kingdom, and upon the Sultan’s death he became Sultan, and lived happy forever after with his beautiful wife, Buddir al Baddoor.\n"
+      }
+    ],
+    "contentNote": "This complete 1918 adaptation contains historical racialised descriptions, slavery, forced marriage threats, poisoning, and other distressing language. The Modern edition is an original respectful age-seven retelling without those portrayals. The Classic is preserved unaltered as a historical text."
+  },
+  "visualBible": {
+    "style": "Original warm storybook watercolour with gentle light and coherent settings; no tracing or artist imitation",
+    "characters": "Aladdin adult East Asian man, indigo tunic ochre sash; mother sage jacket; Princess Buddir adult East Asian woman jade-blue gown gold trim; elderly Sultan cream-gold robes; magician dark plum robe neutral features. Ring spirit nonhuman silver-teal light, lamp spirit warm gold light. Same bronze oil lamp with rounded handle, no modern film motifs.",
+    "safety": "Imagined China as stated in this particular 1918 source, not a documentary portrait; respectful Chinese-inspired setting, diverse adult characters, no racialised evil, slavery, exoticising costume or caricature. No forced marriage, threat of execution, poisoning, child confinement, instructions for hazardous acts, or modern film design."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-a-stranger-in-the-city",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-01-a-stranger-in-the-city.webp",
+      "scenePlan": "Storybook imagined China inspired by historic Chinese urban architecture: tiled roofs, paved market, timber storefronts; Aladdin young adult East Asian man, indigo tunic and ochre sash, mother sage-green jacket; stranger adult dark-plum robe neutral features, no villain ethnicity coding.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "a-stranger-in-the-city-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-02.md",
+        "blockId": "b013"
+      }
+    },
+    {
+      "id": "generated-02-the-secret-cave",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-02-the-secret-cave.webp",
+      "scenePlan": "Rock valley, glowing stone arch open to harmless magical cavern, Aladdin at entrance with ring, magician at distance, no coercion close-ups, no procedural spell or dangerous fire.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "the-secret-cave-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-04.md",
+        "blockId": "b022"
+      }
+    },
+    {
+      "id": "generated-03-the-lamp-and-the-garden",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-03-the-lamp-and-the-garden.webp",
+      "scenePlan": "Enchanting jewel-tree garden underground, bronze oil lamp with rounded handle (not modern film design), Aladdin gazing at jewel fruit, faint magical light, no threat or confinement mechanism.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "the-lamp-and-the-garden-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-06.md",
+        "blockId": "b031"
+      }
+    },
+    {
+      "id": "generated-04-the-ring-spirit",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-04-the-ring-spirit.webp",
+      "scenePlan": "Friendly nonhuman ring spirit as luminous pearly silver/teal swirl, not human skin or racial caricature; Aladdin home reunion with mother, ring visible.",
+      "modern": {
+        "chapter": "chapters/04.md",
+        "blockId": "the-ring-spirit-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-08.md",
+        "blockId": "b047"
+      }
+    },
+    {
+      "id": "generated-05-the-spirit-of-the-lamp",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-05-the-spirit-of-the-lamp.webp",
+      "scenePlan": "Same family home, gentle golden translucent nonhuman lamp spirit, bronze lamp on table, healthy food, jewel-fruit in bowl, no chains or master/slave symbolism.",
+      "modern": {
+        "chapter": "chapters/05.md",
+        "blockId": "the-spirit-of-the-lamp-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-09.md",
+        "blockId": "b057"
+      }
+    },
+    {
+      "id": "generated-06-princess-buddir",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-06-princess-buddir.webp",
+      "scenePlan": "Public city celebration, adult Princess Buddir East Asian appearance in jade-blue silk long gown with gold embroidered trim, respectful distance, Aladdin with mother and gems, nobody spying or forced.",
+      "modern": {
+        "chapter": "chapters/06.md",
+        "blockId": "princess-buddir-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-12.md",
+        "blockId": "b078"
+      }
+    },
+    {
+      "id": "generated-07-a-royal-visit",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-07-a-royal-visit.webp",
+      "scenePlan": "Imagined palace hall with Chinese-inspired carved timber and gardens, dignified Sultan elderly man cream/gold robes, mother speaks freely, consenting diverse adult courtiers carry gifts, no enslaved people.",
+      "modern": {
+        "chapter": "chapters/07.md",
+        "blockId": "a-royal-visit-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-16.md",
+        "blockId": "b097"
+      }
+    },
+    {
+      "id": "generated-08-the-magic-palace",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-08-the-magic-palace.webp",
+      "scenePlan": "Same princess jade-blue, Aladdin indigo/gold formal jacket, architecture consistent tiled roofs, lantern courtyard, garden, mutually happy adult celebration, no opulence as personal worth.",
+      "modern": {
+        "chapter": "chapters/08.md",
+        "blockId": "the-magic-palace-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-18.md",
+        "blockId": "b106"
+      }
+    },
+    {
+      "id": "generated-09-new-lamps-for-old",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-09-new-lamps-for-old.webp",
+      "scenePlan": "Palace courtyard, magician as ordinary travelling seller with tray of bronze lamps, Buddir and attendant exchange old bronze lamp for shiny one, no sinister ethnic shorthand.",
+      "modern": {
+        "chapter": "chapters/09.md",
+        "blockId": "new-lamps-for-old-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-21.md",
+        "blockId": "b118"
+      }
+    },
+    {
+      "id": "generated-10-the-vanishing-palace",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-10-the-vanishing-palace.webp",
+      "scenePlan": "Empty palace foundation where familiar building stood, Aladdin and Sultan concerned but calm, warm evening, distant magical gold shimmer; no execution threat.",
+      "modern": {
+        "chapter": "chapters/10.md",
+        "blockId": "the-vanishing-palace-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-21.md",
+        "blockId": "b124"
+      }
+    },
+    {
+      "id": "generated-11-the-ring-returns",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-11-the-ring-returns.webp",
+      "scenePlan": "Coastal cliff path safe distance, ring spirit pearly teal arcs transporting Aladdin to same palace in a faraway garden setting; reunites adult Princess Buddir, no generic portrayal of Africa.",
+      "modern": {
+        "chapter": "chapters/11.md",
+        "blockId": "the-ring-returns-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-23.md",
+        "blockId": "b136"
+      }
+    },
+    {
+      "id": "generated-12-a-clever-plan",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-12-a-clever-plan.webp",
+      "scenePlan": "Princess Buddir calmly converses with magician at table, Aladdin nearby with recovered bronze lamp, nonviolent teamwork; no drink, powder, contamination, or actionable concealment mechanism.",
+      "modern": {
+        "chapter": "chapters/12.md",
+        "blockId": "a-clever-plan-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-25.md",
+        "blockId": "b147"
+      }
+    },
+    {
+      "id": "generated-13-home-again",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/aladdin-or-the-magic-lamp-13-home-again.webp",
+      "scenePlan": "Same palace garden and family celebration, spirits gentle silver-teal and gold light in sky, old bronze lamp on table, Aladdin and Buddir happy adults with mother and Sultan, no film motifs.",
+      "modern": {
+        "chapter": "chapters/13.md",
+        "blockId": "home-again-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-25.md",
+        "blockId": "b153"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-a-stranger-in-the-city",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "All historic imagery held.",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 0,
+    "classicOnly": true,
+    "receipt": "HISTORIC-CANDIDATE-REVIEW.json"
+  }
+}

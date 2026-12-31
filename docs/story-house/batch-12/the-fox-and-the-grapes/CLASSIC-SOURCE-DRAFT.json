@@ -1,0 +1,46 @@
+{
+  "id": "the-fox-and-the-grapes",
+  "stage": "hidden-source-draft",
+  "source": {
+    "url": "https://www.gutenberg.org/files/28/28-h/28-h.htm",
+    "sha256": "f89603530843d0fdaa66af495ce67a1b2a64a8e94eab2e74bd5180787ca89e0e",
+    "byteCount": 126859,
+    "edition": "Named PG28 Jacobs 1894 Macmillan digital witness",
+    "extraction": "Exact chapter chap31 two source paragraphs, split first at exact sentence boundaries for reader anchor handling. Original paragraph rejoin equals named source. Preserve concluding moral.",
+    "title": "The Fox and the Grapes",
+    "author": "Aesop; retold by Joseph Jacobs",
+    "originalPublication": 1894,
+    "rights": "Original Jacobs 1894 retelling (Jacobs died 1916) and original Richard Heighway artwork (death after 1900 but before 1920) PD UK/US; later apparatus excluded."
+  },
+  "counts": {
+    "blocks": 4,
+    "sourceParagraphs": 2,
+    "words": 116
+  },
+  "originalParagraphs": [
+    "One hot summer’s day a Fox was strolling through an orchard till he came to a bunch of Grapes just ripening on a vine which had been trained over a lofty branch. “Just the thing to quench my thirst,” quoth he. Drawing back a few paces, he took a run and a jump, and just missed the bunch. Turning round again with a One, Two, Three, he jumped up, but with no greater success. Again and again he tried after the tempting morsel, but at last had to give it up, and walked away with his nose in the air, saying: “I am sure they are sour.”",
+    "It is easy to despise what you cannot get."
+  ],
+  "blocks": [
+    {
+      "id": "b001",
+      "text": "One hot summer’s day a Fox was strolling through an orchard till he came to a bunch of Grapes just ripening on a vine which had been trained over a lofty branch. “Just the thing to quench my thirst,” quoth he.",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b002",
+      "text": "Drawing back a few paces, he took a run and a jump, and just missed the bunch. Turning round again with a One, Two, Three, he jumped up, but with no greater success.",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b003",
+      "text": "Again and again he tried after the tempting morsel, but at last had to give it up, and walked away with his nose in the air, saying: “I am sure they are sour.”",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b004",
+      "text": "It is easy to despise what you cannot get.",
+      "sourceParagraph": 2
+    }
+  ]
+}
