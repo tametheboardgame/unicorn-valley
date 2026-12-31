@@ -1,0 +1,144 @@
+{
+  "notice": "Hidden editorial/source draft, not runtime book.json. No artwork generated or imported, publication disabled.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "the-fox-and-the-crow",
+  "title": "The Fox and the Crow",
+  "originalPublication": 1894,
+  "defaultEdition": "story-house",
+  "description": "A clever fox teaches a proud crow a lesson about flattery.",
+  "tags": [
+    "animals",
+    "fable",
+    "classic"
+  ],
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/28/28-h/28-h.htm",
+    "sha256": "f89603530843d0fdaa66af495ce67a1b2a64a8e94eab2e74bd5180787ca89e0e",
+    "byteCount": 126859,
+    "edition": "Joseph Jacobs, The Fables of Aesop, actual 1894 Macmillan title-page text; PG28 named digital witness",
+    "extraction": "Exact chapter chap08, three original p blocks; first long paragraph split into three contiguous sentence-boundary chunks for reader anchors and rejoin check. Preserve PG variants and final two-line verse; exclude collection preface/history and other fables.",
+    "title": "The Fox and the Crow",
+    "author": "Aesop; retold by Joseph Jacobs",
+    "originalPublication": 1894,
+    "rights": "Joseph Jacobs died 1916; 1894 retelling and original Richard Heighway illustrations PD UK/US (Heighway died before 1920 even conflicting authority records). Later apparatus excluded."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "a-tasty-treasure",
+        "title": "A Tasty Treasure",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "a-tasty-treasure-p1",
+          "a-tasty-treasure-p2"
+        ],
+        "markdown": "<!-- block:a-tasty-treasure-p1 -->\nA crow found a delicious piece of cheese and flew to the branch of an old oak. She was looking forward to her lunch.\n\n<!-- block:a-tasty-treasure-p2 -->\nDown below, a fox saw the cheese. Instead of asking politely, he thought of a trick.\n"
+      },
+      {
+        "id": "the-foxs-flattery",
+        "title": "The Fox's Flattery",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "the-foxs-flattery-p1",
+          "the-foxs-flattery-p2"
+        ],
+        "markdown": "<!-- block:the-foxs-flattery-p1 -->\n‘What lovely feathers!’ the fox said. ‘And what a beautiful singing voice you must have!’\n\n<!-- block:the-foxs-flattery-p2 -->\nThe crow felt very proud. She opened her beak to sing, and down tumbled the cheese.\n"
+      },
+      {
+        "id": "a-lesson-in-kindness",
+        "title": "A Lesson in Kindness",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "a-lesson-in-kindness-p1",
+          "a-lesson-in-kindness-p2"
+        ],
+        "markdown": "<!-- block:a-lesson-in-kindness-p1 -->\nThe fox caught the cheese and grinned. The crow realised that his compliments had been a trick. She decided that kind words are worth listening to when they are honest, not when someone wants something from you.\n\n<!-- block:a-lesson-in-kindness-p2 -->\nNext time she would hold on to her lunch and ask herself why someone was flattering her.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Fox and the Crow",
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004",
+          "b005"
+        ],
+        "markdown": "<!-- block:b001 -->\nA Fox once saw a Crow fly off with a piece of cheese in its beak and settle on a branch of a tree. “That’s for me, as I am a Fox,” said Master Reynard, and he walked up to the foot of the tree.\n\n<!-- block:b002 -->\n“Good-day, Mistress Crow,” he cried. “How well you are looking to-day: how glossy your feathers; how bright your eye. I feel sure your voice must surpass that of other birds, just as your figure does; let me hear but one song from you that I may greet you as the Queen of Birds.” The Crow lifted up her head and began to caw her best, but the moment she opened her mouth the piece of cheese fell to the ground, only to be snapped up by Master Fox.\n\n<!-- block:b003 -->\n“That will do,” said he. “That was all I wanted. In exchange for your cheese I will give you a piece of advice for the future—\n\n<!-- block:b004 -->\n“Do not trust flatterers.”\n\n<!-- block:b005 -->\nThe Flatter doth rob by stealth,  \nHis victim, both of Wit and Wealth.\n"
+      }
+    ],
+    "contentNote": null,
+    "verseLineBreaks": true
+  },
+  "visualBible": {
+    "style": "Original soft woodland storybook watercolour; no tracing or artist imitation",
+    "characters": "Black crow with blue sheen, red fox with white tail tip and moss-green waistcoat, same old oak branch; cheese pale gold wedge throughout.",
+    "safety": "Gentle expressions, no ridicule or physical harm."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-a-tasty-treasure",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-fox-and-the-crow-01-a-tasty-treasure.webp",
+      "scenePlan": "Black crow with blue sheen and cheese in beak on high oak branch, rust-red fox with white tip tail and moss-green waistcoat below; woodland afternoon.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "a-tasty-treasure-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b001"
+      }
+    },
+    {
+      "id": "generated-02-the-foxs-flattery",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-fox-and-the-crow-02-the-foxs-flattery.webp",
+      "scenePlan": "Same oak and characters, fox looking admiringly upward, crow begins to caw, cheese falling safely, comic expressions; no threatening posture.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "the-foxs-flattery-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b002"
+      }
+    },
+    {
+      "id": "generated-03-a-lesson-in-kindness",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-fox-and-the-crow-03-a-lesson-in-kindness.webp",
+      "scenePlan": "Crow watches fox from branch, thoughtful not sad; cheese by fox's paws; no ridicule or violent action.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "a-lesson-in-kindness-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b003"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-a-tasty-treasure",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "One original source/crop visually verified candidate, no file materialized",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 1,
+    "classicOnly": true,
+    "receipt": "HISTORIC-CANDIDATE-REVIEW.json"
+  }
+}

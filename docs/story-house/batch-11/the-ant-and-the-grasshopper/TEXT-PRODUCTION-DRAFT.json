@@ -1,0 +1,167 @@
+{
+  "notice": "Hidden editorial/source draft, not runtime book.json. No artwork generated or imported, publication disabled.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "the-ant-and-the-grasshopper",
+  "title": "The Ant and the Grasshopper",
+  "originalPublication": 1894,
+  "defaultEdition": "story-house",
+  "description": "A hardworking ant helps a grasshopper learn to prepare for winter.",
+  "tags": [
+    "animals",
+    "fable",
+    "classic"
+  ],
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/28/28-h/28-h.htm",
+    "sha256": "f89603530843d0fdaa66af495ce67a1b2a64a8e94eab2e74bd5180787ca89e0e",
+    "byteCount": 126859,
+    "edition": "Joseph Jacobs, The Fables of Aesop, actual 1894 Macmillan title-page text; PG28 named digital witness",
+    "extraction": "Exact chapter chap36, five paragraphs including concluding moral; fold prose wrapping only, preserve PG punctuation.",
+    "title": "The Ant and the Grasshopper",
+    "author": "Aesop; retold by Joseph Jacobs",
+    "originalPublication": 1894,
+    "rights": "Joseph Jacobs died 1916; 1894 retelling and original Richard Heighway illustrations PD UK/US (Heighway died before 1920 even conflicting authority records). Later apparatus excluded."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "summer-work-and-play",
+        "title": "Summer Work and Play",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "summer-work-and-play-p1"
+        ],
+        "markdown": "<!-- block:summer-work-and-play-p1 -->\nOn a sunny summer's day a grasshopper danced and sang in the meadow. An ant was carrying seeds back to the nest, one tiny load at a time.\n"
+      },
+      {
+        "id": "a-friendly-reminder",
+        "title": "A Friendly Reminder",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "a-friendly-reminder-p1",
+          "a-friendly-reminder-p2"
+        ],
+        "markdown": "<!-- block:a-friendly-reminder-p1 -->\n‘Come and sing with me!’ called the grasshopper. ‘There is plenty to eat!’\n\n<!-- block:a-friendly-reminder-p2 -->\n‘I'd love to sing later,’ said the ant, ‘but winter will be cold. I'm saving food for the days when we can't find any.’\n"
+      },
+      {
+        "id": "winter-arrives",
+        "title": "Winter Arrives",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "winter-arrives-p1",
+          "winter-arrives-p2"
+        ],
+        "markdown": "<!-- block:winter-arrives-p1 -->\nThe grasshopper kept playing instead of gathering food. Months passed and the meadow turned frosty. Now the grasshopper was hungry, and the seeds were hidden under the snow.\n\n<!-- block:winter-arrives-p2 -->\nThe ants had been preparing and had a warm home with plenty to eat.\n"
+      },
+      {
+        "id": "a-new-plan",
+        "title": "A New Plan",
+        "path": "chapters/04.md",
+        "blockIds": [
+          "a-new-plan-p1",
+          "a-new-plan-p2"
+        ],
+        "markdown": "<!-- block:a-new-plan-p1 -->\nThe grasshopper understood. The ants kindly shared a little food while the grasshopper promised to save some supplies the next summer.\n\n<!-- block:a-new-plan-p2 -->\nThere is time for work and time for play. Planning ahead helps us all, and kindness makes difficult days a little easier.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Ant and the Grasshopper",
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004",
+          "b005"
+        ],
+        "markdown": "<!-- block:b001 -->\nIn a field one summer’s day a Grasshopper was hopping about, chirping and singing to its heart’s content. An Ant passed by, bearing along with great toil an ear of corn he was taking to the nest.\n\n<!-- block:b002 -->\n“Why not come and chat with me,” said the Grasshopper, “instead of toiling and moiling in that way?”\n\n<!-- block:b003 -->\n“I am helping to lay up food for the winter,” said the Ant, “and recommend you to do the same.”\n\n<!-- block:b004 -->\n“Why bother about winter?” said the Grasshopper; we have got plenty of food at present.” But the Ant went on its way and continued its toil. When the winter came the Grasshopper had no food and found itself dying of hunger, while it saw the ants distributing every day corn and grain from the stores they had collected in the summer. Then the Grasshopper knew:\n\n<!-- block:b005 -->\nIt is best to prepare for the days of necessity.\n"
+      }
+    ],
+    "contentNote": "The original fable describes the hungry grasshopper in winter. Modern gives a gentler, compassionate ending.",
+    "verseLineBreaks": false
+  },
+  "visualBible": {
+    "style": "Original miniature insect-world storybook watercolour; no tracing or artist imitation",
+    "characters": "Green grasshopper with mustard scarf, reddish-brown ant blue cap; same meadow and nest in summer and winter; tiny scale consistent.",
+    "safety": "No starvation imagery, no shaming; compassionate ending preserves planning-ahead lesson."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-summer-work-and-play",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-ant-and-the-grasshopper-01-summer-work-and-play.webp",
+      "scenePlan": "Green grasshopper with mustard scarf sitting on grass stem, reddish-brown ant with blue cap carrying seed toward small anthill, golden summer field.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "summer-work-and-play-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b001"
+      }
+    },
+    {
+      "id": "generated-02-a-friendly-reminder",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-ant-and-the-grasshopper-02-a-friendly-reminder.webp",
+      "scenePlan": "Same ant pauses with seed while friendly grasshopper beckons; meadow, nest trail visible, warm summer colours.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "a-friendly-reminder-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b003"
+      }
+    },
+    {
+      "id": "generated-03-winter-arrives",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-ant-and-the-grasshopper-03-winter-arrives.webp",
+      "scenePlan": "Same grasshopper wearing mustard scarf, cold but healthy and safe in snow, ant nest entrance with warm light, non-graphic; same meadow seasonal transformation.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "winter-arrives-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b004"
+      }
+    },
+    {
+      "id": "generated-04-a-new-plan",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-ant-and-the-grasshopper-04-a-new-plan.webp",
+      "scenePlan": "Ant and grasshopper seated together at sheltered tiny table sharing seeds, golden warm light, cheerful; no shaming or starvation.",
+      "modern": {
+        "chapter": "chapters/04.md",
+        "blockId": "a-new-plan-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b005"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-summer-work-and-play",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "One original source/crop visually verified candidate, no file materialized",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 1,
+    "classicOnly": true,
+    "receipt": "HISTORIC-CANDIDATE-REVIEW.json"
+  }
+}

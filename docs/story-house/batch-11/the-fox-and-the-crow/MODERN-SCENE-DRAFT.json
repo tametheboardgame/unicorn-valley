@@ -1,0 +1,56 @@
+{
+  "id": "the-fox-and-the-crow",
+  "title": "The Fox and the Crow",
+  "stage": "hidden-editorial-draft",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original soft woodland storybook watercolour; no tracing or artist imitation",
+    "characters": "Black crow with blue sheen, red fox with white tail tip and moss-green waistcoat, same old oak branch; cheese pale gold wedge throughout.",
+    "safety": "Gentle expressions, no ridicule or physical harm."
+  },
+  "format": "original prose",
+  "scenes": [
+    {
+      "id": "a-tasty-treasure",
+      "title": "A Tasty Treasure",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b001"
+      },
+      "classicArtAnchor": "b001",
+      "paragraphs": [
+        "A crow found a delicious piece of cheese and flew to the branch of an old oak. She was looking forward to her lunch.",
+        "Down below, a fox saw the cheese. Instead of asking politely, he thought of a trick."
+      ],
+      "artPlan": "Black crow with blue sheen and cheese in beak on high oak branch, rust-red fox with white tip tail and moss-green waistcoat below; woodland afternoon."
+    },
+    {
+      "id": "the-foxs-flattery",
+      "title": "The Fox's Flattery",
+      "sourceBlocks": {
+        "first": "b002",
+        "last": "b002"
+      },
+      "classicArtAnchor": "b002",
+      "paragraphs": [
+        "‘What lovely feathers!’ the fox said. ‘And what a beautiful singing voice you must have!’",
+        "The crow felt very proud. She opened her beak to sing, and down tumbled the cheese."
+      ],
+      "artPlan": "Same oak and characters, fox looking admiringly upward, crow begins to caw, cheese falling safely, comic expressions; no threatening posture."
+    },
+    {
+      "id": "a-lesson-in-kindness",
+      "title": "A Lesson in Kindness",
+      "sourceBlocks": {
+        "first": "b003",
+        "last": "b005"
+      },
+      "classicArtAnchor": "b003",
+      "paragraphs": [
+        "The fox caught the cheese and grinned. The crow realised that his compliments had been a trick. She decided that kind words are worth listening to when they are honest, not when someone wants something from you.",
+        "Next time she would hold on to her lunch and ask herself why someone was flattering her."
+      ],
+      "artPlan": "Crow watches fox from branch, thoughtful not sad; cheese by fox's paws; no ridicule or violent action."
+    }
+  ]
+}

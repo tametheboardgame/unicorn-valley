@@ -1,0 +1,41 @@
+{
+  "status": "hidden source-only receipt, no asset materialized",
+  "source": {
+    "edition": "Joseph Jacobs The Fables of Aesop, 1894 Macmillan, actual Boston Public Library rare book copy",
+    "illustrator": "Richard Heighway",
+    "rights": "Original 1894 illustrations attributed in edition and BPL catalogue. Heighway death dated 1917 in Philadelphia library authority, 1901 in Victorian Web; both place creator death >70 years ago. Public domain UK/US; no later binder imagery.",
+    "url": "https://archive.org/download/fablesofsopsel00kely/fablesofsopsel00kely.pdf",
+    "catalogue": "https://archive.org/details/fablesofsopsel00kely",
+    "sha256": "7bbd4e3d600077ebf341b2e0c3a0d61511ac6cbcf9b9be0a98f00c7b92977f7f",
+    "bytes": 15145304,
+    "leaves": 268
+  },
+  "render": "PyMuPDF RGB alpha false Matrix(2,2); exact coordinate crop using Pillow RGB; PNG and pixel hashes checked on two consecutive fetches",
+  "candidates": [
+    {
+      "leaf": 52,
+      "sourceRenderDimensions": [
+        754,
+        1208
+      ],
+      "sourcePixelSha256": "4bcdbbb24e4fff32c37047da6c0a35543d8e7065cc49a7e2b5931d04b08aa3e7",
+      "cropPx": [
+        50,
+        112,
+        720,
+        337
+      ],
+      "cropDimensions": [
+        670,
+        225
+      ],
+      "cropPixelSha256": "0e04cd4203fb80fae981b8df293518285f6f402e6d344f07d5f6f20dbf57b2d4",
+      "cropPngSha256": "2bd3722b9a48bac111a8d757c612ec29146a9d13735eaaea93aedb807db2cf4a",
+      "description": "Original black-and-white woodland vignette with fox and small bird at opening of printed page 20, following the cheese drop; no violence.",
+      "classicAnchor": "b003",
+      "status": "Original source/crop visually reviewed and source rights-qualified; reproduce and independently recheck before final import.",
+      "plannedDestination": "illustrations/historic/1894-jacobs-leaf-52.webp"
+    }
+  ],
+  "holds": "All other art held; do not include source title lettering, printed text, ornamental moral text or unrelated adjacent illustrations. No binary upload or import."
+}

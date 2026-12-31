@@ -1,0 +1,209 @@
+{
+  "status": "hidden source-only receipt",
+  "source": {
+    "edition": "Cecily Parsley's Nursery Rhymes, New York Frederick Warne & Co Ltd; copyright 1922 actually visible on scan leaf 10. NYPL copy, first impression not asserted.",
+    "authorArtist": "Beatrix Potter (1866–1943)",
+    "url": "https://archive.org/download/cecilyparsleysnu00pott/cecilyparsleysnu00pott.pdf",
+    "catalogue": "https://archive.org/details/cecilyparsleysnu00pott",
+    "sha256": "b5a835b15ab24d8a95f4ef9fb5e209491dc6c98f02e381f5abc9654965f12a7a",
+    "bytes": 1183208,
+    "leaves": 64,
+    "rights": "Original 1922 work with actual publication copyright leaf and artist credited in the book. The original art and text are public domain UK and US. Actual author-era scan, no later recreated artwork."
+  },
+  "render": "PyMuPDF RGB alpha false Matrix(2,2), crop x0,y0,x1,y1; Pillow RGB PNG. Hashes of actual decoded source/crop pixels and PNG, not final assets.",
+  "candidates": [
+    {
+      "leaf": 20,
+      "sourceRenderDimensions": [
+        502,
+        584
+      ],
+      "sourcePixelSha256": "68ed14b82ea7fc1b03c5879adc01c19dfefb007fcbb3a271fffda1b10304ba7d",
+      "cropPx": [
+        20,
+        82,
+        482,
+        479
+      ],
+      "cropDimensions": [
+        462,
+        397
+      ],
+      "cropPixelSha256": "501b82c31b6d3f1bbd10eaea076b35d215d4e4b24e94883d68c3146c77e24647",
+      "cropPngSha256": "cbcf87ef531b38237d162c5f77faeb78185ed54a0b53d0ea19661b4dad983370",
+      "description": "Geese at the doorway",
+      "classicAnchor": "b003",
+      "status": "Source/crop visually verified; rights-qualified original 1922 candidate, not materialized; reproduce and independently recheck before import.",
+      "plannedDestination": "illustrations/historic/1922-cecily-parsley-leaf-020.webp"
+    },
+    {
+      "leaf": 23,
+      "sourceRenderDimensions": [
+        502,
+        584
+      ],
+      "sourcePixelSha256": "c8f34927fee7736802d9bea73869f4d63b1b7509ebdc250568c02c5d247f78b6",
+      "cropPx": [
+        20,
+        82,
+        482,
+        479
+      ],
+      "cropDimensions": [
+        462,
+        397
+      ],
+      "cropPixelSha256": "6f61caa873552f6af5ad513137bed4f7bfd319e6ab11e2e9a1d5493322ea62b1",
+      "cropPngSha256": "2a982794c9bb98242bfd4568df20212f8e5de8de94d7aa1c6518ba027109ab0c",
+      "description": "Pig at the market",
+      "classicAnchor": "b004",
+      "status": "Source/crop visually verified; rights-qualified original 1922 candidate, not materialized; reproduce and independently recheck before import.",
+      "plannedDestination": "illustrations/historic/1922-cecily-parsley-leaf-023.webp"
+    },
+    {
+      "leaf": 37,
+      "sourceRenderDimensions": [
+        502,
+        584
+      ],
+      "sourcePixelSha256": "0aadddf30cd1a2a3400888685a24d4a89322a2fbd3f3693fb8a14c1f50563932",
+      "cropPx": [
+        20,
+        82,
+        482,
+        479
+      ],
+      "cropDimensions": [
+        462,
+        397
+      ],
+      "cropPixelSha256": "1cede564e4c88434da0d909c5856a4ddabe08b22cf4106db3cc5e86b70a17092",
+      "cropPngSha256": "2aa6b9a1fc519b33ad40250f1907b204993f7758ba36a4c8a77e8a2ab6297e23",
+      "description": "Lost pig beside a signpost",
+      "classicAnchor": "b007",
+      "status": "Source/crop visually verified; rights-qualified original 1922 candidate, not materialized; reproduce and independently recheck before import.",
+      "plannedDestination": "illustrations/historic/1922-cecily-parsley-leaf-037.webp"
+    },
+    {
+      "leaf": 40,
+      "sourceRenderDimensions": [
+        502,
+        584
+      ],
+      "sourcePixelSha256": "40860be9dedabe5c7a0de7b706610642e1518103c8d1af61c8d0386b07a247a4",
+      "cropPx": [
+        20,
+        82,
+        482,
+        479
+      ],
+      "cropDimensions": [
+        462,
+        397
+      ],
+      "cropPixelSha256": "c454590962102af45dd45092800756794f59b0c2eb0149ac2dead342178533fe",
+      "cropPngSha256": "ff6dd6583f8620445163c41b96dfbf2cb3c724482cdb8e067b43b52b0e8d1dc6",
+      "description": "Cat beside hearth",
+      "classicAnchor": "b008",
+      "status": "Source/crop visually verified; rights-qualified original 1922 candidate, not materialized; reproduce and independently recheck before import.",
+      "plannedDestination": "illustrations/historic/1922-cecily-parsley-leaf-040.webp"
+    },
+    {
+      "leaf": 44,
+      "sourceRenderDimensions": [
+        502,
+        584
+      ],
+      "sourcePixelSha256": "9d292d5f018e5cf789766659116b8e34637b6a73e9e4f1cbfe87ab26cb35697f",
+      "cropPx": [
+        20,
+        82,
+        482,
+        479
+      ],
+      "cropDimensions": [
+        462,
+        397
+      ],
+      "cropPixelSha256": "504d3eeba79434cb25b59af17f85f370b2214ce5c39635d14f29edbb4df08ef2",
+      "cropPngSha256": "3aef13596fd1f0941dcc7a95ef2d3a60e51ab4b036732d6952ec44c9216028e0",
+      "description": "Cat and dog at tea table",
+      "classicAnchor": "b009",
+      "status": "Source/crop visually verified; rights-qualified original 1922 candidate, not materialized; reproduce and independently recheck before import.",
+      "plannedDestination": "illustrations/historic/1922-cecily-parsley-leaf-044.webp"
+    },
+    {
+      "leaf": 50,
+      "sourceRenderDimensions": [
+        502,
+        584
+      ],
+      "sourcePixelSha256": "95e2d45ed8d0cb13f69d813fbec689861121a0b38d9acd3fa329416fe152d7f7",
+      "cropPx": [
+        20,
+        82,
+        482,
+        479
+      ],
+      "cropDimensions": [
+        462,
+        397
+      ],
+      "cropPixelSha256": "ac8b16cb32c1723c1cfe737d49be5d38724242903064a7d2ff0f75d55fa00dcc",
+      "cropPngSha256": "68b154da9a7f077d4625336d77c4c7d28f0fee049b3559cccb16736439576420",
+      "description": "Dog in village scene",
+      "classicAnchor": "b011",
+      "status": "Source/crop visually verified; rights-qualified original 1922 candidate, not materialized; reproduce and independently recheck before import.",
+      "plannedDestination": "illustrations/historic/1922-cecily-parsley-leaf-050.webp"
+    },
+    {
+      "leaf": 53,
+      "sourceRenderDimensions": [
+        502,
+        584
+      ],
+      "sourcePixelSha256": "28493341f00dee42fcc8954e3f2e666756c727636635ab925a3fe2b4eda67317",
+      "cropPx": [
+        20,
+        82,
+        482,
+        479
+      ],
+      "cropDimensions": [
+        462,
+        397
+      ],
+      "cropPixelSha256": "6ab0a44790c9d9a545b105e70d63a5153b57a0f7d4212a31bfff9b018fee7b6c",
+      "cropPngSha256": "b368ab64c4bfe0adccbfd7f650186dcc2e5557a2a73e0a3d9e2980cc1bf79e97",
+      "description": "Guinea-pig gardeners watering",
+      "classicAnchor": "b012",
+      "status": "Source/crop visually verified; rights-qualified original 1922 candidate, not materialized; reproduce and independently recheck before import.",
+      "plannedDestination": "illustrations/historic/1922-cecily-parsley-leaf-053.webp"
+    },
+    {
+      "leaf": 57,
+      "sourceRenderDimensions": [
+        502,
+        584
+      ],
+      "sourcePixelSha256": "b39882ca2e38a14c895a2a461e8e5c79931e6343acd2328ffbe44a40499275ef",
+      "cropPx": [
+        20,
+        82,
+        482,
+        479
+      ],
+      "cropDimensions": [
+        462,
+        397
+      ],
+      "cropPixelSha256": "34c4b95e2f9917f3710910e8e1e486e00ef34c64cd93e1d4a6ab85885911be18",
+      "cropPngSha256": "6a3c43434387002ea7a9e70af61923705b912ceef2739324a748153d0d0956fd",
+      "description": "Guinea-pig garden tending",
+      "classicAnchor": "b013",
+      "status": "Source/crop visually verified; rights-qualified original 1922 candidate, not materialized; reproduce and independently recheck before import.",
+      "plannedDestination": "illustrations/historic/1922-cecily-parsley-leaf-057.webp"
+    }
+  ],
+  "holds": "All other illustrations held; in particular ale-themed plates, violent three blind mice (leaf47), and candle/open flame image. No binary assets retained or imported."
+}

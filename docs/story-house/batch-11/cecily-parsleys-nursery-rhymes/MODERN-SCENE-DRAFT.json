@@ -1,0 +1,118 @@
+{
+  "id": "cecily-parsleys-nursery-rhymes",
+  "title": "Cecily Parsley’s Nursery Rhymes",
+  "stage": "hidden-editorial-draft",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original warm Edwardian woodland storybook watercolour; no tracing, no artist imitation",
+    "characters": "Cecily cream rabbit blue apron; white gander russet waistcoat/green hat; five pigs pink/brown-patch/cream/spotty/small pink; grey tabby pale blue shawl, golden puppy teal collar; three mice with apricot/sage/lavender scarves; Tom's scruffy brown-white dog red collar; two guinea pig gardeners sunhats.",
+    "safety": "Modern tea not ale, no animal harm, no disability ridicule, safe adult handling/contained light; three mice tails intact and no pursuit."
+  },
+  "format": "original verse, preserve line breaks",
+  "scenes": [
+    {
+      "id": "cecily-parsley",
+      "title": "Cecily Parsley",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b002"
+      },
+      "classicArtAnchor": "b001",
+      "paragraphs": [
+        "Cecily Parsley set tea on a tray,\nNeighbours came calling almost every day.\nWhen she grew tired, she went down the lane,\n‘I'll have a rest, then invite you again!’"
+      ],
+      "artPlan": "Cecily cream rabbit in blue apron with kettle and cups on table in snug cottage, then gentle garden morning implied by sunlight; tea, no alcohol; no unsafe hot handling."
+    },
+    {
+      "id": "goosey-gander",
+      "title": "Goosey Gander",
+      "sourceBlocks": {
+        "first": "b003",
+        "last": "b003"
+      },
+      "classicArtAnchor": "b003",
+      "paragraphs": [
+        "Goosey Gander, where today?\nThrough the garden, down the way.\nUp the steps and around the chair,\nThen back home to fresh cool air."
+      ],
+      "artPlan": "White goose with russet waistcoat and little green hat walking along cottage garden steps, open door, safe stroll."
+    },
+    {
+      "id": "five-little-pigs",
+      "title": "Five Little Pigs",
+      "sourceBlocks": {
+        "first": "b004",
+        "last": "b007"
+      },
+      "classicArtAnchor": "b007",
+      "paragraphs": [
+        "One little pig went to the stall,\nOne stayed home and heard the call.\nOne shared lunch and one had none—\nSo they shared with everyone.\nOne got lost along the way,\nA friend helped lead him home that day."
+      ],
+      "artPlan": "Exactly five distinct piglets (pink, brown patches, cream, spotty, small pink), tiny village market and home along path; comforting reunion, no distress."
+    },
+    {
+      "id": "pussy-and-the-dog",
+      "title": "Pussy and the Dog",
+      "sourceBlocks": {
+        "first": "b008",
+        "last": "b009"
+      },
+      "classicArtAnchor": "b009",
+      "paragraphs": [
+        "Pussy-cat is warm and snug,\nPuppy pads across the rug.\n‘Hello, friend, how do you do?’\n‘Very well, I'm glad it's you!’"
+      ],
+      "artPlan": "Grey tabby cat in pale blue shawl, small golden puppy with teal collar, chatting comfortably on rug in fireplace room, flame contained and distant."
+    },
+    {
+      "id": "three-little-mice",
+      "title": "Three Little Mice",
+      "sourceBlocks": {
+        "first": "b010",
+        "last": "b010"
+      },
+      "classicArtAnchor": "b010",
+      "paragraphs": [
+        "Three little mice took a walk one day,\nFinding their path in a careful way.\nListening well to the birds and breeze,\nThey found their way home through the trees."
+      ],
+      "artPlan": "Three mice with distinct pale apricot, sage and lavender scarves; adaptive use of ears and small walking canes if useful, smiling in garden path, all tails intact, no pursuit or harm."
+    },
+    {
+      "id": "tom-tinkers-dog",
+      "title": "Tom Tinker's Dog",
+      "sourceBlocks": {
+        "first": "b011",
+        "last": "b011"
+      },
+      "classicArtAnchor": "b011",
+      "paragraphs": [
+        "Woof! Woof! Who's out today?\nTom's little dog is here to play.\nFloppy ears and happy feet,\nA wag for every friend we meet."
+      ],
+      "artPlan": "Small scruffy brown-and-white dog with red collar following smiling adult Tom on cobbled village street, friendly wag, no tools."
+    },
+    {
+      "id": "our-little-garden",
+      "title": "Our Little Garden",
+      "sourceBlocks": {
+        "first": "b012",
+        "last": "b013"
+      },
+      "classicArtAnchor": "b012",
+      "paragraphs": [
+        "In our garden, green and bright,\nSeeds wake up in morning light.\nWe water them with gentle care,\nAnd watch the flowers blooming there."
+      ],
+      "artPlan": "Two guinea pig gardeners with sunhats, tiny vegetable plot and flowers, small watering can, morning light; consistent garden from first to last."
+    },
+    {
+      "id": "ninny-nanny",
+      "title": "Ninny Nanny",
+      "sourceBlocks": {
+        "first": "b014",
+        "last": "b014"
+      },
+      "classicArtAnchor": "b014",
+      "paragraphs": [
+        "Little candle, glowing bright,\nGrown-ups watch your tiny light.\nTwinkle softly through the night,\nBedtime stories feel just right."
+      ],
+      "artPlan": "Safely enclosed glowing candle lantern on high shelf with adult nearby, child-free composition; cosy bedtime books and soft warm light, no exposed flame or handling."
+    }
+  ]
+}

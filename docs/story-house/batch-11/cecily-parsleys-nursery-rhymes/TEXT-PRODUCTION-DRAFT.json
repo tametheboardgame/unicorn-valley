@@ -1,0 +1,336 @@
+{
+  "notice": "Hidden editorial/source draft, not runtime book.json. No artwork generated or imported, publication disabled.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "cecily-parsleys-nursery-rhymes",
+  "title": "Cecily Parsley’s Nursery Rhymes",
+  "originalPublication": 1922,
+  "defaultEdition": "story-house",
+  "description": "Eight cheerful woodland nursery rhymes for reading aloud.",
+  "tags": [
+    "animals",
+    "poetry",
+    "bedtime",
+    "classic"
+  ],
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/23350/23350-h/23350-h.htm",
+    "sha256": "3bdc61f1560656a389c23c6c337cf704dad0898307ab29b52a5f9ead02bd0f4e",
+    "byteCount": 31111,
+    "edition": "Named PG23350, actual New York Frederick Warne & Co Ltd copyright 1922 text; original rhymes, no first-print claim",
+    "extraction": "All 14 div.cpoem groups; span text and line indentation retained. div.cpoem1 publisher advertisements excluded; dedication separately identified.",
+    "title": "Cecily Parsley’s Nursery Rhymes",
+    "author": "Beatrix Potter",
+    "originalPublication": 1922,
+    "rights": "Potter died 1943, original 1922 text and illustrations are PD UK and US. Later apparatus excluded."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "cecily-parsley",
+        "title": "Cecily Parsley",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "cecily-parsley-p1"
+        ],
+        "markdown": "<!-- block:cecily-parsley-p1 -->\nCecily Parsley set tea on a tray,  \nNeighbours came calling almost every day.  \nWhen she grew tired, she went down the lane,  \n‘I'll have a rest, then invite you again!’\n"
+      },
+      {
+        "id": "goosey-gander",
+        "title": "Goosey Gander",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "goosey-gander-p1"
+        ],
+        "markdown": "<!-- block:goosey-gander-p1 -->\nGoosey Gander, where today?  \nThrough the garden, down the way.  \nUp the steps and around the chair,  \nThen back home to fresh cool air.\n"
+      },
+      {
+        "id": "five-little-pigs",
+        "title": "Five Little Pigs",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "five-little-pigs-p1"
+        ],
+        "markdown": "<!-- block:five-little-pigs-p1 -->\nOne little pig went to the stall,  \nOne stayed home and heard the call.  \nOne shared lunch and one had none—  \nSo they shared with everyone.  \nOne got lost along the way,  \nA friend helped lead him home that day.\n"
+      },
+      {
+        "id": "pussy-and-the-dog",
+        "title": "Pussy and the Dog",
+        "path": "chapters/04.md",
+        "blockIds": [
+          "pussy-and-the-dog-p1"
+        ],
+        "markdown": "<!-- block:pussy-and-the-dog-p1 -->\nPussy-cat is warm and snug,  \nPuppy pads across the rug.  \n‘Hello, friend, how do you do?’  \n‘Very well, I'm glad it's you!’\n"
+      },
+      {
+        "id": "three-little-mice",
+        "title": "Three Little Mice",
+        "path": "chapters/05.md",
+        "blockIds": [
+          "three-little-mice-p1"
+        ],
+        "markdown": "<!-- block:three-little-mice-p1 -->\nThree little mice took a walk one day,  \nFinding their path in a careful way.  \nListening well to the birds and breeze,  \nThey found their way home through the trees.\n"
+      },
+      {
+        "id": "tom-tinkers-dog",
+        "title": "Tom Tinker's Dog",
+        "path": "chapters/06.md",
+        "blockIds": [
+          "tom-tinkers-dog-p1"
+        ],
+        "markdown": "<!-- block:tom-tinkers-dog-p1 -->\nWoof! Woof! Who's out today?  \nTom's little dog is here to play.  \nFloppy ears and happy feet,  \nA wag for every friend we meet.\n"
+      },
+      {
+        "id": "our-little-garden",
+        "title": "Our Little Garden",
+        "path": "chapters/07.md",
+        "blockIds": [
+          "our-little-garden-p1"
+        ],
+        "markdown": "<!-- block:our-little-garden-p1 -->\nIn our garden, green and bright,  \nSeeds wake up in morning light.  \nWe water them with gentle care,  \nAnd watch the flowers blooming there.\n"
+      },
+      {
+        "id": "ninny-nanny",
+        "title": "Ninny Nanny",
+        "path": "chapters/08.md",
+        "blockIds": [
+          "ninny-nanny-p1"
+        ],
+        "markdown": "<!-- block:ninny-nanny-p1 -->\nLittle candle, glowing bright,  \nGrown-ups watch your tiny light.  \nTwinkle softly through the night,  \nBedtime stories feel just right.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "Cecily Parsley’s Nursery Rhymes",
+        "navigationTitle": "Cecily Parsley",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002"
+        ],
+        "markdown": "<!-- block:b001 -->\nCecily Parsley lived in a pen,  \nAnd brewed good ale for gentlemen;\n\n<!-- block:b002 -->\nGentlemen came every day,  \nTill Cecily Parsley ran away.\n"
+      },
+      {
+        "id": "page-02",
+        "title": "Cecily Parsley’s Nursery Rhymes",
+        "navigationTitle": "Goosey Gander",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-02.md",
+        "blockIds": [
+          "b003"
+        ],
+        "markdown": "<!-- block:b003 -->\nGoosey, goosey, gander,  \nWhither will you wander?  \nUpstairs and downstairs,  \nAnd in my lady's chamber!\n"
+      },
+      {
+        "id": "page-03",
+        "title": "Cecily Parsley’s Nursery Rhymes",
+        "navigationTitle": "Five Little Pigs",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-03.md",
+        "blockIds": [
+          "b004",
+          "b005",
+          "b006",
+          "b007"
+        ],
+        "markdown": "<!-- block:b004 -->\nThis pig went to market;  \nThis pig stayed at home;\n\n<!-- block:b005 -->\nThis pig had a bit of meat;\n\n<!-- block:b006 -->\nAnd this pig had none;\n\n<!-- block:b007 -->\nThis little pig cried  \nWee! wee! wee!  \nI can't find my way home.\n"
+      },
+      {
+        "id": "page-04",
+        "title": "Cecily Parsley’s Nursery Rhymes",
+        "navigationTitle": "Pussy and the Dog",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-04.md",
+        "blockIds": [
+          "b008",
+          "b009"
+        ],
+        "markdown": "<!-- block:b008 -->\nPussy-cat sits by the fire;  \nHow should she be fair?  \nIn walks the little dog,  \nSays “Pussy! are you there?”\n\n<!-- block:b009 -->\n“How do you do, Mistress Pussy?  \nMistress Pussy, how do you do?”  \n“I thank you kindly, little dog,  \nI fare as well as you!”\n"
+      },
+      {
+        "id": "page-05",
+        "title": "Cecily Parsley’s Nursery Rhymes",
+        "navigationTitle": "Three Little Mice",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-05.md",
+        "blockIds": [
+          "b010"
+        ],
+        "markdown": "<!-- block:b010 -->\nThree blind mice, three blind mice,  \nSee how they run!  \nThey all run after the farmer's wife,  \nAnd she cut off their tails with a carving knife,  \nDid you ever see such a thing in your life  \nAs three blind mice!\n"
+      },
+      {
+        "id": "page-06",
+        "title": "Cecily Parsley’s Nursery Rhymes",
+        "navigationTitle": "Tom Tinker's Dog",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-06.md",
+        "blockIds": [
+          "b011"
+        ],
+        "markdown": "<!-- block:b011 -->\nBow, wow, wow!  \nWhose dog art thou?  \n“I'm little Tom Tinker's dog,  \nBow, wow, wow!”\n"
+      },
+      {
+        "id": "page-07",
+        "title": "Cecily Parsley’s Nursery Rhymes",
+        "navigationTitle": "Our Little Garden",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-07.md",
+        "blockIds": [
+          "b012",
+          "b013"
+        ],
+        "markdown": "<!-- block:b012 -->\nWe have a little garden,  \nA garden of our own,  \nAnd every day we water there  \nThe seeds that we have sown.\n\n<!-- block:b013 -->\nWe love our little garden,  \nAnd tend it with such care,  \nYou will not find a faded leaf  \nOr blighted blossom there.\n"
+      },
+      {
+        "id": "page-08",
+        "title": "Cecily Parsley’s Nursery Rhymes",
+        "navigationTitle": "Ninny Nanny",
+        "headingEditorial": true,
+        "path": "editions/full-classic/pages/page-08.md",
+        "blockIds": [
+          "b014"
+        ],
+        "markdown": "<!-- block:b014 -->\nNinny nanny netticoat,  \nIn a white petticoat,  \nWith a red nose,—  \nThe longer she stands,  \nThe shorter she grows.\n"
+      }
+    ],
+    "contentNote": "Original 1922 collection includes ale and the historical Three Blind Mice rhyme with implied animal injury; Modern uses gentle alternatives.",
+    "verseLineBreaks": true
+  },
+  "visualBible": {
+    "style": "Original warm Edwardian woodland storybook watercolour; no tracing, no artist imitation",
+    "characters": "Cecily cream rabbit blue apron; white gander russet waistcoat/green hat; five pigs pink/brown-patch/cream/spotty/small pink; grey tabby pale blue shawl, golden puppy teal collar; three mice with apricot/sage/lavender scarves; Tom's scruffy brown-white dog red collar; two guinea pig gardeners sunhats.",
+    "safety": "Modern tea not ale, no animal harm, no disability ridicule, safe adult handling/contained light; three mice tails intact and no pursuit."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-cecily-parsley",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/cecily-parsleys-nursery-rhymes-01-cecily-parsley.webp",
+      "scenePlan": "Cecily cream rabbit in blue apron with kettle and cups on table in snug cottage, then gentle garden morning implied by sunlight; tea, no alcohol; no unsafe hot handling.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "cecily-parsley-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b001"
+      }
+    },
+    {
+      "id": "generated-02-goosey-gander",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/cecily-parsleys-nursery-rhymes-02-goosey-gander.webp",
+      "scenePlan": "White goose with russet waistcoat and little green hat walking along cottage garden steps, open door, safe stroll.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "goosey-gander-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-02.md",
+        "blockId": "b003"
+      }
+    },
+    {
+      "id": "generated-03-five-little-pigs",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/cecily-parsleys-nursery-rhymes-03-five-little-pigs.webp",
+      "scenePlan": "Exactly five distinct piglets (pink, brown patches, cream, spotty, small pink), tiny village market and home along path; comforting reunion, no distress.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "five-little-pigs-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-03.md",
+        "blockId": "b007"
+      }
+    },
+    {
+      "id": "generated-04-pussy-and-the-dog",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/cecily-parsleys-nursery-rhymes-04-pussy-and-the-dog.webp",
+      "scenePlan": "Grey tabby cat in pale blue shawl, small golden puppy with teal collar, chatting comfortably on rug in fireplace room, flame contained and distant.",
+      "modern": {
+        "chapter": "chapters/04.md",
+        "blockId": "pussy-and-the-dog-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-04.md",
+        "blockId": "b009"
+      }
+    },
+    {
+      "id": "generated-05-three-little-mice",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/cecily-parsleys-nursery-rhymes-05-three-little-mice.webp",
+      "scenePlan": "Three mice with distinct pale apricot, sage and lavender scarves; adaptive use of ears and small walking canes if useful, smiling in garden path, all tails intact, no pursuit or harm.",
+      "modern": {
+        "chapter": "chapters/05.md",
+        "blockId": "three-little-mice-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-05.md",
+        "blockId": "b010"
+      }
+    },
+    {
+      "id": "generated-06-tom-tinkers-dog",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/cecily-parsleys-nursery-rhymes-06-tom-tinkers-dog.webp",
+      "scenePlan": "Small scruffy brown-and-white dog with red collar following smiling adult Tom on cobbled village street, friendly wag, no tools.",
+      "modern": {
+        "chapter": "chapters/06.md",
+        "blockId": "tom-tinkers-dog-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-06.md",
+        "blockId": "b011"
+      }
+    },
+    {
+      "id": "generated-07-our-little-garden",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/cecily-parsleys-nursery-rhymes-07-our-little-garden.webp",
+      "scenePlan": "Two guinea pig gardeners with sunhats, tiny vegetable plot and flowers, small watering can, morning light; consistent garden from first to last.",
+      "modern": {
+        "chapter": "chapters/07.md",
+        "blockId": "our-little-garden-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-07.md",
+        "blockId": "b012"
+      }
+    },
+    {
+      "id": "generated-08-ninny-nanny",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/cecily-parsleys-nursery-rhymes-08-ninny-nanny.webp",
+      "scenePlan": "Safely enclosed glowing candle lantern on high shelf with adult nearby, child-free composition; cosy bedtime books and soft warm light, no exposed flame or handling.",
+      "modern": {
+        "chapter": "chapters/08.md",
+        "blockId": "ninny-nanny-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-08.md",
+        "blockId": "b014"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-cecily-parsley",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "Eight original source/crop verified candidates; no files materialized.",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 8
+  }
+}

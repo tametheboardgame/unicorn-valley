@@ -1,0 +1,183 @@
+{
+  "id": "cecily-parsleys-nursery-rhymes",
+  "stage": "hidden-source-draft",
+  "source": {
+    "url": "https://www.gutenberg.org/files/23350/23350-h/23350-h.htm",
+    "sha256": "3bdc61f1560656a389c23c6c337cf704dad0898307ab29b52a5f9ead02bd0f4e",
+    "byteCount": 31111,
+    "edition": "Named PG23350, actual New York Frederick Warne & Co Ltd copyright 1922 text; original rhymes, no first-print claim",
+    "extraction": "All 14 div.cpoem groups; span text and line indentation retained. div.cpoem1 publisher advertisements excluded; dedication separately identified.",
+    "title": "Cecily Parsley’s Nursery Rhymes",
+    "author": "Beatrix Potter",
+    "originalPublication": 1922,
+    "rights": "Potter died 1943, original 1922 text and illustrations are PD UK and US. Later apparatus excluded."
+  },
+  "counts": {
+    "blocks": 14,
+    "sourceParagraphs": 14,
+    "words": 234,
+    "verseLines": 46
+  },
+  "originalParagraphs": [
+    "Cecily Parsley lived in a pen,\nAnd brewed good ale for gentlemen;",
+    "Gentlemen came every day,\nTill Cecily Parsley ran away.",
+    "Goosey, goosey, gander,\nWhither will you wander?\nUpstairs and downstairs,\nAnd in my lady's chamber!",
+    "This pig went to market;\nThis pig stayed at home;",
+    "This pig had a bit of meat;",
+    "And this pig had none;",
+    "This little pig cried\nWee! wee! wee!\nI can't find my way home.",
+    "Pussy-cat sits by the fire;\nHow should she be fair?\nIn walks the little dog,\nSays “Pussy! are you there?”",
+    "“How do you do, Mistress Pussy?\nMistress Pussy, how do you do?”\n“I thank you kindly, little dog,\nI fare as well as you!”",
+    "Three blind mice, three blind mice,\nSee how they run!\nThey all run after the farmer's wife,\nAnd she cut off their tails with a carving knife,\nDid you ever see such a thing in your life\nAs three blind mice!",
+    "Bow, wow, wow!\nWhose dog art thou?\n“I'm little Tom Tinker's dog,\nBow, wow, wow!”",
+    "We have a little garden,\nA garden of our own,\nAnd every day we water there\nThe seeds that we have sown.",
+    "We love our little garden,\nAnd tend it with such care,\nYou will not find a faded leaf\nOr blighted blossom there.",
+    "Ninny nanny netticoat,\nIn a white petticoat,\nWith a red nose,—\nThe longer she stands,\nThe shorter she grows."
+  ],
+  "blocks": [
+    {
+      "text": "Cecily Parsley lived in a pen,\nAnd brewed good ale for gentlemen;",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 1em;"
+      ],
+      "id": "b001",
+      "poemId": "cecily-parsley"
+    },
+    {
+      "text": "Gentlemen came every day,\nTill Cecily Parsley ran away.",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 1em;"
+      ],
+      "id": "b002",
+      "poemId": "cecily-parsley"
+    },
+    {
+      "text": "Goosey, goosey, gander,\nWhither will you wander?\nUpstairs and downstairs,\nAnd in my lady's chamber!",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 2em;",
+        "margin-left: 1em;",
+        "margin-left: 2em;"
+      ],
+      "id": "b003",
+      "poemId": "goosey-gander"
+    },
+    {
+      "text": "This pig went to market;\nThis pig stayed at home;",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 2em;"
+      ],
+      "id": "b004",
+      "poemId": "five-little-pigs"
+    },
+    {
+      "text": "This pig had a bit of meat;",
+      "indents": [
+        "margin-left: 1em;"
+      ],
+      "id": "b005",
+      "poemId": "five-little-pigs"
+    },
+    {
+      "text": "And this pig had none;",
+      "indents": [
+        "margin-left: 1em;"
+      ],
+      "id": "b006",
+      "poemId": "five-little-pigs"
+    },
+    {
+      "text": "This little pig cried\nWee! wee! wee!\nI can't find my way home.",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 3em;",
+        "margin-left: 1em;"
+      ],
+      "id": "b007",
+      "poemId": "five-little-pigs"
+    },
+    {
+      "text": "Pussy-cat sits by the fire;\nHow should she be fair?\nIn walks the little dog,\nSays “Pussy! are you there?”",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 2em;",
+        "margin-left: 1em;",
+        "margin-left: 2em;"
+      ],
+      "id": "b008",
+      "poemId": "pussy-and-the-dog"
+    },
+    {
+      "text": "“How do you do, Mistress Pussy?\nMistress Pussy, how do you do?”\n“I thank you kindly, little dog,\nI fare as well as you!”",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 2em;",
+        "margin-left: 1em;",
+        "margin-left: 2em;"
+      ],
+      "id": "b009",
+      "poemId": "pussy-and-the-dog"
+    },
+    {
+      "text": "Three blind mice, three blind mice,\nSee how they run!\nThey all run after the farmer's wife,\nAnd she cut off their tails with a carving knife,\nDid you ever see such a thing in your life\nAs three blind mice!",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 2em;",
+        "margin-left: 1em;",
+        "margin-left: 1em;",
+        "margin-left: 1em;",
+        "margin-left: 2em;"
+      ],
+      "id": "b010",
+      "poemId": "three-little-mice"
+    },
+    {
+      "text": "Bow, wow, wow!\nWhose dog art thou?\n“I'm little Tom Tinker's dog,\nBow, wow, wow!”",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 3em;",
+        "margin-left: 1em;",
+        "margin-left: 3em;"
+      ],
+      "id": "b011",
+      "poemId": "tom-tinkers-dog"
+    },
+    {
+      "text": "We have a little garden,\nA garden of our own,\nAnd every day we water there\nThe seeds that we have sown.",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 3em;",
+        "margin-left: 1em;",
+        "margin-left: 3em;"
+      ],
+      "id": "b012",
+      "poemId": "our-little-garden"
+    },
+    {
+      "text": "We love our little garden,\nAnd tend it with such care,\nYou will not find a faded leaf\nOr blighted blossom there.",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 3em;",
+        "margin-left: 1em;",
+        "margin-left: 3em;"
+      ],
+      "id": "b013",
+      "poemId": "our-little-garden"
+    },
+    {
+      "text": "Ninny nanny netticoat,\nIn a white petticoat,\nWith a red nose,—\nThe longer she stands,\nThe shorter she grows.",
+      "indents": [
+        "margin-left: 1em;",
+        "margin-left: 1em;",
+        "margin-left: 3em;",
+        "margin-left: 1em;",
+        "margin-left: 3em;"
+      ],
+      "id": "b014",
+      "poemId": "ninny-nanny"
+    }
+  ]
+}

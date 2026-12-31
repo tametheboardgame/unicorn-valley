@@ -1,0 +1,69 @@
+{
+  "id": "the-ant-and-the-grasshopper",
+  "title": "The Ant and the Grasshopper",
+  "stage": "hidden-editorial-draft",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original miniature insect-world storybook watercolour; no tracing or artist imitation",
+    "characters": "Green grasshopper with mustard scarf, reddish-brown ant blue cap; same meadow and nest in summer and winter; tiny scale consistent.",
+    "safety": "No starvation imagery, no shaming; compassionate ending preserves planning-ahead lesson."
+  },
+  "format": "original prose",
+  "scenes": [
+    {
+      "id": "summer-work-and-play",
+      "title": "Summer Work and Play",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b001"
+      },
+      "classicArtAnchor": "b001",
+      "paragraphs": [
+        "On a sunny summer's day a grasshopper danced and sang in the meadow. An ant was carrying seeds back to the nest, one tiny load at a time."
+      ],
+      "artPlan": "Green grasshopper with mustard scarf sitting on grass stem, reddish-brown ant with blue cap carrying seed toward small anthill, golden summer field."
+    },
+    {
+      "id": "a-friendly-reminder",
+      "title": "A Friendly Reminder",
+      "sourceBlocks": {
+        "first": "b002",
+        "last": "b003"
+      },
+      "classicArtAnchor": "b003",
+      "paragraphs": [
+        "‘Come and sing with me!’ called the grasshopper. ‘There is plenty to eat!’",
+        "‘I'd love to sing later,’ said the ant, ‘but winter will be cold. I'm saving food for the days when we can't find any.’"
+      ],
+      "artPlan": "Same ant pauses with seed while friendly grasshopper beckons; meadow, nest trail visible, warm summer colours."
+    },
+    {
+      "id": "winter-arrives",
+      "title": "Winter Arrives",
+      "sourceBlocks": {
+        "first": "b004",
+        "last": "b004"
+      },
+      "classicArtAnchor": "b004",
+      "paragraphs": [
+        "The grasshopper kept playing instead of gathering food. Months passed and the meadow turned frosty. Now the grasshopper was hungry, and the seeds were hidden under the snow.",
+        "The ants had been preparing and had a warm home with plenty to eat."
+      ],
+      "artPlan": "Same grasshopper wearing mustard scarf, cold but healthy and safe in snow, ant nest entrance with warm light, non-graphic; same meadow seasonal transformation."
+    },
+    {
+      "id": "a-new-plan",
+      "title": "A New Plan",
+      "sourceBlocks": {
+        "first": "b005",
+        "last": "b005"
+      },
+      "classicArtAnchor": "b005",
+      "paragraphs": [
+        "The grasshopper understood. The ants kindly shared a little food while the grasshopper promised to save some supplies the next summer.",
+        "There is time for work and time for play. Planning ahead helps us all, and kindness makes difficult days a little easier."
+      ],
+      "artPlan": "Ant and grasshopper seated together at sheltered tiny table sharing seeds, golden warm light, cheerful; no shaming or starvation."
+    }
+  ]
+}

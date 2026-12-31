@@ -1,0 +1,41 @@
+{
+  "status": "hidden source-only receipt, no asset materialized",
+  "source": {
+    "edition": "Joseph Jacobs The Fables of Aesop, 1894 Macmillan, actual Boston Public Library rare book copy",
+    "illustrator": "Richard Heighway",
+    "rights": "Original 1894 illustrations attributed in edition and BPL catalogue. Heighway death dated 1917 in Philadelphia library authority, 1901 in Victorian Web; both place creator death >70 years ago. Public domain UK/US; no later binder imagery.",
+    "url": "https://archive.org/download/fablesofsopsel00kely/fablesofsopsel00kely.pdf",
+    "catalogue": "https://archive.org/details/fablesofsopsel00kely",
+    "sha256": "7bbd4e3d600077ebf341b2e0c3a0d61511ac6cbcf9b9be0a98f00c7b92977f7f",
+    "bytes": 15145304,
+    "leaves": 268
+  },
+  "render": "PyMuPDF RGB alpha false Matrix(2,2); exact coordinate crop using Pillow RGB; PNG and pixel hashes checked on two consecutive fetches",
+  "candidates": [
+    {
+      "leaf": 119,
+      "sourceRenderDimensions": [
+        754,
+        1208
+      ],
+      "sourcePixelSha256": "c46fb0526a917de254582e5b4a6f8f9b163c48ffb4834312ad487d3403522064",
+      "cropPx": [
+        92,
+        581,
+        710,
+        933
+      ],
+      "cropDimensions": [
+        618,
+        352
+      ],
+      "cropPixelSha256": "cb24a36a092e984c9585bd5285346189de972019aa07cfa9d6609338bad5a581",
+      "cropPngSha256": "8535b7dc697d21249b9bc6cd5091b86ecdd9f1ba95e660a566e1eb55e17291ba",
+      "description": "Original decorative black-and-white vignette of grasshopper and ant in woodland at end of printed page 87; no graphic injury or starvation.",
+      "classicAnchor": "b005",
+      "status": "Original source/crop visually reviewed and source rights-qualified; reproduce and independently recheck before final import.",
+      "plannedDestination": "illustrations/historic/1894-jacobs-leaf-119.webp"
+    }
+  ],
+  "holds": "All other art held; do not include source title lettering, printed text, ornamental moral text or unrelated adjacent illustrations. No binary upload or import."
+}

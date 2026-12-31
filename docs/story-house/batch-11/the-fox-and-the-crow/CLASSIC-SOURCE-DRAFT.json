@@ -1,0 +1,53 @@
+{
+  "id": "the-fox-and-the-crow",
+  "stage": "hidden-source-draft",
+  "source": {
+    "url": "https://www.gutenberg.org/files/28/28-h/28-h.htm",
+    "sha256": "f89603530843d0fdaa66af495ce67a1b2a64a8e94eab2e74bd5180787ca89e0e",
+    "byteCount": 126859,
+    "edition": "Joseph Jacobs, The Fables of Aesop, actual 1894 Macmillan title-page text; PG28 named digital witness",
+    "extraction": "Exact chapter chap08, three original p blocks; first long paragraph split into three contiguous sentence-boundary chunks for reader anchors and rejoin check. Preserve PG variants and final two-line verse; exclude collection preface/history and other fables.",
+    "title": "The Fox and the Crow",
+    "author": "Aesop; retold by Joseph Jacobs",
+    "originalPublication": 1894,
+    "rights": "Joseph Jacobs died 1916; 1894 retelling and original Richard Heighway illustrations PD UK/US (Heighway died before 1920 even conflicting authority records). Later apparatus excluded."
+  },
+  "counts": {
+    "blocks": 5,
+    "sourceParagraphs": 3,
+    "words": 176,
+    "verseLines": 2
+  },
+  "originalParagraphs": [
+    "A Fox once saw a Crow fly off with a piece of cheese in its beak and settle on a branch of a tree. “That’s for me, as I am a Fox,” said Master Reynard, and he walked up to the foot of the tree. “Good-day, Mistress Crow,” he cried. “How well you are looking to-day: how glossy your feathers; how bright your eye. I feel sure your voice must surpass that of other birds, just as your figure does; let me hear but one song from you that I may greet you as the Queen of Birds.” The Crow lifted up her head and began to caw her best, but the moment she opened her mouth the piece of cheese fell to the ground, only to be snapped up by Master Fox. “That will do,” said he. “That was all I wanted. In exchange for your cheese I will give you a piece of advice for the future—",
+    "“Do not trust flatterers.”",
+    "The Flatter doth rob by stealth,\nHis victim, both of Wit and Wealth."
+  ],
+  "blocks": [
+    {
+      "id": "b001",
+      "text": "A Fox once saw a Crow fly off with a piece of cheese in its beak and settle on a branch of a tree. “That’s for me, as I am a Fox,” said Master Reynard, and he walked up to the foot of the tree.",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b002",
+      "text": "“Good-day, Mistress Crow,” he cried. “How well you are looking to-day: how glossy your feathers; how bright your eye. I feel sure your voice must surpass that of other birds, just as your figure does; let me hear but one song from you that I may greet you as the Queen of Birds.” The Crow lifted up her head and began to caw her best, but the moment she opened her mouth the piece of cheese fell to the ground, only to be snapped up by Master Fox.",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b003",
+      "text": "“That will do,” said he. “That was all I wanted. In exchange for your cheese I will give you a piece of advice for the future—",
+      "sourceParagraph": 1
+    },
+    {
+      "id": "b004",
+      "text": "“Do not trust flatterers.”",
+      "sourceParagraph": 2
+    },
+    {
+      "id": "b005",
+      "text": "The Flatter doth rob by stealth,\nHis victim, both of Wit and Wealth.",
+      "sourceParagraph": 3
+    }
+  ]
+}
