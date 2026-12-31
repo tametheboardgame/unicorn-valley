@@ -1,0 +1,142 @@
+{
+	"title": "the-enchanted-castle",
+	"state": "8 exact Drive-staged original assets preserved after executor reset; 4 other original selections retained in active tool session but unstaged; no duplicate upload; no manifests or publication until all sources verified",
+	"planned": 26,
+	"staged": 8,
+	"selected": [
+		{
+			"id": "01-a-holiday-that-went-wrong",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-01-a-holiday-that-went-wrong.png",
+			"driveId": "1fVqFda0qNSuDO43yy0YeSs9v4cB_Ubj_",
+			"sourceSha256": "53cc6a70383ace29cf391608702449504fd644fafa0c0a9bac37e1d74cefe0c9",
+			"sourceBytes": 3517985,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: exact three siblings and adult Mademoiselle, cast wardrobe and school doorway, picnic basket; no other people or text.",
+			"alt": "Gerald, Kathleen and Jimmy smile at Mademoiselle beside the school doorway, carrying their picnic basket."
+		},
+		{
+			"id": "02-the-sleeping-princess",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-02-the-sleeping-princess.png",
+			"driveId": "1i1exXO9rW6M9PeIxE4iuSa1XhBuM5bO4",
+			"sourceSha256": "e052ea53b56aafbaf87901e17969f5c51eed750782c28df77167a18e4021825f",
+			"sourceBytes": 3579959,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: four exact distinct children, pink embroidered Mabel, red wool/sundial, Jimmy calls respectfully from safe distance, no kiss.",
+			"alt": "Gerald, Kathleen and Jimmy follow scarlet wool to Mabel, asleep beside a sundial; Jimmy calls to her gently."
+		},
+		{
+			"id": "03-the-secret-treasure-room",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-03-the-secret-treasure-room.png",
+			"driveId": "1RB4cRraoM4OMNNtWG42psClzUcZsdhB0",
+			"sourceSha256": "2ee671c820639053d44d092f3ca1ba6ac53a0112b9ad8dc572251e38eb04f933",
+			"sourceBytes": 3487213,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: exact four children, pink Mabel holds small plain metal circlet, starry ceiling carved oak and blue velvet shelves.",
+			"alt": "Mabel shows the three siblings a small plain ring in the castle's secret treasure chamber."
+		},
+		{
+			"id": "05-breakfast-with-no-fourth-guest",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-05-breakfast-with-no-fourth-guest.png",
+			"driveId": "1ZTgzcjsaLVybFDTeh11bptoVJ0ZrCSxg",
+			"sourceSha256": "fc9d43a683065df0c50b1a23fe60325dba543b32e2729c844dd92aeb20e66138",
+			"sourceBytes": 3131288,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: anchor siblings only visible, fourth empty place and one floating slice of toast. Mabel fully invisible.",
+			"alt": "At breakfast the three siblings watch a slice of toast float above Mabel’s empty place."
+		},
+		{
+			"id": "06-a-vanishing-magician",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-06-a-vanishing-magician.png",
+			"driveId": "1GIBKTFCbzCAibzEUpKgtKJeJ5BHB8QjJ",
+			"sourceSha256": "2bb3b3fccfd7cb294bea9398a70fcc4650e38b11880791a46c6ce347cd091d7c",
+			"sourceBytes": 3565157,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: ordinary plum Mabel exact identity, Kathleen and Jimmy, Gerald invisible, magician lifts empty shawl, period fair.",
+			"alt": "Mabel, Kathleen and Jimmy watch the astonished magician lift an empty shawl because Gerald has vanished."
+		},
+		{
+			"id": "07-marble-footsteps",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-07-marble-footsteps.png",
+			"driveId": "1c1JKy_vYLcS8QbhNmz1r9H9HhdTM7_cd",
+			"sourceSha256": "d7558c33366fc593c05d17d9f6d00a54f6e34df8559f8ccb92e8eb96b38bcc59",
+			"sourceBytes": 3837102,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: estate architecture anchor, twilight lake/temple, moving fully draped pale marble statues and great stone dinosaur, invisible Gerald absent.",
+			"alt": "Moonlit marble statues and a great stone creature come to life beside the estate's lake."
+		},
+		{
+			"id": "09-seven-hours",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-09-seven-hours.png",
+			"driveId": "1kwGHSDJ-MhtgGoUNsD7TrHQAI-BO9opb",
+			"sourceSha256": "92c6dcfc61739fd2ba2b2e71ee7e61309bef648982d312e28cec35dcb4d372a2",
+			"sourceBytes": 3390293,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: Mademoiselle navy blouse cream skirt, same face loose blue-black hair, girls smile, boys prepare stage, no ring.",
+			"alt": "Kathleen and Mabel admire Mademoiselle’s suddenly flowing hair while Gerald and Jimmy prepare their play."
+		},
+		{
+			"id": "19-a-room-beneath-the-island",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-19-a-room-beneath-the-island.png",
+			"driveId": "1APD4m9Lsz68X1HGu9t0tKtBlV5wDf--o",
+			"sourceSha256": "24428b08b66c6ce9fd549507060c5616980c7fd93f1c5391c9cde8bce368f4b4",
+			"sourceBytes": 3167289,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: four normal-colour exact friends, luminous hall architecture white columns/dream windows, Psyche butterfly-wing draped sculpture.",
+			"alt": "The four friends discover a magnificent hidden hall with dreamlike windows and a butterfly-winged statue of Psyche."
+		}
+	],
+	"pendingSelected": [
+		{
+			"id": "04-a-princess-is-really-mabel",
+			"sourceSha256": "b14a3b6fa94d1eb529ed2bed6a3557c0ed42510c4eaeda77ef331f077d7d9df8",
+			"sourceBytes": 3317154
+		},
+		{
+			"id": "08-a-useful-secret",
+			"sourceSha256": "cc6b377c21d0febd73e6ed3ccdb92cee4ecd6be6715354c44d967ef3f7504e31",
+			"sourceBytes": 3665556
+		},
+		{
+			"id": "10-a-play-that-became-too-real",
+			"sourceSha256": "4ed3b3c92e77cb8ccc48b856e84a3e405170c4e52c21b5604335842d490dc09b",
+			"sourceBytes": 3823297
+		},
+		{
+			"id": "cover",
+			"bytes": 3640720,
+			"sha": "97f3b9fd01205487e614153f87948db580b6f1e7956b58c35bdfe68a2225979d"
+		}
+	]
+}
