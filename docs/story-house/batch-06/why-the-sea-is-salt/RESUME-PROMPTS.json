@@ -1,0 +1,71 @@
+{
+  "titleId": "why-the-sea-is-salt",
+  "status": "planned",
+  "selectedCount": 0,
+  "scenes": [
+    {
+      "id": "01-a-christmas-wish",
+      "chapter": "m01",
+      "classicAnchor": "c-p004",
+      "prompt": "Two adult brothers outside fine snow-covered farmhouse, poorer brother receives a wrapped small parcel of ham, no explicit meat/blood, humble hopeful expression; richer burgundy coat, poorer patched teal/olive garment. Warm Norwegian winter scene.",
+      "alt": "The poorer brother receives a parcel of food on Christmas Eve.",
+      "stage": "planned"
+    },
+    {
+      "id": "02-the-woodcutter",
+      "chapter": "m02",
+      "classicAnchor": "c-p010",
+      "prompt": "Poor brother same scarf and teal/olive clothes talks to elderly white-bearded woodcutter beside old wooden doorway under hillside, lantern, soft snow, axe safely resting on chopping block, no actual action.",
+      "alt": "The old woodcutter directs the traveller to the strange hall.",
+      "stage": "planned"
+    },
+    {
+      "id": "03-a-strange-bargain",
+      "chapter": "m03",
+      "classicAnchor": null,
+      "prompt": "Same poor brother inside golden-lit fantastical timber hall among four friendly woodland spirits wearing modest earthy tunics; one holds wrapped food parcel, another indicates ONE small exact granite hand-quern with brass band, upright offset wood handle and engraved spiral. Clear mill shape anchor for later scenes, not demonic.",
+      "alt": "The woodland spirits trade a little magical hand-mill for the food parcel.",
+      "stage": "planned"
+    },
+    {
+      "id": "04-christmas-at-last",
+      "chapter": "m04",
+      "classicAnchor": "c-p017",
+      "prompt": "Warm modest cottage room, same poorer brother and wife, joyful astonishment at exact granite hand-quern turning on table, candles, tablecloth, bread, warm stew and festive foliage appearing in golden magical sparkles. Show full mill consistently.",
+      "alt": "The little mill makes a wonderful Christmas feast for the family.",
+      "stage": "planned"
+    },
+    {
+      "id": "05-rich-brothers-bargain",
+      "chapter": "m05",
+      "classicAnchor": "c-p023",
+      "prompt": "Warm summer harvest, brothers beside farmhouse yard, same exact portable granite mill on sturdy wooden table; rich brother gives pouch of coins, kind but cautious poor brother. Sunlit hayfield and barn in distance; no snow.",
+      "alt": "The rich brother buys the magical mill during the hay harvest.",
+      "stage": "planned"
+    },
+    {
+      "id": "06-flood-of-dinner",
+      "chapter": "m06",
+      "classicAnchor": "c-p029",
+      "prompt": "Funny non-graphic absurd flood of soup, rounded loaves and silvery stylised herrings flows from timber kitchen down shallow sloping yard; rich brother hurries safely uphill, family/hayworkers at distance safe and surprised, one mill visible on table inside doorway if possible. No person drowning, no unsafe instructions.",
+      "alt": "A comical flood of dinner pours down the hill.",
+      "stage": "planned"
+    },
+    {
+      "id": "07-golden-house",
+      "chapter": "m07",
+      "classicAnchor": "c-p037",
+      "prompt": "Bright Norwegian fjord-side golden-clad farmhouse, exact mill on table outdoors, captain with navy coat red knitted cap offers pouch of coins to same poorer brother, wooden cream-sailed ship moored offshore. One mill, clear owner and captain.",
+      "alt": "A sailor buys the mill near the golden house by the sea.",
+      "stage": "planned"
+    },
+    {
+      "id": "08-salty-sea",
+      "chapter": "m08",
+      "classicAnchor": "c-p040",
+      "prompt": "Magical underwater ending, same exact granite quern with brass band and wooden handle sits among shells and seaweed on sandy seabed, fine sparkling streams of white salt crystals drifting upward, soft sun rays and blue fish, small far-off submerged wooden cargo ship silhouette if not distracting, no people or death. Cover-safe composition, mill centre.",
+      "alt": "The magical hand-mill still releases salt beneath the sea.",
+      "stage": "planned"
+    }
+  ]
+}

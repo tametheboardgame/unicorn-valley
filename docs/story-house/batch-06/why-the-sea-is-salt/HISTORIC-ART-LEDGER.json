@@ -1,0 +1,38 @@
+{
+  "titleId": "why-the-sea-is-salt",
+  "assets": [
+    {
+      "id": "ford-1889-quern-barter",
+      "artist": "Henry Justice Ford (1860–1941)",
+      "sourceTitle": "The Blue Fairy Book, edited by Andrew Lang, London: Longmans, Green and Co., 1889, p137",
+      "sourcePage": "https://en.wikisource.org/wiki/Page:Lange_-_The_Blue_Fairy_Book.djvu/171",
+      "sourcePhysicalLeaf": 171,
+      "printedPage": 137,
+      "sourceFilePage": "https://commons.wikimedia.org/wiki/File:The_Blue_Fairy_Book,_p._137.jpg",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/The_Blue_Fairy_Book%2C_p._137.jpg",
+      "sourceSha256": "69748ac287f06ceed6ef172502e1b678032957f87bbb47339bd74414878abed8",
+      "sourceDimensions": [1654, 1177],
+      "sourcePageSha256": "f5e317fac91a0da3885a114f92614401ebb7ff007f87cfb6b5d956311d4769a5",
+      "titleLeafSha256": "dc66e016c505c5fb89c26108837705a934f95402c313c5a008ae35576f07d6cc",
+      "titleLeaf": 9,
+      "creditEvidence": "Actual 1889 print title page credits Ford and G. P. Jacomb Hood; lower right plate visibly signed H J Ford, same signature and composition matching original bound print. RA/Getty Ford dates 1860–1941. No modern redraw.",
+      "path": "historic/ford-1889-quern-barter.webp",
+      "dimensions": [1600, 1139],
+      "sizeBytes": 711704,
+      "outputSha256": "1eb44c8e4791a253af2fdba0f4244e129aa4f0dc23775f3be7c9263ad7bc2b15",
+      "outputGitBlobSha": "05bce8426ddf2795d6ce7922ad3550ef7f9accb4",
+      "classicOnly": true,
+      "classicAnchor": "c-p012",
+      "alt": "A traveller barters his food with a gathering of horned figures in the strange hall.",
+      "coverCandidate": false,
+      "visualReview": "Actual full-frame source JPEG, bound leaf and decoded output visually compared. Border and signature intact, no stray text or annotations; horned figures/trident, no depicted harm. Classic-only, not for young default.",
+      "rights": "1889 publication, author/artist death years satisfy UK and US public domain; Commons mechanical scan PD, separately attributed alternate historical art; not claimed original to 1859 text."
+    }
+  ],
+  "excludedCandidates": [
+    {
+      "source": "PG64189",
+      "reason": "Search found story title mentioned only in introductory text, no matching titled story/art. Prior known Blackburn/Corner engraver rights uncertain; no assumed equivalent or later Kay Nielsen art."
+    }
+  ]
+}
