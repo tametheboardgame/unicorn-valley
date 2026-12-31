@@ -362,7 +362,7 @@
           },
           "editorialNote": "1903",
           "kind": "short-form/poetry",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         },
         {
           "order": 2,
@@ -379,7 +379,7 @@
           },
           "editorialNote": "1906",
           "kind": "short-form/poetry",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         },
         {
           "order": 3,
@@ -396,7 +396,7 @@
           },
           "editorialNote": "Hansel and Grethel",
           "kind": "short-form/poetry",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         },
         {
           "order": 4,
@@ -413,7 +413,7 @@
           },
           "editorialNote": "Snow-white (not Snow-White and Rose-Red)",
           "kind": "short-form/poetry",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         },
         {
           "order": 5,
@@ -430,7 +430,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         },
         {
           "order": 6,
@@ -447,7 +447,7 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "short-form/poetry",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         },
         {
           "order": 7,
@@ -464,7 +464,7 @@
           },
           "editorialNote": "The Tinder-box",
           "kind": "short-form/poetry",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         },
         {
           "order": 8,
@@ -481,7 +481,7 @@
           },
           "editorialNote": "The Three Billy-goats Gruff",
           "kind": "short-form/poetry",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         },
         {
           "order": 9,
@@ -498,7 +498,7 @@
           },
           "editorialNote": "The Little Old Woman and Her Pig",
           "kind": "short-form/poetry",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         },
         {
           "order": 10,
@@ -514,11 +514,31 @@
           },
           "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
           "kind": "long-form/collection",
-          "stage": "qualified_candidate_pending_protected_ci"
+          "stage": "released_verified"
         }
       ],
       "targetAfterBatch": 57,
-      "status": "qualified_candidate_pending_protected_ci"
+      "status": "released_verified",
+      "release": {
+        "pullRequest": 467,
+        "candidateCommit": "00c3fb858d46f9a5dd8af42b6245793017992146",
+        "productCommit": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
+        "tree": "91f14137986a25e3afeb0ada6a878bf67d5493da",
+        "candidateCI": 52844634274,
+        "assetVerification": 52844627000,
+        "immutableSmoke": 52844634265,
+        "productionSmoke": 52850690374,
+        "mainCI": 52850690342,
+        "verifiedAt": "2026-12-30T22:54:22Z",
+        "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
+        "titles": 57,
+        "editions": 105,
+        "pages": 2152,
+        "modernIllustrations": 109,
+        "historicIllustrations": 76,
+        "readerPageVisits": 1070,
+        "decodedPlacements": 706
+      }
     },
     {
       "id": "SH2-B05",
@@ -1947,9 +1967,9 @@
     }
   ],
   "progress": {
-    "lastCompletedBatch": "SH2-B03",
-    "nextBatch": "SH2-B04",
-    "completedNewTitles": 10,
+    "lastCompletedBatch": "SH2-B04",
+    "nextBatch": "SH2-B05",
+    "completedNewTitles": 20,
     "releaseApprovals": [
       {
         "batch": "SH2-B03",
@@ -1957,6 +1977,13 @@
         "candidateCommit": "543794988be22880c7ea6c04c6056fd87b122c00",
         "productCommit": "a31e7c7a79caa70ab0d2910395ce592f8a298ab5",
         "verifiedAt": "2026-12-30T17:40:58Z"
+      },
+      {
+        "batch": "SH2-B04",
+        "approval": "Standing exact 100-title approval, 2026-12-30 13:48:11 GMT",
+        "candidateCommit": "00c3fb858d46f9a5dd8af42b6245793017992146",
+        "productCommit": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
+        "verifiedAt": "2026-12-30T22:54:22Z"
       }
     ]
   }
