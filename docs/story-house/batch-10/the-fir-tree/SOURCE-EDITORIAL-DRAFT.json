@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B10",
+  "titleId": "the-fir-tree",
+  "title": "The Fir Tree",
+  "status": "hidden editorial source preflight; not reader build, not released",
+  "source": {
+    "physicalWitness": {
+      "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "item": "https://archive.org/details/fairytalesstorie00ande",
+      "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+      "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "bytes": 32613438,
+      "pdfPages": 564,
+      "library": "New York Public Library",
+      "publisher": "New York: The Century Co.",
+      "published": 1900
+    },
+    "rights": {
+      "author": {
+        "name": "Hans Christian Andersen",
+        "life": "1805–1875",
+        "authority": "https://www.loc.gov/item/17024886/"
+      },
+      "translator": {
+        "name": "Hans Lien Brækstad",
+        "life": "1845–1915",
+        "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+      },
+      "illustrator": {
+        "name": "Hans Christian Harald Tegner",
+        "life": "1853–1932",
+        "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+        "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+      },
+      "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+    },
+    "namedEdition": "Hans Christian Andersen, Fairy Tales and Stories, translated by H. L. Brækstad, illustrated by Hans Tegner, New York: The Century Co., 1900",
+    "printedTitle": "The Pine-Tree",
+    "digitalWitness": {
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Pine-Tree",
+      "htmlSha256": "506a1577015b7798df30d64ef01cc89063a56ebd7fba7a206f6275d5308ce8ce",
+      "role": "Actual named transclusion collated with same physical scan, embedded OCR and high-resolution individual line crops."
+    },
+    "collation": [
+      "Physical leaves 223–234, printed pages 191–202; blank leaf 230, body 225–228,231–234. Complete prose order. No internal headings, verse or footnotes identified.",
+      "Actual high-resolution visual source lines verify If only (transclusion It only), Lumpy-Dumpy (transclusion Lumpv-Dumpy). Captions and continuation artifacts removed; joined line broken at page boundary, text retained."
+    ],
+    "footnotes": "None visible in actual chapter scans."
+  },
+  "classic": {
+    "title": "The Pine-Tree",
+    "edition": "Full Classic – Brækstad 1900",
+    "pages": [
+      {
+        "pageId": "classic-01",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "kind": "paragraph",
+            "text": "FAR in the forest stood a very pretty pine-tree; it had plenty of space; the sunshine could reach it and it had plenty of air. Round about grew many bigger companions, both pines and firs; but the little pine-tree was in such a hurry to grow, it did not think of the warm sunshine and the fresh air. It did not even trouble itself about the peasant children who ran about chattering when they came to gather wild strawberries and raspberries."
+          },
+          {
+            "id": "c-p002",
+            "kind": "paragraph",
+            "text": "They would often come with a whole jar full of berries, or with the strawberries threaded on a straw, and sit down by the little tree and exclaim: \"Oh, what a pretty little one!\" The pine did not at all like this. The next year it was a long joint taller, and the following year it had grown still a joint longer, for you can always tell by the joints on a pine-tree how many years it has been growing."
+          },
+          {
+            "id": "c-p003",
+            "kind": "paragraph",
+            "text": "\"Oh, if I were only such a big tree as the others!\" sighed the little tree, \"then I might spread my branches out tar around me, and from the top look out over the whole world! The birds would then build their nests among my branches, and when the wind was blowing I could make my bow just as grandly as the others over there!\""
+          },
+          {
+            "id": "c-p004",
+            "kind": "paragraph",
+            "text": "It took no pleasure in the sunshine, in the birds, or the red clouds which sailed over it morning and evening."
+          },
+          {
+            "id": "c-p005",
+            "kind": "paragraph",
+            "text": "If it happened to be winter, and the snow lay glittering white all around it, a hare would often come running along and jump right over the little tree—oh, it was irritating! But two winters passed, and in the third the tree had grown so big that the hare had to run round it. \"Oh, to grow, to grow, to become big and old, that is the only thing worth living for in this world!\" thought the tree."
+          },
+          {
+            "id": "c-p006",
+            "kind": "paragraph",
+            "text": "In the autumn the wood-cutters always came and felled some of the largest trees. This was done every year, and the young pine-tree, which had now grown fairly big, trembled at the thought of it; for the big noble trees fell to the ground with a crash and a groan, the branches were cut off, the trees looked quite naked, long, and lanky—they could hardly be recognized. They were then put on carts and drawn by horses out of the forest."
+          },
+          {
+            "id": "c-p007",
+            "kind": "paragraph",
+            "text": "Where were they going? What was going to be done with them?"
+          }
+        ]
+      },
+      {
+        "pageId": "classic-02",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p008",
+            "kind": "paragraph",
+            "text": "In the spring, when the swallows and the storks came, the tree asked them: \"Do you know where they have been taken to? Did you meet them?\""
+          },
+          {
+            "id": "c-p009",
+            "kind": "paragraph",
+            "text": "The swallows did not know anything, but the stork, looking serious, nodded his head and said: \"Yes, I think so. I met many new ships on my way from Egypt. They had stately masts. I think I may say they were your trees, for there was a smell of the pine about them. I bring you greetings from them; they looked stately, quite stately.\""
+          },
+          {
+            "id": "c-p010",
+            "kind": "paragraph",
+            "text": "\"Oh, if I were only big enough to fly across the ocean! But what is the ocean and what is it like?\""
+          },
+          {
+            "id": "c-p011",
+            "kind": "paragraph",
+            "text": "\"Well, that 's too long a story to explain,\" said the stork, and walked away."
+          },
+          {
+            "id": "c-p012",
+            "kind": "paragraph",
+            "text": "\"Rejoice in your youth,\" said the sunbeams; \"rejoice in your fresh growth and the young life you possess.\""
+          },
+          {
+            "id": "c-p013",
+            "kind": "paragraph",
+            "text": "And the wind kissed the tree and the dew wept tears over it; but the pine-tree did not understand that."
+          },
+          {
+            "id": "c-p014",
+            "kind": "paragraph",
+            "text": "As Christmas-time was drawing near, many young trees were cut down; some of them were not even as big or as old as the pine-tree which was so restless and impatient, and always wanting to get away. These young trees, which were always the most beautiful, were not denuded of their branches; they were placed on a cart and drawn by horses out of the forest."
+          },
+          {
+            "id": "c-p015",
+            "kind": "paragraph",
+            "text": "\"Where are they going to?\" asked the pine-tree. \"They are not bigger than I; there was even one which was much smaller. Why were they allowed to keep all their branches? Where are they being taken to?\""
+          },
+          {
+            "id": "c-p016",
+            "kind": "paragraph",
+            "text": "\"We know! we know!\" twittered the sparrows. \"We have looked in at the windows down in the town! We know where they are going to! Ah! they are going to the greatest glory and splendor one can think of. We have looked in at the windows and seen that they are placed in the middle of the warm room and decorated with most beautiful things—gilt apples, honey-cakes, toys, and many hundreds of candles.\""
+          },
+          {
+            "id": "c-p017",
+            "kind": "paragraph",
+            "text": "\"And then?\" asked the pine-tree, trembling in all its branches. \"And then? What happens then?\""
+          },
+          {
+            "id": "c-p018",
+            "kind": "paragraph",
+            "text": "\"Well, we have n't seen anything else. It was really wonderful!\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-03",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p019",
+            "kind": "paragraph",
+            "text": "\"I wonder if I came into existence to have such a glorious career?\" cried the pine-tree in exultation. \"That would be even better than going across the ocean. How painful this longing is ! If only it were Christmas! Now I am tall and have big branches like those which were taken away last year. Oh, how I wish that I was already in the cart, that I was in the warm parlor with all that glory and splendor around me! And then? Well, then something still better must follow, something still more glorious. But what? Oh, how I suffer! How I am longing! I do not know myself what has taken possession of me.\""
+          },
+          {
+            "id": "c-p020",
+            "kind": "paragraph",
+            "text": "\"Rejoice in us,\" said the air and the sunshine; \"rejoice in your fresh youth in the open!\""
+          },
+          {
+            "id": "c-p021",
+            "kind": "paragraph",
+            "text": "But the tree did not at all rejoice. It grew and grew ; green, dark green, it stood there winter and summer; people who saw it said: \"There's a fine tree! \"And at Christmas-time it was the first to be felled. The ax cut deeply into its marrow; the tree fell to the ground with a sigh; it felt a pain, a faintness; it was unable to think of any happiness; it was sad at parting from its home, from the spot where it had sprung up; it knew it would never again see the dear old comrades, the little bushes and the flowers round about, perhaps not even the birds. To take leave of all this was not at all pleasant. The tree came to itself only when it was being unloaded in the yard and heard a man say: \"That's a beauty! That's the one we'll use!\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-04",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p022",
+            "kind": "paragraph",
+            "text": "Two grandly dressed servants then came and carried the pine-tree into a large, beautiful room. On the walls around hung portraits, and near the great stove stood Chinese vases with lions on the lids. There were rocking-chairs, silken sofas, large tables covered with picture-books and toys,—many hundred dollars' worth,—at least that's what the children said. And the tree was placed in a great tub filled with sand, but nobody could see it was a tub, for it was covered up with some green cloth and was standing on a large, brightly colored carpet. How the tree trembled! What was going to take place? Both the servants and the ladies of the house were busy decorating it. On the branches they hung little nets cut out of colored paper; each net they filled with sweets; gilt apples and walnuts hung from it as if they had grown there, and over a hundred red, blue, and white little candles were fastened to the branches. Dolls, which looked exactly like live beings—the tree had never seen any before—hung suspended from the green branches, and at the very top of the tree was fixed a great star of tinsel gold; it was splendid, it was quite magnificent."
+          },
+          {
+            "id": "c-p023",
+            "kind": "paragraph",
+            "text": "\"To-night,\" they all said; \"to-night it will look glorious!\" \"Oh,\" thought the tree, \"I wish it were evening! If only the candles could be lighted soon! And what will happen then? Will the trees from the forest come and look at me? Will the sparrows fly past the window? I wonder if I shall grow fast here and remain decorated winter and summer.\""
+          },
+          {
+            "id": "c-p024",
+            "kind": "paragraph",
+            "text": "Yes, it seems to know all about it; but it suffered from a terrible barkache from all the longing, and barkache is just as bad for a tree as a backache is to us."
+          },
+          {
+            "id": "c-p025",
+            "kind": "paragraph",
+            "text": "The candles were now lighted. What joy, what splendor! the tree trembled in all its branches at the sight of it, so that one of the candles set fire to a branch and singed it badly."
+          },
+          {
+            "id": "c-p026",
+            "kind": "paragraph",
+            "text": "\"Goodness gracious!\" cried the young ladies, and set to work in all haste to put out the fire."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-05",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p027",
+            "kind": "paragraph",
+            "text": "The tree did not even dare to tremble. Oh, it was terrible! It was so afraid of losing any of its finery that it was quite beside itself in all this splendor, when suddenly the folding doors were opened and a crowd of children rushed into the room as if they were going to upset the tree; the older people followed in a more dignified manner. The little ones stood quite silent, but only for a moment, then they shouted again till the room rang; they danced round the tree, and one present after another was plucked from it."
+          },
+          {
+            "id": "c-p028",
+            "kind": "paragraph",
+            "text": "\"What are they doing?\" thought the tree. \"What's going to happen?\" The candles were beginning to burn down to the branches, and were then put out one after the other. The children were now allowed to strip it; they rushed at it so that all its branches creaked, and had it not been fastened to the ceiling by the top and the golden star, it would have been overturned."
+          },
+          {
+            "id": "c-p029",
+            "kind": "paragraph",
+            "text": "The children danced round the room with their pretty toys; nobody looked at the tree except the old nurse who was looking about between the branches, but it was only to see if a fig or an apple had been forgotten."
+          },
+          {
+            "id": "c-p030",
+            "kind": "paragraph",
+            "text": "\"A story! a story!\" cried the children, and dragged a fat little man toward the tree. He sat down just under it. \"For then we shall be in the greenwood,\" he said, \"and it may please the tree to listen to the story; but I will tell you only one story. Will you have the one about Ivede-Avede, or that one about Lumpy-Dumpy, who fell down the stairs, but after all came on the throne and married the princess?\""
+          },
+          {
+            "id": "c-p031",
+            "kind": "paragraph",
+            "text": "\"Ivede-Avede!\" cried some, \"Lumpy-Dumpy!\" cried others. There was such a crying and shouting, only the pine-tree remained quite silent and thought: \"Am I not to join in it, not do anything at all?\" It had already been in it and had done all it should do."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-06",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p032",
+            "kind": "paragraph",
+            "text": "And the man told them about Lumpy-Dumpy, who fell down the stairs, and after all came on the throne and married the princess. \"The princess!\" The children clapped their hands and cried: \"Go on! go on!\" They wanted to hear \"Ivede-Avede\" also, but they got only \"Lumpy-Dumpy.\" The pine-tree stood quite silent and thoughtful: the birds in the forest had never told such stories. \"Lumpy-Dumpy fell down the stairs and got the princess after all. Ah, well! that's the way of the world,\" thought the pine-tree, believing it was all true because it was such a nice old man who had told it. \"Ah, well, who knows! perhaps I may fall down the stairs too and marry a princess.\" And it looked forward with pleasure to being decorated again next day with lights and toys, with gold and fruits."
+          },
+          {
+            "id": "c-p033",
+            "kind": "paragraph",
+            "text": "\"To-morrow I shall not tremble,\" it thought. \"I'll enjoy myself thoroughly in the midst of all my glory. To-morrow I shall again hear the story about Lumpy-Dumpy and perhaps the one about Ivede-Avede.\" And the tree remained quiet and thoughtful the whole night."
+          },
+          {
+            "id": "c-p034",
+            "kind": "paragraph",
+            "text": "In the morning the man-servant and the chambermaid came into the room."
+          },
+          {
+            "id": "c-p035",
+            "kind": "paragraph",
+            "text": "\"Now the fun is going to begin again!\" thought the tree; but they dragged it out of the room, up the stairs and into the garret, and there they put it away in a dark corner where the daylight could not reach. \"What is the meaning of this?\" thought the tree; \"I wonder what I am going to do here, and what I shall hear?\" And it leaned against the wall and stood thinking and thinking. It had plenty of time to do so, for days and nights passed and nobody came near it, and when somebody at last came it was only to put some big boxes away in the corner. The tree stood quite hidden and one would think it had been quite forgotten."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-07",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p036",
+            "kind": "paragraph",
+            "text": "\"Now it 's winter outside!\" thought the tree. \"The ground is hard and covered with snow and they cannot plant me; therefore I suppose I must stand here in the shelter till the spring. How thoughtful! How kind people are! If it were only not so dark here and so terribly lonely! Not even a little hare! It was so jolly out there in the forest, when the snow was on the ground, and the hare was running about; yes, even when he jumped over me, but I did not like it at the time. Up here it is terribly lonely! \""
+          },
+          {
+            "id": "c-p037",
+            "kind": "paragraph",
+            "text": "\"Squeak, squeak!\" said a tiny mouse just then, and crept out of its hole: and then came another. They sniffed at the pine-tree and crept up among its branches."
+          },
+          {
+            "id": "c-p038",
+            "kind": "paragraph",
+            "text": "\"It is terribly cold!\" said the little mice. \"Otherwise it's very nice here! Don't you think so, you old pine-tree?\""
+          },
+          {
+            "id": "c-p039",
+            "kind": "paragraph",
+            "text": "\"I am not at all old!\" said the pine-tree; \"there are many much older than I.\""
+          },
+          {
+            "id": "c-p040",
+            "kind": "paragraph",
+            "text": "\"Where do you come from?\" asked the mice, \"and what do you know?\" They were so dreadfully inquisitive. \"Tell us about the prettiest spot on earth. Have you been there? Have you been in the larder, where there are cheeses on the shelves and hams hanging from the ceiling, where one can dance on tallow candles, and where one goes in thin and comes out fat?\""
+          },
+          {
+            "id": "c-p041",
+            "kind": "paragraph",
+            "text": "\"I don't know anything about that,\" said the tree; \"but I know the forest, where the sun shines and where the birds sing.\" And then it told them everything from its youth onward, and the little mice had never heard anything like it before ; they listened attentively and said:"
+          },
+          {
+            "id": "c-p042",
+            "kind": "paragraph",
+            "text": "\"Dear, dear! How much you must have seen! How happy you must have been!\""
+          },
+          {
+            "id": "c-p043",
+            "kind": "paragraph",
+            "text": "\"I?\" said the pine-tree, and thought over what it had been telling them. \"Well, they were very jolly times, after all!\" And then it went on to tell them about Christmas Eve, when it was decorated with cakes and candles."
+          },
+          {
+            "id": "c-p044",
+            "kind": "paragraph",
+            "text": "\"Ah!\" said the little mice, \"how happy you must have been, you old pine-tree!\""
+          },
+          {
+            "id": "c-p045",
+            "kind": "paragraph",
+            "text": "\"I am not at all old,\" said the tree; \"it is only this winter that I came from the forest. I am in my full prime, I am only a little stunted in my growth.\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-08",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p046",
+            "kind": "paragraph",
+            "text": "\"How delightfully you do tell stories!\" said the little mice, and the next night they came with four other little mice, to hear the tree tell stories; and the more it went on telling the more distinctly it remembered everything, and it thought to itself: \"They were very jolly times, after all! But they may come again, they may come again! Lumpy-Dumpy fell down the stairs and still got the princess; perhaps I can get a princess too.\" And the pine-tree thought of a pretty little birch-tree which grew out in the forest and which to the pine-tree was as good as a real princess."
+          },
+          {
+            "id": "c-p047",
+            "kind": "paragraph",
+            "text": "\"Who is Lumpy-Dumpy?\" asked the little mice. And then the pine-tree told them the whole story; it remembered every single word of it, and the little mice were so delighted with it that they were ready to jump to the top of the tree. The following night there came a great many more mice and on the Sunday even two rats; but they said the story was not funny, and the little mice were sorry to hear this, for now they also thought less of it."
+          },
+          {
+            "id": "c-p048",
+            "kind": "paragraph",
+            "text": "\"Do you know only that one story?\" asked the rats."
+          },
+          {
+            "id": "c-p049",
+            "kind": "paragraph",
+            "text": "\"Only that one,\" answered the tree. \"I heard it on the happiest evening of my life, but I did not then know how happy I was.\""
+          },
+          {
+            "id": "c-p050",
+            "kind": "paragraph",
+            "text": "\"It's a very poor story! Don't you know any one with bacon and tallow candles in it — any story from the larders?\""
+          },
+          {
+            "id": "c-p051",
+            "kind": "paragraph",
+            "text": "\"No,\" said the tree."
+          },
+          {
+            "id": "c-p052",
+            "kind": "paragraph",
+            "text": "\"Ah, well, thanks all the same,\" answered the rats, and went off to their holes."
+          },
+          {
+            "id": "c-p053",
+            "kind": "paragraph",
+            "text": "The little mice also disappeared at last, and the tree sighed: \"It was rather pleasant to have the tiny little mice sitting round me and listening to what I told them! Now that's all over as well! but I shall take care to enjoy myself when I am brought out again!\""
+          },
+          {
+            "id": "c-p054",
+            "kind": "paragraph",
+            "text": "But when did that happen? Well, early one morning some people came and rummaged about in the garret ; the boxes were moved about and the tree was dragged out of its corner and thrown somewhat roughly on the floor, but one of the men dragged it toward the staircase where there was bright sunshine."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-09",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p055",
+            "kind": "paragraph",
+            "text": "\"Now life is beginning again!\" thought the tree as it felt the fresh air and the first sunbeam — and then it found itself in the yard. Everything happened so quickly that the tree forgot to take a look at itself. There was so much to see all round. The yard adjoined the garden, where everything was in full bloom; the roses hung so fresh and fragrant over the little palings; the linden-trees were in blossom, and the swallows flew about and said: \" Quirre-virre-vit, my husband's come home!\" but it was not the pine-tree they meant."
+          },
+          {
+            "id": "c-p056",
+            "kind": "paragraph",
+            "text": "\"Now I shall enjoy life!\" it shouted joyously, spreading its branches far out; alas! they were all withered and yellow, and it was lying in a corner amongst weeds and nettles. The tinsel star was still fixed on the top and glittered in the sunshine."
+          },
+          {
+            "id": "c-p057",
+            "kind": "paragraph",
+            "text": "Two of the merry children who had danced round the tree at Christmas and been so fond of it were playing in the yard. The smallest rushed at it and tore off the golden star."
+          },
+          {
+            "id": "c-p058",
+            "kind": "paragraph",
+            "text": "\"Just look what is still sticking to the ugly old Christmas-tree!\" he said, and began trampling upon the branches till they crackled under his feet."
+          },
+          {
+            "id": "c-p059",
+            "kind": "paragraph",
+            "text": "And the tree looked at all the splendor and freshness of the flowers in the garden and then at itself, and wished it had remained in its dark corner in the garret. It thought of its bright young days in the forest, of the merry Christmas Eve, and of the little mice which had listened so pleased to the story about Lumpy-Dumpy."
+          },
+          {
+            "id": "c-p060",
+            "kind": "paragraph",
+            "text": "\"It's all over!\" said the poor tree. \"If I had only enjoyed myself when I had the chance! It's all over! All over!\""
+          },
+          {
+            "id": "c-p061",
+            "kind": "paragraph",
+            "text": "And the servant man came and chopped the tree into small pieces; it made quite a large bundle. It blazed up brightly under the large copper kettle, and sighed so deeply that every sigh was like the report of a small gun, and the children who were at play came in and seated themselves in front of the fire, looked at it and shouted, \"Pop! pop!\" But at each report, which was really a deep sigh, the tree was thinking of a summer day in the forest, or a winter night out there while the stars were shining."
+          },
+          {
+            "id": "c-p062",
+            "kind": "paragraph",
+            "text": "It thought of Christmas Eve and Lumpy-Dumpy, the only story it had heard and knew how to tell—and so the tree was burned to ashes."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-10",
+        "heading": "The Pine-Tree",
+        "blocks": [
+          {
+            "id": "c-p063",
+            "kind": "paragraph",
+            "text": "The boys were playing in the yard, and the youngest was wearing the tinsel star on his breast, which the tree had worn on the happiest evening of its existence. Now all that had come to an end, and so had the tree; and the story as well came to an end, to an end—and so do all stories!"
+          }
+        ]
+      }
+    ],
+    "readerNote": "The original fairy tale ends with the tree being used as firewood and contains an accidental candle fire. Adult co-reading as appropriate."
+  },
+  "modern": {
+    "age": "7+",
+    "language": "UK English",
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "A little fir tree in the forest",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "Deep in the forest a little fir tree grew among taller trees. There was plenty of sunshine, fresh air and room to stretch its branches. Children came to pick berries and sometimes sat beside it, saying what a pretty little tree it was."
+          },
+          {
+            "id": "m-p002",
+            "text": "But the tree did not like being called little. It wanted to grow tall at once, and it spent so much time wishing that it forgot to enjoy the birds, the warm sunshine and the changing seasons."
+          },
+          {
+            "id": "m-p003",
+            "text": "In the winter a hare leapt right over its head. The tree felt embarrassed. Each year it grew a little taller until the hare had to go around it. Even then the tree was not satisfied."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "Wonderful journeys",
+        "blocks": [
+          {
+            "id": "m-p004",
+            "text": "One autumn the woodcutters chose some tall trees. The little fir tree wondered where they went. A stork said it had seen tall wooden masts on ships crossing the sea. Perhaps those trees had become part of the ships."
+          },
+          {
+            "id": "m-p005",
+            "text": "‘Oh, I wish I could go on a voyage!’ thought the tree. The sunbeams told it to enjoy the beautiful place where it was growing, but it hardly listened."
+          },
+          {
+            "id": "m-p006",
+            "text": "Then, near Christmas, people came to choose smaller fir trees. The sparrows had seen some of them standing in warm rooms, covered with glittering decorations and treats. ‘That sounds even better than sailing the sea!’ the fir tree said. It could hardly wait."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "The Christmas tree",
+        "blocks": [
+          {
+            "id": "m-p007",
+            "text": "When the fir tree was big enough, the woodcutters chose it. The tree felt sad to leave the forest and its familiar friends, although it had wanted to go for such a long time."
+          },
+          {
+            "id": "m-p008",
+            "text": "At the house it was carried into a splendid room and placed in a tub filled with sand. People hung bright paper decorations, sweet treats, gilded apples and nuts on its branches. A shining golden star went on its very top."
+          },
+          {
+            "id": "m-p009",
+            "text": "On Christmas Eve the lights were lit by the grown-ups, and the children rushed in. One of the lights scorched a branch, but the grown-ups quickly made everything safe. The tree was so worried about its decorations that it could scarcely enjoy the party."
+          },
+          {
+            "id": "m-p010",
+            "text": "Soon the children were given their presents. Then everybody sat around the tree as a little man told the story of Lumpy-Dumpy, who fell down the stairs and somehow ended up marrying a princess. The children loved it, and so did the tree."
+          },
+          {
+            "id": "m-p011",
+            "text": "‘Tomorrow will be even better!’ the tree thought. ‘I will enjoy myself properly then.’"
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "A lonely attic",
+        "blocks": [
+          {
+            "id": "m-p012",
+            "text": "The next morning the decorations were taken down and the tree was carried upstairs to a dark attic. It thought that perhaps it was being kept safe until spring, when the ground would be soft again."
+          },
+          {
+            "id": "m-p013",
+            "text": "Days passed, and the tree began to miss the forest. It remembered the little hare and the snow, which now seemed so lovely. ‘If only I had noticed how happy I was,’ it thought."
+          },
+          {
+            "id": "m-p014",
+            "text": "One evening two little mice came out of their hiding place and climbed into its branches. They asked the tree to tell them about the world outside. As the tree described the sunshine, birds and forest, it began to realise how much it had enjoyed its life there."
+          },
+          {
+            "id": "m-p015",
+            "text": "The mice returned with their friends, and the tree told them the story of Lumpy-Dumpy. They listened in delight. But when two rats came to visit, they complained the tree had only one fairy tale, and eventually the mice stopped coming."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "A spring morning",
+        "blocks": [
+          {
+            "id": "m-p016",
+            "text": "One fine morning the tree was carried out of the attic. The sun was shining, the roses were blooming, and the swallows flew above the garden. ‘Now I can really enjoy the world!’ the tree exclaimed."
+          },
+          {
+            "id": "m-p017",
+            "text": "But its branches had dried and turned brown through the long winter. Two children ran past; one took the golden star and hurried away with it. The tree could not grow again."
+          },
+          {
+            "id": "m-p018",
+            "text": "It thought of the forest, the Christmas party and the little mice. ‘I wish I had enjoyed each lovely thing while it was happening,’ it said quietly."
+          },
+          {
+            "id": "m-p019",
+            "text": "The old tree was eventually cut into firewood, and that was the end of its life as a tree. In the old fairy tale it remembered those beautiful moments one last time."
+          },
+          {
+            "id": "m-p020",
+            "text": "And the little boy wore the golden star while he played in the garden. The story was over, but its gentle reminder was not: wishing for tomorrow can be fun, yet there is plenty to love about today."
+          }
+        ]
+      }
+    ],
+    "characterContinuity": "Same evergreen (fir/pine in tale, dark green triangular shape, distinct branch tier); no humanoid face needed. Tree grows naturally, same gold tinsel star remains through afterlife attic and spring, branches gradually dry. Same period house, children, mice and hare. No actual chopping, burning, fire or hazardous contact illustrated."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "original-01",
+      "anchor": "cover",
+      "prompt": "Young green fir/pine tree in snowy Danish woodland, warm golden light, hare and birds, dignified magical atmosphere, no face unless extremely subtle, no text.",
+      "alt": "A small evergreen stands in a snowy forest.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-02",
+      "anchor": "m-p001",
+      "prompt": "Young green evergreen among tall firs, children gathering berries, cheerful sunlight.",
+      "alt": "Children gather berries near a little fir tree.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-03",
+      "anchor": "m-p003",
+      "prompt": "Same small tree and hare leaping safely over snow nearby.",
+      "alt": "A hare leaps beside the small fir tree.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-04",
+      "anchor": "m-p004",
+      "prompt": "Stork shows ocean voyage in dreamlike far background, tall ships with wooden masts, tree listens.",
+      "alt": "The fir tree imagines a ship on the ocean.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-05",
+      "anchor": "m-p006",
+      "prompt": "Sparrows perched on tree, town window vignette showing glowing Christmas tree indoors, snowy woods.",
+      "alt": "Sparrows tell the little tree about Christmas decorations.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-06",
+      "anchor": "m-p007",
+      "prompt": "Tree transported upright on cart leaving forest, no chopping or distress imagery.",
+      "alt": "The fir tree leaves its forest home.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-07",
+      "anchor": "m-p008",
+      "prompt": "Same tree in period room tub hidden by green cloth, gold tinsel star, paper nets, fruit, nuts and dolls, adults decorating.",
+      "alt": "People decorate the tree with a golden star and treats.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-08",
+      "anchor": "m-p009",
+      "prompt": "Children and adults enjoy glowing tree, safe warm decorative lights, no flame or smoke.",
+      "alt": "The family welcomes the Christmas tree.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-09",
+      "anchor": "m-p010",
+      "prompt": "Storyteller seated beneath tree with children gathered quietly, late evening glow.",
+      "alt": "A storyteller tells a fairy tale under the branches.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-10",
+      "anchor": "m-p012",
+      "prompt": "Tree set upright in dark attic corner among boxes, star remains, branches begin drying.",
+      "alt": "The Christmas tree waits in the attic.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-11",
+      "anchor": "m-p014",
+      "prompt": "Two curious mice climb the fir branches, cozy reflected moonlight, four later mice in background only for next image.",
+      "alt": "Two little mice listen to the tree's stories.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-12",
+      "anchor": "m-p015",
+      "prompt": "Small gathering of mice listening, two larger rats at edge, no aggressive posture.",
+      "alt": "The attic animals gather for a fairy tale.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-13",
+      "anchor": "m-p016",
+      "prompt": "Dry fir tree placed gently in sunny spring garden among fresh flowers.",
+      "alt": "The tree sees the spring garden again.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-14",
+      "anchor": "m-p017",
+      "prompt": "Child holding golden tinsel star, dried tree resting beside garden wall, no trampling.",
+      "alt": "A child finds the old Christmas star.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-15",
+      "anchor": "m-p020",
+      "prompt": "Child wears golden star in sunny spring garden, memory vignette of evergreen forest, no fire or destruction imagery.",
+      "alt": "The golden star shines as the child plays in the garden.",
+      "status": "planned only; no generated asset"
+    }
+  ],
+  "historicArt": [
+    {
+      "pdfLeaf": 224,
+      "printedPage": 192,
+      "description": "Small pine tree and hares on snow-covered hillside",
+      "classicAnchor": null,
+      "disposition": "qualified Classic cover candidate",
+      "assetStatus": "Physical source image inspected. Crop, exact dimensions and finished reader QA pending."
+    },
+    {
+      "pdfLeaf": 225,
+      "printedPage": 193,
+      "description": "Pretty evergreen in winter forest, birds and branches",
+      "classicAnchor": "c-p001",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Physical source image inspected. Crop, exact dimensions and finished reader QA pending."
+    },
+    {
+      "pdfLeaf": 229,
+      "printedPage": 197,
+      "description": "Children and adults gather around luminous decorated Christmas tree",
+      "classicAnchor": "c-p027",
+      "disposition": "qualified Classic-only; historic candle depiction not safety instruction",
+      "assetStatus": "Physical source image inspected. Crop, exact dimensions and finished reader QA pending."
+    },
+    {
+      "pdfLeaf": 234,
+      "printedPage": 202,
+      "description": "Decorative closing flourish",
+      "classicAnchor": null,
+      "disposition": "held; ornament details not certain enough at contact size",
+      "assetStatus": "Physical source image inspected. Crop, exact dimensions and finished reader QA pending."
+    }
+  ],
+  "promotionGate": {
+    "publicationEnabled": false,
+    "activationEnabled": false,
+    "requires": "Actual original illustrations, final historic asset crop and continuity review, reader integration and protected CI. Root release authorization."
+  }
+}
