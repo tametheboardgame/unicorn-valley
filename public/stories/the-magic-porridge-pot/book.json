@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 2,
+  "id": "the-magic-porridge-pot",
+  "title": "The Magic Porridge Pot",
+  "description": "A kindly girl receives a magical little pot and learns that the best gifts are the ones we share.",
+  "catalogueBlurb": "A magic pot teaches a little girl about kindness and sharing.",
+  "cover": {
+    "path": "illustrations/historic/gift-pot.webp",
+    "alt": "An elderly woman gives the small pot to a little girl."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/gift-pot.webp",
+        "alt": "An elderly woman gives the small pot to a little girl."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Katharine Pyle, original 1918 Mother's Nursery Tales illustrations",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Two actual original author-illustrator ink illustrations. Original PDF and exact cropped WebP hashes independently reverified; UK/US public domain. Classic only."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "kindness"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Fantasy"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Katharine Pyle, Mother's Nursery Tales, E. P. Dutton 1918",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Child-safe retelling retains the start/stop rhymes, kindness, sharing and overflowing magical pot."
+        },
+        "illustrations": null,
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Text-only hidden working draft. Modern illustrations are pending and not referenced; authoring plans preserved separately. Switch to picture-book and wire actual verified art before activation."
+      },
+      "chapters": [
+        {
+          "id": "woodland-kindness",
+          "title": "A Kind Heart",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "magic-gift",
+          "title": "The Little Iron Pot",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "dinner-for-all",
+          "title": "Enough to Share",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "forgotten-rhyme",
+          "title": "Too Much Porridge",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "stream-of-porridge",
+          "title": "The Golden Stream",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "wisdom-and-kindness",
+          "title": "Just Enough",
+          "path": "chapters/06.md"
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Katharine Pyle",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother's Nursery Tales, E. P. Dutton 1918",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Complete named Sweet Porridge source preserving all six rhyme blocks; page marker metadata excluded."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, original 1918 Mother's Nursery Tales illustrations",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Two actual original author-illustrator ink illustrations. Original PDF and exact cropped WebP hashes independently reverified; UK/US public domain. Classic only."
+        },
+        "edition": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother's Nursery Tales, E. P. Dutton 1918"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Original source artwork preserved exclusively in Classic."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Sweet Porridge",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Sweet Porridge",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Sweet Porridge",
+          "path": "editions/full-classic/pages/page-03.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Katharine Pyle, original 1918 Mother's Nursery Tales illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Two actual original author-illustrator ink illustrations. Original PDF and exact cropped WebP hashes independently reverified; UK/US public domain. Classic only."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "historic-gift-pot",
+                  "blockId": "p006",
+                  "path": "illustrations/historic/gift-pot.webp",
+                  "alt": "An elderly woman gives the small pot to a little girl.",
+                  "placement": "full-width",
+                  "width": 1168,
+                  "height": 878,
+                  "caption": "Original Katharine Pyle (1918) illustration."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "historic-overflow-pot",
+                  "blockId": "p023",
+                  "path": "illustrations/historic/overflow-pot.webp",
+                  "alt": "The widow holds the overflowing pot.",
+                  "placement": "full-width",
+                  "width": 1150,
+                  "height": 864,
+                  "caption": "Original Katharine Pyle (1918) illustration."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

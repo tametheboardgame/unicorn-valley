@@ -1,0 +1,45 @@
+{
+  "status": "hidden_text_reader_draft_only",
+  "titleId": "the-magic-porridge-pot",
+  "sourceCommit": "75f0dd13a5cf3549246f09f1c4a44f3231634c05",
+  "classic": {
+    "blocks": 27,
+    "words": 798,
+    "pages": 3,
+    "plainSha256": "2bca97415852676db245ed3c97efc17ea795b699ac431604a384e41ee6fd7ac5"
+  },
+  "modern": {
+    "chapters": 6,
+    "words": 538,
+    "plannedOriginals": 6,
+    "generatedOriginals": 0
+  },
+  "historic": [
+    {
+      "id": "gift-pot",
+      "path": "illustrations/historic/gift-pot.webp",
+      "sourceSha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+      "webpSha256": "781452c98cddc323159bb40d967b61320e28ff397e459f7f15ecbcd3ca6ce59c",
+      "bytes": 100022,
+      "width": 1168,
+      "height": 878,
+      "gitBlob": "464632c39e5b662acbb19ff2e44614613fa660c2",
+      "anchor": "p006",
+      "classicOnly": true
+    },
+    {
+      "id": "overflow-pot",
+      "path": "illustrations/historic/overflow-pot.webp",
+      "sourceSha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+      "webpSha256": "8c52f9cfc8a354672d2070557c4afc9fd10761d1abc2ec3e6972301c7aa5d999",
+      "bytes": 107860,
+      "width": 1150,
+      "height": 864,
+      "gitBlob": "ec97c2b2ed17e8e1978f8ff328bd8f4fee36b88a",
+      "anchor": "p023",
+      "classicOnly": true
+    }
+  ],
+  "heldHistoric": [],
+  "futureGate": "Actual original art generation unavailable until account reset 2027-01-06 09:47:21 UTC. No generated asset references, catalogue activation, pull request or release."
+}

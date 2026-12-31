@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 2,
+  "id": "tom-thumb",
+  "title": "Tom Thumb",
+  "description": "A thumb-sized knight finds adventures at home and at King Arthur's court.",
+  "catalogueBlurb": "A little knight learns that bravery has nothing to do with size.",
+  "cover": {
+    "path": "illustrations/historic/mouse-knight.webp",
+    "alt": "Tom rides a mouse in knightly clothes."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/mouse-knight.webp",
+        "alt": "Tom rides a mouse in knightly clothes."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "John D. Batten, original 1890 English Fairy Tales illustrations",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+        "notes": "One original Batten mouse-knight illustration; original PDF and exact cropped WebP hashes independently reverified. UK/US public domain. Classic only; spider art withheld."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "kindness"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Fantasy"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Joseph Jacobs, English Fairy Tales, David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Child-safe retelling retains tiny scale, Merlin, cherry stones, pudding, cow, raven and fish, Arthur, silver coin, mouse knighthood, butterfly and cat; reconciliation and peaceful spider ending."
+        },
+        "illustrations": null,
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1890,
+        "curatorNotes": "Text-only hidden working draft. Modern illustrations are pending and not referenced; authoring plans preserved separately. Switch to picture-book and wire actual verified art before activation."
+      },
+      "chapters": [
+        {
+          "id": "merlins-visit",
+          "title": "A Wish as Small as a Thumb",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "fairy-clothes",
+          "title": "Tom Thumb",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "cherry-stones",
+          "title": "Playing Fair",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "pudding-adventure",
+          "title": "The Pudding Surprise",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "cow-meadow",
+          "title": "A Windy Meadow",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "raven-and-fish",
+          "title": "A Journey to Camelot",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "silver-coin",
+          "title": "A Gift for Home",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "mouse-knight",
+          "title": "Sir Thomas and His Mouse",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "misunderstanding",
+          "title": "A Butterfly Ride",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "tiny-brave-heart",
+          "title": "The Bravest Little Knight",
+          "path": "chapters/10.md"
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Joseph Jacobs",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Joseph Jacobs, English Fairy Tales, David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Complete named History of Tom Thumb digital witness, all four poem/epitaph blocks preserved. Historical text contains violence, threat and death; Modern is recommended for young children."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "John D. Batten, original 1890 English Fairy Tales illustrations",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "One original Batten mouse-knight illustration; original PDF and exact cropped WebP hashes independently reverified. UK/US public domain. Classic only; spider art withheld."
+        },
+        "edition": {
+          "status": "public-domain",
+          "source": "Joseph Jacobs, English Fairy Tales, David Nutt 1890"
+        },
+        "originalPublicationYear": 1890,
+        "curatorNotes": "Original mouse-knight picture preserved exclusively in Classic. Spider artwork withheld due violent death context."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The History of Tom Thumb",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The History of Tom Thumb",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The History of Tom Thumb",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The History of Tom Thumb",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The History of Tom Thumb",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The History of Tom Thumb",
+          "path": "editions/full-classic/pages/page-06.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "John D. Batten, original 1890 English Fairy Tales illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "One original Batten mouse-knight illustration; original PDF and exact cropped WebP hashes independently reverified. UK/US public domain. Classic only; spider art withheld."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "historic-mouse-knight",
+                  "blockId": "p023",
+                  "path": "illustrations/historic/mouse-knight.webp",
+                  "alt": "Tom rides a mouse in knightly clothes.",
+                  "placement": "full-width",
+                  "width": 750,
+                  "height": 517,
+                  "caption": "Original John D. Batten (1890) illustration."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

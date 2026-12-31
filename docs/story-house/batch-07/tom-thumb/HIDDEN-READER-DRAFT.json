@@ -1,0 +1,35 @@
+{
+  "status": "hidden_text_reader_draft_only",
+  "titleId": "tom-thumb",
+  "sourceCommit": "75f0dd13a5cf3549246f09f1c4a44f3231634c05",
+  "classic": {
+    "blocks": 34,
+    "words": 1873,
+    "pages": 6,
+    "plainSha256": "3616565fedef2cece9f5a5f3eb6c7b3e237773f7be7ef71795ce44e8bd4e2a05"
+  },
+  "modern": {
+    "chapters": 10,
+    "words": 964,
+    "plannedOriginals": 10,
+    "generatedOriginals": 0
+  },
+  "historic": [
+    {
+      "id": "mouse-knight",
+      "path": "illustrations/historic/mouse-knight.webp",
+      "sourceSha256": "0404ac358e046115a03c87dfac59dc8d5f01266dec112680a2c9eac771aaaed0",
+      "webpSha256": "7c8ced146c9b9044c6a31f3d6bb0e7abe518324b816a6ad60ec08bc009a4785b",
+      "bytes": 41916,
+      "width": 750,
+      "height": 517,
+      "gitBlob": "e13e3ffa93a1c973e04f6b574e00084d643d95f3",
+      "anchor": "p023",
+      "classicOnly": true
+    }
+  ],
+  "heldHistoric": [
+    "spider-held"
+  ],
+  "futureGate": "Actual original art generation unavailable until account reset 2027-01-06 09:47:21 UTC. No generated asset references, catalogue activation, pull request or release."
+}
