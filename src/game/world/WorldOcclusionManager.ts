@@ -1,3 +1,4 @@
+import { SceneryDrawing } from './WorldScenery';
 import Phaser from 'phaser';
 import { PIP_POSITION } from '../intro/PipIntro';
 import { MOONFLOWER_GLADE_MAP } from './MoonflowerGladeMap';
@@ -453,7 +454,16 @@ export class WorldOcclusionManager {
     overlays.push(ground);
 
     for (const [x, y, scale] of GLADE_EXTRA_BOUNDARY_TREES) {
-      const tree = scene.add.graphics().setDepth(worldDepthForY(y + 115));
+      const tree = scene.add
+        .existing(
+          new SceneryDrawing(scene, [
+            x - 114 * scale,
+            y - 136 * scale,
+            x + 118 * scale,
+            y + 155 * scale,
+          ]),
+        )
+        .setDepth(worldDepthForY(y + 115));
       tree.fillStyle(0x765a44, 0.95);
       tree.fillRoundedRect(x - 18 * scale, y + 28 * scale, 38 * scale, 112 * scale, 14 * scale);
       tree.fillStyle(0x694f3d, 0.72);

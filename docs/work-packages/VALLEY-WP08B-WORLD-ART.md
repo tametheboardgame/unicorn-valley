@@ -73,8 +73,16 @@ A tick records owner visual approval only. Keep physical performance and product
 - Compare the same draft and main combination before and after the changes. In a fresh 1024 × 768 touch session, before splitting the paths into 26 independently culled pieces, Sunbeam went from 940 to 720 objects and 91 to 42 text objects. The repeated visit had the same counts. All ten Sunbeam detail textures left the texture manager on both exits.
 - At the Brook entrance, Canvas fills fell from 405 to 211 and image draws from 184 to 139. WebGL draw calls fell from 67 to 55 and the sampled frame buffer submissions from 1,193,038 to 1,069,012 bytes. The gravel adds one 96-pixel texture. These are counts from a local software renderer. Timings varied with contention.
 - Comparing the refreshed production builds from the same 1280 × 720 camera positions, Canvas fills per frame went from 420 to 271 at Sunbeam entry and from 1,195 to 480 in Rainbow Meadow. The Meadow submitted 38 Graphics objects instead of 151. Same-frame Canvas comparisons with and without scenery skipping agreed at 54 positions per scene across Sunbeam, Meadow, Brook and Woods. These 216 checks isolate camera clipping from intentional artwork changes.
-- The production build used 501.6 KiB raw entry and 556.8 KiB gzip across 11 startup chunks. Largest deferred chunk 31.4 KiB gzip, 111 JavaScript chunks in total. Static smoke checked 13 referenced assets.
+- The build at `6a5a5546` used 501.6 KiB raw entry and 556.8 KiB gzip across 11 startup chunks. Largest deferred chunk 31.4 KiB gzip, 111 JavaScript chunks in total. Static smoke checked 13 referenced assets.
 - Keep the transition, repeat-visit and movement checks ahead of Moonflower Glade and Hollow Tree Nook. Record CI against the new commit and keep the physical tablet and release gates open. No production release.
+
+### 31 December performance follow-up
+
+[Run 52946779694](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52946779694) stopped at lint on `6a5a5546`. Two Meadow drawing callbacks returned game objects. Both now use explicit iteration. The full local lint, formatting and type checks pass. This run did not qualify browser performance.
+
+The constrained tablet check also exposed slow Glade frames locally. Skip off-camera reed beds, garden plots, the oak, boundary trees and moonflower drawings. Keep the bloom clock, planting, seeds, navigation and interaction logic running. At the Glade entrance the same Canvas frame needed 600 fills compared with 828. All 54 Glade camera positions matched with culling switched on and off, bringing that comparison to 270 views across five areas. Seven Glade, gateway and Meadow checks passed, including the Pip and egg route through the Nook.
+
+The updated production build used 502.0 of 520 KiB for the entry and 557.0 of 560 KiB gzip for startup. It retained 11 initial chunks, 111 JavaScript chunks overall and a largest lazy chunk of 31.4 KiB gzip. Static smoke passed. The smaller drawing workload does not establish that frame times meet the budgets. Confirm those in fresh CI before the Glade and Nook art pass.
 
 ## Ripple at the shallows
 

@@ -647,9 +647,9 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   private createGroves(): void {
-    RAINBOW_MEADOW_LAYOUT.scenery.trees.forEach((tree, index) =>
-      meadowTree(this, tree.id, tree.x, tree.y, tree.scale, index % 2),
-    );
+    for (const [index, tree] of RAINBOW_MEADOW_LAYOUT.scenery.trees.entries()) {
+      meadowTree(this, tree.id, tree.x, tree.y, tree.scale, index % 2);
+    }
   }
 
   private createSunbeamVillageSign(): void {
@@ -762,9 +762,9 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   private createMeadowFlowers(): void {
-    RAINBOW_MEADOW_LAYOUT.scenery.flowerClusters.forEach(({ x, y }, index) =>
-      meadowFlowers(this, x, y, index),
-    );
+    for (const [index, { x, y }] of RAINBOW_MEADOW_LAYOUT.scenery.flowerClusters.entries()) {
+      meadowFlowers(this, x, y, index);
+    }
   }
 
   private createCollisionMap(): Phaser.Physics.Arcade.StaticGroup {

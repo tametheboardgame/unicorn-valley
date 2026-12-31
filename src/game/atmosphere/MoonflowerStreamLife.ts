@@ -1,3 +1,4 @@
+import { SceneryGroup } from '../world/WorldScenery';
 import Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import {
@@ -94,7 +95,11 @@ function createReedBed(
   });
 
   return scene.add
-    .container(x, y, parts)
+    .existing(
+      new SceneryGroup(scene, [-width / 2 - 24, -100, width / 2 + 24, 30])
+        .setPosition(x, y)
+        .add(parts),
+    )
     .setName(`${REED_ROOT_NAME}:${id}`)
     .setDepth(REED_BANK_DEPTH + variant * 0.01);
 }

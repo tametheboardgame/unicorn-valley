@@ -1,3 +1,4 @@
+import { SceneryGroup } from './WorldScenery';
 import type Phaser from 'phaser';
 import { MOONFLOWER_GLADE_MAP, type GladeGardenPlot } from './MoonflowerGladeMap';
 import { worldDepthForY } from './WorldDepth';
@@ -76,7 +77,15 @@ function createGardenPath(scene: Phaser.Scene): void {
 
 function createMainGardenPlot(scene: Phaser.Scene, plot: GladeGardenPlot): void {
   const root = scene.add
-    .container(plot.position.x, plot.position.y)
+    .existing(
+      new SceneryGroup(scene, [
+        -plot.width / 2 - 10,
+        -plot.height / 2 - 10,
+        plot.width / 2 + 10,
+        plot.height / 2 + 10,
+      ]),
+    )
+    .setPosition(plot.position.x, plot.position.y)
     .setName(`moonflower-glade:${plot.id}`)
     .setDepth(6);
   const soil = scene.add
@@ -103,7 +112,15 @@ function createMainGardenPlot(scene: Phaser.Scene, plot: GladeGardenPlot): void 
 
 function createFutureGardenPlot(scene: Phaser.Scene, plot: GladeGardenPlot, variant: number): void {
   const root = scene.add
-    .container(plot.position.x, plot.position.y)
+    .existing(
+      new SceneryGroup(scene, [
+        -plot.width / 2 - 10,
+        -plot.height / 2 - 10,
+        plot.width / 2 + 10,
+        plot.height / 2 + 10,
+      ]),
+    )
+    .setPosition(plot.position.x, plot.position.y)
     .setName(`moonflower-glade:${plot.id}`)
     .setDepth(6);
 

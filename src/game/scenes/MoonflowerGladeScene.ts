@@ -1,3 +1,4 @@
+import { SceneryDrawing, SceneryGroup } from '../world/WorldScenery';
 import { createBranchSign } from '../world/BranchWaymarks';
 import Phaser from 'phaser';
 import { seedPlants } from '../world/MoonflowerCycle';
@@ -293,7 +294,8 @@ export class MoonflowerGladeScene extends Phaser.Scene {
 
   private createHollowTree(): void {
     const tree = this.add
-      .graphics({ x: 2200, y: 651 })
+      .existing(new SceneryDrawing(this, [-260, -505, 260, 85]))
+      .setPosition(2200, 651)
       .setDepth(worldDepthForY(695))
       .setName('hollow-tree:oak');
     tree.fillStyle(0x38624b, 0.36).fillEllipse(0, 12, 292, 72);
@@ -368,7 +370,9 @@ export class MoonflowerGladeScene extends Phaser.Scene {
   }
 
   private createMoonflowerField(): void {
-    const fieldGround = this.add.graphics().setDepth(2.28);
+    const fieldGround = this.add
+      .existing(new SceneryDrawing(this, [1820, 1030, 2660, 1610]))
+      .setDepth(2.28);
     fieldGround.fillStyle(0x76b77d, 0.13);
     fieldGround.fillEllipse(2240, 1320, 760, 520);
     fieldGround.fillStyle(0x8fc88f, 0.1);
@@ -413,8 +417,12 @@ export class MoonflowerGladeScene extends Phaser.Scene {
       const root = y + 52 * scale;
       const shadow = this.add.ellipse(0, 0, 54 * scale, 14 * scale, 0x4d8358, 0.16);
       const layers = moonflowerArt(this, x, id, variety, 100 * scale);
+      // Rendering is local to the camera. Keep both live bloom layers and
+      // the field clock in sync even while a flower is on the far bank.
       this.add
-        .container(x, root, [shadow, ...layers])
+        .existing(
+          new SceneryGroup(this, [-68, -128, 68, 14]).setPosition(x, root).add([shadow, ...layers]),
+        )
         .setName(`moonflower-field:${id}`)
         .setDepth(worldDepthForY(root, 0.08));
     }
