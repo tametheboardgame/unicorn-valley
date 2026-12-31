@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1RpS46zfBPaIGzQkM3hI3w1G-96MLv33L"
+  },
+  "expectedSourceName": "everhorn-story-house-b06-the-story-of-miss-moppet-04-mouse-comes-close.png",
+  "destination": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-04-mouse-comes-close.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
