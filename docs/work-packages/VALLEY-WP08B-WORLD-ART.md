@@ -5,10 +5,10 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
-human_gate: Woods approved, positive Brook and Grotto feedback, resident and wayfinding review, combined world review and separate release approval
+human_gate: Woods approved, positive Brook and Grotto feedback, resident, wayfinding, Glade and Nook reviews, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns and village scenery at camera edges.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards and return.
 ---
 
 # World art and interaction quality
@@ -41,8 +41,8 @@ A tick records owner visual approval only. Keep physical performance and product
 - [x] Whispering Woods, both approaches, Mooncap Lodge, Fern, Firefly Grove and return.
 - [ ] **Revised after feedback** Crystal Brook outdoors, from the Meadow gorge to the Woods, cascade, pools, ice bridges, cup gate, nursery, Echo and Grotto approach.
 - [ ] **Positive feedback** Crystal Grotto chamber, Echo in both locations, singing pool, plinths, Crystalarium table, Hornsmith workshop, side door and returns.
-- [ ] **After the performance check** Moonflower Glade, seeds, pond, growing plots, garden entrance, Hollow Tree Nook and routes.
-- [ ] Player cottage inside and out, decoration, styling, egg, hatch, nest, companions and visits.
+- [ ] **In review** [Moonflower Glade and Hollow Tree Nook](#moonflower-glade-and-hollow-tree-nook), stream and bridge, field, plots, closed gate, cottage frontage and routes. Keep seed and growth checks in the next cottage journey.
+- [ ] **Next** Moonflower Cottage interior, decoration, styling, egg, hatch, nest, companions, visits and return through the new doorway.
 - [ ] Sunbeam Village, streets, plaza, garden, all frontages and gates. Inspect Story House from outside and record any issues for Dot.
 - [ ] Bakery and Twinkle & Thread interiors, counters, activities, purchase and return.
 - [ ] Rainbow Meadow, shared planting revised for performance. Inspect pond, fairways, den, practice and match spaces, waterfall, windmill exterior and approaches.
@@ -74,7 +74,7 @@ A tick records owner visual approval only. Keep physical performance and product
 - At the Brook entrance, Canvas fills fell from 405 to 211 and image draws from 184 to 139. WebGL draw calls fell from 67 to 55 and the sampled frame buffer submissions from 1,193,038 to 1,069,012 bytes. The gravel adds one 96-pixel texture. These are counts from a local software renderer. Timings varied with contention.
 - Comparing the refreshed production builds from the same 1280 × 720 camera positions, Canvas fills per frame went from 420 to 271 at Sunbeam entry and from 1,195 to 480 in Rainbow Meadow. The Meadow submitted 38 Graphics objects instead of 151. Same-frame Canvas comparisons with and without scenery skipping agreed at 54 positions per scene across Sunbeam, Meadow, Brook and Woods. These 216 checks isolate camera clipping from intentional artwork changes.
 - The build at `6a5a5546` used 501.6 KiB raw entry and 556.8 KiB gzip across 11 startup chunks. Largest deferred chunk 31.4 KiB gzip, 111 JavaScript chunks in total. Static smoke checked 13 referenced assets.
-- Keep the transition, repeat-visit and movement checks ahead of Moonflower Glade and Hollow Tree Nook. Record CI against the new commit and keep the physical tablet and release gates open. No production release.
+- Transition, repeat-visit and movement checks preceded this Glade and Nook review. See the 31 December follow-up and measurements below. No production release.
 
 ### 31 December performance follow-up
 
@@ -92,7 +92,28 @@ The updated production build used 502.0 of 520 KiB for the entry and 557.0 of 56
 - A serial comparison in local software Chromium using Canvas gave two passes out of four on each build. Main `7884c130` missed Sunbeam entry (1388.2 ms) and the phone Gallop worst frame (320.2 ms). The draft missed a Sunbeam movement frame (596.4 ms) and a tablet Gallop frame (264.7 ms). Different repeated runs passed those same checks. These measurements do not establish device performance.
 - A separate trial baked 116 small Glade objects into a 480 × 368 texture. It lowered sampled WebGL buffer submissions by about 11% but added 176,640 uploaded pixels per entry and still missed two timings. Leave it out of the playable build. Preserve the two butterflies and the authored flower positions in the future art pass.
 
-Keep the Glade and Nook art review separate from this performance checkpoint. Physical play and full release qualification remain open.
+The [instrumented draft run](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52950401284) on `433024b5` passed the four transition and movement tests before the artwork changed. That result covers the earlier build only. Physical play and full release qualification remain open.
+
+## Moonflower Glade and Hollow Tree Nook
+
+31 December, one visual review on draft #457. [Same tablet approaches before and after](evidence/wp08b-glade.jpg). The left column uses the previous game build. The right column shows the cottage, bridge, tree and Nook with the same camera positions. Only the margins outside the game are cropped.
+
+On the Everhorn preview open `/?diagnostics=1&scene=glade&visit=moonflowers&tour=1`. Reload to choose another stop. **Hollow Tree** starts the real clue sequence. Touch the spirals, listen at the bridge, then return and tap the lit doorway. **Inside the Nook** is a shortcut for inspecting the room. It does not grant the Star Jar. The preview uses the existing in-memory flower visit. Production saves, story requirements, destination points, colliders and rewards are unchanged.
+
+- The stream follows a continuous painted bed. Planted edges and both bridge landings use the existing crossing. The surface, reeds, fish and moonflower growth remain separate. The garden gate is still closed. The entrance signs line up with their existing posts.
+- The tree and bridge show the same three beats as the hanging root chimes. The open arch follows the existing quest state. The Nook has a carved shell and acorn shelf, a lit Star Jar, reading table, windows and mushroom ring. Furniture draws behind or in front of the rider. Responses light the touched objects. Reduced motion keeps the chimes and mushrooms still.
+- A portrait tap on the chooser initially opened Settings behind it. The chooser now stops presses reaching Phaser. A second playthrough exposed a door hit area below the paint. Extended the direct touch areas over the gate, doors, shelf objects, threshold and chimes without moving interaction origins or increasing reach. The regression checks touch the actual drawings. Its first fresh-save run encountered Pip’s introduction. The test now reads all three lines and observes the existing close guard before tapping the spirals. Pip’s painted portrait was present on that 768 × 1024 run.
+- On a 1024 × 768 touch viewport, tapped the spirals, bridge, revealed arch and Star Jar, left, re-entered, greeted the mushrooms and left again. Each of the four new atlas resources appeared once. A 768 × 1024 reduced-motion run touched the mushrooms, memory shelf, chimes and jar, returned to the Glade, checked the sunset bridge and entered the cottage by tapping the door. The existing storage sentinel survived both runs.
+
+### Artwork and cost
+
+Run `node scripts/artwork/moonflower/build.mjs` with the repository Playwright Chromium installed to regenerate the two independent atlases. The seeded plates are drawn offline at double resolution. No canvas painting runs on entry. A second bake reproduced all four files byte for byte. Phaser loads each atlas only when that scene is first needed. Exiting clears placements, keeping at most two new textures for reuse. Both Vite groupings, the save-read cache and paint-before-registration helper are unchanged.
+
+- The two WebPs add 660 KiB for the Glade and 247 KiB for the Nook at first use, separate from the JavaScript budget. Together they occupy 4,818,944 pixels, about 18.4 MiB decoded at four bytes per pixel before any renderer copies. Confirm memory pressure on a physical tablet.
+- In local software Chromium with touch and the Canvas renderer, Glade children went from 574 to 229 on first entry and from 576 to 231 on the second. The Glade had zero children on both exits. In the sampled moving frame near the tree, Canvas fills fell from 590 to 138 and strokes from 207 to 47. Image draws increased from 47 to 58. These are workload counts, not frame-rate estimates.
+- Production entry was 499,934 of 532,480 bytes. The initial graph was 565,698 of 573,440 bytes compressed. The largest lazy chunk used 32,144 of 32,768 bytes with 111 of 112 chunks. All 13 static smoke assets passed. Keep device checks, owner acceptance and full release qualification open.
+- Local checks covered type checking, architecture, project-state validation, formatting, lint, 1,348 unit tests, and 13 distinct browser checks across the environment, gateways, signage, touch and fresh-save quests. The added portrait check passed twice after the Pip sequence was included. The existing quest test still pushes against all three furniture colliders and the floor boundary. No thresholds changed.
+- On this artwork the local tablet and phone walking and Gallop tests and the 30 Hz Continue test passed. The first local Sunbeam transition missed its 1,000 ms limit at 1,070.5 ms. The unchanged transition suite passed on retest with entry times of 558.6 ms for Sunbeam, 254.3 ms for Meadow and 323.9 ms for Brook. Settled p95 frame times were 25.8, 49.7, 42.3 and 84.9 ms for Glade, Sunbeam, Meadow and Brook respectively. Software Chromium is variable. Confirm the new build in CI and on hardware.
 
 ## Ripple at the shallows
 
@@ -207,7 +228,7 @@ This inventory follows the scene manifest, room definitions, race hubs and share
 
 - **Whispering Woods and Firefly Grove** are visually approved. Cover the Brook entrance, Pipkin, Mooncap Grove, race lodge, Tiny Tracks, hollow log, Glowfern Arch, Lantern Clearing, Fern, ring and the Beach boardwalk. Include both states of the Grove.
 - **Crystal Brook** has follow-ups for water, solid props and Ripple at the shallows. The original entry, middle and eastern captures showed flat parallel bands of water, large empty banks and isolated crystals. Use the water as a guide to the crossing, Grotto and cup. Preserve the actual shallow and deep water boundaries, cascade access and bridge footprints. Review Crystal Grotto, Echo, Crystalarium, the Hornsmith workshop and its side door together.
-- **Moonflower Glade** has a new field sign. The entry still has flat fences and trees. Check the initial Pip portrait, which showed a letter on the first Glade capture, and the garden and village signs. Review the garden gate, farm, flowers, pond, Hollow Tree Nook, player cottage, egg and hatch, decoration and styling rooms, friend visits and return. Preserve the approved seeds and growth cues.
+- **Moonflower Glade** now has a painted stream, cottage exterior and gate, integrated planting, matching tree and bridge clues and a furnished Hollow Tree Nook. See the [Glade review](#moonflower-glade-and-hollow-tree-nook). Keep the first Pip portrait, which once showed a letter, on the cottage and egg journey checklist. Preserve the approved seeds and growth cues.
 - **Sunbeam Village** entry relies heavily on signs across a large clearing. Connect the streets to Willow’s garden, chess plaza, bakery, Twinkle & Thread, the Story House entrance and the three cottage fronts. Check the shops and service counters inside. Preserve approved Rosehip, Bluebell and Sunpetal rooms. Dot owns the reader and new books under #456. Route any reading issues to that stream.
 - **Rainbow Meadow** has a revised Brook outflow. Its entry still shows a detailed den beside sparse verges and rectangular signposts. Cover the pond, practice and match areas, fairways, Mane Attraction and salon, race entrance, waterfall basin, windmill exterior and bell. Preserve the approved lookout and its quest.
 - **Starlight Beach** entry has a long bare stretch of decking. Review the shore, Shell Cove, Coral, Skipper, pier, beach cup, both floors of the arcade, ticket counter, vending, prize display and return. Retain the quality of the accepted arcade while checking every transition.

@@ -1,0 +1,101 @@
+// Offline only. Run node scripts/artwork/moonflower/build.mjs after changing a plate.
+// Pack the two scenes independently so opening the Glade doesn't load the Nook.
+import { chromium } from 'playwright';
+import { writeFile, readFile } from 'node:fs/promises';
+const browser = await chromium.launch({ args: ['--disable-gpu'] });
+try {
+  const page = await browser.newPage();
+  await page.route('http://art.local/**', async (route) => {
+    const file = new URL(route.request().url()).pathname.slice(1);
+    if (!file)
+      return route.fulfill({
+        contentType: 'text/html',
+        body: '<!doctype html><title>Moonflower</title>',
+      });
+    if (!/^[a-z]+\.mjs$/.test(file)) return route.abort();
+    await route.fulfill({
+      contentType: 'text/javascript',
+      body: await readFile(new URL(file, import.meta.url)),
+    });
+  });
+  await page.goto('http://art.local/');
+  for (const scene of ['glade', 'nook']) {
+    const { image, frames } = await page.evaluate(async (name) => {
+      const { brush } = await import('./brush.mjs');
+      const { plates } = await import(`./${name}.mjs`);
+      const items = plates().sort((a, b) => Math.max(b[1], b[2]) - Math.max(a[1], a[2]));
+      const width = name === 'glade' ? 2048 : 1536;
+      let space = [[0, 0, width, 2048]],
+        bottom = 0;
+      const frames = {};
+      for (const [key, w, h] of items) {
+        const W = w + 4,
+          H = h + 4;
+        const slot = space
+          .filter((r) => r[2] >= W && r[3] >= H)
+          .sort((a, b) => a[1] - b[1] || a[0] - b[0])[0];
+        if (!slot) throw Error(`Atlas full at ${key}`);
+        const [x, y] = slot;
+        frames[key] = {
+          frame: { x: x + 2, y: y + 2, w, h },
+          rotated: false,
+          trimmed: false,
+          sourceSize: { w, h },
+          spriteSourceSize: { x: 0, y: 0, w, h },
+        };
+        bottom = Math.max(bottom, y + H);
+        const rest = space
+          .flatMap(([l, t, a, b]) => {
+            if (l >= x + W || t >= y + H || l + a <= x || t + b <= y) return [[l, t, a, b]];
+            return [
+              [l, t, x - l, b],
+              [l, t, a, y - t],
+              [x + W, t, l + a - x - W, b],
+              [l, y + H, a, t + b - y - H],
+            ];
+          })
+          .filter((r) => r[2] > 0 && r[3] > 0);
+        space = rest.filter(
+          ([l, t, a, b], i) =>
+            !rest.some(
+              ([u, v, m, n], j) =>
+                i !== j &&
+                u <= l &&
+                v <= t &&
+                u + m >= l + a &&
+                v + n >= t + b &&
+                (m > a || n > b || j < i),
+            ),
+        );
+      }
+      const atlas = document.createElement('canvas');
+      atlas.width = width;
+      atlas.height = bottom;
+      const ctx = atlas.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      for (const [key, w, h, draw] of items) {
+        const { x, y } = frames[key].frame;
+        const tile = document.createElement('canvas');
+        tile.width = w * 2;
+        tile.height = h * 2;
+        const c = tile.getContext('2d');
+        c.scale(2, 2);
+        c.lineJoin = c.lineCap = 'round';
+        draw(brush(c, key), w, h);
+        ctx.drawImage(tile, x, y, w, h);
+        // Extrude the outer texel for scaled terrain edges.
+        for (const i of [0, 1]) {
+          ctx.drawImage(atlas, x, y + i * (h - 1), w, 1, x, y - 1 + i * (h + 1), w, 1);
+          ctx.drawImage(atlas, x + i * (w - 1), y, 1, h, x - 1 + i * (w + 1), y, 1, h);
+        }
+      }
+      return { image: atlas.toDataURL('image/webp', 0.92).split(',')[1], frames };
+    }, scene);
+    const target = `public/art/moonflower/${scene}`;
+    await writeFile(`${target}.webp`, Buffer.from(image, 'base64'));
+    await writeFile(`${target}.json`, `${JSON.stringify({ frames }, null, 2)}\n`);
+    console.log(scene, Object.keys(frames).length, Math.round((image.length * 0.75) / 1024), 'KiB');
+  }
+} finally {
+  await browser.close();
+}

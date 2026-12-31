@@ -8,5 +8,5 @@
   "prNumber": 457,
   "baseMainSha": "7884c130f1574b82944a6c210ee5ea7c7edff433",
   "updatedOn": "2026-12-31",
-  "note": "WP08A and Woods direction accepted. Draft #457 includes #453 and main #471. Performance first after the Brook p95 miss on 3e599683. Sunbeam, Meadow, Brook and Glade skip distant scenery. Draft CI 52947935114 passed on 2d6e1081. Swift and portrait Maple passed locally. Main and draft both missed some local timings. Check the instrumented transition and movement specs before the Glade and Hollow Tree Nook art pass. Review Ripple via ?diagnostics=1&visit=brook. Carry label and hoof checks through all areas. Physical tablet and release approval remain open. Dot owns Story House."
+  "note": "WP08A and Woods visually approved. Draft #457 includes #453 and main #471. Transition and mobile CI 52950401284 passed on 433024b5 before the Glade changes. Moonflower Glade and Hollow Tree Nook are in review together. Use ?diagnostics=1&scene=glade&visit=moonflowers&tour=1 on the Everhorn preview. Check this revision in CI, then continue with Moonflower Cottage inside, decoration, styling, companions and visits. Carry label, hoof and touch checks through the Valley. Physical tablet and release approval remain open. Dot owns Story House."
 }

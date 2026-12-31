@@ -1,3 +1,4 @@
+import { gladeArt } from '../world/GladeArt';
 import { woodPiece, mushroom } from '../world/WoodsArt';
 import Phaser from 'phaser';
 import { SUNBEAM_VILLAGE_LAYERS, SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
@@ -127,48 +128,20 @@ function createStorybookTree(
     .setDepth(SUNBEAM_VILLAGE_LAYERS.structureShadow + 0.8);
 }
 
-function addStorybookFlower(
-  scene: Phaser.Scene,
-  container: Phaser.GameObjects.Container,
-  x: number,
-  y: number,
-  scale: number,
-  colours: readonly [number, number],
-  centreColour = 0xffed9e,
-): void {
-  const stem = scene.add.rectangle(x, y + 24 * scale, 6 * scale, 52 * scale, 0x5f9568, 0.84);
-  const glow = scene.add.circle(x, y, 36 * scale, colours[1], 0.08);
-  const petals = [0, 1, 2, 3, 4].map((index) => {
-    const angle = (Math.PI * 2 * index) / 5 - Math.PI / 2;
-    return scene.add.ellipse(
-      x + Math.cos(angle) * 16 * scale,
-      y + Math.sin(angle) * 16 * scale,
-      24 * scale,
-      34 * scale,
-      index % 2 === 0 ? colours[0] : colours[1],
-      0.9,
-    );
-  });
-  const centre = scene.add.circle(x, y, 9 * scale, centreColour, 0.96);
-  container.add([stem, glow, ...petals, centre]);
-}
-
 function createMoonflowerGladeProduction(scene: Phaser.Scene): void {
   const environment = 'moonflower-glade';
-  const background = nameObject(scene.add.graphics().setDepth(1.55), environment, 'background');
-  background.fillStyle(0xd8c8ef, 0.24);
-  background.fillEllipse(580, 360, 980, 650);
-  background.fillStyle(0xb9ebcf, 0.24);
-  background.fillEllipse(2050, 1390, 1160, 610);
-  background.fillStyle(0xe9f7d0, 0.2);
-  background.fillEllipse(2250, 430, 820, 470);
-
-  const signature = nameObject(scene.add.container(0, 0), environment, 'signature');
-  addStorybookFlower(scene, signature, 1180, 1285, 1.05, [0xcfa1ef, 0xf2b8df]);
-  addStorybookFlower(scene, signature, 1090, 1320, 0.72, [0xddaaf4, 0xf3c4e7]);
-  signature.setDepth(8.4);
-
-  createLeafCluster(scene, environment, 260, 1660, [0x4f8b67, 0x6ba978, 0x6d5b45]);
+  nameObject(
+    gladeArt(scene, 'sunlight', 580, 360, 1.55).setDisplaySize(980, 650),
+    environment,
+    'background',
+  );
+  nameObject(gladeArt(scene, 'bells', 1180, 1285, 8.4), environment, 'signature');
+  gladeArt(scene, 'bells', 1090, 1320, 8.4).setScale(0.72).setFlipX(true);
+  nameObject(
+    gladeArt(scene, 'bed', 260, 1660, worldDepthForY(1715, 0.7)),
+    environment,
+    'foreground',
+  );
 
   addAmbientMotes(
     scene,
@@ -331,7 +304,7 @@ function createWhisperingWoodsProduction(scene: Phaser.Scene): void {
     [2910, 1560, 0xd8c6f4],
   ] as const) {
     signature.add(
-      woodPiece(scene, 'bank-caps-' + colour, x, y, 144, 118, (p) => {
+      woodPiece(scene, `bank-caps-${colour}`, x, y, 144, 118, (p) => {
         mushroom(p, 74, 82, 0.98, colour % 4);
         mushroom(p, 44, 92, 0.51, 1);
       }),

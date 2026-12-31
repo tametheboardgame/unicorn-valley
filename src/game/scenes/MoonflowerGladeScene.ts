@@ -1,4 +1,5 @@
-import { SceneryDrawing, SceneryGroup } from '../world/WorldScenery';
+import { gladeArt, preloadGlade } from '../world/GladeArt';
+import { SceneryGroup } from '../world/WorldScenery';
 import { createBranchSign } from '../world/BranchWaymarks';
 import Phaser from 'phaser';
 import { seedPlants } from '../world/MoonflowerCycle';
@@ -52,6 +53,7 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     preloadPaintedUnicornArt(this);
     preloadPaintedPipArt(this);
     preloadMoonflowers(this);
+    preloadGlade(this);
   }
 
   public create(data: { returningFromNook?: boolean } = {}): void {
@@ -213,15 +215,12 @@ export class MoonflowerGladeScene extends Phaser.Scene {
   private createEnvironment(): void {
     const map = MOONFLOWER_GLADE_MAP;
 
-    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0xa8ddba).setDepth(0);
-    this.add.circle(520, 1040, 390, 0x9ed7ae, 0.55).setDepth(1);
-    this.add.circle(2210, 1180, 500, 0xb6e5bd, 0.48).setDepth(1);
-    this.add.circle(2060, 420, 360, 0x9bd3ac, 0.5).setDepth(1);
-
-    // Final paths, signs, gardens and stream surface/life have canonical shared owners.
-    // The base scene only creates terrain/landmarks which are not subsequently suppressed.
-    this.createWesternGate();
-    this.createBridge();
+    gladeArt(this, 'grass', map.width / 2, map.height / 2, 0).setDisplaySize(map.width, map.height);
+    gladeArt(this, 'gate', 125, 882, worldDepthForY(995));
+    const { x, y } = map.bridge;
+    gladeArt(this, 'deck', x, y, 9);
+    gladeArt(this, 'rail', x, y - 128, worldDepthForY(y - 92));
+    gladeArt(this, 'rail', x, y + 58, worldDepthForY(y + 92, 0.4));
     this.createCottage();
     renderHomeMeadow(this);
     this.createHollowTree();
@@ -229,57 +228,7 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     createBranchSign(this, 'moonflower-field');
     this.createBoundaryFoliage();
     this.createFireflies();
-    this.createForegroundLayeringTest();
-  }
-
-  private createWesternGate(): void {
-    const gate = MOONFLOWER_GLADE_MAP.landmarks.find((landmark) => landmark.id === 'western-gate');
-    if (!gate) {
-      return;
-    }
-
-    const x = gate.position.x;
-    const y = gate.position.y;
-
-    const hedge = this.add.graphics().setDepth(7);
-    hedge.fillStyle(0x4f8b61, 0.98);
-    hedge.fillRoundedRect(82, 110, 92, y - 205, 36);
-    hedge.fillRoundedRect(82, y + 95, 92, 1800 - (y + 185), 36);
-    hedge.fillStyle(0x6fa878, 0.9);
-    for (let leafY = 160; leafY < y - 105; leafY += 92) {
-      hedge.fillCircle(128, leafY, 58);
-    }
-    for (let leafY = y + 170; leafY < 1710; leafY += 92) {
-      hedge.fillCircle(128, leafY, 58);
-    }
-
-    this.add.rectangle(x - 30, y, 24, 196, 0x8b6549, 1).setDepth(9);
-    this.add.rectangle(x + 30, y, 24, 196, 0x8b6549, 1).setDepth(9);
-    for (const gateY of [y - 60, y, y + 60]) {
-      this.add.rectangle(x, gateY, 72, 16, 0xb98b5e, 1).setDepth(9);
-    }
-    this.add.circle(x + 18, y, 7, 0xd7dce4, 1).setDepth(10);
-  }
-
-  private createBridge(): void {
-    const bridge = MOONFLOWER_GLADE_MAP.bridge;
-
-    this.add
-      .rectangle(bridge.x, bridge.y, bridge.width, bridge.height, 0xd7b47b, 1)
-      .setStrokeStyle(8, 0xa87a4f, 1)
-      .setDepth(9);
-
-    for (let x = bridge.x - bridge.width / 2 + 35; x < bridge.x + bridge.width / 2; x += 48) {
-      this.add.rectangle(x, bridge.y, 7, bridge.height - 18, 0xb88d5f, 0.78).setDepth(10);
-    }
-
-    this.add.rectangle(bridge.x, bridge.y - 92, bridge.width + 20, 15, 0x9f754f, 1).setDepth(15);
-    this.add.rectangle(bridge.x, bridge.y + 92, bridge.width + 20, 18, 0x8d6548, 1).setDepth(30);
-
-    for (const x of [bridge.x - 170, bridge.x + 170]) {
-      this.add.circle(x, bridge.y - 92, 16, 0xb88a5c, 1).setDepth(16);
-      this.add.circle(x, bridge.y + 92, 17, 0xa87652, 1).setDepth(31);
-    }
+    gladeArt(this, 'bells', 1110, 1040, worldDepthForY(1092));
   }
 
   private createCottage(): void {
@@ -293,91 +242,10 @@ export class MoonflowerGladeScene extends Phaser.Scene {
   }
 
   private createHollowTree(): void {
-    const tree = this.add
-      .existing(new SceneryDrawing(this, [-260, -505, 260, 85]))
-      .setPosition(2200, 651)
-      .setDepth(worldDepthForY(695))
-      .setName('hollow-tree:oak');
-    tree.fillStyle(0x38624b, 0.36).fillEllipse(0, 12, 292, 72);
-    tree.fillStyle(0x604132).fillRoundedRect(-87, -269, 174, 285, 45);
-    tree.fillStyle(0x946542).fillRoundedRect(-63, -250, 140, 266, 39);
-    tree.fillStyle(0xb08050, 0.76).fillRoundedRect(-48, -218, 74, 221, 30);
-
-    for (const [side, turn, length] of [
-      [-1, 38, 131],
-      [1, 29, 120],
-      [-1, 7, 102],
-      [1, 4, 96],
-    ]) {
-      tree.lineStyle(23, 0x704c37);
-      tree.beginPath();
-      tree.moveTo(side * 51, -58 - turn);
-      tree.lineTo(side * 75, -4);
-      tree.lineTo(side * length, turn / 2);
-      tree.strokePath();
-      tree.lineStyle(7, 0xbc8958, 0.72).lineBetween(side * 72, -7, side * length, turn / 2);
-    }
-    for (const [x, rise, lean] of [
-      [-63, 163, 9],
-      [-45, 200, -5],
-      [35, 182, 11],
-      [57, 194, -8],
-      [68, 157, 4],
-    ]) {
-      tree.lineStyle(3, 0x5b3e33, 0.72);
-      tree.beginPath();
-      tree.moveTo(x, -rise);
-      tree.lineTo(x + lean, -101);
-      tree.lineTo(x + lean * 0.34, -40);
-      tree.strokePath();
-    }
-    // Closed bark is marked with cuts. The opened doorway is painted into this same trunk.
-    for (const [x, y] of [
-      [-23, -67],
-      [9, -84],
-      [30, -64],
-    ]) {
-      tree.lineStyle(3, 0xf0bd78, 0.82);
-      tree.beginPath();
-      tree.arc(x, y, 8, -0.8, 4.4);
-      tree.strokePath();
-    }
-
-    for (const [x, y, width, height, colour] of [
-      [-109, -284, 231, 154, 0x355b44],
-      [99, -277, 245, 154, 0x3d684a],
-      [-36, -348, 290, 189, 0x4d8052],
-      [64, -344, 248, 172, 0x568958],
-      [-112, -346, 148, 116, 0x5c9160],
-      [18, -408, 184, 113, 0x75a05f],
-      [122, -367, 105, 84, 0x6a985b],
-      [-57, -387, 111, 70, 0x81a965],
-    ]) {
-      tree.fillStyle(colour).fillEllipse(x, y, width, height);
-    }
-    for (const [x, y] of [
-      [-87, -391],
-      [-23, -441],
-      [74, -415],
-      [130, -362],
-      [-132, -320],
-      [40, -377],
-    ]) {
-      tree.fillStyle(0xabbe77, 0.64).fillEllipse(x, y, 25, 9);
-    }
-    tree.fillStyle(0x709358, 0.87).fillEllipse(-92, 12, 54, 14);
-    tree.fillEllipse(87, 21, 69, 14);
+    gladeArt(this, 'oak', 2200, 403, worldDepthForY(695)).setName('hollow-tree:oak');
   }
 
   private createMoonflowerField(): void {
-    const fieldGround = this.add
-      .existing(new SceneryDrawing(this, [1820, 1030, 2660, 1610]))
-      .setDepth(2.28);
-    fieldGround.fillStyle(0x76b77d, 0.13);
-    fieldGround.fillEllipse(2240, 1320, 760, 520);
-    fieldGround.fillStyle(0x8fc88f, 0.1);
-    fieldGround.fillEllipse(2390, 1370, 490, 390);
-
     const flowers = [
       [1985, 1095, 0.88, 'lilac'],
       [2075, 1080, 1.08, 'lilac'],
@@ -443,9 +311,7 @@ export class MoonflowerGladeScene extends Phaser.Scene {
     ] as const;
 
     for (const [x, y] of treePositions) {
-      this.add.rectangle(x, y + 60, 34, 110, 0x816149, 0.8).setDepth(4);
-      this.add.circle(x, y, 92, 0x5d9b6d, 0.88).setDepth(5);
-      this.add.circle(x + 48, y + 18, 66, 0x72ad7b, 0.84).setDepth(5);
+      gladeArt(this, 'tree', x, y - 18, worldDepthForY(y + 115)).setFlipX(x % 3 === 0);
     }
   }
 
@@ -473,26 +339,6 @@ export class MoonflowerGladeScene extends Phaser.Scene {
         delay: index * 110,
       });
     });
-  }
-
-  private createForegroundLayeringTest(): void {
-    this.add.rectangle(1110, 1092, 9, 86, 0x5d9b68, 1).setDepth(8);
-
-    const petalOffsets = [
-      [0, -34],
-      [35, -6],
-      [25, 28],
-      [-25, 28],
-      [-35, -6],
-    ] as const;
-
-    for (const [offsetX, offsetY] of petalOffsets) {
-      this.add
-        .ellipse(1110 + offsetX * 0.72, 1045 + offsetY * 0.72, 42, 56, 0xdca7ff, 0.96)
-        .setDepth(32);
-    }
-
-    this.add.circle(1110, 1045, 18, 0xffe5a2, 1).setDepth(33);
   }
 
   private createCollisionMap(): Phaser.Physics.Arcade.StaticGroup {

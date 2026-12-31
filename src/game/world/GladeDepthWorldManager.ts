@@ -1,3 +1,4 @@
+import { gladeArt, answerInLights } from './GladeArt';
 import Phaser from 'phaser';
 import { moonflowerArt } from './MoonflowerArt';
 import { varieties } from './MoonflowerCycle';
@@ -45,7 +46,7 @@ interface GladeDepthState {
   fixed: InteractionRuntime[];
   secrets: Map<string, InteractionRuntime>;
   persistentVisuals: Phaser.GameObjects.Container | null;
-  nookDoorwayVisuals: Phaser.GameObjects.Graphics | null;
+  nookDoorwayVisuals: Phaser.GameObjects.Image | null;
   outdoorDisplayVisuals: Phaser.GameObjects.Container | null;
   persistentSignature: string;
 }
@@ -100,12 +101,12 @@ const FIXED_INTERACTIONS: readonly FixedGladeInteractionDefinition[] = [
 ];
 
 const OUTDOOR_DISPLAY_ITEMS = [
-  ['item:rainbow-run-finisher-ribbon', '🎀'],
-  ['item:crystal-cascade-finisher-ribbon', '🏅'],
-  ['item:pebble-curiosity-display', '⚙️'],
-  ['item:brook-prism-mobile', '💎'],
-  ['item:hollow-tree-star-jar', '🌟'],
-  ['item:butterfly-window-charm', '🦋'],
+  ['item:rainbow-run-finisher-ribbon', 'ribbon'],
+  ['item:crystal-cascade-finisher-ribbon', 'medal'],
+  ['item:pebble-curiosity-display', 'gear'],
+  ['item:brook-prism-mobile', 'prism'],
+  ['item:hollow-tree-star-jar', 'star-jar'],
+  ['item:butterfly-window-charm', 'butterfly'],
 ] as const;
 
 export class GladeDepthWorldManager {
@@ -189,21 +190,31 @@ export class GladeDepthWorldManager {
         state.scene.scene.start('HollowTreeNookScene');
         return;
       }
+      answerInLights(state.scene, [
+        [2169, 590],
+        [2199, 551],
+        [2229, 590],
+      ]);
       this.showFeedback(state, result.message);
       return;
     }
 
     if (definition.id === 'moonflower-bridge') {
+      // Three inlays on the back rail answer in the rhythm of the Nook chimes.
+      answerInLights(state.scene, [
+        [1342, 762],
+        [1398, 762],
+        [1454, 762],
+      ]);
       if (this.story.listenAtBridge()) {
         this.showFeedback(
           state,
           'The bridge answered and opened the Hollow Tree. Return to the tree and choose Enter Nook.',
         );
-        state.scene.cameras.main.flash(90, 210, 245, 255, false);
       } else {
         this.showFeedback(
           state,
-          'A flat pebble skitters across the stream: one, two, three tiny skips. The bridge gives a soft wooden knock back. 🌉',
+          'A flat pebble skitters across the stream: one, two, three tiny skips. The bridge gives a soft wooden knock back.',
           definition.position,
         );
       }
@@ -211,29 +222,50 @@ export class GladeDepthWorldManager {
     }
 
     if (definition.id === 'stream-bank') {
+      answerInLights(
+        state.scene,
+        [
+          [1345, 1197],
+          [1380, 1180],
+          [1413, 1155],
+        ],
+        true,
+      );
       this.showFeedback(
         state,
-        'Splash! Rings of pale blue light spread across the stream and a pair of silver fish-shaped sparkles dart underneath. 💧',
+        'Splash! Rings of pale blue light spread across the stream and a pair of silver fish-shaped sparkles dart underneath.',
         definition.position,
       );
       return;
     }
 
     if (definition.id === 'garden-corner') {
+      answerInLights(state.scene, [
+        [1010, 530],
+        [1070, 510],
+        [1140, 542],
+      ]);
       const save = this.saveService.load();
       this.showFeedback(
         state,
         save?.world.flags[WILLOW_GARDEN_PLANTED_FLAG]
-          ? 'Willow’s Moonflowers are thriving. New buds have appeared between the older blooms, and Juniper has been counting visiting butterflies. 🌸'
+          ? 'Willow’s Moonflowers are thriving. New buds have appeared between the older blooms, and Juniper has been counting visiting butterflies.'
           : 'The garden corner is ready for something to grow. Tiny shoots are already testing the warm soil.',
         definition.position,
       );
       return;
     }
 
+    answerInLights(state.scene, [
+      [2284, 1460],
+      [2306, 1430],
+      [2336, 1430],
+      [2354, 1460],
+      [2320, 1483],
+    ]);
     this.showFeedback(
       state,
-      'The little fireflies gather into a loose star, orbit your horn once, then drift back towards the Moonflower Field. ✨',
+      'The little fireflies gather into a loose star, orbit your horn once, then drift back towards the Moonflower Field.',
       definition.position,
     );
   }
@@ -303,6 +335,10 @@ export class GladeDepthWorldManager {
       actionKind: runtime.id === 'hollow-tree' && nookOpen ? 'enter' : runtime.actionKind,
       worldAffordance: runtime.worldAffordance,
       position: runtime.position,
+      directArea:
+        runtime.id === 'hollow-tree'
+          ? { width: 212, height: 268, offsetX: 43, offsetY: -71 }
+          : undefined,
       interactionRadius: runtime.radius,
       priority: 15,
       visible: () => runtime.container.active,
@@ -317,7 +353,7 @@ export class GladeDepthWorldManager {
       return;
     }
     this.showFeedback(state, definition.feedback);
-    state.scene.cameras.main.flash(100, 255, 236, 182, false);
+    answerInLights(state.scene, [[definition.position.x, definition.position.y]]);
     this.syncSecrets(state);
     this.syncPersistentVisuals(state, true);
   }
@@ -346,29 +382,13 @@ export class GladeDepthWorldManager {
 
     const objects: Phaser.GameObjects.GameObject[] = [];
     if (this.story.isNookOpen()) {
-      const door = state.scene.add
-        .graphics({ x: 2200, y: 663 })
-        .setName('glade-depth:hollow-tree-open-doorway')
-        .setDepth(worldDepthForY(695, 0.25));
-      state.nookDoorwayVisuals = door;
-      door
-        .fillStyle(0x633e29)
-        .fillRoundedRect(-55, -128, 110, 138, { tl: 43, tr: 43, bl: 9, br: 9 });
-      door
-        .fillStyle(0xd1a06b)
-        .fillRoundedRect(-46, -121, 92, 126, { tl: 38, tr: 38, bl: 6, br: 6 });
-      door
-        .fillStyle(0x392723)
-        .fillRoundedRect(-37, -112, 74, 114, { tl: 34, tr: 34, bl: 4, br: 4 });
-      door.fillStyle(0xeebc62, 0.6).fillEllipse(0, -10, 54, 17);
-      for (const [stepY, width] of [
-        [0, 79],
-        [9, 94],
-        [18, 108],
-      ]) {
-        door.fillStyle(0x805439).fillRoundedRect(-width / 2, stepY, width, 10, 4);
-        door.lineStyle(2, 0xf0ba78).lineBetween(-width / 2 + 5, stepY, width / 2 - 5, stepY);
-      }
+      state.nookDoorwayVisuals = gladeArt(
+        state.scene,
+        'door',
+        2200,
+        601,
+        worldDepthForY(695, 0.25),
+      ).setName('glade-depth:hollow-tree-open-doorway');
     }
     this.publishTargets(state);
 
@@ -389,14 +409,15 @@ export class GladeDepthWorldManager {
         { x: 1200, y: 1350 },
         { x: 1200, y: 1650 },
       ].entries()) {
-        const butterfly = state.scene.add
-          .text(point.x, point.y, index % 2 === 0 ? '🦋' : '✦', {
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: index % 2 === 0 ? '20px' : '18px',
-          })
-          .setOrigin(0.5)
-          .setAlpha(0.7)
-          .setDepth(8);
+        const butterfly = gladeArt(
+          state.scene,
+          index % 2 === 0 ? 'butterfly' : 'sparkle',
+          point.x,
+          point.y,
+          8,
+        )
+          .setAlpha(0.8)
+          .setScale(0.8);
         objects.push(butterfly);
       }
     }
@@ -404,12 +425,7 @@ export class GladeDepthWorldManager {
     if (displayIcons.length > 0) {
       const displayObjects = displayIcons.slice(0, 6).map((icon, index) => {
         const angle = (Math.PI * 2 * index) / Math.max(1, displayIcons.length);
-        return state.scene.add
-          .text(Math.cos(angle) * 58, Math.sin(angle) * 34, icon, {
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '20px',
-          })
-          .setOrigin(0.5);
+        return gladeArt(state.scene, icon, Math.cos(angle) * 58, Math.sin(angle) * 34, 0);
       });
       state.outdoorDisplayVisuals = state.scene.add
         .container(850, 1082, displayObjects)

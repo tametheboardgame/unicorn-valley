@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
+import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { UI_FONT } from '../ui/uiTheme';
 import type { BrowserDiagnosticsApi } from './BrowserDiagnostics';
 
@@ -7,22 +8,28 @@ import type { BrowserDiagnosticsApi } from './BrowserDiagnostics';
 export function showWorldTour(
   game: Phaser.Game,
   api: BrowserDiagnosticsApi,
-  visit: 'homes' | 'woods' | 'brook',
+  visit: 'homes' | 'woods' | 'brook' | 'glade',
 ) {
+  const glade = visit === 'glade';
   const brook = visit === 'brook';
   const woods = visit === 'woods';
   const panel = document.createElement('dialog');
+  // On portrait tablets the chooser can sit directly over the live HUD.
+  preventPhaserPointerInput(panel);
+  panel.addEventListener('pointerdown', (event) => event.stopPropagation());
   panel.style.cssText = `width:min(84vw,480px);max-height:85dvh;overflow:auto;padding:clamp(12px,3vmin,28px);background:#fff5df;color:#533055;border:4px solid #edb667;border-radius:26px;box-shadow:0 8px 40px #3b194c73;text-align:center;font:600 clamp(15px,2.6vmin,19px) ${UI_FONT}`;
   const title = document.createElement('strong');
-  title.textContent = brook
-    ? 'Along Crystal Brook'
-    : woods
-      ? 'A walk in Whispering Woods'
-      : 'A visit to the Valley';
+  title.textContent = glade
+    ? 'Moonflower Glade'
+    : brook
+      ? 'Along Crystal Brook'
+      : woods
+        ? 'A walk in Whispering Woods'
+        : 'A visit to the Valley';
   title.style.cssText = 'display:block;font-size:1.5em;margin-bottom:8px';
   panel.append(
     title,
-    brook
+    brook || glade
       ? 'Choose a place to explore. Reload to try another stop.'
       : woods
         ? 'Start with Fern to light the Grove. Reload to try another path.'
@@ -36,7 +43,7 @@ export function showWorldTour(
   evening.type = 'checkbox';
   evening.checked = visit === 'homes';
   evening.style.cssText = 'accent-color:#854077;width:22px;height:22px;vertical-align:middle';
-  label.append(evening, woods || brook ? ' Sunset' : ' Sunset • friends at home');
+  label.append(evening, woods || brook || glade ? ' Sunset' : ' Sunset • friends at home');
   label.style.cssText = 'display:block;padding:12px;cursor:pointer';
   panel.append(grid, label);
   const remove = () => {
@@ -45,44 +52,56 @@ export function showWorldTour(
   };
   game.events.once(Phaser.Core.Events.DESTROY, remove);
   panel.addEventListener('cancel', () => remove());
-  const stops: readonly [string, number, number, string][] = brook
+  const stops: readonly [string, number, number, string][] = glade
     ? [
-        ['Ripple', 1450, 912, '#216879'],
-        ['Meadow gorge', 396, 1090, '#21685c'],
-        ['River crystals', 1290, 1340, '#216879'],
-        ['Upper spring', 1570, 745, '#505491'],
-        ['River fork', 2540, 1535, '#21685c'],
-        ['Ice bridges', 2220, 1367, '#216879'],
-        ['Waterfall mist', 3100, 960, '#21685c'],
-        ['Woods path', 3170, 1410, '#854077'],
-        ['Reflection Pool', 1940, 1710, '#505491'],
-        ['Prism Grotto', 2285, 1784, '#854077'],
-        ['Crystalarium', 1280, 1620, '#216879'],
-        ['Crystal Cup', 2810, 345, '#925020'],
-        ['Meadow outflow', 2830, 1540, '#216879'],
+        ['Moonflower Cottage', 560, 705, '#983d5e'],
+        ['Old Garden Gate', 315, 900, '#21685c'],
+        ['Moonflower Bridge', 1400, 900, '#216879'],
+        ['Moonflower Field', 1890, 1185, '#505491'],
+        ['Hollow Tree', 2050, 700, '#854077'],
+        ['Inside the Nook', 640, 570, '#925020'],
       ]
-    : woods
+    : brook
       ? [
-          ['Follow Fern', 2745, 1115, '#21685c'],
-          ['Brook entrance', 375, 1090, '#216879'],
-          ['Mooncap Grove', 1065, 720, '#505491'],
-          ['Glowfern Arch', 1770, 1090, '#854077'],
-          ['Mooncap Ring', 2040, 1510, '#76396e'],
-          ['Beach path', 2700, 1545, '#925020'],
+          ['Ripple', 1450, 912, '#216879'],
+          ['Meadow gorge', 396, 1090, '#21685c'],
+          ['River crystals', 1290, 1340, '#216879'],
+          ['Upper spring', 1570, 745, '#505491'],
+          ['River fork', 2540, 1535, '#21685c'],
+          ['Ice bridges', 2220, 1367, '#216879'],
+          ['Waterfall mist', 3100, 960, '#21685c'],
+          ['Woods path', 3170, 1410, '#854077'],
+          ['Reflection Pool', 1940, 1710, '#505491'],
+          ['Prism Grotto', 2285, 1784, '#854077'],
+          ['Crystalarium', 1280, 1620, '#216879'],
+          ['Crystal Cup', 2810, 345, '#925020'],
+          ['Meadow outflow', 2830, 1540, '#216879'],
         ]
-      : [
-          ['Windmill Lookout', 1080, 622, '#216879'],
-          ['Rosehip Cottage', 1630, 1695, '#983d5e'],
-          ['Bluebell Cottage', 2045, 1740, '#505491'],
-          ['Sunpetal Cottage', 2508, 1455, '#925020'],
-        ];
+      : woods
+        ? [
+            ['Follow Fern', 2745, 1115, '#21685c'],
+            ['Brook entrance', 375, 1090, '#216879'],
+            ['Mooncap Grove', 1065, 720, '#505491'],
+            ['Glowfern Arch', 1770, 1090, '#854077'],
+            ['Mooncap Ring', 2040, 1510, '#76396e'],
+            ['Beach path', 2700, 1545, '#925020'],
+          ]
+        : [
+            ['Windmill Lookout', 1080, 622, '#216879'],
+            ['Rosehip Cottage', 1630, 1695, '#983d5e'],
+            ['Bluebell Cottage', 2045, 1740, '#505491'],
+            ['Sunpetal Cottage', 2508, 1455, '#925020'],
+          ];
   for (const [name, x, y, colour] of stops) {
     const button = document.createElement('button');
     button.textContent = name;
     button.style.cssText = `font:inherit;min-height:62px;background:${colour};color:white;border:0;border-radius:15px;padding:10px;cursor:pointer;touch-action:manipulation`;
     button.onclick = () => {
-      const scene =
-        name === 'Meadow outflow' || name === 'Windmill Lookout'
+      const scene = glade
+        ? name === 'Inside the Nook'
+          ? 'HollowTreeNookScene'
+          : 'MoonflowerGladeScene'
+        : name === 'Meadow outflow' || name === 'Windmill Lookout'
           ? 'RainbowMeadowScene'
           : brook
             ? 'CrystalBrookScene'
@@ -96,6 +115,10 @@ export function showWorldTour(
         game.events.off(Phaser.Core.Events.POST_STEP, arrive);
         api.setArcadeSpritePosition(scene, 'world-player-unicorn', x, y);
       };
+      if (glade && game.scene.isActive(scene)) {
+        arrive();
+        return;
+      }
       game.events.on(Phaser.Core.Events.POST_STEP, arrive);
       api.startScene(scene, {}, true);
     };

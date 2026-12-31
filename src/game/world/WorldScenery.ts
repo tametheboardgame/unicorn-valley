@@ -3,7 +3,7 @@ import { interiorPainting, type InteriorBrush } from './InteriorPainting';
 
 // Phaser checks render flags but does not reject distant sprites. Cull the first
 // placement and its copies in world space. A parent or a rotated camera needs its own transform.
-class SceneryCopy extends Phaser.GameObjects.Image {
+export class SceneryCopy extends Phaser.GameObjects.Image {
   private readonly extent = new Phaser.Geom.Rectangle();
   override willRender(camera: Phaser.Cameras.Scene2D.Camera): boolean {
     if (!super.willRender(camera)) return false;
@@ -35,7 +35,7 @@ export function scenery(scene: Phaser.Scene, prefix: string) {
     draw: (p: InteriorBrush) => void,
     depth: number,
   ) => {
-    const key = prefix + ':' + id;
+    const key = `${prefix}:${id}`;
     if (scene.textures.exists(key)) {
       return place(x, y, key).setName(key).setDepth(depth);
     }
