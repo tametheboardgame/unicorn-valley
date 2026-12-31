@@ -1,6 +1,6 @@
 {
   "title": "the-queen-bee",
-  "status": "selected originals, exact Drive readback and independently expected WebP; WIF pending",
+  "status": "complete hidden, WIF verified, root integrated review pending",
   "assets": [
     {
       "scene": "01-ants-ducks-bees",
@@ -177,5 +177,7 @@
         "gitBlobSha": "3a9f8443dc8cb19f125be82f830a4c88593e60c4"
       }
     }
-  ]
+  ],
+  "wifRunId": 52911265171,
+  "wifBotCommit": "49e3df5d5760737481eacdd6e5fbe3e9d1901ab6"
 }

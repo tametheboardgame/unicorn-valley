@@ -1,0 +1,89 @@
+{
+  "status": "verified successful WIF and exact Git tree, three historic originals unchanged",
+  "runId": 52911265171,
+  "manifestCommit": "b3fd60bf948b7bf50e3a5c021ca7b417e2b46b68",
+  "botCommit": "49e3df5d5760737481eacdd6e5fbe3e9d1901ab6",
+  "tree": "ffe7490718885952ec7288b4cb27cedfef8f5d0a",
+  "assets": [
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 639682,
+      "sha256": "adf93cb61a1f2b21ceffe5ce6e7e34a784e015c4ec53b22271cb8ab29d56b5be",
+      "gitBlobSha": "972bd6bf82956857ebe182be659d158cc546e555",
+      "status": "local decoded output and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-02-the-silent-castle.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 620282,
+      "sha256": "47767977f98b92021d517092b64c0d73fa5a7b527572460210a2ee69dfb4eefe",
+      "gitBlobSha": "95636316cf9c8be4938e1bdc219594a2a606a293",
+      "status": "local decoded output and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-03-pearls-in-moss.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 619058,
+      "sha256": "db0cb393c49f8b024b218aa243f76413451a96d09c6de1158b77ca3b30367b58",
+      "gitBlobSha": "b7aa7404ef0ded205750ad631a82c8c4082cc576",
+      "status": "local decoded output and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-04-lake-key.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 635936,
+      "sha256": "2b604aebfcd432ae64c9363753cebd7cf2bd841dc3b75968652a2de379e5fbda",
+      "gitBlobSha": "f911361bcaad8de02990f0af38bfbc70dcbc4356",
+      "status": "local decoded output and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-05-three-sleepers.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 604032,
+      "sha256": "e814921b036fd30c6ae930b6b24e8d1340958e1c51b22fc6430919aced03dda4",
+      "gitBlobSha": "71da403bf87368bd10638e72ed21e68375bc9a8e",
+      "status": "local decoded output and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-06-castle-awakens.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 599724,
+      "sha256": "8cb509572005534046b3ed986b49739aa164d19177d249e05369860b01225c45",
+      "gitBlobSha": "be56c44eedc965745e5137a789d6827bc3b10805",
+      "status": "local decoded output and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-07-small-acts-kindness.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 643902,
+      "sha256": "79a979cf0b2493641e2437a5343e24f1ba70c2a9ed99ed4296ea900b9bf345af",
+      "gitBlobSha": "3a9f8443dc8cb19f125be82f830a4c88593e60c4",
+      "status": "local decoded output and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/historic/crane-ant-headpiece.webp",
+      "dimensions": [640, 214],
+      "bytes": 54060,
+      "sha256": "03c5d844c6d4f6df5664946529c6cc8a8144676306793f5760bd882833ef8176",
+      "gitBlobSha": "948d8cce4f40ea85bb21058ed3d26f766836043e",
+      "status": "historic exact existing Git object unchanged"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/historic/crane-pearl-initial.webp",
+      "dimensions": [120, 119],
+      "bytes": 6286,
+      "sha256": "fc7e2bac84c15f2b352692c7ca6216ad16a3964f383727851d289a16762ab78a",
+      "gitBlobSha": "80530245c3eb2c8daae5fe6e909206f0193cfa6e",
+      "status": "historic exact existing Git object unchanged"
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/historic/crane-three-princesses-tailpiece.webp",
+      "dimensions": [553, 480],
+      "bytes": 54020,
+      "sha256": "b5c1042b2ea13e830dcc2150e6d39fba054c190933225a3581edc2cbb51c6060",
+      "gitBlobSha": "0a335d4858785803383a4b6ca4f071d7247d1bf2",
+      "status": "historic exact existing Git object unchanged"
+    }
+  ]
+}
