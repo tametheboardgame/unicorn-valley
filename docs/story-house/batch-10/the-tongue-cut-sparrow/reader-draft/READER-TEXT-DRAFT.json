@@ -1,0 +1,206 @@
+{
+  "title": "The Tongue-Cut Sparrow",
+  "id": "the-tongue-cut-sparrow",
+  "publicationEnabled": false,
+  "status": "hidden-text-preflight",
+  "classic": {
+    "title": "The Tongue-Cut Sparrow",
+    "blocks": 58,
+    "footnoteBlocks": 1,
+    "pages": [
+      {
+        "id": "classic-p01",
+        "file": "classic/01.md",
+        "blocks": [
+          "classic-b001",
+          "classic-b002",
+          "classic-b003",
+          "classic-b004",
+          "classic-b005",
+          "classic-b006",
+          "classic-b007"
+        ]
+      },
+      {
+        "id": "classic-p02",
+        "file": "classic/02.md",
+        "blocks": [
+          "classic-b008",
+          "classic-b009",
+          "classic-b010",
+          "classic-b011",
+          "classic-b012",
+          "classic-b013",
+          "classic-b014",
+          "classic-b015",
+          "classic-b016",
+          "classic-b017",
+          "classic-b018"
+        ]
+      },
+      {
+        "id": "classic-p03",
+        "file": "classic/03.md",
+        "blocks": [
+          "classic-b019",
+          "classic-b020",
+          "classic-b021",
+          "classic-b022",
+          "classic-b023"
+        ]
+      },
+      {
+        "id": "classic-p04",
+        "file": "classic/04.md",
+        "blocks": [
+          "classic-b024",
+          "classic-note-01",
+          "classic-b025",
+          "classic-b026",
+          "classic-b027",
+          "classic-b028"
+        ]
+      },
+      {
+        "id": "classic-p05",
+        "file": "classic/05.md",
+        "blocks": [
+          "classic-b029",
+          "classic-b030",
+          "classic-b031",
+          "classic-b032",
+          "classic-b033",
+          "classic-b034",
+          "classic-b035",
+          "classic-b036",
+          "classic-b037"
+        ]
+      },
+      {
+        "id": "classic-p06",
+        "file": "classic/06.md",
+        "blocks": [
+          "classic-b038",
+          "classic-b039",
+          "classic-b040",
+          "classic-b041",
+          "classic-b042",
+          "classic-b043"
+        ]
+      },
+      {
+        "id": "classic-p07",
+        "file": "classic/07.md",
+        "blocks": [
+          "classic-b044",
+          "classic-b045",
+          "classic-b046",
+          "classic-b047",
+          "classic-b048",
+          "classic-b049",
+          "classic-b050",
+          "classic-b051",
+          "classic-b052",
+          "classic-b053"
+        ]
+      },
+      {
+        "id": "classic-p08",
+        "file": "classic/08.md",
+        "blocks": [
+          "classic-b054",
+          "classic-b055",
+          "classic-b056",
+          "classic-b057",
+          "classic-b058"
+        ]
+      }
+    ]
+  },
+  "modern": {
+    "pages": [
+      {
+        "id": "scene-01",
+        "title": "A little friend",
+        "file": "modern/01.md",
+        "classicAnchors": [
+          "classic-b001",
+          "classic-b003"
+        ],
+        "plannedArt": "Small traditional wooden Japanese home with raised veranda, old man in muted blue work robe smiles at chestnut-capped sparrow perched on hand, woman busy sorting laundry."
+      },
+      {
+        "id": "scene-02",
+        "title": "The rice paste",
+        "file": "modern/02.md",
+        "classicAnchors": [
+          "classic-b004",
+          "classic-b019"
+        ],
+        "plannedArt": "Bowl with traces of rice paste, sparrow crouched on open veranda ready to fly into garden, older woman looks upset but not threatening, no injury or tools."
+      },
+      {
+        "id": "scene-03",
+        "title": "Where is Suzume?",
+        "file": "modern/03.md",
+        "classicAnchors": [
+          "classic-b020",
+          "classic-b023"
+        ],
+        "plannedArt": "Bamboo grove in speckled afternoon light, old man with walking stick bending toward healthy chestnut-capped sparrow on low branch, gentle joyful reunion."
+      },
+      {
+        "id": "scene-04",
+        "title": "The fairy sparrow's home",
+        "file": "modern/04.md",
+        "classicAnchors": [
+          "classic-b024",
+          "classic-b033"
+        ],
+        "plannedArt": "Inside magical pale-wood Japanese house, respectfully dressed anthropomorphic sparrows bow and serve meal, same old man sits on tatami cushion, two closed lacquer gift boxes visible."
+      },
+      {
+        "id": "scene-05",
+        "title": "The small treasure box",
+        "file": "modern/05.md",
+        "classicAnchors": [
+          "classic-b034",
+          "classic-b042"
+        ],
+        "plannedArt": "Elderly couple kneel on tatami beside small open lacquer box of old coins and keepsakes, man grateful, wife calculating but not villain caricature."
+      },
+      {
+        "id": "scene-06",
+        "title": "The big box",
+        "file": "modern/06.md",
+        "classicAnchors": [
+          "classic-b043",
+          "classic-b055"
+        ],
+        "plannedArt": "Large lacquer box open on woodland path, playful ink-like shadow sprites floating harmlessly into air, woman surprised but safe, no demons or frightening teeth."
+      },
+      {
+        "id": "scene-07",
+        "title": "A kinder house",
+        "file": "modern/07.md",
+        "classicAnchors": [
+          "classic-b056",
+          "classic-b058"
+        ],
+        "plannedArt": "Same wooden home and veranda, old couple peacefully sharing tea beside garden, Suzume healthy on distant bamboo branch; no implication she must return to unsafe home."
+      }
+    ]
+  },
+  "art": {
+    "generated": 0,
+    "planned": 7,
+    "historicalEligible": 0,
+    "historicalHeld": [
+      14,
+      18,
+      24
+    ],
+    "cover": "Reuse selected eligible Modern scene after art review"
+  },
+  "qualification": "Non-runtime draft; no activation, publication, or art binaries."
+}

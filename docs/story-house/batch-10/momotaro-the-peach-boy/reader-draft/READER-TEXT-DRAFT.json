@@ -1,0 +1,297 @@
+{
+  "title": "Momotaro, the Peach Boy",
+  "id": "momotaro-the-peach-boy",
+  "publicationEnabled": false,
+  "status": "hidden-text-preflight",
+  "classic": {
+    "title": "Momotaro, or the Story of the Son of a Peach",
+    "blocks": 128,
+    "footnoteBlocks": 0,
+    "pages": [
+      {
+        "id": "classic-p01",
+        "file": "classic/01.md",
+        "blocks": [
+          "classic-b001",
+          "classic-b002",
+          "classic-b003",
+          "classic-b004",
+          "classic-b005",
+          "classic-b006",
+          "classic-b007",
+          "classic-b008",
+          "classic-b009",
+          "classic-b010"
+        ]
+      },
+      {
+        "id": "classic-p02",
+        "file": "classic/02.md",
+        "blocks": [
+          "classic-b011",
+          "classic-b012",
+          "classic-b013",
+          "classic-b014",
+          "classic-b015",
+          "classic-b016",
+          "classic-b017",
+          "classic-b018",
+          "classic-b019",
+          "classic-b020",
+          "classic-b021",
+          "classic-b022",
+          "classic-b023",
+          "classic-b024",
+          "classic-b025"
+        ]
+      },
+      {
+        "id": "classic-p03",
+        "file": "classic/03.md",
+        "blocks": [
+          "classic-b026",
+          "classic-b027",
+          "classic-b028",
+          "classic-b029",
+          "classic-b030",
+          "classic-b031",
+          "classic-b032",
+          "classic-b033",
+          "classic-b034",
+          "classic-b035",
+          "classic-b036",
+          "classic-b037"
+        ]
+      },
+      {
+        "id": "classic-p04",
+        "file": "classic/04.md",
+        "blocks": [
+          "classic-b038",
+          "classic-b039",
+          "classic-b040",
+          "classic-b041",
+          "classic-b042",
+          "classic-b043",
+          "classic-b044",
+          "classic-b045",
+          "classic-b046",
+          "classic-b047"
+        ]
+      },
+      {
+        "id": "classic-p05",
+        "file": "classic/05.md",
+        "blocks": [
+          "classic-b048",
+          "classic-b049",
+          "classic-b050",
+          "classic-b051",
+          "classic-b052",
+          "classic-b053",
+          "classic-b054",
+          "classic-b055",
+          "classic-b056",
+          "classic-b057",
+          "classic-b058",
+          "classic-b059",
+          "classic-b060",
+          "classic-b061",
+          "classic-b062"
+        ]
+      },
+      {
+        "id": "classic-p06",
+        "file": "classic/06.md",
+        "blocks": [
+          "classic-b063",
+          "classic-b064",
+          "classic-b065",
+          "classic-b066",
+          "classic-b067",
+          "classic-b068",
+          "classic-b069",
+          "classic-b070",
+          "classic-b071",
+          "classic-b072",
+          "classic-b073",
+          "classic-b074",
+          "classic-b075",
+          "classic-b076",
+          "classic-b077",
+          "classic-b078",
+          "classic-b079",
+          "classic-b080"
+        ]
+      },
+      {
+        "id": "classic-p07",
+        "file": "classic/07.md",
+        "blocks": [
+          "classic-b081",
+          "classic-b082",
+          "classic-b083",
+          "classic-b084",
+          "classic-b085",
+          "classic-b086",
+          "classic-b087",
+          "classic-b088",
+          "classic-b089",
+          "classic-b090",
+          "classic-b091",
+          "classic-b092",
+          "classic-b093",
+          "classic-b094",
+          "classic-b095",
+          "classic-b096",
+          "classic-b097",
+          "classic-b098",
+          "classic-b099"
+        ]
+      },
+      {
+        "id": "classic-p08",
+        "file": "classic/08.md",
+        "blocks": [
+          "classic-b100",
+          "classic-b101",
+          "classic-b102",
+          "classic-b103",
+          "classic-b104",
+          "classic-b105",
+          "classic-b106",
+          "classic-b107"
+        ]
+      },
+      {
+        "id": "classic-p09",
+        "file": "classic/09.md",
+        "blocks": [
+          "classic-b108",
+          "classic-b109",
+          "classic-b110",
+          "classic-b111",
+          "classic-b112",
+          "classic-b113",
+          "classic-b114",
+          "classic-b115",
+          "classic-b116",
+          "classic-b117"
+        ]
+      },
+      {
+        "id": "classic-p10",
+        "file": "classic/10.md",
+        "blocks": [
+          "classic-b118",
+          "classic-b119",
+          "classic-b120",
+          "classic-b121",
+          "classic-b122",
+          "classic-b123",
+          "classic-b124",
+          "classic-b125",
+          "classic-b126",
+          "classic-b127",
+          "classic-b128"
+        ]
+      }
+    ]
+  },
+  "modern": {
+    "pages": [
+      {
+        "id": "scene-01",
+        "title": "A peach on the river",
+        "file": "modern/01.md",
+        "classicAnchors": [
+          "classic-b001",
+          "classic-b011"
+        ],
+        "plannedArt": "Peaceful Japanese countryside, elderly woman at shallow river with large peach gently floating to her, bamboo basket and washed fabric, distant rice terraces."
+      },
+      {
+        "id": "scene-02",
+        "title": "A son from a peach",
+        "file": "modern/02.md",
+        "classicAnchors": [
+          "classic-b012",
+          "classic-b027"
+        ],
+        "plannedArt": "Same elderly couple kneeling on tatami, enormous split peach with a fully clothed little child in pale peach robe, warm tender faces."
+      },
+      {
+        "id": "scene-03",
+        "title": "A promise to return",
+        "file": "modern/03.md",
+        "classicAnchors": [
+          "classic-b028",
+          "classic-b047"
+        ],
+        "plannedArt": "Teenage Momotarō bows to foster parents at house gate, cloth food pouch and travel bundle, early morning, peach-coloured trim."
+      },
+      {
+        "id": "scene-04",
+        "title": "The dog and the monkey",
+        "file": "modern/04.md",
+        "classicAnchors": [
+          "classic-b048",
+          "classic-b071"
+        ],
+        "plannedArt": "Teen Momotarō sitting on mountain path sharing small rice cake pieces with white-and-tan dog and red-faced Japanese macaque, relaxed friendly pose."
+      },
+      {
+        "id": "scene-05",
+        "title": "Four friends together",
+        "file": "modern/05.md",
+        "classicAnchors": [
+          "classic-b072",
+          "classic-b086"
+        ],
+        "plannedArt": "Momotarō, dog, macaque and male green pheasant all together on grass, friendly sharing moment and soft mountain backdrop; same colours."
+      },
+      {
+        "id": "scene-06",
+        "title": "Across the sea",
+        "file": "modern/06.md",
+        "classicAnchors": [
+          "classic-b087",
+          "classic-b110"
+        ],
+        "plannedArt": "Small historical Japanese wooden sailboat on calm blue sea, teenage boy and all three companions, rocky island with stylised wooden fortress, no battle."
+      },
+      {
+        "id": "scene-07",
+        "title": "The people are free",
+        "file": "modern/07.md",
+        "classicAnchors": [
+          "classic-b111",
+          "classic-b125"
+        ],
+        "plannedArt": "Fortress courtyard after peaceful resolution, Momotarō and three companions greeting freed young women and other villagers, oni chief standing at far respectful distance, no restraint or weapon."
+      },
+      {
+        "id": "scene-08",
+        "title": "A welcome home",
+        "file": "modern/08.md",
+        "classicAnchors": [
+          "classic-b126",
+          "classic-b128"
+        ],
+        "plannedArt": "Warm village homecoming outside same wooden house, delighted parents embrace teen Momotarō, dog, macaque, pheasant nearby, villagers with recovered boxes, festive and peaceful."
+      }
+    ]
+  },
+  "art": {
+    "generated": 0,
+    "planned": 8,
+    "historicalEligible": 0,
+    "historicalHeld": [
+      245,
+      247,
+      260
+    ],
+    "cover": "Reuse selected eligible Modern scene after art review"
+  },
+  "qualification": "Non-runtime draft; no activation, publication, or art binaries."
+}

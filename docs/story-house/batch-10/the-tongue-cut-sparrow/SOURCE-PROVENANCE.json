@@ -1,0 +1,534 @@
+{
+  "title": "The Tongue-Cut Sparrow",
+  "sourceTitle": "The Tongue-Cut Sparrow",
+  "collection": "The Japanese Fairy Book (published 1903; programme title Japanese Fairy Tales)",
+  "sourceAuthors": "Iwaya Sazanami (1870–1933; alias Sadanami/Sazanami Sanjin in Ozaki's preface) and Yei Theodora Ozaki (died 1932), English rendering",
+  "selectedTextEdition": "New York E.P. Dutton & Company, fourth impression September 1908 (physical title and copyright leaf; London printer Bradbury, Agnew & Co. Ltd.)",
+  "editionCaveat": "Archive UNC catalogue says 1903, actual copyright leaf says printed October 1903, reprinted June 1904, September 1906, September 1908. Wikisource index dates 1908 and records London Archibald Constable; the scanned title actually says New York E.P. Dutton & Company. Do not call the selected later impression the 1903 first printing. Separately collated genuine Cornell 1903 New York E.P. Dutton & Co. copy.",
+  "wikisourceIndex": "https://en.wikisource.org/wiki/Index:The_Japanese_Fairy_Book.djvu",
+  "wikisourceSource": "https://en.wikisource.org/wiki/The_Japanese_Fairy_Book/The_Tongue-Cut_Sparrow",
+  "wikisourceSha256": "d55612210fb7330f24c0c4760ee2dc0b4a38e70903f5a18f3066c13e471ac047",
+  "wikisourceBytes": 102784,
+  "scanLinkedSource": "https://commons.wikimedia.org/wiki/File:The_Japanese_Fairy_Book.djvu",
+  "sourcePages": [
+    {
+      "number": "12",
+      "name": "Page:The Japanese Fairy Book.djvu/25",
+      "index": "25",
+      "quality": "4"
+    },
+    {
+      "number": "13",
+      "name": "Page:The Japanese Fairy Book.djvu/26",
+      "index": "26",
+      "quality": "4"
+    },
+    {
+      "number": "14",
+      "name": "Page:The Japanese Fairy Book.djvu/27",
+      "index": "27",
+      "quality": "4"
+    },
+    {
+      "number": "15",
+      "name": "Page:The Japanese Fairy Book.djvu/28",
+      "index": "28",
+      "quality": "4"
+    },
+    {
+      "number": "16",
+      "name": "Page:The Japanese Fairy Book.djvu/29",
+      "index": "29",
+      "quality": "4"
+    },
+    {
+      "number": "17",
+      "name": "Page:The Japanese Fairy Book.djvu/30",
+      "index": "30",
+      "quality": "4"
+    },
+    {
+      "number": "18",
+      "name": "Page:The Japanese Fairy Book.djvu/31",
+      "index": "31",
+      "quality": "4"
+    },
+    {
+      "number": "19",
+      "name": "Page:The Japanese Fairy Book.djvu/32",
+      "index": "32",
+      "quality": "4"
+    },
+    {
+      "number": "20",
+      "name": "Page:The Japanese Fairy Book.djvu/33",
+      "index": "33",
+      "quality": "4"
+    },
+    {
+      "number": "21",
+      "name": "Page:The Japanese Fairy Book.djvu/34",
+      "index": "34",
+      "quality": "4"
+    },
+    {
+      "number": "22",
+      "name": "Page:The Japanese Fairy Book.djvu/35",
+      "index": "35",
+      "quality": "4"
+    },
+    {
+      "number": "23",
+      "name": "Page:The Japanese Fairy Book.djvu/36",
+      "index": "36",
+      "quality": "4"
+    },
+    {
+      "number": "24",
+      "name": "Page:The Japanese Fairy Book.djvu/37",
+      "index": "37",
+      "quality": "4"
+    },
+    {
+      "number": "25",
+      "name": "Page:The Japanese Fairy Book.djvu/38",
+      "index": "38",
+      "quality": "4"
+    }
+  ],
+  "gutenberg": "https://www.gutenberg.org/files/4018/4018-h/4018-h.htm",
+  "gutenbergSha256": "45ed9869d0d7f02d401ae00fb24586c72f2188288c76067ed9555204448536a9",
+  "gutenbergBytes": 401997,
+  "sourceCollation": {
+    "ws": 3410,
+    "pg": 3409,
+    "matched": 3399,
+    "diff": [
+      {
+        "tag": "replace",
+        "ws": [
+          "spoilt"
+        ],
+        "pg": [
+          "spoiled"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "quarrelled"
+        ],
+        "pg": [
+          "quarreled"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "behaviour"
+        ],
+        "pg": [
+          "behavior"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "verandah"
+        ],
+        "pg": [
+          "veranda"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "to",
+          "day"
+        ],
+        "pg": [
+          "today"
+        ]
+      },
+      {
+        "tag": "delete",
+        "ws": [
+          "be"
+        ],
+        "pg": []
+      },
+      {
+        "tag": "insert",
+        "ws": [],
+        "pg": [
+          "be"
+        ]
+      },
+      {
+        "tag": "delete",
+        "ws": [
+          "that"
+        ],
+        "pg": []
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "therefore"
+        ],
+        "pg": [
+          "there",
+          "fore"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "bye"
+        ],
+        "pg": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "offence"
+        ],
+        "pg": [
+          "offense"
+        ]
+      }
+    ],
+    "notes": "Normalized word-token LCS comparison, common UK/US spellings normalized; separate footnote text excluded from token counts but preserved in manuscript. Differences minor wording/punctuation/spelling and hyphenation; no material omissions. PG's Fii is OCR error for Jii. Collation calculated against verbatim cleaned source before an explicitly documented 0→O correction in Momotaro."
+  },
+  "physicalWitnesses": [
+    {
+      "source": "https://archive.org/download/cu31924023423464/cu31924023423464_djvu.txt",
+      "sha256": "aeb11cfce3daa3a62af5b44de1c1a9cbd98f38d8c2dedd446c13aea05fc9ba7c",
+      "bytes": 470419,
+      "physicalEdition": "Cornell University, New York: E.P. Dutton & Co., 1903 (title image and dated dedication/preface OCR)",
+      "comparison": {
+        "selected": 3410,
+        "ocr": 3467,
+        "matched": 3398,
+        "ratio": 0.9964809384164223,
+        "longDiff": [
+          {
+            "ws": [],
+            "ocr": [
+              "the",
+              "h",
+              "japanese",
+              "fairy",
+              "book",
+              "y",
+              "r",
+              "i",
+              "4",
+              "gk",
+              "ll",
+              "va",
+              "y",
+              "ft",
+              "i",
+              "ivt",
+              "v",
+              "ai",
+              "v",
+              "vc",
+              "kv",
+              "0",
+              "i",
+              "jr"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "1",
+              "6",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "f",
+              "b",
+              "c",
+              "i8",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "1",
+              "the",
+              "lady",
+              "sparrow",
+              "introduced",
+              "all",
+              "her",
+              "family"
+            ]
+          }
+        ]
+      },
+      "manifest": "https://iiif.archive.org/iiif/3/cu31924023423464/manifest.json",
+      "titleEvidence": [
+        {
+          "type": "cu31924023423464",
+          "leaf": 10,
+          "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0010.jp2/full/800,/0/default.jpg",
+          "sha256": "43c8872ab0513b5031477b423cc59e6494734d9f4f6a07a5078a22c32cc0d20a",
+          "bytes": 31457,
+          "size": [
+            801,
+            1083
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://archive.org/download/japanesefairyboo00oza/japanesefairyboo00oza_djvu.txt",
+      "sha256": "cb67aa65dd15fbf84c784df21269c686d77dc876251d3e9cfb48570f99891af6",
+      "bytes": 472396,
+      "physicalEdition": "UNC Chapel Hill, New York: E.P. Dutton & Company, September 1908 fourth impression (catalogue date 1903 refers to original publication; copyright leaf and imprint establish later printing)",
+      "comparison": {
+        "selected": 3410,
+        "ocr": 3441,
+        "matched": 3408,
+        "ratio": 0.9994134897360704,
+        "longDiff": [
+          {
+            "ws": [],
+            "ocr": [
+              "41",
+              "y",
+              "s",
+              "g",
+              "x",
+              "1",
+              "mov",
+              "hfti",
+              "r"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "1",
+              "6",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "f",
+              "b",
+              "c",
+              "i8",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "the",
+              "lady",
+              "sparrow",
+              "introduced",
+              "all",
+              "her",
+              "family"
+            ]
+          }
+        ]
+      },
+      "manifest": "https://iiif.archive.org/iiif/3/japanesefairyboo00oza/manifest.json",
+      "titleEvidence": [
+        {
+          "type": "japanesefairyboo00oza",
+          "leaf": 9,
+          "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0009.jp2/full/800,/0/default.jpg",
+          "sha256": "7fb9f8b84ac8c87f3ede4a1e2a574eefa43cf80893e5f2783b9e6170a8aa3514",
+          "bytes": 187936,
+          "size": [
+            800,
+            1125
+          ]
+        },
+        {
+          "type": "japanesefairyboo00oza",
+          "leaf": 10,
+          "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0010.jp2/full/800,/0/default.jpg",
+          "sha256": "a15a9b85b09872cee4cf8b037b791eaa7d0d957e8a6bc2ec0efd9ed6ecb39a10",
+          "bytes": 55591,
+          "size": [
+            800,
+            1136
+          ]
+        }
+      ]
+    }
+  ],
+  "classicBlocks": 58,
+  "originalFootnotes": [
+    "An alcove where precious objects are displayed."
+  ],
+  "verseBlocks": [
+    "classic-b022",
+    "classic-b046"
+  ],
+  "editorialTranscriptionNotes": "Removed page interface and image captions from running prose, joined two paragraph fragments across source plates, preserved two call verses and original footnote at tokonoma. Retained punctuation as validated edition including 'it was It was' source punctuation, no modernization.",
+  "rights": {
+    "text": "Public domain in US and UK: English rendering and compilation originally 1903, named 1908 reprint; Ozaki died 1932, Iwaya died 1933. NDL authorities support dates and identities.",
+    "ozakiAuthority": "https://id.ndl.go.jp/auth/ndlna/01162614",
+    "iwayaAuthority": "https://www.ndl.go.jp/portrait/e/datas/6257/",
+    "fujiyamaPreface": "https://en.wikisource.org/wiki/Page:The_Japanese_Fairy_Book.djvu/6",
+    "art": "Six original candidates identified and physically matched, all held because Fujiyama death date unknown; no historical art included. Do not infer UK expiry from US PD or modern commercial republication."
+  },
+  "historicalArt": [
+    {
+      "type": "png",
+      "page": 14,
+      "caption": "And with these Dreadful Words she drove the Bird away",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Japanese_Fairy_Book_-_Ozaki_-_014.png",
+      "metadata": "https://commons.wikimedia.org/wiki/File:Japanese_Fairy_Book_-_Ozaki_-_014.png",
+      "sha256": "50b940fc3abec926d2cb8f1b0aef33e91bd4ba6eb086d4576a24add37e11772b",
+      "bytes": 620387,
+      "size": [
+        1508,
+        1956
+      ],
+      "status": "hold-artist-uk-rights",
+      "creator": "Kakuzō Fujiyama (藤山覚三)",
+      "authority": "https://commons.wikimedia.org/wiki/Creator:Kakuzo_Fujiyama ; VIAF 277346914; LC n92048953; NLA 35236327; no dependable death date established.",
+      "printedPage": 14,
+      "anchor": "classic-b008",
+      "visualReview": "Older woman and departing bird near tree, no visible injury in original scene, but tied to cruelty narrative.",
+      "originalPhysicalComparison": "Exact original monochrome design visually matched in independently photographed 1903 Cornell and 1908 UNC institutional scans; Commons source crop matches both. Source PNGs have transparency, so paper background in photo differs. All held: US early-publication PD supported, UK life-term not independently established. Historical images not necessary to publish Modern or text-only Classic.",
+      "copyright": "Hold on missing artist death date; no substitution, no reproduction, no activation.",
+      "physical1903": {
+        "type": "cu31924023423464",
+        "leaf": 35,
+        "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0035.jp2/full/800,/0/default.jpg",
+        "sha256": "fc17d96bb2c64a49321051413aa0c24a781af58b0646f725c80a148c846496f1",
+        "bytes": 93462,
+        "size": [
+          801,
+          1052
+        ]
+      },
+      "physical1908": {
+        "type": "japanesefairyboo00oza",
+        "leaf": 34,
+        "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0034.jp2/full/800,/0/default.jpg",
+        "sha256": "816b2a848ddbd7ea4c94b39c9a801e6b02d93627c1aed41acf00100fcc103a50",
+        "bytes": 157829,
+        "size": [
+          800,
+          1095
+        ]
+      }
+    },
+    {
+      "type": "png",
+      "page": 18,
+      "caption": "The Lady Sparrow introduced all her Family",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Japanese_Fairy_Book_-_Ozaki_-_018.png",
+      "metadata": "https://commons.wikimedia.org/wiki/File:Japanese_Fairy_Book_-_Ozaki_-_018.png",
+      "sha256": "4193d0f6843b69a53748281db34f4e02588f9d7d2ed2400e2d84c4ab5702729a",
+      "bytes": 410735,
+      "size": [
+        1488,
+        975
+      ],
+      "status": "hold-artist-uk-rights",
+      "creator": "Kakuzō Fujiyama (藤山覚三)",
+      "authority": "https://commons.wikimedia.org/wiki/Creator:Kakuzo_Fujiyama ; VIAF 277346914; LC n92048953; NLA 35236327; no dependable death date established.",
+      "printedPage": 18,
+      "anchor": "classic-b026",
+      "visualReview": "Old man seated among the fairy sparrow family in wooden room; a gentle, culturally specific welcome.",
+      "originalPhysicalComparison": "Exact original monochrome design visually matched in independently photographed 1903 Cornell and 1908 UNC institutional scans; Commons source crop matches both. Source PNGs have transparency, so paper background in photo differs. All held: US early-publication PD supported, UK life-term not independently established. Historical images not necessary to publish Modern or text-only Classic.",
+      "copyright": "Hold on missing artist death date; no substitution, no reproduction, no activation.",
+      "physical1903": {
+        "type": "cu31924023423464",
+        "leaf": 39,
+        "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0039.jp2/full/800,/0/default.jpg",
+        "sha256": "fe74260cac25f20e079c3c89fe4e1f9b6c6dbbf0d54eb093acff503ee08c372d",
+        "bytes": 120464,
+        "size": [
+          801,
+          1052
+        ]
+      },
+      "physical1908": {
+        "type": "japanesefairyboo00oza",
+        "leaf": 38,
+        "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0038.jp2/full/800,/0/default.jpg",
+        "sha256": "9ec9de123588a845256f9d59354315273fef2a5d4b8a8f3465b18d0729883f4a",
+        "bytes": 190856,
+        "size": [
+          800,
+          1095
+        ]
+      }
+    },
+    {
+      "type": "png",
+      "page": 24,
+      "caption": "The Old Woman had never been so Frightened in her Life",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Japanese_Fairy_Book_-_Ozaki_-_024.png",
+      "metadata": "https://commons.wikimedia.org/wiki/File:Japanese_Fairy_Book_-_Ozaki_-_024.png",
+      "sha256": "304e9edc55f91fa1c8f792d047ecb7d448427cef78c3beb9c2164afe74eb2064",
+      "bytes": 925651,
+      "size": [
+        1244,
+        1704
+      ],
+      "status": "hold-artist-uk-rights",
+      "creator": "Kakuzō Fujiyama (藤山覚三)",
+      "authority": "https://commons.wikimedia.org/wiki/Creator:Kakuzo_Fujiyama ; VIAF 277346914; LC n92048953; NLA 35236327; no dependable death date established.",
+      "printedPage": 24,
+      "anchor": "classic-b054",
+      "visualReview": "Large frightening supernatural figures erupt from box above terrified old woman; child-suitability hold in addition to rights hold.",
+      "originalPhysicalComparison": "Exact original monochrome design visually matched in independently photographed 1903 Cornell and 1908 UNC institutional scans; Commons source crop matches both. Source PNGs have transparency, so paper background in photo differs. All held: US early-publication PD supported, UK life-term not independently established. Historical images not necessary to publish Modern or text-only Classic.",
+      "copyright": "Hold on missing artist death date; no substitution, no reproduction, no activation.",
+      "physical1903": {
+        "type": "cu31924023423464",
+        "leaf": 45,
+        "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0045.jp2/full/800,/0/default.jpg",
+        "sha256": "0cadfc014bd534852f46221269561f199f8e38385798bd49355d71ed4bb576a2",
+        "bytes": 115717,
+        "size": [
+          801,
+          1052
+        ]
+      },
+      "physical1908": {
+        "type": "japanesefairyboo00oza",
+        "leaf": 44,
+        "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0044.jp2/full/800,/0/default.jpg",
+        "sha256": "6f1d74feaa0e67413f659843cb9a7bb0efead89f01735ec855a09e9a795ce465",
+        "bytes": 159416,
+        "size": [
+          800,
+          1095
+        ]
+      }
+    }
+  ],
+  "publicationEnabled": false
+}

@@ -1,0 +1,480 @@
+{
+  "title": "Momotaro, the Peach Boy",
+  "sourceTitle": "Momotaro, or the Story of the Son of a Peach",
+  "collection": "The Japanese Fairy Book (published 1903; programme title Japanese Fairy Tales)",
+  "sourceAuthors": "Iwaya Sazanami (1870–1933; alias Sadanami/Sazanami Sanjin in Ozaki's preface) and Yei Theodora Ozaki (died 1932), English rendering",
+  "selectedTextEdition": "New York E.P. Dutton & Company, fourth impression September 1908 (physical title and copyright leaf; London printer Bradbury, Agnew & Co. Ltd.)",
+  "editionCaveat": "Archive UNC catalogue says 1903, actual copyright leaf says printed October 1903, reprinted June 1904, September 1906, September 1908. Wikisource index dates 1908 and records London Archibald Constable; the scanned title actually says New York E.P. Dutton & Company. Do not call the selected later impression the 1903 first printing. Separately collated genuine Cornell 1903 New York E.P. Dutton & Co. copy.",
+  "wikisourceIndex": "https://en.wikisource.org/wiki/Index:The_Japanese_Fairy_Book.djvu",
+  "wikisourceSource": "https://en.wikisource.org/wiki/The_Japanese_Fairy_Book/Momotaro,_or_the_Story_of_the_Son_of_a_Peach",
+  "wikisourceSha256": "1a100b6af0be8d64e0071cf6a71bb4d7e8ec5ebb186c3139e9856b4286c06b5f",
+  "wikisourceBytes": 117623,
+  "scanLinkedSource": "https://commons.wikimedia.org/wiki/File:The_Japanese_Fairy_Book.djvu",
+  "sourcePages": [
+    {
+      "number": "244",
+      "name": "Page:The Japanese Fairy Book.djvu/261",
+      "index": "261",
+      "quality": "4"
+    },
+    {
+      "number": "245",
+      "name": "Page:The Japanese Fairy Book.djvu/262",
+      "index": "262",
+      "quality": "4"
+    },
+    {
+      "number": "246",
+      "name": "Page:The Japanese Fairy Book.djvu/263",
+      "index": "263",
+      "quality": "4"
+    },
+    {
+      "number": "247",
+      "name": "Page:The Japanese Fairy Book.djvu/264",
+      "index": "264",
+      "quality": "4"
+    },
+    {
+      "number": "248",
+      "name": "Page:The Japanese Fairy Book.djvu/265",
+      "index": "265",
+      "quality": "4"
+    },
+    {
+      "number": "249",
+      "name": "Page:The Japanese Fairy Book.djvu/266",
+      "index": "266",
+      "quality": "4"
+    },
+    {
+      "number": "250",
+      "name": "Page:The Japanese Fairy Book.djvu/267",
+      "index": "267",
+      "quality": "4"
+    },
+    {
+      "number": "251",
+      "name": "Page:The Japanese Fairy Book.djvu/268",
+      "index": "268",
+      "quality": "4"
+    },
+    {
+      "number": "252",
+      "name": "Page:The Japanese Fairy Book.djvu/269",
+      "index": "269",
+      "quality": "4"
+    },
+    {
+      "number": "253",
+      "name": "Page:The Japanese Fairy Book.djvu/270",
+      "index": "270",
+      "quality": "4"
+    },
+    {
+      "number": "254",
+      "name": "Page:The Japanese Fairy Book.djvu/271",
+      "index": "271",
+      "quality": "4"
+    },
+    {
+      "number": "255",
+      "name": "Page:The Japanese Fairy Book.djvu/272",
+      "index": "272",
+      "quality": "4"
+    },
+    {
+      "number": "256",
+      "name": "Page:The Japanese Fairy Book.djvu/273",
+      "index": "273",
+      "quality": "4"
+    },
+    {
+      "number": "257",
+      "name": "Page:The Japanese Fairy Book.djvu/274",
+      "index": "274",
+      "quality": "4"
+    },
+    {
+      "number": "258",
+      "name": "Page:The Japanese Fairy Book.djvu/275",
+      "index": "275",
+      "quality": "4"
+    },
+    {
+      "number": "259",
+      "name": "Page:The Japanese Fairy Book.djvu/276",
+      "index": "276",
+      "quality": "4"
+    },
+    {
+      "number": "260",
+      "name": "Page:The Japanese Fairy Book.djvu/277",
+      "index": "277",
+      "quality": "4"
+    },
+    {
+      "number": "261",
+      "name": "Page:The Japanese Fairy Book.djvu/278",
+      "index": "278",
+      "quality": "4"
+    }
+  ],
+  "gutenberg": "https://www.gutenberg.org/files/4018/4018-h/4018-h.htm",
+  "gutenbergSha256": "45ed9869d0d7f02d401ae00fb24586c72f2188288c76067ed9555204448536a9",
+  "gutenbergBytes": 401997,
+  "sourceCollation": {
+    "ws": 4428,
+    "pg": 4427,
+    "matched": 4416,
+    "diff": [
+      {
+        "tag": "replace",
+        "ws": [
+          "jii"
+        ],
+        "pg": [
+          "fii"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "verandah"
+        ],
+        "pg": [
+          "veranda"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "0",
+          "jii"
+        ],
+        "pg": [
+          "o",
+          "fii"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "north",
+          "east"
+        ],
+        "pg": [
+          "northeast"
+        ]
+      },
+      {
+        "tag": "insert",
+        "ws": [],
+        "pg": [
+          "was"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "bye"
+        ],
+        "pg": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "bye"
+        ],
+        "pg": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "north",
+          "east"
+        ],
+        "pg": [
+          "northeast"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "bye"
+        ],
+        "pg": [
+          "by"
+        ]
+      },
+      {
+        "tag": "replace",
+        "ws": [
+          "quarrelling"
+        ],
+        "pg": [
+          "quarreling"
+        ]
+      }
+    ],
+    "notes": "Normalized word-token LCS comparison, common UK/US spellings normalized; separate footnote text excluded from token counts but preserved in manuscript. Differences minor wording/punctuation/spelling and hyphenation; no material omissions. PG's Fii is OCR error for Jii. Collation calculated against verbatim cleaned source before an explicitly documented 0→O correction in Momotaro."
+  },
+  "physicalWitnesses": [
+    {
+      "source": "https://archive.org/download/cu31924023423464/cu31924023423464_djvu.txt",
+      "sha256": "aeb11cfce3daa3a62af5b44de1c1a9cbd98f38d8c2dedd446c13aea05fc9ba7c",
+      "bytes": 470419,
+      "physicalEdition": "Cornell University, New York: E.P. Dutton & Co., 1903 (title image and dated dedication/preface OCR)",
+      "comparison": {
+        "selected": 4428,
+        "ocr": 4461,
+        "matched": 4406,
+        "ratio": 0.9950316169828365,
+        "longDiff": [
+          {
+            "ws": [],
+            "ocr": [
+              "the",
+              "peach",
+              "spht",
+              "in",
+              "two",
+              "of",
+              "itself"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "s",
+              "2",
+              "26o",
+              "japanese",
+              "fairy",
+              "book"
+            ]
+          },
+          {
+            "ws": [],
+            "ocr": [
+              "momotaro",
+              "returned",
+              "triumphantly",
+              "home",
+              "taking",
+              "with",
+              "him",
+              "the",
+              "devil",
+              "chiet",
+              "as",
+              "his",
+              "captive"
+            ]
+          }
+        ]
+      },
+      "manifest": "https://iiif.archive.org/iiif/3/cu31924023423464/manifest.json",
+      "titleEvidence": [
+        {
+          "type": "cu31924023423464",
+          "leaf": 10,
+          "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0010.jp2/full/800,/0/default.jpg",
+          "sha256": "43c8872ab0513b5031477b423cc59e6494734d9f4f6a07a5078a22c32cc0d20a",
+          "bytes": 31457,
+          "size": [
+            801,
+            1083
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://archive.org/download/japanesefairyboo00oza/japanesefairyboo00oza_djvu.txt",
+      "sha256": "cb67aa65dd15fbf84c784df21269c686d77dc876251d3e9cfb48570f99891af6",
+      "bytes": 472396,
+      "physicalEdition": "UNC Chapel Hill, New York: E.P. Dutton & Company, September 1908 fourth impression (catalogue date 1903 refers to original publication; copyright leaf and imprint establish later printing)",
+      "comparison": {
+        "selected": 4428,
+        "ocr": 4437,
+        "matched": 4419,
+        "ratio": 0.9979674796747967,
+        "longDiff": []
+      },
+      "manifest": "https://iiif.archive.org/iiif/3/japanesefairyboo00oza/manifest.json",
+      "titleEvidence": [
+        {
+          "type": "japanesefairyboo00oza",
+          "leaf": 9,
+          "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0009.jp2/full/800,/0/default.jpg",
+          "sha256": "7fb9f8b84ac8c87f3ede4a1e2a574eefa43cf80893e5f2783b9e6170a8aa3514",
+          "bytes": 187936,
+          "size": [
+            800,
+            1125
+          ]
+        },
+        {
+          "type": "japanesefairyboo00oza",
+          "leaf": 10,
+          "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0010.jp2/full/800,/0/default.jpg",
+          "sha256": "a15a9b85b09872cee4cf8b037b791eaa7d0d957e8a6bc2ec0efd9ed6ecb39a10",
+          "bytes": 55591,
+          "size": [
+            800,
+            1136
+          ]
+        }
+      ]
+    }
+  ],
+  "classicBlocks": 128,
+  "originalFootnotes": [],
+  "verseBlocks": [
+    "classic-b010"
+  ],
+  "editorialTranscriptionNotes": "Removed source page interface, nested artwork captions/CSS and page numbers; preserve four-line charm verse. Both physical witness OCRs transcribe 'O Jii San', correcting a single validated digital transcription character '0 Jii San' to 'O Jii San' (letter O). Other actual edition spelling retained.",
+  "rights": {
+    "text": "Public domain in US and UK: English rendering and compilation originally 1903, named 1908 reprint; Ozaki died 1932, Iwaya died 1933. NDL authorities support dates and identities.",
+    "ozakiAuthority": "https://id.ndl.go.jp/auth/ndlna/01162614",
+    "iwayaAuthority": "https://www.ndl.go.jp/portrait/e/datas/6257/",
+    "fujiyamaPreface": "https://en.wikisource.org/wiki/Page:The_Japanese_Fairy_Book.djvu/6",
+    "art": "Six original candidates identified and physically matched, all held because Fujiyama death date unknown; no historical art included. Do not infer UK expiry from US PD or modern commercial republication."
+  },
+  "historicalArt": [
+    {
+      "type": "png",
+      "page": 245,
+      "caption": "She set to Work to Wash the Clothes",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Japanese_Fairy_Book_-_Ozaki_-_245.png",
+      "metadata": "https://commons.wikimedia.org/wiki/File:Japanese_Fairy_Book_-_Ozaki_-_245.png",
+      "sha256": "3693b722e8d32779b7ff5bd313432493ad6305ab53fea140a859f850b439a515",
+      "bytes": 329569,
+      "size": [
+        1514,
+        1127
+      ],
+      "status": "hold-artist-uk-rights",
+      "creator": "Kakuzō Fujiyama (藤山覚三)",
+      "authority": "https://commons.wikimedia.org/wiki/Creator:Kakuzo_Fujiyama ; VIAF 277346914; LC n92048953; NLA 35236327; no dependable death date established.",
+      "printedPage": 245,
+      "anchor": "classic-b005",
+      "visualReview": "Woman washing fabric beside river in traditional clothing; peaceful landscape.",
+      "originalPhysicalComparison": "Exact original monochrome design visually matched in independently photographed 1903 Cornell and 1908 UNC institutional scans; Commons source crop matches both. Source PNGs have transparency, so paper background in photo differs. All held: US early-publication PD supported, UK life-term not independently established. Historical images not necessary to publish Modern or text-only Classic.",
+      "copyright": "Hold on missing artist death date; no substitution, no reproduction, no activation.",
+      "physical1903": {
+        "type": "cu31924023423464",
+        "leaf": 268,
+        "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0268.jp2/full/800,/0/default.jpg",
+        "sha256": "96315bb42d57fe4cc35653775848d31f9e63b099efba8eafda9eb390270fa0f1",
+        "bytes": 123864,
+        "size": [
+          801,
+          1083
+        ]
+      },
+      "physical1908": {
+        "type": "japanesefairyboo00oza",
+        "leaf": 269,
+        "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0269.jp2/full/800,/0/default.jpg",
+        "sha256": "e27a3cffd457ebb21bb19d5933c3d6f77796c443ec8cbbbcba28efc9da999538",
+        "bytes": 155633,
+        "size": [
+          800,
+          1091
+        ]
+      }
+    },
+    {
+      "type": "png",
+      "page": 247,
+      "caption": "The Peach split in Two of itself",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Japanese_Fairy_Book_-_Ozaki_-_247.png",
+      "metadata": "https://commons.wikimedia.org/wiki/File:Japanese_Fairy_Book_-_Ozaki_-_247.png",
+      "sha256": "0837c42084002bc0b97f787c866de6dfd03d4a52354baf4e49920daba2e0754b",
+      "bytes": 461539,
+      "size": [
+        1401,
+        1343
+      ],
+      "status": "hold-artist-uk-rights",
+      "creator": "Kakuzō Fujiyama (藤山覚三)",
+      "authority": "https://commons.wikimedia.org/wiki/Creator:Kakuzo_Fujiyama ; VIAF 277346914; LC n92048953; NLA 35236327; no dependable death date established.",
+      "printedPage": 247,
+      "anchor": "classic-b023",
+      "visualReview": "Child emerging from split peach before elderly adults; original appears unclothed, additionally hold on child-suitability and no need for reuse.",
+      "originalPhysicalComparison": "Exact original monochrome design visually matched in independently photographed 1903 Cornell and 1908 UNC institutional scans; Commons source crop matches both. Source PNGs have transparency, so paper background in photo differs. All held: US early-publication PD supported, UK life-term not independently established. Historical images not necessary to publish Modern or text-only Classic.",
+      "copyright": "Hold on missing artist death date; no substitution, no reproduction, no activation.",
+      "physical1903": {
+        "type": "cu31924023423464",
+        "leaf": 270,
+        "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0270.jp2/full/800,/0/default.jpg",
+        "sha256": "a1793b730786c62cb4c46944712342e0925a2cbf3c0309108d4cf04386ee7d0b",
+        "bytes": 121717,
+        "size": [
+          801,
+          1083
+        ]
+      },
+      "physical1908": {
+        "type": "japanesefairyboo00oza",
+        "leaf": 271,
+        "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0271.jp2/full/800,/0/default.jpg",
+        "sha256": "ceab9d7932d7752354a114a1e848dfb8486e2ac2b68ea544843f63dc0b312d44",
+        "bytes": 160880,
+        "size": [
+          800,
+          1091
+        ]
+      }
+    },
+    {
+      "type": "png",
+      "page": 260,
+      "caption": "Momotaro returned triumphantly Home, taking with him the Devil Chief as his Captive",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Japanese_Fairy_Book_-_Ozaki_-_260.png",
+      "metadata": "https://commons.wikimedia.org/wiki/File:Japanese_Fairy_Book_-_Ozaki_-_260.png",
+      "sha256": "95d04f784bd90fe3681da1c424330289c81007229f29e8f16f7425dd3358460e",
+      "bytes": 615814,
+      "size": [
+        1379,
+        1221
+      ],
+      "status": "hold-artist-uk-rights",
+      "creator": "Kakuzō Fujiyama (藤山覚三)",
+      "authority": "https://commons.wikimedia.org/wiki/Creator:Kakuzo_Fujiyama ; VIAF 277346914; LC n92048953; NLA 35236327; no dependable death date established.",
+      "printedPage": 260,
+      "anchor": "classic-b125",
+      "visualReview": "Armed triumphant party with restrained/captive oni chief, additionally hold because of historical domination/combat imagery.",
+      "originalPhysicalComparison": "Exact original monochrome design visually matched in independently photographed 1903 Cornell and 1908 UNC institutional scans; Commons source crop matches both. Source PNGs have transparency, so paper background in photo differs. All held: US early-publication PD supported, UK life-term not independently established. Historical images not necessary to publish Modern or text-only Classic.",
+      "copyright": "Hold on missing artist death date; no substitution, no reproduction, no activation.",
+      "physical1903": {
+        "type": "cu31924023423464",
+        "leaf": 283,
+        "url": "https://iiif.archive.org/image/iiif/3/cu31924023423464%2Fcu31924023423464_jp2.zip%2Fcu31924023423464_jp2%2Fcu31924023423464_0283.jp2/full/800,/0/default.jpg",
+        "sha256": "d8e1e0c9640bee60204897c49f49e8bb111fb78cf9fcccbf11f4797fe8ce8189",
+        "bytes": 134310,
+        "size": [
+          801,
+          1052
+        ]
+      },
+      "physical1908": {
+        "type": "japanesefairyboo00oza",
+        "leaf": 284,
+        "url": "https://iiif.archive.org/image/iiif/3/japanesefairyboo00oza%2Fjapanesefairyboo00oza_jp2.zip%2Fjapanesefairyboo00oza_jp2%2Fjapanesefairyboo00oza_0284.jp2/full/800,/0/default.jpg",
+        "sha256": "a9b9938fbd00a53a12b7b07698550b44992ca9c5f5baf36464f2806b6fc86efc",
+        "bytes": 187964,
+        "size": [
+          800,
+          1091
+        ]
+      }
+    }
+  ],
+  "publicationEnabled": false
+}
