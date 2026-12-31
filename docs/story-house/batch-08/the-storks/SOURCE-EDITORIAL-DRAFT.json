@@ -1,0 +1,661 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B08",
+  "titleId": "the-storks",
+  "title": "The Storks",
+  "status": "hidden editorial source preflight; not reader build, not released",
+  "source": {
+    "physicalWitness": {
+      "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "item": "https://archive.org/details/fairytalesstorie00ande",
+      "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+      "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "bytes": 32613438,
+      "pdfPages": 564,
+      "library": "New York Public Library",
+      "publisher": "New York: The Century Co.",
+      "published": 1900
+    },
+    "rights": {
+      "author": {
+        "name": "Hans Christian Andersen",
+        "life": "1805–1875",
+        "authority": "https://www.loc.gov/item/17024886/"
+      },
+      "translator": {
+        "name": "Hans Lien Brækstad",
+        "life": "1845–1915",
+        "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+      },
+      "illustrator": {
+        "name": "Hans Christian Harald Tegner",
+        "life": "1853–1932",
+        "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+        "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+      },
+      "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+    },
+    "namedEdition": "Hans Christian Andersen, Fairy Tales and Stories, translated by H. L. Brækstad, illustrated by Hans Tegner, New York: The Century Co., 1900",
+    "digitalWitness": {
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Storks",
+      "htmlSha256": "1854a2fde353bde5187e4bea35758035ac651aaf9af01df1c16b0977310178b1",
+      "role": "actual chapter transcription collated against actual physical PDF and embedded OCR; independently inspected selected line snippets",
+      "pageMarkers": [
+        277,
+        278,
+        279,
+        280,
+        281,
+        283,
+        284,
+        285
+      ],
+      "bodyLeaves": [
+        279,
+        280,
+        283,
+        284,
+        285
+      ],
+      "actualPageMarkers": [
+        {
+          "index": "277",
+          "number": "245",
+          "quality": "4"
+        },
+        {
+          "index": "278",
+          "number": "246",
+          "quality": "4"
+        },
+        {
+          "index": "279",
+          "number": "247",
+          "quality": "4"
+        },
+        {
+          "index": "280",
+          "number": "248",
+          "quality": "3"
+        },
+        {
+          "index": "281",
+          "number": "249",
+          "quality": "4"
+        },
+        {
+          "index": "283",
+          "number": "251",
+          "quality": "4"
+        },
+        {
+          "index": "284",
+          "number": "252",
+          "quality": "3"
+        },
+        {
+          "index": "285",
+          "number": "253",
+          "quality": "4"
+        }
+      ]
+    },
+    "collation": [
+      "Physical leaves 277–286; printed pages 245–254. Blank leaves 282 and 286. Actual 8-line stanza, 2-line stanza, one-line refrain retained as verse.",
+      "Actual scan confirms ‘Let them scream as much as they like. You are…’ (no interior quote), ‘went on practising’ and ‘practised every day’. Printed singular manœuver in final paragraph retained. Other transcription retained where no visually confirmed correction.",
+      "Original historically harsh plot and conclusion remain in Full Classic; no revenge on children or dead-baby depiction in Modern."
+    ],
+    "footnotes": "No footnote markers or footnote text identified in the actual chapter transclusion or corresponding scanned chapter leaves."
+  },
+  "classic": {
+    "title": "The Storks",
+    "edition": "Full Classic – Brækstad 1900",
+    "pages": [
+      {
+        "pageId": "classic-01",
+        "heading": "The Storks",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "kind": "paragraph",
+            "text": "ON the last house in a little village a pair of storks had built their nest. Mother Stork sat in it with her four little young ones, who stretched out their heads and their little black beaks, for they had not yet become red. A little way off on the ridge of the roof stood Father Stork, erect and stiff; he had drawn up one of his legs, in order to show he was putting himself to some inconvenience in standing as sentry. One would think he was carved out of wood, so still did he stand. \"I think it must look quite grand for my wife to have a sentry by her nest,\" thought he; \"they can't know that I am her husband; they must think I have been ordered to stand here. It looks quite grand.\" And so he continued to stand on one leg."
+          },
+          {
+            "id": "c-p002",
+            "kind": "paragraph",
+            "text": "In the street below a lot of children were playing about, and when they saw the storks one of the boldest of the boys began to sing the old verse about the stork, and afterward all the others joined in, but they sang it just as he could remember it:"
+          },
+          {
+            "id": "c-p003",
+            "kind": "verse",
+            "text": "\"Storkey, storkey, sty oh!\nSwiftly homeward fly, oh!\nFor your wife lies safe at rest,\nWith four fledglings in the nest:\nThe first, he shall be hanged!\nThe second shall be spitted through!\nThe third, he shall be roasted brown!\nThe fourth shall be turned upside down!\""
+          },
+          {
+            "id": "c-p004",
+            "kind": "paragraph",
+            "text": "\"Just listen to what those boys are singing,\" said the young storks; \"they say we shall be hanged and roasted.\""
+          },
+          {
+            "id": "c-p005",
+            "kind": "paragraph",
+            "text": "\"Never mind what they are singing,\" said Mother Stork; \"don't listen to them, and then it won't matter.\""
+          },
+          {
+            "id": "c-p006",
+            "kind": "paragraph",
+            "text": "But the boys went on singing, and pointed their fingers at the storks. Only one of the boys, whose name was Peter, said it was a shame to make fun of the birds, and would not join in with the others. Mother Stork comforted her young ones and said: \"Don't mind them! Just look how quietly your father takes it, standing there on one leg.\""
+          },
+          {
+            "id": "c-p007",
+            "kind": "paragraph",
+            "text": "\"We are so frightened!\" said the young ones, and drew back their heads into the nest."
+          },
+          {
+            "id": "c-p008",
+            "kind": "paragraph",
+            "text": "Next day, when the children came again to play and saw the stork, they began their song again:"
+          },
+          {
+            "id": "c-p009",
+            "kind": "verse",
+            "text": "\"The first, he shall be hanged!\nThe second shall be spitted through!\""
+          },
+          {
+            "id": "c-p010",
+            "kind": "paragraph",
+            "text": "\"But we are not going to be hanged and spitted through, are we?\" asked the young ones."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-02",
+        "heading": "The Storks",
+        "blocks": [
+          {
+            "id": "c-p011",
+            "kind": "paragraph",
+            "text": "\"No, of course not!\" said the mother. \"You are going to learn to fly, and I'll look after your training! Then we shall go into the fields and pay visits to the frogs; they will make their bow to us in the water, and sing, 'Croak, croak!' And then we shall eat them. It will be great fun!\""
+          },
+          {
+            "id": "c-p012",
+            "kind": "paragraph",
+            "text": "\"And what then?\" asked the young storks."
+          },
+          {
+            "id": "c-p013",
+            "kind": "paragraph",
+            "text": "\"Then all the storks all over the country will assemble, and the autumn manoeuvers will commence. Every one must be able to fly properly; that is of great importance, for the general will kill with his beak all those who cannot fly. So mind you learn as well as you can when the training begins!\""
+          },
+          {
+            "id": "c-p014",
+            "kind": "paragraph",
+            "text": "\"Then we shall be killed, after all, just as the boys said; and just listen, now they are singing it again!\""
+          },
+          {
+            "id": "c-p015",
+            "kind": "paragraph",
+            "text": "\"Listen to me, and not to them,\" said Mother Stork. \"After the great manoeuvers we fly to the hot countries — oh, ever so far from here, across mountains and forests. We shall fly to Egypt, where there are three-cornered stone houses which end in a point above the clouds; they are called pyramids, and are older than any stork can imagine. And there is a river there, which overflows its banks and leaves the land covered with mud. You walk about in the mud and eat frogs.\""
+          },
+          {
+            "id": "c-p016",
+            "kind": "paragraph",
+            "text": "\"Oh, my!\" said all the young ones."
+          },
+          {
+            "id": "c-p017",
+            "kind": "paragraph",
+            "text": "\"Yes, it is so delightful! One does nothing but eat all day, and while we are enjoying ourselves down there, there is not in this country a green leaf on the trees, and it is so cold here that the clouds freeze to pieces and fall down in little white rags.\" It was the snow she referred to, but she could not explain it any better."
+          },
+          {
+            "id": "c-p018",
+            "kind": "paragraph",
+            "text": "\"Do the naughty little boys also freeze to pieces?\" asked the young storks."
+          },
+          {
+            "id": "c-p019",
+            "kind": "paragraph",
+            "text": "\"No, they do not freeze to pieces. But they are not very far from it; they have to sit indoors in dark rooms, and mope and shiver. You, however, can fly about in foreign countries, where there are flowers and warm sunshine.\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-03",
+        "heading": "The Storks",
+        "blocks": [
+          {
+            "id": "c-p020",
+            "kind": "paragraph",
+            "text": "Some time had now passed, and the young storks were already so big that they could stand up in the nest and look around, and Father Stork came flying home every day with nice frogs, little snakes, and all kinds of dainties for storks which he could find. And how he amused them with all sorts of tricks! He would twist his head right round his tail, and clatter with his beak as if it were a rattle, and then he would tell them stories all about the swamps."
+          },
+          {
+            "id": "c-p021",
+            "kind": "paragraph",
+            "text": "\"Now you must learn to fly!\" said Mother Stork one day; and so all the four young ones had to go out on the ridge of the roof. How they reeled! They had to balance themselves with their wings, and yet they were nearly falling down."
+          },
+          {
+            "id": "c-p022",
+            "kind": "paragraph",
+            "text": "\"Look at me!\" said the mother. \"This is the way to hold your head. And your feet this way. One, two! one, two! That's the way to help yourselves on in the world.\" And then she flew a little way. The young storks made a little clumsy jump, when—bump!—there they lay, for they were too heavy in the body."
+          },
+          {
+            "id": "c-p023",
+            "kind": "paragraph",
+            "text": "\"I don't want to fly,\" said one of the young storks, and crept back into the nest; \"I don't care to go to the hot countries.\""
+          },
+          {
+            "id": "c-p024",
+            "kind": "paragraph",
+            "text": "\"Do you want to freeze to death here when the winter comes? Do you want the boys to come and hang you and spit you and roast you? I will just call them!\""
+          },
+          {
+            "id": "c-p025",
+            "kind": "paragraph",
+            "text": "\"Oh, no!\" said the young stork; and then he hopped out on the roof again to the others. On the third day they were able to fly a little, and then they thought they could also soar into the air, and this they tried to do, but — bump! — down they fell, and so they had to use their wings again. The boys down in the street began singing their song:"
+          },
+          {
+            "id": "c-p026",
+            "kind": "verse",
+            "text": "\"Storkey, storkey — \""
+          },
+          {
+            "id": "c-p027",
+            "kind": "paragraph",
+            "text": "\"Shall we fly down and peck their eyes out?\" said the young storks."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-04",
+        "heading": "The Storks",
+        "blocks": [
+          {
+            "id": "c-p028",
+            "kind": "paragraph",
+            "text": "\"No, leave them alone,\" said the mother; \"only listen to me — that's more important. One, two, three! Now to the left round the chimney. That was well done. The last stroke with the wings was done so beautifully and correctly that you shall have permission to come with me to the swamp to-morrow. There are several nice stork families coming there with their children. Let them see that mine are the nicest; so mind you hold yourselves erect; it looks well and commands respect.\""
+          },
+          {
+            "id": "c-p029",
+            "kind": "paragraph",
+            "text": "\"But are we not going to have our revenge on those naughty boys?\" asked the young storks."
+          },
+          {
+            "id": "c-p030",
+            "kind": "paragraph",
+            "text": "\"Let them scream as much as they like. You are going to fly up to the clouds, and will come to the land of the pyramids, while they have to remain here shivering, without seeing a green leaf or a sweet apple.\" \"Yes, we will be revenged,\" they whispered to one another; and so they went on practising."
+          },
+          {
+            "id": "c-p031",
+            "kind": "paragraph",
+            "text": "Of all the boys in the street no one was more persistent in singing the mocking verse than the one who had begun it, and he was quite a little fellow, not more than six years old. The young stork thought of course he was a hundred years old, for he was so much bigger than their mother and father, and what did they know about children's ages and how big human beings can be?"
+          },
+          {
+            "id": "c-p032",
+            "kind": "paragraph",
+            "text": "All their revenge was to fall upon this boy; he had first begun it, and he was always going on with it. The young storks were very angry, and as they grew bigger they were less likely to tolerate it; their mother had at last to promise them that they should have their revenge, but not till the last day when they were leaving the country."
+          },
+          {
+            "id": "c-p033",
+            "kind": "paragraph",
+            "text": "\"We must see, first, how you get on at the great manoeuver. If you don't acquit yourselves well, the general will run you through with his beak, and then the boys will be right, after all, at least in one respect. Now let me see you try.\""
+          },
+          {
+            "id": "c-p034",
+            "kind": "paragraph",
+            "text": "\"That you shall!\" said the young ones; and so they set to work with a good will and practised every day till they could fly so nicely and lightly that it was a pleasure to look at them."
+          },
+          {
+            "id": "c-p035",
+            "kind": "paragraph",
+            "text": "Then the autumn came. All the storks began to assemble before they flew away to the hot countries for the winter."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-05",
+        "heading": "The Storks",
+        "blocks": [
+          {
+            "id": "c-p036",
+            "kind": "paragraph",
+            "text": "The manœuver was a trial of strength; the young storks had to fly over forests and towns to see how well they could fly, for it was a long journey they had before them. The young storks did so well that they got \"excellent\" as their mark, and frogs and snakes as prizes. This was the very highest award, and as for the frogs and snakes, they were to eat them, which the young storks did."
+          },
+          {
+            "id": "c-p037",
+            "kind": "paragraph",
+            "text": "\"Now we'll be revenged!\" they said."
+          },
+          {
+            "id": "c-p038",
+            "kind": "paragraph",
+            "text": "\"Yes, of course,\" said Mother Stork. \"What I have been thinking over is just the right thing. I know where the pond is in which all the little children are lying till the storks come to fetch them to their parents. There the pretty little babies lie sleeping and dreaming so sweetly as they never will again. All parents like to have a little child, and all children like to have a sister or brother. We will now fly over to the pond and fetch one to each of the children who have not sung the wicked song and made fun of the storks. None of the other children shall have any.\""
+          },
+          {
+            "id": "c-p039",
+            "kind": "paragraph",
+            "text": "\"But the boy who began the song—that naughty, wicked boy,\" cried the young storks, \"what shall we do to him?\""
+          },
+          {
+            "id": "c-p040",
+            "kind": "paragraph",
+            "text": "\"In the pond there lies a little dead baby, who has dreamed itself to death. We will take this baby to him, and then he will cry because we have brought him a dead little brother. But what about the good boy? Surely you have not forgotten him who said, 'It is a shame to make fun of the birds.' We will bring him both a brother and a sister, and as his name was Peter, all of you shall also be called Peter.\""
+          },
+          {
+            "id": "c-p041",
+            "kind": "paragraph",
+            "text": "And what she said came to pass, and all the storks were called \"Peter,\" and that is what they are still called."
+          }
+        ]
+      }
+    ],
+    "readerNote": "Historical fairy tale contains threats of harm to animals and a troubling ending involving child death and revenge. Adult co-reading recommended. The original is preserved for historical reading; the Modern retelling rejects harming others."
+  },
+  "modern": {
+    "age": "7+",
+    "language": "UK English",
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "Four Little Storks",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "A pair of white storks had made their nest on the roof of the last house in a small village. Mother Stork cared for their four fluffy chicks, whose beaks were still dark instead of red."
+          },
+          {
+            "id": "m-p002",
+            "text": "Father Stork stood on one leg nearby, as straight and quiet as a wooden statue. He liked to pretend he was a very important guard."
+          },
+          {
+            "id": "m-p003",
+            "text": "In the street below, some children noticed the nest and sang a cruel old rhyme about the birds. It frightened the chicks."
+          },
+          {
+            "id": "m-p004",
+            "text": "One boy, Peter, refused to join in. ‘Don't make fun of them,’ he told the others. ‘They're only little birds.’"
+          },
+          {
+            "id": "m-p005",
+            "text": "Mother Stork bent her long neck towards the chicks. ‘You are safe here in our nest. Words can hurt our feelings, but we don't have to listen to unkind teasing.’"
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "A Country Full of Sunshine",
+        "blocks": [
+          {
+            "id": "m-p006",
+            "text": "The children came again the next day, and the chicks worried about hearing the unkind song. Mother Stork told them about their future adventures instead."
+          },
+          {
+            "id": "m-p007",
+            "text": "‘First you will learn to fly. Then we will visit the marshes together and find delicious frogs. In autumn, all the storks will gather for a flying trial before we set out on a great journey.’"
+          },
+          {
+            "id": "m-p008",
+            "text": "‘Where are we going?’ asked the chicks."
+          },
+          {
+            "id": "m-p009",
+            "text": "‘We will fly south to places where the winter sun is warm. One day we may see the great pyramids in Egypt. They are older than even the oldest stork! And the wide River Nile gives the land fresh water.’"
+          },
+          {
+            "id": "m-p010",
+            "text": "The chicks thought that sounded wonderfully exciting. Father Stork brought their daily food and amused them with funny beak-clattering and tales of the marshes."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "Learning to Fly",
+        "blocks": [
+          {
+            "id": "m-p011",
+            "text": "Soon all four chicks were strong enough to stand on the roof ridge. Mother Stork showed them how to balance and stretch their wings."
+          },
+          {
+            "id": "m-p012",
+            "text": "‘One, two! One, two!’ she called gently, flapping away a little distance. ‘Keep your heads up and spread those wings.’"
+          },
+          {
+            "id": "m-p013",
+            "text": "The four youngsters tried a hop, wobbled and landed in a clumsy fluffy heap. One chick crept back towards the nest. ‘I don't think I can do this,’ he whispered."
+          },
+          {
+            "id": "m-p014",
+            "text": "‘You don't need to get it right all at once,’ said his mother. ‘We will practise together.’"
+          },
+          {
+            "id": "m-p015",
+            "text": "On the third day, they could flutter a little way. Soon one chick dared to circle the chimney, and all the others followed. Mother Stork was delighted."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "What About the Teasing?",
+        "blocks": [
+          {
+            "id": "m-p016",
+            "text": "The teasing children were still calling from the street. The young storks felt angry."
+          },
+          {
+            "id": "m-p017",
+            "text": "‘Should we fly down and frighten them?’ they asked."
+          },
+          {
+            "id": "m-p018",
+            "text": "‘No,’ said Mother Stork. ‘Keep your wings and beaks to yourselves. The best thing is to stay safe and concentrate on what you are learning.’"
+          },
+          {
+            "id": "m-p019",
+            "text": "She promised they would have a wonderful outing to the marshes if they practised carefully. They were among the youngest birds there, but all four did their best. They stood tall, stepped through the shallow water and enjoyed meeting other stork families."
+          },
+          {
+            "id": "m-p020",
+            "text": "Peter watched them from a distance, without teasing or chasing them. The chicks remembered his kindness."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "The Great Autumn Trial",
+        "blocks": [
+          {
+            "id": "m-p021",
+            "text": "Autumn came, and the air began to feel chilly. Storks gathered from every part of the country in readiness for their long flight south."
+          },
+          {
+            "id": "m-p022",
+            "text": "The lead stork watched the youngsters fly over fields, forests and villages. This was a chance to show they were ready for the journey and to make sure no one would be left on their own."
+          },
+          {
+            "id": "m-p023",
+            "text": "All four little storks flew beautifully. They were given the highest mark, ‘Excellent!’, and a delicious supper as a prize. Mother and Father Stork were very proud."
+          },
+          {
+            "id": "m-p024",
+            "text": "‘Now we will fly all the way to the land of sunshine!’ cried the chicks. They spread their wings and looked towards the horizon."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-06",
+        "heading": "The Name Peter",
+        "blocks": [
+          {
+            "id": "m-p025",
+            "text": "In the old make-believe story, people imagined that storks carried special news of new babies to families. Before the birds left, the chicks wondered whether they could use this magic to get back at the boy who had teased them."
+          },
+          {
+            "id": "m-p026",
+            "text": "Mother Stork thought for a while. ‘We don't need to punish children by bringing sadness to their families. Let's remember the one who stood up for you instead. Peter was kind when the others laughed.’"
+          },
+          {
+            "id": "m-p027",
+            "text": "So, in this fairy tale, the storks carried Peter's household a double bundle of joyful news: his family would welcome a brother and a sister. Kindness had made the village feel a little happier, not brought anyone harm."
+          },
+          {
+            "id": "m-p028",
+            "text": "‘What shall we call all our chicks?’ Mother Stork asked with a smile. ‘Peter, in honour of the good friend who looked after them with words!’"
+          },
+          {
+            "id": "m-p029",
+            "text": "And that, the storyteller tells us with a twinkle, is why all the storks in the tale were called Peter. Soon the family flew away together, leaving the village roofs far below."
+          }
+        ]
+      }
+    ],
+    "characterContinuity": "White storks with black flight feathers, red-orange adult beaks and legs, four chicks with initially dark bills changing as they grow. Correct two legs and two wings. Peter is the same boy with brown hair and blue jacket; no threatening or dead child imagery; family joy is symbolic, without actual baby-carrying birds."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "original-01",
+      "anchor": "cover",
+      "scene": "Cover",
+      "prompt": "White stork family with four chicks on historic Danish village roof; golden sky, delicate painted storybook illustration, anatomically correct, no text.",
+      "alt": "A family of storks nests on a village rooftop.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-02",
+      "anchor": "m-p001",
+      "scene": "Roof nest",
+      "prompt": "Four very young black-beaked chicks in a round stick nest, white mother black flight feathers, red-orange beak and legs.",
+      "alt": "Mother Stork watches four chicks in their rooftop nest.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-03",
+      "anchor": "m-p002",
+      "scene": "Father",
+      "prompt": "Father stork on roof balanced on one leg, other folded, correct wings, distinctive red-orange beak.",
+      "alt": "Father Stork stands on one leg beside the nest.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-04",
+      "anchor": "m-p004",
+      "scene": "Peter",
+      "prompt": "Peter stands in the village street quietly asking children to stop teasing, no threatening gesture or graphic imagery.",
+      "alt": "Peter asks the other children to leave the birds alone.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-05",
+      "anchor": "m-p005",
+      "scene": "Comfort",
+      "prompt": "Mother shelters the four chicks with her wings, calm warm light.",
+      "alt": "Mother Stork reassures her chicks.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-06",
+      "anchor": "m-p009",
+      "scene": "Egypt dream",
+      "prompt": "Dreamy Nile, reeds, pyramid silhouettes, stork family flying high, no hazardous or stereotypical motifs.",
+      "alt": "The chicks imagine flying to Egypt.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-07",
+      "anchor": "m-p011",
+      "scene": "Practice",
+      "prompt": "Four increasingly grown young storks on roof, wings out, mother modelling safe posture.",
+      "alt": "Four young storks practise using their wings.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-08",
+      "anchor": "m-p015",
+      "scene": "First flight",
+      "prompt": "One young stork rises just above nest, siblings watch, anatomically correct.",
+      "alt": "A young stork takes its first flight.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-09",
+      "anchor": "m-p019",
+      "scene": "Marsh",
+      "prompt": "Family flying low over lush marsh, peaceful reflections, no prey depicted.",
+      "alt": "The stork family explores a green marsh.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-10",
+      "anchor": "m-p021",
+      "scene": "Autumn assembly",
+      "prompt": "Many storks gather above autumn rooftops, four juvenile focal birds distinct, no collisions.",
+      "alt": "Storks gather for the autumn migration.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-11",
+      "anchor": "m-p024",
+      "scene": "Migration",
+      "prompt": "Storks glide in open sky over distant fields and mountains, same family.",
+      "alt": "The young storks fly together on their long journey.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-12",
+      "anchor": "m-p027",
+      "scene": "Kindness",
+      "prompt": "Peter and loving family at welcoming house doorway with joyful news, storks flying overhead, no literal baby carrying.",
+      "alt": "Peter's family receives joyful news while storks fly overhead.",
+      "status": "planned only; no generated asset"
+    }
+  ],
+  "historicArt": [
+    {
+      "id": "storks-frontispiece",
+      "pdfLeaf": 278,
+      "printedPage": 246,
+      "description": "Stork nest on roof",
+      "classicAnchor": null,
+      "disposition": "qualified original 1900 plate; Classic cover candidate",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "storks-headpiece",
+      "pdfLeaf": 279,
+      "printedPage": 247,
+      "description": "Decorative headpiece, opening nest scene",
+      "classicAnchor": "c-p001",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "storks-food",
+      "pdfLeaf": 281,
+      "printedPage": 249,
+      "description": "Father stork bringing prey",
+      "classicAnchor": "c-p020",
+      "disposition": "held; prey depiction needs close suitability review",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "storks-flight",
+      "pdfLeaf": 283,
+      "printedPage": 251,
+      "description": "Young storks learning to fly, nest on roof",
+      "classicAnchor": "c-p021",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "storks-ending",
+      "pdfLeaf": 285,
+      "printedPage": 253,
+      "description": "Tailpiece at revenge ending",
+      "classicAnchor": "c-p040",
+      "disposition": "held because proximity to child death/revenge; never use as Modern art",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    }
+  ],
+  "promotionGate": {
+    "publicationEnabled": false,
+    "activationEnabled": false,
+    "requires": "Original illustrated assets, historic crop/asset review, complete continuity and reader validation, protected CI and root release approval. Do not promote these editorial drafts alone."
+  }
+}
