@@ -1,0 +1,122 @@
+{
+  "id": "the-shepherdess-and-the-chimney-sweep",
+  "title": "The Shepherdess and the Chimney Sweep",
+  "historicalTitle": "The Shepherdess and the Chimney-Sweep",
+  "status": "local_preflight_only",
+  "modern": {
+    "chapters": [
+      {
+        "id": "the-porcelain-pair",
+        "title": "The Porcelain Pair",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "a-choice-of-their-own",
+        "title": "A Choice of Their Own",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "the-toy-theatre",
+        "title": "The Toy Theatre",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-wide-world",
+        "title": "The Wide World",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-mended-grandfather",
+        "title": "The Mended Grandfather",
+        "path": "chapters/05.md"
+      }
+    ],
+    "wordCount": 564
+  },
+  "classic": {
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Shepherdess and the Chimney-Sweep",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "Continued (2)",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "Continued (3)",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "Continued (4)",
+        "path": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "Continued (5)",
+        "path": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "Continued (6)",
+        "path": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "Continued (7)",
+        "path": "editions/full-classic/pages/page-07.md"
+      }
+    ],
+    "wordCount": 1849,
+    "sourceParagraphMap": {
+      "original-p001": "page-01",
+      "original-p002": "page-01",
+      "original-p003": "page-02",
+      "original-p004": "page-02",
+      "original-p005": "page-02",
+      "original-p006": "page-02",
+      "original-p007": "page-02",
+      "original-p008": "page-02",
+      "original-p009": "page-03",
+      "original-p010": "page-03",
+      "original-p011": "page-03",
+      "original-p012": "page-03",
+      "original-p013": "page-03",
+      "original-p014": "page-03",
+      "original-p015": "page-04",
+      "original-p016": "page-04",
+      "original-p017": "page-04",
+      "original-p018": "page-04",
+      "original-p019": "page-04",
+      "original-p020": "page-04",
+      "original-p021": "page-04",
+      "original-p022": "page-04",
+      "original-p023": "page-05",
+      "original-p024": "page-05",
+      "original-p025": "page-05",
+      "original-p026": "page-05",
+      "original-p027": "page-06",
+      "original-p028": "page-06",
+      "original-p029": "page-06",
+      "original-p030": "page-06",
+      "original-p031": "page-06",
+      "original-p032": "page-06",
+      "original-p033": "page-06",
+      "original-p034": "page-07",
+      "original-p035": "page-07"
+    }
+  },
+  "art": {
+    "historic": 2,
+    "planned": 11,
+    "selectedNew": 0,
+    "coverSceneId": "02-porcelain-pair",
+    "historicCoverLeaf": 364
+  },
+  "editorialSafeguards": "Modern preserves the carved goat-legged commander, porcelain adult lovers, old nodding porcelain grandfather, unwanted marriage, playing-card theater, magical toy journey up dark disused stove/chimney, starry rooftops and return, broken then repaired grandfather and lifetime companionship. Uses respectful Chinese porcelain figure without ethnic slur or caricature, supports free choice and mutual return, no graphic injury, no practical climbing instructions or real children near fire. Classic retains dated racial slur and representation, forced-marriage threat and gendered language; recommend adult co-reading. Stereotyped grandfather frontispiece leaf360 excluded from all sets.",
+  "description": "Two porcelain figurines venture into a vast starry world, then discover how to choose their own home and future."
+}

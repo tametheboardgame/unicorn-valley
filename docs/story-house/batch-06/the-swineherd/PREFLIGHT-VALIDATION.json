@@ -1,0 +1,17 @@
+{
+  "titleId": "the-swineherd",
+  "status": "local_preflight_pass",
+  "generatedArt": 0,
+  "classicContentExactAfterReflow": true,
+  "modernChapters": 5,
+  "classicPages": 6,
+  "classicParagraphs": 64,
+  "historicOutputs": 4,
+  "plannedOriginals": 10,
+  "allAnchorBlocksVerified": true,
+  "historicCropVisualReview": true,
+  "readerTested": false,
+  "upload": false,
+  "git": false,
+  "heldHistoricOutputs": 1
+}

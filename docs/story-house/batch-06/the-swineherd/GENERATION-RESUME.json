@@ -1,0 +1,177 @@
+{
+  "title": "The Swineherd",
+  "status": "local_preflight_only",
+  "selectedNewArt": 0,
+  "remaining": 10,
+  "approvedDriveStagingFolder": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+  "sourcePipeline": "actual imagegen → verified exact staged PNG → generated-assets manifest → WIF exact WebP",
+  "coverSceneId": "04-bell-pot",
+  "scenes": [
+    {
+      "id": "01-rose-and-bird",
+      "modern": {
+        "chapterId": "gifts-from-a-small-kingdom",
+        "blockId": "rose-and-bird"
+      },
+      "classic": {
+        "chapterId": "page-01",
+        "blockId": "original-p004",
+        "sourceParagraph": 4
+      },
+      "alt": "A young prince holds a silver casket containing a rose, with a nightingale nearby.",
+      "continuityPrompt": "Anchor adult prince, dark chestnut wavy hair, hazel eyes, cream linen shirt, royal deep teal coat with brass buttons, burgundy cloak, muted gold trim. Single crimson rose on leafy stem, brown natural nightingale (not mechanical); two distinct silver caskets; modest small European garden, natural golden light. Include only one prince, no cemetery gore.",
+      "expectedSourceName": "sh2-b06-the-swineherd-01-rose-and-bird-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-01-rose-and-bird.webp",
+      "status": "local_plan_only"
+    },
+    {
+      "id": "02-opened-gifts",
+      "modern": {
+        "chapterId": "gifts-from-a-small-kingdom",
+        "blockId": "princess-rejects"
+      },
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "original-p012",
+        "sourceParagraph": 12
+      },
+      "alt": "A princess and her attendants watch a little nightingale beside the rose and open silver boxes.",
+      "continuityPrompt": "Same bird, rose, boxes. Anchor adult princess, chestnut brown braid pinned up with narrow small gold circlet, dusty pink satin dress with cream lace collar, deep rose sash; two adult maids pale blue/pale lilac; emperor older greying dark beard, cream and burgundy dress coat. Palace interior. Bird near open casket, princess visibly disappointed not crying yet, no contempt caricature.",
+      "expectedSourceName": "sh2-b06-the-swineherd-02-opened-gifts-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-02-opened-gifts.webp",
+      "status": "local_plan_only"
+    },
+    {
+      "id": "03-pigsty",
+      "modern": {
+        "chapterId": "the-musical-pot",
+        "blockId": "swineherd-disguise"
+      },
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "original-p022",
+        "sourceParagraph": 22
+      },
+      "alt": "The disguised prince tends pigs beside his little wooden room.",
+      "continuityPrompt": "Exact prince same skin tone and hazel eyes, cap broad and shadowed, patched moss-brown work coat and cream shirt, boots; no face darkening, no racial stereotype. Two friendly pale pink pigs, rustic pigsty, quiet small room; no depiction of injuries.",
+      "expectedSourceName": "sh2-b06-the-swineherd-03-pigsty-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-03-pigsty.webp",
+      "status": "local_plan_only"
+    },
+    {
+      "id": "04-bell-pot",
+      "modern": {
+        "chapterId": "the-musical-pot",
+        "blockId": "bell-pot"
+      },
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "original-p022",
+        "sourceParagraph": 22
+      },
+      "alt": "The swineherd’s enchanted bell-pot catches the princess’s attention near the pigsty.",
+      "continuityPrompt": "Cover anchor: same adult prince in patched coat and broad cap, prince's face recognisable; princess same dusty rose satin dress/circlet, maids muted blue/lilac. Small copper pot with six little dangling brass bells, fantastical soft glow, no touch hot steam, no physical contact. Both main faces in central portrait-safe crop. Pigs in distance. Rich illustrated gouache.",
+      "expectedSourceName": "sh2-b06-the-swineherd-04-bell-pot-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-04-bell-pot.webp",
+      "status": "local_plan_only"
+    },
+    {
+      "id": "05-wonderful-rattle",
+      "modern": {
+        "chapterId": "the-wonderful-rattle",
+        "blockId": "rattle"
+      },
+      "classic": {
+        "chapterId": "page-04",
+        "blockId": "original-p047",
+        "sourceParagraph": 47
+      },
+      "alt": "The prince shows a beautifully made musical rattle to the princess from a respectful distance.",
+      "continuityPrompt": "Same work clothes, cap, face; same princess; brass and walnut fantasy rattle, recognizable bell pot only in background; no turning instructions, no coin payment or kisses, as compatible with both versions. Two adult maids can watch; pigsty stable.",
+      "expectedSourceName": "sh2-b06-the-swineherd-05-wonderful-rattle-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-05-wonderful-rattle.webp",
+      "status": "local_plan_only"
+    },
+    {
+      "id": "06-counting-coins",
+      "modern": {
+        "chapterId": "the-wonderful-rattle",
+        "blockId": "friends-refuse"
+      },
+      "classic": null,
+      "alt": "The princess counts silver coins as her two attendants stand nearby.",
+      "continuityPrompt": "Modern-only coin transaction, no physical contact, no coercion, no signage. Same princess, adult maids and swineherd standing apart, coin table, princess paying with own purse. Count only few loose coins; do not suggest exact total on image.",
+      "expectedSourceName": "sh2-b06-the-swineherd-06-counting-coins-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-06-counting-coins.webp",
+      "status": "local_plan_only"
+    },
+    {
+      "id": "07-emperor-balcony",
+      "modern": {
+        "chapterId": "rain-and-revelation",
+        "blockId": "emperor-discovers"
+      },
+      "classic": {
+        "chapterId": "page-05",
+        "blockId": "original-p055",
+        "sourceParagraph": 55
+      },
+      "alt": "The emperor looks from his balcony towards the pigsty.",
+      "continuityPrompt": "Older emperor grey beard and spectacles, burgundy and cream coat, stone balcony looking down toward courtyard and distant indistinct figures, no hitting, no kissing, no coin detail. Same palace architecture and wooden pig enclosure; no duplicated characters.",
+      "expectedSourceName": "sh2-b06-the-swineherd-07-emperor-balcony-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-07-emperor-balcony.webp",
+      "status": "local_plan_only"
+    },
+    {
+      "id": "08-rainy-princess",
+      "modern": {
+        "chapterId": "rain-and-revelation",
+        "blockId": "rain"
+      },
+      "classic": {
+        "chapterId": "page-05",
+        "blockId": "original-p059",
+        "sourceParagraph": 59
+      },
+      "alt": "The princess sits beneath an umbrella in the rain outside the palace.",
+      "continuityPrompt": "Same princess in damp dusty rose dress, thin gold circlet and braids, seated on stone step beneath a pale umbrella. Recognition sadness, rain, no helpless caricature; prince absent or barely distant, no physical contact.",
+      "expectedSourceName": "sh2-b06-the-swineherd-08-rainy-princess-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-08-rainy-princess.webp",
+      "status": "local_plan_only"
+    },
+    {
+      "id": "09-prince-revealed",
+      "modern": {
+        "chapterId": "a-closed-door",
+        "blockId": "reveal"
+      },
+      "classic": {
+        "chapterId": "page-06",
+        "blockId": "original-p061",
+        "sourceParagraph": 61
+      },
+      "alt": "The prince appears in his royal clothes while the princess watches in astonishment.",
+      "continuityPrompt": "Same adult prince now restored original deep teal coat and burgundy cloak, no altered skin tone, folded cap/coat beside tree; princess same dusty pink outfit with rain-wet hem, looks surprised; keep respectful distance, no bow or touch.",
+      "expectedSourceName": "sh2-b06-the-swineherd-09-prince-revealed-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-09-prince-revealed.webp",
+      "status": "local_plan_only"
+    },
+    {
+      "id": "10-closed-gate",
+      "modern": {
+        "chapterId": "a-closed-door",
+        "blockId": "closed-door"
+      },
+      "classic": {
+        "chapterId": "page-06",
+        "blockId": "original-p063",
+        "sourceParagraph": 63
+      },
+      "alt": "The princess stands outside the prince’s closed castle gate.",
+      "continuityPrompt": "Same princess, now alone; rose satin outfit muted by rain, no public humiliation. Same prince small kingdom gate closed; quiet landscape with mist and light, symbolic open future rather than abandonment as gleeful punishment. No text.",
+      "expectedSourceName": "sh2-b06-the-swineherd-10-closed-gate-v01.png",
+      "expectedDestination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-10-closed-gate.webp",
+      "status": "local_plan_only"
+    }
+  ]
+}
