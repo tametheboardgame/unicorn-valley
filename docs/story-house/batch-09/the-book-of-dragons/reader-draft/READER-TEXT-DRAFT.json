@@ -1,0 +1,1978 @@
+{
+  "title": "The Book of Dragons",
+  "id": "the-book-of-dragons",
+  "publicationEnabled": false,
+  "state": "hidden text-only preflight",
+  "classic": {
+    "dedication": {
+      "file": "classic/00-dedication.md",
+      "block": "dedication"
+    },
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "I. The Book of Beasts",
+        "file": "classic/01.md",
+        "pages": [
+          {
+            "id": "classic-01-p01",
+            "blocks": [
+              "classic-01-b001",
+              "classic-01-b002",
+              "classic-01-b003",
+              "classic-01-b004",
+              "classic-01-b005",
+              "classic-01-b006",
+              "classic-01-b007",
+              "classic-01-b008",
+              "classic-01-b009",
+              "classic-01-b010",
+              "classic-01-b011",
+              "classic-01-b012",
+              "classic-01-b013"
+            ]
+          },
+          {
+            "id": "classic-01-p02",
+            "blocks": [
+              "classic-01-b014",
+              "classic-01-b015",
+              "classic-01-b016",
+              "classic-01-b017",
+              "classic-01-b018",
+              "classic-01-b019",
+              "classic-01-b020",
+              "classic-01-b021"
+            ]
+          },
+          {
+            "id": "classic-01-p03",
+            "blocks": [
+              "classic-01-b022",
+              "classic-01-b023",
+              "classic-01-b024",
+              "classic-01-b025",
+              "classic-01-b026",
+              "classic-01-b027",
+              "classic-01-b028",
+              "classic-01-b029",
+              "classic-01-b030",
+              "classic-01-b031",
+              "classic-01-b032",
+              "classic-01-b033",
+              "classic-01-b034",
+              "classic-01-b035",
+              "classic-01-b036",
+              "classic-01-b037",
+              "classic-01-b038",
+              "classic-01-b039",
+              "classic-01-b040",
+              "classic-01-b041",
+              "classic-01-b042",
+              "classic-01-b043",
+              "classic-01-b044",
+              "classic-01-b045",
+              "classic-01-b046"
+            ]
+          },
+          {
+            "id": "classic-01-p04",
+            "blocks": [
+              "classic-01-b047",
+              "classic-01-b048",
+              "classic-01-b049",
+              "classic-01-b050",
+              "classic-01-b051",
+              "classic-01-b052",
+              "classic-01-b053",
+              "classic-01-b054"
+            ]
+          },
+          {
+            "id": "classic-01-p05",
+            "blocks": [
+              "classic-01-b055",
+              "classic-01-b056",
+              "classic-01-b057",
+              "classic-01-b058",
+              "classic-01-b059",
+              "classic-01-b060",
+              "classic-01-b061",
+              "classic-01-b062",
+              "classic-01-b063"
+            ]
+          },
+          {
+            "id": "classic-01-p06",
+            "blocks": [
+              "classic-01-b064",
+              "classic-01-b065",
+              "classic-01-b066",
+              "classic-01-b067",
+              "classic-01-b068",
+              "classic-01-b069",
+              "classic-01-b070",
+              "classic-01-b071",
+              "classic-01-b072"
+            ]
+          },
+          {
+            "id": "classic-01-p07",
+            "blocks": [
+              "classic-01-b073",
+              "classic-01-b074",
+              "classic-01-b075",
+              "classic-01-b076",
+              "classic-01-b077",
+              "classic-01-b078",
+              "classic-01-b079",
+              "classic-01-b080"
+            ]
+          },
+          {
+            "id": "classic-01-p08",
+            "blocks": [
+              "classic-01-b081",
+              "classic-01-b082",
+              "classic-01-b083",
+              "classic-01-b084"
+            ]
+          },
+          {
+            "id": "classic-01-p09",
+            "blocks": [
+              "classic-01-b085",
+              "classic-01-b086",
+              "classic-01-b087",
+              "classic-01-b088",
+              "classic-01-b089",
+              "classic-01-b090",
+              "classic-01-b091",
+              "classic-01-b092",
+              "classic-01-b093",
+              "classic-01-b094"
+            ]
+          },
+          {
+            "id": "classic-01-p10",
+            "blocks": [
+              "classic-01-b095",
+              "classic-01-b096",
+              "classic-01-b097",
+              "classic-01-b098",
+              "classic-01-b099",
+              "classic-01-b100",
+              "classic-01-b101",
+              "classic-01-b102",
+              "classic-01-b103",
+              "classic-01-b104",
+              "classic-01-b105"
+            ]
+          },
+          {
+            "id": "classic-01-p11",
+            "blocks": [
+              "classic-01-b106",
+              "classic-01-b107",
+              "classic-01-b108",
+              "classic-01-b109",
+              "classic-01-b110"
+            ]
+          }
+        ],
+        "blocks": 110,
+        "words": 4683
+      },
+      {
+        "chapter": 2,
+        "title": "II. Uncle James, or The Purple Stranger",
+        "file": "classic/02.md",
+        "pages": [
+          {
+            "id": "classic-02-p01",
+            "blocks": [
+              "classic-02-b001",
+              "classic-02-b002",
+              "classic-02-b003",
+              "classic-02-b004",
+              "classic-02-b005",
+              "classic-02-b006",
+              "classic-02-b007",
+              "classic-02-b008",
+              "classic-02-b009"
+            ]
+          },
+          {
+            "id": "classic-02-p02",
+            "blocks": [
+              "classic-02-b010",
+              "classic-02-b011",
+              "classic-02-b012",
+              "classic-02-b013",
+              "classic-02-b014",
+              "classic-02-b015",
+              "classic-02-b016"
+            ]
+          },
+          {
+            "id": "classic-02-p03",
+            "blocks": [
+              "classic-02-b017",
+              "classic-02-b018",
+              "classic-02-b019",
+              "classic-02-b020",
+              "classic-02-b021"
+            ]
+          },
+          {
+            "id": "classic-02-p04",
+            "blocks": [
+              "classic-02-b022",
+              "classic-02-b023",
+              "classic-02-b024",
+              "classic-02-b025"
+            ]
+          },
+          {
+            "id": "classic-02-p05",
+            "blocks": [
+              "classic-02-b026",
+              "classic-02-b027",
+              "classic-02-b028",
+              "classic-02-b029",
+              "classic-02-b030",
+              "classic-02-b031",
+              "classic-02-b032",
+              "classic-02-b033",
+              "classic-02-b034",
+              "classic-02-b035",
+              "classic-02-b036"
+            ]
+          },
+          {
+            "id": "classic-02-p06",
+            "blocks": [
+              "classic-02-b037",
+              "classic-02-b038",
+              "classic-02-b039",
+              "classic-02-b040",
+              "classic-02-b041",
+              "classic-02-b042"
+            ]
+          },
+          {
+            "id": "classic-02-p07",
+            "blocks": [
+              "classic-02-b043",
+              "classic-02-b044",
+              "classic-02-b045"
+            ]
+          },
+          {
+            "id": "classic-02-p08",
+            "blocks": [
+              "classic-02-b046",
+              "classic-02-b047",
+              "classic-02-b048",
+              "classic-02-b049"
+            ]
+          },
+          {
+            "id": "classic-02-p09",
+            "blocks": [
+              "classic-02-b050",
+              "classic-02-b051",
+              "classic-02-b052",
+              "classic-02-b053",
+              "classic-02-b054",
+              "classic-02-b055",
+              "classic-02-b056",
+              "classic-02-b057",
+              "classic-02-b058",
+              "classic-02-b059",
+              "classic-02-b060",
+              "classic-02-b061",
+              "classic-02-b062",
+              "classic-02-b063"
+            ]
+          },
+          {
+            "id": "classic-02-p10",
+            "blocks": [
+              "classic-02-b064",
+              "classic-02-b065",
+              "classic-02-b066",
+              "classic-02-b067",
+              "classic-02-b068",
+              "classic-02-b069",
+              "classic-02-b070",
+              "classic-02-b071",
+              "classic-02-b072",
+              "classic-02-b073",
+              "classic-02-b074",
+              "classic-02-b075",
+              "classic-02-b076",
+              "classic-02-b077"
+            ]
+          },
+          {
+            "id": "classic-02-p11",
+            "blocks": [
+              "classic-02-b078",
+              "classic-02-b079",
+              "classic-02-b080",
+              "classic-02-b081",
+              "classic-02-b082"
+            ]
+          },
+          {
+            "id": "classic-02-p12",
+            "blocks": [
+              "classic-02-b083",
+              "classic-02-b084",
+              "classic-02-b085",
+              "classic-02-b086",
+              "classic-02-b087"
+            ]
+          },
+          {
+            "id": "classic-02-p13",
+            "blocks": [
+              "classic-02-b088",
+              "classic-02-b089"
+            ]
+          }
+        ],
+        "blocks": 89,
+        "words": 5462
+      },
+      {
+        "chapter": 3,
+        "title": "III. The Deliverers of Their Country",
+        "file": "classic/03.md",
+        "pages": [
+          {
+            "id": "classic-03-p01",
+            "blocks": [
+              "classic-03-b001",
+              "classic-03-b002",
+              "classic-03-b003",
+              "classic-03-b004",
+              "classic-03-b005",
+              "classic-03-b006",
+              "classic-03-b007",
+              "classic-03-b008",
+              "classic-03-b009",
+              "classic-03-b010"
+            ]
+          },
+          {
+            "id": "classic-03-p02",
+            "blocks": [
+              "classic-03-b011",
+              "classic-03-b012",
+              "classic-03-b013",
+              "classic-03-b014",
+              "classic-03-b015",
+              "classic-03-b016",
+              "classic-03-b017",
+              "classic-03-b018"
+            ]
+          },
+          {
+            "id": "classic-03-p03",
+            "blocks": [
+              "classic-03-b019"
+            ]
+          },
+          {
+            "id": "classic-03-p04",
+            "blocks": [
+              "classic-03-b020",
+              "classic-03-b021",
+              "classic-03-b022",
+              "classic-03-b023",
+              "classic-03-b024"
+            ]
+          },
+          {
+            "id": "classic-03-p05",
+            "blocks": [
+              "classic-03-b025",
+              "classic-03-b026",
+              "classic-03-b027",
+              "classic-03-b028",
+              "classic-03-b029",
+              "classic-03-b030",
+              "classic-03-b031",
+              "classic-03-b032",
+              "classic-03-b033",
+              "classic-03-b034",
+              "classic-03-b035",
+              "classic-03-b036"
+            ]
+          },
+          {
+            "id": "classic-03-p06",
+            "blocks": [
+              "classic-03-b037",
+              "classic-03-b038",
+              "classic-03-b039",
+              "classic-03-b040",
+              "classic-03-b041",
+              "classic-03-b042",
+              "classic-03-b043",
+              "classic-03-b044",
+              "classic-03-b045",
+              "classic-03-b046"
+            ]
+          },
+          {
+            "id": "classic-03-p07",
+            "blocks": [
+              "classic-03-b047",
+              "classic-03-b048",
+              "classic-03-b049",
+              "classic-03-b050",
+              "classic-03-b051",
+              "classic-03-b052",
+              "classic-03-b053",
+              "classic-03-b054",
+              "classic-03-b055",
+              "classic-03-b056",
+              "classic-03-b057",
+              "classic-03-b058",
+              "classic-03-b059",
+              "classic-03-b060",
+              "classic-03-b061",
+              "classic-03-b062"
+            ]
+          },
+          {
+            "id": "classic-03-p08",
+            "blocks": [
+              "classic-03-b063",
+              "classic-03-b064",
+              "classic-03-b065",
+              "classic-03-b066",
+              "classic-03-b067",
+              "classic-03-b068",
+              "classic-03-b069",
+              "classic-03-b070",
+              "classic-03-b071",
+              "classic-03-b072"
+            ]
+          },
+          {
+            "id": "classic-03-p09",
+            "blocks": [
+              "classic-03-b073",
+              "classic-03-b074",
+              "classic-03-b075",
+              "classic-03-b076",
+              "classic-03-b077"
+            ]
+          },
+          {
+            "id": "classic-03-p10",
+            "blocks": [
+              "classic-03-b078",
+              "classic-03-b079",
+              "classic-03-b080"
+            ]
+          },
+          {
+            "id": "classic-03-p11",
+            "blocks": [
+              "classic-03-b081",
+              "classic-03-b082",
+              "classic-03-b083",
+              "classic-03-b084",
+              "classic-03-b085",
+              "classic-03-b086",
+              "classic-03-b087",
+              "classic-03-b088",
+              "classic-03-b089",
+              "classic-03-b090",
+              "classic-03-b091"
+            ]
+          },
+          {
+            "id": "classic-03-p12",
+            "blocks": [
+              "classic-03-b092",
+              "classic-03-b093",
+              "classic-03-b094",
+              "classic-03-b095",
+              "classic-03-b096",
+              "classic-03-b097",
+              "classic-03-b098",
+              "classic-03-b099",
+              "classic-03-b100"
+            ]
+          }
+        ],
+        "blocks": 100,
+        "words": 4842
+      },
+      {
+        "chapter": 4,
+        "title": "IV. The Ice Dragon, or Do as You Are Told",
+        "file": "classic/04.md",
+        "pages": [
+          {
+            "id": "classic-04-p01",
+            "blocks": [
+              "classic-04-b001",
+              "classic-04-b002",
+              "classic-04-b003",
+              "classic-04-b004",
+              "classic-04-b005",
+              "classic-04-b006",
+              "classic-04-b007"
+            ]
+          },
+          {
+            "id": "classic-04-p02",
+            "blocks": [
+              "classic-04-b008",
+              "classic-04-b009",
+              "classic-04-b010",
+              "classic-04-b011",
+              "classic-04-b012",
+              "classic-04-b013",
+              "classic-04-b014",
+              "classic-04-b015",
+              "classic-04-b016",
+              "classic-04-b017",
+              "classic-04-b018",
+              "classic-04-b019",
+              "classic-04-b020",
+              "classic-04-b021",
+              "classic-04-b022",
+              "classic-04-b023",
+              "classic-04-b024",
+              "classic-04-b025"
+            ]
+          },
+          {
+            "id": "classic-04-p03",
+            "blocks": [
+              "classic-04-b026",
+              "classic-04-b027",
+              "classic-04-b028",
+              "classic-04-b029",
+              "classic-04-b030",
+              "classic-04-b031",
+              "classic-04-b032",
+              "classic-04-b033",
+              "classic-04-b034"
+            ]
+          },
+          {
+            "id": "classic-04-p04",
+            "blocks": [
+              "classic-04-b035",
+              "classic-04-b036",
+              "classic-04-b037",
+              "classic-04-b038",
+              "classic-04-b039",
+              "classic-04-b040"
+            ]
+          },
+          {
+            "id": "classic-04-p05",
+            "blocks": [
+              "classic-04-b041",
+              "classic-04-b042",
+              "classic-04-b043",
+              "classic-04-b044",
+              "classic-04-b045",
+              "classic-04-b046",
+              "classic-04-b047",
+              "classic-04-b048",
+              "classic-04-b049",
+              "classic-04-b050"
+            ]
+          },
+          {
+            "id": "classic-04-p06",
+            "blocks": [
+              "classic-04-b051",
+              "classic-04-b052",
+              "classic-04-b053",
+              "classic-04-b054",
+              "classic-04-b055",
+              "classic-04-b056",
+              "classic-04-b057",
+              "classic-04-b058",
+              "classic-04-b059",
+              "classic-04-b060",
+              "classic-04-b061",
+              "classic-04-b062"
+            ]
+          },
+          {
+            "id": "classic-04-p07",
+            "blocks": [
+              "classic-04-b063",
+              "classic-04-b064",
+              "classic-04-b065",
+              "classic-04-b066",
+              "classic-04-b067",
+              "classic-04-b068",
+              "classic-04-b069",
+              "classic-04-b070",
+              "classic-04-b071"
+            ]
+          },
+          {
+            "id": "classic-04-p08",
+            "blocks": [
+              "classic-04-b072",
+              "classic-04-b073",
+              "classic-04-b074",
+              "classic-04-b075",
+              "classic-04-b076",
+              "classic-04-b077",
+              "classic-04-b078",
+              "classic-04-b079",
+              "classic-04-b080",
+              "classic-04-b081",
+              "classic-04-b082"
+            ]
+          },
+          {
+            "id": "classic-04-p09",
+            "blocks": [
+              "classic-04-b083",
+              "classic-04-b084",
+              "classic-04-b085",
+              "classic-04-b086",
+              "classic-04-b087",
+              "classic-04-b088",
+              "classic-04-b089",
+              "classic-04-b090",
+              "classic-04-b091",
+              "classic-04-b092",
+              "classic-04-b093",
+              "classic-04-b094"
+            ]
+          },
+          {
+            "id": "classic-04-p10",
+            "blocks": [
+              "classic-04-b095",
+              "classic-04-b096",
+              "classic-04-b097",
+              "classic-04-b098",
+              "classic-04-b099",
+              "classic-04-b100",
+              "classic-04-b101",
+              "classic-04-b102",
+              "classic-04-b103",
+              "classic-04-b104",
+              "classic-04-b105",
+              "classic-04-b106",
+              "classic-04-b107",
+              "classic-04-b108"
+            ]
+          },
+          {
+            "id": "classic-04-p11",
+            "blocks": [
+              "classic-04-b109",
+              "classic-04-b110",
+              "classic-04-b111",
+              "classic-04-b112",
+              "classic-04-b113",
+              "classic-04-b114",
+              "classic-04-b115",
+              "classic-04-b116",
+              "classic-04-b117",
+              "classic-04-b118",
+              "classic-04-b119",
+              "classic-04-b120",
+              "classic-04-b121",
+              "classic-04-b122",
+              "classic-04-b123"
+            ]
+          },
+          {
+            "id": "classic-04-p12",
+            "blocks": [
+              "classic-04-b124",
+              "classic-04-b125",
+              "classic-04-b126",
+              "classic-04-b127",
+              "classic-04-b128",
+              "classic-04-b129",
+              "classic-04-b130",
+              "classic-04-b131",
+              "classic-04-b132",
+              "classic-04-b133",
+              "classic-04-b134",
+              "classic-04-b135"
+            ]
+          },
+          {
+            "id": "classic-04-p13",
+            "blocks": [
+              "classic-04-b136",
+              "classic-04-b137",
+              "classic-04-b138",
+              "classic-04-b139",
+              "classic-04-b140",
+              "classic-04-b141",
+              "classic-04-b142",
+              "classic-04-b143",
+              "classic-04-b144"
+            ]
+          },
+          {
+            "id": "classic-04-p14",
+            "blocks": [
+              "classic-04-b145",
+              "classic-04-b146",
+              "classic-04-b147",
+              "classic-04-b148",
+              "classic-04-b149",
+              "classic-04-b150"
+            ]
+          }
+        ],
+        "blocks": 150,
+        "words": 6057
+      },
+      {
+        "chapter": 5,
+        "title": "V. The Island of the Nine Whirlpools",
+        "file": "classic/05.md",
+        "pages": [
+          {
+            "id": "classic-05-p01",
+            "blocks": [
+              "classic-05-b001",
+              "classic-05-b002",
+              "classic-05-b003",
+              "classic-05-b004",
+              "classic-05-b005",
+              "classic-05-b006",
+              "classic-05-b007",
+              "classic-05-b008",
+              "classic-05-b009",
+              "classic-05-b010",
+              "classic-05-b011",
+              "classic-05-b012",
+              "classic-05-b013",
+              "classic-05-b014",
+              "classic-05-b015",
+              "classic-05-b016",
+              "classic-05-b017",
+              "classic-05-b018",
+              "classic-05-b019",
+              "classic-05-b020",
+              "classic-05-b021",
+              "classic-05-b022",
+              "classic-05-b023",
+              "classic-05-b024",
+              "classic-05-b025"
+            ]
+          },
+          {
+            "id": "classic-05-p02",
+            "blocks": [
+              "classic-05-b026",
+              "classic-05-b027",
+              "classic-05-b028",
+              "classic-05-b029",
+              "classic-05-b030",
+              "classic-05-b031",
+              "classic-05-b032",
+              "classic-05-b033",
+              "classic-05-b034",
+              "classic-05-b035",
+              "classic-05-b036",
+              "classic-05-b037",
+              "classic-05-b038",
+              "classic-05-b039"
+            ]
+          },
+          {
+            "id": "classic-05-p03",
+            "blocks": [
+              "classic-05-b040",
+              "classic-05-b041",
+              "classic-05-b042",
+              "classic-05-b043",
+              "classic-05-b044",
+              "classic-05-b045",
+              "classic-05-b046",
+              "classic-05-b047",
+              "classic-05-b048",
+              "classic-05-b049"
+            ]
+          },
+          {
+            "id": "classic-05-p04",
+            "blocks": [
+              "classic-05-b050",
+              "classic-05-b051",
+              "classic-05-b052",
+              "classic-05-b053",
+              "classic-05-b054",
+              "classic-05-b055",
+              "classic-05-b056",
+              "classic-05-b057",
+              "classic-05-b058",
+              "classic-05-b059"
+            ]
+          },
+          {
+            "id": "classic-05-p05",
+            "blocks": [
+              "classic-05-b060",
+              "classic-05-b061",
+              "classic-05-b062",
+              "classic-05-b063"
+            ]
+          },
+          {
+            "id": "classic-05-p06",
+            "blocks": [
+              "classic-05-b064",
+              "classic-05-b065",
+              "classic-05-b066",
+              "classic-05-b067",
+              "classic-05-b068"
+            ]
+          },
+          {
+            "id": "classic-05-p07",
+            "blocks": [
+              "classic-05-b069",
+              "classic-05-b070",
+              "classic-05-b071",
+              "classic-05-b072",
+              "classic-05-b073"
+            ]
+          },
+          {
+            "id": "classic-05-p08",
+            "blocks": [
+              "classic-05-b074",
+              "classic-05-b075",
+              "classic-05-b076",
+              "classic-05-b077",
+              "classic-05-b078",
+              "classic-05-b079",
+              "classic-05-b080",
+              "classic-05-b081",
+              "classic-05-b082",
+              "classic-05-b083",
+              "classic-05-b084",
+              "classic-05-b085",
+              "classic-05-b086",
+              "classic-05-b087",
+              "classic-05-b088",
+              "classic-05-b089",
+              "classic-05-b090",
+              "classic-05-b091"
+            ]
+          },
+          {
+            "id": "classic-05-p09",
+            "blocks": [
+              "classic-05-b092",
+              "classic-05-b093",
+              "classic-05-b094",
+              "classic-05-b095",
+              "classic-05-b096",
+              "classic-05-b097",
+              "classic-05-b098",
+              "classic-05-b099",
+              "classic-05-b100",
+              "classic-05-b101"
+            ]
+          },
+          {
+            "id": "classic-05-p10",
+            "blocks": [
+              "classic-05-b102",
+              "classic-05-b103",
+              "classic-05-b104",
+              "classic-05-b105",
+              "classic-05-b106",
+              "classic-05-b107",
+              "classic-05-b108",
+              "classic-05-b109"
+            ]
+          },
+          {
+            "id": "classic-05-p11",
+            "blocks": [
+              "classic-05-b110",
+              "classic-05-b111",
+              "classic-05-b112",
+              "classic-05-b113",
+              "classic-05-b114",
+              "classic-05-b115",
+              "classic-05-b116"
+            ]
+          },
+          {
+            "id": "classic-05-p12",
+            "blocks": [
+              "classic-05-b117",
+              "classic-05-b118",
+              "classic-05-b119",
+              "classic-05-b120",
+              "classic-05-b121",
+              "classic-05-b122"
+            ]
+          },
+          {
+            "id": "classic-05-p13",
+            "blocks": [
+              "classic-05-b123",
+              "classic-05-b124",
+              "classic-05-b125",
+              "classic-05-b126"
+            ]
+          }
+        ],
+        "blocks": 126,
+        "words": 5342
+      },
+      {
+        "chapter": 6,
+        "title": "VI. The Dragon Tamers",
+        "file": "classic/06.md",
+        "pages": [
+          {
+            "id": "classic-06-p01",
+            "blocks": [
+              "classic-06-b001",
+              "classic-06-b002"
+            ]
+          },
+          {
+            "id": "classic-06-p02",
+            "blocks": [
+              "classic-06-b003",
+              "classic-06-b004",
+              "classic-06-b005",
+              "classic-06-b006",
+              "classic-06-b007",
+              "classic-06-b008",
+              "classic-06-b009",
+              "classic-06-b010",
+              "classic-06-b011",
+              "classic-06-b012",
+              "classic-06-b013",
+              "classic-06-b014"
+            ]
+          },
+          {
+            "id": "classic-06-p03",
+            "blocks": [
+              "classic-06-b015",
+              "classic-06-b016",
+              "classic-06-b017",
+              "classic-06-b018",
+              "classic-06-b019",
+              "classic-06-b020",
+              "classic-06-b021",
+              "classic-06-b022",
+              "classic-06-b023",
+              "classic-06-b024",
+              "classic-06-b025",
+              "classic-06-b026",
+              "classic-06-b027",
+              "classic-06-b028",
+              "classic-06-b029",
+              "classic-06-b030",
+              "classic-06-b031",
+              "classic-06-b032"
+            ]
+          },
+          {
+            "id": "classic-06-p04",
+            "blocks": [
+              "classic-06-b033",
+              "classic-06-b034",
+              "classic-06-b035",
+              "classic-06-b036",
+              "classic-06-b037",
+              "classic-06-b038",
+              "classic-06-b039",
+              "classic-06-b040",
+              "classic-06-b041",
+              "classic-06-b042",
+              "classic-06-b043",
+              "classic-06-b044",
+              "classic-06-b045",
+              "classic-06-b046",
+              "classic-06-b047",
+              "classic-06-b048",
+              "classic-06-b049",
+              "classic-06-b050",
+              "classic-06-b051",
+              "classic-06-b052",
+              "classic-06-b053"
+            ]
+          },
+          {
+            "id": "classic-06-p05",
+            "blocks": [
+              "classic-06-b054",
+              "classic-06-b055",
+              "classic-06-b056",
+              "classic-06-b057",
+              "classic-06-b058",
+              "classic-06-b059",
+              "classic-06-b060",
+              "classic-06-b061",
+              "classic-06-b062",
+              "classic-06-b063",
+              "classic-06-b064",
+              "classic-06-b065",
+              "classic-06-b066",
+              "classic-06-b067",
+              "classic-06-b068",
+              "classic-06-b069",
+              "classic-06-b070",
+              "classic-06-b071"
+            ]
+          },
+          {
+            "id": "classic-06-p06",
+            "blocks": [
+              "classic-06-b072",
+              "classic-06-b073",
+              "classic-06-b074",
+              "classic-06-b075",
+              "classic-06-b076",
+              "classic-06-b077",
+              "classic-06-b078",
+              "classic-06-b079",
+              "classic-06-b080",
+              "classic-06-b081",
+              "classic-06-b082",
+              "classic-06-b083",
+              "classic-06-b084"
+            ]
+          },
+          {
+            "id": "classic-06-p07",
+            "blocks": [
+              "classic-06-b085",
+              "classic-06-b086",
+              "classic-06-b087",
+              "classic-06-b088",
+              "classic-06-b089",
+              "classic-06-b090"
+            ]
+          },
+          {
+            "id": "classic-06-p08",
+            "blocks": [
+              "classic-06-b091",
+              "classic-06-b092",
+              "classic-06-b093",
+              "classic-06-b094",
+              "classic-06-b095",
+              "classic-06-b096",
+              "classic-06-b097",
+              "classic-06-b098",
+              "classic-06-b099",
+              "classic-06-b100",
+              "classic-06-b101",
+              "classic-06-b102",
+              "classic-06-b103",
+              "classic-06-b104",
+              "classic-06-b105",
+              "classic-06-b106",
+              "classic-06-b107"
+            ]
+          },
+          {
+            "id": "classic-06-p09",
+            "blocks": [
+              "classic-06-b108",
+              "classic-06-b109",
+              "classic-06-b110",
+              "classic-06-b111",
+              "classic-06-b112",
+              "classic-06-b113",
+              "classic-06-b114",
+              "classic-06-b115",
+              "classic-06-b116",
+              "classic-06-b117",
+              "classic-06-b118",
+              "classic-06-b119",
+              "classic-06-b120",
+              "classic-06-b121",
+              "classic-06-b122",
+              "classic-06-b123",
+              "classic-06-b124",
+              "classic-06-b125",
+              "classic-06-b126",
+              "classic-06-b127",
+              "classic-06-b128",
+              "classic-06-b129",
+              "classic-06-b130",
+              "classic-06-b131"
+            ]
+          },
+          {
+            "id": "classic-06-p10",
+            "blocks": [
+              "classic-06-b132",
+              "classic-06-b133",
+              "classic-06-b134",
+              "classic-06-b135",
+              "classic-06-b136",
+              "classic-06-b137",
+              "classic-06-b138",
+              "classic-06-b139",
+              "classic-06-b140",
+              "classic-06-b141"
+            ]
+          },
+          {
+            "id": "classic-06-p11",
+            "blocks": [
+              "classic-06-b142",
+              "classic-06-b143",
+              "classic-06-b144",
+              "classic-06-b145",
+              "classic-06-b146",
+              "classic-06-b147",
+              "classic-06-b148"
+            ]
+          },
+          {
+            "id": "classic-06-p12",
+            "blocks": [
+              "classic-06-b149",
+              "classic-06-b150"
+            ]
+          }
+        ],
+        "blocks": 150,
+        "words": 5173
+      },
+      {
+        "chapter": 7,
+        "title": "VII. The Fiery Dragon, or The Heart of Stone and the Heart of Gold",
+        "file": "classic/07.md",
+        "pages": [
+          {
+            "id": "classic-07-p01",
+            "blocks": [
+              "classic-07-b001",
+              "classic-07-b002",
+              "classic-07-b003",
+              "classic-07-b004",
+              "classic-07-b005"
+            ]
+          },
+          {
+            "id": "classic-07-p02",
+            "blocks": [
+              "classic-07-b006",
+              "classic-07-b007",
+              "classic-07-b008",
+              "classic-07-b009",
+              "classic-07-b010",
+              "classic-07-b011",
+              "classic-07-b012",
+              "classic-07-b013",
+              "classic-07-b014",
+              "classic-07-b015",
+              "classic-07-b016"
+            ]
+          },
+          {
+            "id": "classic-07-p03",
+            "blocks": [
+              "classic-07-b017",
+              "classic-07-b018",
+              "classic-07-b019",
+              "classic-07-b020",
+              "classic-07-b021",
+              "classic-07-b022",
+              "classic-07-b023"
+            ]
+          },
+          {
+            "id": "classic-07-p04",
+            "blocks": [
+              "classic-07-b024",
+              "classic-07-b025",
+              "classic-07-b026",
+              "classic-07-b027",
+              "classic-07-b028"
+            ]
+          },
+          {
+            "id": "classic-07-p05",
+            "blocks": [
+              "classic-07-b029",
+              "classic-07-b030",
+              "classic-07-b031",
+              "classic-07-b032",
+              "classic-07-b033",
+              "classic-07-b034",
+              "classic-07-b035",
+              "classic-07-b036",
+              "classic-07-b037",
+              "classic-07-b038",
+              "classic-07-b039",
+              "classic-07-b040",
+              "classic-07-b041",
+              "classic-07-b042",
+              "classic-07-b043",
+              "classic-07-b044",
+              "classic-07-b045",
+              "classic-07-b046",
+              "classic-07-b047"
+            ]
+          },
+          {
+            "id": "classic-07-p06",
+            "blocks": [
+              "classic-07-b048",
+              "classic-07-b049",
+              "classic-07-b050",
+              "classic-07-b051",
+              "classic-07-b052",
+              "classic-07-b053",
+              "classic-07-b054",
+              "classic-07-b055",
+              "classic-07-b056",
+              "classic-07-b057",
+              "classic-07-b058",
+              "classic-07-b059",
+              "classic-07-b060",
+              "classic-07-b061",
+              "classic-07-b062",
+              "classic-07-b063",
+              "classic-07-b064",
+              "classic-07-b065",
+              "classic-07-b066"
+            ]
+          },
+          {
+            "id": "classic-07-p07",
+            "blocks": [
+              "classic-07-b067",
+              "classic-07-b068",
+              "classic-07-b069",
+              "classic-07-b070"
+            ]
+          },
+          {
+            "id": "classic-07-p08",
+            "blocks": [
+              "classic-07-b071",
+              "classic-07-b072",
+              "classic-07-b073",
+              "classic-07-b074",
+              "classic-07-b075",
+              "classic-07-b076",
+              "classic-07-b077",
+              "classic-07-b078",
+              "classic-07-b079",
+              "classic-07-b080",
+              "classic-07-b081",
+              "classic-07-b082",
+              "classic-07-b083",
+              "classic-07-b084"
+            ]
+          },
+          {
+            "id": "classic-07-p09",
+            "blocks": [
+              "classic-07-b085",
+              "classic-07-b086",
+              "classic-07-b087",
+              "classic-07-b088",
+              "classic-07-b089",
+              "classic-07-b090",
+              "classic-07-b091",
+              "classic-07-b092",
+              "classic-07-b093",
+              "classic-07-b094",
+              "classic-07-b095",
+              "classic-07-b096",
+              "classic-07-b097",
+              "classic-07-b098",
+              "classic-07-b099",
+              "classic-07-b100",
+              "classic-07-b101",
+              "classic-07-b102"
+            ]
+          },
+          {
+            "id": "classic-07-p10",
+            "blocks": [
+              "classic-07-b103",
+              "classic-07-b104",
+              "classic-07-b105",
+              "classic-07-b106",
+              "classic-07-b107",
+              "classic-07-b108",
+              "classic-07-b109",
+              "classic-07-b110",
+              "classic-07-b111",
+              "classic-07-b112",
+              "classic-07-b113",
+              "classic-07-b114",
+              "classic-07-b115",
+              "classic-07-b116",
+              "classic-07-b117",
+              "classic-07-b118",
+              "classic-07-b119"
+            ]
+          },
+          {
+            "id": "classic-07-p11",
+            "blocks": [
+              "classic-07-b120",
+              "classic-07-b121",
+              "classic-07-b122",
+              "classic-07-b123",
+              "classic-07-b124",
+              "classic-07-b125",
+              "classic-07-b126",
+              "classic-07-b127",
+              "classic-07-b128",
+              "classic-07-b129",
+              "classic-07-b130",
+              "classic-07-b131",
+              "classic-07-b132",
+              "classic-07-b133",
+              "classic-07-b134"
+            ]
+          },
+          {
+            "id": "classic-07-p12",
+            "blocks": [
+              "classic-07-b135",
+              "classic-07-b136"
+            ]
+          }
+        ],
+        "blocks": 136,
+        "words": 5106
+      },
+      {
+        "chapter": 8,
+        "title": "VIII. Kind Little Edmund, or The Caves and the Cockatrice",
+        "file": "classic/08.md",
+        "pages": [
+          {
+            "id": "classic-08-p01",
+            "blocks": [
+              "classic-08-b001",
+              "classic-08-b002",
+              "classic-08-b003",
+              "classic-08-b004",
+              "classic-08-b005",
+              "classic-08-b006",
+              "classic-08-b007",
+              "classic-08-b008"
+            ]
+          },
+          {
+            "id": "classic-08-p02",
+            "blocks": [
+              "classic-08-b009",
+              "classic-08-b010",
+              "classic-08-b011",
+              "classic-08-b012",
+              "classic-08-b013",
+              "classic-08-b014",
+              "classic-08-b015",
+              "classic-08-b016",
+              "classic-08-b017"
+            ]
+          },
+          {
+            "id": "classic-08-p03",
+            "blocks": [
+              "classic-08-b018",
+              "classic-08-b019",
+              "classic-08-b020",
+              "classic-08-b021",
+              "classic-08-b022",
+              "classic-08-b023",
+              "classic-08-b024",
+              "classic-08-b025",
+              "classic-08-b026",
+              "classic-08-b027",
+              "classic-08-b028",
+              "classic-08-b029",
+              "classic-08-b030"
+            ]
+          },
+          {
+            "id": "classic-08-p04",
+            "blocks": [
+              "classic-08-b031",
+              "classic-08-b032",
+              "classic-08-b033",
+              "classic-08-b034",
+              "classic-08-b035",
+              "classic-08-b036",
+              "classic-08-b037",
+              "classic-08-b038",
+              "classic-08-b039",
+              "classic-08-b040"
+            ]
+          },
+          {
+            "id": "classic-08-p05",
+            "blocks": [
+              "classic-08-b041",
+              "classic-08-b042",
+              "classic-08-b043",
+              "classic-08-b044",
+              "classic-08-b045",
+              "classic-08-b046"
+            ]
+          },
+          {
+            "id": "classic-08-p06",
+            "blocks": [
+              "classic-08-b047",
+              "classic-08-b048",
+              "classic-08-b049",
+              "classic-08-b050",
+              "classic-08-b051",
+              "classic-08-b052",
+              "classic-08-b053",
+              "classic-08-b054",
+              "classic-08-b055",
+              "classic-08-b056",
+              "classic-08-b057",
+              "classic-08-b058",
+              "classic-08-b059",
+              "classic-08-b060",
+              "classic-08-b061"
+            ]
+          },
+          {
+            "id": "classic-08-p07",
+            "blocks": [
+              "classic-08-b062",
+              "classic-08-b063",
+              "classic-08-b064",
+              "classic-08-b065",
+              "classic-08-b066",
+              "classic-08-b067",
+              "classic-08-b068",
+              "classic-08-b069",
+              "classic-08-b070"
+            ]
+          },
+          {
+            "id": "classic-08-p08",
+            "blocks": [
+              "classic-08-b071",
+              "classic-08-b072",
+              "classic-08-b073",
+              "classic-08-b074",
+              "classic-08-b075",
+              "classic-08-b076",
+              "classic-08-b077",
+              "classic-08-b078",
+              "classic-08-b079",
+              "classic-08-b080",
+              "classic-08-b081",
+              "classic-08-b082"
+            ]
+          },
+          {
+            "id": "classic-08-p09",
+            "blocks": [
+              "classic-08-b083",
+              "classic-08-b084",
+              "classic-08-b085",
+              "classic-08-b086",
+              "classic-08-b087",
+              "classic-08-b088",
+              "classic-08-b089",
+              "classic-08-b090",
+              "classic-08-b091",
+              "classic-08-b092",
+              "classic-08-b093",
+              "classic-08-b094"
+            ]
+          },
+          {
+            "id": "classic-08-p10",
+            "blocks": [
+              "classic-08-b095",
+              "classic-08-b096",
+              "classic-08-b097",
+              "classic-08-b098",
+              "classic-08-b099"
+            ]
+          },
+          {
+            "id": "classic-08-p11",
+            "blocks": [
+              "classic-08-b100",
+              "classic-08-b101",
+              "classic-08-b102",
+              "classic-08-b103",
+              "classic-08-b104",
+              "classic-08-b105",
+              "classic-08-b106",
+              "classic-08-b107",
+              "classic-08-b108",
+              "classic-08-b109"
+            ]
+          }
+        ],
+        "blocks": 109,
+        "words": 4863
+      }
+    ]
+  },
+  "modern": {
+    "chapters": [
+      {
+        "chapter": 1,
+        "title": "I. The Book of Beasts",
+        "file": "modern/01.md",
+        "pages": [
+          {
+            "id": "scene-01-01",
+            "title": "A crown for Lionel",
+            "block": "scene-01-01",
+            "classicAnchors": [
+              "classic-01-b001",
+              "classic-01-b042"
+            ],
+            "artBrief": "Lionel in modest blue clothes opening palace library door, ministers pointing toward clasped brown book, warm lamplight."
+          },
+          {
+            "id": "scene-01-02",
+            "title": "The pictures that flew",
+            "block": "scene-01-02",
+            "classicAnchors": [
+              "classic-01-b043",
+              "classic-01-b074"
+            ],
+            "artBrief": "Red dragon rising over sunny palace garden, open book empty palm-tree picture and Lionel aghast, no people captured or injured."
+          },
+          {
+            "id": "scene-01-03",
+            "title": "Another creature",
+            "block": "scene-01-03",
+            "classicAnchors": [
+              "classic-01-b075",
+              "classic-01-b090"
+            ],
+            "artBrief": "White Hippogriff stepping from brown book among roses with Lionel, blue bird and butterfly; gentle wonder."
+          },
+          {
+            "id": "scene-01-04",
+            "title": "Back between the pages",
+            "block": "scene-01-04",
+            "classicAnchors": [
+              "classic-01-b091",
+              "classic-01-b110"
+            ],
+            "artBrief": "Wide pale pebble landscape, scarlet dragon curling into flat painted palm-tree page, Lionel clasps ready, white Hippogriff beside him."
+          }
+        ]
+      },
+      {
+        "chapter": 2,
+        "title": "II. Uncle James, or The Purple Stranger",
+        "file": "modern/02.md",
+        "pages": [
+          {
+            "id": "scene-02-01",
+            "title": "An island spinning wrong",
+            "block": "scene-02-01",
+            "classicAnchors": [
+              "classic-02-b001",
+              "classic-02-b028"
+            ],
+            "artBrief": "Wide whimsical reverse island, palm-sized elephant on Tom's palm, giant rabbits in distance, pillar and purple folded wing at base."
+          },
+          {
+            "id": "scene-02-02",
+            "title": "A purple visitor",
+            "block": "scene-02-02",
+            "classicAnchors": [
+              "classic-02-b029",
+              "classic-02-b049"
+            ],
+            "artBrief": "Tom offering currant buns to purple dragon, long tail and drooping wing, eyes wary; Mary Ann at safe distance."
+          },
+          {
+            "id": "scene-02-03",
+            "title": "A very unfair birthday",
+            "block": "scene-02-03",
+            "classicAnchors": [
+              "classic-02-b050",
+              "classic-02-b080"
+            ],
+            "artBrief": "Mary Ann running with determination, Tom and tiny Fido by pillar, giant hares blocking James, purple dragon beyond."
+          },
+          {
+            "id": "scene-02-04",
+            "title": "The world turns round",
+            "block": "scene-02-04",
+            "classicAnchors": [
+              "classic-02-b081",
+              "classic-02-b089"
+            ],
+            "artBrief": "Magic spinning island with shifting sizes illustrated as soft swirls, happy Tom and Mary Ann at safe distance; optional adult final Fido ride only if separate."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "III. The Deliverers of Their Country",
+        "file": "modern/03.md",
+        "pages": [
+          {
+            "id": "scene-03-01",
+            "title": "A speck with wings",
+            "block": "scene-03-01",
+            "classicAnchors": [
+              "classic-03-b001",
+              "classic-03-b028"
+            ],
+            "artBrief": "Effie, Harry, doctor and professor observing tiny dragon in glass specimen jar, safe friendly scene."
+          },
+          {
+            "id": "scene-03-02",
+            "title": "A sleeping champion",
+            "block": "scene-03-02",
+            "classicAnchors": [
+              "classic-03-b029",
+              "classic-03-b065"
+            ],
+            "artBrief": "Effie and Harry at marble knight's tomb with golden-winged dragon silhouette far overhead; gentle, non-threatening composition."
+          },
+          {
+            "id": "scene-03-03",
+            "title": "The hidden weather room",
+            "block": "scene-03-03",
+            "classicAnchors": [
+              "classic-03-b066",
+              "classic-03-b082"
+            ],
+            "artBrief": "Children at fantastical weather-control room in rock, huge enchanted map mirror with rain and sleeping dragons far away."
+          },
+          {
+            "id": "scene-03-04",
+            "title": "A very big plughole",
+            "block": "scene-03-04",
+            "classicAnchors": [
+              "classic-03-b083",
+              "classic-03-b100"
+            ],
+            "artBrief": "Map in magical mirror with water spiralling away, children smiling; no animals visibly distressed."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "IV. The Ice Dragon, or Do as You Are Told",
+        "file": "modern/04.md",
+        "pages": [
+          {
+            "id": "scene-04-01",
+            "title": "A road made of stars",
+            "block": "scene-04-01",
+            "classicAnchors": [
+              "classic-04-b001",
+              "classic-04-b040"
+            ],
+            "artBrief": "George and Jane on magical ice slide under green-gold aurora, snowy woodland and white rabbits, joyful but mysterious."
+          },
+          {
+            "id": "scene-04-02",
+            "title": "The frozen dragon",
+            "block": "scene-04-02",
+            "classicAnchors": [
+              "classic-04-b041",
+              "classic-04-b084"
+            ],
+            "artBrief": "Glittering ice dragon curled at North Pole, ring of rainbow magic flames and children observing from safe distance."
+          },
+          {
+            "id": "scene-04-03",
+            "title": "White wings in the snow",
+            "block": "scene-04-03",
+            "classicAnchors": [
+              "classic-04-b085",
+              "classic-04-b132"
+            ],
+            "artBrief": "White grouse spreading downy feathers near children, many white moths drifting like snow over extinguishing magical lights, no violence."
+          },
+          {
+            "id": "scene-04-04",
+            "title": "A dragon taxi",
+            "block": "scene-04-04",
+            "classicAnchors": [
+              "classic-04-b133",
+              "classic-04-b150"
+            ],
+            "artBrief": "Children riding blue ice dragon through winter sky returning to familiar distant bonfire, soft melting puddle near field, safe warmth."
+          }
+        ]
+      },
+      {
+        "chapter": 5,
+        "title": "V. The Island of the Nine Whirlpools",
+        "file": "modern/05.md",
+        "pages": [
+          {
+            "id": "scene-05-01",
+            "title": "The queen's wish",
+            "block": "scene-05-01",
+            "classicAnchors": [
+              "classic-05-b001",
+              "classic-05-b048"
+            ],
+            "artBrief": "Queen embracing little princess near castle window and kindly witch, warm gentle colours, no angry confrontation."
+          },
+          {
+            "id": "scene-05-02",
+            "title": "The lonely island",
+            "block": "scene-05-02",
+            "classicAnchors": [
+              "classic-05-b049",
+              "classic-05-b065"
+            ],
+            "artBrief": "Lone Tower above nine spiralling sea pools, princess by two distinct stone statues, white sea dragon and griffin at distance."
+          },
+          {
+            "id": "scene-05-03",
+            "title": "The arithmetic of magic",
+            "block": "scene-05-03",
+            "classicAnchors": [
+              "classic-05-b066",
+              "classic-05-b105"
+            ],
+            "artBrief": "Nigel and princess (both young adults), magnolia leaf beside ship chronometer and chalked number puzzle, sea tower visible."
+          },
+          {
+            "id": "scene-05-04",
+            "title": "Nine whirlpools become calm",
+            "block": "scene-05-04",
+            "classicAnchors": [
+              "classic-05-b106",
+              "classic-05-b126"
+            ],
+            "artBrief": "Princess helping Nigel onto dry rock; calm ocean, stone dragon in shallows, two women awakening happily at distant tower."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "VI. The Dragon Tamers",
+        "file": "modern/06.md",
+        "pages": [
+          {
+            "id": "scene-06-01",
+            "title": "A noise below the forge",
+            "block": "scene-06-01",
+            "classicAnchors": [
+              "classic-06-b001",
+              "classic-06-b060"
+            ],
+            "artBrief": "John with lantern discovering huge rusty metal-plated dragon in old stone dungeon, hanging wing, no peril depicted."
+          },
+          {
+            "id": "scene-06-02",
+            "title": "The surprising babysitter",
+            "block": "scene-06-02",
+            "classicAnchors": [
+              "classic-06-b061",
+              "classic-06-b089"
+            ],
+            "artBrief": "Mother takes content baby from huge purring dragon at gate, warm forge light; baby never in close danger."
+          },
+          {
+            "id": "scene-06-03",
+            "title": "Johnnie and Tina's plan",
+            "block": "scene-06-03",
+            "classicAnchors": [
+              "classic-06-b090",
+              "classic-06-b138"
+            ],
+            "artBrief": "Johnnie and Tina offer wooden tub of bread and milk to dragon in dungeon, villagers' breakfast bowls, friendly humorous mood."
+          },
+          {
+            "id": "scene-06-04",
+            "title": "A tame dragon's gift",
+            "block": "scene-06-04",
+            "classicAnchors": [
+              "classic-06-b139",
+              "classic-06-b150"
+            ],
+            "artBrief": "Adult Johnnie and Tina on wedding morning, content dragon emerges from same castle gate carrying gold bag, villagers celebrating."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "VII. The Fiery Dragon, or The Heart of Stone and the Heart of Gold",
+        "file": "modern/07.md",
+        "pages": [
+          {
+            "id": "scene-07-01",
+            "title": "The princess in the tower",
+            "block": "scene-07-01",
+            "classicAnchors": [
+              "classic-07-b001",
+              "classic-07-b029"
+            ],
+            "artBrief": "Sabrinetta in white tower window, distant fiery dragon in woods, children already safely indoors; Tiresome's absurd hippos at a distance."
+          },
+          {
+            "id": "scene-07-02",
+            "title": "A pig keeper's clever idea",
+            "block": "scene-07-02",
+            "classicAnchors": [
+              "classic-07-b030",
+              "classic-07-b075"
+            ],
+            "artBrief": "Elfin at forest tree with friendly black pigs, tiny glowing dragon seen at distance in hollow, silver flask held by prince, no practical fire detail."
+          },
+          {
+            "id": "scene-07-03",
+            "title": "The heart of gold",
+            "block": "scene-07-03",
+            "classicAnchors": [
+              "classic-07-b076",
+              "classic-07-b116"
+            ],
+            "artBrief": "Adult Sabrinetta and Elfin on coastal cliff at a safe distance from distant steaming sea; his hands concealed under cloak; no injury detail."
+          },
+          {
+            "id": "scene-07-04",
+            "title": "A cure made of love",
+            "block": "scene-07-04",
+            "classicAnchors": [
+              "classic-07-b117",
+              "classic-07-b136"
+            ],
+            "artBrief": "Adult wedding celebration, Sabrinetta and Elfin smiling with healed hands, peaceful black pigs and the nurse, distant calm sea."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "VIII. Kind Little Edmund, or The Caves and the Cockatrice",
+        "file": "modern/08.md",
+        "pages": [
+          {
+            "id": "scene-08-01",
+            "title": "The boy who asked why",
+            "block": "scene-08-01",
+            "classicAnchors": [
+              "classic-08-b001",
+              "classic-08-b037"
+            ],
+            "artBrief": "Edmund in green coat, curious cockatrice beside magical golden fire pool, cavern wide shot, no realistic fire activity."
+          },
+          {
+            "id": "scene-08-02",
+            "title": "The town disappears",
+            "block": "scene-08-02",
+            "classicAnchors": [
+              "classic-08-b038",
+              "classic-08-b058"
+            ],
+            "artBrief": "Edmund looking from distant hillside at vast yellow dragon silhouetted over empty plain, town absent with no suffering depicted."
+          },
+          {
+            "id": "scene-08-03",
+            "title": "Seventeen little shoes",
+            "block": "scene-08-03",
+            "classicAnchors": [
+              "classic-08-b059",
+              "classic-08-b086"
+            ],
+            "artBrief": "Many-legged yellow baby dragon wearing tiny shoes, Edmund waiting outside nursery door and kind cockatrice nearby, comical."
+          },
+          {
+            "id": "scene-08-04",
+            "title": "A new home for everyone",
+            "block": "scene-08-04",
+            "classicAnchors": [
+              "classic-08-b087",
+              "classic-08-b109"
+            ],
+            "artBrief": "New hillside town safe and intact, Edmund hugging Granny, golden mother and baby dragon silhouettes settling in fantasy cavern beyond."
+          }
+        ]
+      }
+    ],
+    "retelling": "Original child-friendly adaptation of every complete story, all eight true headings retained, four independent scenes each."
+  },
+  "art": {
+    "originalPlanned": 32,
+    "originalGenerated": 0,
+    "historicQualified": [
+      {
+        "id": "gs01",
+        "anchor": "dedication"
+      },
+      {
+        "id": "gs07",
+        "anchor": "classic-02-b081"
+      },
+      {
+        "id": "gs09",
+        "anchor": "classic-03-b018"
+      },
+      {
+        "id": "gs14",
+        "anchor": "classic-05-b001"
+      },
+      {
+        "id": "gs18",
+        "anchor": "classic-06-b056"
+      }
+    ],
+    "historicHeld": [
+      "gs02",
+      "gs03",
+      "gs04",
+      "gs05",
+      "gs06",
+      "gs08",
+      "gs10",
+      "gs11",
+      "gs12",
+      "gs13",
+      "gs15",
+      "gs16",
+      "gs17",
+      "gs19",
+      "gs20",
+      "gs21",
+      "gs22",
+      "gs23",
+      "gs24",
+      "gs25"
+    ],
+    "historicMaterialized": 0,
+    "cover": "Reuse one approved Modern scene, likely winged horse and magical book or dragon from story 1. Final continuity review pending."
+  },
+  "qualification": "Not runtime manifest; no catalogue or deployment changes. Physical Harper TOC verified, exact original prose impression collation remains outstanding. Current qualified digital witness honestly labelled Dover/PG."
+}

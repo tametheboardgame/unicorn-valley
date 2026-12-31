@@ -1,0 +1,805 @@
+{
+  "title": "The Book of Dragons",
+  "author": "E. Nesbit (Edith Nesbit Bland, 1858–1924)",
+  "programmeDate": 1900,
+  "selectedDigitalText": "Project Gutenberg #23661 HTML, Dover Publications Mineola NY reprint, precise reprint year unstated in title page. Text authored in early 1900 collection; do not advertise as exact original Harper facsimile.",
+  "textSource": "https://www.gutenberg.org/files/23661/23661-h/23661-h.htm",
+  "textBytes": 285833,
+  "textSha256": "1b6652a9e88b5c717d21ab2a502445de449bbbf1374ce7f1297776c1d7565917",
+  "plainTextComparisonSource": "https://www.gutenberg.org/cache/epub/23661/pg23661.txt",
+  "plainTextBytes": 252484,
+  "plainTextSha256": "2e226ad5e0bd962cca683cc8b53d39059d4f776ee490803e4abd21719ea53316",
+  "sourceFormatComparison": [
+    {
+      "n": 1,
+      "txt": 4828,
+      "html": 4815,
+      "match": 4815,
+      "differences": [
+        [
+          "delete",
+          [
+            "illustration",
+            "the",
+            "manticora",
+            "took",
+            "refuge",
+            "in",
+            "the",
+            "general",
+            "post",
+            "office",
+            "see",
+            "page"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "n": 2,
+      "txt": 5637,
+      "html": 5637,
+      "match": 5637,
+      "differences": []
+    },
+    {
+      "n": 3,
+      "txt": 4954,
+      "html": 4954,
+      "match": 4954,
+      "differences": []
+    },
+    {
+      "n": 4,
+      "txt": 6254,
+      "html": 6252,
+      "match": 6250,
+      "differences": [
+        [
+          "replace",
+          [
+            "fire",
+            "arms"
+          ],
+          [
+            "firearms"
+          ]
+        ],
+        [
+          "replace",
+          [
+            "fire",
+            "work"
+          ],
+          [
+            "firework"
+          ]
+        ]
+      ]
+    },
+    {
+      "n": 5,
+      "txt": 5470,
+      "html": 5470,
+      "match": 5470,
+      "differences": []
+    },
+    {
+      "n": 6,
+      "txt": 5351,
+      "html": 5351,
+      "match": 5351,
+      "differences": []
+    },
+    {
+      "n": 7,
+      "txt": 5241,
+      "html": 5231,
+      "match": 5231,
+      "differences": [
+        [
+          "delete",
+          [
+            "or",
+            "the",
+            "heart",
+            "of",
+            "stone",
+            "and",
+            "the",
+            "heart",
+            "of",
+            "gold"
+          ],
+          []
+        ]
+      ]
+    },
+    {
+      "n": 8,
+      "txt": 4976,
+      "html": 4976,
+      "match": 4976,
+      "differences": []
+    }
+  ],
+  "comparisonNotes": "Same transcription, not independent physical collation. No material loss detected: I unremoved wrapped illustration caption, IV two compound-word differences, VII multiline subtitle leftover in plaintext comparison. Exact story heading preserved in HTML and physical TOC; 8/8 complete. No inference of a line-for-line first edition transcription. Source punctuation repairs are inherited from PG; modern title typography, introduction, license and page artifacts excluded. Original dedication and four-line arithmetic note preserved.",
+  "physicalCorroboration": {
+    "publisher": "Harper & Brothers, London and New York",
+    "edition": "1901 physical copy per auction record; source title imprint/blue cloth and original contents photograph viewed",
+    "listing": "https://antiquarianauctions.com/lots/the-book-of-dragons",
+    "comparativePhotos": [
+      {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126151.jpg",
+        "sha256": "9b2d107f11d857251f89efe57adb4c29ca54281c44643fb8cbdc7b698761620e",
+        "bytes": 170831,
+        "size": [
+          653,
+          850
+        ]
+      },
+      {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126172.jpg",
+        "sha256": "deb2a4701e1657470e13de0096339df4bb5dfa743d8526fec81a456674459f8a",
+        "bytes": 57231,
+        "size": [
+          346,
+          850
+        ]
+      },
+      {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126183.jpg",
+        "sha256": "973039c81d023ca97ec8c7d0f546bf6e7278f56c5f245fadc1da83889cc3a292",
+        "bytes": 134549,
+        "size": [
+          850,
+          634
+        ]
+      },
+      {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126204.jpg",
+        "sha256": "4c21156e1e25bc39fbbe3870660cc42772be12a74bc8a183642e167903bbeb27",
+        "bytes": 113238,
+        "size": [
+          850,
+          850
+        ]
+      },
+      {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126225.jpg",
+        "sha256": "571c32bfd11518b29a6b1396c8db9af015127b5d0525d707be3f6a8787a33d88",
+        "bytes": 98168,
+        "size": [
+          681,
+          850
+        ]
+      },
+      {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126246.jpg",
+        "sha256": "d0b10a17af3b2bcc3e1d59d28ea7690cf3221bc9cd2ee09426d3ba53ff62f4a5",
+        "bytes": 82041,
+        "size": [
+          685,
+          850
+        ]
+      },
+      {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126267.jpg",
+        "sha256": "b55a7d647b5ceafac78d92422f29d90d8aa73ae5464fa73ced9bfb58d8fdc650",
+        "bytes": 113603,
+        "size": [
+          689,
+          850
+        ]
+      },
+      {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126288.jpg",
+        "sha256": "339809cf1981314a4acea7cedc9e9e7b3e4e71daf5ed63402f2487c4b2655491",
+        "bytes": 180058,
+        "size": [
+          850,
+          850
+        ]
+      }
+    ],
+    "receiptNote": "Public product photos examined to corroborate physical edition and original plates only. Do not reproduce modern photos; eligible art source uses separately fetched PG small raster files.",
+    "contents": [
+      {
+        "sourceHeading": "I. The Book of Beasts",
+        "harperPage": 3,
+        "pgDoverPage": 1
+      },
+      {
+        "sourceHeading": "II. Uncle James, or The Purple Stranger",
+        "harperPage": 37,
+        "pgDoverPage": 19
+      },
+      {
+        "sourceHeading": "III. The Deliverers of Their Country",
+        "harperPage": 75,
+        "pgDoverPage": 39
+      },
+      {
+        "sourceHeading": "IV. The Ice Dragon, or Do as You Are Told",
+        "harperPage": 109,
+        "pgDoverPage": 57
+      },
+      {
+        "sourceHeading": "V. The Island of the Nine Whirlpools",
+        "harperPage": 151,
+        "pgDoverPage": 79
+      },
+      {
+        "sourceHeading": "VI. The Dragon Tamers",
+        "harperPage": 187,
+        "pgDoverPage": 99
+      },
+      {
+        "sourceHeading": "VII. The Fiery Dragon, or The Heart of Stone and the Heart of Gold",
+        "harperPage": 223,
+        "pgDoverPage": 119
+      },
+      {
+        "sourceHeading": "VIII. Kind Little Edmund, or The Caves and the Cockatrice",
+        "harperPage": 259,
+        "pgDoverPage": 139
+      }
+    ],
+    "contemporaryBibliography": "R. E. D. Sketchley, English Book-Illustration of To-day (1902), page 168, bibliography of H. R. Millar: Harper 1900, 15 full-page illustrations, Fell decorations. https://www.gutenberg.org/files/38164/38164-h/38164-h.htm",
+    "otherEditionEvidence": "https://pbagalleries.com/lot-details/index/catalog/669/lot/221802/The-Book-of-Dragons",
+    "wikisourceContents": "https://en.wikisource.org/wiki/The_Book_of_Dragons",
+    "wikisourceNotes": "Contents independently lists all eight, cites 1901 and points to PG for omitted illustrations; attempted chapter source returned 403, not relied upon or retried. No full original physical scan collated."
+  },
+  "copyright": {
+    "text": "US/UK public domain original Nesbit text, collection documented 1900/1901, author died 1924. No modern introduction, adaptation or editorial apparatus imported.",
+    "art": "Known historical illustrators Millar died 1942 and Fell died 1951; early illustration reproductions fall into public domain US and UK (UK terms ended 2012 and 2021 respectively). Only five verified original designs from actual early physical evidence are qualified. Remaining candidates held even though credited collection creators are PD.",
+    "millarAuthority": "https://emuseum.delart.org/people/1347/harold-robert-millar",
+    "fellAuthority": "https://www.royalacademy.org.uk/art-artists/name/herbert-granville-fell"
+  },
+  "historicalArt": [
+    {
+      "id": "gs01",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs01.jpg",
+      "bytes": 36389,
+      "sha256": "4766073d12e15510f7f03d089b11dffb0cd82bedd9e5d36d64d880b46f5aa78f",
+      "dimensions": [
+        268,
+        400
+      ],
+      "sourceCaption": "THE BOOK OF DRAGONS",
+      "sourcePlacement": "frontispiece before title page",
+      "anchor": "dedication",
+      "creator": "H. Granville Fell (1872–1951)",
+      "status": "eligible-classic-only",
+      "alt": "Decorative frontispiece with the book title framed by an ornate dragon.",
+      "visualReview": "Same left-hand pictorial title composition, including surrounding dragon and intertwined border, as 1901 physical photograph; PG monochrome versus original colour. No modern design imported.",
+      "physicalComparison": {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126183.jpg",
+        "sha256": "973039c81d023ca97ec8c7d0f546bf6e7278f56c5f245fadc1da83889cc3a292",
+        "bytes": 134549,
+        "size": [
+          850,
+          634
+        ],
+        "source": "Antiquarian Auctions physical-copy photo; comparison only, not reproduced or used as art binary"
+      }
+    },
+    {
+      "id": "gs02",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs02.jpg",
+      "bytes": 28669,
+      "sha256": "a38bbb22d4a102d7d4f4bb1a02ff1892a59d5749738e902e279ec3ff232980f9",
+      "dimensions": [
+        249,
+        400
+      ],
+      "sourceCaption": "THE BOOK OF BEASTS",
+      "sourcePlacement": "before first story",
+      "chapter": 1,
+      "anchor": "classic-01-b001",
+      "creator": "H. Granville Fell (title-decoration attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs03",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs03.jpg",
+      "bytes": 21815,
+      "sha256": "16489a6331d62d506f00fee2c1db07bb4378f7c86dfd76e7ef8719d78c217432",
+      "dimensions": [
+        284,
+        400
+      ],
+      "sourceCaption": "\"The dragon flew away across the garden.\" See page 8.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 1,
+      "pgHtmlAfterStoryBlock": 57,
+      "anchor": "classic-01-b057",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs04",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs04.jpg",
+      "bytes": 32540,
+      "sha256": "1bedf1915bb8888554043f0186be2e91ffde75958a373cabcaf8528272d088d1",
+      "dimensions": [
+        270,
+        400
+      ],
+      "sourceCaption": "\"The Manticora took refuge in the General Post Office.\" See page 13.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 1,
+      "pgHtmlAfterStoryBlock": 82,
+      "anchor": "classic-01-b082",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs05",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs05.jpg",
+      "bytes": 35518,
+      "sha256": "bfd9f7b9d47405055008b07c1c4410897054ff300e2b10fa132242b08b1bf1b8",
+      "dimensions": [
+        242,
+        400
+      ],
+      "sourceCaption": "UNCLE JAMES OR THE PURPLE STRANGER",
+      "sourcePlacement": "prior to next true story heading",
+      "chapter": 2,
+      "pgHtmlAfterStoryBlock": 110,
+      "anchor": "classic-02-b001",
+      "creator": "H. Granville Fell (title-decoration attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs06",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs06.jpg",
+      "bytes": 23784,
+      "sha256": "d1e07ffd8a317a781098ff5c534d91bd000a6de99cfc72e33bafd2e8d5596ce9",
+      "dimensions": [
+        300,
+        341
+      ],
+      "sourceCaption": "\"By-and-by he began to wander.\" See page 29.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 2,
+      "pgHtmlAfterStoryBlock": 48,
+      "anchor": "classic-02-b048",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs07",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs07.jpg",
+      "bytes": 16233,
+      "sha256": "518a49fa72c3ee5ba9ed1ff9bf1bce9a84a21226f2318a3a0f06fe09dc53b2ba",
+      "dimensions": [
+        223,
+        350
+      ],
+      "sourceCaption": "\"The dragon ran after her.\" See page 34.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 2,
+      "pgHtmlAfterStoryBlock": 84,
+      "anchor": "classic-02-b081",
+      "creator": "H. R. Millar (1869–1942)",
+      "status": "eligible-classic-only",
+      "alt": "Princess Mary Ann runs as the purple stranger chases her, in the woodland.",
+      "visualReview": "Identical original line-art pose and trailing tail, original caption visible; child in fairy-tale pursuit without depicted injury.",
+      "physicalComparison": {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126246.jpg",
+        "sha256": "d0b10a17af3b2bcc3e1d59d28ea7690cf3221bc9cd2ee09426d3ba53ff62f4a5",
+        "bytes": 82041,
+        "size": [
+          685,
+          850
+        ],
+        "source": "Antiquarian Auctions physical-copy photo; comparison only, not reproduced or used as art binary"
+      }
+    },
+    {
+      "id": "gs08",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs08.jpg",
+      "bytes": 26954,
+      "sha256": "3fd1b77537028a5894db8757430a5b674e07bbe27b26eb9031e63c52c1c71eff",
+      "dimensions": [
+        267,
+        400
+      ],
+      "sourceCaption": "THE DELIVERERS OF THEIR COUNTRY",
+      "sourcePlacement": "prior to next true story heading",
+      "chapter": 3,
+      "pgHtmlAfterStoryBlock": 89,
+      "anchor": "classic-03-b001",
+      "creator": "H. Granville Fell (title-decoration attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs09",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs09.jpg",
+      "bytes": 26290,
+      "sha256": "47c764151198d8c18c2f670f44d7d48715bcdefb2ac6568883f225cc1f2f8932",
+      "dimensions": [
+        268,
+        400
+      ],
+      "sourceCaption": "\"The largest elephant in the zoo was carried off.\" See page 43.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 3,
+      "pgHtmlAfterStoryBlock": 18,
+      "anchor": "classic-03-b018",
+      "creator": "H. R. Millar (1869–1942)",
+      "status": "eligible-classic-only",
+      "alt": "A large dragon flies above the country carrying an elephant.",
+      "visualReview": "Identical original plate composition and caption. Mild fantasy animal peril without injury; Classic only.",
+      "physicalComparison": {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126225.jpg",
+        "sha256": "571c32bfd11518b29a6b1396c8db9af015127b5d0525d707be3f6a8787a33d88",
+        "bytes": 98168,
+        "size": [
+          681,
+          850
+        ],
+        "source": "Antiquarian Auctions physical-copy photo; comparison only, not reproduced or used as art binary"
+      }
+    },
+    {
+      "id": "gs10",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs10.jpg",
+      "bytes": 22026,
+      "sha256": "6c068ed9a613a3a706e4e37135ec7f08d70c3ec9eaba21c0bcd52fe69dce7b23",
+      "dimensions": [
+        284,
+        400
+      ],
+      "sourceCaption": "\"He rose into the air, rattling like a third-class carriage.\" See page 50.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 3,
+      "pgHtmlAfterStoryBlock": 68,
+      "anchor": "classic-03-b068",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs11",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs11.jpg",
+      "bytes": 30869,
+      "sha256": "389cc49c148479fa25bca8f26f016d1ee94093b847df2531bd21274107a70daf",
+      "dimensions": [
+        239,
+        400
+      ],
+      "sourceCaption": "THE ICE DRAGON",
+      "sourcePlacement": "prior to next true story heading",
+      "chapter": 4,
+      "pgHtmlAfterStoryBlock": 100,
+      "anchor": "classic-04-b001",
+      "creator": "H. Granville Fell (title-decoration attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs12",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs12.jpg",
+      "bytes": 27272,
+      "sha256": "6127a08698c5c8b7cb139d855fd9dade4d33cf546394652c72324315da458535",
+      "dimensions": [
+        320,
+        339
+      ],
+      "sourceCaption": "\"Sure enough, it was a dragon.\" See page 68.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 4,
+      "pgHtmlAfterStoryBlock": 82,
+      "anchor": "classic-04-b082",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs13",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs13.jpg",
+      "bytes": 32416,
+      "sha256": "e6382f684a01780fb2ac93d6438e5bc70004f21c6452cff6675c147419b95709",
+      "dimensions": [
+        287,
+        400
+      ],
+      "sourceCaption": "\"The dwarfs seized the children.\" See page 72.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 4,
+      "pgHtmlAfterStoryBlock": 111,
+      "anchor": "classic-04-b111",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs14",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs14.jpg",
+      "bytes": 26645,
+      "sha256": "97ba90c5aa7628e8eef44617a0ad2bd47f40dc61a4ad7697c61911f64cf0f61d",
+      "dimensions": [
+        228,
+        400
+      ],
+      "sourceCaption": "THE ISLAND OF THE NINE WHIRLPOOLS",
+      "sourcePlacement": "prior to next true story heading",
+      "chapter": 5,
+      "pgHtmlAfterStoryBlock": 150,
+      "anchor": "classic-05-b001",
+      "creator": "H. Granville Fell (1872–1951)",
+      "status": "eligible-classic-only",
+      "alt": "Decorative chapter title shaped like a shield above a dragon among curling sea whirlpools.",
+      "visualReview": "Identical original coloured title decoration's shape and design, source PG monochrome. No modern typography.",
+      "physicalComparison": {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126267.jpg",
+        "sha256": "b55a7d647b5ceafac78d92422f29d90d8aa73ae5464fa73ced9bfb58d8fdc650",
+        "bytes": 113603,
+        "size": [
+          689,
+          850
+        ],
+        "source": "Antiquarian Auctions physical-copy photo; comparison only, not reproduced or used as art binary"
+      }
+    },
+    {
+      "id": "gs15",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs15.jpg",
+      "bytes": 35820,
+      "sha256": "1c433cc6fd7bf8dfb9b56bc241940590dddee0ea07c009233c3ec96d915a1a53",
+      "dimensions": [
+        278,
+        400
+      ],
+      "sourceCaption": "\"The Lone Tower on the Island of the Nine Whirlpools.\" See page 88.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 5,
+      "pgHtmlAfterStoryBlock": 72,
+      "anchor": "classic-05-b072",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs16",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs16.jpg",
+      "bytes": 30902,
+      "sha256": "ce32bcdb26d6f6461f19336af80079f9f0f9cc40c3d71792f6f0435aaf2b7cbc",
+      "dimensions": [
+        332,
+        400
+      ],
+      "sourceCaption": "\"Little children play around him and over him.\" See page 96.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 5,
+      "pgHtmlAfterStoryBlock": 126,
+      "anchor": "classic-05-b126",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs17",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs17.jpg",
+      "bytes": 29641,
+      "sha256": "7c5fd91c0edac8e4688088ab78c1eb69394f0e0b38ea8afce0cc9d80ba82680d",
+      "dimensions": [
+        253,
+        400
+      ],
+      "sourceCaption": "VI THE DRAGON TAMERS",
+      "sourcePlacement": "prior to next true story heading",
+      "chapter": 6,
+      "pgHtmlAfterStoryBlock": 126,
+      "anchor": "classic-06-b001",
+      "creator": "H. Granville Fell (title-decoration attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs18",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs18.jpg",
+      "bytes": 36273,
+      "sha256": "86867d6a9a6e716dbd6e38ab1585b485f45906055f2b4c8a296f661bfc01835e",
+      "dimensions": [
+        325,
+        357
+      ],
+      "sourceCaption": "\"The dragon's purring pleased the baby.\" See page 106.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 6,
+      "pgHtmlAfterStoryBlock": 59,
+      "anchor": "classic-06-b056",
+      "creator": "H. R. Millar (1869–1942)",
+      "status": "eligible-classic-only",
+      "alt": "A dragon lies beside a small baby, purring in the castle dungeon.",
+      "visualReview": "Identical original line-art composition and caption; baby is depicted unharmed. Mild fantasy tension, Classic only.",
+      "physicalComparison": {
+        "url": "https://s3-eu-west-1.amazonaws.com/antiquarianauctions/main/17619126288.jpg",
+        "sha256": "339809cf1981314a4acea7cedc9e9e7b3e4e71daf5ed63402f2487c4b2655491",
+        "bytes": 180058,
+        "size": [
+          850,
+          850
+        ],
+        "source": "Antiquarian Auctions physical-copy photo; comparison only, not reproduced or used as art binary"
+      }
+    },
+    {
+      "id": "gs19",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs19.jpg",
+      "bytes": 31455,
+      "sha256": "0a378f66ed6a31ad18ca0673982793570a95a9b2c932d04b845aad29c4826a72",
+      "dimensions": [
+        334,
+        400
+      ],
+      "sourceCaption": "\"He brought something in his mouth—it was a bag of gold.\" See page 116.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 6,
+      "pgHtmlAfterStoryBlock": 150,
+      "anchor": "classic-06-b150",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs20",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs20.jpg",
+      "bytes": 27212,
+      "sha256": "65b0dd9922241b9d472e8f2785c691a4e324c509e07917ba337262aae704bb4c",
+      "dimensions": [
+        268,
+        400
+      ],
+      "sourceCaption": "VII THE FIERY DRAGON",
+      "sourcePlacement": "prior to next true story heading",
+      "chapter": 7,
+      "pgHtmlAfterStoryBlock": 150,
+      "anchor": "classic-07-b001",
+      "creator": "H. Granville Fell (title-decoration attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs21",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs21.jpg",
+      "bytes": 24423,
+      "sha256": "8c4502ea2e9d7e048f331fcdd4219033d838ccf25880bf7761c9915d399f94df",
+      "dimensions": [
+        330,
+        395
+      ],
+      "sourceCaption": "\"The junior secretary cried out, 'Look at the bottle!'\" See page 129.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 7,
+      "pgHtmlAfterStoryBlock": 72,
+      "anchor": "classic-07-b072",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs22",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs22.jpg",
+      "bytes": 27051,
+      "sha256": "91792a4edd387f204eae7decde538f0e541196dfd9f2dad6f3d83d8a14790da7",
+      "dimensions": [
+        335,
+        335
+      ],
+      "sourceCaption": "\"They saw a cloud of steam.\" See page 135.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 7,
+      "pgHtmlAfterStoryBlock": 134,
+      "anchor": "classic-07-b134",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs23",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs23.jpg",
+      "bytes": 25566,
+      "sha256": "bb94702194ab5381892d7ca3ca3812254a284efe1230c84e3b2ef40e5594dfa5",
+      "dimensions": [
+        265,
+        400
+      ],
+      "sourceCaption": "VIII KIND LITLE EDMUND",
+      "sourcePlacement": "prior to next true story heading",
+      "chapter": 8,
+      "pgHtmlAfterStoryBlock": 136,
+      "anchor": "classic-08-b001",
+      "creator": "H. Granville Fell (title-decoration attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs24",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs24.jpg",
+      "bytes": 25163,
+      "sha256": "23be1b6e7e9514aac94e246b3d41262cbb3c0133daea9d15ae74efabbdc393d9",
+      "dimensions": [
+        313,
+        375
+      ],
+      "sourceCaption": "\"Creeping across the plain.\" See page 147.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 8,
+      "pgHtmlAfterStoryBlock": 51,
+      "anchor": "classic-08-b051",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    },
+    {
+      "id": "gs25",
+      "publicSource": "https://www.gutenberg.org/files/23661/23661-h/images/gs25.jpg",
+      "bytes": 20903,
+      "sha256": "9c21a24e9f9b360af2e7537671e491cdebf73d5a24796b0766df10b8e2a5d056",
+      "dimensions": [
+        235,
+        325
+      ],
+      "sourceCaption": "\"That smells good, eh?\" See page 152.",
+      "sourcePlacement": "following running prose in PG HTML",
+      "chapter": 8,
+      "pgHtmlAfterStoryBlock": 90,
+      "anchor": "classic-08-b090",
+      "creator": "H. R. Millar (narrative-plate attribution candidate)",
+      "status": "hold-asset-level-physical-match",
+      "alt": null,
+      "visualReview": "Actual PG raster preview visually viewed; exact historical original physical composition not corroborated; do not reproduce at this stage.",
+      "physicalComparison": null
+    }
+  ],
+  "publicationEnabled": false
+}

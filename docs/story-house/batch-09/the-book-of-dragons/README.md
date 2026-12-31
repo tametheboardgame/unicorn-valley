@@ -1,0 +1,5 @@
+# The Book of Dragons · SH2-B09 hidden preflight
+
+E. Nesbit, original 1900 collection (Harper edition 1901 physical copy cross-checked by public photographs). Complete selected digital reader witness: Dover Publications, Mineola reprint as transcribed in Project Gutenberg #23661; not a first-edition facsimile. All 8 true headings, original Rosamund dedication, arithmetic clue retained. 970 story blocks, 41528 whitespace-delimited story words, 98 logical Classic reader pages plus dedication, 32 Modern original scenes and 32 art plans. Source HTML/PG plain-text comparison performed, no material story discrepancy; exact first-edition collation outstanding. 25 historical files fetched and visually reviewed, 5 early physical designs corroborated and eligible Classic-only, 20 held; no image binary committed or generated.
+
+Source receipts: SOURCE-PROVENANCE.json. Actual manuscript and Modern original text live under reader-draft/classic and reader-draft/modern as chapter files with stable block IDs; READER-TEXT-DRAFT.json maps these to draft reader pages. Art brief and editorial safeguards separate. No activation, catalogue, PR, publication.
