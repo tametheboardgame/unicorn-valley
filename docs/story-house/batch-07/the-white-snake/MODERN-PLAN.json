@@ -1,0 +1,245 @@
+{
+  "title": "The White Snake",
+  "bible": "Original gentle hand-painted watercolour with warm gold light, clear shapes, jewel colours, soft textures, classic storybook fairy tale. Robin: young adult male attendant, warm brown skin, dark wavy short hair, blue coat with cream collar and brown belt/trousers, brown boots, kind face; on journey keeps blue coat, satchel and chestnut mare Bramble with cream blaze, brown tack, no injuries. Princess Elin: young adult, dark copper braid, rich teal dress with gold trim and crescent-shaped small gold hair ornament, friendly expression. Silver-bearded king in burgundy robe, dignified queen in azure gown and sapphire ring. White snake is living, tiny and ivory, resting on blue velvet by a silver bell. Three distinct silver fish, white duck safe with animal keeper, small ants, exactly three ravens (young fledglings then grown with glossy black feathers); single golden apple. Medieval European-inspired castle architecture, natural animal anatomy, saturated soft daylight, no lettered captions, graphic violence or dangerous sea entry. Keep images consistent and modern safe changes separate from original Classic material.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-a-secret-supper",
+      "filename": "the-white-snake-01-a-secret-supper.webp",
+      "modernAnchor": {
+        "chapterId": "a-secret-supper",
+        "blockId": "a-secret-supper"
+      },
+      "classicAnchor": null,
+      "prompt": "King with silver beard and young attendant Robin in a warm castle supper room, silver dish containing living tiny ivory snake on blue velvet touching little silver bell; sparrows just beyond the window, golden candlelight, no food or eating.",
+      "alt": "Robin discovers the little white snake on a silver dish as two sparrows perch outside the castle window.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    },
+    {
+      "id": "generated-02-the-missing-ring",
+      "filename": "the-white-snake-02-the-missing-ring.webp",
+      "modernAnchor": {
+        "chapterId": "the-missing-ring",
+        "blockId": "the-missing-ring"
+      },
+      "classicAnchor": null,
+      "prompt": "Fountain courtyard, Robin kneeling at safe distance from healthy white duck beside kind animal keeper, queen seeing recovered sapphire ring held by keeper; no injury or action resembling choking, lush castle garden.",
+      "alt": "Robin and the animal keeper return the queen’s lost ring while the white duck swims happily.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    },
+    {
+      "id": "generated-03-three-fish",
+      "filename": "the-white-snake-03-three-fish.webp",
+      "modernAnchor": {
+        "chapterId": "three-fish",
+        "blockId": "three-fish"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p008"
+      },
+      "prompt": "Robin kneels on solid safe bank, gently parting reeds with fallen twig, three silver fish swim forward towards deeper clear water, chestnut Bramble stands behind, sunny meadow, no underwater child.",
+      "alt": "Three silver fish swim free of the reeds as Robin watches from the dry bank.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "candidate scene-compatible; verify exact rendered image and anchor before activation"
+    },
+    {
+      "id": "generated-04-a-tiny-town",
+      "filename": "the-white-snake-04-a-tiny-town.webp",
+      "modernAnchor": {
+        "chapterId": "a-tiny-town",
+        "blockId": "a-tiny-town"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p009"
+      },
+      "prompt": "Close view of tiny friendly ants carrying seeds and an ant king beside safe road; Robin gently leads chestnut horse onto wide grassy side path, horse hooves clearly distant, warm picture-book scale.",
+      "alt": "Robin leads Bramble away from the busy little ant town.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "candidate scene-compatible; verify exact rendered image and anchor before activation"
+    },
+    {
+      "id": "generated-05-three-young-ravens",
+      "filename": "the-white-snake-05-three-young-ravens.webp",
+      "modernAnchor": {
+        "chapterId": "three-young-ravens",
+        "blockId": "three-young-ravens"
+      },
+      "classicAnchor": null,
+      "prompt": "Three small raven fledglings sheltered beside broad tree roots, Robin kneeling and sharing seeds on ground, Bramble calmly waits beside him, distant city towers, no bird or animal injury.",
+      "alt": "Robin shares food with three hungry young ravens beneath a woodland tree.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    },
+    {
+      "id": "generated-06-a-ring-from-the-sea",
+      "filename": "the-white-snake-06-a-ring-from-the-sea.webp",
+      "modernAnchor": {
+        "chapterId": "a-ring-from-the-sea",
+        "blockId": "a-ring-from-the-sea"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p020"
+      },
+      "prompt": "Robin on dry beach receives open mussel shell with small golden ring on wet sand, three recognisable silver fish in clear shallows, Princess Elin watching from safe path behind, coastal city in distance, no dangerous entry into sea.",
+      "alt": "The three fish bring Robin a shell containing the princess’s golden ring.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "candidate scene-compatible; verify exact rendered image and anchor before activation"
+    },
+    {
+      "id": "generated-07-ten-sacks-of-seed",
+      "filename": "the-white-snake-07-ten-sacks-of-seed.webp",
+      "modernAnchor": {
+        "chapterId": "ten-sacks-of-seed",
+        "blockId": "ten-sacks-of-seed"
+      },
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p024"
+      },
+      "prompt": "Garden dusk to golden dawn, exactly ten full burlap sacks in a row, trails of small ants carry tiny seeds, Robin sitting nearby smiling, Elin arriving, no extra sacks.",
+      "alt": "The ant king’s busy helpers gather the scattered millet seed into ten full sacks.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "candidate scene-compatible; verify exact rendered image and anchor before activation"
+    },
+    {
+      "id": "generated-08-the-apple-of-life",
+      "filename": "the-white-snake-08-the-apple-of-life.webp",
+      "modernAnchor": {
+        "chapterId": "the-apple-of-life",
+        "blockId": "the-apple-of-life"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p027"
+      },
+      "prompt": "Woodland clearing at sunset, Robin sitting with basket, three grown glossy black ravens descend, one carefully carries single golden apple, Bramble standing among trees, warm fairytale glow.",
+      "alt": "Three grown ravens return from the distant tree of life with a golden apple.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "candidate scene-compatible; verify exact rendered image and anchor before activation"
+    },
+    {
+      "id": "generated-09-a-kind-heart",
+      "filename": "the-white-snake-09-a-kind-heart.webp",
+      "modernAnchor": {
+        "chapterId": "a-kind-heart",
+        "blockId": "a-kind-heart"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p030"
+      },
+      "prompt": "Adult Robin and Princess Elin sharing two halves of one golden apple at an orchard table, chestnut Bramble grazing, three grown ravens in branches, sparrows, tiny white snake beside silver bell on safe low table, celebratory serene sunlight.",
+      "alt": "Robin and Elin share the golden apple in a sunny orchard where the animals are welcome.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "candidate scene-compatible; verify exact rendered image and anchor before activation"
+    }
+  ],
+  "historicAssets": [
+    {
+      "id": "crane-apple-of-life-plate",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-109.jpg",
+      "sourceJpegProof": {
+        "sha256": "c7f3650d49a9145730fb8c78454c97d7b43c8465160b29d814580acfb4f9f805",
+        "sizeBytes": 233277,
+        "dimensions": [
+          627,
+          1013
+        ]
+      },
+      "physicalLeafCandidate": 118,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "A young man and the king’s daughter stand together beneath the apple tree in Crane’s ornate full-page illustration.",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p030"
+      },
+      "modernAnchor": {
+        "chapterId": "a-kind-heart",
+        "blockId": "a-kind-heart"
+      },
+      "modernEligibleCandidate": true,
+      "classicCoverCandidate": false,
+      "review": "Original caption describes final shared apple. Late plot-specific placement rather than front spoiler; Classic only if modern compatibility is later withdrawn.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-white-snake-headpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-110.jpg",
+      "sourceJpegProof": {
+        "sha256": "81de259c0d9e00a614b452a1f7abe9f16d1205f43dd79fb70e6d7c547cd448d5",
+        "sizeBytes": 57600,
+        "dimensions": [
+          640,
+          222
+        ]
+      },
+      "physicalLeafCandidate": 119,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "A reclining traveller beneath a tree, with three fish on one side and three ravens on the other, in an ornate horizontal frame.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "modernEligibleCandidate": false,
+      "classicCoverCandidate": false,
+      "review": "Motifs include all animal helpers; Classic opening as in source, do not use Modern until visual continuity reviewed.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-ornamental-a",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-110a.jpg",
+      "sourceJpegProof": {
+        "sha256": "9d86f26dd3ffdc081616c2d9f09b4de6e82be2a2b7d19f5d8a832c5851b64bb6",
+        "sizeBytes": 6411,
+        "dimensions": [
+          118,
+          120
+        ]
+      },
+      "physicalLeafCandidate": 119,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "Decorated letter A surrounded by foliage and curling ornaments.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "modernEligibleCandidate": false,
+      "classicCoverCandidate": false,
+      "review": "Initial letter belongs to the exact Classic opening; no separate modern historical set claim yet.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-apple-tree-tailpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-114.jpg",
+      "sourceJpegProof": {
+        "sha256": "d8b950309feaaf8a830fb3fe5fd4148a641f6b0075ff9d0243cc31180d4b2c64",
+        "sizeBytes": 77935,
+        "dimensions": [
+          574,
+          480
+        ]
+      },
+      "physicalLeafCandidate": 123,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "Three ravens perch near a decorative fruiting apple tree whose roots curl around a round earth motif.",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p030"
+      },
+      "modernAnchor": {
+        "chapterId": "the-apple-of-life",
+        "blockId": "the-apple-of-life"
+      },
+      "modernEligibleCandidate": true,
+      "classicCoverCandidate": true,
+      "review": "Use original interior illustration as potential Classic cover. Modern compatible scene of ravens and apple, review crop and anchor independently.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    }
+  ]
+}

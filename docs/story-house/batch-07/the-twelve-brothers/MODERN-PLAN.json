@@ -1,0 +1,222 @@
+{
+  "title": "The Twelve Brothers",
+  "bible": "Original children’s fairy-tale watercolour with clear silhouettes, warm lanterns, mossy forest green, soft texture, no lettering. Aurelia: chestnut braid, pale teal gown with cream collar, distinctive small golden star-shaped birthmark centred on forehead; age ten in first search/reunion then clearly adult after seven-year promise. Benjamin: youngest of twelve, dark brown hair and faded blue scarf; grows from boy to young adult after ten years. Eleven other distinct male brothers, varied hair, skin tone and earthy clothing; exactly twelve siblings in all, no extra figures except named visitors. Queen mother warm auburn hair (older silver strands later), plum gown. Young king in forest green coat, kind expression, greyhound; king's mother dignified older woman, no racialised or physical moral coding. Moss-roof enchanted cottage, twelve white lilies; exactly twelve glossy black ravens; red flag on stone tower and white flag unused. Safe woodland shelter, writing note, gentle magical transformation; no coffins, actual execution, stake, fire imagery, children in danger, facial star duplicated or removed. Keep original story context separate from safer Modern changes.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-the-kings-unfair-rule",
+      "filename": "the-twelve-brothers-01-the-kings-unfair-rule.webp",
+      "modernAnchor": {
+        "chapterId": "the-kings-unfair-rule",
+        "blockId": "the-kings-unfair-rule"
+      },
+      "classicAnchor": null,
+      "prompt": "Queen with worried but gentle face tells youngest boy Benjamin in blue cloak by tall arched castle window, eleven older brothers seen gathering in safe garden, two folded white/red flags on bench, no coffins or violence.",
+      "alt": "The queen speaks with Benjamin beside the castle window about the two signal flags.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    },
+    {
+      "id": "generated-02-a-red-flag",
+      "filename": "the-twelve-brothers-02-a-red-flag.webp",
+      "modernAnchor": {
+        "chapterId": "a-red-flag",
+        "blockId": "a-red-flag"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p011"
+      },
+      "prompt": "Twelve boys together on safe grassy hill, Benjamin identifiable blue scarf points to distant red castle flag, warm cloaks and packs; forest cottage with moss roof just visible on trail, no threat gestures.",
+      "alt": "The brothers see a red flag flying on the distant castle tower.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "candidate scene-compatible; verify exact rendered image and anchor before activation"
+    },
+    {
+      "id": "generated-03-a-home-in-the-woods",
+      "filename": "the-twelve-brothers-03-a-home-in-the-woods.webp",
+      "modernAnchor": {
+        "chapterId": "a-home-in-the-woods",
+        "blockId": "a-home-in-the-woods"
+      },
+      "classicAnchor": null,
+      "prompt": "Warm moss-roof forest cottage, twelve now older brothers cooperate harvesting vegetables and setting 12-place table visible through shutters, exactly twelve white lilies grouped in small garden, Benjamin blue scarf consistent.",
+      "alt": "The brothers make the little forest cottage into a warm and welcoming home.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    },
+    {
+      "id": "generated-04-twelve-little-shirts",
+      "filename": "the-twelve-brothers-04-twelve-little-shirts.webp",
+      "modernAnchor": {
+        "chapterId": "twelve-little-shirts",
+        "blockId": "twelve-little-shirts"
+      },
+      "classicAnchor": null,
+      "prompt": " ten-year-old Aurelia, chestnut braid, pale teal gown, small golden star birthmark centred forehead, warm queen beside cedar cupboard displaying twelve neatly folded small shirts in basket, castle daylight.",
+      "alt": "Aurelia discovers the twelve shirts and listens as her mother tells the story of her brothers.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    },
+    {
+      "id": "generated-05-benjamin-at-the-door",
+      "filename": "the-twelve-brothers-05-benjamin-at-the-door.webp",
+      "modernAnchor": {
+        "chapterId": "benjamin-at-the-door",
+        "blockId": "benjamin-at-the-door"
+      },
+      "classicAnchor": null,
+      "prompt": "Cottage doorway in evening, young adult Benjamin in blue scarf holds one familiar shirt, ten-year-old Aurelia with star and teal dress embraces him gently, basket remaining shirts by door, warm lamplight.",
+      "alt": "Benjamin recognises the shirts Aurelia has brought and realises that she is his sister.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    },
+    {
+      "id": "generated-06-a-family-together",
+      "filename": "the-twelve-brothers-06-a-family-together.webp",
+      "modernAnchor": {
+        "chapterId": "a-family-together",
+        "blockId": "a-family-together"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p038"
+      },
+      "prompt": "Warm cottage dining room, exactly twelve adult brothers in earthy muted clothes and young Aurelia teal, golden star, central Benjamin blue scarf introduces her at long wooden table, happy reunion, fruit and bread, no crowd outside.",
+      "alt": "The twelve brothers welcome their sister into the cottage and share a joyful meal.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "candidate scene-compatible; verify exact rendered image and anchor before activation"
+    },
+    {
+      "id": "generated-07-the-twelve-lilies",
+      "filename": "the-twelve-brothers-07-the-twelve-lilies.webp",
+      "modernAnchor": {
+        "chapterId": "the-twelve-lilies",
+        "blockId": "the-twelve-lilies"
+      },
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p040"
+      },
+      "prompt": "Whimsical woodland with exactly twelve glossy black ravens rising in gentle mist from disappearing moss-roof cottage; Aurelia stands safely holding a bouquet of twelve white lilies; silver-haired wise woman appears beside her, enchanting no distress or violent transformation.",
+      "alt": "Twelve ravens rise from the enchanted cottage as Aurelia holds the white lilies.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "candidate scene-compatible; verify exact rendered image and anchor before activation"
+    },
+    {
+      "id": "generated-08-seven-years-of-patience",
+      "filename": "the-twelve-brothers-08-seven-years-of-patience.webp",
+      "modernAnchor": {
+        "chapterId": "seven-years-of-patience",
+        "blockId": "seven-years-of-patience"
+      },
+      "classicAnchor": null,
+      "prompt": "Adult Aurelia with same chestnut braid, star and teal dress, hands written note to young kind king near well-built shelter by tree, friendly greyhound, woodland spring, weaving basket, respectful distance.",
+      "alt": "Aurelia explains her vow in a note as the young king and his greyhound visit her woodland home.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    },
+    {
+      "id": "generated-09-the-last-bell",
+      "filename": "the-twelve-brothers-09-the-last-bell.webp",
+      "modernAnchor": {
+        "chapterId": "the-last-bell",
+        "blockId": "the-last-bell"
+      },
+      "classicAnchor": null,
+      "prompt": "Castle courtyard gate at sunset, adult Aurelia teal with golden star standing safely holding basket, exactly twelve glossy black ravens sweeping over tower; soft gold magic on grass shows beginning restoration, no fire, stake, confinement or hostile guards.",
+      "alt": "The twelve ravens arrive at the courtyard gate as the last bell rings.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    },
+    {
+      "id": "generated-10-home-at-last",
+      "filename": "the-twelve-brothers-10-home-at-last.webp",
+      "modernAnchor": {
+        "chapterId": "home-at-last",
+        "blockId": "home-at-last"
+      },
+      "classicAnchor": null,
+      "prompt": "Sunlit castle garden, adult Aurelia and twelve distinct adult brothers with Benjamin blue scarf, older queen welcomes them, kind king nearby, exactly twelve white lilies in flowerbed, everyone warmly reunited, no vengeance imagery.",
+      "alt": "The reunited family gathers in the castle garden beside twelve white lilies.",
+      "status": "planned_not_generated",
+      "classicCompatibility": "held: Modern safety/context differs from original Classic scene; do not map automatically"
+    }
+  ],
+  "historicAssets": [
+    {
+      "id": "crane-lilies-headpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-069.jpg",
+      "sourceJpegProof": {
+        "sha256": "5887bc83413460c019b1600e7cc348d46dac3411a300621e3fa38093ab6a795c",
+        "sizeBytes": 45036,
+        "dimensions": [
+          640,
+          215
+        ]
+      },
+      "physicalLeafCandidate": 78,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "A princess stoops towards tall stylised lilies surrounded by twelve birds in a dark ornamental headpiece.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "modernEligibleCandidate": false,
+      "classicCoverCandidate": false,
+      "review": "Classic opening decoration as in source; avoid early Modern spoiler.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-ornamental-o",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-069o.jpg",
+      "sourceJpegProof": {
+        "sha256": "aa2a1f1ae5dd5b37dbdef0414bc3162590e614de0ab5a143d4015d0953549410",
+        "sizeBytes": 6393,
+        "dimensions": [
+          119,
+          120
+        ]
+      },
+      "physicalLeafCandidate": 78,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "A crowned woman appears inside the ornately illustrated first letter O.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "modernEligibleCandidate": false,
+      "classicCoverCandidate": false,
+      "review": "Classic initial only.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-ravens-tailpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-074.jpg",
+      "sourceJpegProof": {
+        "sha256": "8efcc6cec86974959151616e89b6c546ada6fa1de964f14814300fa9bf571d2a",
+        "sizeBytes": 56844,
+        "dimensions": [
+          610,
+          480
+        ]
+      },
+      "physicalLeafCandidate": 83,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "Twelve ravens in flight form a triangular ornamental flock.",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p048"
+      },
+      "modernAnchor": {
+        "chapterId": "the-last-bell",
+        "blockId": "the-last-bell"
+      },
+      "modernEligibleCandidate": true,
+      "classicCoverCandidate": true,
+      "review": "Original interior art at Classic ending; Modern ravens scene compatible, potential Classic cover uses artwork not title facsimile.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    }
+  ]
+}

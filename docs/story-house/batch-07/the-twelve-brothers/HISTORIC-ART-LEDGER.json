@@ -1,0 +1,87 @@
+{
+  "title": "The Twelve Brothers",
+  "rights": "Jacob Grimm (1785–1863), Wilhelm Grimm (1786–1859), English translator Lucy Crane (1842–1882) and illustrator Walter Crane (1845–1915). Text and original illustrations were published in Macmillan 1882/1886 and are public domain in UK and US. Actual digital witness is the Project Gutenberg #19068 2006 transcription of a 1963 Dover unabridged republication explicitly attributed to Macmillan 1886. No later Dover cover/design or PG front/rear matter included. Separate 1882 Macmillan physical witness at archive.org/details/householdstories00grimrich; actual PDF retrieved, hash matches earlier source; fresh detailed physical comparison pending.",
+  "assets": [
+    {
+      "id": "crane-lilies-headpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-069.jpg",
+      "sourceJpegProof": {
+        "sha256": "5887bc83413460c019b1600e7cc348d46dac3411a300621e3fa38093ab6a795c",
+        "sizeBytes": 45036,
+        "dimensions": [
+          640,
+          215
+        ]
+      },
+      "physicalLeafCandidate": 78,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "A princess stoops towards tall stylised lilies surrounded by twelve birds in a dark ornamental headpiece.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "modernEligibleCandidate": false,
+      "classicCoverCandidate": false,
+      "review": "Classic opening decoration as in source; avoid early Modern spoiler.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-ornamental-o",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-069o.jpg",
+      "sourceJpegProof": {
+        "sha256": "aa2a1f1ae5dd5b37dbdef0414bc3162590e614de0ab5a143d4015d0953549410",
+        "sizeBytes": 6393,
+        "dimensions": [
+          119,
+          120
+        ]
+      },
+      "physicalLeafCandidate": 78,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "A crowned woman appears inside the ornately illustrated first letter O.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "modernEligibleCandidate": false,
+      "classicCoverCandidate": false,
+      "review": "Classic initial only.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-ravens-tailpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-074.jpg",
+      "sourceJpegProof": {
+        "sha256": "8efcc6cec86974959151616e89b6c546ada6fa1de964f14814300fa9bf571d2a",
+        "sizeBytes": 56844,
+        "dimensions": [
+          610,
+          480
+        ]
+      },
+      "physicalLeafCandidate": 83,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "Twelve ravens in flight form a triangular ornamental flock.",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p048"
+      },
+      "modernAnchor": {
+        "chapterId": "the-last-bell",
+        "blockId": "the-last-bell"
+      },
+      "modernEligibleCandidate": true,
+      "classicCoverCandidate": true,
+      "review": "Original interior art at Classic ending; Modern ravens scene compatible, potential Classic cover uses artwork not title facsimile.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    }
+  ],
+  "excluded": [
+    {
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-069-title.jpg",
+      "reason": "Heading lettering, not story illustration; title stored as textual heading."
+    }
+  ]
+}

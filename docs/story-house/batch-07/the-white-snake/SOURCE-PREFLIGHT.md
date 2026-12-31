@@ -1,0 +1,21 @@
+# The White Snake · recovered source and editorial preflight
+
+Jacob Grimm (1785–1863), Wilhelm Grimm (1786–1859), English translator Lucy Crane (1842–1882) and illustrator Walter Crane (1845–1915). Text and original illustrations were published in Macmillan 1882/1886 and are public domain in UK and US. Actual digital witness is the Project Gutenberg #19068 2006 transcription of a 1963 Dover unabridged republication explicitly attributed to Macmillan 1886. No later Dover cover/design or PG front/rear matter included. Separate 1882 Macmillan physical witness at archive.org/details/householdstories00grimrich; actual PDF retrieved and its hash matches prior source. Fresh page-by-page image/word comparison pending.
+
+## Actual source retrieval
+
+- https://www.gutenberg.org/files/19068/19068-h/19068-h.htm
+- SHA-256 `6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3`, 578064 bytes. Exactly matches previously verified named digital source. Actual retrieved HTML text parsed, retaining all 30 story paragraphs; 1575 whitespace-delimited words, no PG licence or title art treated as manuscript text.
+- Source heading identified through image alt text, illus-110-title.jpg, and actual nonempty paragraphs through the following horizontal rule. Dropcap letter supplied by existing paragraph; no duplicated initial.
+- Complete Classic is divided into 7 reader-sized pages carrying unchanged story title, not invented continuation headings. Full original language and sensitive content retained in distinct Classic text.
+- Fresh actual 1882 physical PDF retrieved (19,244,175 bytes, 322 leaves), SHA-256 `e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874` matches earlier exact physically collated source. Current extraction confirms the named story running headings at leaves 79, 81, 83 and 121, 123. Fresh detailed page collation in progress. Prior text alignment identified spelling/reading obstructions, not an alternate new source; all present source prose remains verbatim except whitespace.
+
+## Modern original manuscript
+
+9 complete age-seven retelling chapters, 1013 words. The magical living snake and bell replace tasting a snake; animal keeper rescues duck safely; Bramble remains well and alive; sea ring obtained on shore; consent and kindness replace coercion, threats and violence. Original age-appropriate softened retelling; full Classic independently preserves source narrative. Scene plans and visual reference constraints are in MODERN-PLAN.json; only source-compatible Modern scene mappings are candidates for sharing between editions and independently need rendering review.
+
+## Historic illustrations
+
+All 4 candidate Gutenberg historical illustrations actually downloaded, decoded and visually inspected in the present recovery; individual source hashes, dimensions and exact URL recorded in HISTORIC-ART-LEDGER.json. Physical page references are prior-informed candidates until reverified. Heading-only illustration excluded. No image output committed or released at source-checkpoint stage; historic assets held for fresh physical verification and final output inspection.
+
+No title activation, new art generation or publication at this stage.

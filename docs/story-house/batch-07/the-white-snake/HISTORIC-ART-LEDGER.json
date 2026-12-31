@@ -1,0 +1,114 @@
+{
+  "title": "The White Snake",
+  "rights": "Jacob Grimm (1785–1863), Wilhelm Grimm (1786–1859), English translator Lucy Crane (1842–1882) and illustrator Walter Crane (1845–1915). Text and original illustrations were published in Macmillan 1882/1886 and are public domain in UK and US. Actual digital witness is the Project Gutenberg #19068 2006 transcription of a 1963 Dover unabridged republication explicitly attributed to Macmillan 1886. No later Dover cover/design or PG front/rear matter included. Separate 1882 Macmillan physical witness at archive.org/details/householdstories00grimrich; actual PDF retrieved, hash matches earlier source; fresh detailed physical comparison pending.",
+  "assets": [
+    {
+      "id": "crane-apple-of-life-plate",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-109.jpg",
+      "sourceJpegProof": {
+        "sha256": "c7f3650d49a9145730fb8c78454c97d7b43c8465160b29d814580acfb4f9f805",
+        "sizeBytes": 233277,
+        "dimensions": [
+          627,
+          1013
+        ]
+      },
+      "physicalLeafCandidate": 118,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "A young man and the king’s daughter stand together beneath the apple tree in Crane’s ornate full-page illustration.",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p030"
+      },
+      "modernAnchor": {
+        "chapterId": "a-kind-heart",
+        "blockId": "a-kind-heart"
+      },
+      "modernEligibleCandidate": true,
+      "classicCoverCandidate": false,
+      "review": "Original caption describes final shared apple. Late plot-specific placement rather than front spoiler; Classic only if modern compatibility is later withdrawn.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-white-snake-headpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-110.jpg",
+      "sourceJpegProof": {
+        "sha256": "81de259c0d9e00a614b452a1f7abe9f16d1205f43dd79fb70e6d7c547cd448d5",
+        "sizeBytes": 57600,
+        "dimensions": [
+          640,
+          222
+        ]
+      },
+      "physicalLeafCandidate": 119,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "A reclining traveller beneath a tree, with three fish on one side and three ravens on the other, in an ornate horizontal frame.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "modernEligibleCandidate": false,
+      "classicCoverCandidate": false,
+      "review": "Motifs include all animal helpers; Classic opening as in source, do not use Modern until visual continuity reviewed.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-ornamental-a",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-110a.jpg",
+      "sourceJpegProof": {
+        "sha256": "9d86f26dd3ffdc081616c2d9f09b4de6e82be2a2b7d19f5d8a832c5851b64bb6",
+        "sizeBytes": 6411,
+        "dimensions": [
+          118,
+          120
+        ]
+      },
+      "physicalLeafCandidate": 119,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "Decorated letter A surrounded by foliage and curling ornaments.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "modernEligibleCandidate": false,
+      "classicCoverCandidate": false,
+      "review": "Initial letter belongs to the exact Classic opening; no separate modern historical set claim yet.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    },
+    {
+      "id": "crane-apple-tree-tailpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-114.jpg",
+      "sourceJpegProof": {
+        "sha256": "d8b950309feaaf8a830fb3fe5fd4148a641f6b0075ff9d0243cc31180d4b2c64",
+        "sizeBytes": 77935,
+        "dimensions": [
+          574,
+          480
+        ]
+      },
+      "physicalLeafCandidate": 123,
+      "physicalMatchStatus": "pending fresh physical verification",
+      "alt": "Three ravens perch near a decorative fruiting apple tree whose roots curl around a round earth motif.",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p030"
+      },
+      "modernAnchor": {
+        "chapterId": "the-apple-of-life",
+        "blockId": "the-apple-of-life"
+      },
+      "modernEligibleCandidate": true,
+      "classicCoverCandidate": true,
+      "review": "Use original interior illustration as potential Classic cover. Modern compatible scene of ravens and apple, review crop and anchor independently.",
+      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+    }
+  ],
+  "excluded": [
+    {
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-110-title.jpg",
+      "reason": "Heading lettering, not story illustration; title stored as textual heading."
+    }
+  ]
+}

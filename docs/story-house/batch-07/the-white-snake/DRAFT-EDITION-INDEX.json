@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "title": "The White Snake",
+  "id": "the-white-snake",
+  "publicationStatus": "draft-not-activated",
+  "sourceURL": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic",
+    "author": "Brothers Grimm, translated by Lucy Crane",
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The White Snake",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The White Snake",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The White Snake",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The White Snake",
+        "path": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The White Snake",
+        "path": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The White Snake",
+        "path": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "The White Snake",
+        "path": "editions/full-classic/pages/page-07.md"
+      }
+    ],
+    "blockCount": 30,
+    "words": 1575
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "a-secret-supper",
+        "title": "A Secret Supper",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "the-missing-ring",
+        "title": "The Missing Ring",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "three-fish",
+        "title": "Three Fish in the Reeds",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "a-tiny-town",
+        "title": "A Tiny Town",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "three-young-ravens",
+        "title": "Three Young Ravens",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "a-ring-from-the-sea",
+        "title": "A Ring from the Sea",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "ten-sacks-of-seed",
+        "title": "Ten Sacks of Seed",
+        "path": "chapters/07.md"
+      },
+      {
+        "id": "the-apple-of-life",
+        "title": "The Apple of Life",
+        "path": "chapters/08.md"
+      },
+      {
+        "id": "a-kind-heart",
+        "title": "A Kind Heart",
+        "path": "chapters/09.md"
+      }
+    ],
+    "words": 1013
+  },
+  "notes": "This checkpoint contains manuscript pages and illustration plans only. No active manifest, generated artwork, catalogue changes or publication."
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "title": "The Twelve Brothers",
+  "id": "the-twelve-brothers",
+  "publicationStatus": "draft-not-activated",
+  "sourceURL": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic",
+    "author": "Brothers Grimm, translated by Lucy Crane",
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Twelve Brothers",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Twelve Brothers",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Twelve Brothers",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Twelve Brothers",
+        "path": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Twelve Brothers",
+        "path": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The Twelve Brothers",
+        "path": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "The Twelve Brothers",
+        "path": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "The Twelve Brothers",
+        "path": "editions/full-classic/pages/page-08.md"
+      }
+    ],
+    "blockCount": 48,
+    "words": 1888
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "the-kings-unfair-rule",
+        "title": "The King's Unfair Rule",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "a-red-flag",
+        "title": "A Red Flag",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "a-home-in-the-woods",
+        "title": "A Home in the Woods",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "twelve-little-shirts",
+        "title": "Twelve Little Shirts",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "benjamin-at-the-door",
+        "title": "Benjamin at the Door",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "a-family-together",
+        "title": "A Family Together",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "the-twelve-lilies",
+        "title": "The Twelve Lilies",
+        "path": "chapters/07.md"
+      },
+      {
+        "id": "seven-years-of-patience",
+        "title": "Seven Years of Patience",
+        "path": "chapters/08.md"
+      },
+      {
+        "id": "the-last-bell",
+        "title": "The Last Bell",
+        "path": "chapters/09.md"
+      },
+      {
+        "id": "home-at-last",
+        "title": "Home at Last",
+        "path": "chapters/10.md"
+      }
+    ],
+    "words": 1108
+  },
+  "notes": "This checkpoint contains manuscript pages and illustration plans only. No active manifest, generated artwork, catalogue changes or publication."
+}
