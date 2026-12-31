@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "batchId": "SH2-B06",
-  "status": "all_ten_local_reader_verified_pending_protected_CI",
+  "status": "released_verified",
   "reviewBatchSize": 10,
   "releasePolicy": "approved_programme_autonomous_visual_editorial_source_reader_and_protected_CI_gates",
   "baseline": {
@@ -42,7 +42,7 @@
       },
       "editorialNote": "1906",
       "kind": "short-form/poetry",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "624482e9188681e8100801a0d9277076092ac446",
       "originals": 6,
       "historic": 0
@@ -62,7 +62,7 @@
       },
       "editorialNote": "1905",
       "kind": "short-form/poetry",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "624482e9188681e8100801a0d9277076092ac446",
       "originals": 13,
       "historic": 30
@@ -82,7 +82,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "c3db2903d101a5605491769748d6185d01a079e8",
       "originals": 11,
       "historic": 3
@@ -102,7 +102,7 @@
       },
       "editorialNote": "Mother Hulda",
       "kind": "short-form/poetry",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "ad3031834230320303d351dece6c5063b52559f5",
       "originals": 7,
       "historic": 4
@@ -122,7 +122,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "8318145d54afb136307d710f76ff2f450cd63d81",
       "originals": 7,
       "historic": 3
@@ -142,7 +142,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
       "originals": 10,
       "historic": 5
@@ -162,7 +162,7 @@
       },
       "editorialNote": "The Shepherdess and the Chimney-Sweep",
       "kind": "short-form/poetry",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
       "originals": 11,
       "historic": 2
@@ -181,7 +181,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
       "originals": 9,
       "historic": 1
@@ -201,7 +201,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "short-form/poetry",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "e03ca1975a069e2734222a843692756b27114198",
       "originals": 8,
       "historic": 1
@@ -220,7 +220,7 @@
       },
       "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
       "kind": "long-form/collection",
-      "stage": "local_reader_verified_pending_protected_CI",
+      "stage": "released_verified",
       "workerHead": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
       "originals": 27,
       "historic": 6
@@ -261,6 +261,42 @@
       "actualDecodedNewPlacementsBothRoutes": 554,
       "existingRepresentativePageVisits": 52,
       "existingRepresentativeDecodedPlacements": 136
+    }
+  },
+  "release": {
+    "pullRequest": 471,
+    "candidateCommit": "af4386d1e02509f461914f1ef8d955ff1b9d4c06",
+    "productCommit": "7884c130f1574b82944a6c210ee5ea7c7edff433",
+    "tree": "22cfb5d7e189d496c049c7ceee6e60473d05060f",
+    "candidateCI": 52931597541,
+    "immutableSmoke": 52931597582,
+    "productionSmoke": 52943433136,
+    "mainCI": 52943432976,
+    "verifiedAt": "2026-12-31T19:00:00Z",
+    "hosts": [
+      "https://everhorn.pages.dev/",
+      "https://unicorn-valley.pages.dev/"
+    ],
+    "titles": 77,
+    "editions": 145,
+    "pages": 2733,
+    "modernIllustrations": 109,
+    "historicIllustrations": 55,
+    "readerPageVisits": 1092,
+    "decodedPlacements": 554,
+    "hostedReaderQualification": "Both original production deploy checks and exact 77-title catalogues verified. Actual primary production reader sample partial; legacy interactive UI unavailable under access restrictions. David reviewed live new books and explicitly accepted release of reader follow-up. No assertion of full hosted reader coverage.",
+    "readerFollowup": {
+      "pullRequest": 472,
+      "productCommit": "9a86a99975d06bc3d0d145eea5bf0182accef201",
+      "candidateCommit": "07d6d148beed5fa85d289367ec0a3a5118ab6696",
+      "candidateCI": 53009657095,
+      "immutableSmoke": 53009657055,
+      "productionSmoke": 53015968847,
+      "mainCI": 53015968942,
+      "primaryCloudflareCheckId": 164158337008,
+      "primaryImmutable": "https://d5f72f36.everhorn.pages.dev/",
+      "legacyExactRecheck": "unavailable; runtime-equivalent original preview on both hosts passed; no claim of latest legacy deployment verification",
+      "humanAcceptance": "Native preview much better; explicitly approved merge and deploy 31 December 17:34 GMT."
     }
   }
 }
