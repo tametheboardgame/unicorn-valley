@@ -1,19 +1,64 @@
 {
   "titleId": "urashima-taro-the-fisher-lad",
-  "status": "blocked_imagegen_429",
-  "selected": [],
-  "pendingScenes": [
-    "01-kindness",
-    "02-turtle-returns",
-    "03-underwater-journey",
-    "04-palace",
-    "05-celebration",
-    "06-four-seasons",
-    "07-farewell",
+  "status": "source-staged-partial",
+  "selectedReviewedScenes": 6,
+  "stagedCount": 4,
+  "awaitingCorrection": [
+    "05-celebration"
+  ],
+  "stillToGenerate": [
     "08-changed-village",
     "09-purple-mist"
   ],
-  "resetUtc": "2026-12-31T00:49:37Z",
-  "resetEpoch": 1798678177,
-  "reason": "First actual built-in image generation returned hard HTTP429; no generated assets exist; do not retry before reset; no alternative provider or paid spend. All rights and manuscript-local qualification documented."
+  "notes": "Executor reset 01:00 UTC; exact source PNGs 01–07 retained in generation session. Four approved source Drive receipts exact verified against original local bytes prior to reset. Continue no duplicate upload. Scene05 v01 not selected (meal needs non-animal food); 06 and 07 visually accepted, retained exact PNGs pending stage. No generated manifest, no book.json, no release.",
+  "assets": [
+    {
+      "sourceName": "sh2-b05-urashima-taro-the-fisher-lad-01-kindness-v01.png",
+      "driveFileId": "1iG7M9fd7pWRDkXZppj_R2TeV3r9J4UeN",
+      "driveSHA256": "417e99836ce87922c18ea2704e7226b2be19bd8a9c7f5ccd0964db54285fc9df",
+      "driveMD5": "8745b6419c80090773e5f3f086fef990",
+      "driveBytes": 3415019,
+      "parentIds": [
+        "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      ],
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    },
+    {
+      "sourceName": "sh2-b05-urashima-taro-the-fisher-lad-02-turtle-returns-v01.png",
+      "driveFileId": "1arYOxfck308poFo98ks7KUtWrmjavdB0",
+      "driveSHA256": "237e059e5bef5e977211eba8ecdd749221088bd7454e2db288606ab6a9dcda85",
+      "driveMD5": "44b75ff373d9e3d367cb517ac0e3b944",
+      "driveBytes": 3278514,
+      "parentIds": [
+        "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      ],
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    },
+    {
+      "sourceName": "sh2-b05-urashima-taro-the-fisher-lad-03-underwater-journey-v01.png",
+      "driveFileId": "16xurGpFgffT4LLYFn7UGXGIiL07SIfFf",
+      "driveSHA256": "418424d784273dc6ca50204b2e72050f3ac3d1810cda29b886f08bd822fa21e5",
+      "driveMD5": "a77d160ed6f3d0f080a07f0ad0100403",
+      "driveBytes": 3490410,
+      "parentIds": [
+        "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      ],
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    },
+    {
+      "sourceName": "sh2-b05-urashima-taro-the-fisher-lad-04-palace-v01.png",
+      "driveFileId": "1atf-X490KDjW7L-UOsSiP2tAXzMhVRzX",
+      "driveSHA256": "7d2ffd433fc2bf94543cfe3b1f82fd4fbf1c7337215f457e0954c0e114de5fb7",
+      "driveMD5": "04e28f6ef576272404eff20daca7d33b",
+      "driveBytes": 3681892,
+      "parentIds": [
+        "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"
+      ],
+      "sourceWidth": 1536,
+      "sourceHeight": 1024
+    }
+  ]
 }
