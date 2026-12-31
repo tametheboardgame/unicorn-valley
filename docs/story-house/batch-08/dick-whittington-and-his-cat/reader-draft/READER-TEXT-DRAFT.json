@@ -1,0 +1,237 @@
+{
+  "title": "Dick Whittington and His Cat",
+  "id": "dick-whittington-and-his-cat",
+  "publicationEnabled": false,
+  "status": "hidden-text-preflight",
+  "source": "SOURCE-PROVENANCE.json",
+  "classic": {
+    "title": "Whittington and his Cat",
+    "blocks": 53,
+    "normalisedTokens": 3230,
+    "pages": [
+      {
+        "id": "classic-p01",
+        "file": "classic/01.md",
+        "blocks": [
+          "classic-b001",
+          "classic-b002",
+          "classic-b003",
+          "classic-b004",
+          "classic-b005",
+          "classic-b006"
+        ]
+      },
+      {
+        "id": "classic-p02",
+        "file": "classic/02.md",
+        "blocks": [
+          "classic-b007",
+          "classic-b008",
+          "classic-b009",
+          "classic-b010",
+          "classic-b011",
+          "classic-b012",
+          "classic-b013"
+        ]
+      },
+      {
+        "id": "classic-p03",
+        "file": "classic/03.md",
+        "blocks": [
+          "classic-b014",
+          "classic-b015",
+          "classic-b016",
+          "classic-b017",
+          "classic-b018",
+          "classic-b019",
+          "classic-b020"
+        ]
+      },
+      {
+        "id": "classic-p04",
+        "file": "classic/04.md",
+        "blocks": [
+          "classic-b021",
+          "classic-b022",
+          "classic-b023",
+          "classic-b024",
+          "classic-b025",
+          "classic-b026",
+          "classic-b027",
+          "classic-b028"
+        ]
+      },
+      {
+        "id": "classic-p05",
+        "file": "classic/05.md",
+        "blocks": [
+          "classic-b029",
+          "classic-b030",
+          "classic-b031",
+          "classic-b032",
+          "classic-b033",
+          "classic-b034"
+        ]
+      },
+      {
+        "id": "classic-p06",
+        "file": "classic/06.md",
+        "blocks": [
+          "classic-b035",
+          "classic-b036",
+          "classic-b037",
+          "classic-b038",
+          "classic-b039",
+          "classic-b040",
+          "classic-b041"
+        ]
+      },
+      {
+        "id": "classic-p07",
+        "file": "classic/07.md",
+        "blocks": [
+          "classic-b042",
+          "classic-b043",
+          "classic-b044",
+          "classic-b045",
+          "classic-b046",
+          "classic-b047",
+          "classic-b048",
+          "classic-b049"
+        ]
+      },
+      {
+        "id": "classic-p08",
+        "file": "classic/08.md",
+        "blocks": [
+          "classic-b050",
+          "classic-b051",
+          "classic-b052",
+          "classic-b053"
+        ]
+      }
+    ]
+  },
+  "modern": {
+    "pages": [
+      {
+        "id": "scene-01",
+        "title": "A Road to London",
+        "file": "modern/01.md",
+        "classicAnchor": [
+          "classic-b001",
+          "classic-b003"
+        ],
+        "plannedArt": "Young Dick, brown hair, faded blue tunic and brown cap, walking beside horse-drawn wagon on country road towards distant medieval town."
+      },
+      {
+        "id": "scene-02",
+        "title": "Not Made of Gold",
+        "file": "modern/02.md",
+        "classicAnchor": [
+          "classic-b004",
+          "classic-b008"
+        ],
+        "plannedArt": "London street with medieval houses, Dick looking disappointed then hopeful toward kind adult; no exploitation or graphic poverty."
+      },
+      {
+        "id": "scene-03",
+        "title": "A House and a Friend",
+        "file": "modern/03.md",
+        "classicAnchor": [
+          "classic-b009",
+          "classic-b014"
+        ],
+        "plannedArt": "Warm medieval merchant kitchen, kindly Mr Fitzwarren and Alice giving Dick food; cook looks stern in background; no violence."
+      },
+      {
+        "id": "scene-04",
+        "title": "A Cat for a Penny",
+        "file": "modern/04.md",
+        "classicAnchor": [
+          "classic-b015",
+          "classic-b016"
+        ],
+        "plannedArt": "Attic simple bed, same brown-haired Dick and small cream-and-ginger cat, mouse silhouettes far away, cosy light."
+      },
+      {
+        "id": "scene-05",
+        "title": "A Ship Sets Sail",
+        "file": "modern/05.md",
+        "classicAnchor": [
+          "classic-b017",
+          "classic-b022"
+        ],
+        "plannedArt": "Dick handing cat gently to kind captain at London wharf with medieval merchant ship; Alice nearby respectfully."
+      },
+      {
+        "id": "scene-06",
+        "title": "The Bells of Bow",
+        "file": "modern/06.md",
+        "classicAnchor": [
+          "classic-b023",
+          "classic-b027"
+        ],
+        "plannedArt": "Dick sitting on stone outside medieval city, distant church towers, soft dawn; hopeful expression, no visible letters."
+      },
+      {
+        "id": "scene-07",
+        "title": "A Palace by the Sea",
+        "file": "modern/07.md",
+        "classicAnchor": [
+          "classic-b028",
+          "classic-b033"
+        ],
+        "plannedArt": "Richly designed North African medieval palace, dignified sovereigns and captain with cat, rats sneaking toward covered bowls, no caricature."
+      },
+      {
+        "id": "scene-08",
+        "title": "Puss to the Rescue",
+        "file": "modern/08.md",
+        "classicAnchor": [
+          "classic-b034",
+          "classic-b036"
+        ],
+        "plannedArt": "Cat resting with gracious queen in palace, rodents absent, happy sovereigns, captain with chest of gifts, no dead animals."
+      },
+      {
+        "id": "scene-09",
+        "title": "A Very Good Surprise",
+        "file": "modern/09.md",
+        "classicAnchor": [
+          "classic-b037",
+          "classic-b047"
+        ],
+        "plannedArt": "Counting room; Dick amazed at cabinet of jewels on desk, Mr Fitzwarren, captain, Alice and kind household staff; no exaggerated riches."
+      },
+      {
+        "id": "scene-10",
+        "title": "Many Years Later",
+        "file": "modern/10.md",
+        "classicAnchor": [
+          "classic-b048",
+          "classic-b053"
+        ],
+        "plannedArt": "Adult Dick in civic robes and adult Alice walking through medieval London with dignified crowd, no imaginary title text, no cat unless framed symbolic memory."
+      }
+    ]
+  },
+  "art": {
+    "generated": 0,
+    "plannedModern": 10,
+    "historicalEligible": [
+      {
+        "page": 182,
+        "anchor": "classic-b038"
+      }
+    ],
+    "historicalHeld": [
+      {
+        "page": 174,
+        "reason": "hold-child-suitability"
+      }
+    ],
+    "cover": "reuse selected approved Modern scene; pending approval"
+  },
+  "qualification": "Not a runtime manifest; no catalogue registration; actual materialization, visual continuity, reader and protected CI required before publication."
+}

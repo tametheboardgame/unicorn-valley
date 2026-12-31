@@ -1,0 +1,157 @@
+{
+  "title": "Dick Whittington and His Cat",
+  "sourceTitle": "Whittington and his Cat",
+  "collection": "English Fairy Tales",
+  "collector": "Joseph Jacobs (1854–1916)",
+  "firstPublished": "David Nutt, London, 1890",
+  "selectedTextEdition": "G. P. Putnam's Sons, New York, Third Edition Revised, Thirteenth Impression; undated title page, BPL catalogue 1902",
+  "physicalWitness": "https://archive.org/details/englishfairytale1902jaco",
+  "catalogue": "https://archive.org/metadata/englishfairytale1902jaco",
+  "physicalOcr": "https://archive.org/download/englishfairytale1902jaco/englishfairytale1902jaco_djvu.txt",
+  "ocrBytes": 423476,
+  "ocrSha256": "b1636776fc046942c0da49aaabd093731e6f82b202237a6eb1a308a64f891d24",
+  "wikisourceIndex": "https://en.wikisource.org/wiki/Index:English_Fairy_Tales.djvu",
+  "independentTextWitness": "https://www.gutenberg.org/files/7439/7439-h/7439-h.htm",
+  "physicalIIIF": "https://iiif.archive.org/iiif/3/englishfairytale1902jaco/manifest.json",
+  "rights": "Public domain text in US and UK: collection 1890, named physical witness catalogued 1902, Jacobs died 1916. Wikisource page transcriptions verified quality 4. Original 1890 edition is not the physical impression used.",
+  "transcription": "https://en.wikisource.org/wiki/English_Fairy_Tales/Whittington_and_his_Cat",
+  "transcriptionResponseSha256": "0c8aff651bdf3f65b94cfff691872e442fd560af0742b9113e8f66f999fddfd3",
+  "independentResponseSha256": "352a57222fd4de96b0eca6ea33e151ebd935f4a525855521f9b4d87276bc0378",
+  "printedPages": [
+    {
+      "scanIndex": 200,
+      "label": "174",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/200"
+    },
+    {
+      "scanIndex": 201,
+      "label": "175",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/201"
+    },
+    {
+      "scanIndex": 202,
+      "label": "176",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/202"
+    },
+    {
+      "scanIndex": 203,
+      "label": "177",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/203"
+    },
+    {
+      "scanIndex": 204,
+      "label": "178",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/204"
+    },
+    {
+      "scanIndex": 205,
+      "label": "179",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/205"
+    },
+    {
+      "scanIndex": 206,
+      "label": "180",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/206"
+    },
+    {
+      "scanIndex": 207,
+      "label": "181",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/207"
+    },
+    {
+      "scanIndex": 208,
+      "label": "182",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/208"
+    },
+    {
+      "scanIndex": 209,
+      "label": "183",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/209"
+    },
+    {
+      "scanIndex": 210,
+      "label": "184",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/210"
+    },
+    {
+      "scanIndex": 211,
+      "label": "185",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/211"
+    }
+  ],
+  "classicBlocks": 53,
+  "normalisedTokenCollation": {
+    "selected": 3230,
+    "independent": 3230,
+    "matchedLcs": 3220,
+    "ratio": 0.9969040247678018,
+    "notes": "Both two-line rhymes preserved; second independent witness stanza recovered from pre. One paragraph spanning printed pages joined. No material long discrepancy; source spelling retained."
+  },
+  "historicalArt": [
+    {
+      "printedPage": 174,
+      "creator": "John Dickson Batten (1860–1932)",
+      "status": "hold-child-suitability",
+      "anchor": "classic-b001",
+      "alt": "Two merchants, a cat, a balance scale and a sailing ship.",
+      "visual": "Matches physical p174 headpiece. Hold owing to historic exoticized stereotyping in the turbaned merchant scene; not a rights hold.",
+      "metadataUrl": "https://commons.wikimedia.org/wiki/File:Page_174_illustration_in_English_Fairy_Tales.png",
+      "originalPngUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Page_174_illustration_in_English_Fairy_Tales.png",
+      "originalPngSha256": "1f379e336dcff44a3d680e5541cf955ad1f465edf9052563e074b5dbef7cb527",
+      "originalPngBytes": 361244,
+      "originalPngDimensions": [
+        1586,
+        923
+      ],
+      "physicalPageUrl": "https://iiif.archive.org/image/iiif/3/englishfairytale1902jaco%2Fenglishfairytale1902jaco_jp2.zip%2Fenglishfairytale1902jaco_jp2%2Fenglishfairytale1902jaco_0200.jp2/full/800,/0/default.jpg",
+      "physicalPageSha256": "a07130e8df8810e5bd427c8b4e552b63dc4f3af8c5ec059cf16621df1195368b",
+      "physicalPageBytes": 177683,
+      "physicalPageDimensions": [
+        800,
+        1228
+      ],
+      "editionCaveat": "Commons file metadata mentions other impressions/dates as well as BPL source; exact composition visually matches BPL 1902-catalogued physical page. Do not present the separate crop as a byte-for-byte derivative of this physical scan.",
+      "rightsEvidence": "Collection illustrator credit; Batten's RA record https://www.royalacademy.org.uk/art-artists/name/john-dickson-batten ; Getty ULAN https://www.getty.edu/vow/ULANFullDisplay?subjectid=500030875",
+      "rights": "US/UK public domain: early printed illustration, creator died 1924/1932. Only selected eligible art may later be materialized."
+    },
+    {
+      "printedPage": 182,
+      "creator": "John Dickson Batten (1860–1932)",
+      "status": "eligible-classic-only",
+      "anchor": "classic-b038",
+      "alt": "Tiny porters climb a sloping ramp beside a cargo hoist, carrying parcels as the ship's good news reaches Mr Fitzwarren.",
+      "visual": "Matches physical page 182 vignette wrapped around counting-house paragraph about the arrival of the captain; playful tiny figures and hoist, no harm or racial stereotypes.",
+      "metadataUrl": "https://commons.wikimedia.org/wiki/File:Page_182_illustration_in_English_Fairy_Tales.png",
+      "originalPngUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Page_182_illustration_in_English_Fairy_Tales.png",
+      "originalPngSha256": "996599e98307314de6e68e7d317bec5329c6070ea211440ee2a51d9a99039d61",
+      "originalPngBytes": 222185,
+      "originalPngDimensions": [
+        1518,
+        1127
+      ],
+      "physicalPageUrl": "https://iiif.archive.org/image/iiif/3/englishfairytale1902jaco%2Fenglishfairytale1902jaco_jp2.zip%2Fenglishfairytale1902jaco_jp2%2Fenglishfairytale1902jaco_0208.jp2/full/800,/0/default.jpg",
+      "physicalPageSha256": "aba55cbf58e7968a2f5cb6275ea86142d2d0df4402dbfd15ac8ca0efb5c2887d",
+      "physicalPageBytes": 180942,
+      "physicalPageDimensions": [
+        800,
+        1228
+      ],
+      "editionCaveat": "Commons file metadata mentions other impressions/dates as well as BPL source; exact composition visually matches BPL 1902-catalogued physical page. Do not present the separate crop as a byte-for-byte derivative of this physical scan.",
+      "rightsEvidence": "Collection illustrator credit; Batten's RA record https://www.royalacademy.org.uk/art-artists/name/john-dickson-batten ; Getty ULAN https://www.getty.edu/vow/ULANFullDisplay?subjectid=500030875",
+      "rights": "US/UK public domain: early printed illustration, creator died 1924/1932. Only selected eligible art may later be materialized."
+    }
+  ],
+  "publication": "disabled; no generated artwork, historical artwork binary, catalogue registration, or publication in this preflight"
+}

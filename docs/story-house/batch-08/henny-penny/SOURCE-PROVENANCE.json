@@ -1,0 +1,83 @@
+{
+  "title": "Henny-Penny",
+  "sourceTitle": "Henny-Penny",
+  "collection": "English Fairy Tales",
+  "collector": "Joseph Jacobs (1854–1916)",
+  "firstPublished": "David Nutt, London, 1890",
+  "selectedTextEdition": "G. P. Putnam's Sons, New York, Third Edition Revised, Thirteenth Impression; undated title page, BPL catalogue 1902",
+  "physicalWitness": "https://archive.org/details/englishfairytale1902jaco",
+  "catalogue": "https://archive.org/metadata/englishfairytale1902jaco",
+  "physicalOcr": "https://archive.org/download/englishfairytale1902jaco/englishfairytale1902jaco_djvu.txt",
+  "ocrBytes": 423476,
+  "ocrSha256": "b1636776fc046942c0da49aaabd093731e6f82b202237a6eb1a308a64f891d24",
+  "wikisourceIndex": "https://en.wikisource.org/wiki/Index:English_Fairy_Tales.djvu",
+  "independentTextWitness": "https://www.gutenberg.org/files/7439/7439-h/7439-h.htm",
+  "physicalIIIF": "https://iiif.archive.org/iiif/3/englishfairytale1902jaco/manifest.json",
+  "rights": "Public domain text in US and UK: collection 1890, named physical witness catalogued 1902, Jacobs died 1916. Wikisource page transcriptions verified quality 4. Original 1890 edition is not the physical impression used.",
+  "transcription": "https://en.wikisource.org/wiki/English_Fairy_Tales/Henny-Penny",
+  "transcriptionResponseSha256": "0de1d70249b4fc3f2ac5213b6a16942a5213e75fe14cec30e4f056473d1bc6a1",
+  "independentResponseSha256": "352a57222fd4de96b0eca6ea33e151ebd935f4a525855521f9b4d87276bc0378",
+  "printedPages": [
+    {
+      "scanIndex": 144,
+      "label": "118",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/144"
+    },
+    {
+      "scanIndex": 145,
+      "label": "119",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/145"
+    },
+    {
+      "scanIndex": 146,
+      "label": "120",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/146"
+    },
+    {
+      "scanIndex": 147,
+      "label": "121",
+      "quality": "4",
+      "pageName": "Page:English Fairy Tales.djvu/147"
+    }
+  ],
+  "classicBlocks": 8,
+  "normalisedTokenCollation": {
+    "selected": 844,
+    "independent": 844,
+    "matchedLcs": 835,
+    "ratio": 0.9893364928909952,
+    "notes": "No long discrepancy greater than three tokens; edition punctuation and spelling retained."
+  },
+  "historicalArt": [
+    {
+      "printedPage": 118,
+      "creator": "Henry Ryland (1856–1924)",
+      "status": "eligible-classic-only",
+      "anchor": "classic-b001",
+      "alt": "Henny-penny, Cocky-locky and their three bird friends walk through a woodland while a fox watches from beside a tree.",
+      "visual": "Physical source page and original PNG show same composition and Ryland signature; non-violent black-and-white woodland scene.",
+      "metadataUrl": "https://commons.wikimedia.org/wiki/File:Page_118_illustration_in_English_Fairy_Tales.png",
+      "originalPngUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Page_118_illustration_in_English_Fairy_Tales.png",
+      "originalPngSha256": "e0f0d68048c7a84f73de3230d3cd25397c5cda1788bc4bd023eb3b8ae99404b0",
+      "originalPngBytes": 439633,
+      "originalPngDimensions": [
+        1544,
+        760
+      ],
+      "physicalPageUrl": "https://iiif.archive.org/image/iiif/3/englishfairytale1902jaco%2Fenglishfairytale1902jaco_jp2.zip%2Fenglishfairytale1902jaco_jp2%2Fenglishfairytale1902jaco_0144.jp2/full/800,/0/default.jpg",
+      "physicalPageSha256": "7e9d14912586f6d267bbe363df7eb97a09bb9132bb0c4dceee5c8a30a2e5c505",
+      "physicalPageBytes": 191355,
+      "physicalPageDimensions": [
+        800,
+        1228
+      ],
+      "editionCaveat": "Commons file metadata mentions other impressions/dates as well as BPL source; exact composition visually matches BPL 1902-catalogued physical page. Do not present the separate crop as a byte-for-byte derivative of this physical scan.",
+      "rightsEvidence": "Preface credits Henny-Penny headpiece to Ryland; physical signature H. RYLAND; Getty ULAN https://www.getty.edu/vow/ULANFullDisplay?subjectid=500026388",
+      "rights": "US/UK public domain: early printed illustration, creator died 1924/1932. Only selected eligible art may later be materialized."
+    }
+  ],
+  "publication": "disabled; no generated artwork, historical artwork binary, catalogue registration, or publication in this preflight"
+}

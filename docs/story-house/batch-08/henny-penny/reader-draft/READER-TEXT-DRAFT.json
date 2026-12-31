@@ -1,0 +1,121 @@
+{
+  "title": "Henny-Penny",
+  "id": "henny-penny",
+  "publicationEnabled": false,
+  "status": "hidden-text-preflight",
+  "source": "SOURCE-PROVENANCE.json",
+  "classic": {
+    "title": "Henny-Penny",
+    "blocks": 8,
+    "normalisedTokens": 844,
+    "pages": [
+      {
+        "id": "classic-p01",
+        "file": "classic/01.md",
+        "blocks": [
+          "classic-b001",
+          "classic-b002",
+          "classic-b003",
+          "classic-b004",
+          "classic-b005"
+        ]
+      },
+      {
+        "id": "classic-p02",
+        "file": "classic/02.md",
+        "blocks": [
+          "classic-b006",
+          "classic-b007",
+          "classic-b008"
+        ]
+      }
+    ]
+  },
+  "modern": {
+    "pages": [
+      {
+        "id": "scene-01",
+        "title": "A Sudden Bump",
+        "file": "modern/01.md",
+        "classicAnchor": [
+          "classic-b001",
+          "classic-b001"
+        ],
+        "plannedArt": "Early morning English farmyard, little red-brown hen looks upward startled by falling seed, no injury."
+      },
+      {
+        "id": "scene-02",
+        "title": "Cocky-Locky",
+        "file": "modern/02.md",
+        "classicAnchor": [
+          "classic-b002",
+          "classic-b002"
+        ],
+        "plannedArt": "Henny and tall chestnut red cockerel with dark green-black tail beside hedgerow; two birds only."
+      },
+      {
+        "id": "scene-03",
+        "title": "Ducky-Daddles",
+        "file": "modern/03.md",
+        "classicAnchor": [
+          "classic-b003",
+          "classic-b003"
+        ],
+        "plannedArt": "Three birds: Henny, Cocky and pale duck with orange bill emerge beside pond; cheerful ripples."
+      },
+      {
+        "id": "scene-04",
+        "title": "Two More Friends",
+        "file": "modern/04.md",
+        "classicAnchor": [
+          "classic-b004",
+          "classic-b005"
+        ],
+        "plannedArt": "Exactly five birds, Henny, Cocky, Ducky, Goosey white long-neck, Turkey brown fan tail; country lane."
+      },
+      {
+        "id": "scene-05",
+        "title": "Foxy-Woxy",
+        "file": "modern/05.md",
+        "classicAnchor": [
+          "classic-b006",
+          "classic-b006"
+        ],
+        "plannedArt": "Red fox near shadowy den in woodland, five cautious birds; mild suspense, no threat or injury."
+      },
+      {
+        "id": "scene-06",
+        "title": "A Warning",
+        "file": "modern/06.md",
+        "classicAnchor": [
+          "classic-b007",
+          "classic-b008"
+        ],
+        "plannedArt": "Five birds retreat from den toward sunlight, Cocky warning friends; fox held behind entrance, no capture."
+      },
+      {
+        "id": "scene-07",
+        "title": "A Better Question",
+        "file": "modern/07.md",
+        "classicAnchor": [
+          "classic-b008",
+          "classic-b008"
+        ],
+        "plannedArt": "Five birds safe in familiar farmyard and pond; Henny examines small grain, blue sky, warm afternoon."
+      }
+    ]
+  },
+  "art": {
+    "generated": 0,
+    "plannedModern": 7,
+    "historicalEligible": [
+      {
+        "page": 118,
+        "anchor": "classic-b001"
+      }
+    ],
+    "historicalHeld": [],
+    "cover": "reuse selected approved Modern scene; pending approval"
+  },
+  "qualification": "Not a runtime manifest; no catalogue registration; actual materialization, visual continuity, reader and protected CI required before publication."
+}
