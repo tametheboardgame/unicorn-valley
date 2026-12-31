@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1-pK4YZcZQY-NOy8uXsIvgFRfiIUcB_eJ"
+  },
+  "expectedSourceName": "sh2-b06-why-the-sea-is-salt-05-rich-brothers-bargain-v01.png",
+  "destination": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-05-rich-brothers-bargain.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

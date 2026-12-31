@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1vTq7Te2Ev1HxjykgsMDm16Vp728AjQmh"
+  },
+  "expectedSourceName": "sh2-b06-why-the-sea-is-salt-02-the-woodcutter-v01.png",
+  "destination": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-02-the-woodcutter.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

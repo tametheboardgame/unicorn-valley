@@ -1,7 +1,7 @@
 {
   "titleId": "why-the-sea-is-salt",
-  "status": "source-staging-in-progress",
-  "selectedCount": 5,
+  "status": "source-staged-awaiting-WIF",
+  "selectedCount": 8,
   "scenes": [
     {
       "id": "01-a-christmas-wish",
@@ -45,7 +45,8 @@
       "classicAnchor": "c-p023",
       "prompt": "Warm summer harvest, brothers beside farmhouse yard, same exact portable granite mill on sturdy wooden table; rich brother gives pouch of coins, kind but cautious poor brother. Sunlit hayfield and barn in distance; no snow.",
       "alt": "The rich brother buys the magical mill during the hay harvest.",
-      "stage": "planned"
+      "stage": "drive-exact",
+      "sourceName": "sh2-b06-why-the-sea-is-salt-05-rich-brothers-bargain-v01.png"
     },
     {
       "id": "06-flood-of-dinner",
@@ -53,7 +54,8 @@
       "classicAnchor": "c-p029",
       "prompt": "Funny non-graphic absurd flood of soup, rounded loaves and silvery stylised herrings flows from timber kitchen down shallow sloping yard; rich brother hurries safely uphill, family/hayworkers at distance safe and surprised, one mill visible on table inside doorway if possible. No person drowning, no unsafe instructions.",
       "alt": "A comical flood of dinner pours down the hill.",
-      "stage": "planned"
+      "stage": "drive-exact",
+      "sourceName": "sh2-b06-why-the-sea-is-salt-06-flood-of-dinner-v01.png"
     },
     {
       "id": "07-golden-house",
@@ -61,7 +63,8 @@
       "classicAnchor": "c-p037",
       "prompt": "Bright Norwegian fjord-side golden-clad farmhouse, exact mill on table outdoors, captain with navy coat red knitted cap offers pouch of coins to same poorer brother, wooden cream-sailed ship moored offshore. One mill, clear owner and captain.",
       "alt": "A sailor buys the mill near the golden house by the sea.",
-      "stage": "planned"
+      "stage": "drive-exact",
+      "sourceName": "sh2-b06-why-the-sea-is-salt-07-golden-house-v02.png"
     },
     {
       "id": "08-salty-sea",

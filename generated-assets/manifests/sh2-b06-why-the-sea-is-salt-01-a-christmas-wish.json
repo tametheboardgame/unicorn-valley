@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1TG5W95YkekqX7EDp1mmYDrxkwxdNNWKU"
+  },
+  "expectedSourceName": "sh2-b06-why-the-sea-is-salt-01-a-christmas-wish-v01.png",
+  "destination": "public/stories/why-the-sea-is-salt/illustrations/generated/why-the-sea-is-salt-01-a-christmas-wish.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
