@@ -16,6 +16,6 @@ https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Sw
 
 ## Original historical artwork
 
-4 selected historical WebP crops from exact edition, individually viewed and decoded, actual SHA256, byte lengths and Git blob SHA1 recorded in HISTORIC-ART-LEDGER.json. Actual anchor placement is narrative, not simply position on printed page. Historic cover is source leaf 208. 10 planned original scenes, not generated. Reader integration and generated source materialisation not yet performed.
+5 selected historical WebP crops from exact edition, individually viewed and decoded, actual SHA256, byte lengths and Git blob SHA1 recorded in HISTORIC-ART-LEDGER.json. Actual anchor placement is narrative, not simply position on printed page. Historic cover is source leaf 208. 10 planned original scenes, not generated. Reader integration and generated source materialisation not yet performed.
 
-Leaf 215 (non-narrative closing decoration) was locally qualified, but its historical binary publication transport was denied. No retry or bypass. Retained as held source/provenance in HELD-HISTORIC-ART.json and omitted from both deployed artwork sets; the complete text and all narrative historical plates remain.
+Leaf 215 is an authentic historical closing decoration, initially blocked at transport but subsequently independently requalified by root using actual physical-page and deterministic WebP provenance; the accepted exact historic blob is 24a93a498e06a468bc598ce021c09ec320997bf6. Reused its existing verified object, no binary reupload. Anchor only at story ending in both eligible sets.

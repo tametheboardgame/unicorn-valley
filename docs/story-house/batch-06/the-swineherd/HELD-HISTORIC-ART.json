@@ -10,12 +10,12 @@
     "modernBlock": "closed-door",
     "classicOnly": false,
     "coverCandidate": false,
-    "selectionNotes": "Historically authentic closing decoration, not a narrative depiction; retain at ending only. Omitted from both edition art sets because historical-only binary transport was rejected by approval reviewer; no retry or workaround. This is non-narrative closing ornament only, no text loss.",
+    "selectionNotes": "Historically authentic closing decoration, not narrative; retain only at ending. Initially denied historical transport was requalified by independent root visual provenance and exact blob verification; no generated binary transport.",
     "outputSha256": "3e2544f55422c13f80517ccb131e7b6dfb04d5a5173f453721c7fd55cb0d5940",
     "gitBlobSha": "24a93a498e06a468bc598ce021c09ec320997bf6",
     "bytes": 20036,
     "dimensions": [340, 308],
-    "status": "qualified_source_only_publication_transport_blocked",
+    "status": "resolved_source_only_transport_review",
     "classicPlacement": {
       "chapterId": "page-06",
       "blockId": "original-p064"
