@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B11",
+  "status": "source_editorial_only_while_generation_paused",
+  "approvedSlate": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
+  "titles": [
+    {
+      "order": 1,
+      "id": "cecily-parsleys-nursery-rhymes",
+      "title": "Cecily Parsley’s Nursery Rhymes",
+      "sourceKey": "CP",
+      "sourceEdition": "Beatrix Potter, Cecily Parsley's Nursery Rhymes, 1922",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/23350",
+      "rightsCandidate": "Original 1922 edition; author/artist Potter d.1943",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-potter-aesop",
+      "sourceCheckpoint": "250cbb1e392fe3401ff748608ac151f2b1cdcd8c",
+      "plannedOriginals": 8,
+      "historicSourceQualified": 8,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 2,
+      "id": "the-fox-and-the-crow",
+      "title": "The Fox and the Crow",
+      "sourceKey": "F",
+      "sourceEdition": "Aesop, Joseph Jacobs, The Fables of Aesop, 1894",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/28",
+      "rightsCandidate": "Jacobs d.1916; verify actual early edition and any separate historic art source",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-potter-aesop",
+      "sourceCheckpoint": "250cbb1e392fe3401ff748608ac151f2b1cdcd8c",
+      "plannedOriginals": 3,
+      "historicSourceQualified": 1,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 3,
+      "id": "the-ant-and-the-grasshopper",
+      "title": "The Ant and the Grasshopper",
+      "sourceKey": "F",
+      "sourceEdition": "Aesop, Joseph Jacobs, The Fables of Aesop, 1894",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/28",
+      "rightsCandidate": "Jacobs d.1916; verify actual early edition and any separate historic art source",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-potter-aesop",
+      "sourceCheckpoint": "250cbb1e392fe3401ff748608ac151f2b1cdcd8c",
+      "plannedOriginals": 4,
+      "historicSourceQualified": 1,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 4,
+      "id": "the-three-wishes",
+      "title": "The Three Wishes",
+      "sourceKey": "PY",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle d.1938, author and illustrator",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-pyle-norse",
+      "sourceCheckpoint": "c107ef32efbdf44e3450c2782d523336eec6aa06",
+      "plannedOriginals": 6,
+      "historicSourceQualified": 1,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 5,
+      "id": "the-six-companions",
+      "title": "The Six Companions",
+      "sourceKey": "PY",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle d.1938, author and illustrator",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-pyle-norse",
+      "sourceCheckpoint": "c107ef32efbdf44e3450c2782d523336eec6aa06",
+      "plannedOriginals": 11,
+      "historicSourceQualified": 1,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 6,
+      "id": "the-tale-of-the-bamboo-cutter",
+      "title": "The Tale of the Bamboo Cutter",
+      "sourceKey": "Z",
+      "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+      "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Bamboo-Cutter and the Moon-Child",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-ozaki",
+      "sourceCheckpoint": "f2023e13fd2eb7469e29f7f009dd6f4e792ec3b7",
+      "plannedOriginals": 10,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 7,
+      "id": "the-jumpers",
+      "title": "The Jumpers",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-andersen-wilde",
+      "sourceCheckpoint": "88b8a830fdd1291ebf4978206897baa4cef2f9a1",
+      "plannedOriginals": 11,
+      "historicSourceQualified": 4,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 8,
+      "id": "the-remarkable-rocket",
+      "title": "The Remarkable Rocket",
+      "sourceKey": "W",
+      "sourceEdition": "Oscar Wilde, The Happy Prince and Other Tales, 1888; Charles Robinson illustrated 1913 edition candidate",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/30120",
+      "rightsCandidate": "Wilde d.1900, Robinson d.1937; exact early edition check",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-andersen-wilde",
+      "sourceCheckpoint": "88b8a830fdd1291ebf4978206897baa4cef2f9a1",
+      "plannedOriginals": 17,
+      "historicSourceQualified": 8,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 9,
+      "id": "the-cat-on-the-dovrefell",
+      "title": "The Cat on the Dovrefell",
+      "sourceKey": "N",
+      "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+      "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-pyle-norse",
+      "sourceCheckpoint": "c107ef32efbdf44e3450c2782d523336eec6aa06",
+      "plannedOriginals": 6,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 10,
+      "id": "the-story-of-the-treasure-seekers",
+      "title": "The Story of the Treasure Seekers",
+      "sourceKey": "TS",
+      "sourceEdition": "E. Nesbit, The Story of the Treasure Seekers, 1899",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/770",
+      "rightsCandidate": "Nesbit d.1924; independently qualify named historical illustrators",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "long-form/collection",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b11-treasure-seekers",
+      "sourceCheckpoint": "73330ea57aecf7e721fc0355560d3f3ab7daa809",
+      "plannedOriginals": 32,
+      "historicSourceQualified": 0,
+      "historicProvisional": 6,
+      "actualHistoricAssetCount": 0
+    }
+  ],
+  "counts": {
+    "sourceEditorialDrafts": 10,
+    "plannedOriginalIllustrations": 108,
+    "generatedOriginals": 0,
+    "historicSourceQualified": 24,
+    "historicProvisional": 6,
+    "historicBinariesCheckpointed": 0
+  },
+  "holds": [
+    "Bamboo Cutter original Fujiyama plates held: UK illustrator rights unresolved.",
+    "Treasure Seekers: Lewis Baumer plates held in UK through 2033; six Gordon Browne candidate plates need actual final crops, nine held; unattributed cover held.",
+    "Rocket: sensitive and uncertain plates held; no imitable fireworks imagery. Pyle original eligible vignettes Classic-only.",
+    "No art generated or uploaded while quota pause. Final cover uses approved existing scene where suitable."
+  ],
+  "activationAllowed": false,
+  "imageGenPausedUntil": "2027-01-06T09:47:21Z",
+  "next": "Only following B07–B10 sequential qualified releases, produce and independently review actual artwork and integrate approved B11. No additional spending."
+}
