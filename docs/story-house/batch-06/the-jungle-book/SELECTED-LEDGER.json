@@ -2,7 +2,7 @@
   "title": "the-jungle-book",
   "state": "partial selected exact sources",
   "planned": 27,
-  "staged": 15,
+  "staged": 25,
   "selected": [
     {
       "id": "01-a-little-brother",
@@ -75,6 +75,20 @@
       "alt": "Mowgli listens to Baloo’s lesson while the curious monkeys watch from the branches."
     },
     {
+      "id": "06-cold-lairs",
+      "filename": "everhorn-story-house-b06-the-jungle-book-06-cold-lairs.png",
+      "driveId": "1KYI_ybE_Qu6FLRjc3Mm6bl4KrnfWpsNe",
+      "sourceSha256": "3675d88a5d07d7d3ad2fbfd33525b90161d68ff45383a21b0680c650ea8f1e94",
+      "sourceBytes": 3634813,
+      "width": 1536,
+      "height": 1024,
+      "revision": 2,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Revision 2 selected: distinct standing thoughtful Mowgli in exact green/rust, spacious ancient courtyard/banyan and distant distracted langurs, correct worried narrative. Revision1 cheerful and copied prior pose rejected before upload.",
+      "alt": "Mowgli waits in the ruined courtyard of the Cold Lairs while the monkeys play on the far arch."
+    },
+    {
       "id": "09-human-home",
       "filename": "everhorn-story-house-b06-the-jungle-book-09-human-home.png",
       "driveId": "11zktaWEJZB4Af6703OPPLyOkc21mW2Br",
@@ -87,6 +101,48 @@
       "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "actualVisualReview": "PASS: Exact older Mowgli face and curly hair, cream/teal village outfit, dignified Messua cream/rust sari, offers food, authentic village doorway.",
       "alt": "Messua warmly welcomes Mowgli at her village doorway with food and new clothes."
+    },
+    {
+      "id": "10-grey-brother",
+      "filename": "everhorn-story-house-b06-the-jungle-book-10-grey-brother.png",
+      "driveId": "19InZG-9mVauaaXBA_2ny-jDD3AVtkJu1",
+      "sourceSha256": "5a0a483a90faaea809ea8af3190985cf93cebfe7e5086d223b37289724a15fa1",
+      "sourceBytes": 3546280,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Exact cream/teal Mowgli, grown dark-grey ivory-throated sibling with aged Akela, distant grazing buffalo, no confrontation.",
+      "alt": "Mowgli listens to Grey Brother and Akela among the village fields, with buffalo grazing beyond."
+    },
+    {
+      "id": "11-two-homes",
+      "filename": "everhorn-story-house-b06-the-jungle-book-11-two-homes.png",
+      "driveId": "19_mNNguEfsKyknBUta9QZOL1RWMyFzps",
+      "sourceSha256": "4d0706844cebc2c5a33cc23832b9e333cc51737c4d9b94b8cc344e0de843aad8",
+      "sourceBytes": 3557215,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Exact Mowgli village outfit and face, Council Rock familiar elders, charcoal sibling and black leopard, other younger pack members; peaceful reunion with no hide/harm.",
+      "alt": "Mowgli returns to Council Rock and smiles at the wolves and Bagheera."
+    },
+    {
+      "id": "12-mowglis-song",
+      "filename": "everhorn-story-house-b06-the-jungle-book-12-mowglis-song.png",
+      "driveId": "14CmvUJrBI0_EqoHKBER-2c2JPT2oU0-A",
+      "sourceSha256": "484525c9393120cf8549753d223a3b3e6ad8356ec37a41b19d8376c241ae5578",
+      "sourceBytes": 3666525,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Exactly four grown wolf siblings with reference coats around same cream-teal clothed Mowgli, broad weathered dry Council Rock, one wolf peacefully singing at moon, warmly lit rural village far below and peaceful forest, no additional animals or danger. Exact references 09,02,04.",
+      "alt": "Mowgli sits on Council Rock with his four wolf brothers, looking at the moon above the warmly lit village below."
     },
     {
       "id": "13-little-seal",
@@ -159,6 +215,48 @@
       "alt": "Teddy and his parents look kindly at the tiny mongoose resting in a warm cloth-lined basket on the veranda."
     },
     {
+      "id": "18-garden",
+      "filename": "everhorn-story-house-b06-the-jungle-book-18-garden.png",
+      "driveId": "1o5xNT1VE8WPL6NNmY58t9E2pbxRw2jDw",
+      "sourceSha256": "18f2d555936d91b6f7d87737d618b23c2f4051f4eba17b42c5f693a435c0c6d4",
+      "sourceBytes": 3686306,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Same exact Rikki mongoose dry golden mottled fur and veranda, distinct two tailorbirds and hanging stitched leaf nest, small rounded-eared muskrat, no threat.",
+      "alt": "Rikki listens to Darzee and his mate beside the stitched leaf nest while Chuchundra watches from the flowers."
+    },
+    {
+      "id": "19-brave-friend",
+      "filename": "everhorn-story-house-b06-the-jungle-book-19-brave-friend.png",
+      "driveId": "1SCl8VxWHI3_WtyRv-gDo4Bg5YfcSDAmZ",
+      "sourceSha256": "63d13d367fa6a919ba19a7774d73b72de1f92098555a9af0bf2c1b6b66910224",
+      "sourceBytes": 3556727,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Same Teddy and parents, Rikki now dry and standing safely apart, same sunny veranda. No snake, injury or weapon.",
+      "alt": "Teddy and his parents smile at Rikki, safe again on the sunlit veranda."
+    },
+    {
+      "id": "20-tailorbird-sings",
+      "filename": "everhorn-story-house-b06-the-jungle-book-20-tailorbird-sings.png",
+      "driveId": "1F9WgfaKWEHiBRqmAswHK1O3L5X7MD_T6",
+      "sourceSha256": "c323be8f2a2342e92e227a4516df62e3dd2716b4cb02eed085c95163aa2e4b7d",
+      "sourceBytes": 3359809,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Exact 18 anchor matching pair of olive tailorbirds with distinct russet and paler crown sing over one stitched broad-leaf nest; matching golden-grey dark-tailed Rikki rests below, cream/terracotta bungalow, pink and white flowers, no threat or extra creatures.",
+      "alt": "Darzee and his mate sing above their sewn-leaf nest as Rikki the mongoose rests below in the bright garden."
+    },
+    {
       "id": "21-little-keeper",
       "filename": "everhorn-story-house-b06-the-jungle-book-21-little-keeper.png",
       "driveId": "1TfmX7U886VRCY6gkeTC-GlJRvYeudfbU",
@@ -213,6 +311,48 @@
       "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
       "actualVisualReview": "PASS: All seven exact natural animals (two mules, chestnut horse, camel, elephant with long symmetric tusks and two bullocks), visitor and terrier, rainy tent warm shelter; no arms or equipment.",
       "alt": "Vixen and the visitor listen to the mule, young mule, horse, camel, elephant and two bullocks sheltered in the rainy camp."
+    },
+    {
+      "id": "25-morning-camp",
+      "filename": "everhorn-story-house-b06-the-jungle-book-25-morning-camp.png",
+      "driveId": "1XqwRSc3QuXZW0agqel5xJDnNVcAIDuVx",
+      "sourceSha256": "a8f152df71e75e90c86ddc7e87662b7da8403521376ddf07ea52b2c947649569",
+      "sourceBytes": 3863004,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Same exact camp animals, visitor, dog; dignified officer and chief converse, morning after rain, natural movement, no weapons.",
+      "alt": "The visitor and Vixen watch a peaceful animal procession while the local officer speaks with the visiting chief."
+    },
+    {
+      "id": "26-everyone-part",
+      "filename": "everhorn-story-house-b06-the-jungle-book-26-everyone-part.png",
+      "driveId": "1EsrVIiK_Z4PjJqVVo9L5xusErSiu-hgD",
+      "sourceSha256": "3d89962057c7e032412f7542a42a66b7b7d0c9b4e0bf7f3fba3d3386e0b87c7b",
+      "sourceBytes": 3634430,
+      "width": 1536,
+      "height": 1024,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Exact seven animals from camp, natural species and colours, walking freely in green countryside; no weapons or military spectacle.",
+      "alt": "The elephants, camel, horse, mules and pair of bullocks travel peacefully together in the green countryside."
+    },
+    {
+      "id": "cover",
+      "filename": "everhorn-story-house-b06-the-jungle-book-cover.png",
+      "driveId": "1nrjBLrdCpOodxYGOcinAVUsJHNLsSTVu",
+      "sourceSha256": "e618b43471e8049e802fd24fb93163b5796997ec2b2d24301bc7729e0a6d27af",
+      "sourceBytes": 3970897,
+      "width": 1024,
+      "height": 1536,
+      "revision": 1,
+      "sourceDriveVerified": true,
+      "parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "actualVisualReview": "PASS: Portrait dedicated collection art; exact Mowgli green/rust, wolves, Baloo and Bagheera, separate framed vignettes of Kotick ocean, Rikki garden and Kala Nag Garo hills; no title lettering, no geographic conflation.",
+      "alt": "Mowgli and his jungle friends surrounded by separately framed scenes of the white seal, the mongoose and Kala Nag."
     }
   ]
 }
