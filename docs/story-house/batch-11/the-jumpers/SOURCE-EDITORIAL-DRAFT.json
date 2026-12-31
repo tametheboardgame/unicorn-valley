@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B11",
+  "titleId": "the-jumpers",
+  "title": "The Jumpers",
+  "status": "hidden editorial source preflight; not reader build, not released",
+  "source": {
+    "physicalWitness": {
+      "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "item": "https://archive.org/details/fairytalesstorie00ande",
+      "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+      "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "bytes": 32613438,
+      "pdfPages": 564,
+      "library": "New York Public Library",
+      "publisher": "New York: The Century Co.",
+      "published": 1900
+    },
+    "rights": {
+      "author": {
+        "name": "Hans Christian Andersen",
+        "life": "1805–1875",
+        "authority": "https://www.loc.gov/item/17024886/"
+      },
+      "translator": {
+        "name": "Hans Lien Brækstad",
+        "life": "1845–1915",
+        "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+      },
+      "illustrator": {
+        "name": "Hans Christian Harald Tegner",
+        "life": "1853–1932",
+        "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+        "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+      },
+      "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+    },
+    "namedEdition": "Hans Christian Andersen, Fairy Tales and Stories, translated by H. L. Brækstad, illustrated by Hans Tegner, New York: The Century Co., 1900",
+    "printedTitle": "The Jumpers",
+    "digitalWitness": {
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Jumpers",
+      "htmlSha256": "3c1d9e51a299e77403bcc9a1fae9d6f1a87966d183c210171a56c456fcc65f30",
+      "actualPageMarkers": [
+        [
+          "15",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/47"
+        ],
+        [
+          "16",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/48"
+        ],
+        [
+          "17",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/49"
+        ],
+        [
+          "18",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/50"
+        ],
+        [
+          "19",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/51"
+        ],
+        [
+          "20",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/52"
+        ]
+      ]
+    },
+    "collation": [
+      "Physical leaves 47–52 (printed 15–20), actual text on 49–51, illustration-only 48 and 52, title 47. Full named Wiki source transclusion collated with actual scanned pages and OCR; captions/running headings excluded.",
+      "One genuine footnote retained at spring-goose on printed p17 (leaf49). Actual scan shows faint ‘of a goose’, transclusion omits article ‘a’; physical wording preferred, faint final word is corroborated by the digital witness.",
+      "No genuine stanza transcription in the tale; last paragraph mentions singing a ditty without supplying lyrics. No internal section headings."
+    ],
+    "footnotes": [
+      {
+        "id": "classic-note-1",
+        "marker": "[1]",
+        "anchor": "c-p001",
+        "printedPage": 17,
+        "text": "An old-fashioned toy formerly much used in Denmark. It is made from the breast-bone of a goose and, with the aid of a peg, some string, and cobblers' wax, can be made to jump.",
+        "note": "Historical source description, retained as text only; physical type is faint at ‘a goose’, digital transcription reads ‘goose’."
+      }
+    ]
+  },
+  "classic": {
+    "title": "The Jumpers",
+    "edition": "Full Classic – Brækstad 1900",
+    "pages": [
+      {
+        "pageId": "classic-01",
+        "heading": "The Jumpers",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "kind": "paragraph",
+            "text": "THE flea, the grasshopper, and the spring-goose[1] once wanted to see which of them could jump highest, and so they invited the whole world and everybody else who might care to see that kind of sport. When the three entered the room, all thought they were splendid specimens of jumpers."
+          },
+          {
+            "id": "c-p002",
+            "kind": "paragraph",
+            "text": "\"Well, I'll give my daughter to the one who jumps highest!\" said the king; \"for it would look so mean to let these people jump for nothing!\""
+          },
+          {
+            "id": "c-p003",
+            "kind": "paragraph",
+            "text": "The flea stepped forward first; he had such nice manners and bowed on every side, for he had the blood of grand ladies in his veins, and had been accustomed to associate only with human beings, which means a great deal."
+          },
+          {
+            "id": "c-p004",
+            "kind": "paragraph",
+            "text": "Next came the grasshopper; he was certainly very much bigger, but he bore himself fairly well for all that, and wore a green uniform, the one he was born with. Moreover, as he said, he was connected with a very old family in the land of Egypt, and was highly esteemed here at home. He had been taken straight from the fields and put into a house of cards, three storeys high, all made with court-cards, with the colored side turned in; there were both doors and windows, all cut out in the waist of the Queen of Hearts. \"I sing so well,\" he said,\" that, on hearing me, sixteen native crickets, that had been chirping since they were born, but never had a house of cards, fretted themselves even thinner than they were!\""
+          },
+          {
+            "id": "c-p005",
+            "kind": "paragraph",
+            "text": "Both the flea and the grasshopper were thus able to give a good account of themselves, and saw no reason why they should not marry a princess."
+          },
+          {
+            "id": "c-p006",
+            "kind": "paragraph",
+            "text": "The spring-goose did not say anything; people said of him that he thought all the more, and as the palace-dog only sniffed at him, it was a guarantee that the spring-goose was of good family. The old alderman, who had got three orders for holding his tongue, assured them that he knew the spring-goose possessed the gift of prophesying; one could tell by his back, whether the winter would be mild or severe, and that was more than you could see by the back of the man who writes the almanacs."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-02",
+        "heading": "The Jumpers",
+        "blocks": [
+          {
+            "id": "c-p007",
+            "kind": "paragraph",
+            "text": "\"Well, I sha'n't say anything!\" said the old king; \"but I generally go about and have my own opinion of things.\""
+          },
+          {
+            "id": "c-p008",
+            "kind": "paragraph",
+            "text": "Everything now depended upon the jumping. The flea jumped so high that no one could see him, so they said he had not jumped at all, which was rather mean."
+          },
+          {
+            "id": "c-p009",
+            "kind": "paragraph",
+            "text": "The grasshopper jumped only half as high, but he jumped right onto the king's face, which, the king declared, was most disagreeable."
+          },
+          {
+            "id": "c-p010",
+            "kind": "paragraph",
+            "text": "The spring-goose stood still a long time, thinking to himself; the people at last began to believe that he could not jump at all."
+          },
+          {
+            "id": "c-p011",
+            "kind": "paragraph",
+            "text": "\"I only hope he isn't ill!\" said the palace-dog, and sniffed at him again, when — wh'st! with a jump, a little sideways, he sprang right into the lap of the princess, who was sitting on a low, golden footstool."
+          },
+          {
+            "id": "c-p012",
+            "kind": "paragraph",
+            "text": "Then the king said; \"The highest jump is to jump at my daughter, for that's just the clever part of it. It requires brains to get an idea like that, and the spring-goose has shown that he has brains. He has a mind of his own!\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-03",
+        "heading": "The Jumpers",
+        "blocks": [
+          {
+            "id": "c-p013",
+            "kind": "paragraph",
+            "text": "And so he got the princess."
+          },
+          {
+            "id": "c-p014",
+            "kind": "paragraph",
+            "text": "\"I jumped highest after all!\" said the flea. \"But it doesn't matter! Let her keep that stuck-up bit of a goose with the peg and the cobblers' wax! I jumped highest, anyhow; but I find it is necessary in this world to have substance, if one is to be noticed!\""
+          },
+          {
+            "id": "c-p015",
+            "kind": "paragraph",
+            "text": "And so the flea went abroad and enlisted, and there they say he was killed. The grasshopper settled down in a ditch just outside, and pondered over the way things were really managed in this world, and he also said: \"Yes, substance is the thing, substance is the thing! \"And then he went on singing his own melancholy ditty; and it is from that we have taken this story, which may not be true, although it is printed."
+          }
+        ]
+      }
+    ],
+    "readerNote": "Historic tale treats a royal daughter as a prize and mentions the flea dying after enlisting. Modern retains the satirical jumping contest without treating a person as a prize or showing death."
+  },
+  "modern": {
+    "age": "7+",
+    "language": "UK English",
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "Three splendid jumpers",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "One day a flea, a grasshopper and a spring-goose decided to find out which of them could jump highest. A spring-goose was an old-fashioned little toy that could jump into the air. They invited everybody to watch the great competition."
+          },
+          {
+            "id": "m-p002",
+            "text": "The king offered a glittering prize. ‘My daughter will present it to the winner,’ he said. The princess sat on a low golden stool to watch."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "Boasting before the contest",
+        "blocks": [
+          {
+            "id": "m-p003",
+            "text": "The flea politely bowed to everybody. He was very proud of the grand people he had met, and hoped that would impress the king."
+          },
+          {
+            "id": "m-p004",
+            "text": "The grasshopper wore his smart green coat, just as he had when he was born. He lived in an extraordinary three-storey house made of playing cards, and boasted that he was a better singer than sixteen crickets put together."
+          },
+          {
+            "id": "m-p005",
+            "text": "But the spring-goose said nothing. Some people thought he must be very wise. The palace dog sniffed him and the old alderman declared that he could tell what sort of winter was coming just by looking at the toy."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "The jump",
+        "blocks": [
+          {
+            "id": "m-p006",
+            "text": "At last it was time to jump. The flea sprang so high and so quickly that nobody could see him. ‘He hasn't jumped at all!’ cried the crowd. The flea thought that was very unfair."
+          },
+          {
+            "id": "m-p007",
+            "text": "The grasshopper jumped next. He didn't go as high as the flea, but he landed right on the king's nose! The king was not impressed."
+          },
+          {
+            "id": "m-p008",
+            "text": "The spring-goose waited and waited. Just when everybody thought he could not jump, he sprang sideways and landed gently in the princess's lap. She laughed in delight."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "And the winner is...",
+        "blocks": [
+          {
+            "id": "m-p009",
+            "text": "‘That was the cleverest jump of all!’ said the king. ‘You jumped exactly where it mattered.’ The princess handed the spring-goose the prize."
+          },
+          {
+            "id": "m-p010",
+            "text": "The flea insisted that he had jumped highest. He went away to see more of the world. The grasshopper sat in a ditch outside the palace, wondering whether being noticed mattered more than being able to jump well."
+          },
+          {
+            "id": "m-p011",
+            "text": "He sang a rather sad little song about it, and that, so the storyteller says, is how this funny tale came to be told. Whether every word of it is true is quite another question!"
+          }
+        ]
+      }
+    ],
+    "characterContinuity": "Tiny brown flea, green grasshopper with appropriate insect anatomy and antique whimsical spring-goose toy (abstract toy, no anatomical animal remains). Same palace king and princess, low golden stool, court, dog and alderman. Princess presents a prize instead of being awarded. No flea biting or deaths depicted."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "original-01",
+      "anchor": "cover",
+      "prompt": "Three distinct tiny jumpers, brown flea, green grasshopper and antique fanciful spring-goose toy, grand palace floor and gold prize, playful painted storybook no text.",
+      "alt": "Three little jumpers arrive at a royal palace.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-02",
+      "anchor": "m-p001",
+      "prompt": "Flea, grasshopper and spring-goose toy line up before grand palace entrance, tiny figures in large world.",
+      "alt": "Three contestants prepare for the jumping competition.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-03",
+      "anchor": "m-p002",
+      "prompt": "King and daughter on low golden stool, friendly assembled spectators, shiny prize ready.",
+      "alt": "The king and princess prepare a competition prize.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-04",
+      "anchor": "m-p003",
+      "prompt": "Small brown flea bows politely in palace, no biting or blood, whimsical anthropomorphic expression.",
+      "alt": "The flea bows to the royal audience.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-05",
+      "anchor": "m-p004",
+      "prompt": "Green grasshopper beside three-storey court-card house, windows in card queen, crickets nearby.",
+      "alt": "The grasshopper proudly shows his playing-card house.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-06",
+      "anchor": "m-p005",
+      "prompt": "Quiet spring-goose toy sniffed by palace dog, old alderman wears three medals; gentle illustration.",
+      "alt": "The palace dog investigates the little spring-goose.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-07",
+      "anchor": "m-p006",
+      "prompt": "Flea's jump suggested by light trail disappearing high above baffled court, no impossible limbs.",
+      "alt": "The flea jumps higher than the crowd can see.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-08",
+      "anchor": "m-p007",
+      "prompt": "Grasshopper lands harmlessly on king's nose, comical astonishment.",
+      "alt": "The grasshopper lands on the king's nose.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-09",
+      "anchor": "m-p008",
+      "prompt": "Spring-goose gently lands in smiling princess's lap, low stool, fully clothed and non-romantic.",
+      "alt": "The spring-goose makes the princess laugh.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-10",
+      "anchor": "m-p009",
+      "prompt": "Princess presents sparkling prize in celebratory court, flea disappointed but safe.",
+      "alt": "The princess awards the prize to the spring-goose.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-11",
+      "anchor": "m-p010",
+      "prompt": "Grasshopper rests in grassy ditch and flea departs along path, soft evening.",
+      "alt": "The grasshopper sits outside the palace thinking about the contest.",
+      "status": "planned only; no generated asset"
+    }
+  ],
+  "historicArt": [
+    {
+      "pdfLeaf": 48,
+      "printedPage": 16,
+      "description": "Three jumpers arrive at palace, tiny figures in royal setting",
+      "classicAnchor": null,
+      "disposition": "qualified Classic cover candidate",
+      "assetStatus": "Physical contact sheet visually inspected; actual final crop dimensions, scene check and reader QA pending."
+    },
+    {
+      "pdfLeaf": 49,
+      "printedPage": 17,
+      "description": "Royal court and jumpers opening illustration",
+      "classicAnchor": "c-p001",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Physical contact sheet visually inspected; actual final crop dimensions, scene check and reader QA pending."
+    },
+    {
+      "pdfLeaf": 50,
+      "printedPage": 18,
+      "description": "Grasshopper leaps onto the king's face",
+      "classicAnchor": "c-p009",
+      "disposition": "qualified Classic-only; comic non-graphic",
+      "assetStatus": "Physical contact sheet visually inspected; actual final crop dimensions, scene check and reader QA pending."
+    },
+    {
+      "pdfLeaf": 51,
+      "printedPage": 19,
+      "description": "Spring-goose lands in princess's lap",
+      "classicAnchor": "c-p011",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Physical contact sheet visually inspected; actual final crop dimensions, scene check and reader QA pending."
+    },
+    {
+      "pdfLeaf": 52,
+      "printedPage": 20,
+      "description": "Illustration-only vignette, small figures by palace doorway",
+      "classicAnchor": null,
+      "disposition": "held; unclear exact narrative association and fine detail",
+      "assetStatus": "Physical contact sheet visually inspected; actual final crop dimensions, scene check and reader QA pending."
+    }
+  ],
+  "promotionGate": {
+    "publicationEnabled": false,
+    "activationEnabled": false,
+    "requires": "Actual generated original artwork, historic crops, independent visual continuity, protected reader tests and root approval."
+  }
+}
