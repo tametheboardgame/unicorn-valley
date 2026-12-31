@@ -1,0 +1,147 @@
+{
+  "title": "The Gallant Tailor",
+  "catalogueTitle": "The Brave Little Tailor",
+  "rights": "Brothers Grimm, English translator Lucy Crane (1842–1882), illustrator Walter Crane (1845–1915). Actual PG19068 2006 transcription of the 1963 Dover unabridged republication explicitly identified as Macmillan 1886 text; original historical material separately verified from original London Macmillan 1882 physical witness now identified and independently reverified via exact SHA and rendered physical leaves. Original text and original Crane illustrations public domain in UK and US; later Dover cover and design excluded.",
+  "assets": [
+    {
+      "id": "crane-woodland-giants-headpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-126.jpg",
+      "sourceJpegProof": {
+        "sha256": "4bf311e2715d53cc193e317a097bfb601156e9e9620bcea2e26356f3794366e6",
+        "sizeBytes": 55724,
+        "dimensions": [
+          640,
+          218
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "Two enormous men lie asleep beneath leafy trees in a dark ornamental woodland headpiece.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": false,
+      "review": "Original opening composition anticipates sleeping giants; no visible blood, Classic-only. Modern giants listen and resolve quarrel without violence, so not compatible.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 135,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        640,
+        218
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-brave-little-tailor/historic-art/crane-woodland-giants-headpiece.webp",
+      "futureOutputPath": "illustrations/historic/crane-woodland-giants-headpiece.webp",
+      "outputProof": {
+        "sha256": "829fdb4303bd5af4074804e8ead4a190b7a443d7cdca8cdb08b7ce3fba79a4d0",
+        "sizeBytes": 114584,
+        "gitBlobSha": "1cbf1f5b342da08e151623fcca801b89043f1607",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    },
+    {
+      "id": "crane-tailor-initial-o",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-126o.jpg",
+      "sourceJpegProof": {
+        "sha256": "6f4496365287600ab2be77d74fe3c4e92cef4d9dd1db2d6ba8111dfe9b7347a9",
+        "sizeBytes": 6498,
+        "dimensions": [
+          120,
+          118
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "An ornate letter O frames a seated tailor holding a needle and working on his sewing.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": {
+        "chapterId": "a-tailors-breakfast",
+        "blockId": "a-tailors-breakfast"
+      },
+      "classicCoverCandidate": false,
+      "review": "Small original initial letter. Tailor sewing scene also compatible with Modern opening; may be used as historic companion after exact anchor check.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 135,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        120,
+        118
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-brave-little-tailor/historic-art/crane-tailor-initial-o.webp",
+      "futureOutputPath": "illustrations/historic/crane-tailor-initial-o.webp",
+      "outputProof": {
+        "sha256": "f82eabf36c27939ae87588f5b4a1ba340527efd52d10b6e1329a4ded37886c4c",
+        "sizeBytes": 10910,
+        "gitBlobSha": "4b3309fea11b92c5c142bd1e3f9b9b80ff4b39cd",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": true
+    },
+    {
+      "id": "crane-seven-at-one-blow-tailpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-134.jpg",
+      "sourceJpegProof": {
+        "sha256": "919f77460f9bd4dbcba9c434db26e294e2d27ad4248488359e059434e3c8fbd5",
+        "sizeBytes": 69818,
+        "dimensions": [
+          480,
+          494
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "A stylised little tailor holds a yard measure within a ribbon reading ‘Seven at one blow’, surrounded by flies.",
+      "classicAnchor": {
+        "chapterId": "page-14",
+        "blockId": "p088"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": true,
+      "review": "Historic ornamental text and tiny stylised flies include original violent boast, no graphic gore. Classic-only; Modern belt says Seven in One Sweep and flies unharmed. Candidate alternate Classic cover only.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 143,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        480,
+        494
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-brave-little-tailor/historic-art/crane-seven-at-one-blow-tailpiece.webp",
+      "futureOutputPath": "illustrations/historic/crane-seven-at-one-blow-tailpiece.webp",
+      "outputProof": {
+        "sha256": "dd48a46937030c6b096ad8201bed81d2b75bdc327f9d5bc6ba7968fcc0d9c3ac",
+        "sizeBytes": 129260,
+        "gitBlobSha": "7121d8b2ab1a137ebeabc7e917f5a5cbc3905255",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    }
+  ],
+  "excluded": [
+    {
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-126-title.jpg",
+      "reason": "Heading lettering, not an independent story illustration; heading preserved as actual textual title."
+    }
+  ],
+  "physicalSource": {
+    "url": "https://archive.org/details/householdstories00grimrich",
+    "pdfUrl": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "sha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "sizeBytes": 19244175,
+    "leafCount": 322,
+    "metadata": {
+      "identifier": "householdstories00grimrich",
+      "title": "Household stories",
+      "date": "1882",
+      "publisher": "London : Macmillan",
+      "creator": [
+        "Grimm, Wilhelm, 1786-1859",
+        "Crane, Walter, 1845-1915",
+        "Grimm, Jacob, 1785-1863"
+      ],
+      "contributor": "University of California Libraries",
+      "possible-copyright-status": "NOT_IN_COPYRIGHT"
+    }
+  }
+}

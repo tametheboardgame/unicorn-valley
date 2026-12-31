@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "title": "The Brave Little Tailor",
+  "classicSourceTitle": "The Gallant Tailor",
+  "digitalSource": {
+    "url": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+    "sha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "sizeBytes": 578064,
+    "edition": "Named PG19068 2006 transcription of 1963 Dover unabridged reprint explicitly identified as Macmillan 1886; only original prose/verse retained."
+  },
+  "physicalSource": {
+    "url": "https://archive.org/details/householdstories00grimrich",
+    "pdfUrl": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "sha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "sizeBytes": 19244175,
+    "leafCount": 322,
+    "metadata": {
+      "identifier": "householdstories00grimrich",
+      "title": "Household stories",
+      "date": "1882",
+      "publisher": "London : Macmillan",
+      "creator": [
+        "Grimm, Wilhelm, 1786-1859",
+        "Crane, Walter, 1845-1915",
+        "Grimm, Jacob, 1785-1863"
+      ],
+      "contributor": "University of California Libraries",
+      "possible-copyright-status": "NOT_IN_COPYRIGHT"
+    },
+    "bodyLeaves": [
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143
+    ],
+    "printedPages": "109–117"
+  },
+  "method": "Actual named digital paragraphs and verse spans. Independent OCR text of current named physical 1882 PDF. Removed first-page source heading, separate printed running headers and printed folios; restored decorated dropcap represented by original artwork. Lexical token comparison after whitespace and hyphenated linebreak normalisation. No source alterations; page-by-page art visual check. Current actual high-res leaf140 renders independently adjudicated genuine variant and OCR misreadings.",
+  "sourceBlockCount": 88,
+  "verseBlocks": 0,
+  "digitalLexicalTokens": 3308,
+  "physicalOCRLexicalTokens": 3318,
+  "exactMatchedLexicalTokens": 3299,
+  "differences": [
+    {
+      "sourceStart": 263,
+      "physicalStart": 263,
+      "source": "understanding",
+      "physical": "under standing",
+      "context": "away but the flies not understanding his language were not to",
+      "classification": "OCR line-split word"
+    },
+    {
+      "sourceStart": 313,
+      "physicalStart": 314,
+      "source": "unmercifully",
+      "physical": "unmerci fully",
+      "context": "it beat it among them unmercifully when he ceased and counted",
+      "classification": "OCR line-split word"
+    },
+    {
+      "sourceStart": 1086,
+      "physicalStart": 1088,
+      "source": "downwards",
+      "physical": "down wards",
+      "context": "fruit hung and pulling them downwards gave them to the tailor",
+      "classification": "OCR line-split word"
+    },
+    {
+      "sourceStart": 1333,
+      "physicalStart": 1336,
+      "source": "however",
+      "physical": "how ever",
+      "context": "to sleep the bed was however too big for the tailor",
+      "classification": "OCR line-split word"
+    },
+    {
+      "sourceStart": 1481,
+      "physicalStart": 1485,
+      "source": "meanwhile",
+      "physical": "mean while",
+      "context": "and fell asleep in the meanwhile came various people who looked",
+      "classification": "OCR line-split word"
+    },
+    {
+      "sourceStart": 1694,
+      "physicalStart": 1699,
+      "source": "themselves",
+      "physical": "them selves",
+      "context": "about it they said among themselves if we pick a quarrel",
+      "classification": "OCR line-split word"
+    },
+    {
+      "sourceStart": 1940,
+      "physicalStart": 1946,
+      "source": "",
+      "physical": "1",
+      "context": "for a man like me thought the little tailor a",
+      "classification": "OCR punctuation/noise"
+    },
+    {
+      "sourceStart": 1941,
+      "physicalStart": 1948,
+      "source": "",
+      "physical": "i",
+      "context": "a man like me thought the little tailor a beautiful",
+      "classification": "OCR punctuation/noise"
+    },
+    {
+      "sourceStart": 2005,
+      "physicalStart": 2013,
+      "source": "hunched",
+      "physical": "hundred",
+      "context": "tailor set out and the hunched horsemen followed him when he",
+      "classification": "genuine named witness transcription/edition difference, physical 'hundred' directly visually read"
+    },
+    {
+      "sourceStart": 2182,
+      "physicalStart": 2190,
+      "source": "what",
+      "physical": "w that",
+      "context": "stone on the other giant what can that be cried he",
+      "classification": "OCR character/text recognition, physically visually read exact named source"
+    },
+    {
+      "sourceStart": 2283,
+      "physicalStart": 2292,
+      "source": "ready",
+      "physical": "read 1",
+      "context": "other paid him back with ready coin and they fought with",
+      "classification": "OCR character/text recognition, physically visually read exact named source"
+    }
+  ],
+  "genuineTextualVariant": {
+    "blockId": "p055",
+    "sourceReading": "hunched horsemen",
+    "physicalReading": "hundred horsemen",
+    "physicalLeaf": 140,
+    "printedPage": 114,
+    "verification": "Current exact 1882 scan leaf 140 rendered at high resolution, directly visually confirms 'hundred horsemen' in the second occurrence; preceding sentence also uses 'hundred horsemen'. Current source-only PG19068 named 1886 witness is kept verbatim ('hunched'); no undisclosed correction. If production elects 1882 corrected reading, record explicitly and update exact source-edition notes."
+  },
+  "review": "One actual reading difference, hunched/hundred, expressly recorded. Other mismatches are OCR line-break/recognition artifacts. Current source-only named digital witness left exact. No omitted paragraphs or unexplained lexical divergence."
+}

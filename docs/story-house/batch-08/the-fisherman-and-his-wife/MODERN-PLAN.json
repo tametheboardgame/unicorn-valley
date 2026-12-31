@@ -1,0 +1,309 @@
+{
+  "title": "The Fisherman and His Wife",
+  "sourceTitle": "The Fisherman and His Wife",
+  "bible": "Gentle hand-painted picture-book watercolour for age seven, rich jewel tones and warm light, readable compositions, medieval coastal European-inspired architecture, original distinctive character designs not film-derived. Tom, adult fisherman: chestnut beard, short brown hair, faded rust coat over cream shirt, ochre scarf, brown boots. Mina, adult wife: dark auburn braid, sage-green simple dress and plum shawl, kind expressive face; retain identity, braid and plum/green palette through increasingly formal queen/empress/council regalia, never caricature or portray moral failure as ugliness. A living silver flounder with realistic flattened anatomy, same markings. Small weathered wooden hut overlooking coast -> dry cottage with blue door, apple garden and ducks -> stone castle -> palace -> imperial hall -> great round council; maintain continuous coast, avoid visual overlap of prior house stages. Sea progression turquoise clear, green-yellow, purple/dark blue/grey, dark grey, black foaming, red-dark sky, distant black tempest; Tom always dry and safe, no drowning, injuries, coercion, dangerous waves or religious caricature. Final repaired old hut with blue door and modest shared garden. No text, logos, watermarks, extra fish.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-the-flounder-in-the-net",
+      "filename": "the-fisherman-and-his-wife-01-the-flounder-in-the-net.webp",
+      "modernAnchor": {
+        "chapterId": "the-flounder-in-the-net",
+        "blockId": "the-flounder-in-the-net"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Gentle seaside picture-book: adult fisherman Tom with chestnut beard, faded rust coat and ochre scarf kneels on dry sand, silver flounder safely swimming from open wet net into shallows; same tiny weathered hut on cliff behind, turquoise calm waves, no hook, injury or distress.",
+      "alt": "Tom gently frees the silver enchanted flounder into the clear, calm sea.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-one-little-wish",
+      "filename": "the-fisherman-and-his-wife-02-one-little-wish.webp",
+      "modernAnchor": {
+        "chapterId": "one-little-wish",
+        "blockId": "one-little-wish"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p012"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p012"
+      },
+      "classicCompatibility": "Candidate scene-compatible pending independent rendered image/anchor review.",
+      "prompt": "Green-yellow sea changing gently; Tom on dry broad sandy shore, hands cupped calling, silver flounder just visible swimming near surface, faded hut distant; gentle magic not storm. No in-image lettering.",
+      "alt": "Tom calls the enchanted flounder from a safe place on the beach.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-a-cottage-with-a-garden",
+      "filename": "the-fisherman-and-his-wife-03-a-cottage-with-a-garden.webp",
+      "modernAnchor": {
+        "chapterId": "a-cottage-with-a-garden",
+        "blockId": "a-cottage-with-a-garden"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p018"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p018"
+      },
+      "classicCompatibility": "Candidate scene-compatible pending independent rendered image/anchor review.",
+      "prompt": "Tom and Mina beside the blue door of modest dry cottage, apple trees, vegetables and two peaceful ducks in garden; same coast beyond, homely warmth, Mina dark auburn braid in sage-green dress and plum shawl, Tom rust coat and ochre scarf.",
+      "alt": "Tom and Mina discover their new little cottage and its cheerful garden.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-a-stone-castle",
+      "filename": "the-fisherman-and-his-wife-04-a-stone-castle.webp",
+      "modernAnchor": {
+        "chapterId": "a-stone-castle",
+        "blockId": "a-stone-castle"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p032"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p037"
+      },
+      "classicCompatibility": "Candidate scene-compatible pending independent rendered image/anchor review.",
+      "prompt": "Purple-blue-grey water beyond shore, broad stone castle replacing cottage, two adult couple at wide entrance gazing at fine hall and garden; no huge intimidating figures, coastal geography continuous, jewel-toned warm interior.",
+      "alt": "The cottage has become a magnificent stone castle with a grand garden.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-a-crown-of-gold",
+      "filename": "the-fisherman-and-his-wife-05-a-crown-of-gold.webp",
+      "modernAnchor": {
+        "chapterId": "a-crown-of-gold",
+        "blockId": "a-crown-of-gold"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p051"
+      },
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p057"
+      },
+      "classicCompatibility": "Candidate scene-compatible pending independent rendered image/anchor review.",
+      "prompt": "Vast but inviting palace throne hall, Mina now queen wearing modest golden crown and green velvet gown with plum trim, Tom recognisable rust coat beside her, petitioners waiting respectfully, not kneeling, grey sea visible through windows.",
+      "alt": "Mina wears a golden crown in a throne room, with Tom beside her.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-ruler-of-many-lands",
+      "filename": "the-fisherman-and-his-wife-06-ruler-of-many-lands.webp",
+      "modernAnchor": {
+        "chapterId": "ruler-of-many-lands",
+        "blockId": "ruler-of-many-lands"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p069"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p074"
+      },
+      "classicCompatibility": "Candidate scene-compatible pending independent rendered image/anchor review.",
+      "prompt": "Huge imperial hall with gold doors and hand-painted unlettered map mosaic, Mina same auburn braid now green/plum formal robe and imperial crown, Tom still simple rust coat, white sea foam in far distance, warm sunset overlooked.",
+      "alt": "Mina becomes empress in a glittering hall representing many kingdoms.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-07-the-highest-seat",
+      "filename": "the-fisherman-and-his-wife-07-the-highest-seat.webp",
+      "modernAnchor": {
+        "chapterId": "the-highest-seat",
+        "blockId": "the-highest-seat"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p084"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Grand round council chamber, hundreds of warm lamps implied, same Mina in rich gold-green mantle on raised chair, diverse rulers at equal seats listening not submissive, Tom concerned by doorway, no religious parody or disrespect.",
+      "alt": "Mina sits in the highest seat of the Great Council under a hall full of warm lights.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-08-the-sun-and-the-moon",
+      "filename": "the-fisherman-and-his-wife-08-the-sun-and-the-moon.webp",
+      "modernAnchor": {
+        "chapterId": "the-sun-and-the-moon",
+        "blockId": "the-sun-and-the-moon"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p097"
+      },
+      "classicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p097"
+      },
+      "classicCompatibility": "Candidate scene-compatible pending independent rendered image/anchor review.",
+      "prompt": "Dawn palace balcony safely behind railing, same Mina gazing at sun rising and pale crescent moon still high in red-gold sky; Tom wraps ochre scarf and watches with concern; no suggestion she controls celestial objects.",
+      "alt": "At sunrise Mina wishes she could command the sun and the moon.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-09-the-last-wish",
+      "filename": "the-fisherman-and-his-wife-09-the-last-wish.webp",
+      "modernAnchor": {
+        "chapterId": "the-last-wish",
+        "blockId": "the-last-wish"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p105"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Dramatic storm far out at sea, Tom safely sheltered on high clifftop path beneath sturdy roof, small silver flounder in a calm magical pool of light well below, lightning distant, no dangerous waves near person.",
+      "alt": "Tom makes the final request from shelter while the storm rages far out at sea.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-10-enough-at-last",
+      "filename": "the-fisherman-and-his-wife-10-enough-at-last.webp",
+      "modernAnchor": {
+        "chapterId": "enough-at-last",
+        "blockId": "enough-at-last"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-12",
+        "blockId": "p110"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Warm clear sea after storm, humble repaired seaside hut with blue door, modest vegetable patch, Tom and Mina in original simple clothes smiling together on dry path, silver fish in clear shallows at distance, sunrise and friendly neighbours; no castle remains.",
+      "alt": "Tom and Mina make their little seaside home comfortable and enjoy the sunshine together.",
+      "status": "planned_not_generated"
+    }
+  ],
+  "historicAssets": [
+    {
+      "id": "crane-celestial-wish-headpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-117.jpg",
+      "sourceJpegProof": {
+        "sha256": "adcdde0948092888320ad0df1a441f8e9e8a625d4c3c971d2ea2107ebe97bf75",
+        "sizeBytes": 60444,
+        "dimensions": [
+          640,
+          216
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "A richly dressed woman points towards a crescent moon from a curtained bed beside royal ornaments.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": false,
+      "review": "The original opening ornament anticipates late wishes. Keep in Classic only; Modern council and later wishes differ.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 126,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        640,
+        216
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-fisherman-and-his-wife/historic-art/crane-celestial-wish-headpiece.webp",
+      "futureOutputPath": "illustrations/historic/crane-celestial-wish-headpiece.webp",
+      "outputProof": {
+        "sha256": "21316254ad4b5850b254158351ba0036a6ffe936f08101b7c106c07ef734c668",
+        "sizeBytes": 115898,
+        "gitBlobSha": "4bdbd9510e5e7ef5733a156dd37ca0429ae7304e",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    },
+    {
+      "id": "crane-fisherman-initial-t",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-117t.jpg",
+      "sourceJpegProof": {
+        "sha256": "7ca850651b4166c0d260274a093698892fad5888e1b70bc5431244db2bb022bf",
+        "sizeBytes": 6388,
+        "dimensions": [
+          120,
+          117
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "Decorative letter T frames a fisherman and a flounder hanging from his fishing line.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": false,
+      "review": "Original Classic initial; Modern net release and safe depiction differ, so not Modern companion art.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 126,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        120,
+        117
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-fisherman-and-his-wife/historic-art/crane-fisherman-initial-t.webp",
+      "futureOutputPath": "illustrations/historic/crane-fisherman-initial-t.webp",
+      "outputProof": {
+        "sha256": "0a29d04e97de39ac3be7541c5b2d72768070f8a8473bf0f07fc31a8f9456b65c",
+        "sizeBytes": 10810,
+        "gitBlobSha": "62dd5f4cf17d3112f03d519af232fe1ee07c2f40",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    },
+    {
+      "id": "crane-old-hovel-tailpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-125.jpg",
+      "sourceJpegProof": {
+        "sha256": "5247d172ed614e59b65c646cc3ae45e9f6753077902a0d2ec383ceb054af2fd5",
+        "sizeBytes": 81733,
+        "dimensions": [
+          480,
+          506
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "A weary couple sit in a small fishing hut doorway framed by a net, fish and curling ornamental lines.",
+      "classicAnchor": {
+        "chapterId": "page-12",
+        "blockId": "p110"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": true,
+      "review": "Faithful original ending. Modern ends with reconciliation and repairs, so Classic-only and candidate Classic cover; no Modern cover.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 134,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        480,
+        506
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-fisherman-and-his-wife/historic-art/crane-old-hovel-tailpiece.webp",
+      "futureOutputPath": "illustrations/historic/crane-old-hovel-tailpiece.webp",
+      "outputProof": {
+        "sha256": "970d02ec4b11b706f52c64dc85d1ef6abbefcd99103bad5953428ed2be487603",
+        "sizeBytes": 175688,
+        "gitBlobSha": "803456d3b1c0a364bfe0f489c9887ee850abfe7a",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    }
+  ],
+  "generationStatus": "not started. Account-wide 429, earliest retry 2027-01-06T09:47:21Z; no alternative provider or spending."
+}

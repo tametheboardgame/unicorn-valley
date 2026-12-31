@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "id": "the-brave-little-tailor",
+  "title": "The Brave Little Tailor",
+  "classicSourceTitle": "The Gallant Tailor",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Brothers Grimm, translated by Lucy Crane",
+    "blockCount": 88,
+    "verseCount": 0,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-10.md"
+      },
+      {
+        "id": "page-11",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-11.md"
+      },
+      {
+        "id": "page-12",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-12.md"
+      },
+      {
+        "id": "page-13",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-13.md"
+      },
+      {
+        "id": "page-14",
+        "title": "The Gallant Tailor",
+        "targetPath": "editions/full-classic/pages/page-14.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "a-tailors-breakfast",
+        "title": "A Tailor's Breakfast",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "seven-in-one-sweep",
+        "title": "Seven in One Sweep",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "the-stone-and-the-cheese",
+        "title": "The Stone and the Cheese",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "the-bird-that-flew",
+        "title": "The Bird That Flew",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "carrying-a-tree",
+        "title": "Carrying a Tree",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "cherries-and-a-giants-home",
+        "title": "Cherries and a Giant's Home",
+        "targetPath": "chapters/06.md"
+      },
+      {
+        "id": "a-bed-too-big",
+        "title": "A Bed Too Big",
+        "targetPath": "chapters/07.md"
+      },
+      {
+        "id": "a-royal-invitation",
+        "title": "A Royal Invitation",
+        "targetPath": "chapters/08.md"
+      },
+      {
+        "id": "two-quarrelling-giants",
+        "title": "Two Quarrelling Giants",
+        "targetPath": "chapters/09.md"
+      },
+      {
+        "id": "the-frightened-unicorn",
+        "title": "The Frightened Unicorn",
+        "targetPath": "chapters/10.md"
+      },
+      {
+        "id": "the-boar-and-the-apples",
+        "title": "The Boar and the Apples",
+        "targetPath": "chapters/11.md"
+      },
+      {
+        "id": "an-honourable-reward",
+        "title": "An Honourable Reward",
+        "targetPath": "chapters/12.md"
+      },
+      {
+        "id": "the-real-brave-tailor",
+        "title": "The Real Brave Tailor",
+        "targetPath": "chapters/13.md"
+      }
+    ],
+    "words": 1471
+  },
+  "historicCount": 3,
+  "generatedPlannedCount": 13,
+  "notes": "Actual Classic and Modern manuscripts retained in this docs-only package. Target paths are plans, not already active public files. No book.json, no catalogue activation, original art hold and privacy-safe WIF path unresolved."
+}

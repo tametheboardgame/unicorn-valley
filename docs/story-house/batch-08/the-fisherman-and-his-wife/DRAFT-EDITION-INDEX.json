@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "id": "the-fisherman-and-his-wife",
+  "title": "The Fisherman and His Wife",
+  "classicSourceTitle": "The Fisherman and His Wife",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Brothers Grimm, translated by Lucy Crane",
+    "blockCount": 110,
+    "verseCount": 6,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-10.md"
+      },
+      {
+        "id": "page-11",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-11.md"
+      },
+      {
+        "id": "page-12",
+        "title": "The Fisherman and His Wife",
+        "targetPath": "editions/full-classic/pages/page-12.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "the-flounder-in-the-net",
+        "title": "The Flounder in the Net",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "one-little-wish",
+        "title": "One Little Wish",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "a-cottage-with-a-garden",
+        "title": "A Cottage with a Garden",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "a-stone-castle",
+        "title": "A Stone Castle",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "a-crown-of-gold",
+        "title": "A Crown of Gold",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "ruler-of-many-lands",
+        "title": "Ruler of Many Lands",
+        "targetPath": "chapters/06.md"
+      },
+      {
+        "id": "the-highest-seat",
+        "title": "The Highest Seat",
+        "targetPath": "chapters/07.md"
+      },
+      {
+        "id": "the-sun-and-the-moon",
+        "title": "The Sun and the Moon",
+        "targetPath": "chapters/08.md"
+      },
+      {
+        "id": "the-last-wish",
+        "title": "The Last Wish",
+        "targetPath": "chapters/09.md"
+      },
+      {
+        "id": "enough-at-last",
+        "title": "Enough at Last",
+        "targetPath": "chapters/10.md"
+      }
+    ],
+    "words": 1210
+  },
+  "historicCount": 3,
+  "generatedPlannedCount": 10,
+  "notes": "Actual Classic and Modern manuscripts retained in this docs-only package. Target paths are plans, not already active public files. No book.json, no catalogue activation, original art hold and privacy-safe WIF path unresolved."
+}

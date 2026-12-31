@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only preflight qualified, not release ready",
+  "classicBlocks": 110,
+  "classicPages": 12,
+  "verseBlocks": 6,
+  "allClassicTextExactlyMatchesSource": true,
+  "modernChapters": 10,
+  "modernWords": 1210,
+  "modernPlans": 10,
+  "classicCompatibleModernPlans": 6,
+  "historicEligible": 3,
+  "modernHistoricCompatible": 0,
+  "allAnchorsAndAssetBlobsVerified": true,
+  "publicationStatus": "source-only; no manifest or public files",
+  "method": "Reconstruct each actual paged Classic marker and paragraph/verse content; exact source block identity, full order and whitespace-preserving verse lines verified. Every planned Modern/related Classic anchor, qualified historic placement anchor, checkpoint art path and exact Git blob identity matched actual source/manuscript. No public manifest, catalogue, runtime or protected CI checked at source-only stage.",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}

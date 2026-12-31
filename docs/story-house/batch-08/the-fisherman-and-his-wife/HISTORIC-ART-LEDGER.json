@@ -1,0 +1,144 @@
+{
+  "title": "The Fisherman and His Wife",
+  "catalogueTitle": "The Fisherman and His Wife",
+  "rights": "Brothers Grimm, English translator Lucy Crane (1842–1882), illustrator Walter Crane (1845–1915). Actual PG19068 2006 transcription of the 1963 Dover unabridged republication explicitly identified as Macmillan 1886 text; original historical material separately verified from original London Macmillan 1882 physical witness now identified and independently reverified via exact SHA and rendered physical leaves. Original text and original Crane illustrations public domain in UK and US; later Dover cover and design excluded.",
+  "assets": [
+    {
+      "id": "crane-celestial-wish-headpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-117.jpg",
+      "sourceJpegProof": {
+        "sha256": "adcdde0948092888320ad0df1a441f8e9e8a625d4c3c971d2ea2107ebe97bf75",
+        "sizeBytes": 60444,
+        "dimensions": [
+          640,
+          216
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "A richly dressed woman points towards a crescent moon from a curtained bed beside royal ornaments.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": false,
+      "review": "The original opening ornament anticipates late wishes. Keep in Classic only; Modern council and later wishes differ.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 126,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        640,
+        216
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-fisherman-and-his-wife/historic-art/crane-celestial-wish-headpiece.webp",
+      "futureOutputPath": "illustrations/historic/crane-celestial-wish-headpiece.webp",
+      "outputProof": {
+        "sha256": "21316254ad4b5850b254158351ba0036a6ffe936f08101b7c106c07ef734c668",
+        "sizeBytes": 115898,
+        "gitBlobSha": "4bdbd9510e5e7ef5733a156dd37ca0429ae7304e",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    },
+    {
+      "id": "crane-fisherman-initial-t",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-117t.jpg",
+      "sourceJpegProof": {
+        "sha256": "7ca850651b4166c0d260274a093698892fad5888e1b70bc5431244db2bb022bf",
+        "sizeBytes": 6388,
+        "dimensions": [
+          120,
+          117
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "Decorative letter T frames a fisherman and a flounder hanging from his fishing line.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": false,
+      "review": "Original Classic initial; Modern net release and safe depiction differ, so not Modern companion art.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 126,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        120,
+        117
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-fisherman-and-his-wife/historic-art/crane-fisherman-initial-t.webp",
+      "futureOutputPath": "illustrations/historic/crane-fisherman-initial-t.webp",
+      "outputProof": {
+        "sha256": "0a29d04e97de39ac3be7541c5b2d72768070f8a8473bf0f07fc31a8f9456b65c",
+        "sizeBytes": 10810,
+        "gitBlobSha": "62dd5f4cf17d3112f03d519af232fe1ee07c2f40",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    },
+    {
+      "id": "crane-old-hovel-tailpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-125.jpg",
+      "sourceJpegProof": {
+        "sha256": "5247d172ed614e59b65c646cc3ae45e9f6753077902a0d2ec383ceb054af2fd5",
+        "sizeBytes": 81733,
+        "dimensions": [
+          480,
+          506
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "A weary couple sit in a small fishing hut doorway framed by a net, fish and curling ornamental lines.",
+      "classicAnchor": {
+        "chapterId": "page-12",
+        "blockId": "p110"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": true,
+      "review": "Faithful original ending. Modern ends with reconciliation and repairs, so Classic-only and candidate Classic cover; no Modern cover.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 134,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        480,
+        506
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-fisherman-and-his-wife/historic-art/crane-old-hovel-tailpiece.webp",
+      "futureOutputPath": "illustrations/historic/crane-old-hovel-tailpiece.webp",
+      "outputProof": {
+        "sha256": "970d02ec4b11b706f52c64dc85d1ef6abbefcd99103bad5953428ed2be487603",
+        "sizeBytes": 175688,
+        "gitBlobSha": "803456d3b1c0a364bfe0f489c9887ee850abfe7a",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    }
+  ],
+  "excluded": [
+    {
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-117-title.jpg",
+      "reason": "Heading lettering, not an independent story illustration; heading preserved as actual textual title."
+    }
+  ],
+  "physicalSource": {
+    "url": "https://archive.org/details/householdstories00grimrich",
+    "pdfUrl": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "sha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "sizeBytes": 19244175,
+    "leafCount": 322,
+    "metadata": {
+      "identifier": "householdstories00grimrich",
+      "title": "Household stories",
+      "date": "1882",
+      "publisher": "London : Macmillan",
+      "creator": [
+        "Grimm, Wilhelm, 1786-1859",
+        "Crane, Walter, 1845-1915",
+        "Grimm, Jacob, 1785-1863"
+      ],
+      "contributor": "University of California Libraries",
+      "possible-copyright-status": "NOT_IN_COPYRIGHT"
+    }
+  }
+}

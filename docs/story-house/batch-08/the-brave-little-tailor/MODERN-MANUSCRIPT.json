@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "the-brave-little-tailor",
+  "title": "The Brave Little Tailor",
+  "status": "source-only; not activated",
+  "author": "Traditional tale, original Everhorn age-seven retelling",
+  "sourceURL": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+  "editorialNotes": "The approved catalogue title is The Brave Little Tailor; the actual Lucy Crane named Classic heading is The Gallant Tailor, explicitly preserved. Modern version changes 'Seven at one blow!' into 'Seven in One Sweep!' with no insects killed; replaces deception, brutal giants, harming unicorn, dangerous boar chase and coercive marriage with clever safe cooperation, real consent and honest disclosure. Modern scene drawings that conflict with historical harm or plot remain unmapped to Classic.",
+  "chapterCount": 13,
+  "words": 1471,
+  "chapters": [
+    {
+      "id": "a-tailors-breakfast",
+      "title": "A Tailor's Breakfast",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:a-tailors-breakfast -->\nOne summer morning a young tailor named Finn sat by the window of his little shop, stitching a blue jacket. A woman came along the street selling jars of delicious berry jelly. Finn bought a little, spread it on bread and placed it beside his sewing basket. Just as he finished a sleeve, seven flies buzzed through the open window and settled near his breakfast. Finn gently swept all seven outside with the end of a cloth, without hurting a single one. \"Seven in one sweep!\" he said proudly. He thought it was a wonderful little triumph and decided to make himself a belt with those very words stitched across it.\n",
+      "words": 111
+    },
+    {
+      "id": "seven-in-one-sweep",
+      "title": "Seven in One Sweep",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:seven-in-one-sweep -->\nFinn was so pleased with his new belt that he decided to go travelling. He packed a piece of cheese, a sewing kit and a small loaf in his cloth bag. At the end of the street he noticed a little bird caught in a tangle of soft threads. He freed it carefully. The bird fluttered around him and settled on a nearby branch. Finn set off over the hills, whistling a cheerful tune. On the highest hill he discovered a giant sitting on a rock. \"Good morning!\" called Finn. The giant looked at the tiny traveller and laughed. Then he noticed the words on the belt and wondered what feats this little man had accomplished.\n",
+      "words": 116
+    },
+    {
+      "id": "the-stone-and-the-cheese",
+      "title": "The Stone and the Cheese",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:the-stone-and-the-cheese -->\n\"Show me how strong you are,\" said the giant. He picked up a stone from a magical spring, squeezed it, and water dripped between his fingers. \"Can you do that?\" Finn did not think he could squeeze a stone, so he took out the soft cheese from his bag. He squeezed it, and a little whey ran into his palm. The giant stared. Finn laughed and explained, \"Mine is cheese, of course. You have great strength, and I have a useful imagination!\" The giant was so amused that he sat down beside Finn, and they shared the cheese and bread. Then he thought of another challenge.\n",
+      "words": 106
+    },
+    {
+      "id": "the-bird-that-flew",
+      "title": "The Bird That Flew",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:the-bird-that-flew -->\nThe giant picked up another stone and tossed it a very long way across an empty meadow. It landed harmlessly on the grass. \"Can you throw something that never comes back?\" he asked. Finn spotted the little bird he had freed earlier, perched happily on a branch. \"Watch!\" he said softly. The bird spread its wings and flew high into the sky, until it was only a dot. The giant whistled in admiration. \"You have done more with a little bird than I can do with a great rock,\" he said. Finn smiled. \"The bird did all the clever flying!\" They continued together towards the forest.\n",
+      "words": 106
+    },
+    {
+      "id": "carrying-a-tree",
+      "title": "Carrying a Tree",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:carrying-a-tree -->\nA storm had knocked a large oak tree across the path. \"I can lift that,\" said the giant, and he took hold of the trunk. Finn could not possibly lift the branches himself. Instead he fetched a round log to use as a roller. Together they eased the great tree to the side of the path. As the giant pulled, Finn guided the smaller branches from a safe distance. The giant realised that Finn's plan made the work much easier. Soon the road was clear. \"A big friend and a little friend working together can be stronger than either one alone,\" said Finn. The giant nodded and invited him to share cherries from a nearby tree.\n",
+      "words": 116
+    },
+    {
+      "id": "cherries-and-a-giants-home",
+      "title": "Cherries and a Giant's Home",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:cherries-and-a-giants-home -->\nThe giant could reach the tallest cherries, but he was so large that he could not crawl beneath the low branches. Finn picked the little cherries that were close to the ground. They filled a basket together and ate their fruit in the shade. Then the giant invited Finn to meet his friends. They lived in a huge wooden house at the edge of the forest. Finn stared at the enormous tables, chairs and bowls. \"Your cups are bigger than my sewing basket!\" he laughed. Everyone welcomed him, though they were surprised that someone so small could be so bold. When bedtime came, they offered him the biggest bed he had ever seen.\n",
+      "words": 113
+    },
+    {
+      "id": "a-bed-too-big",
+      "title": "A Bed Too Big",
+      "targetPath": "chapters/07.md",
+      "markdown": "<!-- block:a-bed-too-big -->\nThe bed was so enormous that Finn decided he would be more comfortable curled up on a little bench in the corner. He folded his travelling coat into a pillow and fell asleep. During the night, one of the giants bumped the bed while carrying a huge blanket. The old frame gave a creak and collapsed into a heap of cushions. The giants woke up in a fright, thinking their little guest might be under them. But in the morning Finn appeared, yawning and quite all right. Everyone was relieved, and they repaired the bed together. After breakfast Finn thanked his new friends, fastened his belt and set off towards a beautiful city.\n",
+      "words": 113
+    },
+    {
+      "id": "a-royal-invitation",
+      "title": "A Royal Invitation",
+      "targetPath": "chapters/08.md",
+      "markdown": "<!-- block:a-royal-invitation -->\nBy the time Finn reached the city, he was tired from walking. He rested on a bench in the palace courtyard and soon fell asleep. Several palace guards noticed his unusual belt. \"Seven in one sweep!\" they whispered. \"He must be a very bold traveller.\" When Finn woke, a royal messenger invited him to meet the king. The king asked whether he would help with three problems that had been troubling the kingdom. Finn said that he did not have great strength, but he was good at finding clever solutions. The king introduced him to Princess Linnea, who loved helping the people and animals of the kingdom. \"Let's see what you can do,\" she said with a smile.\n",
+      "words": 118
+    },
+    {
+      "id": "two-quarrelling-giants",
+      "title": "Two Quarrelling Giants",
+      "targetPath": "chapters/09.md",
+      "markdown": "<!-- block:two-quarrelling-giants -->\nThe first problem was two giants who lived in the wood. They were both very good at building, but whenever they disagreed, their noisy quarrels frightened the woodland animals. Finn found them arguing over which path belonged to whom. He hung two little bells on a fence, one on each side. \"When one of you speaks, let the other ring their bell only when they have finished listening,\" he suggested. At first the giants forgot, and both bells rang together. Soon they began to laugh. Then they took turns explaining what they needed. They agreed to share the path and build a lovely bridge for everyone. Finn returned to the palace with good news and no one had been hurt.\n",
+      "words": 120
+    },
+    {
+      "id": "the-frightened-unicorn",
+      "title": "The Frightened Unicorn",
+      "targetPath": "chapters/10.md",
+      "markdown": "<!-- block:the-frightened-unicorn -->\nNext, a unicorn had been racing about the forest, knocking over young saplings. Princess Linnea thought it might be frightened rather than wicked. Finn found the beautiful creature beside a thorny bush, with a twig tangled in its long silver mane. He spoke softly and waited at a safe distance. When the unicorn calmed down, a trusted animal keeper came to help. They gently freed the twig and offered the unicorn a slice of apple. It shook its mane, gave a happy whinny and trotted away among the trees. When Finn and Linnea told the king, he was delighted that the forest was peaceful again and the unicorn was unharmed.\n",
+      "words": 110
+    },
+    {
+      "id": "the-boar-and-the-apples",
+      "title": "The Boar and the Apples",
+      "targetPath": "chapters/11.md",
+      "markdown": "<!-- block:the-boar-and-the-apples -->\nThe third problem was a wild boar that had wandered into gardens and turned over the vegetables. Finn did not try to chase it. Instead he and the animal keepers gathered a basket of fallen apples. They placed a few along a path leading away from the village, towards an old woodland chapel where the keepers had made a secure enclosure. The boar followed its nose and calmly ate the fruit. The keepers could then guide it back to a quiet part of the forest where it would find proper food. Everyone cheered when the gardens were safe again. Finn thanked the keepers, knowing that their knowledge was just as important as his own clever plan.\n",
+      "words": 116
+    },
+    {
+      "id": "an-honourable-reward",
+      "title": "An Honourable Reward",
+      "targetPath": "chapters/12.md",
+      "markdown": "<!-- block:an-honourable-reward -->\nThe king thanked Finn for solving all three problems without frightening or harming anyone. \"Would you like to help look after the kingdom?\" he asked. Finn was delighted to accept. Over the following months he and Princess Linnea worked together, making warm clothes for people who needed them, repairing shelters and listening to the wisdom of their neighbours. They became very good friends and, when they both felt ready, chose to marry. The wedding was a joyful celebration, with fresh flowers and music in the palace garden. Finn still wore his little burgundy belt, and he promised he would never forget the cleverness and kindness he had learned on his travels.\n",
+      "words": 111
+    },
+    {
+      "id": "the-real-brave-tailor",
+      "title": "The Real Brave Tailor",
+      "targetPath": "chapters/13.md",
+      "markdown": "<!-- block:the-real-brave-tailor -->\nOne night Linnea heard Finn talking in his sleep about waistcoats and sewing needles. The next morning she asked about his old life. Finn told her the whole story: the seven flies, the cheese, the bird and the giants. They both laughed at how his little belt had been misunderstood! Some people were surprised that a tailor had become a royal helper. Finn showed them how his sewing skills could be useful, and explained that bravery meant being honest, admitting when you needed help and doing the right thing. Linnea agreed. Together they made the kingdom kinder. And if little children asked about Finn's remarkable belt, he would smile and say, \"Seven in one sweep!\"\n",
+      "words": 115
+    }
+  ]
+}

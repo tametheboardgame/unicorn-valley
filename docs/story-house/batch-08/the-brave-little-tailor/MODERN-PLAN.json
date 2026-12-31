@@ -1,0 +1,354 @@
+{
+  "title": "The Brave Little Tailor",
+  "sourceTitle": "The Gallant Tailor",
+  "bible": "Gentle original watercolor fairy-tale illustration for age seven, warm gold light, teal/forest green and berry accents, clear shapes, no film/game-derived design. Adult Finn: short dark wavy hair, warm brown skin, cream shirt, teal waistcoat, charcoal trousers, brown boots, practical brown cloth bag, burgundy belt with abstract decorative embroidery (no legible generated text; prose tells its words). Main giant: ginger beard, moss-green tunic, broad kind face, much larger scale. Two quarrelling giants: one auburn hair/brown tunic, one black beard/olive tunic; distinct from first woodland giant. Princess Linnea: adult, deep brown skin, dark curly hair, lilac dress, gold hairpin; dignified king, friendly court and appropriate proportions. One very small brown bird freely flying, exactly seven small flies in workshop scene where count clear, single silver-white unicorn with natural equine anatomy and one upright ivory horn, gentle wild boar realistic anatomy. Enchanted forest, cozy tailor workshop, wooden giant house, bright royal palace and open woodland chapel. Nonviolent clever cooperation: cloth sweep harmless, soft cheese, bird freely flying, safely move fallen tree using roller, cherries, bed collapse into cushions without injury, bell conversation, safe trained animal keeper helps unicorn, safe apple trail and boar keepers, adult consensual marriage and truth about trade. No blood, weapons, sword, no strangulation, rope restraint, horn damage, dangerous pursuit, violent giants, gender/appearance stereotypes, generated lettering or watermarks.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-a-tailors-breakfast",
+      "filename": "the-brave-little-tailor-01-a-tailors-breakfast.webp",
+      "modernAnchor": {
+        "chapterId": "a-tailors-breakfast",
+        "blockId": "a-tailors-breakfast"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Cozy medieval tailor workshop, adult Finn short dark wavy hair and warm brown skin, cream shirt teal waistcoat charcoal trousers, blue jacket on worktable, berry jelly jar and bread, exactly seven small flies outside open window; cloth held away gently, no injury or gore, no text lettering.",
+      "alt": "Finn gently sweeps seven tiny flies out of his sunny tailor’s shop.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-seven-in-one-sweep",
+      "filename": "the-brave-little-tailor-02-seven-in-one-sweep.webp",
+      "modernAnchor": {
+        "chapterId": "seven-in-one-sweep",
+        "blockId": "seven-in-one-sweep"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p014"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p014"
+      },
+      "classicCompatibility": "Candidate scene-compatible pending independent rendered image/anchor review.",
+      "prompt": "Finn walks along hill path with brown cloth bag and burgundy stitched belt (simple abstract embroidery, no legible generated text), tiny safely freed bird on nearby branch, huge but friendly giant with ginger beard and moss green tunic sitting on distant broad rock, sunny pastoral landscape.",
+      "alt": "Finn sets off with his little travelling bag and meets a giant on the hill.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-the-stone-and-the-cheese",
+      "filename": "the-brave-little-tailor-03-the-stone-and-the-cheese.webp",
+      "modernAnchor": {
+        "chapterId": "the-stone-and-the-cheese",
+        "blockId": "the-stone-and-the-cheese"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p019"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p021"
+      },
+      "classicCompatibility": "Candidate scene-compatible pending independent rendered image/anchor review.",
+      "prompt": "Gentle humorous wide frame: giant beside magical spring holding wet smooth stone, Finn holds small piece of soft pale cheese and drops of whey, both amused, bread on cloth, exact same clothes, no aggression.",
+      "alt": "Finn shows the giant that a small piece of cheese can do something a stone cannot.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-the-bird-that-flew",
+      "filename": "the-brave-little-tailor-04-the-bird-that-flew.webp",
+      "modernAnchor": {
+        "chapterId": "the-bird-that-flew",
+        "blockId": "the-bird-that-flew"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p023"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p025"
+      },
+      "classicCompatibility": "Candidate scene-compatible pending independent rendered image/anchor review.",
+      "prompt": "Wide safe empty meadow, giant points to stone resting far away on grass; Finn gently gestures towards single small brown bird flying freely overhead, clear blue sky, both smiling, no person holding or throwing a bird.",
+      "alt": "A little bird flies freely into the blue sky as Finn and the giant watch.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-carrying-a-tree",
+      "filename": "the-brave-little-tailor-05-carrying-a-tree.webp",
+      "modernAnchor": {
+        "chapterId": "carrying-a-tree",
+        "blockId": "carrying-a-tree"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p028"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Giant carefully guides fallen oak trunk with safe wooden roller, Finn points from safe side path with hands clear, leafy branches off path, peaceful forest, no character underneath heavy tree.",
+      "alt": "Finn and the giant work together to move a fallen oak away from the path.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-cherries-and-a-giants-home",
+      "filename": "the-brave-little-tailor-06-cherries-and-a-giants-home.webp",
+      "modernAnchor": {
+        "chapterId": "cherries-and-a-giants-home",
+        "blockId": "cherries-and-a-giants-home"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p035"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Giant reaches high cherries while Finn holds basket of low fruit, huge timber giant house visible through woods, friendly warm afternoon, same ginger beard moss-green giant and teal Finn, no climbing/falling.",
+      "alt": "Finn and his giant friend gather cherries together beside the woodland house.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-07-a-bed-too-big",
+      "filename": "the-brave-little-tailor-07-a-bed-too-big.webp",
+      "modernAnchor": {
+        "chapterId": "a-bed-too-big",
+        "blockId": "a-bed-too-big"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p040"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Cozy giant wooden house at morning, enormous bed frame safely collapsed into fluffy cushions, Finn standing rested on bench in corner, friendly giants looking relieved, no one in wreckage, gentle warm light.",
+      "alt": "Finn is perfectly safe on a little bench even though the enormous bed has collapsed.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-08-a-royal-invitation",
+      "filename": "the-brave-little-tailor-08-a-royal-invitation.webp",
+      "modernAnchor": {
+        "chapterId": "a-royal-invitation",
+        "blockId": "a-royal-invitation"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p043"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Sunlit fairytale palace courtyard, Finn awakens on public bench wearing burgundy embroidered belt, respectful palace messenger and guards in soft blue uniforms, Princess Linnea adult deep brown skin, dark curly hair, lilac dress and gold hairpin, kindly king; no weapons displayed or text.",
+      "alt": "Finn receives a royal invitation to help with three unusual problems.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-09-two-quarrelling-giants",
+      "filename": "the-brave-little-tailor-09-two-quarrelling-giants.webp",
+      "modernAnchor": {
+        "chapterId": "two-quarrelling-giants",
+        "blockId": "two-quarrelling-giants"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p057"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Two distinct enormous giants, one auburn hair brown tunic and one black beard olive tunic, facing across safe woodland fence with two small simple bells, Finn stands on ground between at safe distance, both giants amused, animals peeking happily, no rocks or conflict weapons.",
+      "alt": "Finn helps two quarrelling giants listen to each other using a pair of little bells.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-10-the-frightened-unicorn",
+      "filename": "the-brave-little-tailor-10-the-frightened-unicorn.webp",
+      "modernAnchor": {
+        "chapterId": "the-frightened-unicorn",
+        "blockId": "the-frightened-unicorn"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p071"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Beautiful gentle silver-white unicorn with single straight ivory horn, long silver mane with small twig, safely calm on wide forest path, adult Finn kneels a few feet away hands open, trained animal keeper gently frees twig and Princess Linnea watches, no ropes, axes, injury or trapped horn.",
+      "alt": "Finn and an animal keeper help a frightened unicorn without hurting it.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-11-the-boar-and-the-apples",
+      "filename": "the-brave-little-tailor-11-the-boar-and-the-apples.webp",
+      "modernAnchor": {
+        "chapterId": "the-boar-and-the-apples",
+        "blockId": "the-boar-and-the-apples"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-12",
+        "blockId": "p075"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Safe rural forest edge, wild boar calmly eating fallen red apples near open old stone chapel with secure low enclosure and adult keepers at safe distance, Finn and Linnea watch from path, no pursuit, teeth closeup or confinement distress.",
+      "alt": "A wild boar follows a trail of apples while the animal keepers guide it away from the gardens.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-12-an-honourable-reward",
+      "filename": "the-brave-little-tailor-12-an-honourable-reward.webp",
+      "modernAnchor": {
+        "chapterId": "an-honourable-reward",
+        "blockId": "an-honourable-reward"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-12",
+        "blockId": "p078"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Adult Princess Linnea with dark curly hair and lilac dress, adult Finn teal coat and burgundy embroidered belt, smiling freely at festive palace garden wedding, simple white and purple flowers, king and guests warmly celebrating, no crowns required and no threatening guards.",
+      "alt": "Finn and Princess Linnea choose to marry after working together to help their kingdom.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-13-the-real-brave-tailor",
+      "filename": "the-brave-little-tailor-13-the-real-brave-tailor.webp",
+      "modernAnchor": {
+        "chapterId": "the-real-brave-tailor",
+        "blockId": "the-real-brave-tailor"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-13",
+        "blockId": "p079"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held: Modern safety, character context or action differs from named Classic; do not auto-map.",
+      "prompt": "Warm palace sewing room, adult Finn and Linnea laughing as he gently displays burgundy embroidered belt, simple sewing basket, needles safely in pincushion, children and neighbours watch happily, sunlight, no legible generated wording.",
+      "alt": "Finn tells Linnea and their neighbours the true story of his clever little belt.",
+      "status": "planned_not_generated"
+    }
+  ],
+  "historicAssets": [
+    {
+      "id": "crane-woodland-giants-headpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-126.jpg",
+      "sourceJpegProof": {
+        "sha256": "4bf311e2715d53cc193e317a097bfb601156e9e9620bcea2e26356f3794366e6",
+        "sizeBytes": 55724,
+        "dimensions": [
+          640,
+          218
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "Two enormous men lie asleep beneath leafy trees in a dark ornamental woodland headpiece.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": false,
+      "review": "Original opening composition anticipates sleeping giants; no visible blood, Classic-only. Modern giants listen and resolve quarrel without violence, so not compatible.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 135,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        640,
+        218
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-brave-little-tailor/historic-art/crane-woodland-giants-headpiece.webp",
+      "futureOutputPath": "illustrations/historic/crane-woodland-giants-headpiece.webp",
+      "outputProof": {
+        "sha256": "829fdb4303bd5af4074804e8ead4a190b7a443d7cdca8cdb08b7ce3fba79a4d0",
+        "sizeBytes": 114584,
+        "gitBlobSha": "1cbf1f5b342da08e151623fcca801b89043f1607",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    },
+    {
+      "id": "crane-tailor-initial-o",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-126o.jpg",
+      "sourceJpegProof": {
+        "sha256": "6f4496365287600ab2be77d74fe3c4e92cef4d9dd1db2d6ba8111dfe9b7347a9",
+        "sizeBytes": 6498,
+        "dimensions": [
+          120,
+          118
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "An ornate letter O frames a seated tailor holding a needle and working on his sewing.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": {
+        "chapterId": "a-tailors-breakfast",
+        "blockId": "a-tailors-breakfast"
+      },
+      "classicCoverCandidate": false,
+      "review": "Small original initial letter. Tailor sewing scene also compatible with Modern opening; may be used as historic companion after exact anchor check.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 135,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        120,
+        118
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-brave-little-tailor/historic-art/crane-tailor-initial-o.webp",
+      "futureOutputPath": "illustrations/historic/crane-tailor-initial-o.webp",
+      "outputProof": {
+        "sha256": "f82eabf36c27939ae87588f5b4a1ba340527efd52d10b6e1329a4ded37886c4c",
+        "sizeBytes": 10910,
+        "gitBlobSha": "4b3309fea11b92c5c142bd1e3f9b9b80ff4b39cd",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": true
+    },
+    {
+      "id": "crane-seven-at-one-blow-tailpiece",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-134.jpg",
+      "sourceJpegProof": {
+        "sha256": "919f77460f9bd4dbcba9c434db26e294e2d27ad4248488359e059434e3c8fbd5",
+        "sizeBytes": 69818,
+        "dimensions": [
+          480,
+          494
+        ]
+      },
+      "physicalMatchStatus": "verified direct current actual physical 1882 page rendering matched named Gutenberg source artwork",
+      "alt": "A stylised little tailor holds a yard measure within a ribbon reading ‘Seven at one blow’, surrounded by flies.",
+      "classicAnchor": {
+        "chapterId": "page-14",
+        "blockId": "p088"
+      },
+      "modernAnchor": null,
+      "classicCoverCandidate": true,
+      "review": "Historic ornamental text and tiny stylised flies include original violent boast, no graphic gore. Classic-only; Modern belt says Seven in One Sweep and flies unharmed. Candidate alternate Classic cover only.",
+      "status": "qualified historic source and durable exact WebP; independent final placement/continuity review still required; docs-only, unactivated",
+      "physicalLeaf": 143,
+      "physicalSourceSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "dimensions": [
+        480,
+        494
+      ],
+      "checkpointPath": "docs/story-house/batch-08/the-brave-little-tailor/historic-art/crane-seven-at-one-blow-tailpiece.webp",
+      "futureOutputPath": "illustrations/historic/crane-seven-at-one-blow-tailpiece.webp",
+      "outputProof": {
+        "sha256": "dd48a46937030c6b096ad8201bed81d2b75bdc327f9d5bc6ba7968fcc0d9c3ac",
+        "sizeBytes": 129260,
+        "gitBlobSha": "7121d8b2ab1a137ebeabc7e917f5a5cbc3905255",
+        "transform": "Lossless RGB decode-to-WebP conversion; output dimensions and all decoded pixels verified equal to actual source JPEG; exact remote Git blob verified."
+      },
+      "modernEligible": false
+    }
+  ],
+  "generationStatus": "not started. Account-wide 429, earliest retry 2027-01-06T09:47:21Z; no alternative provider or spending."
+}

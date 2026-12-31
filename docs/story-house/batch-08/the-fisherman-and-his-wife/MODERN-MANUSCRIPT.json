@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "the-fisherman-and-his-wife",
+  "title": "The Fisherman and His Wife",
+  "status": "source-only; not activated",
+  "author": "Traditional tale, original Everhorn age-seven retelling",
+  "sourceURL": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+  "editorialNotes": "Modern sympathetic Mina and Tom learn gratitude together; the fisherman frees a living flounder unharmed, asks for sound shelter then increasingly grand wishes. Keep six escalating requests, weather and the final return. The religious role of Pope in the named Classic becomes secular Great Council leader in the Modern retelling; no claim Modern is unabridged. Historic art remains Classic-only where hook imagery, power iconography or unhappy ending conflicts with gentler Modern.",
+  "chapterCount": 10,
+  "words": 1210,
+  "chapters": [
+    {
+      "id": "the-flounder-in-the-net",
+      "title": "The Flounder in the Net",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:the-flounder-in-the-net -->\nA fisherman called Tom and his wife Mina lived in a little wooden hut above a wide golden beach. The roof leaked when it rained, and the wind whistled between the boards. Yet each morning Tom enjoyed watching the sea sparkle. One calm day, as he drew his fishing net carefully towards the shore, a large silver flounder wriggled inside it. To Tom's astonishment, the fish spoke. \"Please set me free. I am an enchanted prince!\" Tom loosened the net and let the flounder slip back into the clear shallows. \"Thank you!\" called the fish. \"If ever you need something, come and ask me.\" Tom smiled and went home with a wonderful story to tell.\n",
+      "words": 115
+    },
+    {
+      "id": "one-little-wish",
+      "title": "One Little Wish",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:one-little-wish -->\nMina listened to Tom's story with wide eyes. \"An enchanted fish!\" she said. Just then a drop of rain fell through the roof and landed in her teacup. \"A dry, warm cottage would make a real difference to us. Would you mind asking the fish for one?\" Tom thought a sound roof was a sensible wish. He returned to the beach, where the sea had turned a strange green and yellow. Standing well away from the waves, he called,\n\nLittle fish beneath the foam,  \nCan you hear me from your home?  \nHere I stand with one small plea;  \nWhat will your wise answer be?\n\nThe flounder appeared. When Tom explained their wish, the fish nodded. \"Go home,\" it said. \"Your cottage is waiting.\"\n",
+      "words": 123
+    },
+    {
+      "id": "a-cottage-with-a-garden",
+      "title": "A Cottage with a Garden",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:a-cottage-with-a-garden -->\nIn place of their little hut stood a lovely cottage with a blue door, neat windows and a sturdy roof. Mina was sitting on the bench outside. She ran to greet Tom. Inside there was a comfortable bed, a warm kitchen and shelves filled with bowls and pots. At the back lay a garden with apple trees, vegetables and a few cheerful ducks. Over supper, Tom said, \"What more could we want?\" For a while they were very happy. But as the days passed, Mina began looking at larger houses on the road into the town. One evening she said, \"Just imagine having a castle of our own!\" Tom looked around their cosy kitchen and wondered why the cottage was no longer enough.\n",
+      "words": 123
+    },
+    {
+      "id": "a-stone-castle",
+      "title": "A Stone Castle",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:a-stone-castle -->\nTom did not want to trouble the fish again. \"We have a warm home already,\" he said. But Mina was sure a castle would make them even happier. Tom agreed to ask, though he felt uneasy. At the beach the sea had darkened to purple, blue and grey. He called the little rhyme once more. The flounder listened, then told him to go home. There stood an enormous stone castle where their cottage had been. Its rooms shone with crystal chandeliers, its gardens stretched farther than Tom could see, and the cook had prepared a grand feast. Mina admired every splendid room. But the next morning she looked across the countryside and thought of another wish.\n",
+      "words": 116
+    },
+    {
+      "id": "a-crown-of-gold",
+      "title": "A Crown of Gold",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:a-crown-of-gold -->\n\"If we have a castle, why should I not be queen of all the land?\" Mina asked. Tom told her that a crown came with the responsibility of looking after people. \"I know,\" she replied, \"but imagine how splendid it would be!\" He went back to the beach, where a grey sea rolled over the rocks. When he called the rhyme, the fish granted the wish again. Mina now sat in a great throne room with a golden crown and a sparkling sceptre. Musicians played, and people waited patiently to ask for her help. Soon Mina discovered that being queen meant making difficult decisions and listening to many different people. Instead of learning to do those things, she began dreaming about ruling even more lands.\n",
+      "words": 125
+    },
+    {
+      "id": "ruler-of-many-lands",
+      "title": "Ruler of Many Lands",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:ruler-of-many-lands -->\nMina wanted to become empress over many kingdoms. Tom shook his head. \"Each village and town has its own needs. How could one person look after them all?\" But she persuaded him to ask again. This time the sea was almost black, and white foam flew across the water. Tom stayed safely on high ground and called to the flounder. \"Go home,\" said the fish, rather more quietly than before. The palace now glittered with enormous golden doors, and a map of many kingdoms hung in the hall. Mina wore taller, grander robes. Yet she was too busy counting all her new possessions to notice the sunset shining through the windows. Tom missed their small cottage and the apple trees.\n",
+      "words": 120
+    },
+    {
+      "id": "the-highest-seat",
+      "title": "The Highest Seat",
+      "targetPath": "chapters/07.md",
+      "markdown": "<!-- block:the-highest-seat -->\nEven being empress did not satisfy Mina. She wished to sit in the highest seat of the Great Council, where rulers from across the world came to listen. Tom sighed. \"You could already do so much good. Why do you need everyone to listen only to you?\" Nevertheless he returned to the shore. Mountains of waves heaved beneath a strange sky, dark red at the edges. He called the rhyme again, and the flounder granted the wish. Mina was welcomed into a grand round chamber lit by hundreds of lamps. People from many lands came to discuss how they could help each other. But she spoke only of herself. That night, although she had everything she had asked for, she could not sleep.\n",
+      "words": 123
+    },
+    {
+      "id": "the-sun-and-the-moon",
+      "title": "The Sun and the Moon",
+      "targetPath": "chapters/08.md",
+      "markdown": "<!-- block:the-sun-and-the-moon -->\nAt dawn Mina watched the sun rise beyond the sea. \"I have it!\" she exclaimed. \"I want to decide when the sun comes up and when the moon rises!\" Tom closed his eyes for a moment. \"The sun and moon belong to everyone,\" he said. \"Children need daylight to play, birds need night to rest, and plants need their own seasons. Even an enchanted fish should not have to change that.\" Mina was too excited to listen. Tom agreed to make one final visit, but this time he promised himself that he would speak honestly about what he believed. He wrapped his old scarf around his neck and walked towards the beach.\n",
+      "words": 112
+    },
+    {
+      "id": "the-last-wish",
+      "title": "The Last Wish",
+      "targetPath": "chapters/09.md",
+      "markdown": "<!-- block:the-last-wish -->\nA terrible storm had gathered. Great waves rose far out at sea and thunder rolled over the hills. Tom did not venture near the water. He stood beneath a sturdy shelter on the high path and called his little rhyme for the last time. When the silver flounder appeared below, Tom called, \"Mina wishes to command the sun and moon. But I think it is too much. We have forgotten all the kindness you have shown us.\" The flounder looked up at him with its wise dark eyes. \"Go home,\" it said. \"You will find things just as they were before.\" The wind began to ease. Tom thanked the fish, and for the first time all day he felt calm.\n",
+      "words": 120
+    },
+    {
+      "id": "enough-at-last",
+      "title": "Enough at Last",
+      "targetPath": "chapters/10.md",
+      "markdown": "<!-- block:enough-at-last -->\nWhere the grand palace had stood, Tom found their old hut. Mina sat quietly beside the door, watching the storm clear. \"I thought one more wish would make me happy,\" she said, \"but every wish made me want another.\" Tom sat beside her. \"We can still make a good home,\" he replied. Together they repaired the roof, painted the door blue and planted a little garden. Neighbours helped, and they shared what they grew. When the sun shone, they enjoyed its warmth. When the moon appeared, they admired its light. They never called to the fish for another wish. Sometimes, on a clear morning, a silver flounder flickered beneath the waves. Tom and Mina waved and remembered that having enough, and noticing the good things around you, can be a kind of magic.\n",
+      "words": 133
+    }
+  ]
+}
