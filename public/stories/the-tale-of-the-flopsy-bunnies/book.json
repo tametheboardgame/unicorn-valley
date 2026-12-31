@@ -1,0 +1,1046 @@
+{
+  "schemaVersion": 2,
+  "id": "the-tale-of-the-flopsy-bunnies",
+  "title": "The Tale of the Flopsy Bunnies",
+  "description": "Six hungry little rabbits fall asleep among McGregor’s lettuces, but their parents and a clever little woodmouse hatch a daring rescue.",
+  "catalogueBlurb": "Six hungry bunnies, a clever little mouse and a gardener’s rather unexpected surprise.",
+  "cover": {
+    "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-01-flopsy-family.webp",
+    "alt": "Benjamin and Flopsy with six small rabbits in a sunny English garden."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/full-classic/potter-cover.webp",
+        "alt": "Mr McGregor walking away in a leafy garden with rabbits visible among cabbages."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Original 1909 illustrations by Beatrix Potter in The Tale of the Flopsy Bunnies",
+        "sourceUrl": "https://digital.lib.ku.edu/ku-speccoll/10454",
+        "notes": "Twenty-six original story plates and original frontispiece cropped from the dated 1909 Warne copy at Spencer Research Library, University of Kansas, Children 2976A. UK/US public domain; Potter died 1943 and KU marks this item Public Domain. Four paper-bag-over-head plates are Classic-only in the reader’s Modern adaptation."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-01-flopsy-family.webp",
+        "alt": "Benjamin and Flopsy with six small rabbits in a sunny English garden."
+      },
+      "rights": {
+        "status": "original",
+        "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Ten original scene-specific illustrations. Six rabbit children, family and Thomasina continuity visually reviewed; corrected scenes 04 and 10 for the exact child count and coherent anatomy. Exact staged PNG and WIF WebP independently verified."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "rabbits", "mice", "friendship", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Classics", "Adventure"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "readingMode": "flowing",
+      "chapters": [
+        {
+          "id": "hungry-family",
+          "title": "The Hungry Little Bunnies",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "unexpected-danger",
+          "title": "Something in the Grass",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "clever-mouse",
+          "title": "Thomasina's Clever Plan",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "window-surprise",
+          "title": "The Gardener's Surprise",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "christmas-thanks",
+          "title": "A Warm Thank You",
+          "path": "chapters/05.md"
+        }
+      ],
+      "author": "Beatrix Potter, retold by Quill",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Independent child-friendly Everhorn retelling of Potter’s 1909 public-domain work",
+          "sourceUrl": "https://digital.lib.ku.edu/ku-speccoll/10454",
+          "notes": "New age-seven-friendly UK English wording, safe folded-paper shade replaces paper bag over head, and no graphic injury; original complete text separately available."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Ten original scene-specific illustrations. Six rabbit children, family and Thomasina continuity visually reviewed; corrected scenes 04 and 10 for the exact child count and coherent anatomy. Exact staged PNG and WIF WebP independently verified."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1909,
+        "curatorNotes": "Independent modern retelling with separately selectable original historic and modern illustrations."
+      },
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Ten original scene-specific illustrations. Six rabbit children, family and Thomasina continuity visually reviewed; corrected scenes 04 and 10 for the exact child count and coherent anatomy. Exact staged PNG and WIF WebP independently verified."
+          },
+          "chapters": [
+            {
+              "chapterId": "hungry-family",
+              "illustrations": [
+                {
+                  "id": "generated-01-flopsy-family",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-01-flopsy-family.webp",
+                  "alt": "Benjamin and Flopsy with six small rabbits in a sunny English garden.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "flopsy-family"
+                },
+                {
+                  "id": "generated-02-lettuce-picnic",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-02-lettuce-picnic.webp",
+                  "alt": "Benjamin and six small bunnies approach the overgrown lettuce beside an old boot and jam pots.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "lettuce-picnic"
+                },
+                {
+                  "id": "generated-03-sleepy-bunnies",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-03-sleepy-bunnies.webp",
+                  "alt": "Six bunnies sleep beside the lettuce while Benjamin rests behind a loose folded paper shade, his head uncovered.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "sleepy-bunnies"
+                }
+              ]
+            },
+            {
+              "chapterId": "unexpected-danger",
+              "illustrations": [
+                {
+                  "id": "generated-04-mouse-meeting",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-04-mouse-meeting.webp",
+                  "alt": "The tiny brown woodmouse Thomasina wakes Benjamin behind the folded paper while six children sleep nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "mouse-meeting"
+                },
+                {
+                  "id": "generated-05-sack-of-bunnies",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-05-sack-of-bunnies.webp",
+                  "alt": "Mr McGregor counts six little rabbits beside an open sack while Thomasina watches from a jar.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "sack-of-bunnies"
+                },
+                {
+                  "id": "generated-06-flopsy-arrives",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-06-flopsy-arrives.webp",
+                  "alt": "Flopsy and Benjamin worry over the tied sack on the garden wall as Thomasina watches.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "flopsy-arrives"
+                }
+              ]
+            },
+            {
+              "chapterId": "clever-mouse",
+              "illustrations": [
+                {
+                  "id": "generated-07-mouse-rescue",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-07-mouse-rescue.webp",
+                  "alt": "The clever little mouse opens a hole in the sack and all six rescued bunnies emerge safely.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "mouse-rescue"
+                },
+                {
+                  "id": "generated-08-sack-swap",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-08-sack-swap.webp",
+                  "alt": "Benjamin and Flopsy fill the sack with three marrows, two turnips and an old shoe brush while the children are safely away.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "sack-swap"
+                }
+              ]
+            },
+            {
+              "chapterId": "window-surprise",
+              "illustrations": [
+                {
+                  "id": "generated-09-marrow-surprise",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-09-marrow-surprise.webp",
+                  "alt": "The startled gardeners discover vegetables in their sack while the parents comfort the youngest bunny outside.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "marrow-surprise"
+                }
+              ]
+            },
+            {
+              "chapterId": "christmas-thanks",
+              "illustrations": [
+                {
+                  "id": "generated-10-mouse-christmas",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-10-mouse-christmas.webp",
+                  "alt": "At Christmas, Thomasina wears the woollen hood, cloak, muff and mittens gifted by the rabbit family, surrounded by both parents and six children.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "mouse-christmas"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1909 illustrations by Beatrix Potter in The Tale of the Flopsy Bunnies",
+            "sourceUrl": "https://digital.lib.ku.edu/ku-speccoll/10454",
+            "notes": "Twenty-six original story plates and original frontispiece cropped from the dated 1909 Warne copy at Spencer Research Library, University of Kansas, Children 2976A. UK/US public domain; Potter died 1943 and KU marks this item Public Domain. Four paper-bag-over-head plates are Classic-only in the reader’s Modern adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "hungry-family",
+              "illustrations": [
+                {
+                  "id": "potter-original-08",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "Little rabbits asleep beside tall flowering lettuce.",
+                  "width": 850,
+                  "height": 828,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "sleepy-bunnies"
+                },
+                {
+                  "id": "potter-original-11",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Flopsy and Benjamin at their family burrow with their little rabbits.",
+                  "width": 849,
+                  "height": 982,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "flopsy-family"
+                },
+                {
+                  "id": "potter-original-14",
+                  "path": "illustrations/full-classic/potter-14.webp",
+                  "alt": "Benjamin and the children at Peter Rabbit and Mother’s original florists noticeboard.",
+                  "width": 860,
+                  "height": 893,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "flopsy-family"
+                },
+                {
+                  "id": "potter-original-17",
+                  "path": "illustrations/full-classic/potter-17.webp",
+                  "alt": "Peter Rabbit and his mother in the nursery garden, facing the hungry family at the fence.",
+                  "width": 813,
+                  "height": 971,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "flopsy-family"
+                },
+                {
+                  "id": "potter-original-20",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "Benjamin and the little bunnies crossing the green field towards the rubbish heap.",
+                  "width": 795,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "lettuce-picnic"
+                },
+                {
+                  "id": "potter-original-23",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Six little rabbits among the overgrown lettuces.",
+                  "width": 892,
+                  "height": 861,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "lettuce-picnic"
+                }
+              ]
+            },
+            {
+              "chapterId": "unexpected-danger",
+              "illustrations": [
+                {
+                  "id": "potter-original-29",
+                  "path": "illustrations/full-classic/potter-29.webp",
+                  "alt": "Thomasina Tittlemouse among an old jar and garden rubbish.",
+                  "width": 871,
+                  "height": 918,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "mouse-meeting"
+                },
+                {
+                  "id": "potter-original-41",
+                  "path": "illustrations/full-classic/potter-41.webp",
+                  "alt": "Mr McGregor’s hands drop a sleeping rabbit into the coarse sack.",
+                  "width": 774,
+                  "height": 932,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "sack-of-bunnies"
+                },
+                {
+                  "id": "potter-original-44",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "Mr McGregor tying the sack on top of the garden wall.",
+                  "width": 853,
+                  "height": 990,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "flopsy-arrives"
+                },
+                {
+                  "id": "potter-original-47",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Flopsy crossing the green field towards the wall.",
+                  "width": 849,
+                  "height": 996,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "flopsy-arrives"
+                }
+              ]
+            },
+            {
+              "chapterId": "clever-mouse",
+              "illustrations": [
+                {
+                  "id": "potter-original-50",
+                  "path": "illustrations/full-classic/potter-50.webp",
+                  "alt": "Thomasina sits beside the tied sack while Benjamin and Flopsy worry.",
+                  "width": 796,
+                  "height": 929,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "mouse-rescue"
+                },
+                {
+                  "id": "potter-original-53",
+                  "path": "illustrations/full-classic/potter-53.webp",
+                  "alt": "Benjamin and Flopsy beside the open sack with vegetables, all rescued bunnies nearby.",
+                  "width": 921,
+                  "height": 918,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "sack-swap"
+                },
+                {
+                  "id": "potter-original-56",
+                  "path": "illustrations/full-classic/potter-56.webp",
+                  "alt": "Rabbit faces hidden behind a leafy bush.",
+                  "width": 978,
+                  "height": 892,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "sack-swap"
+                }
+              ]
+            },
+            {
+              "chapterId": "window-surprise",
+              "illustrations": [
+                {
+                  "id": "potter-original-59",
+                  "path": "illustrations/full-classic/potter-59.webp",
+                  "alt": "Mr McGregor walks carrying the sack while the rabbits follow down a garden path.",
+                  "width": 790,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "window-listening"
+                },
+                {
+                  "id": "potter-original-62",
+                  "path": "illustrations/full-classic/potter-62.webp",
+                  "alt": "Rabbits watch the gardener disappear through the leafy garden arch.",
+                  "width": 801,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "window-listening"
+                },
+                {
+                  "id": "potter-original-65",
+                  "path": "illustrations/full-classic/potter-65.webp",
+                  "alt": "The bunnies approach the cottage window along a flower-filled path.",
+                  "width": 713,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "window-listening"
+                },
+                {
+                  "id": "potter-original-68",
+                  "path": "illustrations/full-classic/potter-68.webp",
+                  "alt": "The little rabbits gather beneath the kitchen window.",
+                  "width": 910,
+                  "height": 900,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "window-listening"
+                },
+                {
+                  "id": "potter-original-71",
+                  "path": "illustrations/full-classic/potter-71.webp",
+                  "alt": "The smallest bunny peeks from the windowsill near a potted geranium.",
+                  "width": 803,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "window-listening"
+                },
+                {
+                  "id": "potter-original-74",
+                  "path": "illustrations/full-classic/potter-74.webp",
+                  "alt": "A little bunny listens at the window, with Mrs McGregor faintly visible within.",
+                  "width": 871,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "window-listening"
+                },
+                {
+                  "id": "potter-original-77",
+                  "path": "illustrations/full-classic/potter-77.webp",
+                  "alt": "The youngest bunny is struck by a marrow as it flies out of the window, other rabbits below.",
+                  "width": 813,
+                  "height": 947,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "marrow-surprise"
+                },
+                {
+                  "id": "potter-original-81",
+                  "path": "illustrations/full-classic/potter-81.webp",
+                  "alt": "The rabbit family hurries away through the garden gate.",
+                  "width": 840,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "marrow-surprise"
+                }
+              ]
+            },
+            {
+              "chapterId": "christmas-thanks",
+              "illustrations": [
+                {
+                  "id": "potter-original-84",
+                  "path": "illustrations/full-classic/potter-84.webp",
+                  "alt": "Thomasina wearing her soft rabbit-wool winter hood and muff in snowy leaves.",
+                  "width": 834,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "mouse-christmas"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "readingMode": "paged-prose",
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Tale of the Flopsy Bunnies",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Tale of the Flopsy Bunnies",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Tale of the Flopsy Bunnies",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Tale of the Flopsy Bunnies",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Tale of the Flopsy Bunnies",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Tale of the Flopsy Bunnies",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Tale of the Flopsy Bunnies",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Tale of the Flopsy Bunnies",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "The Tale of the Flopsy Bunnies",
+          "path": "editions/full-classic/pages/page-09.md"
+        }
+      ],
+      "author": "Beatrix Potter",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Beatrix Potter, The Tale of the Flopsy Bunnies (London, Frederick Warne and Co., and New York, 1909), Spencer Research Library, University of Kansas, Children 2976A. Dated early issue with original Peter Rabbit & Mother Florists noticeboard intact; exact first printing not asserted.",
+          "sourceUrl": "https://digital.lib.ku.edu/ku-speccoll/10454",
+          "notes": "Complete original dedication and 26 original narrative leaves visually collated. Original early print wording retained; later PG and WS used solely as comparison. Exact first impression not asserted."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Original 1909 illustrations by Beatrix Potter in The Tale of the Flopsy Bunnies",
+          "sourceUrl": "https://digital.lib.ku.edu/ku-speccoll/10454",
+          "notes": "Twenty-six original story plates and original frontispiece cropped from the dated 1909 Warne copy at Spencer Research Library, University of Kansas, Children 2976A. UK/US public domain; Potter died 1943 and KU marks this item Public Domain. Four paper-bag-over-head plates are Classic-only in the reader’s Modern adaptation."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete-text arrangement of named 1909 Warne scan"
+        },
+        "originalPublicationYear": 1909,
+        "curatorNotes": "Complete 26 original narrative leaves and dedication, nine reader pages, all 26 original story plates and the original frontispiece separately selectable."
+      },
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Original 1909 illustrations by Beatrix Potter in The Tale of the Flopsy Bunnies",
+            "sourceUrl": "https://digital.lib.ku.edu/ku-speccoll/10454",
+            "notes": "Twenty-six original story plates and original frontispiece cropped from the dated 1909 Warne copy at Spencer Research Library, University of Kansas, Children 2976A. UK/US public domain; Potter died 1943 and KU marks this item Public Domain. Four paper-bag-over-head plates are Classic-only in the reader’s Modern adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "potter-original-08",
+                  "path": "illustrations/full-classic/potter-08.webp",
+                  "alt": "Little rabbits asleep beside tall flowering lettuce.",
+                  "width": 850,
+                  "height": 828,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p09-b03"
+                },
+                {
+                  "id": "potter-original-11",
+                  "path": "illustrations/full-classic/potter-11.webp",
+                  "alt": "Flopsy and Benjamin at their family burrow with their little rabbits.",
+                  "width": 849,
+                  "height": 982,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p10-b01"
+                },
+                {
+                  "id": "potter-original-14",
+                  "path": "illustrations/full-classic/potter-14.webp",
+                  "alt": "Benjamin and the children at Peter Rabbit and Mother’s original florists noticeboard.",
+                  "width": 860,
+                  "height": 893,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p15-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "potter-original-17",
+                  "path": "illustrations/full-classic/potter-17.webp",
+                  "alt": "Peter Rabbit and his mother in the nursery garden, facing the hungry family at the fence.",
+                  "width": 813,
+                  "height": 971,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p16-b01"
+                },
+                {
+                  "id": "potter-original-20",
+                  "path": "illustrations/full-classic/potter-20.webp",
+                  "alt": "Benjamin and the little bunnies crossing the green field towards the rubbish heap.",
+                  "width": 795,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p21-b01"
+                },
+                {
+                  "id": "potter-original-23",
+                  "path": "illustrations/full-classic/potter-23.webp",
+                  "alt": "Six little rabbits among the overgrown lettuces.",
+                  "width": 892,
+                  "height": 861,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p22-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "potter-original-26",
+                  "path": "illustrations/full-classic/potter-26.webp",
+                  "alt": "Benjamin underneath a paper bag and little bunnies asleep in the grass.",
+                  "width": 881,
+                  "height": 890,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p27-b02"
+                },
+                {
+                  "id": "potter-original-29",
+                  "path": "illustrations/full-classic/potter-29.webp",
+                  "alt": "Thomasina Tittlemouse among an old jar and garden rubbish.",
+                  "width": 871,
+                  "height": 918,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p28-b02"
+                },
+                {
+                  "id": "potter-original-32",
+                  "path": "illustrations/full-classic/potter-32.webp",
+                  "alt": "Thomasina wakes Benjamin under his paper bag.",
+                  "width": 793,
+                  "height": 878,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p33-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "potter-original-35",
+                  "path": "illustrations/full-classic/potter-35.webp",
+                  "alt": "Mr McGregor’s boots above the wall as grass cuttings fall over rabbits.",
+                  "width": 823,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p34-b01"
+                },
+                {
+                  "id": "potter-original-38",
+                  "path": "illustrations/full-classic/potter-38.webp",
+                  "alt": "Mr McGregor looks down from the top of the wall at ears protruding from grass.",
+                  "width": 782,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p39-b03"
+                },
+                {
+                  "id": "potter-original-41",
+                  "path": "illustrations/full-classic/potter-41.webp",
+                  "alt": "Mr McGregor’s hands drop a sleeping rabbit into the coarse sack.",
+                  "width": 774,
+                  "height": 932,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p40-b03"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "potter-original-44",
+                  "path": "illustrations/full-classic/potter-44.webp",
+                  "alt": "Mr McGregor tying the sack on top of the garden wall.",
+                  "width": 853,
+                  "height": 990,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p45-b01"
+                },
+                {
+                  "id": "potter-original-47",
+                  "path": "illustrations/full-classic/potter-47.webp",
+                  "alt": "Flopsy crossing the green field towards the wall.",
+                  "width": 849,
+                  "height": 996,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p46-b01"
+                },
+                {
+                  "id": "potter-original-50",
+                  "path": "illustrations/full-classic/potter-50.webp",
+                  "alt": "Thomasina sits beside the tied sack while Benjamin and Flopsy worry.",
+                  "width": 796,
+                  "height": 929,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p51-b03"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "potter-original-53",
+                  "path": "illustrations/full-classic/potter-53.webp",
+                  "alt": "Benjamin and Flopsy beside the open sack with vegetables, all rescued bunnies nearby.",
+                  "width": 921,
+                  "height": 918,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p52-b02"
+                },
+                {
+                  "id": "potter-original-56",
+                  "path": "illustrations/full-classic/potter-56.webp",
+                  "alt": "Rabbit faces hidden behind a leafy bush.",
+                  "width": 978,
+                  "height": 892,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p57-b01"
+                },
+                {
+                  "id": "potter-original-59",
+                  "path": "illustrations/full-classic/potter-59.webp",
+                  "alt": "Mr McGregor walks carrying the sack while the rabbits follow down a garden path.",
+                  "width": 790,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p58-b03"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "potter-original-62",
+                  "path": "illustrations/full-classic/potter-62.webp",
+                  "alt": "Rabbits watch the gardener disappear through the leafy garden arch.",
+                  "width": 801,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p63-b01"
+                },
+                {
+                  "id": "potter-original-65",
+                  "path": "illustrations/full-classic/potter-65.webp",
+                  "alt": "The bunnies approach the cottage window along a flower-filled path.",
+                  "width": 713,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p63-b02"
+                },
+                {
+                  "id": "potter-original-68",
+                  "path": "illustrations/full-classic/potter-68.webp",
+                  "alt": "The little rabbits gather beneath the kitchen window.",
+                  "width": 910,
+                  "height": 900,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p64-b02"
+                },
+                {
+                  "id": "potter-original-71",
+                  "path": "illustrations/full-classic/potter-71.webp",
+                  "alt": "The smallest bunny peeks from the windowsill near a potted geranium.",
+                  "width": 803,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p69-b05"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "potter-original-74",
+                  "path": "illustrations/full-classic/potter-74.webp",
+                  "alt": "A little bunny listens at the window, with Mrs McGregor faintly visible within.",
+                  "width": 871,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p70-b01"
+                },
+                {
+                  "id": "potter-original-77",
+                  "path": "illustrations/full-classic/potter-77.webp",
+                  "alt": "The youngest bunny is struck by a marrow as it flies out of the window, other rabbits below.",
+                  "width": 813,
+                  "height": 947,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p76-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "potter-original-81",
+                  "path": "illustrations/full-classic/potter-81.webp",
+                  "alt": "The rabbit family hurries away through the garden gate.",
+                  "width": 840,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p80-b01"
+                },
+                {
+                  "id": "potter-original-84",
+                  "path": "illustrations/full-classic/potter-84.webp",
+                  "alt": "Thomasina wearing her soft rabbit-wool winter hood and muff in snowy leaves.",
+                  "width": 834,
+                  "height": 1000,
+                  "placement": "full-width",
+                  "caption": "Illustration by Beatrix Potter, 1909.",
+                  "blockId": "p85-b02"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "New ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Ten original scene-specific illustrations. Six rabbit children, family and Thomasina continuity visually reviewed; corrected scenes 04 and 10 for the exact child count and coherent anatomy. Exact staged PNG and WIF WebP independently verified."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-flopsy-family",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-01-flopsy-family.webp",
+                  "alt": "Benjamin and Flopsy with six small rabbits in a sunny English garden.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p10-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-lettuce-picnic",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-02-lettuce-picnic.webp",
+                  "alt": "Benjamin and six small bunnies approach the overgrown lettuce beside an old boot and jam pots.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p21-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-sleepy-bunnies",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-03-sleepy-bunnies.webp",
+                  "alt": "Six bunnies sleep beside the lettuce while Benjamin rests behind a loose folded paper shade, his head uncovered.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p27-b01"
+                },
+                {
+                  "id": "generated-04-mouse-meeting",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-04-mouse-meeting.webp",
+                  "alt": "The tiny brown woodmouse Thomasina wakes Benjamin behind the folded paper while six children sleep nearby.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p33-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-05-sack-of-bunnies",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-05-sack-of-bunnies.webp",
+                  "alt": "Mr McGregor counts six little rabbits beside an open sack while Thomasina watches from a jar.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p40-b03"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-06-flopsy-arrives",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-06-flopsy-arrives.webp",
+                  "alt": "Flopsy and Benjamin worry over the tied sack on the garden wall as Thomasina watches.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p46-b02"
+                },
+                {
+                  "id": "generated-07-mouse-rescue",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-07-mouse-rescue.webp",
+                  "alt": "The clever little mouse opens a hole in the sack and all six rescued bunnies emerge safely.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p51-b03"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-08-sack-swap",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-08-sack-swap.webp",
+                  "alt": "Benjamin and Flopsy fill the sack with three marrows, two turnips and an old shoe brush while the children are safely away.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p52-b02"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-09-marrow-surprise",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-09-marrow-surprise.webp",
+                  "alt": "The startled gardeners discover vegetables in their sack while the parents comfort the youngest bunny outside.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p76-b01"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-10-mouse-christmas",
+                  "path": "illustrations/generated/the-tale-of-the-flopsy-bunnies-10-mouse-christmas.webp",
+                  "alt": "At Christmas, Thomasina wears the woollen hood, cloak, muff and mittens gifted by the rabbit family, surrounded by both parents and six children.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House.",
+                  "blockId": "p85-b02"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

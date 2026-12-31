@@ -669,7 +669,10 @@
         "sourceTextPage": 10
       },
       "prompt": "Cheerful family in early Edwardian English rabbit nursery garden, Benjamin and Flopsy plus precisely six small rabbits; warm watercolour picturebook cover, clear ears/count, Peter farther in blue coat near vegetables. Benjamin has russet-red jacket, Flopsy cream top and soft blue apron, natural brown rabbit children with small individual ribbon colours.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Approved actual cover and opening: two adult rabbits, six separately visible children, consistent russet red father and pale blue mother.",
+      "sourceSha256": "da69ff4672c4d88928ffe8120bc2544e54014c74e0b3b7d1480bcdf8e8bcee70",
+      "webpSha256": "c4a2ab99ee521b283f78acd77c1319314eb64746be80b2a97ba4082245d3958b"
     },
     {
       "id": "generated-02-lettuce-picnic",
@@ -684,7 +687,10 @@
         "sourceTextPage": 21
       },
       "prompt": "Benjamin and precisely six small wild brown bunnies outside garden wall approaching overgrown flowering lettuces amongst old jam jars and paper bags, no modern plastics.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Six children and father at the overgrown lettuce among old boot and pottery; intact anatomy and appropriate setting.",
+      "sourceSha256": "a7577c71fc0b636a8ca290a84ce2fbdd46f862d6b57f248a1ccbe287edd1917f",
+      "webpSha256": "3554a48420be059f402320ce5402b91efc85abf85e29d7061006503b265eb853"
     },
     {
       "id": "generated-03-sleepy-bunnies",
@@ -699,7 +705,10 @@
         "sourceTextPage": 27
       },
       "prompt": "Six brown rabbit children peacefully asleep on grass in afternoon sun, three-quarter view all six distinct; Benjamin crouches beside them behind a folded loose paper shade, head fully uncovered, no danger yet.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Six identifiable sleeping rabbits; Benjamin's head fully uncovered behind loose paper shade.",
+      "sourceSha256": "792b0ca096f32c2ff062ced53c1222800635aa29098cb17dbf25b768cafd783e",
+      "webpSha256": "a0c88290113ec60e474a4dfdf58c293fa5689b843af38b8f1026dd30df5a0afa"
     },
     {
       "id": "generated-04-mouse-meeting",
@@ -714,7 +723,10 @@
         "sourceTextPage": 33
       },
       "prompt": "Tiny warm brown woodmouse Thomasina, natural fur as in this original outdoor adventure, round ears, cream belly and one long thin tail, brushing the folded loose paper shade where Benjamin wakes, head fully uncovered, six sleeping children in background.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "First scene rejected for count and disconnected tail; corrected actual art shows six, same Benjamin, tiny natural honey-brown Thomasina with single continuous tail.",
+      "sourceSha256": "2f148f2903246a9b1fde293fbb3e6fb042f22137ee2b14e07cb49931de50a471",
+      "webpSha256": "29814c2b2c444781455779c4998088489bb271e4b7e522454931915bcbbe22bf"
     },
     {
       "id": "generated-05-sack-of-bunnies",
@@ -729,7 +741,10 @@
         "sourceTextPage": 40
       },
       "prompt": "From rabbit-eye view elderly Mr McGregor with canvas sack beside grass cuttings and six small brown rabbits, no distress or graphic depiction; Benjamin sheltered behind folded loose paper, head fully uncovered and mouse in jar in foreground.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Gardener counts six distinct children, open sack and actual child-safe posture, paper shade and mouse in open jar.",
+      "sourceSha256": "878c6ea02672dcafec32c0626960e51213e5a62ad1fcbc436b2ae30fefc83e07",
+      "webpSha256": "aaaab457578037f9dbd82f475b015d6299cb2004442f6892d19d8faecbd995b1"
     },
     {
       "id": "generated-06-flopsy-arrives",
@@ -744,7 +759,10 @@
         "sourceTextPage": 46
       },
       "prompt": "Flopsy in soft blue apron with cream shoulder wrap meets worried russet-red-jacket Benjamin near tied rustic sack on garden wall; tiny Thomasina beside them, empathetic, no extra rabbits visible.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Two adult parents tug the knot of the same tied sack; all six children implied inside, tiny Thomasina in foreground.",
+      "sourceSha256": "b56e47220c90166e64c7155aabe0f6d3cff019c6491d093889172cdd36702f73",
+      "webpSha256": "4a4e54541a93fcd6ea9646853fdfd61d1820b703801fd488528e0506c7f65f16"
     },
     {
       "id": "generated-07-mouse-rescue",
@@ -759,7 +777,10 @@
         "sourceTextPage": 51
       },
       "prompt": "Tiny mouse gnaws corner of sack while parents gently receive escaping sixth bunny, clearly six small children safely out or emerging in total, no injury.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Five children safely out, sixth stepping from nibbled opening, parents and Thomasina consistent.",
+      "sourceSha256": "4149dffe2d2a8fc899962b909f4fc1f79f8af022fb9b6abb8c56bd54f93dc33d",
+      "webpSha256": "8a9ae7f9dd9e12db80eec0e09237aad5fab0ca1143dd9eb3f792fe716f75f486"
     },
     {
       "id": "generated-08-sack-swap",
@@ -774,7 +795,10 @@
         "sourceTextPage": 52
       },
       "prompt": "Brown-jacket Benjamin and blue-apron Flopsy pack three marrows, two turnips, old shoe brush into now-empty sack; all six children tucked safely beside hedge; preserve tied sack fabric.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Three marrows (one held, two in sack), two turnips and shoe brush; children intentionally off-frame safe, tied sack and nibbled hole continuity.",
+      "sourceSha256": "e2a618ae1195549704308c39c07a685549f0df9ccd6402d3a67c99e70db22269",
+      "webpSha256": "1bfe49df7cf7d5b157a0a5ff396339e5b9480d4735bc0361feaed156483c1e1c"
     },
     {
       "id": "generated-09-marrow-surprise",
@@ -789,7 +813,10 @@
         "sourceTextPage": 76
       },
       "prompt": "Kitchen window comic reveal with spoiled marrows and old turnips, two frustrated gardeners in background, rabbit family safely outside, youngest startled not visibly injured; no weapons, no violent act.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Comic aftermath; thirds of vegetables and brush consistent, marrows visible in sack/on grass, youngest comforted by parents, other five intentionally outside frame. No depicted impact or injury.",
+      "sourceSha256": "b012684c91aabd701380c59713652d8c0bd9101bc35a103f588a89a6fd2cb5dc",
+      "webpSha256": "fff6f1855ade99a6a9d353641d75c97e530cb1b855f91905ca750407d8ff9ff7"
     },
     {
       "id": "generated-10-mouse-christmas",
@@ -804,7 +831,10 @@
         "sourceTextPage": 85
       },
       "prompt": "Snowy Christmas gift scene, same petite warm brown Thomasina wearing soft rabbit-wool cloak and hood, muff and mittens, Flopsy and Benjamin plus six small rabbits visiting warmly; happy and cosy.",
-      "status": "planned_only_no_generation"
+      "status": "selected_original_WIF_verified",
+      "actualReview": "First scene rejected for five children; corrected actual scene exactly six small rabbits plus both parents and wool-clad Thomasina with hood, muff and mittens, one visible mouse tail.",
+      "sourceSha256": "66f5d604f4c3b2a2c3049be4e6aab26e97378beeab56df39714dd763172e1e15",
+      "webpSha256": "ae8eefcdbd3ac2b5ca1ec2c52e67b793e4956f52fbce7277cae0466fb9524011"
     }
   ],
   "crossTitleContinuity": "Thomasina is the same tiny honey-brown woodmouse, cream belly, round ears and one long thin tail. In Flopsy Bunnies she is unadorned outdoors and receives soft wool attire only at Christmas. In her own housekeeper story the original pink-and-white stripe blouse with white ruff, red bow at nape, cream bib apron and blue striped skirt. Mr Jackson is substantially larger, mottled tan/olive toad, plum-purple coat and dark sage waistcoat. Flopsy cream shoulder wrap/soft blue apron, Benjamin russet red jacket, Peter blue jacket. Six small rabbits throughout; only explicitly show full count where composition allows. No repeated tail, ears, extra animals, clothing changes, text or graphic injury."
