@@ -5,10 +5,10 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
-human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, resident, wayfinding and Cottage reviews, combined world review and separate release approval
+human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, positive Cottage feedback, resident, wayfinding and Sunbeam Village reviews, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering. Sunbeam Village atlas, scenery bounds, shop depth, gate collisions, garden, fountain repair, touch tour and player gait.
 ---
 
 # World art and interaction quality
@@ -42,9 +42,9 @@ A tick records owner visual approval only. Keep physical performance and product
 - [ ] **Revised after feedback** Crystal Brook outdoors, from the Meadow gorge to the Woods, cascade, pools, ice bridges, cup gate, nursery, Echo and Grotto approach.
 - [ ] **Positive feedback** Crystal Grotto chamber, Echo in both locations, singing pool, plinths, Crystalarium table, Hornsmith workshop, side door and returns.
 - [x] [Moonflower Glade and Hollow Tree Nook](#moonflower-glade-and-hollow-tree-nook), stream and bridge, field, plots, closed gate, cottage frontage and routes. Visual approval on `a5418872`. See seed and return checks below.
-- [ ] **In review** [Moonflower Cottage](#moonflower-cottage) interior, decoration, styling, egg, hatch, nest, companions, visits and return through the new doorway.
-- [ ] **Next** Sunbeam Village, streets, plaza, garden, all frontages and gates. Inspect Story House from outside and record any issues for Dot.
-- [ ] Bakery and Twinkle & Thread interiors, counters, activities, purchase and return.
+- [ ] **Positive feedback** [Moonflower Cottage](#moonflower-cottage) interior, decoration, styling, egg, hatch, nest, companions, visits and return through the new doorway.
+- [ ] **In review** [Sunbeam Village](#sunbeam-village), streets, plaza, playground, garden, all frontages and gates. Story House exterior only.
+- [ ] **Next** Bakery and Twinkle & Thread interiors, counters, activities, purchase and return.
 - [ ] Rainbow Meadow, shared planting revised for performance. Inspect pond, fairways, den, practice and match spaces, waterfall, windmill exterior and approaches.
 - [ ] Mane Attraction exterior, salon, style preview and return.
 - [ ] Starlight Beach, shore, Shell Cove, ferry, pier, residents, collecting and beach gates.
@@ -124,6 +124,24 @@ The pinned Phaser 4.2.1 Arcade shader compared an interpolated texture slot with
 - On the corrected production build the same 13 samples ranged from 3,055 to 3,063 with no WebGL errors. Use these counts for comparison on this renderer only. Inspect sprites on physical hardware too.
 - Both atlases stayed resident on return. No repeat atlas upload appeared in the WebGL trace. Other uploads on the Glade and Nook revisits totalled 81,311 and 24,709 pixels respectively.
 - Reran the production transition spec and all four Glade interaction tests after the correction. All five passed. Sunbeam, Meadow and Brook entries took 977.0, 476.8 and 795.2 ms in this run. The Sunbeam result is close to the unchanged 1,000 ms limit. Continue checking timing in CI and on a physical tablet.
+
+## Sunbeam Village
+
+[Compare matched touch views](evidence/wp08b-village.jpg). On the Everhorn draft preview use `/?diagnostics=1&scene=village&visit=willow-garden&tour=village`. Choose one of ten stops and reload to change starting point. Try Sunset at Twinkle & Thread or between Rosehip and Bluebell. Tap the basin for Splash, or use the action beside it to make a wish. This route reuses the existing page-local garden fixture. Normal travel keeps the player's actual story state.
+
+- Shop signs hang from the eaves. The cake counter, ribbon window and book display have distinct finishes, with the three cottage doors matched to their paths. Review Story House from the pavement only. Its interior, books and release belong to Dot.
+- The same sun design runs through the square, lights, sundial and fountain. The garden responds to planting and the basin to Pebble’s repair. The old emoji plaque, looping sparkle text and whole-screen splash flash are gone. Check reduced motion as well as normal effects.
+- Both gateway signs and gateposts now block at their supports. The map tests check all eight roots, both through routes, the shop approaches and the fountain. The shop depth boxes now come from the actual layout. No change to destination triggers, quest requirements, save format or travel speed.
+- Regenerate with `node scripts/artwork/moonflower/build.mjs village`. The offline painter reads the typed layout. The 49 frames share one 645 KiB WebP, requested on first entry. The landscape and district light washes form one continuous plate. The atlas stays available for returns, trading approximately 15.5 MiB of decoded RGBA pixels for avoiding further uploads. Smaller scene-owned paintings still use paint before registration and leave at shutdown. Village creation uses the existing checkpoint result for the garden and fountain.
+
+### Performance and verification
+
+- [Cottage CI on f06f7bf8](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53001248227) passed, including Brook settled p95 of 104.6 ms. Only shard three needed a retry. The Woods gallop reached speed and distance but the sample saw one pose. It passed twice locally before the change. Delayed frames spaced one whole stride apart can show the same pose repeatedly. Each player now advances at most one pose per presentation, without changing steering or simulation time. A deterministic test covers 210 ms gaps.
+- The first village prototype missed moving p95 at 125.5 ms against 120 ms. After combining terrain, one local run missed the 1,000 ms entry limit at 1,271.4 ms. The Glade's constrained mobile runs also had intermittent long frames. Keep these observations separate from hosted CI. No thresholds or assertions were relaxed.
+- In matched touch captures at entry, square and residential street, Canvas fills per frame went from 306, 373 and 327 on the Cottage build to 119, 124 and 118. Image draws rose from 62, 66 and 57 to 104, 120 and 103. On three visits the village held 245 scene objects after settling and fetched the atlas once. Before the final contact shadow, a local trace measured 679 ms on first entry and 84 and 60 ms on return. A trace with another browser running alongside took 4,030 ms, then 298 and 233 ms. Use isolated timing checks and CI for qualification.
+
+- A repeated Brook check measured 128.5 and 213.9 ms settled p95 against 120 ms locally. A constrained phone frame took 253.8 ms against 250 ms, with a later walk at 328.8 ms against 270.4 ms. These prompted a check of the cost of static scenery. At the Brook entrance, 391 images recalculated their corners while only 88 were in view. Keep the last world bounds until position, dimensions, origin or rotation changes. Test every camera against its current view. Parent containers and rotating cameras still use the normal Phaser path.
+- The final comparison covered 54 camera positions each in Sunbeam, Brook, Glade, Meadow and Woods. All 270 matched the same frame drawn without scenery skipping. Moving, resizing, rotating and changing the origin of a sample image refreshed its bounds. Touch tests confirmed the fish splash and the repaired chime in separate disposable profiles. Walking into all four sign supports stopped the player at y=899. The wider gait, shop, return and camera tests supplement the unchanged transition and mobile checks. Recheck timings against this draft head in CI. Physical devices, combined visual review and release approval are still open.
 
 ## Moonflower Cottage
 
@@ -261,7 +279,7 @@ This inventory follows the scene manifest, room definitions, race hubs and share
 - **Whispering Woods and Firefly Grove** are visually approved. Cover the Brook entrance, Pipkin, Mooncap Grove, race lodge, Tiny Tracks, hollow log, Glowfern Arch, Lantern Clearing, Fern, ring and the Beach boardwalk. Include both states of the Grove.
 - **Crystal Brook** has follow-ups for water, solid props and Ripple at the shallows. The original entry, middle and eastern captures showed flat parallel bands of water, large empty banks and isolated crystals. Use the water as a guide to the crossing, Grotto and cup. Preserve the actual shallow and deep water boundaries, cascade access and bridge footprints. Review Crystal Grotto, Echo, Crystalarium, the Hornsmith workshop and its side door together.
 - **Moonflower Glade** now has a painted stream, cottage exterior and gate, integrated planting, matching tree and bridge clues and a furnished Hollow Tree Nook. See the [Glade review](#moonflower-glade-and-hollow-tree-nook). Keep the first Pip portrait, which once showed a letter, on the cottage and egg journey checklist. Preserve the approved seeds and growth cues.
-- **Sunbeam Village** entry relies heavily on signs across a large clearing. Connect the streets to Willow’s garden, chess plaza, bakery, Twinkle & Thread, the Story House entrance and the three cottage fronts. Check the shops and service counters inside. Preserve approved Rosehip, Bluebell and Sunpetal rooms. Dot owns the reader and new books under #456. Route any reading issues to that stream.
+- **Sunbeam Village** now connects the fountain, garden, chess plaza, shops, Story House steps, three homes and playground. See the [village review](#sunbeam-village). Keep the three approved living spaces intact. Dot owns the reader and new books.
 - **Rainbow Meadow** has a revised Brook outflow. Its entry still shows a detailed den beside sparse verges and rectangular signposts. Cover the pond, practice and match areas, fairways, Mane Attraction and salon, race entrance, waterfall basin, windmill exterior and bell. Preserve the approved lookout and its quest.
 - **Starlight Beach** entry has a long bare stretch of decking. Review the shore, Shell Cove, Coral, Skipper, pier, beach cup, both floors of the arcade, ticket counter, vending, prize display and return. Retain the quality of the accepted arcade while checking every transition.
 - **Coral Picture Hunt** needs all ten paintings checked at play scale. The five paired bay files use individual crops and find coordinates in CoralPictureHunt.ts. Check each silhouette, legs, hooves, object count, source crop, clue thumbnail, tap position, found circle, level overlay and notebook completion. Coordinate with the separate input checks in #455. No picture is signed off here.
@@ -271,7 +289,7 @@ This inventory follows the scene manifest, room definitions, race hubs and share
 
 ## Scope and ownership
 
-The World draft includes [#453](https://github.com/tametheboardgame/unicorn-valley/pull/453) through `53ef0f1d` and main #465 (`97897709`), including the engineering work recorded in #461. The Story House release, its stream record and root integration files come unchanged from main. The first refresh joined `5892bc9e` to the original #457 head `f31402e4`. The engineering preview was used for its reviewed painter adaptation only. The new work uses the same scene-owned drawing tools as WP08A. No catalogue, reader, book, economy, mini-game rule or save schema changes. The Firefly Lantern post is a world launch point only. Keep both World drafts out of production until authorised. Recheck both heads and the integrated diff before release qualification.
+The World draft includes [#453](https://github.com/tametheboardgame/unicorn-valley/pull/453) through `53ef0f1d` and main through #471 (`7884c130`), including the engineering work recorded in #461. The Story House release, its stream record and root integration files come unchanged from main. The first refresh joined `5892bc9e` to the original #457 head `f31402e4`. The engineering preview was used for its reviewed painter adaptation only. The new work uses the same scene-owned drawing tools as WP08A. No catalogue, reader, book, economy, mini-game rule or save schema changes. The Firefly Lantern post is a world launch point only. Keep both World drafts out of production until authorised. Recheck both heads and the integrated diff before release qualification.
 
 ## Approved Woods review
 

@@ -634,6 +634,8 @@ export const SUNBEAM_VILLAGE_LAYOUT = {
     threadWindow: { x: 1345, y: 700, interactionRadius: 116 },
     fountainSplash: { x: 1660, y: 1120 },
   },
+  // Relative to each gateway, with X mirrored at the eastern end.
+  gate: { inset: 5, postX: 55, postY: 98, boardX: 285, boardY: -145, footX: 118, footY: -72 },
   entrances: {
     moonflowerGlade: {
       position: { x: 120, y: 950 },

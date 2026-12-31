@@ -80,6 +80,23 @@ test('Sunbeam keeps one painted chessboard and one location title on a return vi
       'exploration-location-title',
     );
     expect(objects.some((o) => o.visible && o.name === 'sunbeam-art:chess-inlay')).toBe(true);
+    const street = objects.filter((o) => o.textureKey === 'sunbeam:street' && o.visible);
+    for (const landmark of [
+      'sunbeam-composition:path-network',
+      'sunbeam-composition:plaza',
+      'village-shopfront:bakery:structure',
+      'village-shopfront:accessory-shop:structure',
+      'village-shopfront:library:structure',
+      'sunbeam-residence:rosehip-cottage:structure',
+      'sunbeam-residence:bluebell-cottage:structure',
+      'sunbeam-residence:sunpetal-cottage:structure',
+      'sunbeam-playground:slide',
+    ])
+      expect(
+        street.filter((o) => o.name === landmark),
+        landmark,
+      ).toHaveLength(1);
+    expect(street.filter((o) => o.name.startsWith('sunbeam-fountain:basin'))).toHaveLength(1);
     const surfaces = objects.flatMap((o) =>
       o.textureKey?.startsWith('sunbeam-art:') ? [o.textureKey] : [],
     );

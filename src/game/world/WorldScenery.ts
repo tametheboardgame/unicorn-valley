@@ -5,6 +5,17 @@ import { interiorPainting, type InteriorBrush } from './InteriorPainting';
 // placement and its copies in world space. A parent or a rotated camera needs its own transform.
 export class SceneryCopy extends Phaser.GameObjects.Image {
   private readonly extent = new Phaser.Geom.Rectangle();
+  // Phaser transforms all four corners on every getBounds call. The Brook alone
+  // checks hundreds of stationary plants and pieces of water per camera frame.
+  // Keep only the last unparented bounds. Re-evaluate visibility for every camera.
+  private lastX = Number.NaN;
+  private lastY = Number.NaN;
+  private lastWidth = Number.NaN;
+  private lastHeight = Number.NaN;
+  private lastOriginX = Number.NaN;
+  private lastOriginY = Number.NaN;
+  private lastRotation = Number.NaN;
+
   override willRender(camera: Phaser.Cameras.Scene2D.Camera): boolean {
     if (!super.willRender(camera)) return false;
     if (
@@ -14,10 +25,26 @@ export class SceneryCopy extends Phaser.GameObjects.Image {
       this.scrollFactorY !== 1
     )
       return true;
-    return Phaser.Geom.Intersects.RectangleToRectangle(
-      this.getBounds(this.extent),
-      camera.worldView,
-    );
+    const { x, y, displayWidth, displayHeight, originX, originY, rotation } = this;
+    if (
+      x !== this.lastX ||
+      y !== this.lastY ||
+      displayWidth !== this.lastWidth ||
+      displayHeight !== this.lastHeight ||
+      originX !== this.lastOriginX ||
+      originY !== this.lastOriginY ||
+      rotation !== this.lastRotation
+    ) {
+      this.getBounds(this.extent);
+      this.lastX = x;
+      this.lastY = y;
+      this.lastWidth = displayWidth;
+      this.lastHeight = displayHeight;
+      this.lastOriginX = originX;
+      this.lastOriginY = originY;
+      this.lastRotation = rotation;
+    }
+    return Phaser.Geom.Intersects.RectangleToRectangle(this.extent, camera.worldView);
   }
 }
 

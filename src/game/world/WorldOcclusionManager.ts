@@ -316,13 +316,7 @@ export class WorldOcclusionManager {
   }
 
   private applyVillageDepths(scene: Phaser.Scene): void {
-    const buildings = [
-      { x: 900, y: 470, width: 450, height: 320 },
-      { x: 1500, y: 430, width: 430, height: 320 },
-      { x: 2110, y: 480, width: 490, height: 330 },
-    ] as const;
-
-    for (const building of buildings) {
+    for (const building of Object.values(SUNBEAM_VILLAGE_LAYOUT.buildings)) {
       this.setDepthInBox(
         scene,
         building.x - building.width / 2 - 70,

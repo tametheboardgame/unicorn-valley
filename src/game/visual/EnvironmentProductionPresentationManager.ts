@@ -1,3 +1,4 @@
+import { villagePicture } from '../world/SunbeamStreet';
 import { gladeArt } from '../world/GladeArt';
 import { woodPiece, mushroom } from '../world/WoodsArt';
 import Phaser from 'phaser';
@@ -101,33 +102,6 @@ function createLeafCluster(
   return container;
 }
 
-function createStorybookTree(
-  scene: Phaser.Scene,
-  environment: ProductionEnvironmentId,
-  x: number,
-  y: number,
-  id: string,
-): void {
-  const shadow = scene.add.ellipse(0, 54, 126, 36, 0x5f6650, 0.18);
-  const trunk = scene.add.rectangle(0, 14, 32, 112, 0x7a5a42, 1).setStrokeStyle(4, 0x5e4637, 0.82);
-
-  scene.add
-    .container(x, y, [shadow, trunk])
-    .setName(`environment-production:${environment}:${id}`)
-    .setDepth(SUNBEAM_VILLAGE_LAYERS.structureShadow - 0.1);
-
-  const lowerLeft = scene.add.circle(-38, -42, 47, 0x6aa96f, 1);
-  const lowerRight = scene.add.circle(38, -42, 50, 0x75b478, 1);
-  const crown = scene.add.circle(0, -82, 62, 0x7dbb78, 1).setStrokeStyle(4, 0x5f9562, 0.58);
-  const front = scene.add.ellipse(0, -42, 132, 78, 0x72ae70, 0.98);
-  const highlight = scene.add.ellipse(-23, -88, 43, 23, 0xb7d894, 0.32);
-
-  scene.add
-    .container(x, y, [lowerLeft, lowerRight, crown, front, highlight])
-    .setName(`environment-production:${environment}:${id}:canopy`)
-    .setDepth(SUNBEAM_VILLAGE_LAYERS.structureShadow + 0.8);
-}
-
 function createMoonflowerGladeProduction(scene: Phaser.Scene): void {
   const environment = 'moonflower-glade';
   nameObject(
@@ -169,39 +143,13 @@ export function createSunbeamVillageProductionPresentation(scene: Phaser.Scene):
   nameObject(scene.add.zone(-64, -64, 2, 2).setVisible(false), 'sunbeam-village', 'anchor');
   const environment = 'sunbeam-village';
   const layout = SUNBEAM_VILLAGE_LAYOUT;
-  const background = nameObject(scene.add.graphics().setDepth(1.55), environment, 'background');
-
-  const highStreet = layout.districts.find(({ id }) => id === 'high-street');
-  const residential = layout.districts.find(({ id }) => id === 'residential');
-  const willowGarden = layout.districts.find(({ id }) => id === 'willow-garden');
-  if (highStreet) {
-    background.fillStyle(0xffefb3, 0.18);
-    background.fillEllipse(
-      highStreet.centre.x,
-      highStreet.centre.y,
-      highStreet.radiusX * 2,
-      highStreet.radiusY * 2,
-    );
-  }
-  if (residential) {
-    background.fillStyle(0xc8eba2, 0.14);
-    background.fillEllipse(
-      residential.centre.x,
-      residential.centre.y,
-      residential.radiusX * 2,
-      residential.radiusY * 2,
-    );
-  }
-  if (willowGarden) {
-    background.fillStyle(0xffd9b1, 0.11);
-    background.fillEllipse(
-      willowGarden.centre.x,
-      willowGarden.centre.y,
-      willowGarden.radiusX * 2,
-      willowGarden.radiusY * 2,
-    );
-  }
-
+  // The district washes are painted with the terrain. Dress the north verge
+  // with the same small flowers that grow along the square.
+  nameObject(
+    villagePicture(scene, 'clover', 365, 360).setDepth(SUNBEAM_VILLAGE_LAYERS.groundDetail),
+    environment,
+    'background',
+  );
   // H3.8 removes the old free-floating flower baskets. Shopfront micro-detail now belongs to
   // each authored facade, while this production layer keeps only broader environmental accents.
   const signature = nameObject(scene.add.container(0, 0), environment, 'signature');
@@ -233,7 +181,16 @@ export function createSunbeamVillageProductionPresentation(scene: Phaser.Scene):
   });
   nameObject(scene.add.container(0, 0, wisps).setDepth(11), environment, 'ambient');
 
-  createStorybookTree(scene, environment, 185, 1835, 'south-west-tree');
+  const corner = `environment-production:${environment}:south-west-tree`;
+  scene.add
+    .ellipse(185, 1835, 136, 39, 0x325747, 0.23)
+    .setName(corner)
+    .setDepth(SUNBEAM_VILLAGE_LAYERS.structureShadow - 0.1);
+  villagePicture(scene, 'lime', 185, 1835)
+    .setOrigin(0.5, 0.86)
+    .setScale(0.76)
+    .setName(`${corner}:canopy`)
+    .setDepth(worldDepthForY(1835));
 }
 
 function createCrystalBrookProduction(scene: Phaser.Scene): void {

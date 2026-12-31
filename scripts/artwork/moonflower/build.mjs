@@ -1,7 +1,23 @@
 // Offline only. Run node scripts/artwork/moonflower/build.mjs after changing a plate.
 // Keep each scene independent. Pass interior to regenerate just the interior.
+import { createServer } from 'vite';
 import { chromium } from 'playwright';
 import { writeFile, readFile } from 'node:fs/promises';
+// Read the game's typed points directly. A moved shop or path must not leave a
+// second, independently authored road behind in the artwork.
+async function villageLayout() {
+  const server = await createServer({
+    configFile: false,
+    server: { middlewareMode: true, hmr: false },
+    optimizeDeps: { noDiscovery: true },
+  });
+  try {
+    return (await server.ssrLoadModule('/src/game/world/SunbeamVillageLayout.ts'))
+      .SUNBEAM_VILLAGE_LAYOUT;
+  } finally {
+    await server.close();
+  }
+}
 const browser = await chromium.launch({ args: ['--disable-gpu'] });
 try {
   const page = await browser.newPage();
@@ -19,13 +35,14 @@ try {
     });
   });
   await page.goto('http://art.local/');
-  for (const scene of ['glade', 'nook', 'interior']) {
+  for (const scene of ['glade', 'nook', 'interior', 'village']) {
     if (process.argv[2] && process.argv[2] !== scene) continue;
     const palettes =
       scene === 'interior'
         ? (await import('../../../src/game/home/CottageFurnitureVariantCatalogue.ts'))
             .COTTAGE_PALETTES
         : {};
+    const layout = scene === 'village' ? await villageLayout() : null;
     const decorations = [];
     if (scene === 'interior') {
       const { COTTAGE_DECORATION_PROFILES, getCottageDecorationVisualKind } = await import(
@@ -40,11 +57,15 @@ try {
       }
     }
     const { image, frames } = await page.evaluate(
-      async ({ name, palettes, decorations }) => {
+      async ({ name, palettes, decorations, layout }) => {
         const { brush } = await import('./brush.mjs');
         const { plates } = await import(`./${name}.mjs`);
-        const items = plates(palettes, decorations).sort(
-          (a, b) => Math.max(b[1], b[2]) - Math.max(a[1], a[2]),
+        const items = plates(palettes, decorations, layout).sort(
+          // Pack the village's larger landscape first, then fill the narrow gutters.
+          (a, b) =>
+            name === 'village'
+              ? b[1] * b[2] - a[1] * a[2]
+              : Math.max(b[1], b[2]) - Math.max(a[1], a[2]),
         );
         const width = name === 'nook' ? 1536 : 2048;
         let space = [[0, 0, width, 2048]],
@@ -113,7 +134,7 @@ try {
         }
         return { image: atlas.toDataURL('image/webp', 0.92).split(',')[1], frames };
       },
-      { name: scene, palettes, decorations },
+      { name: scene, palettes, decorations, layout },
     );
     const target = `public/art/moonflower/${scene}`;
     await writeFile(`${target}.webp`, Buffer.from(image, 'base64'));

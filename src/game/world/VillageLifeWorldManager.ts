@@ -1,3 +1,5 @@
+import { villagePicture } from './SunbeamStreet';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { villageScenery } from './VillageScenery';
 import Phaser from 'phaser';
 import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
@@ -52,16 +54,7 @@ const VILLAGE_POINTS: readonly VillageLifePoint[] = [
     x: SUNBEAM_VILLAGE_LAYOUT.villageLife.noticeBoard.x,
     y: SUNBEAM_VILLAGE_LAYOUT.villageLife.noticeBoard.y,
     radius: SUNBEAM_VILLAGE_LAYOUT.villageLife.noticeBoard.interactionRadius,
-    createProp: (scene) => [
-      scene.add.ellipse(0, 46, 174, 72, 0x7eb66d, 0.26),
-      scene.add.rectangle(-42, 50, 12, 86, 0x795641, 1),
-      scene.add.rectangle(42, 50, 12, 86, 0x795641, 1),
-      scene.add.rectangle(0, 0, 126, 96, 0x9a684c, 1).setStrokeStyle(5, 0x6e4939, 0.95),
-      scene.add.rectangle(0, -2, 102, 70, 0xffedbd, 1).setStrokeStyle(2, 0xd8a76d, 0.9),
-      noticePins(scene),
-      scene.add.circle(-66, 48, 9, 0xf2a2b8, 0.9),
-      scene.add.circle(66, 48, 9, 0xf3cc70, 0.9),
-    ],
+    createProp: (scene) => [villagePicture(scene, 'board', 0, 5), noticePins(scene)],
   },
   {
     id: 'sundial',
@@ -71,39 +64,7 @@ const VILLAGE_POINTS: readonly VillageLifePoint[] = [
     x: SUNBEAM_VILLAGE_LAYOUT.villageLife.sundial.x,
     y: SUNBEAM_VILLAGE_LAYOUT.villageLife.sundial.y,
     radius: SUNBEAM_VILLAGE_LAYOUT.villageLife.sundial.interactionRadius,
-    createProp: (scene) => {
-      const objects: Phaser.GameObjects.GameObject[] = [
-        scene.add.ellipse(0, 48, 154, 62, 0x6f654f, 0.2),
-        scene.add.ellipse(0, 31, 126, 58, 0xbca77f, 1).setStrokeStyle(4, 0x8b7659, 0.92),
-        scene.add.rectangle(0, 8, 42, 58, 0xc7b28a, 1).setStrokeStyle(3, 0x8c775a, 0.94),
-        scene.add.ellipse(0, -22, 116, 58, 0xd9c79b, 1).setStrokeStyle(5, 0x927c5b, 0.96),
-        scene.add.ellipse(0, -24, 92, 43, 0xcaa55a, 1).setStrokeStyle(3, 0x8f6c3c, 0.92),
-      ];
-
-      for (let index = 0; index < 12; index += 1) {
-        const angle = (Math.PI * 2 * index) / 12;
-        const tick = scene.add
-          .rectangle(Math.cos(angle) * 37, -24 + Math.sin(angle) * 16, 3, 10, 0x7c5b38, 0.9)
-          .setRotation(angle + Math.PI / 2);
-        objects.push(tick);
-      }
-
-      objects.push(
-        scene.add.triangle(0, -41, 0, -30, -7, 14, 7, 14, 0x715039, 1),
-        scene.add.rectangle(4, -23, 33, 4, 0x624735, 0.24).setRotation(0.16).setOrigin(0, 0.5),
-        scene.add.circle(0, -24, 4, 0x6a4933, 1).setStrokeStyle(1, 0xe1c88c, 0.85),
-        scene.add
-          .text(0, -49, 'N', {
-            color: '#6f5239',
-            fontFamily: 'Georgia, serif',
-            fontSize: '10px',
-            fontStyle: 'bold',
-          })
-          .setOrigin(0.5),
-      );
-
-      return objects;
-    },
+    createProp: (scene) => [villagePicture(scene, 'dial', 0, -5)],
   },
   {
     id: 'bench',
@@ -326,30 +287,30 @@ export class VillageLifeWorldManager {
         ? '✨ Chime! Pebble’s repaired fountain answers with a bright shimmer and a ring of rainbow sparkles.'
         : '💦 Splash! The quiet fountain sends three tiny rainbow fish-shaped sparkles into the air.',
     );
-    if (repaired) {
-      for (let index = 0; index < 6; index += 1) {
-        const angle = (Math.PI * 2 * index) / 6;
-        const sparkle = state.scene.add
-          .text(definition.x, definition.y, '✦', {
-            color: '#fff0a8',
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '22px',
-            fontStyle: 'bold',
-          })
-          .setOrigin(0.5)
-          .setDepth(worldDepthForY(definition.y + 36, 0.9));
-        state.scene.tweens.add({
-          targets: sparkle,
-          x: definition.x + Math.cos(angle) * 94,
-          y: definition.y + Math.sin(angle) * 58 - 24,
-          alpha: 0,
-          duration: 620,
-          ease: 'Quad.Out',
-          onComplete: () => sparkle.destroy(),
-        });
-      }
+    const still = isReducedMotionEnabled(),
+      count = repaired ? 6 : 3;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count;
+      const x = definition.x + Math.cos(angle) * 86,
+        y = definition.y + Math.sin(angle) * 52 - 30;
+      const droplet = villagePicture(
+        state.scene,
+        repaired ? 'glint' : 'fish',
+        still ? x : definition.x,
+        still ? y : definition.y,
+      )
+        .setDepth(81)
+        .setFlipX(x > definition.x);
+      state.scene.tweens.add({
+        targets: droplet,
+        x,
+        y,
+        alpha: 0,
+        duration: still ? 950 : 760,
+        ease: 'Quad.Out',
+        onComplete: () => droplet.destroy(),
+      });
     }
-    state.scene.cameras.main.flash(90, 255, 238, 164, false);
   }
 
   private showFeedback(

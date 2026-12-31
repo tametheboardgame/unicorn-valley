@@ -715,6 +715,7 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
       if (!game.scene.isActive(sceneKey)) return;
       game.events.off(Phaser.Core.Events.POST_STEP, visitField);
       api.setArcadeSpritePosition(sceneKey, 'world-player-unicorn', x, y);
+      if (garden && query.get('tour') === 'village') showWorldTour(game, api, 'village');
       if (visit === 'moonflowers' && query.get('tour') === 'cottage')
         showWorldTour(game, api, 'cottage');
       if (visit === 'moonflowers' && query.get('tour') === '1') showWorldTour(game, api, 'glade');
