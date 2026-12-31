@@ -11,10 +11,7 @@
     "productionSmoke": 52943433136,
     "mainCI": 52943432976,
     "verifiedAt": "2026-12-31T19:00:00Z",
-    "hosts": [
-      "https://everhorn.pages.dev/",
-      "https://unicorn-valley.pages.dev/"
-    ],
+    "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
     "titles": 77,
     "editions": 145,
     "pages": 2733,

@@ -334,10 +334,7 @@
         "productionSmoke": 52797163585,
         "mainCI": 52797163674,
         "verifiedAt": "2026-12-30T17:40:58Z",
-        "hosts": [
-          "https://everhorn.pages.dev/",
-          "https://unicorn-valley.pages.dev/"
-        ],
+        "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
         "titles": 47,
         "editions": 85,
         "pages": 1764,
@@ -533,10 +530,7 @@
         "productionSmoke": 52850690374,
         "mainCI": 52850690342,
         "verifiedAt": "2026-12-30T22:54:22Z",
-        "hosts": [
-          "https://everhorn.pages.dev/",
-          "https://unicorn-valley.pages.dev/"
-        ],
+        "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
         "titles": 57,
         "editions": 105,
         "pages": 2152,
@@ -729,10 +723,7 @@
         "productionSmoke": 52899233645,
         "mainCI": 52899233606,
         "verifiedAt": "2026-12-31T04:50:39Z",
-        "hosts": [
-          "https://everhorn.pages.dev/",
-          "https://unicorn-valley.pages.dev/"
-        ],
+        "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
         "titles": 67,
         "editions": 125,
         "pages": 2437,
@@ -926,10 +917,7 @@
         "productionSmoke": 52943433136,
         "mainCI": 52943432976,
         "verifiedAt": "2026-12-31T19:00:00Z",
-        "hosts": [
-          "https://everhorn.pages.dev/",
-          "https://unicorn-valley.pages.dev/"
-        ],
+        "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
         "titles": 77,
         "editions": 145,
         "pages": 2733,
