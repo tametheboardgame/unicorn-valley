@@ -1,0 +1,769 @@
+[
+  {
+    "id": "potter-cover",
+    "printedPage": null,
+    "sourceLeaf": 8,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2113],
+    "cropLTRB": [286, 234, 1454, 1756],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-cover.webp",
+    "webpSize": [767, 1000],
+    "webpBytes": 110498,
+    "webpSha256": "6a6ab1aa4dad83c4cf51ca91994bfba6292d6a765dad38b2064560e47fabb70f",
+    "gitBlobSha": "6943c7d965a826ad2dc5f64ceaca6c7c043d67ed",
+    "alt": "Butter and milk from the farm: Ribby the striped cat walks across a green field with a dish and jug.",
+    "review": "Actual source and exact decoded crop visually inspected. Frontispiece used as historic cover, no publisher’s binding."
+  },
+  {
+    "id": "potter-copyright-vignette",
+    "printedPage": null,
+    "sourceLeaf": 10,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2121],
+    "cropLTRB": [497, 891, 1187, 1126],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-copyright-vignette.webp",
+    "webpSize": [690, 235],
+    "webpBytes": 16660,
+    "webpSha256": "dc7bf3d8885dccc868fe5af5835727f2f855a490362e0afeb9e74d0c2d27b16d",
+    "gitBlobSha": "fed81c8e1e7bbed3b316e5e998afca73aa906487",
+    "alt": "A little tea service, pie and cups.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p07-b01",
+      "sourcePrintedPage": 7,
+      "sourceLeaf": 11
+    },
+    "modernAnchor": {
+      "chapterId": "tea-invitation",
+      "blockId": "ribby-invitation"
+    }
+  },
+  {
+    "id": "potter-07",
+    "printedPage": 7,
+    "sourceLeaf": 11,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2117],
+    "cropLTRB": [94, 293, 1142, 778],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-07.webp",
+    "webpSize": [1000, 463],
+    "webpBytes": 78784,
+    "webpSha256": "063f845f18636705383660bff91a565165f096e6cb4bfc6ae1b7a04309c696af",
+    "gitBlobSha": "83462f705f0eefad781c8b83d477629f850e71d0",
+    "alt": "Ribby writes the invitation at her table beside flowering plants.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p07-b01",
+      "sourcePrintedPage": 7,
+      "sourceLeaf": 11
+    },
+    "modernAnchor": {
+      "chapterId": "tea-invitation",
+      "blockId": "ribby-invitation"
+    }
+  },
+  {
+    "id": "potter-09",
+    "printedPage": 9,
+    "sourceLeaf": 13,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2107],
+    "cropLTRB": [105, 238, 1273, 1755],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-09.webp",
+    "webpSize": [770, 1000],
+    "webpBytes": 163790,
+    "webpSha256": "a9f20833433219eab84b6095179f51c07ce69f122140269c9eb232943fa3a618",
+    "gitBlobSha": "b65380bc10af8a8160682ceb99e4e0a2da89e7ca",
+    "alt": "The invitation: Duchess, a little black dog, reads her letter at the garden gate.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p08-b03",
+      "sourcePrintedPage": 8,
+      "sourceLeaf": 12
+    },
+    "modernAnchor": {
+      "chapterId": "tea-invitation",
+      "blockId": "duchess-plan"
+    }
+  },
+  {
+    "id": "potter-11",
+    "printedPage": 11,
+    "sourceLeaf": 15,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2109],
+    "cropLTRB": [68, 337, 1175, 1097],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-11.webp",
+    "webpSize": [1000, 687],
+    "webpBytes": 72082,
+    "webpSha256": "3f8299fb75a38bfd73f55e97bbb6674df4eb5523521c044ab3f05334d50070ab",
+    "gitBlobSha": "306a2839f5391d0f228789eddc81742ad665a095",
+    "alt": "Duchess searches for her pie in the larder.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p11-b02",
+      "sourcePrintedPage": 11,
+      "sourceLeaf": 15
+    },
+    "modernAnchor": {
+      "chapterId": "tea-invitation",
+      "blockId": "duchess-plan"
+    }
+  },
+  {
+    "id": "potter-12",
+    "printedPage": 12,
+    "sourceLeaf": 16,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2130],
+    "cropLTRB": [290, 1034, 851, 1758],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-12.webp",
+    "webpSize": [561, 724],
+    "webpBytes": 59476,
+    "webpSha256": "551bcabe17c70bf8060da5a44d0370460476400b5901aaf0f0064faeaf1ceba5",
+    "gitBlobSha": "e1bdbfc78fbdd93c503fd8dd5d7f08dd27cd8a53",
+    "alt": "Duchess stands holding her pie.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-02",
+      "blockId": "p12-b03",
+      "sourcePrintedPage": 12,
+      "sourceLeaf": 16
+    },
+    "modernAnchor": {
+      "chapterId": "tea-invitation",
+      "blockId": "duchess-plan"
+    }
+  },
+  {
+    "id": "potter-16",
+    "printedPage": 16,
+    "sourceLeaf": 18,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2130],
+    "cropLTRB": [313, 376, 1405, 1131],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-16.webp",
+    "webpSize": [1000, 691],
+    "webpBytes": 50356,
+    "webpSha256": "a661d179aa6f2cdefb159116627dbd1ca3f309f10a0f7ab8070ac093dcfd8780",
+    "gitBlobSha": "6c21e94dd7a6ee26bfdd6931d3d8d1bca07b2579",
+    "alt": "Ribby shakes out the hearthrug at her cottage door.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-02",
+      "blockId": "p16-b01",
+      "sourcePrintedPage": 16,
+      "sourceLeaf": 18
+    },
+    "modernAnchor": {
+      "chapterId": "two-ovens",
+      "blockId": "bottom-oven"
+    }
+  },
+  {
+    "id": "potter-18",
+    "printedPage": 18,
+    "sourceLeaf": 20,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2107],
+    "cropLTRB": [286, 222, 1424, 1724],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-18.webp",
+    "webpSize": [758, 1000],
+    "webpBytes": 118050,
+    "webpSha256": "74525e24b83d216558553c93f686ab68fa6c6705e16fe695432bd9af7dda0ed8",
+    "gitBlobSha": "cab80fb17c0c5226b2ff9848c3b328859df4e9f8",
+    "alt": "The veal and ham pie: Duchess carries a covered pie in her basket through her garden.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-03",
+      "blockId": "p19-b05",
+      "sourcePrintedPage": 19,
+      "sourceLeaf": 21
+    },
+    "modernAnchor": {
+      "chapterId": "two-ovens",
+      "blockId": "secret-top-oven"
+    }
+  },
+  {
+    "id": "potter-20",
+    "printedPage": 20,
+    "sourceLeaf": 22,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2124],
+    "cropLTRB": [313, 317, 1322, 1128],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-20.webp",
+    "webpSize": [1000, 804],
+    "webpBytes": 152572,
+    "webpSha256": "6a48bb3f1efb3cdc1c3dae652871a50302feeb07bdb5bf93402960282d897630",
+    "gitBlobSha": "56f42a0c8d613a39e082d115060a52feada1d9b3",
+    "alt": "Ribby and Duchess meet in the street carrying baskets.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-03",
+      "blockId": "p20-b01",
+      "sourcePrintedPage": 20,
+      "sourceLeaf": 22
+    },
+    "modernAnchor": {
+      "chapterId": "two-ovens",
+      "blockId": "secret-top-oven"
+    }
+  },
+  {
+    "id": "potter-21",
+    "printedPage": 21,
+    "sourceLeaf": 23,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2106],
+    "cropLTRB": [60, 299, 1130, 1099],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-21.webp",
+    "webpSize": [1000, 748],
+    "webpBytes": 120980,
+    "webpSha256": "bbd309185beefd6247f74ac76c3b8c0878551e438f542b23062e9be796358828",
+    "gitBlobSha": "8db84b6dfdd799ad3e6ebf1e4ea1d3a2e6be890d",
+    "alt": "Ribby visits Tabitha Twitchit’s village shop.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-03",
+      "blockId": "p21-b01",
+      "sourcePrintedPage": 21,
+      "sourceLeaf": 23
+    },
+    "modernAnchor": {
+      "chapterId": "two-ovens",
+      "blockId": "secret-top-oven"
+    }
+  },
+  {
+    "id": "potter-23",
+    "printedPage": 23,
+    "sourceLeaf": 25,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2132],
+    "cropLTRB": [121, 264, 1270, 1768],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-23.webp",
+    "webpSize": [764, 1000],
+    "webpBytes": 106134,
+    "webpSha256": "7b83b8115804a12f2791572801dd669b3387ff3cfae501da9c9eac706295f7a0",
+    "gitBlobSha": "df4a0a59268e38f6a25f8aff34b8f8327129bda2",
+    "alt": "Where is the pie made of mouse? Duchess searches an open cupboard from a red chair.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-04",
+      "blockId": "p22-b06",
+      "sourcePrintedPage": 22,
+      "sourceLeaf": 24
+    },
+    "modernAnchor": {
+      "chapterId": "two-ovens",
+      "blockId": "secret-top-oven"
+    }
+  },
+  {
+    "id": "potter-25",
+    "printedPage": 25,
+    "sourceLeaf": 27,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2106],
+    "cropLTRB": [83, 360, 1089, 1156],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-25.webp",
+    "webpSize": [1000, 791],
+    "webpBytes": 110902,
+    "webpSha256": "04e479563f99f2630849b9e91d192d8fede785b5eb3c960a6fea3e8c9a066f28",
+    "gitBlobSha": "7755a64ffaa75e6d4739725584b4bc260d4b7011",
+    "alt": "Duchess brushes her coat in front of her looking glass.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-04",
+      "blockId": "p25-b02",
+      "sourcePrintedPage": 25,
+      "sourceLeaf": 27
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "flowers-at-door"
+    }
+  },
+  {
+    "id": "potter-27",
+    "printedPage": 27,
+    "sourceLeaf": 29,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2127],
+    "cropLTRB": [98, 244, 1251, 1775],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-27.webp",
+    "webpSize": [753, 1000],
+    "webpBytes": 94128,
+    "webpSha256": "18ac5ebff652f9baceb880b2870812b2adf748252176d6837ae202f27e2cd10c",
+    "gitBlobSha": "4515737c0ed4a14ae4a6a15d4bea1fcb6022b42c",
+    "alt": "Ready for the party: Ribby sits in her lilac dress before the glowing fire.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-04",
+      "blockId": "p26-b02",
+      "sourcePrintedPage": 26,
+      "sourceLeaf": 28
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "flowers-at-door"
+    }
+  },
+  {
+    "id": "potter-29",
+    "printedPage": 29,
+    "sourceLeaf": 31,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2111],
+    "cropLTRB": [102, 391, 1206, 1056],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-29.webp",
+    "webpSize": [1000, 602],
+    "webpBytes": 61610,
+    "webpSha256": "47e409ce7a561178cf293e652a0d2d7023b774d16824daa5ef2bb6c61be0d974",
+    "gitBlobSha": "aa11f47033a9a7c44d57cdf63bf5ddfde17d9c66",
+    "alt": "Duchess bounds hurriedly along the leafy lane.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-05",
+      "blockId": "p29-b01",
+      "sourcePrintedPage": 29,
+      "sourceLeaf": 31
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "flowers-at-door"
+    }
+  },
+  {
+    "id": "potter-31",
+    "printedPage": 31,
+    "sourceLeaf": 33,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2123],
+    "cropLTRB": [102, 247, 1247, 1756],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-31.webp",
+    "webpSize": [759, 1000],
+    "webpBytes": 101500,
+    "webpSha256": "b6d9c9f48de873799589dc194f00cbce3c1cacc0de32364a689230d6d9cac335",
+    "gitBlobSha": "68e5e17e44bcca543d667bfa1d3e1cdfc5481524",
+    "alt": "Duchess in the porch, holding a colourful bunch of flowers.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-05",
+      "blockId": "p30-b04",
+      "sourcePrintedPage": 30,
+      "sourceLeaf": 32
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "flowers-at-door"
+    }
+  },
+  {
+    "id": "potter-33",
+    "printedPage": 33,
+    "sourceLeaf": 35,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2123],
+    "cropLTRB": [11, 317, 1134, 1007],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-33.webp",
+    "webpSize": [1000, 614],
+    "webpBytes": 98466,
+    "webpSha256": "95e319e9ff297fb8f4d404b9b8dad1429fe1b946329f7a9df9d359672a482cc4",
+    "gitBlobSha": "2f8e2885e0cd91c92eca341292b01b5800d37d81",
+    "alt": "Duchess begs for a lump of sugar on her nose while Ribby serves tea.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-05",
+      "blockId": "p33-b01",
+      "sourcePrintedPage": 33,
+      "sourceLeaf": 35
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "pie-from-bottom"
+    }
+  },
+  {
+    "id": "potter-34",
+    "printedPage": 34,
+    "sourceLeaf": 36,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2112],
+    "cropLTRB": [392, 380, 1435, 1037],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-34.webp",
+    "webpSize": [1000, 630],
+    "webpBytes": 60954,
+    "webpSha256": "33602ee6c71ffe9348dbec549955bbc7b5543a95746b4b4c14618f1f8b84970b",
+    "gitBlobSha": "fb6ba396cfcb68e81097b53e1f6b3e7cd0656abe",
+    "alt": "Duchess looks under the table while Ribby turns towards the oven.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p34-b01",
+      "sourcePrintedPage": 34,
+      "sourceLeaf": 36
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "pie-from-bottom"
+    }
+  },
+  {
+    "id": "potter-35",
+    "printedPage": 35,
+    "sourceLeaf": 37,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2109],
+    "cropLTRB": [173, 345, 1213, 1008],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-35.webp",
+    "webpSize": [1000, 638],
+    "webpBytes": 50304,
+    "webpSha256": "eee9de1667f991a9c65bd7212337b4b3a594a74996a88d30168bd53d8c0386f6",
+    "gitBlobSha": "06eeee9e2fcf14284274d045f6765fb9f890a903",
+    "alt": "Ribby and Duchess sit at the laid tea table.",
+    "review": "Original source and actual decoded crop visually compared; additional narrow rectangular left crop removes isolated dark scan smear, preserving every pale line of main illustration. No pixel reconstruction.",
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p35-b01",
+      "sourcePrintedPage": 35,
+      "sourceLeaf": 37
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "pie-from-bottom"
+    }
+  },
+  {
+    "id": "potter-36a",
+    "printedPage": 36,
+    "sourceLeaf": 38,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2111],
+    "cropLTRB": [900, 338, 1394, 814],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-36a.webp",
+    "webpSize": [494, 476],
+    "webpBytes": 29280,
+    "webpSha256": "d64a99d2f5e08348683dc193580d40a138fca2d6c7967f2e6173e48a8b3debc4",
+    "gitBlobSha": "b83ea7b491fc1d2aaf81810781f557c7e2f8a64c",
+    "alt": "Duchess leans over a plate of pie and hopes it is her own.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p36-b01",
+      "sourcePrintedPage": 36,
+      "sourceLeaf": 38
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "missing-pan"
+    }
+  },
+  {
+    "id": "potter-36b",
+    "printedPage": 36,
+    "sourceLeaf": 38,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2111],
+    "cropLTRB": [343, 1075, 844, 1520],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-36b.webp",
+    "webpSize": [501, 445],
+    "webpBytes": 32954,
+    "webpSha256": "ee2ab051700ac2ddb3e367f2b26ed16ba54507ff3baf460c90573b951ab438bf",
+    "gitBlobSha": "711e1ea0452035334d3e722a3ed529d938941cbe",
+    "alt": "Ribby butters a muffin while Duchess eats.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-06",
+      "blockId": "p36-b02",
+      "sourcePrintedPage": 36,
+      "sourceLeaf": 38
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "missing-pan"
+    }
+  },
+  {
+    "id": "potter-38",
+    "printedPage": 38,
+    "sourceLeaf": 40,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2117],
+    "cropLTRB": [298, 246, 1454, 1767],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-38.webp",
+    "webpSize": [760, 1000],
+    "webpBytes": 105772,
+    "webpSha256": "eeb54ad55eaa43edcee047de68af21451a11c008f3cb1d62fb0546f9feb9e107",
+    "gitBlobSha": "1981f501b95d613e8c2db3eea0aa3251e0e5b89c",
+    "alt": "Where is the patty-pan? Ribby and Duchess sit at the tea table, Duchess looking in the pie.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-07",
+      "blockId": "p39-b02",
+      "sourcePrintedPage": 39,
+      "sourceLeaf": 41
+    },
+    "modernAnchor": {
+      "chapterId": "the-party",
+      "blockId": "missing-pan"
+    }
+  },
+  {
+    "id": "potter-40",
+    "printedPage": 40,
+    "sourceLeaf": 42,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2109],
+    "cropLTRB": [290, 353, 818, 740],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-40.webp",
+    "webpSize": [528, 387],
+    "webpBytes": 24348,
+    "webpSha256": "22c3aefff9633ba16e332299612116288e90fd8358de5117f8f452b057dc3c72",
+    "gitBlobSha": "2f9f353be1f6b7d82c48477966e2529bedd10ab5",
+    "alt": "Ribby looks down at her tea service while Duchess worries about the missing patty-pan.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-07",
+      "blockId": "p40-b02",
+      "sourcePrintedPage": 40,
+      "sourceLeaf": 42
+    },
+    "modernAnchor": {
+      "chapterId": "doctor-called",
+      "blockId": "worried-duchess"
+    }
+  },
+  {
+    "id": "potter-41",
+    "printedPage": 41,
+    "sourceLeaf": 43,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2113],
+    "cropLTRB": [746, 319, 1183, 788],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-41.webp",
+    "webpSize": [437, 469],
+    "webpBytes": 32770,
+    "webpSha256": "ab3d92f7d742febc2fe46a252793844fb1274277a4b215335fa2c08600590872",
+    "gitBlobSha": "4176d818eaf3b744fdd8f124bb55c2911ba30295",
+    "alt": "Duchess looks worried about the missing patty-pan.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-07",
+      "blockId": "p41-b02",
+      "sourcePrintedPage": 41,
+      "sourceLeaf": 43
+    },
+    "modernAnchor": {
+      "chapterId": "doctor-called",
+      "blockId": "worried-duchess"
+    }
+  },
+  {
+    "id": "potter-43",
+    "printedPage": 43,
+    "sourceLeaf": 45,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2134],
+    "cropLTRB": [94, 252, 1240, 1758],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-43.webp",
+    "webpSize": [761, 1000],
+    "webpBytes": 61430,
+    "webpSha256": "02ac02d08224629ad658c8d28e53531130053603379135027cfd16dc8edbe21d",
+    "gitBlobSha": "f5a93113916f04cda051be46e4b6112953848944",
+    "alt": "Dr. Maggotty’s mixture: a magpie with an ink bottle near a stone doorway, monochrome plate as scanned.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-08",
+      "blockId": "p42-b03",
+      "sourcePrintedPage": 42,
+      "sourceLeaf": 44
+    },
+    "modernArtEligibility": "Classic only: original doctor’s ink mixture is not reproduced in age-seven Modern adaptation."
+  },
+  {
+    "id": "potter-45",
+    "printedPage": 45,
+    "sourceLeaf": 47,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2109],
+    "cropLTRB": [94, 314, 1168, 1074],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-45.webp",
+    "webpSize": [1000, 708],
+    "webpBytes": 40810,
+    "webpSha256": "b75afc60ffe6265a0caea8fc8960c102851f4ad76786ce5074438b06a4073948",
+    "gitBlobSha": "5867bda8d4d458459ad873f79a0e2efab094c153",
+    "alt": "Cousin Tabitha watches from the village shop as Ribby hurries after the magpie along the lane.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-08",
+      "blockId": "p42-b06",
+      "sourcePrintedPage": 42,
+      "sourceLeaf": 44
+    },
+    "modernAnchor": {
+      "chapterId": "doctor-called",
+      "blockId": "doctor-maggotty"
+    }
+  },
+  {
+    "id": "potter-46",
+    "printedPage": 46,
+    "sourceLeaf": 48,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2151],
+    "cropLTRB": [867, 356, 1349, 892],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-46.webp",
+    "webpSize": [482, 536],
+    "webpBytes": 39718,
+    "webpSha256": "07e5b422a9d4ff648311021f26036fca3999899e0386b9009059e9b739a450a1",
+    "gitBlobSha": "2b2b923a786dc4c2d9b2730f94cb1674e0c1a662",
+    "alt": "Duchess sits by the fireplace and notices the other pie.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-08",
+      "blockId": "p46-b01",
+      "sourcePrintedPage": 46,
+      "sourceLeaf": 48
+    },
+    "modernAnchor": {
+      "chapterId": "the-other-pie",
+      "blockId": "top-oven-reveal"
+    }
+  },
+  {
+    "id": "potter-47",
+    "printedPage": 47,
+    "sourceLeaf": 49,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2109],
+    "cropLTRB": [132, 291, 644, 886],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-47.webp",
+    "webpSize": [512, 595],
+    "webpBytes": 36636,
+    "webpSha256": "977781fdde3c9a40b8f85a0266d30cd0ea5668b1998bbd3fa42ccb160f42f158",
+    "gitBlobSha": "3f6f672658a4ed4a93832f23c63cf1ce05cbea59",
+    "alt": "Duchess puts the pie outside the back door.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-09",
+      "blockId": "p47-b01",
+      "sourcePrintedPage": 47,
+      "sourceLeaf": 49
+    },
+    "modernAnchor": {
+      "chapterId": "the-other-pie",
+      "blockId": "doctor-visits"
+    }
+  },
+  {
+    "id": "potter-48",
+    "printedPage": 48,
+    "sourceLeaf": 50,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2109],
+    "cropLTRB": [818, 1219, 1398, 1710],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-48.webp",
+    "webpSize": [580, 491],
+    "webpBytes": 48180,
+    "webpSha256": "b25afb9cb1eafcd23681cb0e10ba34abc85d896279815b26ac331f6bad68cd16",
+    "gitBlobSha": "5ba7c8641716a989980bbbe7e65da038e65d6c7a",
+    "alt": "Doctor Maggotty the magpie stands near Ribby and Duchess.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-09",
+      "blockId": "p48-b06",
+      "sourcePrintedPage": 48,
+      "sourceLeaf": 50
+    },
+    "modernAnchor": {
+      "chapterId": "the-other-pie",
+      "blockId": "doctor-visits"
+    }
+  },
+  {
+    "id": "potter-50",
+    "printedPage": 50,
+    "sourceLeaf": 52,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2125],
+    "cropLTRB": [215, 240, 1383, 1770],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-50.webp",
+    "webpSize": [763, 1000],
+    "webpBytes": 139592,
+    "webpSha256": "20ea029c6c42eb1dcb02da79a40e40bbff2e95fe4cb74b19b54add232f442052",
+    "gitBlobSha": "e32213b6f571359d8688197e47e3803954f51fbd",
+    "alt": "So there really was a patty-pan: Ribby discovers broken pie-dish pieces in her yard beside the pump.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-10",
+      "blockId": "p52-b02",
+      "sourcePrintedPage": 52,
+      "sourceLeaf": 54
+    },
+    "modernAnchor": {
+      "chapterId": "the-final-surprise",
+      "blockId": "ribby-surprise"
+    }
+  },
+  {
+    "id": "potter-52",
+    "printedPage": 52,
+    "sourceLeaf": 54,
+    "sourceScan": "pie.djvu",
+    "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+    "sourceRenderSize": [1507, 2116],
+    "cropLTRB": [689, 1450, 987, 1593],
+    "webpPath": "/tmp/b06-potter/pie-historic-candidates/potter-52.webp",
+    "webpSize": [298, 143],
+    "webpBytes": 7300,
+    "webpSha256": "3b73fe283bf45101e1f0ee31a0024b8c361cc3a46d1e0453f413038cb6b5ebb5",
+    "gitBlobSha": "622555bdb7f8d7dd4a20e1f906d0634358b499e9",
+    "alt": "A little empty scalloped patty-pan, the final original vignette.",
+    "review": "Actual source folio and decoded WebP crop compared visually; text/header/rule removed without reconstructing artwork. Source scan artefacts retained where part of artwork; no later reproductions.",
+    "classicAnchor": {
+      "chapterId": "page-10",
+      "blockId": "p52-b03",
+      "sourcePrintedPage": 52,
+      "sourceLeaf": 54
+    },
+    "modernAnchor": {
+      "chapterId": "the-final-surprise",
+      "blockId": "ribby-surprise"
+    }
+  }
+]

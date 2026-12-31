@@ -1,0 +1,47 @@
+{
+  "id": "the-tale-of-the-pie-and-the-patty-pan",
+  "title": "The Tale of the Pie and the Patty-Pan",
+  "namedEdition": "Beatrix Potter, The Pie and the Patty-Pan. Frederick Warne & Co., New York, 36 East 22d Street, copyright 1905. U.C. Berkeley Education Psychology Library physical copy (digitized by Google), HathiTrust record 006578051 via validated Wikisource 58-leaf DjVu.",
+  "catalogue": "https://catalog.hathitrust.org/Record/006578051",
+  "scan": "https://upload.wikimedia.org/wikipedia/commons/1/15/ThePieAndThePattyPan.djvu",
+  "wikisource": "https://en.wikisource.org/wiki/Index:ThePieAndThePattyPan.djvu",
+  "sourceFile": "pie.djvu",
+  "sourceSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41",
+  "sourceBytes": 1876091,
+  "sourceLeafCount": 58,
+  "sourceRights": "1905 original work text and artwork; author/illustrator Beatrix Potter died 1943; UK life-plus-70 expired end 2013; US 1905 publication public domain. Wikimedia source Public Domain Mark. No later colour reproductions, binding, library stamps, Google watermark or protected design included.",
+  "physicalEditionLimit": "Named copyright 1905 New York physical scan, not an asserted first impression. Leaf 16 printed p12 is followed by leaf17 printed p15, and leaf19 is blank (expected p17), so two colour plates are absent in scan. Text continues without a missing narrative paragraph; 28 actual narrative leaves complete, one final editorial supplied term. Missing artwork not reconstructed or claimed. Eight original plate reproductions including frontispiece (one grayscale p43) plus 22 line/vignette crops = 30 verified present artwork items. Printed p52 unnumbered final leaf inferred from sequence.",
+  "dedicationLeaf": 6,
+  "epigraphLeaf": 9,
+  "copyrightLeaf": 10,
+  "printedPages": [
+    7, 8, 11, 12, 15, 16, 19, 20, 21, 22, 25, 26, 29, 30, 33, 34, 35, 36, 39, 40, 41, 42, 45, 46,
+    47, 48, 51, 52
+  ],
+  "textLeaves": [
+    11, 12, 15, 16, 17, 18, 21, 22, 23, 24, 27, 28, 31, 32, 35, 36, 37, 38, 41, 42, 43, 44, 47, 48,
+    49, 50, 53, 54
+  ],
+  "editorialVariant": {
+    "sourcePrintedPage": 51,
+    "sourceLeaf": 53,
+    "damagedVisible": "pt.",
+    "sameScanWikisource": "kept",
+    "laterPG15234": "slept",
+    "laterPG582": "slept",
+    "readerText": "[slept]",
+    "note": "The left edge of scan p51 is damaged. Other partially clipped initial letters are supported by both comparison witnesses; final term has only pt visible and remains genuinely ambiguous. Supply [slept] openly from two later text witnesses; do not claim exact original reading."
+  },
+  "comparisonWitnesses": [
+    {
+      "url": "https://www.gutenberg.org/ebooks/15234",
+      "sha256": "5ad716f592500849c2ebeea9506378c2cee730e12966a5dc14b93b085b7f0797",
+      "edition": "1985 Warne impression, comparison only"
+    },
+    {
+      "url": "https://www.gutenberg.org/ebooks/582",
+      "sha256": "bfb3b218ff0237134ade26c3c9e07d74334aea5b610372e2ff5d7ef36ae07708",
+      "edition": "collected text comparator, later; not source of visible historical text"
+    }
+  ]
+}
