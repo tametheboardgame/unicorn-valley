@@ -1,1290 +1,1290 @@
 [
-	{
-		"number": 1,
-		"roman": "I",
-		"originalTokens": 5905,
-		"pgTokens": 5905,
-		"wsTokens": 5902,
-		"ratio": 0.998221,
-		"blocks": 219,
-		"verseBlocks": 0,
-		"letterBlocks": 0,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "jimmy who was fond of contradicting",
-				"after": "and besides your precious mamselle won"
-			},
-			{
-				"operation": "replace",
-				"original": "com pletely",
-				"ws": "completely",
-				"context": "on till they were completely lost",
-				"after": "said kathleen how jolly and now"
-			},
-			{
-				"operation": "replace",
-				"original": "o",
-				"ws": "oh",
-				"context": "sound of something heavy that fell",
-				"after": "jimminy he remarked recovering himself suddenly"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "of a book about italy that",
-				"after": "s breath was taken away and"
-			},
-			{
-				"operation": "replace",
-				"original": "led",
-				"ws": "fed",
-				"context": "to splash into the lake steps",
-				"after": "from the terrace to the water"
-			},
-			{
-				"operation": "replace",
-				"original": "ve",
-				"ws": "have",
-				"context": "a rose i shall say we",
-				"after": "lost our way and it will"
-			},
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "be adventurers and anyhow i expect",
-				"after": "has gone along the road and"
-			},
-			{
-				"operation": "replace",
-				"original": "daresay",
-				"ws": "dare say",
-				"context": "slumber then you must jimmy i",
-				"after": "you ll do jump back quickly"
-			}
-		],
-		"wsHtmlSha256": "a0348a36d916c57f1f60305b07f532cd82de54d3aec91634b24fe4d9cec4e7bc"
-	},
-	{
-		"number": 2,
-		"roman": "II",
-		"originalTokens": 4817,
-		"pgTokens": 4817,
-		"wsTokens": 4810,
-		"ratio": 0.99678,
-		"blocks": 197,
-		"verseBlocks": 0,
-		"letterBlocks": 0,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "hall",
-				"ws": "hail",
-				"context": "to find themselves in a big",
-				"after": "with suits of armour and old"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "long past your proper dinner time",
-				"after": "ate and drank and felt much"
-			},
-			{
-				"operation": "replace",
-				"original": "breadcrumbs",
-				"ws": "bread crumbs",
-				"context": "now said the princess brushing the",
-				"after": "off her green silk lap if"
-			},
-			{
-				"operation": "replace",
-				"original": "key hole",
-				"ws": "keyhole",
-				"context": "door put it in the inside",
-				"after": "and turned it the room they"
-			},
-			{
-				"operation": "delete",
-				"original": "feet",
-				"ws": "",
-				"context": "and below it half a dozen",
-				"after": "of the dark panelling but below"
-			},
-			{
-				"operation": "replace",
-				"original": "is",
-				"ws": "s",
-				"context": "we touch asked gerald all that",
-				"after": "mine is yours said the princess"
-			},
-			{
-				"operation": "delete",
-				"original": "busy",
-				"ws": "",
-				"context": "said jimmy the others were already",
-				"after": "turning over the wonderful things on"
-			},
-			{
-				"operation": "delete",
-				"original": "the",
-				"ws": "",
-				"context": "things that she did not know",
-				"after": "names of and all were of"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "are all magic things this bracelet",
-				"after": "who wears it has got to"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "mustn t touch she said if",
-				"after": "but me touches them all the"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "sided room was very hot and",
-				"after": "was getting cross you can t"
-			},
-			{
-				"operation": "replace",
-				"original": "goodbye",
-				"ws": "good bye",
-				"context": "mirrors between its long narrow windows",
-				"after": "said gerald thanks for giving us"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "i dressed up for fun because",
-				"after": "s away at the fair and"
-			}
-		],
-		"wsHtmlSha256": "ec62c7c1c43b0b56b12b23817d4bd241909baac80e53a98c7b64166acae05a32"
-	},
-	{
-		"number": 3,
-		"roman": "III",
-		"originalTokens": 6379,
-		"pgTokens": 6379,
-		"wsTokens": 6368,
-		"ratio": 0.996784,
-		"blocks": 236,
-		"verseBlocks": 0,
-		"letterBlocks": 1,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "don t believe it ever fitted",
-				"after": "i do want my tea said"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "gate as we go out has",
-				"after": "got a bit of pencil and"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "what you been leaning up against",
-				"after": "was glad when they got out"
-			},
-			{
-				"operation": "replace",
-				"original": "light hearted",
-				"ws": "lighthearted",
-				"context": "on you it s only her",
-				"after": "way go away children i m"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "could haunt it as well as",
-				"after": "else i am a sort of"
-			},
-			{
-				"operation": "delete",
-				"original": "again",
-				"ws": "",
-				"context": "again last night in bed and",
-				"after": "this morning and it s like"
-			},
-			{
-				"operation": "replace",
-				"original": "bull s",
-				"ws": "bulls",
-				"context": "quarter of a pound of peppermint",
-				"after": "eyes and two bottles of gingerbeer"
-			},
-			{
-				"operation": "delete",
-				"original": "and",
-				"ws": "",
-				"context": "of drifting paper and the sticks",
-				"after": "straws that always litter the ground"
-			},
-			{
-				"operation": "replace",
-				"original": "nigger",
-				"ws": "conjurer",
-				"context": "the woman you ain t no",
-				"after": "why the backs of yer ears"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "of all in a place where",
-				"after": "saw that no one could see"
-			},
-			{
-				"operation": "replace",
-				"original": "far away",
-				"ws": "faraway",
-				"context": "of the enclosure came a faint",
-				"after": "sing song voice it said sir"
-			},
-			{
-				"operation": "delete",
-				"original": "bonnet",
-				"ws": "",
-				"context": "stiff black silk and a violet",
-				"after": "tried to engage him for the"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "for who could have eyes for",
-				"after": "but gerald it was getting quite"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "of the tent otherwise of course",
-				"after": "would have seen the shadow of"
-			},
-			{
-				"operation": "insert",
-				"original": "",
-				"ws": "it",
-				"context": "handed it to mabel who put",
-				"after": "it on and of course it"
-			},
-			{
-				"operation": "insert",
-				"original": "",
-				"ws": "in",
-				"context": "a pale and obvious mabel in",
-				"after": "the ear of kathleen he s"
-			},
-			{
-				"operation": "replace",
-				"original": "recognised",
-				"ws": "recognized",
-				"context": "i suppose and you might be",
-				"after": "and eloped with by gipsies so"
-			},
-			{
-				"operation": "replace",
-				"original": "gipsies",
-				"ws": "gypsies",
-				"context": "be recognised and eloped with by",
-				"after": "so that you should go on"
-			}
-		],
-		"wsHtmlSha256": "1a8b10243dcea510b3a25c8b04aa82a49a9d752f7ba600592252e6ecd63adc3e"
-	},
-	{
-		"number": 4,
-		"roman": "IV",
-		"originalTokens": 4822,
-		"pgTokens": 4822,
-		"wsTokens": 4818,
-		"ratio": 0.99668,
-		"blocks": 157,
-		"verseBlocks": 0,
-		"letterBlocks": 2,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "aint",
-				"ws": "ain t",
-				"context": "and britannia ruling the waves you",
-				"after": "allowed to arrest a chap on"
-			},
-			{
-				"operation": "replace",
-				"original": "re",
-				"ws": "are",
-				"context": "sister in it said gerald you",
-				"after": "a bit of an outsider at"
-			},
-			{
-				"operation": "delete",
-				"original": "and",
-				"ws": "",
-				"context": "enter on an adventure like this",
-				"after": "to find the sympathetic interest of"
-			},
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "as if she expected to see",
-				"after": "taller then a very small voice"
-			},
-			{
-				"operation": "replace",
-				"original": "realised",
-				"ws": "realized",
-				"context": "morning said mabel when she had",
-				"after": "that her aunt really had been"
-			},
-			{
-				"operation": "insert",
-				"original": "",
-				"ws": "could",
-				"context": "auntie i feel as if i",
-				"after": "never could be angry with you"
-			},
-			{
-				"operation": "delete",
-				"original": "could",
-				"ws": "",
-				"context": "i feel as if i never",
-				"after": "be angry with you again now"
-			},
-			{
-				"operation": "replace",
-				"original": "realised",
-				"ws": "realized",
-				"context": "tea i suddenly woke up and",
-				"after": "that you were gone it was"
-			},
-			{
-				"operation": "replace",
-				"original": "unforgetable",
-				"ws": "unforgettable",
-				"context": "and yet so real and so",
-				"after": "the feeling that he was in"
-			},
-			{
-				"operation": "delete",
-				"original": "made",
-				"ws": "",
-				"context": "you see at the crystal palace",
-				"after": "in stone of the same awful"
-			},
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "then he opened the door and",
-				"after": "inside said something in a sudden"
-			},
-			{
-				"operation": "replace",
-				"original": "choose",
-				"ws": "chose",
-				"context": "the police on his bicycle he",
-				"after": "the latter course when the police"
-			},
-			{
-				"operation": "insert",
-				"original": "",
-				"ws": "the",
-				"context": "or as much of it as",
-				"after": "three men could carry was gone"
-			},
-			{
-				"operation": "delete",
-				"original": "like a dirty nigger",
-				"ws": "",
-				"context": "on that blacking yourself all over",
-				"after": "and crocking up your clean sheets"
-			},
-			{
-				"operation": "insert",
-				"original": "",
-				"ws": "care",
-				"context": "you go i didn t care",
-				"after": "last night but when i woke"
-			},
-			{
-				"operation": "replace",
-				"original": "aint",
-				"ws": "ain t",
-				"context": "the bed i ll swear there",
-				"after": "no ring there she said i"
-			}
-		],
-		"wsHtmlSha256": "50234f539e897bb3fef084adcf8e402e2ab046b671af1871e374f6498ff98fcf"
-	},
-	{
-		"number": 5,
-		"roman": "V",
-		"originalTokens": 6272,
-		"pgTokens": 6272,
-		"wsTokens": 6269,
-		"ratio": 0.994498,
-		"blocks": 212,
-		"verseBlocks": 2,
-		"letterBlocks": 0,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "fulness",
-				"ws": "fullness",
-				"context": "with the greatest enjoyment and such",
-				"after": "of detail that the church clock"
-			},
-			{
-				"operation": "delete",
-				"original": "left",
-				"ws": "",
-				"context": "past the half hour now having",
-				"after": "his missive to do its warning"
-			},
-			{
-				"operation": "replace",
-				"original": "in visible",
-				"ws": "invisible",
-				"context": "re only visible when you re",
-				"after": "the liveness of them i mean"
-			},
-			{
-				"operation": "replace",
-				"original": "farsightedness",
-				"ws": "far sightedness",
-				"context": "was your own unaided pluck and",
-				"after": "sit you down said johnson and"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "see why i don t want",
-				"after": "to know it was me i"
-			},
-			{
-				"operation": "delete",
-				"original": "me",
-				"ws": "",
-				"context": "they found out at home about",
-				"after": "being out nearly all night now"
-			},
-			{
-				"operation": "insert",
-				"original": "",
-				"ws": "s",
-				"context": "know the other stuff from houghton",
-				"after": "court s in the same place"
-			},
-			{
-				"operation": "replace",
-				"original": "see saw",
-				"ws": "seesaw",
-				"context": "place said mabel breathless on the",
-				"after": "s end i believe i like"
-			},
-			{
-				"operation": "replace",
-				"original": "look out",
-				"ws": "lookout",
-				"context": "for fear johnson s on the",
-				"after": "somewhere unseen i wish i d"
-			},
-			{
-				"operation": "replace",
-				"original": "aint",
-				"ws": "ain t",
-				"context": "morning said johnson got a cold",
-				"after": "you ah i shouldn t have"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "returned gerald admiringly look at them",
-				"after": "ud know your fairy footstep a"
-			},
-			{
-				"operation": "replace",
-				"original": "despatch",
-				"ws": "dispatch",
-				"context": "he passed johnson courage promptitude and",
-				"after": "that s the place and was"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "knocking at the back door prevented",
-				"after": "from having to be polite about"
-			},
-			{
-				"operation": "replace",
-				"original": "moustache",
-				"ws": "mustache",
-				"context": "mouth open under his fair bristly",
-				"after": "and his eyes as nearly round"
-			},
-			{
-				"operation": "delete",
-				"original": "well",
-				"ws": "",
-				"context": "afterwards explained for she now knew",
-				"after": "enough that what was keeping the"
-			},
-			{
-				"operation": "replace",
-				"original": "any thing",
-				"ws": "anything",
-				"context": "old ring i haven t stolen",
-				"after": "said the gentleman friend here you"
-			},
-			{
-				"operation": "insert",
-				"original": "",
-				"ws": "bit and",
-				"context": "and lie down a bit and",
-				"after": "put a wet rag on your"
-			},
-			{
-				"operation": "replace",
-				"original": "aint",
-				"ws": "ain t",
-				"context": "but i could have sworn eliza",
-				"after": "she gone out to meet me"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "it s all right goodbye said",
-				"after": "and a silence fell as he"
-			},
-			{
-				"operation": "replace",
-				"original": "aint",
-				"ws": "ain t",
-				"context": "as e can t see it",
-				"after": "likely no not for ever and"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "all we can and not tell",
-				"after": "said kathleen not even the police"
-			},
-			{
-				"operation": "replace",
-				"original": "shan",
-				"ws": "sha n",
-				"context": "out and get the cakes i",
-				"after": "t eat no cake master jerry"
-			},
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "not thought of tying her hands",
-				"after": "would certainly have been scratched as"
-			},
-			{
-				"operation": "replace",
-				"original": "aint",
-				"ws": "ain t",
-				"context": "eliza just like a picture postcard",
-				"after": "it the tuppenny kind i ought"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "i was run she ll send",
-				"after": "in the town mad if she"
-			},
-			{
-				"operation": "replace",
-				"original": "anybody",
-				"ws": "any body",
-				"context": "to me not to meddle with",
-				"after": "s old ring again in a"
-			},
-			{
-				"operation": "replace",
-				"original": "aint",
-				"ws": "ain t",
-				"context": "army in india i hope i",
-				"after": "going to be liable to it"
-			}
-		],
-		"wsHtmlSha256": "f9cee8a55520858fe48f209fc24861ca640a6b2c1d55fb4c8c50dbaab986befb"
-	},
-	{
-		"number": 6,
-		"roman": "VI",
-		"originalTokens": 6214,
-		"pgTokens": 6214,
-		"wsTokens": 6208,
-		"ratio": 0.99678,
-		"blocks": 176,
-		"verseBlocks": 2,
-		"letterBlocks": 0,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "outrival",
-				"ws": "out rival",
-				"context": "fellow townsman with detective instincts which",
-				"after": "those of messrs lecoq and holmes"
-			},
-			{
-				"operation": "replace",
-				"original": "water colours",
-				"ws": "watercolours",
-				"context": "alike to the greatest artist in",
-				"after": "and to the humblest child with"
-			},
-			{
-				"operation": "replace",
-				"original": "six penny paint box",
-				"ws": "sixpenny paintbox",
-				"context": "to the humblest child with a",
-				"after": "with all of our loves said"
-			},
-			{
-				"operation": "replace",
-				"original": "say",
-				"ws": "says",
-				"context": "he not there mademoiselle asked auntie",
-				"after": "he s too poor said mabel"
-			},
-			{
-				"operation": "replace",
-				"original": "prophesy",
-				"ws": "prophecy",
-				"context": "of sheer astonishment you do the",
-				"after": "it appears she said at last"
-			},
-			{
-				"operation": "replace",
-				"original": "rupunzel",
-				"ws": "rapunzel",
-				"context": "and now i know you re",
-				"after": "do always wear your hair like"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "are naturally late for breakfast and",
-				"after": "thinks you did it on purpose"
-			},
-			{
-				"operation": "replace",
-				"original": "hall",
-				"ws": "hail",
-				"context": "passed out of the sunset yellowed",
-				"after": "into the faint yellow gaslight of"
-			},
-			{
-				"operation": "replace",
-				"original": "visually",
-				"ws": "usually",
-				"context": "been in the positions which faces",
-				"after": "occupy between the collar and the"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "get seven times as visible as",
-				"after": "else so that all the rest"
-			},
-			{
-				"operation": "replace",
-				"original": "indiarubber",
-				"ws": "india rubber",
-				"context": "the drawing room fireplace and the",
-				"after": "plants from the drawing room window"
-			},
-			{
-				"operation": "replace",
-				"original": "hearth rug",
-				"ws": "hearthrug",
-				"context": "were drawn back there lay the",
-				"after": "coated beast in flat abandonment among"
-			},
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "red palms followed heavily and then",
-				"after": "else was clapping six or seven"
-			},
-			{
-				"operation": "replace",
-				"original": "hearth rugs",
-				"ws": "hearthrugs",
-				"context": "as gerald almost free of the",
-				"after": "broke his thumb nail on the"
-			}
-		],
-		"wsHtmlSha256": "e0a495725702cfbc5a523fbe9b61bd5d678ff217a0b3811ae37a6e7019810b37"
-	},
-	{
-		"number": 7,
-		"roman": "VII",
-		"originalTokens": 6773,
-		"pgTokens": 6773,
-		"wsTokens": 6767,
-		"ratio": 0.997194,
-		"blocks": 184,
-		"verseBlocks": 0,
-		"letterBlocks": 0,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "realised",
-				"ws": "realized",
-				"context": "a sensation of inward sinking gerald",
-				"after": "that now or never was the"
-			},
-			{
-				"operation": "delete",
-				"original": "off",
-				"ws": "",
-				"context": "fifty years old and obviously well",
-				"after": "known and respected in his own"
-			},
-			{
-				"operation": "insert",
-				"original": "",
-				"ws": "are",
-				"context": "county council law only deaf people",
-				"after": "allowed to keep hotels it s"
-			},
-			{
-				"operation": "replace",
-				"original": "earache",
-				"ws": "ear ache",
-				"context": "know hops are so good for",
-				"after": "i o wy ollo oo said"
-			},
-			{
-				"operation": "replace",
-				"original": "unhidden",
-				"ws": "unbidden",
-				"context": "on the cold ground sang itself",
-				"after": "and unavailing in gerald s ear"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "that of the first speaker and",
-				"after": "could see that he was not"
-			},
-			{
-				"operation": "replace",
-				"original": "dust bin",
-				"ws": "dustbin",
-				"context": "and the enamelled character of the",
-				"after": "made in their opinion all the"
-			},
-			{
-				"operation": "replace",
-				"original": "just",
-				"ws": "must",
-				"context": "never seen one come alive you",
-				"after": "make one any old suit of"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "them just like you would to",
-				"after": "else see he turned to leave"
-			},
-			{
-				"operation": "replace",
-				"original": "that",
-				"ws": "the",
-				"context": "secret passage mabel began but at",
-				"after": "moment the yard door opened and"
-			},
-			{
-				"operation": "replace",
-				"original": "judgment",
-				"ws": "judgement",
-				"context": "and also said it was a",
-				"after": "on him which was unreasonable mabel"
-			},
-			{
-				"operation": "replace",
-				"original": "gray",
-				"ws": "grey",
-				"context": "enchantments ever fallen on those smooth",
-				"after": "dewy lawns gerald was thinking this"
-			},
-			{
-				"operation": "replace",
-				"original": "a go",
-				"ws": "ado",
-				"context": "i bet there never was such",
-				"after": "as this even here when he"
-			},
-			{
-				"operation": "replace",
-				"original": "search light",
-				"ws": "searchlight",
-				"context": "gerald s lantern flashing like a",
-				"after": "showed a very high and very"
-			},
-			{
-				"operation": "replace",
-				"original": "realise",
-				"ws": "realize",
-				"context": "of view i think you hardly",
-				"after": "my position i come down from"
-			},
-			{
-				"operation": "delete",
-				"original": "in",
-				"ws": "",
-				"context": "think they ll stop being it",
-				"after": "seven hours that s half past"
-			},
-			{
-				"operation": "replace",
-				"original": "any way",
-				"ws": "anyway",
-				"context": "the stranger well don t or",
-				"after": "wait till daylight and let us"
-			}
-		],
-		"wsHtmlSha256": "c541b1422360df4fb13cc6c1141439885303b5da896784d0aad98f7b586b20ae"
-	},
-	{
-		"number": 8,
-		"roman": "VIII",
-		"originalTokens": 7241,
-		"pgTokens": 7241,
-		"wsTokens": 7235,
-		"ratio": 0.997651,
-		"blocks": 238,
-		"verseBlocks": 0,
-		"letterBlocks": 0,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "at",
-				"ws": "of",
-				"context": "happen gerald asked with an effort",
-				"after": "calmness a successful effort most regrettable"
-			},
-			{
-				"operation": "replace",
-				"original": "realised",
-				"ws": "realized",
-				"context": "and gerald in a cold flash",
-				"after": "what it was that mabel had"
-			},
-			{
-				"operation": "replace",
-				"original": "hockey sticks",
-				"ws": "hockeysticks",
-				"context": "four heaps of clothing with broomsticks",
-				"after": "and masks complete all that had"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "things but you were real enough",
-				"after": "breathed deeply in relief it was"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "get rid of that ugly wugly",
-				"after": "thought but their brains were tired"
-			},
-			{
-				"operation": "replace",
-				"original": "girl",
-				"ws": "girls",
-				"context": "shivered and parted and before the",
-				"after": "had time to begin to hang"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "or rustle for the appearance of",
-				"after": "else jimmy was alone where is"
-			},
-			{
-				"operation": "replace",
-				"original": "recognise",
-				"ws": "recognize",
-				"context": "sane in fact i seem to",
-				"after": "him a gentleman indeed was now"
-			},
-			{
-				"operation": "replace",
-				"original": "kinds",
-				"ws": "kind",
-				"context": "like an uncle he does some",
-				"after": "of uncle there ll be a"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "says mademoiselle suddenly pointing too which",
-				"after": "knows is not manners it is"
-			},
-			{
-				"operation": "replace",
-				"original": "organise",
-				"ws": "organize",
-				"context": "parasol the girls in dead silence",
-				"after": "a dolls tea party with real"
-			},
-			{
-				"operation": "delete",
-				"original": "and",
-				"ws": "",
-				"context": "to enter a large london office",
-				"after": "explain that the elderly and respected"
-			},
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "and give him a message from",
-				"after": "who wanted to meet him on"
-			},
-			{
-				"operation": "replace",
-				"original": "daresay",
-				"ws": "dare say",
-				"context": "s all right really oh i",
-				"after": "it s all right jimmy answered"
-			}
-		],
-		"wsHtmlSha256": "21112c9d183b8ed7aac0d007d38c83506b2ce1a643ff2dc31505d5547bec205d"
-	},
-	{
-		"number": 9,
-		"roman": "IX",
-		"originalTokens": 5660,
-		"pgTokens": 5660,
-		"wsTokens": 5655,
-		"ratio": 0.998674,
-		"blocks": 176,
-		"verseBlocks": 0,
-		"letterBlocks": 1,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "judgment",
-				"ws": "judgement",
-				"context": "impulse drives one against their better",
-				"after": "against their wills almost and the"
-			},
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "ring would change its powers if",
-				"after": "else renamed it some one who"
-			},
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "if some one else renamed it",
-				"after": "who was not under the power"
-			},
-			{
-				"operation": "delete",
-				"original": "through",
-				"ws": "",
-				"context": "my goodness said mabel and writhed",
-				"after": "her long length so that the"
-			},
-			{
-				"operation": "delete",
-				"original": "surprise",
-				"ws": "",
-				"context": "of the ring and to his",
-				"after": "it slipped easily off the cold"
-			},
-			{
-				"operation": "replace",
-				"original": "plan",
-				"ws": "plans",
-				"context": "neither of them thought of any",
-				"after": "his plan was accepted as the"
-			},
-			{
-				"operation": "replace",
-				"original": "sha n",
-				"ws": "shan",
-				"context": "all the coats so that i",
-				"after": "t be cold in the night"
-			}
-		],
-		"wsHtmlSha256": "157b572758d3243f09f9a15e30ec9a522043a03ed7a450182f14dfe6af2a2653"
-	},
-	{
-		"number": 10,
-		"roman": "X",
-		"originalTokens": 6320,
-		"pgTokens": 6320,
-		"wsTokens": 6316,
-		"ratio": 0.998101,
-		"blocks": 190,
-		"verseBlocks": 0,
-		"letterBlocks": 0,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "laughter went up late again phoebus",
-				"after": "called out and another did one"
-			},
-			{
-				"operation": "replace",
-				"original": "toward",
-				"ws": "towards",
-				"context": "from the white crowd and came",
-				"after": "them you will though said eros"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "can t said jimmy can t",
-				"after": "think of anything gerald asked shivering"
-			},
-			{
-				"operation": "replace",
-				"original": "as",
-				"ws": "us",
-				"context": "next wish you didn t tell",
-				"after": "about that said gerald in accents"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "s got it on her finger",
-				"after": "tried not to be angry with"
-			},
-			{
-				"operation": "replace",
-				"original": "lets",
-				"ws": "let s",
-				"context": "it s for your own good",
-				"after": "make a tour of the island"
-			},
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "well a good hotel never hurt",
-				"after": "yet it s no good you"
-			},
-			{
-				"operation": "replace",
-				"original": "under groundness",
-				"ws": "undergroundness",
-				"context": "thing i do hate it s",
-				"after": "said mabel you re not a"
-			},
-			{
-				"operation": "replace",
-				"original": "hall",
-				"ws": "hail",
-				"context": "children found themselves in a great",
-				"after": "whose arched roof was held up"
-			}
-		],
-		"wsHtmlSha256": "94755607eeb06dbbc081ee66fcfbb3bdfb672b9f2f0844b9e85e5bea4417a7c4"
-	},
-	{
-		"number": 11,
-		"roman": "XI",
-		"originalTokens": 6288,
-		"pgTokens": 6288,
-		"wsTokens": 6295,
-		"ratio": 0.997377,
-		"blocks": 218,
-		"verseBlocks": 0,
-		"letterBlocks": 0,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "bow pots",
-				"ws": "bowpots",
-				"context": "long ago summer nights with big",
-				"after": "of elder flowers set on the"
-			},
-			{
-				"operation": "replace",
-				"original": "sweetbrier",
-				"ws": "sweet brier",
-				"context": "dames in ruffs had sniffed the",
-				"after": "and southernwood of the borders below"
-			},
-			{
-				"operation": "replace",
-				"original": "southernwood",
-				"ws": "southern wood",
-				"context": "ruffs had sniffed the sweetbrier and",
-				"after": "of the borders below and ladies"
-			},
-			{
-				"operation": "replace",
-				"original": "gipsy",
-				"ws": "gypsy",
-				"context": "nice kathleen mused to marry the",
-				"after": "king and go about in a"
-			},
-			{
-				"operation": "replace",
-				"original": "every one",
-				"ws": "everyone",
-				"context": "is going a different way from",
-				"after": "else the gardeners will have to"
-			},
-			{
-				"operation": "replace",
-				"original": "flanneled",
-				"ws": "flannelled",
-				"context": "your recondite allusion said the grey",
-				"after": "host and jimmy understanding him to"
-			},
-			{
-				"operation": "replace",
-				"original": "to morrow",
-				"ws": "tomorrow",
-				"context": "being your favourite pudding for dinner",
-				"after": "wish for something you really want"
-			},
-			{
-				"operation": "insert",
-				"original": "",
-				"ws": "like stuck pigs as jimmy said later for quite",
-				"context": "still and looked at each other",
-				"after": "a long time is she your"
-			},
-			{
-				"operation": "replace",
-				"original": "this",
-				"ws": "the",
-				"context": "jimmy asked yes oh yes said",
-				"after": "bailiff you are my friend are"
-			},
-			{
-				"operation": "replace",
-				"original": "some one",
-				"ws": "someone",
-				"context": "just what you wanted and perhaps",
-				"after": "else will take the house i"
-			}
-		],
-		"wsHtmlSha256": "6ce3ff06cadaf4a3eb1d8d083400c2006d2d4341988afb48f57bb1cd0f1cebca"
-	},
-	{
-		"number": 12,
-		"roman": "XII",
-		"originalTokens": 4562,
-		"pgTokens": 4562,
-		"wsTokens": 4564,
-		"ratio": 0.998028,
-		"blocks": 105,
-		"verseBlocks": 0,
-		"letterBlocks": 1,
-		"differences": [
-			{
-				"operation": "replace",
-				"original": "any one",
-				"ws": "anyone",
-				"context": "that she was very happy but",
-				"after": "would have known that if they"
-			},
-			{
-				"operation": "replace",
-				"original": "daresay",
-				"ws": "dare say",
-				"context": "now she had seen him i",
-				"after": "she thought about some of these"
-			},
-			{
-				"operation": "delete",
-				"original": "just",
-				"ws": "",
-				"context": "here and her fingers felt it",
-				"after": "as she spoke and as she"
-			},
-			{
-				"operation": "replace",
-				"original": "schoolroom",
-				"ws": "school room",
-				"context": "deep discreetness remained shut in the",
-				"after": "till gerald going up to his"
-			},
-			{
-				"operation": "replace",
-				"original": "mackintoshes",
-				"ws": "macintoshes",
-				"context": "fumbled clumsily with the umbrellas and",
-				"after": "found his straw hat and looked"
-			},
-			{
-				"operation": "replace",
-				"original": "its",
-				"ws": "it s",
-				"context": "all about everything take my handkerchief",
-				"after": "quite a clean one as it"
-			},
-			{
-				"operation": "replace",
-				"original": "moonray",
-				"ws": "moon ray",
-				"context": "only for one instant could that",
-				"after": "have rested full on the centre"
-			}
-		],
-		"wsHtmlSha256": "bd71f9e9cf7a6b31927d3539a69d2213b1ca12bd4885f2acc32e7d4e612d5f43"
-	}
+  {
+    "number": 1,
+    "roman": "I",
+    "originalTokens": 5905,
+    "pgTokens": 5905,
+    "wsTokens": 5902,
+    "ratio": 0.998221,
+    "blocks": 219,
+    "verseBlocks": 0,
+    "letterBlocks": 0,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "jimmy who was fond of contradicting",
+        "after": "and besides your precious mamselle won"
+      },
+      {
+        "operation": "replace",
+        "original": "com pletely",
+        "ws": "completely",
+        "context": "on till they were completely lost",
+        "after": "said kathleen how jolly and now"
+      },
+      {
+        "operation": "replace",
+        "original": "o",
+        "ws": "oh",
+        "context": "sound of something heavy that fell",
+        "after": "jimminy he remarked recovering himself suddenly"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "of a book about italy that",
+        "after": "s breath was taken away and"
+      },
+      {
+        "operation": "replace",
+        "original": "led",
+        "ws": "fed",
+        "context": "to splash into the lake steps",
+        "after": "from the terrace to the water"
+      },
+      {
+        "operation": "replace",
+        "original": "ve",
+        "ws": "have",
+        "context": "a rose i shall say we",
+        "after": "lost our way and it will"
+      },
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "be adventurers and anyhow i expect",
+        "after": "has gone along the road and"
+      },
+      {
+        "operation": "replace",
+        "original": "daresay",
+        "ws": "dare say",
+        "context": "slumber then you must jimmy i",
+        "after": "you ll do jump back quickly"
+      }
+    ],
+    "wsHtmlSha256": "a0348a36d916c57f1f60305b07f532cd82de54d3aec91634b24fe4d9cec4e7bc"
+  },
+  {
+    "number": 2,
+    "roman": "II",
+    "originalTokens": 4817,
+    "pgTokens": 4817,
+    "wsTokens": 4810,
+    "ratio": 0.99678,
+    "blocks": 197,
+    "verseBlocks": 0,
+    "letterBlocks": 0,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "hall",
+        "ws": "hail",
+        "context": "to find themselves in a big",
+        "after": "with suits of armour and old"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "long past your proper dinner time",
+        "after": "ate and drank and felt much"
+      },
+      {
+        "operation": "replace",
+        "original": "breadcrumbs",
+        "ws": "bread crumbs",
+        "context": "now said the princess brushing the",
+        "after": "off her green silk lap if"
+      },
+      {
+        "operation": "replace",
+        "original": "key hole",
+        "ws": "keyhole",
+        "context": "door put it in the inside",
+        "after": "and turned it the room they"
+      },
+      {
+        "operation": "delete",
+        "original": "feet",
+        "ws": "",
+        "context": "and below it half a dozen",
+        "after": "of the dark panelling but below"
+      },
+      {
+        "operation": "replace",
+        "original": "is",
+        "ws": "s",
+        "context": "we touch asked gerald all that",
+        "after": "mine is yours said the princess"
+      },
+      {
+        "operation": "delete",
+        "original": "busy",
+        "ws": "",
+        "context": "said jimmy the others were already",
+        "after": "turning over the wonderful things on"
+      },
+      {
+        "operation": "delete",
+        "original": "the",
+        "ws": "",
+        "context": "things that she did not know",
+        "after": "names of and all were of"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "are all magic things this bracelet",
+        "after": "who wears it has got to"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "mustn t touch she said if",
+        "after": "but me touches them all the"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "sided room was very hot and",
+        "after": "was getting cross you can t"
+      },
+      {
+        "operation": "replace",
+        "original": "goodbye",
+        "ws": "good bye",
+        "context": "mirrors between its long narrow windows",
+        "after": "said gerald thanks for giving us"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "i dressed up for fun because",
+        "after": "s away at the fair and"
+      }
+    ],
+    "wsHtmlSha256": "ec62c7c1c43b0b56b12b23817d4bd241909baac80e53a98c7b64166acae05a32"
+  },
+  {
+    "number": 3,
+    "roman": "III",
+    "originalTokens": 6379,
+    "pgTokens": 6379,
+    "wsTokens": 6368,
+    "ratio": 0.996784,
+    "blocks": 236,
+    "verseBlocks": 0,
+    "letterBlocks": 1,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "don t believe it ever fitted",
+        "after": "i do want my tea said"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "gate as we go out has",
+        "after": "got a bit of pencil and"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "what you been leaning up against",
+        "after": "was glad when they got out"
+      },
+      {
+        "operation": "replace",
+        "original": "light hearted",
+        "ws": "lighthearted",
+        "context": "on you it s only her",
+        "after": "way go away children i m"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "could haunt it as well as",
+        "after": "else i am a sort of"
+      },
+      {
+        "operation": "delete",
+        "original": "again",
+        "ws": "",
+        "context": "again last night in bed and",
+        "after": "this morning and it s like"
+      },
+      {
+        "operation": "replace",
+        "original": "bull s",
+        "ws": "bulls",
+        "context": "quarter of a pound of peppermint",
+        "after": "eyes and two bottles of gingerbeer"
+      },
+      {
+        "operation": "delete",
+        "original": "and",
+        "ws": "",
+        "context": "of drifting paper and the sticks",
+        "after": "straws that always litter the ground"
+      },
+      {
+        "operation": "replace",
+        "original": "nigger",
+        "ws": "conjurer",
+        "context": "the woman you ain t no",
+        "after": "why the backs of yer ears"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "of all in a place where",
+        "after": "saw that no one could see"
+      },
+      {
+        "operation": "replace",
+        "original": "far away",
+        "ws": "faraway",
+        "context": "of the enclosure came a faint",
+        "after": "sing song voice it said sir"
+      },
+      {
+        "operation": "delete",
+        "original": "bonnet",
+        "ws": "",
+        "context": "stiff black silk and a violet",
+        "after": "tried to engage him for the"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "for who could have eyes for",
+        "after": "but gerald it was getting quite"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "of the tent otherwise of course",
+        "after": "would have seen the shadow of"
+      },
+      {
+        "operation": "insert",
+        "original": "",
+        "ws": "it",
+        "context": "handed it to mabel who put",
+        "after": "it on and of course it"
+      },
+      {
+        "operation": "insert",
+        "original": "",
+        "ws": "in",
+        "context": "a pale and obvious mabel in",
+        "after": "the ear of kathleen he s"
+      },
+      {
+        "operation": "replace",
+        "original": "recognised",
+        "ws": "recognized",
+        "context": "i suppose and you might be",
+        "after": "and eloped with by gipsies so"
+      },
+      {
+        "operation": "replace",
+        "original": "gipsies",
+        "ws": "gypsies",
+        "context": "be recognised and eloped with by",
+        "after": "so that you should go on"
+      }
+    ],
+    "wsHtmlSha256": "1a8b10243dcea510b3a25c8b04aa82a49a9d752f7ba600592252e6ecd63adc3e"
+  },
+  {
+    "number": 4,
+    "roman": "IV",
+    "originalTokens": 4822,
+    "pgTokens": 4822,
+    "wsTokens": 4818,
+    "ratio": 0.99668,
+    "blocks": 157,
+    "verseBlocks": 0,
+    "letterBlocks": 2,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "aint",
+        "ws": "ain t",
+        "context": "and britannia ruling the waves you",
+        "after": "allowed to arrest a chap on"
+      },
+      {
+        "operation": "replace",
+        "original": "re",
+        "ws": "are",
+        "context": "sister in it said gerald you",
+        "after": "a bit of an outsider at"
+      },
+      {
+        "operation": "delete",
+        "original": "and",
+        "ws": "",
+        "context": "enter on an adventure like this",
+        "after": "to find the sympathetic interest of"
+      },
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "as if she expected to see",
+        "after": "taller then a very small voice"
+      },
+      {
+        "operation": "replace",
+        "original": "realised",
+        "ws": "realized",
+        "context": "morning said mabel when she had",
+        "after": "that her aunt really had been"
+      },
+      {
+        "operation": "insert",
+        "original": "",
+        "ws": "could",
+        "context": "auntie i feel as if i",
+        "after": "never could be angry with you"
+      },
+      {
+        "operation": "delete",
+        "original": "could",
+        "ws": "",
+        "context": "i feel as if i never",
+        "after": "be angry with you again now"
+      },
+      {
+        "operation": "replace",
+        "original": "realised",
+        "ws": "realized",
+        "context": "tea i suddenly woke up and",
+        "after": "that you were gone it was"
+      },
+      {
+        "operation": "replace",
+        "original": "unforgetable",
+        "ws": "unforgettable",
+        "context": "and yet so real and so",
+        "after": "the feeling that he was in"
+      },
+      {
+        "operation": "delete",
+        "original": "made",
+        "ws": "",
+        "context": "you see at the crystal palace",
+        "after": "in stone of the same awful"
+      },
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "then he opened the door and",
+        "after": "inside said something in a sudden"
+      },
+      {
+        "operation": "replace",
+        "original": "choose",
+        "ws": "chose",
+        "context": "the police on his bicycle he",
+        "after": "the latter course when the police"
+      },
+      {
+        "operation": "insert",
+        "original": "",
+        "ws": "the",
+        "context": "or as much of it as",
+        "after": "three men could carry was gone"
+      },
+      {
+        "operation": "delete",
+        "original": "like a dirty nigger",
+        "ws": "",
+        "context": "on that blacking yourself all over",
+        "after": "and crocking up your clean sheets"
+      },
+      {
+        "operation": "insert",
+        "original": "",
+        "ws": "care",
+        "context": "you go i didn t care",
+        "after": "last night but when i woke"
+      },
+      {
+        "operation": "replace",
+        "original": "aint",
+        "ws": "ain t",
+        "context": "the bed i ll swear there",
+        "after": "no ring there she said i"
+      }
+    ],
+    "wsHtmlSha256": "50234f539e897bb3fef084adcf8e402e2ab046b671af1871e374f6498ff98fcf"
+  },
+  {
+    "number": 5,
+    "roman": "V",
+    "originalTokens": 6272,
+    "pgTokens": 6272,
+    "wsTokens": 6269,
+    "ratio": 0.994498,
+    "blocks": 212,
+    "verseBlocks": 2,
+    "letterBlocks": 0,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "fulness",
+        "ws": "fullness",
+        "context": "with the greatest enjoyment and such",
+        "after": "of detail that the church clock"
+      },
+      {
+        "operation": "delete",
+        "original": "left",
+        "ws": "",
+        "context": "past the half hour now having",
+        "after": "his missive to do its warning"
+      },
+      {
+        "operation": "replace",
+        "original": "in visible",
+        "ws": "invisible",
+        "context": "re only visible when you re",
+        "after": "the liveness of them i mean"
+      },
+      {
+        "operation": "replace",
+        "original": "farsightedness",
+        "ws": "far sightedness",
+        "context": "was your own unaided pluck and",
+        "after": "sit you down said johnson and"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "see why i don t want",
+        "after": "to know it was me i"
+      },
+      {
+        "operation": "delete",
+        "original": "me",
+        "ws": "",
+        "context": "they found out at home about",
+        "after": "being out nearly all night now"
+      },
+      {
+        "operation": "insert",
+        "original": "",
+        "ws": "s",
+        "context": "know the other stuff from houghton",
+        "after": "court s in the same place"
+      },
+      {
+        "operation": "replace",
+        "original": "see saw",
+        "ws": "seesaw",
+        "context": "place said mabel breathless on the",
+        "after": "s end i believe i like"
+      },
+      {
+        "operation": "replace",
+        "original": "look out",
+        "ws": "lookout",
+        "context": "for fear johnson s on the",
+        "after": "somewhere unseen i wish i d"
+      },
+      {
+        "operation": "replace",
+        "original": "aint",
+        "ws": "ain t",
+        "context": "morning said johnson got a cold",
+        "after": "you ah i shouldn t have"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "returned gerald admiringly look at them",
+        "after": "ud know your fairy footstep a"
+      },
+      {
+        "operation": "replace",
+        "original": "despatch",
+        "ws": "dispatch",
+        "context": "he passed johnson courage promptitude and",
+        "after": "that s the place and was"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "knocking at the back door prevented",
+        "after": "from having to be polite about"
+      },
+      {
+        "operation": "replace",
+        "original": "moustache",
+        "ws": "mustache",
+        "context": "mouth open under his fair bristly",
+        "after": "and his eyes as nearly round"
+      },
+      {
+        "operation": "delete",
+        "original": "well",
+        "ws": "",
+        "context": "afterwards explained for she now knew",
+        "after": "enough that what was keeping the"
+      },
+      {
+        "operation": "replace",
+        "original": "any thing",
+        "ws": "anything",
+        "context": "old ring i haven t stolen",
+        "after": "said the gentleman friend here you"
+      },
+      {
+        "operation": "insert",
+        "original": "",
+        "ws": "bit and",
+        "context": "and lie down a bit and",
+        "after": "put a wet rag on your"
+      },
+      {
+        "operation": "replace",
+        "original": "aint",
+        "ws": "ain t",
+        "context": "but i could have sworn eliza",
+        "after": "she gone out to meet me"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "it s all right goodbye said",
+        "after": "and a silence fell as he"
+      },
+      {
+        "operation": "replace",
+        "original": "aint",
+        "ws": "ain t",
+        "context": "as e can t see it",
+        "after": "likely no not for ever and"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "all we can and not tell",
+        "after": "said kathleen not even the police"
+      },
+      {
+        "operation": "replace",
+        "original": "shan",
+        "ws": "sha n",
+        "context": "out and get the cakes i",
+        "after": "t eat no cake master jerry"
+      },
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "not thought of tying her hands",
+        "after": "would certainly have been scratched as"
+      },
+      {
+        "operation": "replace",
+        "original": "aint",
+        "ws": "ain t",
+        "context": "eliza just like a picture postcard",
+        "after": "it the tuppenny kind i ought"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "i was run she ll send",
+        "after": "in the town mad if she"
+      },
+      {
+        "operation": "replace",
+        "original": "anybody",
+        "ws": "any body",
+        "context": "to me not to meddle with",
+        "after": "s old ring again in a"
+      },
+      {
+        "operation": "replace",
+        "original": "aint",
+        "ws": "ain t",
+        "context": "army in india i hope i",
+        "after": "going to be liable to it"
+      }
+    ],
+    "wsHtmlSha256": "f9cee8a55520858fe48f209fc24861ca640a6b2c1d55fb4c8c50dbaab986befb"
+  },
+  {
+    "number": 6,
+    "roman": "VI",
+    "originalTokens": 6214,
+    "pgTokens": 6214,
+    "wsTokens": 6208,
+    "ratio": 0.99678,
+    "blocks": 176,
+    "verseBlocks": 2,
+    "letterBlocks": 0,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "outrival",
+        "ws": "out rival",
+        "context": "fellow townsman with detective instincts which",
+        "after": "those of messrs lecoq and holmes"
+      },
+      {
+        "operation": "replace",
+        "original": "water colours",
+        "ws": "watercolours",
+        "context": "alike to the greatest artist in",
+        "after": "and to the humblest child with"
+      },
+      {
+        "operation": "replace",
+        "original": "six penny paint box",
+        "ws": "sixpenny paintbox",
+        "context": "to the humblest child with a",
+        "after": "with all of our loves said"
+      },
+      {
+        "operation": "replace",
+        "original": "say",
+        "ws": "says",
+        "context": "he not there mademoiselle asked auntie",
+        "after": "he s too poor said mabel"
+      },
+      {
+        "operation": "replace",
+        "original": "prophesy",
+        "ws": "prophecy",
+        "context": "of sheer astonishment you do the",
+        "after": "it appears she said at last"
+      },
+      {
+        "operation": "replace",
+        "original": "rupunzel",
+        "ws": "rapunzel",
+        "context": "and now i know you re",
+        "after": "do always wear your hair like"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "are naturally late for breakfast and",
+        "after": "thinks you did it on purpose"
+      },
+      {
+        "operation": "replace",
+        "original": "hall",
+        "ws": "hail",
+        "context": "passed out of the sunset yellowed",
+        "after": "into the faint yellow gaslight of"
+      },
+      {
+        "operation": "replace",
+        "original": "visually",
+        "ws": "usually",
+        "context": "been in the positions which faces",
+        "after": "occupy between the collar and the"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "get seven times as visible as",
+        "after": "else so that all the rest"
+      },
+      {
+        "operation": "replace",
+        "original": "indiarubber",
+        "ws": "india rubber",
+        "context": "the drawing room fireplace and the",
+        "after": "plants from the drawing room window"
+      },
+      {
+        "operation": "replace",
+        "original": "hearth rug",
+        "ws": "hearthrug",
+        "context": "were drawn back there lay the",
+        "after": "coated beast in flat abandonment among"
+      },
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "red palms followed heavily and then",
+        "after": "else was clapping six or seven"
+      },
+      {
+        "operation": "replace",
+        "original": "hearth rugs",
+        "ws": "hearthrugs",
+        "context": "as gerald almost free of the",
+        "after": "broke his thumb nail on the"
+      }
+    ],
+    "wsHtmlSha256": "e0a495725702cfbc5a523fbe9b61bd5d678ff217a0b3811ae37a6e7019810b37"
+  },
+  {
+    "number": 7,
+    "roman": "VII",
+    "originalTokens": 6773,
+    "pgTokens": 6773,
+    "wsTokens": 6767,
+    "ratio": 0.997194,
+    "blocks": 184,
+    "verseBlocks": 0,
+    "letterBlocks": 0,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "realised",
+        "ws": "realized",
+        "context": "a sensation of inward sinking gerald",
+        "after": "that now or never was the"
+      },
+      {
+        "operation": "delete",
+        "original": "off",
+        "ws": "",
+        "context": "fifty years old and obviously well",
+        "after": "known and respected in his own"
+      },
+      {
+        "operation": "insert",
+        "original": "",
+        "ws": "are",
+        "context": "county council law only deaf people",
+        "after": "allowed to keep hotels it s"
+      },
+      {
+        "operation": "replace",
+        "original": "earache",
+        "ws": "ear ache",
+        "context": "know hops are so good for",
+        "after": "i o wy ollo oo said"
+      },
+      {
+        "operation": "replace",
+        "original": "unhidden",
+        "ws": "unbidden",
+        "context": "on the cold ground sang itself",
+        "after": "and unavailing in gerald s ear"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "that of the first speaker and",
+        "after": "could see that he was not"
+      },
+      {
+        "operation": "replace",
+        "original": "dust bin",
+        "ws": "dustbin",
+        "context": "and the enamelled character of the",
+        "after": "made in their opinion all the"
+      },
+      {
+        "operation": "replace",
+        "original": "just",
+        "ws": "must",
+        "context": "never seen one come alive you",
+        "after": "make one any old suit of"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "them just like you would to",
+        "after": "else see he turned to leave"
+      },
+      {
+        "operation": "replace",
+        "original": "that",
+        "ws": "the",
+        "context": "secret passage mabel began but at",
+        "after": "moment the yard door opened and"
+      },
+      {
+        "operation": "replace",
+        "original": "judgment",
+        "ws": "judgement",
+        "context": "and also said it was a",
+        "after": "on him which was unreasonable mabel"
+      },
+      {
+        "operation": "replace",
+        "original": "gray",
+        "ws": "grey",
+        "context": "enchantments ever fallen on those smooth",
+        "after": "dewy lawns gerald was thinking this"
+      },
+      {
+        "operation": "replace",
+        "original": "a go",
+        "ws": "ado",
+        "context": "i bet there never was such",
+        "after": "as this even here when he"
+      },
+      {
+        "operation": "replace",
+        "original": "search light",
+        "ws": "searchlight",
+        "context": "gerald s lantern flashing like a",
+        "after": "showed a very high and very"
+      },
+      {
+        "operation": "replace",
+        "original": "realise",
+        "ws": "realize",
+        "context": "of view i think you hardly",
+        "after": "my position i come down from"
+      },
+      {
+        "operation": "delete",
+        "original": "in",
+        "ws": "",
+        "context": "think they ll stop being it",
+        "after": "seven hours that s half past"
+      },
+      {
+        "operation": "replace",
+        "original": "any way",
+        "ws": "anyway",
+        "context": "the stranger well don t or",
+        "after": "wait till daylight and let us"
+      }
+    ],
+    "wsHtmlSha256": "c541b1422360df4fb13cc6c1141439885303b5da896784d0aad98f7b586b20ae"
+  },
+  {
+    "number": 8,
+    "roman": "VIII",
+    "originalTokens": 7241,
+    "pgTokens": 7241,
+    "wsTokens": 7235,
+    "ratio": 0.997651,
+    "blocks": 238,
+    "verseBlocks": 0,
+    "letterBlocks": 0,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "at",
+        "ws": "of",
+        "context": "happen gerald asked with an effort",
+        "after": "calmness a successful effort most regrettable"
+      },
+      {
+        "operation": "replace",
+        "original": "realised",
+        "ws": "realized",
+        "context": "and gerald in a cold flash",
+        "after": "what it was that mabel had"
+      },
+      {
+        "operation": "replace",
+        "original": "hockey sticks",
+        "ws": "hockeysticks",
+        "context": "four heaps of clothing with broomsticks",
+        "after": "and masks complete all that had"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "things but you were real enough",
+        "after": "breathed deeply in relief it was"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "get rid of that ugly wugly",
+        "after": "thought but their brains were tired"
+      },
+      {
+        "operation": "replace",
+        "original": "girl",
+        "ws": "girls",
+        "context": "shivered and parted and before the",
+        "after": "had time to begin to hang"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "or rustle for the appearance of",
+        "after": "else jimmy was alone where is"
+      },
+      {
+        "operation": "replace",
+        "original": "recognise",
+        "ws": "recognize",
+        "context": "sane in fact i seem to",
+        "after": "him a gentleman indeed was now"
+      },
+      {
+        "operation": "replace",
+        "original": "kinds",
+        "ws": "kind",
+        "context": "like an uncle he does some",
+        "after": "of uncle there ll be a"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "says mademoiselle suddenly pointing too which",
+        "after": "knows is not manners it is"
+      },
+      {
+        "operation": "replace",
+        "original": "organise",
+        "ws": "organize",
+        "context": "parasol the girls in dead silence",
+        "after": "a dolls tea party with real"
+      },
+      {
+        "operation": "delete",
+        "original": "and",
+        "ws": "",
+        "context": "to enter a large london office",
+        "after": "explain that the elderly and respected"
+      },
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "and give him a message from",
+        "after": "who wanted to meet him on"
+      },
+      {
+        "operation": "replace",
+        "original": "daresay",
+        "ws": "dare say",
+        "context": "s all right really oh i",
+        "after": "it s all right jimmy answered"
+      }
+    ],
+    "wsHtmlSha256": "21112c9d183b8ed7aac0d007d38c83506b2ce1a643ff2dc31505d5547bec205d"
+  },
+  {
+    "number": 9,
+    "roman": "IX",
+    "originalTokens": 5660,
+    "pgTokens": 5660,
+    "wsTokens": 5655,
+    "ratio": 0.998674,
+    "blocks": 176,
+    "verseBlocks": 0,
+    "letterBlocks": 1,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "judgment",
+        "ws": "judgement",
+        "context": "impulse drives one against their better",
+        "after": "against their wills almost and the"
+      },
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "ring would change its powers if",
+        "after": "else renamed it some one who"
+      },
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "if some one else renamed it",
+        "after": "who was not under the power"
+      },
+      {
+        "operation": "delete",
+        "original": "through",
+        "ws": "",
+        "context": "my goodness said mabel and writhed",
+        "after": "her long length so that the"
+      },
+      {
+        "operation": "delete",
+        "original": "surprise",
+        "ws": "",
+        "context": "of the ring and to his",
+        "after": "it slipped easily off the cold"
+      },
+      {
+        "operation": "replace",
+        "original": "plan",
+        "ws": "plans",
+        "context": "neither of them thought of any",
+        "after": "his plan was accepted as the"
+      },
+      {
+        "operation": "replace",
+        "original": "sha n",
+        "ws": "shan",
+        "context": "all the coats so that i",
+        "after": "t be cold in the night"
+      }
+    ],
+    "wsHtmlSha256": "157b572758d3243f09f9a15e30ec9a522043a03ed7a450182f14dfe6af2a2653"
+  },
+  {
+    "number": 10,
+    "roman": "X",
+    "originalTokens": 6320,
+    "pgTokens": 6320,
+    "wsTokens": 6316,
+    "ratio": 0.998101,
+    "blocks": 190,
+    "verseBlocks": 0,
+    "letterBlocks": 0,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "laughter went up late again phoebus",
+        "after": "called out and another did one"
+      },
+      {
+        "operation": "replace",
+        "original": "toward",
+        "ws": "towards",
+        "context": "from the white crowd and came",
+        "after": "them you will though said eros"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "can t said jimmy can t",
+        "after": "think of anything gerald asked shivering"
+      },
+      {
+        "operation": "replace",
+        "original": "as",
+        "ws": "us",
+        "context": "next wish you didn t tell",
+        "after": "about that said gerald in accents"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "s got it on her finger",
+        "after": "tried not to be angry with"
+      },
+      {
+        "operation": "replace",
+        "original": "lets",
+        "ws": "let s",
+        "context": "it s for your own good",
+        "after": "make a tour of the island"
+      },
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "well a good hotel never hurt",
+        "after": "yet it s no good you"
+      },
+      {
+        "operation": "replace",
+        "original": "under groundness",
+        "ws": "undergroundness",
+        "context": "thing i do hate it s",
+        "after": "said mabel you re not a"
+      },
+      {
+        "operation": "replace",
+        "original": "hall",
+        "ws": "hail",
+        "context": "children found themselves in a great",
+        "after": "whose arched roof was held up"
+      }
+    ],
+    "wsHtmlSha256": "94755607eeb06dbbc081ee66fcfbb3bdfb672b9f2f0844b9e85e5bea4417a7c4"
+  },
+  {
+    "number": 11,
+    "roman": "XI",
+    "originalTokens": 6288,
+    "pgTokens": 6288,
+    "wsTokens": 6295,
+    "ratio": 0.997377,
+    "blocks": 218,
+    "verseBlocks": 0,
+    "letterBlocks": 0,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "bow pots",
+        "ws": "bowpots",
+        "context": "long ago summer nights with big",
+        "after": "of elder flowers set on the"
+      },
+      {
+        "operation": "replace",
+        "original": "sweetbrier",
+        "ws": "sweet brier",
+        "context": "dames in ruffs had sniffed the",
+        "after": "and southernwood of the borders below"
+      },
+      {
+        "operation": "replace",
+        "original": "southernwood",
+        "ws": "southern wood",
+        "context": "ruffs had sniffed the sweetbrier and",
+        "after": "of the borders below and ladies"
+      },
+      {
+        "operation": "replace",
+        "original": "gipsy",
+        "ws": "gypsy",
+        "context": "nice kathleen mused to marry the",
+        "after": "king and go about in a"
+      },
+      {
+        "operation": "replace",
+        "original": "every one",
+        "ws": "everyone",
+        "context": "is going a different way from",
+        "after": "else the gardeners will have to"
+      },
+      {
+        "operation": "replace",
+        "original": "flanneled",
+        "ws": "flannelled",
+        "context": "your recondite allusion said the grey",
+        "after": "host and jimmy understanding him to"
+      },
+      {
+        "operation": "replace",
+        "original": "to morrow",
+        "ws": "tomorrow",
+        "context": "being your favourite pudding for dinner",
+        "after": "wish for something you really want"
+      },
+      {
+        "operation": "insert",
+        "original": "",
+        "ws": "like stuck pigs as jimmy said later for quite",
+        "context": "still and looked at each other",
+        "after": "a long time is she your"
+      },
+      {
+        "operation": "replace",
+        "original": "this",
+        "ws": "the",
+        "context": "jimmy asked yes oh yes said",
+        "after": "bailiff you are my friend are"
+      },
+      {
+        "operation": "replace",
+        "original": "some one",
+        "ws": "someone",
+        "context": "just what you wanted and perhaps",
+        "after": "else will take the house i"
+      }
+    ],
+    "wsHtmlSha256": "6ce3ff06cadaf4a3eb1d8d083400c2006d2d4341988afb48f57bb1cd0f1cebca"
+  },
+  {
+    "number": 12,
+    "roman": "XII",
+    "originalTokens": 4562,
+    "pgTokens": 4562,
+    "wsTokens": 4564,
+    "ratio": 0.998028,
+    "blocks": 105,
+    "verseBlocks": 0,
+    "letterBlocks": 1,
+    "differences": [
+      {
+        "operation": "replace",
+        "original": "any one",
+        "ws": "anyone",
+        "context": "that she was very happy but",
+        "after": "would have known that if they"
+      },
+      {
+        "operation": "replace",
+        "original": "daresay",
+        "ws": "dare say",
+        "context": "now she had seen him i",
+        "after": "she thought about some of these"
+      },
+      {
+        "operation": "delete",
+        "original": "just",
+        "ws": "",
+        "context": "here and her fingers felt it",
+        "after": "as she spoke and as she"
+      },
+      {
+        "operation": "replace",
+        "original": "schoolroom",
+        "ws": "school room",
+        "context": "deep discreetness remained shut in the",
+        "after": "till gerald going up to his"
+      },
+      {
+        "operation": "replace",
+        "original": "mackintoshes",
+        "ws": "macintoshes",
+        "context": "fumbled clumsily with the umbrellas and",
+        "after": "found his straw hat and looked"
+      },
+      {
+        "operation": "replace",
+        "original": "its",
+        "ws": "it s",
+        "context": "all about everything take my handkerchief",
+        "after": "quite a clean one as it"
+      },
+      {
+        "operation": "replace",
+        "original": "moonray",
+        "ws": "moon ray",
+        "context": "only for one instant could that",
+        "after": "have rested full on the centre"
+      }
+    ],
+    "wsHtmlSha256": "bd71f9e9cf7a6b31927d3539a69d2213b1ca12bd4885f2acc32e7d4e612d5f43"
+  }
 ]
