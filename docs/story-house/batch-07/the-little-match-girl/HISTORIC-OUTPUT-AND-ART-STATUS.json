@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "title": "The Little Match Girl",
+  "titleId": "the-little-match-girl",
+  "status": "actual_eligible_historic_outputs_created_modern_art_pending_quota_reset",
+  "physicalSource": {
+    "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+    "item": "https://archive.org/details/fairytalesstorie00ande",
+    "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+    "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+    "bytes": 32613438,
+    "pdfPages": 564,
+    "library": "New York Public Library",
+    "publisher": "New York: The Century Co.",
+    "published": 1900
+  },
+  "rights": {
+    "author": {
+      "name": "Hans Christian Andersen",
+      "life": "1805–1875",
+      "authority": "https://www.loc.gov/item/17024886/"
+    },
+    "translator": {
+      "name": "Hans Lien Brækstad",
+      "life": "1845–1915",
+      "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+    },
+    "illustrator": {
+      "name": "Hans Christian Harald Tegner",
+      "life": "1853–1932",
+      "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+      "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+    },
+    "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+  },
+  "sourceVisualReview": "Viewed exact 1900 scan source contact sheets independently and final cropped/decoded actual WebP contact sheet. All eight selected sources across two titles were visually confirmed, original composition retained; no text captions were necessary as metadata gives attribution and anchor. No selected Match Girl body discovery depiction.",
+  "transform": {
+    "renderer": "PyMuPDF, 3x page matrix, RGB",
+    "encoder": "Pillow WebP quality 88 method 6"
+  },
+  "assets": [
+    {
+      "leaf": 437,
+      "cropNormalized": [
+        0.06,
+        0.065,
+        0.94,
+        0.63
+      ],
+      "width": 864,
+      "height": 851,
+      "bytes": 71964,
+      "sha256": "7628895779298252a27af40802256b7b7e99a35a8a88177fbf79c8da7a2433fa",
+      "blob": "e2d57c3b768d7581968d11b7e32b85dbf1ef4933",
+      "path": "public/stories/the-little-match-girl/illustrations/historic/tegner-leaf-437.webp",
+      "classicAnchor": "c-p001",
+      "modernAnchor": "m-p002",
+      "alt": "A little girl holds her apron as she walks barefoot past carriages on a snowy street.",
+      "eligibility": "eligible",
+      "visualReview": "passed source and actual decoded output crop; final independent root review required"
+    },
+    {
+      "leaf": 436,
+      "cropNormalized": [
+        0.08,
+        0.17,
+        0.92,
+        0.68
+      ],
+      "width": 824,
+      "height": 768,
+      "bytes": 47526,
+      "sha256": "faa3c415fc5adff4113b6156fd70cfa1c1382b0340010fbf216b9bc884175b0e",
+      "blob": "252325475a5bce858785460484dc2025d4151ca5",
+      "path": "public/stories/the-little-match-girl/illustrations/historic/tegner-leaf-436.webp",
+      "classicAnchor": "c-p005",
+      "modernAnchor": null,
+      "alt": "A mischievous roast goose appears amid the table settings, with a knife and fork in its back.",
+      "eligibility": "eligible Classic-only; differs from Modern cooked-goose image without utensils piercing it",
+      "visualReview": "passed source and actual decoded output crop; final independent root review required"
+    },
+    {
+      "leaf": 439,
+      "cropNormalized": [
+        0.06,
+        0.05,
+        0.92,
+        0.82
+      ],
+      "width": 844,
+      "height": 1159,
+      "bytes": 104962,
+      "sha256": "d26897e17a8540e18643c4ecd82f229e273be2b38dcfcbca4367aa36e27d6f69",
+      "blob": "9de7ce7be05848ab2c6e1c36dd3f3a17a008e8ab",
+      "path": "public/stories/the-little-match-girl/illustrations/historic/tegner-leaf-439.webp",
+      "classicAnchor": "c-p006",
+      "modernAnchor": null,
+      "alt": "The girl sits in her snowy corner, imagining a beautifully decorated Christmas tree.",
+      "eligibility": "eligible Classic-only; do not depict match lighting or copy period plate into Modern",
+      "visualReview": "passed source and actual decoded output crop; final independent root review required"
+    }
+  ],
+  "held": [
+    {
+      "leaf": 441,
+      "printedPage": "407",
+      "type": "tail illustration",
+      "caption": "Adults discover the little girl's body the next morning.",
+      "classicAnchor": "c-p011",
+      "modernAnchor": null,
+      "eligibility": "hold; not to be used in either child-reader art set because it depicts body discovery"
+    }
+  ],
+  "originalArt": {
+    "expected": 10,
+    "generated": 0,
+    "staged": 0,
+    "materialised": 0,
+    "status": "blocked by HTTP 429 usage_limit_reached; stated reset 2027-01-06 09:47:21 GMT; no alternate provider",
+    "planIds": [
+      "cover",
+      "01-snowy-street",
+      "02-lost-slippers",
+      "03-sheltered-corner",
+      "04-stove-vision",
+      "05-feast-vision",
+      "06-tree-vision",
+      "07-falling-star",
+      "08-grandmother-memory",
+      "09-first-morning"
+    ]
+  },
+  "readiness": "Draft only: publication.status=draft; Classic assets and both actual reader manuscripts are present. Original Modern art has not been generated, staged, reviewed or materialised. Do not activate or publish."
+}

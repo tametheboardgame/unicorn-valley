@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "title": "Little Ida’s Flowers",
+  "titleId": "little-idas-flowers",
+  "status": "actual_eligible_historic_outputs_created_modern_art_pending_quota_reset",
+  "physicalSource": {
+    "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+    "item": "https://archive.org/details/fairytalesstorie00ande",
+    "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+    "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+    "bytes": 32613438,
+    "pdfPages": 564,
+    "library": "New York Public Library",
+    "publisher": "New York: The Century Co.",
+    "published": 1900
+  },
+  "rights": {
+    "author": {
+      "name": "Hans Christian Andersen",
+      "life": "1805–1875",
+      "authority": "https://www.loc.gov/item/17024886/"
+    },
+    "translator": {
+      "name": "Hans Lien Brækstad",
+      "life": "1845–1915",
+      "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+    },
+    "illustrator": {
+      "name": "Hans Christian Harald Tegner",
+      "life": "1853–1932",
+      "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+      "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+    },
+    "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+  },
+  "sourceVisualReview": "Viewed exact 1900 scan source contact sheets independently and final cropped/decoded actual WebP contact sheet. All eight selected sources across two titles were visually confirmed, original composition retained; no text captions were necessary as metadata gives attribution and anchor. No selected Match Girl body discovery depiction.",
+  "transform": {
+    "renderer": "PyMuPDF, 3x page matrix, RGB",
+    "encoder": "Pillow WebP quality 88 method 6"
+  },
+  "assets": [
+    {
+      "leaf": 144,
+      "cropNormalized": [
+        0.17,
+        0.22,
+        0.84,
+        0.645
+      ],
+      "width": 658,
+      "height": 641,
+      "bytes": 57108,
+      "sha256": "dac46dab81b1f18efe52ac088e6f5cea73a463823ab8a92c45f6a051a1c7d465",
+      "blob": "f385fd2902455928ce0c4b637e2c75ef23213848",
+      "path": "public/stories/little-idas-flowers/illustrations/historic/tegner-leaf-144.webp",
+      "classicAnchor": "c-p001",
+      "modernAnchor": "m-p001",
+      "alt": "A pot of drooping flowers, with fallen petals and leaves around the base.",
+      "eligibility": "eligible",
+      "visualReview": "passed source and actual decoded output crop; final independent root review required"
+    },
+    {
+      "leaf": 145,
+      "cropNormalized": [
+        0.05,
+        0.08,
+        0.86,
+        0.2
+      ],
+      "width": 794,
+      "height": 181,
+      "bytes": 24890,
+      "sha256": "0a6973b61a1fee12941ea8f534689879c7869a0282da4498fc3479350e02ebe8",
+      "blob": "52c4b3eeb0b985dad2c7bfaad6601b9a9d632fdb",
+      "path": "public/stories/little-idas-flowers/illustrations/historic/tegner-leaf-145.webp",
+      "classicAnchor": "c-p001",
+      "modernAnchor": "m-p001",
+      "alt": "A horizontal decorative headpiece of stylised flowers and foliage.",
+      "eligibility": "eligible; ornamental not narrative",
+      "visualReview": "passed source and actual decoded output crop; final independent root review required"
+    },
+    {
+      "leaf": 149,
+      "cropNormalized": [
+        0.06,
+        0.055,
+        0.94,
+        0.825
+      ],
+      "width": 864,
+      "height": 1159,
+      "bytes": 195116,
+      "sha256": "1be0bd2ee3eafa021a34f24f3705218f465fb299d4a3d83c02284750f70e0911",
+      "blob": "d7ebd04c553559ee7ee9a90752336b7279a1f80f",
+      "path": "public/stories/little-idas-flowers/illustrations/historic/tegner-leaf-149.webp",
+      "classicAnchor": "c-p032",
+      "modernAnchor": "m-p016",
+      "alt": "The flowers dance in a moonlit room, with leafy figures holding one another and the piano in the background.",
+      "eligibility": "eligible",
+      "visualReview": "passed source and actual decoded output crop; final independent root review required"
+    },
+    {
+      "leaf": 151,
+      "cropNormalized": [
+        0.035,
+        0.27,
+        0.97,
+        0.61
+      ],
+      "width": 917,
+      "height": 512,
+      "bytes": 52966,
+      "sha256": "1edbb6cb2dd1cd8498c1d90fa180e02619d82eb924997c61c43f777911d19716",
+      "blob": "a6aa5fcc68d84c9dcbd32efd35dd4528889601db",
+      "path": "public/stories/little-idas-flowers/illustrations/historic/tegner-leaf-151.webp",
+      "classicAnchor": "c-p042",
+      "modernAnchor": "m-p021",
+      "alt": "Sophia dances in the middle of a group of lively, personified flowers.",
+      "eligibility": "eligible; placement moved to its actual narrative anchor, not literal source pagination",
+      "visualReview": "passed source and actual decoded output crop; final independent root review required"
+    },
+    {
+      "leaf": 153,
+      "cropNormalized": [
+        0.28,
+        0.515,
+        0.65,
+        0.68
+      ],
+      "width": 364,
+      "height": 249,
+      "bytes": 13178,
+      "sha256": "3155fe383cf08e40c223496d0660be455904795d927ead3b324c593dd98fd37e",
+      "blob": "e1d6c691b6ad58f14a0c1971ff663c069a933ea0",
+      "path": "public/stories/little-idas-flowers/illustrations/historic/tegner-leaf-153.webp",
+      "classicAnchor": "c-p050",
+      "modernAnchor": null,
+      "alt": "A symmetrical decorative tailpiece with rounded motifs, curling leaves and a curled stem.",
+      "eligibility": "eligible Classic-only ornament, not an illustration of the grave or crossbows",
+      "visualReview": "passed source and actual decoded output crop; final independent root review required"
+    }
+  ],
+  "held": [],
+  "originalArt": {
+    "expected": 14,
+    "generated": 0,
+    "staged": 0,
+    "materialised": 0,
+    "status": "blocked by HTTP 429 usage_limit_reached; stated reset 2027-01-06 09:47:21 GMT; no alternate provider",
+    "planIds": [
+      "cover",
+      "01-faded-bouquet",
+      "02-student-paper",
+      "03-palace-swans",
+      "04-flower-royalty",
+      "05-keeper-curtains",
+      "06-butterfly-garden",
+      "07-dolls-bed",
+      "08-window-whisper",
+      "09-midnight-flower-dance",
+      "10-doll-bed-crocus",
+      "11-festival-stick",
+      "12-sophia-moonlight",
+      "13-farewell-garden"
+    ]
+  },
+  "readiness": "Draft only: publication.status=draft; Classic assets and both actual reader manuscripts are present. Original Modern art has not been generated, staged, reviewed or materialised. Do not activate or publish."
+}

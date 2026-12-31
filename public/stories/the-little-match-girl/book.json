@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "id": "the-little-match-girl",
+  "title": "The Little Match Girl",
+  "description": "A poor child dreams of warmth, comfort and her beloved grandmother on a bitter winter evening. A sad story about compassion and the need to notice people who need help.",
+  "catalogueBlurb": "A moving winter tale about compassion, love and noticing others.",
+  "cover": {
+    "path": "illustrations/historic/tegner-leaf-437.webp",
+    "alt": "A little girl holds her apron as she walks barefoot past carriages on a snowy street."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-437.webp",
+        "alt": "A little girl holds her apron as she walks barefoot past carriages on a snowy street."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "winter",
+    "bereavement",
+    "read-together"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Independent age-seven Everhorn retelling based on the public-domain H. L. Brækstad 1900 translation",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Classic contains the original cold, bereavement, death and religious ending; recommended adult co-reading. Modern names the death compassionately, avoids graphic description and romanticised fatalism, and includes original practical trusted-adult-help framing. The body discovery tailpiece is held. Modern original art is pending, not claimed."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House reading presentation of the story",
+          "notes": "Unpublished draft; only verified historical illustrations available at this checkpoint."
+        },
+        "originalPublicationYear": 1845,
+        "curatorNotes": "Classic contains the original cold, bereavement, death and religious ending; recommended adult co-reading. Modern names the death compassionately, avoids graphic description and romanticised fatalism, and includes original practical trusted-adult-help framing. The body discovery tailpiece is held. Modern original art is pending, not claimed."
+      },
+      "chapters": [
+        {
+          "id": "scene-01",
+          "title": "A Cold New Year's Eve",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "scene-02",
+          "title": "A Little Light",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "scene-03",
+          "title": "The Christmas Tree",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "scene-04",
+          "title": "A Beloved Grandmother",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "scene-05",
+          "title": "The First Morning of the Year",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+          },
+          "chapters": [
+            {
+              "chapterId": "scene-01",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-437",
+                  "path": "illustrations/historic/tegner-leaf-437.webp",
+                  "alt": "A little girl holds her apron as she walks barefoot past carriages on a snowy street.",
+                  "width": 864,
+                  "height": 851,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "m-p002"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic · H. L. Brækstad, 1900",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "H. L. Brækstad translation (1900), Fairy Tales and Stories, New York: The Century Co.; complete named translation from physical NYPL witness and proofread page transcription",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Little_Match_Girl",
+          "notes": "Classic contains the original cold, bereavement, death and religious ending; recommended adult co-reading. Modern names the death compassionately, avoids graphic description and romanticised fatalism, and includes original practical trusted-adult-help framing. The body discovery tailpiece is held. Modern original art is pending, not claimed. Original prose words preserved in order; reader block and page boundaries added without fictional continuation headings."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House reading presentation of the story",
+          "notes": "Unpublished draft; only verified historical illustrations available at this checkpoint."
+        },
+        "originalPublicationYear": 1845,
+        "curatorNotes": "Classic contains the original cold, bereavement, death and religious ending; recommended adult co-reading. Modern names the death compassionately, avoids graphic description and romanticised fatalism, and includes original practical trusted-adult-help framing. The body discovery tailpiece is held. Modern original art is pending, not claimed."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Little Match Girl",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Little Match Girl",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Little Match Girl",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Little Match Girl",
+          "path": "editions/full-classic/pages/page-04.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-437",
+                  "path": "illustrations/historic/tegner-leaf-437.webp",
+                  "alt": "A little girl holds her apron as she walks barefoot past carriages on a snowy street.",
+                  "width": 864,
+                  "height": 851,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "c-p001"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-436",
+                  "path": "illustrations/historic/tegner-leaf-436.webp",
+                  "alt": "A mischievous roast goose appears amid the table settings, with a knife and fork in its back.",
+                  "width": 824,
+                  "height": 768,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "c-p005"
+                },
+                {
+                  "id": "tegner-leaf-439",
+                  "path": "illustrations/historic/tegner-leaf-439.webp",
+                  "alt": "The girl sits in her snowy corner, imagining a beautifully decorated Christmas tree.",
+                  "width": 844,
+                  "height": 1159,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "c-p006"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

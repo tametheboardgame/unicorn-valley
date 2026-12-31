@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 2,
+  "id": "little-idas-flowers",
+  "title": "Little Ida’s Flowers",
+  "description": "Little Ida learns about a secret midnight dance of flowers and gives her faded bouquet a gentle farewell.",
+  "catalogueBlurb": "Little Ida discovers a magical midnight flower dance.",
+  "cover": {
+    "path": "illustrations/historic/tegner-leaf-144.webp",
+    "alt": "A pot of drooping flowers, with fallen petals and leaves around the base."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-144.webp",
+        "alt": "A pot of drooping flowers, with fallen petals and leaves around the base."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "flowers",
+    "imagination",
+    "illustrated"
+  ],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": [
+      "Fantasy",
+      "Classics"
+    ],
+    "audiences": [
+      "Read Together",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Independent age-seven Everhorn retelling based on the public-domain H. L. Brækstad 1900 translation",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Classic preserves the original Shrove-tide translator’s footnote, gallows reference and crossbow farewell. Modern retains the flower fantasy, child’s compassionate farewell and spring hope while replacing disturbing references and weapons with safe child-friendly images and words. Modern original art is pending, not claimed."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House reading presentation of the story",
+          "notes": "Unpublished draft; only verified historical illustrations available at this checkpoint."
+        },
+        "originalPublicationYear": 1835,
+        "curatorNotes": "Classic preserves the original Shrove-tide translator’s footnote, gallows reference and crossbow farewell. Modern retains the flower fantasy, child’s compassionate farewell and spring hope while replacing disturbing references and weapons with safe child-friendly images and words. Modern original art is pending, not claimed."
+      },
+      "chapters": [
+        {
+          "id": "scene-01",
+          "title": "Ida's Faded Flowers",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "scene-02",
+          "title": "The Flower Palace",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "scene-03",
+          "title": "A Bed for the Flowers",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "scene-04",
+          "title": "A Midnight Dance",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "scene-05",
+          "title": "Sophia Joins the Party",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "scene-06",
+          "title": "Flowers for Next Summer",
+          "path": "chapters/06.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+          },
+          "chapters": [
+            {
+              "chapterId": "scene-01",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-144",
+                  "path": "illustrations/historic/tegner-leaf-144.webp",
+                  "alt": "A pot of drooping flowers, with fallen petals and leaves around the base.",
+                  "width": 658,
+                  "height": 641,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "m-p001"
+                },
+                {
+                  "id": "tegner-leaf-145",
+                  "path": "illustrations/historic/tegner-leaf-145.webp",
+                  "alt": "A horizontal decorative headpiece of stylised flowers and foliage.",
+                  "width": 794,
+                  "height": 181,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "m-p001"
+                }
+              ]
+            },
+            {
+              "chapterId": "scene-04",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-149",
+                  "path": "illustrations/historic/tegner-leaf-149.webp",
+                  "alt": "The flowers dance in a moonlit room, with leafy figures holding one another and the piano in the background.",
+                  "width": 864,
+                  "height": 1159,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "m-p016"
+                }
+              ]
+            },
+            {
+              "chapterId": "scene-05",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-151",
+                  "path": "illustrations/historic/tegner-leaf-151.webp",
+                  "alt": "Sophia dances in the middle of a group of lively, personified flowers.",
+                  "width": 917,
+                  "height": 512,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "m-p021"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic · H. L. Brækstad, 1900",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "H. L. Brækstad translation (1900), Fairy Tales and Stories, New York: The Century Co.; complete named translation from physical NYPL witness and proofread page transcription",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/Little_Ida%27s_Flowers",
+          "notes": "Classic preserves the original Shrove-tide translator’s footnote, gallows reference and crossbow farewell. Modern retains the flower fantasy, child’s compassionate farewell and spring hope while replacing disturbing references and weapons with safe child-friendly images and words. Modern original art is pending, not claimed. Original prose words preserved in order; reader block and page boundaries added without fictional continuation headings."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House reading presentation of the story",
+          "notes": "Unpublished draft; only verified historical illustrations available at this checkpoint."
+        },
+        "originalPublicationYear": 1835,
+        "curatorNotes": "Classic preserves the original Shrove-tide translator’s footnote, gallows reference and crossbow farewell. Modern retains the flower fantasy, child’s compassionate farewell and spring hope while replacing disturbing references and weapons with safe child-friendly images and words. Modern original art is pending, not claimed."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "Little Ida’s Flowers",
+          "path": "editions/full-classic/pages/page-11.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations in H. L. Brækstad’s New York Century Co. 1900 edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Verified 1900 New York Public Library physical source PDF SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain; actual art-only source crops visually inspected and output dimensions decoded. Original generated alternative remains pending and this book is not published."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-144",
+                  "path": "illustrations/historic/tegner-leaf-144.webp",
+                  "alt": "A pot of drooping flowers, with fallen petals and leaves around the base.",
+                  "width": 658,
+                  "height": 641,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "c-p001"
+                },
+                {
+                  "id": "tegner-leaf-145",
+                  "path": "illustrations/historic/tegner-leaf-145.webp",
+                  "alt": "A horizontal decorative headpiece of stylised flowers and foliage.",
+                  "width": 794,
+                  "height": 181,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "c-p001"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-149",
+                  "path": "illustrations/historic/tegner-leaf-149.webp",
+                  "alt": "The flowers dance in a moonlit room, with leafy figures holding one another and the piano in the background.",
+                  "width": 864,
+                  "height": 1159,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "c-p032"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-151",
+                  "path": "illustrations/historic/tegner-leaf-151.webp",
+                  "alt": "Sophia dances in the middle of a group of lively, personified flowers.",
+                  "width": 917,
+                  "height": 512,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "c-p042"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-11",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-153",
+                  "path": "illustrations/historic/tegner-leaf-153.webp",
+                  "alt": "A symmetrical decorative tailpiece with rounded motifs, curling leaves and a curled stem.",
+                  "width": 364,
+                  "height": 249,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "c-p050"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
