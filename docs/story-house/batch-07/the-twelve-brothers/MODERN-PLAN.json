@@ -155,7 +155,7 @@
         ]
       },
       "physicalMatchStatus": "verified by direct visual comparison of actual 1882 PDF leaf and matching PG artwork; exact current PDF SHA matches prior physical source",
-      "alt": "A princess stoops towards tall stylised lilies surrounded by twelve birds in a dark ornamental headpiece.",
+      "alt": "A princess stoops towards tall stylised lilies surrounded by stylised birds in a dark ornamental headpiece.",
       "classicAnchor": {
         "chapterId": "page-01",
         "blockId": "p001"
@@ -227,7 +227,7 @@
         ]
       },
       "physicalMatchStatus": "verified by direct visual comparison of actual 1882 PDF leaf and matching PG artwork; exact current PDF SHA matches prior physical source",
-      "alt": "Twelve ravens in flight form a triangular ornamental flock.",
+      "alt": "A stylised flock of ravens in flight forms a triangular ornamental composition.",
       "classicAnchor": {
         "chapterId": "page-08",
         "blockId": "p048"

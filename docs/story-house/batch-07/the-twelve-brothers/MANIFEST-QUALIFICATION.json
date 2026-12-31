@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "title": "the-twelve-brothers",
+  "qualification": "publication-disabled reader draft, not release-ready",
+  "sourceCommit": "2d666bda853f30baf5975ac3ce3161e614f631cc",
+  "validatorSource": "scripts/generateStoryCatalogue.mjs from fully qualified main 2b692dd6b8f07638aa3cef4a2420d470cff9fe29",
+  "validationMethod": "Executed exact repository loadStory/validateEdition/validateChapter functions in an in-memory read-only adapter backed by actual GitHub readback of all manuscript files and historic blob SHAs; no cloned filesystem or npm/browser run claimed. All actual anchored chapter markers, file paths, rights, cover-set shape, illustration IDs, dimensions, sparse historic mappings and status validated. Concatenated Classic blocks exactly equal actual verified source ledger.",
+  "repoValidatorPassed": true,
+  "status": "draft",
+  "catalogueEligible": false,
+  "sourceParagraphs": 48,
+  "sourceTextExactlyMatched": true,
+  "editions": [
+    {
+      "id": "story-house",
+      "chapters": 10,
+      "illustrationMappings": 1,
+      "actualAssetPaths": [
+        "illustrations/historic/crane-ravens-tailpiece.webp"
+      ]
+    },
+    {
+      "id": "full-classic",
+      "chapters": 8,
+      "illustrationMappings": 3,
+      "actualAssetPaths": [
+        "illustrations/historic/crane-lilies-headpiece.webp",
+        "illustrations/historic/crane-ornamental-o.webp",
+        "illustrations/historic/crane-ravens-tailpiece.webp"
+      ]
+    }
+  ],
+  "classicCover": "illustrations/historic/crane-ravens-tailpiece.webp",
+  "modernCoverPresent": false,
+  "newArtReferences": 0,
+  "historicOutputs": [
+    {
+      "path": "illustrations/historic/crane-lilies-headpiece.webp",
+      "dimensions": [
+        640,
+        215
+      ],
+      "sha256": "10a84536e80d4c8eb7d81fa6e39d63e4b372f6afdc0c6dc03a9892bbf8af120f",
+      "blobSha": "d5a8f897555aa7128d1778cff2c1d6ff86973e24"
+    },
+    {
+      "path": "illustrations/historic/crane-ornamental-o.webp",
+      "dimensions": [
+        119,
+        120
+      ],
+      "sha256": "c2cb7cd6c571544b19ef5346ff332c01449000d275932f2f4fb1d2c571dc35e2",
+      "blobSha": "2e2cf1f6ac82089095ee6679958c3862cdd1a6d5"
+    },
+    {
+      "path": "illustrations/historic/crane-ravens-tailpiece.webp",
+      "dimensions": [
+        610,
+        480
+      ],
+      "sha256": "db430a7a8470c5a96985da4128985efc504e121aad71012e4b9629d402843b96",
+      "blobSha": "1542f15d4b43919aacde238b80c7722dcb8b5e7a"
+    }
+  ],
+  "notChecked": [
+    "Original generated artwork and modern cover; no output exists",
+    "full real browser reader/protected CI; pending complete book and grouped root integration",
+    "WIF materialisation; public repository cannot contain private transport metadata"
+  ],
+  "generationBlock": {
+    "status": "account-wide ImageGen 429, no generation calls made in this title worker during hold",
+    "resumeNotBefore": "2027-01-06T09:47:21Z"
+  },
+  "activationAllowed": false
+}

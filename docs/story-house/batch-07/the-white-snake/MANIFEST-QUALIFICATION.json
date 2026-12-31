@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "title": "the-white-snake",
+  "qualification": "publication-disabled reader draft, not release-ready",
+  "sourceCommit": "2d666bda853f30baf5975ac3ce3161e614f631cc",
+  "validatorSource": "scripts/generateStoryCatalogue.mjs from fully qualified main 2b692dd6b8f07638aa3cef4a2420d470cff9fe29",
+  "validationMethod": "Executed exact repository loadStory/validateEdition/validateChapter functions in an in-memory read-only adapter backed by actual GitHub readback of all manuscript files and historic blob SHAs; no cloned filesystem or npm/browser run claimed. All actual anchored chapter markers, file paths, rights, cover-set shape, illustration IDs, dimensions, sparse historic mappings and status validated. Concatenated Classic blocks exactly equal actual verified source ledger.",
+  "repoValidatorPassed": true,
+  "status": "draft",
+  "catalogueEligible": false,
+  "sourceParagraphs": 30,
+  "sourceTextExactlyMatched": true,
+  "editions": [
+    {
+      "id": "story-house",
+      "chapters": 9,
+      "illustrationMappings": 2,
+      "actualAssetPaths": [
+        "illustrations/historic/crane-apple-tree-tailpiece.webp",
+        "illustrations/historic/crane-apple-of-life-plate.webp"
+      ]
+    },
+    {
+      "id": "full-classic",
+      "chapters": 7,
+      "illustrationMappings": 4,
+      "actualAssetPaths": [
+        "illustrations/historic/crane-white-snake-headpiece.webp",
+        "illustrations/historic/crane-ornamental-a.webp",
+        "illustrations/historic/crane-apple-of-life-plate.webp",
+        "illustrations/historic/crane-apple-tree-tailpiece.webp"
+      ]
+    }
+  ],
+  "classicCover": "illustrations/historic/crane-apple-tree-tailpiece.webp",
+  "modernCoverPresent": false,
+  "newArtReferences": 0,
+  "historicOutputs": [
+    {
+      "path": "illustrations/historic/crane-apple-of-life-plate.webp",
+      "dimensions": [
+        627,
+        1013
+      ],
+      "sha256": "4c740eb69561cb4d7f368d2a08f7bd0ddd912201f7e608398d907ffba05e17c4",
+      "blobSha": "20cee74c61e32bbb59e7a62b17ada604270bfcc5"
+    },
+    {
+      "path": "illustrations/historic/crane-white-snake-headpiece.webp",
+      "dimensions": [
+        640,
+        222
+      ],
+      "sha256": "8a39e627c5962396971f9a39c04e01d5aeea83125aee8387634770742bc4188b",
+      "blobSha": "ce5b8be9e33ac5e38b2f54248ef3b90c658e2d5d"
+    },
+    {
+      "path": "illustrations/historic/crane-ornamental-a.webp",
+      "dimensions": [
+        118,
+        120
+      ],
+      "sha256": "00bc57020dc44032d558dd775c51f5eff1c98fdc60cc5817627a5e9597b0c068",
+      "blobSha": "31188c8e890aef22b21922a87d6f0a0a745d7d78"
+    },
+    {
+      "path": "illustrations/historic/crane-apple-tree-tailpiece.webp",
+      "dimensions": [
+        574,
+        480
+      ],
+      "sha256": "ca120222b6f4ecc4ab445f6dbdcdb6b90dd714d127af467b457e7cb7f1a6c7d6",
+      "blobSha": "134fb8752187bc00959db77e7b66329b188b2f07"
+    }
+  ],
+  "notChecked": [
+    "Original generated artwork and modern cover; no output exists",
+    "full real browser reader/protected CI; pending complete book and grouped root integration",
+    "WIF materialisation; public repository cannot contain private transport metadata"
+  ],
+  "generationBlock": {
+    "status": "account-wide ImageGen 429, no generation calls made in this title worker during hold",
+    "resumeNotBefore": "2027-01-06T09:47:21Z"
+  },
+  "activationAllowed": false
+}

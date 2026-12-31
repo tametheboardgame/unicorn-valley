@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 2,
+  "id": "the-twelve-brothers",
+  "title": "The Twelve Brothers",
+  "description": "A brave princess seeks the twelve brothers she has never met.",
+  "catalogueBlurb": "A brave princess searches for her brothers and learns patience and kindness.",
+  "cover": null,
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-ravens-tailpiece.webp",
+        "alt": "A stylised flock of ravens in flight forms a triangular ornamental composition."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+        "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+        "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design. Original interior ornamental artwork used only as alternate Classic cover; no Modern cover claim."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "magic",
+    "family",
+    "kindness"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Fantasy"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Everhorn age-seven retelling based on The Twelve Brothers, Household Stories from the Collection of the Bros. Grimm, Lucy Crane (1842–1882), Macmillan 1886 text identified by PG19068 unabridged Dover 1963 republication, independently collated against original 1882 London Macmillan physical scan",
+          "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "notes": "Original age-seven retelling: unfair inheritance becomes exile; respectful voluntary magical silence with written communication; Aurelia grows up before marriage and brothers return at final bell, reconciliation rather than execution."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+          "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+          "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design. Historic companion placement follows source and exact late Modern textual anchor; no premature Modern placement. Only verified historical imagery is present in this publication-disabled source draft. Original Modern artwork and original Modern cover are planned but not yet generated; do not activate."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Original age-seven retelling: unfair inheritance becomes exile; respectful voluntary magical silence with written communication; Aurelia grows up before marriage and brothers return at final bell, reconciliation rather than execution. Only verified historical imagery is present in this publication-disabled source draft. Original Modern artwork and original Modern cover are planned but not yet generated; do not activate."
+      },
+      "chapters": [
+        {
+          "id": "the-kings-unfair-rule",
+          "title": "The King's Unfair Rule",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-red-flag",
+          "title": "A Red Flag",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "a-home-in-the-woods",
+          "title": "A Home in the Woods",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "twelve-little-shirts",
+          "title": "Twelve Little Shirts",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "benjamin-at-the-door",
+          "title": "Benjamin at the Door",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "a-family-together",
+          "title": "A Family Together",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "the-twelve-lilies",
+          "title": "The Twelve Lilies",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "seven-years-of-patience",
+          "title": "Seven Years of Patience",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "the-last-bell",
+          "title": "The Last Bell",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "home-at-last",
+          "title": "Home at Last",
+          "path": "chapters/10.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+            "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+            "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design. Historic companion placement follows source and exact late Modern textual anchor; no premature Modern placement."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-last-bell",
+              "illustrations": [
+                {
+                  "id": "crane-ravens-tailpiece",
+                  "blockId": "the-last-bell",
+                  "path": "illustrations/historic/crane-ravens-tailpiece.webp",
+                  "alt": "A stylised flock of ravens in flight forms a triangular ornamental composition.",
+                  "placement": "full-width",
+                  "width": 610,
+                  "height": 480,
+                  "caption": "Walter Crane, 1882."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Brothers Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "The Twelve Brothers, Household Stories from the Collection of the Bros. Grimm, Lucy Crane (1842–1882), Macmillan 1886 text identified by PG19068 unabridged Dover 1963 republication, independently collated against original 1882 London Macmillan physical scan",
+          "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "notes": "Complete original named Classic witness, including historical threats and execution imagery; gentle Modern Edition available separately."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+          "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+          "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design."
+        },
+        "edition": {
+          "status": "public-domain",
+          "source": "Complete named Macmillan 1886 Lucy Crane text witness with original Walter Crane 1882 illustrations",
+          "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+          "notes": "New digital pagination preserves full source wording, paragraph anchors and original chapter title."
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Complete original named Classic witness, including historical threats and execution imagery; gentle Modern Edition available separately. Original historic illustrations are retained; additional original Modern artwork remains pending in this draft."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Twelve Brothers",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Twelve Brothers",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Twelve Brothers",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Twelve Brothers",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Twelve Brothers",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Twelve Brothers",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Twelve Brothers",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Twelve Brothers",
+          "path": "editions/full-classic/pages/page-08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+            "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+            "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-lilies-headpiece",
+                  "blockId": "p001",
+                  "path": "illustrations/historic/crane-lilies-headpiece.webp",
+                  "alt": "A princess stoops towards tall stylised lilies surrounded by stylised birds in a dark ornamental headpiece.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 215,
+                  "caption": "Walter Crane, 1882."
+                },
+                {
+                  "id": "crane-ornamental-o",
+                  "blockId": "p001",
+                  "path": "illustrations/historic/crane-ornamental-o.webp",
+                  "alt": "A crowned woman appears inside the ornately illustrated first letter O.",
+                  "placement": "inline",
+                  "width": 119,
+                  "height": 120,
+                  "caption": "Walter Crane, 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "crane-ravens-tailpiece",
+                  "blockId": "p048",
+                  "path": "illustrations/historic/crane-ravens-tailpiece.webp",
+                  "alt": "A stylised flock of ravens in flight forms a triangular ornamental composition.",
+                  "placement": "full-width",
+                  "width": 610,
+                  "height": 480,
+                  "caption": "Walter Crane, 1882."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

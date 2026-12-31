@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 2,
+  "id": "the-white-snake",
+  "title": "The White Snake",
+  "description": "A kind young traveller discovers that listening to animals can change his life.",
+  "catalogueBlurb": "A little kindness helps a young traveller unlock three extraordinary secrets.",
+  "cover": null,
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-apple-tree-tailpiece.webp",
+        "alt": "Three ravens perch near a decorative fruiting apple tree whose roots curl around a round earth motif."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+        "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+        "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design. Original interior ornamental artwork used only as alternate Classic cover; no Modern cover claim."
+      }
+    }
+  ],
+  "series": null,
+  "tags": [
+    "classic-retelling",
+    "fairy-tale",
+    "magic",
+    "kindness",
+    "animals"
+  ],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": [
+      "Adventure",
+      "Classics",
+      "Fantasy"
+    ],
+    "audiences": [
+      "Read Together",
+      "Early Reader",
+      "Independent Reader"
+    ],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Everhorn age-seven retelling based on The White Snake, Household Stories from the Collection of the Bros. Grimm, Lucy Crane (1842–1882), Macmillan 1886 text identified by PG19068 unabridged Dover 1963 republication, independently collated against original 1882 London Macmillan physical scan",
+          "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "notes": "Original age-seven retelling: living magical snake and bell, safe duck assistance, living horse, no forced marriage or violent trials; animal friendship, kindness and shared challenges."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+          "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+          "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design. Historic companion placement follows source and exact late Modern textual anchor; no premature Modern placement. Only verified historical imagery is present in this publication-disabled source draft. Original Modern artwork and original Modern cover are planned but not yet generated; do not activate."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Original age-seven retelling: living magical snake and bell, safe duck assistance, living horse, no forced marriage or violent trials; animal friendship, kindness and shared challenges. Only verified historical imagery is present in this publication-disabled source draft. Original Modern artwork and original Modern cover are planned but not yet generated; do not activate."
+      },
+      "chapters": [
+        {
+          "id": "a-secret-supper",
+          "title": "A Secret Supper",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "the-missing-ring",
+          "title": "The Missing Ring",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "three-fish",
+          "title": "Three Fish in the Reeds",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "a-tiny-town",
+          "title": "A Tiny Town",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "three-young-ravens",
+          "title": "Three Young Ravens",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "a-ring-from-the-sea",
+          "title": "A Ring from the Sea",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "ten-sacks-of-seed",
+          "title": "Ten Sacks of Seed",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "the-apple-of-life",
+          "title": "The Apple of Life",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "a-kind-heart",
+          "title": "A Kind Heart",
+          "path": "chapters/09.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+            "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+            "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design. Historic companion placement follows source and exact late Modern textual anchor; no premature Modern placement."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-apple-of-life",
+              "illustrations": [
+                {
+                  "id": "crane-apple-tree-tailpiece",
+                  "blockId": "the-apple-of-life",
+                  "path": "illustrations/historic/crane-apple-tree-tailpiece.webp",
+                  "alt": "Three ravens perch near a decorative fruiting apple tree whose roots curl around a round earth motif.",
+                  "placement": "full-width",
+                  "width": 574,
+                  "height": 480,
+                  "caption": "Walter Crane, 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-kind-heart",
+              "illustrations": [
+                {
+                  "id": "crane-apple-of-life-plate",
+                  "blockId": "a-kind-heart",
+                  "path": "illustrations/historic/crane-apple-of-life-plate.webp",
+                  "alt": "A young man and the king’s daughter stand together beneath the apple tree in Crane’s ornate full-page illustration.",
+                  "placement": "full-width",
+                  "width": 627,
+                  "height": 1013,
+                  "caption": "Walter Crane, 1882."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Brothers Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "The White Snake, Household Stories from the Collection of the Bros. Grimm, Lucy Crane (1842–1882), Macmillan 1886 text identified by PG19068 unabridged Dover 1963 republication, independently collated against original 1882 London Macmillan physical scan",
+          "sourceUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+          "notes": "Complete original named Classic witness, including historical violence and coercion; gentle Modern Edition available separately."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+          "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+          "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design."
+        },
+        "edition": {
+          "status": "public-domain",
+          "source": "Complete named Macmillan 1886 Lucy Crane text witness with original Walter Crane 1882 illustrations",
+          "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+          "notes": "New digital pagination preserves full source wording, paragraph anchors and original chapter title."
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Complete original named Classic witness, including historical violence and coercion; gentle Modern Edition available separately. Original historic illustrations are retained; additional original Modern artwork remains pending in this draft."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The White Snake",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The White Snake",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The White Snake",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The White Snake",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The White Snake",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The White Snake",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The White Snake",
+          "path": "editions/full-classic/pages/page-07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, London: Macmillan, 1882; original artwork matched named Gutenberg PG19068 reproduction of Macmillan 1886 text",
+            "sourceUrl": "https://archive.org/details/householdstories00grimrich",
+            "notes": "Original 1882 illustrations; UK and US public domain. Exact actual physical leaves independently visually compared with named PG source artworks; lossless WebP output pixels and Git bytes verified. No later Dover design."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-white-snake-headpiece",
+                  "blockId": "p001",
+                  "path": "illustrations/historic/crane-white-snake-headpiece.webp",
+                  "alt": "A reclining traveller beneath a tree, with three fish on one side and three ravens on the other, in an ornate horizontal frame.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 222,
+                  "caption": "Walter Crane, 1882."
+                },
+                {
+                  "id": "crane-ornamental-a",
+                  "blockId": "p001",
+                  "path": "illustrations/historic/crane-ornamental-a.webp",
+                  "alt": "Decorated letter A surrounded by foliage and curling ornaments.",
+                  "placement": "inline",
+                  "width": 118,
+                  "height": 120,
+                  "caption": "Walter Crane, 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "crane-apple-of-life-plate",
+                  "blockId": "p030",
+                  "path": "illustrations/historic/crane-apple-of-life-plate.webp",
+                  "alt": "A young man and the king’s daughter stand together beneath the apple tree in Crane’s ornate full-page illustration.",
+                  "placement": "full-width",
+                  "width": 627,
+                  "height": 1013,
+                  "caption": "Walter Crane, 1882."
+                },
+                {
+                  "id": "crane-apple-tree-tailpiece",
+                  "blockId": "p030",
+                  "path": "illustrations/historic/crane-apple-tree-tailpiece.webp",
+                  "alt": "Three ravens perch near a decorative fruiting apple tree whose roots curl around a round earth motif.",
+                  "placement": "full-width",
+                  "width": 574,
+                  "height": 480,
+                  "caption": "Walter Crane, 1882."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

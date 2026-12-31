@@ -23,3 +23,7 @@ No title activation, new art generation or publication at this stage.
 ## Detailed physical collation and original artwork receipt
 
 The current actual physical source at https://archive.org/details/householdstories00grimrich is the University of California Libraries copy, London: Macmillan, 1882, 322 leaves. OCR story body 78, 79, 80, 81, 82, 83. Lexical alignment: 1893 named digital tokens; 1894 physical OCR tokens; 1891 exact matched tokens, with 2 OCR differences (split words/character recognition). See CLASSIC-COLLATION.json for every difference. Original 1882 page compositions matched exactly, independently displayed current physical leaves 78, 83; 3 qualified original historic WebPs in draft paths, no later design or new generated art.
+
+## Publication-disabled reader draft checkpoint
+
+The exact original Classic and new Modern text now have a schema-v2 reader manifest, status `draft`, and map only the actual verified historical assets. No Modern cover or original artwork references exist. Generation pending due account-wide 429; earliest retry 6 January 2027, 09:47:21 GMT. Do not activate before all final art and gates qualify. The public repository cannot store private source transport metadata required by the current WIF manifest schema; staging remains on hold.
