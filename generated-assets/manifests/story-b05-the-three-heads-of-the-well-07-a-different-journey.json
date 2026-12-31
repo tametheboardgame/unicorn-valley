@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1uV7gD4KIf2fszmbqKLc1hSxbCUa5jZU4"
+  },
+  "expectedSourceName": "everhorn-story-house-b05-the-three-heads-of-the-well-07-a-different-journey.png",
+  "destination": "public/stories/the-three-heads-of-the-well/illustrations/generated/07-a-different-journey.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

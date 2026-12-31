@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1MO_Q4jaPM-dQe56-Bqyo8XPcHL7jIfwl"
+  },
+  "expectedSourceName": "everhorn-story-house-b05-the-three-heads-of-the-well-06-a-new-friend.png",
+  "destination": "public/stories/the-three-heads-of-the-well/illustrations/generated/06-a-new-friend.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
