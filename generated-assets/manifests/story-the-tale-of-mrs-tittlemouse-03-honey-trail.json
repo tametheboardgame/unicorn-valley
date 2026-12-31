@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1jcsfdEKczddNDAptkjuVxDKytbqCz_Lf"
+	},
+	"expectedSourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-03-honey-trail-v01.png",
+	"destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-03-honey-trail.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}

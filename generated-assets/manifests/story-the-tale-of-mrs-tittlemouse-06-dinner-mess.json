@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1KrudOV6bQ35iqLrSfjYNzVidZa2hKgUR"
+	},
+	"expectedSourceName": "sh2-b05-the-tale-of-mrs-tittlemouse-06-dinner-mess-v01.png",
+	"destination": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/generated/the-tale-of-mrs-tittlemouse-06-dinner-mess.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}
