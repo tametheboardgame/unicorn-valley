@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B09",
+  "status": "source_editorial_only_while_generation_paused",
+  "approvedSlate": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tale-of-mr-tod",
+      "title": "The Tale of Mr. Tod",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1912",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-potter",
+      "sourceCheckpoint": "c4563df7c7ccc12dab7f248b7fb894b708aa6b35",
+      "plannedOriginals": 13,
+      "historicSourceQualified": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-samuel-whiskers",
+      "title": "The Tale of Samuel Whiskers",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1908; The Roly-Poly Pudding, same book only once",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-potter",
+      "sourceCheckpoint": "c4563df7c7ccc12dab7f248b7fb894b708aa6b35",
+      "plannedOriginals": 10,
+      "historicSourceQualified": 4,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 3,
+      "id": "the-wolf-and-the-seven-little-kids",
+      "title": "The Wolf and the Seven Little Kids",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-grimm",
+      "sourceCheckpoint": "eb5927b2b1b45700ad6250cfc6d1c1753632f2d9",
+      "plannedOriginals": 8,
+      "historicSourceQualified": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 4,
+      "id": "little-brother-and-little-sister",
+      "title": "Little Brother and Little Sister",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Brother and Sister",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-grimm",
+      "sourceCheckpoint": "eb5927b2b1b45700ad6250cfc6d1c1753632f2d9",
+      "plannedOriginals": 9,
+      "historicSourceQualified": 3,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 5,
+      "id": "the-three-little-men-in-the-wood",
+      "title": "The Three Little Men in the Wood",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-grimm",
+      "sourceCheckpoint": "eb5927b2b1b45700ad6250cfc6d1c1753632f2d9",
+      "plannedOriginals": 9,
+      "historicSourceQualified": 3,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 6,
+      "id": "the-travelling-companion",
+      "title": "The Travelling Companion",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-andersen",
+      "sourceCheckpoint": "5bdabcd12c568c84ee882a255ad0c7e8a09666b8",
+      "plannedOriginals": 21,
+      "historicSourceQualified": 2,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 7,
+      "id": "the-snowman",
+      "title": "The Snowman",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Snow Man",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-andersen",
+      "sourceCheckpoint": "5bdabcd12c568c84ee882a255ad0c7e8a09666b8",
+      "plannedOriginals": 12,
+      "historicSourceQualified": 2,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 8,
+      "id": "east-of-the-sun-and-west-of-the-moon",
+      "title": "East of the Sun and West of the Moon",
+      "sourceKey": "N",
+      "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+      "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "East o' the Sun and West o' the Moon",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-norse",
+      "sourceCheckpoint": "672b721c488b1a6d30e7f1f5ab6709dd475fa5dc",
+      "plannedOriginals": 14,
+      "historicSourceQualified": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 9,
+      "id": "the-giant-who-had-no-heart-in-his-body",
+      "title": "The Giant Who Had No Heart in His Body",
+      "sourceKey": "N",
+      "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+      "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-norse",
+      "sourceCheckpoint": "672b721c488b1a6d30e7f1f5ab6709dd475fa5dc",
+      "plannedOriginals": 11,
+      "historicSourceQualified": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 10,
+      "id": "the-book-of-dragons",
+      "title": "The Book of Dragons",
+      "sourceKey": "DR",
+      "sourceEdition": "E. Nesbit, The Book of Dragons, 1900",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/23661",
+      "rightsCandidate": "Nesbit d.1924; complete eight-story collection; verify illustrator",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "long-form/collection",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b09-dragons",
+      "sourceCheckpoint": "422787017cf71f3fa525139eaed3cd4b851f8f4a",
+      "plannedOriginals": 32,
+      "historicSourceQualified": 5,
+      "actualHistoricAssetCount": 0
+    }
+  ],
+  "counts": {
+    "sourceEditorialDrafts": 10,
+    "plannedOriginalIllustrations": 139,
+    "generatedOriginals": 0,
+    "historicSourceQualified": 19,
+    "historicBinariesCheckpointed": 0
+  },
+  "holds": [
+    "Named 1886 Wolf and Seven Little Goats text is the approved Seven Little Kids; 1882 Goslings materially divergent, three historic illustrations held.",
+    "No historic artwork approved for either named Dasent Norse title; related Ford-source access blocked and alternate Giant attribution unresolved.",
+    "Mr Tod physical access unavailable; Samuel Whiskers four eligible source crop recipes; The Book of Dragons five early physically corroborated original designs, 20 held.",
+    "All historical source images need actual output verification, independent visual and exact placement review before release."
+  ],
+  "activationAllowed": false,
+  "imageGenPausedUntil": "2027-01-06T09:47:21Z",
+  "next": "Only after prior B07/B08 programme batches released and qualified, generate and inspect art and integrate ten titles. No new spending."
+}
