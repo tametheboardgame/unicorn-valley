@@ -112,20 +112,42 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   await openDiagnostics(page);
   const read = () => page.evaluate(() => localStorage.getItem('unicorn-valley.save'));
   const before = await read();
-  // The CI trace showed Normal still highlighted after the Endless click.
-  // Let each real pointer input receive a frame before reading/clicking the
-  // next control; visibility alone does not prove the input has been handled.
+  // A newly constructed Phaser hit target is visible to diagnostics before
+  // InputPlugin's next pre-update registers it. Wait for actual game steps
+  // after each new control appears, rather than advancing virtual milliseconds
+  // (which need not run a frame on a busy CI renderer).
+  const waitForInputRegistration = async () => {
+    await page.evaluate(() => {
+      const diagnostics = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            resetPerformance(): void;
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      diagnostics?.resetPerformance();
+    });
+    await page.waitForFunction(() => {
+      const diagnostics = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            snapshot(): { health: { recentFrameCount: number } };
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return (diagnostics?.snapshot().health.recentFrameCount ?? 0) >= 2;
+    });
+  };
   for (const [scene, name] of [
     ['TitleScene', 'title-menu-just-games'],
     ['JustGamesScene', 'just-games-card:firefly-lantern'],
     ['JustGamesScene', 'just-games-variant:endless'],
+    ['JustGamesScene', 'just-games-play'],
   ]) {
     await waitForControl(page, scene, name);
+    await waitForInputRegistration();
     await clickNamedObject(page, scene, name);
-    await page.clock.runFor(64);
   }
-  await waitForControl(page, 'JustGamesScene', 'just-games-play');
-  await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
   await waitForNamedObject(page, 'firefly-lantern-target');
   const launched = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === lamp);
   expect(
@@ -138,8 +160,8 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   await waitForNamedObject(page, 'firefly-result-panel');
   const click = async (name: string) => {
     await waitForNamedObject(page, name);
+    await waitForInputRegistration();
     await clickNamedObject(page, lamp, name);
-    await page.clock.runFor(64);
   };
   await click('lantern-choose');
   await waitForNamedObject(page, 'firefly-mode-selector');
