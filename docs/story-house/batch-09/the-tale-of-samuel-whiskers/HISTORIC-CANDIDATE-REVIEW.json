@@ -1,0 +1,120 @@
+{
+  "status": "hidden source-only receipt",
+  "source": {
+    "edition": "The Roly-Poly Pudding (1908), Beatrix Potter",
+    "source": "https://archive.org/download/rolypolypudding00pottgoog/rolypolypudding00pottgoog.pdf",
+    "catalogue": "https://archive.org/details/rolypolypudding00pottgoog",
+    "sha256": "1856b45e97962c42b341de7494edfd80e51d304f64c4122c22c74de98a15a13d",
+    "byteCount": 1228279,
+    "pdfLeaves": 82,
+    "rights": "Original 1908 illustrated work by Beatrix Potter (died 1943), public domain UK and US. Google scan of an actual named early edition; no later-edition illustration used. Source renders and crops decoded and visually checked; actual final files not yet imported."
+  },
+  "render": "PyMuPDF RGB alpha false Matrix(2,2), coordinates x0,y0,x1,y1 in render pixels; Pillow RGB crop. PNG SHA for reproducibility, not an approved publication asset hash.",
+  "candidates": [
+    {
+      "leaf": 18,
+      "sourceRenderDimensions": [
+        906,
+        1198
+      ],
+      "sourcePixelSha256": "b9eec4a6cef817723e7097ca25d12a4903eea69526020dd8d507acc2dc8cefb6",
+      "cropPx": [
+        240,
+        230,
+        775,
+        595
+      ],
+      "cropDimensions": [
+        535,
+        365
+      ],
+      "cropPixelSha256": "d3ebf5de065dc934938a2b64d5ba1605f00f01dfa2bfd3679cd033ffcbb204be",
+      "cropPngSha256": "c87b8ec50941b70af52179b3fe5b93d0db316b87899ef79b65ea3d8c4f810d01",
+      "description": "Moppet and Mittens pat the dough",
+      "classicAnchor": "b009",
+      "edition": "full-classic",
+      "plannedDestination": "illustrations/historic/1908-roly-poly-leaf-018.webp",
+      "status": "candidate crop visually verified; no asset materialized; must reproduce and recheck prior to import",
+      "review": "No lettering or narrative text included; source and cropped view inspected. Child-suitable non-graphic scene."
+    },
+    {
+      "leaf": 19,
+      "sourceRenderDimensions": [
+        906,
+        1198
+      ],
+      "sourcePixelSha256": "3e9320f1aa6e1cc1cb0b3bd8e30ab281f0c839bb2ecd4519e67780930b57f5c3",
+      "cropPx": [
+        140,
+        275,
+        660,
+        637
+      ],
+      "cropDimensions": [
+        520,
+        362
+      ],
+      "cropPixelSha256": "7de5822591d9556de8d24bf25fc0f7fb70a745c17a5299a49e4606c669bcb685",
+      "cropPngSha256": "f51cfdf34434a18dfafc7d09c18ba79df319590325cecc0366bef516f1da3ce0",
+      "description": "Moppet hides in the flour barrel",
+      "classicAnchor": "b011",
+      "edition": "full-classic",
+      "plannedDestination": "illustrations/historic/1908-roly-poly-leaf-019.webp",
+      "status": "candidate crop visually verified; no asset materialized; must reproduce and recheck prior to import",
+      "review": "No lettering or narrative text included; source and cropped view inspected. Child-suitable non-graphic scene."
+    },
+    {
+      "leaf": 20,
+      "sourceRenderDimensions": [
+        906,
+        1198
+      ],
+      "sourcePixelSha256": "1d21a765e8ea6a9e00fd81b0e971bd88bc38a9fd154c307a3b82862fa132686c",
+      "cropPx": [
+        135,
+        245,
+        755,
+        615
+      ],
+      "cropDimensions": [
+        620,
+        370
+      ],
+      "cropPixelSha256": "088079e70c12ffccfed221596b3846698c65b47eb38fe37cdf982e01ea774391",
+      "cropPngSha256": "fa35ae946ac4749c2dbccd05905ca087e0a43d20849217eb48195c7a4fec519b",
+      "description": "Mittens hides behind the dairy jar",
+      "classicAnchor": "b012",
+      "edition": "full-classic",
+      "plannedDestination": "illustrations/historic/1908-roly-poly-leaf-020.webp",
+      "status": "candidate crop visually verified; no asset materialized; must reproduce and recheck prior to import",
+      "review": "No lettering or narrative text included; source and cropped view inspected. Child-suitable non-graphic scene."
+    },
+    {
+      "leaf": 74,
+      "sourceRenderDimensions": [
+        906,
+        1198
+      ],
+      "sourcePixelSha256": "98ae18a603cae54eb399055f7b57d127bdac8eaded416924b076ee5aede41210",
+      "cropPx": [
+        156,
+        240,
+        752,
+        965
+      ],
+      "cropDimensions": [
+        596,
+        725
+      ],
+      "cropPixelSha256": "0835b2052744c87769c515982e0e3cf8d4eb1b3bd7570ed1cf2d8962bca6df49",
+      "cropPngSha256": "b8c23bbf97840d666a72892d98929963b070b83a2441fc96095931d017ba57a8",
+      "description": "Samuel and Anna Maria leave with the wheelbarrow",
+      "classicAnchor": "b107",
+      "edition": "full-classic",
+      "plannedDestination": "illustrations/historic/1908-roly-poly-leaf-074.webp",
+      "status": "candidate crop visually verified; no asset materialized; must reproduce and recheck prior to import",
+      "review": "No lettering or narrative text included; source and cropped view inspected. Child-suitable non-graphic scene."
+    }
+  ],
+  "holds": "All other leaves withheld; no imagery of kitten confinement, chimney climbing, binding, preparation as food, or dead rat tails. Physical scan completeness not established; use named PG full narrative for text. No artwork binaries stored or uploaded."
+}

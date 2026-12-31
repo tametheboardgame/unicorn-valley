@@ -1,0 +1,153 @@
+{
+  "id": "the-tale-of-samuel-whiskers",
+  "stage": "hidden-editorial-draft",
+  "title": "The Tale of Samuel Whiskers",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original soft storybook watercolour, warm Edwardian farmhouse; no imitation of a particular artist or tracing",
+    "characters": "Tabitha grey tabby in cream apron; Ribby older brown tabby in blue apron and bonnet; Tom grey tabby in blue jacket; Moppet and Mittens distinguished by muted lavender and pale yellow dresses. Samuel brown rat plum waistcoat, Anna Maria brown rat rust dress and cap; John Joiner small scruffy terrier.",
+    "safety": "No confinement mechanics, restraint, threats of eating a child character, chimney climbing or actionable danger; use off-screen suspense and reassuring rescue."
+  },
+  "scenes": [
+    {
+      "id": "baking-day",
+      "title": "Baking Day",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b012"
+      },
+      "classicArtAnchor": "b010",
+      "paragraphs": [
+        "It was baking day at Mrs Tabitha Twitchit's old farmhouse. Her three little kittens were always getting into mischief. She found Moppet and Mittens but could not find their brother Tom anywhere.",
+        "While Mother was looking for him, the two kittens escaped from the cupboard and played with the dough. At a knock on the door, Moppet hid in the flour barrel and Mittens squeezed into an empty jar in the dairy."
+      ],
+      "artPlan": "Tabitha older tabby cat in cream apron in farmhouse; kittens Moppet and Mittens distinct dresses, flour barrel and dough; cheerful kitchen, no hazards."
+    },
+    {
+      "id": "cousin-ribby-helps",
+      "title": "Cousin Ribby Helps",
+      "sourceBlocks": {
+        "first": "b013",
+        "last": "b023"
+      },
+      "classicArtAnchor": "b014",
+      "paragraphs": [
+        "The visitor was kindly Cousin Ribby, who had come to borrow some yeast. Tabitha explained that Tom was missing and that strange noises had been coming from inside the old house.",
+        "Together they searched under beds, inside cupboards and up in the attic. They heard a curious rolling noise beneath the floor, but they could not see Tom."
+      ],
+      "artPlan": "Two cats Tabitha and Ribby wearing aprons, Ribby carrying umbrella, looking under old stair and attic cupboards; warm not frightening."
+    },
+    {
+      "id": "clues-in-the-kitchen",
+      "title": "Clues in the Kitchen",
+      "sourceBlocks": {
+        "first": "b024",
+        "last": "b040"
+      },
+      "classicArtAnchor": "b035",
+      "paragraphs": [
+        "Ribby discovered Moppet in the flour barrel. Moppet said she had seen a rat take some dough. They also found Mittens in the dairy jar, who had seen another rat carry off butter and a rolling pin.",
+        "The grown-ups looked at one another. Could the rolling noise in the attic be connected? They hurried upstairs, heard the sound again, and decided to ask John Joiner the carpenter for help."
+      ],
+      "artPlan": "Tabitha and Ribby listening to Mittens beside overturned empty jar, flour-dusted Moppet standing safe, missing butter on shelf and dough pan; curious clue scene."
+    },
+    {
+      "id": "toms-unwise-hiding-place",
+      "title": "Tom's Unwise Hiding Place",
+      "sourceBlocks": {
+        "first": "b041",
+        "last": "b055"
+      },
+      "classicArtAnchor": "b052",
+      "paragraphs": [
+        "Where had Tom been all this time? He had tried to hide in a very foolish place, inside the old chimney. As he climbed, the soot made him cough and he soon realised that it was no place for a kitten.",
+        "He could not find his way back. The old farmhouse had many twisting passages, and poor Tom became lost. He wished he had stayed safely downstairs with his sisters."
+      ],
+      "artPlan": "Tom grey tabby in little blue coat peeps from a dim soot-dusted passage, daylight far away, worried gentle face; no real fire, no climbing tutorial or injury."
+    },
+    {
+      "id": "the-rats-hidden-room",
+      "title": "The Rats' Hidden Room",
+      "sourceBlocks": {
+        "first": "b056",
+        "last": "b074"
+      },
+      "classicArtAnchor": "b063",
+      "paragraphs": [
+        "Tom stumbled through a gap and landed in a little room under the attic floor. Two enormous rats, Samuel Whiskers and Anna Maria, had made themselves a home there.",
+        "The rats had an absurd plan to make Tom into a roly-poly pudding. They bundled him up and went to find some dough and butter. Tom was frightened and very sorry that he had chosen such an unwise hiding place."
+      ],
+      "artPlan": "Large brown rats Samuel wearing plum vest and Anna Maria cream cap with rust dress looking surprised from safe distance at soot-covered Tom sitting among cloth bundles. Do not depict binding, food treatment, injury, threat or violence."
+    },
+    {
+      "id": "a-missing-rolling-pin",
+      "title": "A Missing Rolling Pin",
+      "sourceBlocks": {
+        "first": "b075",
+        "last": "b086"
+      },
+      "classicArtAnchor": "b075",
+      "paragraphs": [
+        "While Samuel went downstairs for the butter and rolling pin, Anna Maria collected dough from the kitchen. The cats were so busy searching that neither grown-up saw the rats.",
+        "Tom tried calling for help from the hidden room. He was very worried, but the noises from the house meant that his family must be nearby. He hoped they would find him soon."
+      ],
+      "artPlan": "Samuel rat walking with rolling pin along skirting, Anna Maria carrying small saucer of dough; distant warm kitchen, no child in danger."
+    },
+    {
+      "id": "the-roly-poly-noise",
+      "title": "The Roly-Poly Noise",
+      "sourceBlocks": {
+        "first": "b087",
+        "last": "b099"
+      },
+      "classicArtAnchor": "b094",
+      "paragraphs": [
+        "The two rats made a great muddle with their dough and rolling pin. Tom protested, and the rolling noise carried through the attic floor.",
+        "Then came the wonderful sound of John Joiner's tools above them. The rats stopped what they were doing, gathered their things and decided to hurry away. They left Tom behind, and he was very glad to hear friendly voices."
+      ],
+      "artPlan": "John Joiner a friendly scruffy terrier carpenter and Tabitha listening by attic plank, two rats hurriedly moving away with bags in a distant cutaway; no bound kitten, no food preparation depiction."
+    },
+    {
+      "id": "a-kitten-rescued",
+      "title": "A Kitten Rescued",
+      "sourceBlocks": {
+        "first": "b100",
+        "last": "b106"
+      },
+      "classicArtAnchor": "b104",
+      "paragraphs": [
+        "When the carpenter lifted the floorboard, there was poor Tom Kitten! His family were delighted to find him safe. They brought him downstairs and cleaned away all the soot and sticky mess.",
+        "There was no need to waste the dough; they made a proper currant pudding separately. John Joiner put his tools away and went on to his next job. The cats were very grateful for his help."
+      ],
+      "artPlan": "Happy clean Tom in blue coat reunited with Tabitha, Ribby, Moppet and Mittens, carpenter dog at doorway with closed tool bag; separate currant pudding in kitchen, no injury."
+    },
+    {
+      "id": "a-new-home-for-the-rats",
+      "title": "A New Home for the Rats",
+      "sourceBlocks": {
+        "first": "b107",
+        "last": "b116"
+      },
+      "classicArtAnchor": "b115",
+      "paragraphs": [
+        "Later that afternoon the rats were seen trundling along the lane with a borrowed wheelbarrow full of luggage. They moved into Farmer Potatoes' barn and made a home amongst the hay.",
+        "Before long there were rats and little rats and even more rats in the barn! The old farmhouse, meanwhile, was peaceful again for quite a long time."
+      ],
+      "artPlan": "Samuel and Anna Maria pushing wheelbarrow laden with bags toward barn, leafy lane and hayloft, little rats playing safely; no conflict."
+    },
+    {
+      "id": "tom-learns-a-lesson",
+      "title": "Tom Learns a Lesson",
+      "sourceBlocks": {
+        "first": "b117",
+        "last": "b121"
+      },
+      "classicArtAnchor": "b120",
+      "paragraphs": [
+        "As Moppet and Mittens grew older, they became very good at spotting rats in the village. Tom was much less keen on that sort of adventure! He remembered the strange room and the rolling pin for a very long time.",
+        "He was content to stay close to his family and play with creatures his own size. And even a little mouse could sometimes surprise him."
+      ],
+      "artPlan": "Tom safely at home by window, tiny mouse peeks from garden, sisters beside him; peaceful farmhouse, no dead mice or hunting."
+    }
+  ]
+}

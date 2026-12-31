@@ -1,0 +1,507 @@
+{
+  "notice": "Hidden editorial/source checkpoint, not runtime book.json. No artwork generated or imported; no publication.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "the-tale-of-samuel-whiskers",
+  "title": "The Tale of Samuel Whiskers",
+  "originalPublication": 1908,
+  "defaultEdition": "story-house",
+  "description": "A curious kitten, two crafty rats and a farmhouse rescue.",
+  "tags": [
+    "animals",
+    "adventure",
+    "classic"
+  ],
+  "classicSource": {
+    "title": "The Tale of Samuel Whiskers; or, The Roly-Poly Pudding",
+    "author": "Beatrix Potter",
+    "originalPublication": 1908,
+    "digitalWitness": "https://www.gutenberg.org/cache/epub/15575/pg15575-images.html",
+    "sha256": "b749116fa9b436eb30232ec806272454d15f261b55ba8efce942dfee5fb4d815",
+    "byteCount": 56053,
+    "transcription": "PG15575 HTML p elements 25–202 inclusive; discard empty illustration-only p elements; decode character entities and fold whitespace. Original narrative begins Mrs Tabitha Twitchit and ends A Mouse. Same 1908 book originally titled The Roly-Poly Pudding, not duplicate.",
+    "rights": "The original text by Beatrix Potter (died 1943), first published before 1932, is public domain in the UK and US. Later edition apparatus and unverified artwork excluded.",
+    "editionQualifier": "Named Gutenberg text witness; original 1908 title The Roly-Poly Pudding (same work, not another catalogue entry). No claim of exact first-print transcription.",
+    "dedication": "In remembrance of ‘SAMMY,’ the intelligent pink-eyed Representative of a Persecuted (but Irrepressible) Race."
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "baking-day",
+        "title": "Baking Day",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "baking-day-p1",
+          "baking-day-p2"
+        ],
+        "markdown": "<!-- block:baking-day-p1 -->\nIt was baking day at Mrs Tabitha Twitchit's old farmhouse. Her three little kittens were always getting into mischief. She found Moppet and Mittens but could not find their brother Tom anywhere.\n\n<!-- block:baking-day-p2 -->\nWhile Mother was looking for him, the two kittens escaped from the cupboard and played with the dough. At a knock on the door, Moppet hid in the flour barrel and Mittens squeezed into an empty jar in the dairy.\n"
+      },
+      {
+        "id": "cousin-ribby-helps",
+        "title": "Cousin Ribby Helps",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "cousin-ribby-helps-p1",
+          "cousin-ribby-helps-p2"
+        ],
+        "markdown": "<!-- block:cousin-ribby-helps-p1 -->\nThe visitor was kindly Cousin Ribby, who had come to borrow some yeast. Tabitha explained that Tom was missing and that strange noises had been coming from inside the old house.\n\n<!-- block:cousin-ribby-helps-p2 -->\nTogether they searched under beds, inside cupboards and up in the attic. They heard a curious rolling noise beneath the floor, but they could not see Tom.\n"
+      },
+      {
+        "id": "clues-in-the-kitchen",
+        "title": "Clues in the Kitchen",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "clues-in-the-kitchen-p1",
+          "clues-in-the-kitchen-p2"
+        ],
+        "markdown": "<!-- block:clues-in-the-kitchen-p1 -->\nRibby discovered Moppet in the flour barrel. Moppet said she had seen a rat take some dough. They also found Mittens in the dairy jar, who had seen another rat carry off butter and a rolling pin.\n\n<!-- block:clues-in-the-kitchen-p2 -->\nThe grown-ups looked at one another. Could the rolling noise in the attic be connected? They hurried upstairs, heard the sound again, and decided to ask John Joiner the carpenter for help.\n"
+      },
+      {
+        "id": "toms-unwise-hiding-place",
+        "title": "Tom's Unwise Hiding Place",
+        "path": "chapters/04.md",
+        "blockIds": [
+          "toms-unwise-hiding-place-p1",
+          "toms-unwise-hiding-place-p2"
+        ],
+        "markdown": "<!-- block:toms-unwise-hiding-place-p1 -->\nWhere had Tom been all this time? He had tried to hide in a very foolish place, inside the old chimney. As he climbed, the soot made him cough and he soon realised that it was no place for a kitten.\n\n<!-- block:toms-unwise-hiding-place-p2 -->\nHe could not find his way back. The old farmhouse had many twisting passages, and poor Tom became lost. He wished he had stayed safely downstairs with his sisters.\n"
+      },
+      {
+        "id": "the-rats-hidden-room",
+        "title": "The Rats' Hidden Room",
+        "path": "chapters/05.md",
+        "blockIds": [
+          "the-rats-hidden-room-p1",
+          "the-rats-hidden-room-p2"
+        ],
+        "markdown": "<!-- block:the-rats-hidden-room-p1 -->\nTom stumbled through a gap and landed in a little room under the attic floor. Two enormous rats, Samuel Whiskers and Anna Maria, had made themselves a home there.\n\n<!-- block:the-rats-hidden-room-p2 -->\nThe rats had an absurd plan to make Tom into a roly-poly pudding. They bundled him up and went to find some dough and butter. Tom was frightened and very sorry that he had chosen such an unwise hiding place.\n"
+      },
+      {
+        "id": "a-missing-rolling-pin",
+        "title": "A Missing Rolling Pin",
+        "path": "chapters/06.md",
+        "blockIds": [
+          "a-missing-rolling-pin-p1",
+          "a-missing-rolling-pin-p2"
+        ],
+        "markdown": "<!-- block:a-missing-rolling-pin-p1 -->\nWhile Samuel went downstairs for the butter and rolling pin, Anna Maria collected dough from the kitchen. The cats were so busy searching that neither grown-up saw the rats.\n\n<!-- block:a-missing-rolling-pin-p2 -->\nTom tried calling for help from the hidden room. He was very worried, but the noises from the house meant that his family must be nearby. He hoped they would find him soon.\n"
+      },
+      {
+        "id": "the-roly-poly-noise",
+        "title": "The Roly-Poly Noise",
+        "path": "chapters/07.md",
+        "blockIds": [
+          "the-roly-poly-noise-p1",
+          "the-roly-poly-noise-p2"
+        ],
+        "markdown": "<!-- block:the-roly-poly-noise-p1 -->\nThe two rats made a great muddle with their dough and rolling pin. Tom protested, and the rolling noise carried through the attic floor.\n\n<!-- block:the-roly-poly-noise-p2 -->\nThen came the wonderful sound of John Joiner's tools above them. The rats stopped what they were doing, gathered their things and decided to hurry away. They left Tom behind, and he was very glad to hear friendly voices.\n"
+      },
+      {
+        "id": "a-kitten-rescued",
+        "title": "A Kitten Rescued",
+        "path": "chapters/08.md",
+        "blockIds": [
+          "a-kitten-rescued-p1",
+          "a-kitten-rescued-p2"
+        ],
+        "markdown": "<!-- block:a-kitten-rescued-p1 -->\nWhen the carpenter lifted the floorboard, there was poor Tom Kitten! His family were delighted to find him safe. They brought him downstairs and cleaned away all the soot and sticky mess.\n\n<!-- block:a-kitten-rescued-p2 -->\nThere was no need to waste the dough; they made a proper currant pudding separately. John Joiner put his tools away and went on to his next job. The cats were very grateful for his help.\n"
+      },
+      {
+        "id": "a-new-home-for-the-rats",
+        "title": "A New Home for the Rats",
+        "path": "chapters/09.md",
+        "blockIds": [
+          "a-new-home-for-the-rats-p1",
+          "a-new-home-for-the-rats-p2"
+        ],
+        "markdown": "<!-- block:a-new-home-for-the-rats-p1 -->\nLater that afternoon the rats were seen trundling along the lane with a borrowed wheelbarrow full of luggage. They moved into Farmer Potatoes' barn and made a home amongst the hay.\n\n<!-- block:a-new-home-for-the-rats-p2 -->\nBefore long there were rats and little rats and even more rats in the barn! The old farmhouse, meanwhile, was peaceful again for quite a long time.\n"
+      },
+      {
+        "id": "tom-learns-a-lesson",
+        "title": "Tom Learns a Lesson",
+        "path": "chapters/10.md",
+        "blockIds": [
+          "tom-learns-a-lesson-p1",
+          "tom-learns-a-lesson-p2"
+        ],
+        "markdown": "<!-- block:tom-learns-a-lesson-p1 -->\nAs Moppet and Mittens grew older, they became very good at spotting rats in the village. Tom was much less keen on that sort of adventure! He remembered the strange room and the rolling pin for a very long time.\n\n<!-- block:tom-learns-a-lesson-p2 -->\nHe was content to stay close to his family and play with creatures his own size. And even a little mouse could sometimes surprise him.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004",
+          "b005",
+          "b006",
+          "b007",
+          "b008",
+          "b009",
+          "b010",
+          "b011"
+        ],
+        "markdown": "<!-- block:b001 -->\nOnce upon a time there was an old cat, called Mrs. Tabitha Twitchit, who was an anxious parent. She used to lose her kittens continually, and whenever they were lost they were always in mischief!\n\n<!-- block:b002 -->\nOn baking day she determined to shut them up in a cupboard.\n\n<!-- block:b003 -->\nShe caught Moppet and Mittens, but she could not find Tom.\n\n<!-- block:b004 -->\nMrs. Tabitha went up and down all over the house, mewing for Tom Kitten. She looked in the pantry under the staircase, and she searched the best spare bedroom that was all covered up with dust sheets. She went right upstairs and looked into the attics, but she could not find him anywhere.\n\n<!-- block:b005 -->\nIt was an old, old house, full of cupboards and passages. Some of the walls were four feet thick, and there used to be queer noises inside them, as if there might be a little secret staircase. Certainly there were odd little jagged doorways in the wainscot, and things disappeared at night—especially cheese and bacon.\n\n<!-- block:b006 -->\nMrs. Tabitha became more and more distracted, and mewed dreadfully.\n\n<!-- block:b007 -->\nWhile their mother was searching the house, Moppet and Mittens had got into mischief.\n\n<!-- block:b008 -->\nThe cupboard door was not locked, so they pushed it open and came out.\n\n<!-- block:b009 -->\nThey went straight to the dough which was set to rise in a pan before the fire.\n\n<!-- block:b010 -->\nThey patted it with their little soft paws—\"Shall we make dear little muffins?\" said Mittens to Moppet.\n\n<!-- block:b011 -->\nBut just at that moment somebody knocked at the front door, and Moppet jumped into the flour barrel in a fright.\n"
+      },
+      {
+        "id": "page-02",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-02.md",
+        "blockIds": [
+          "b012",
+          "b013",
+          "b014",
+          "b015",
+          "b016",
+          "b017",
+          "b018",
+          "b019",
+          "b020"
+        ],
+        "markdown": "<!-- block:b012 -->\nMittens ran away to the dairy, and hid in an empty jar on the stone shelf where the milk pans stand.\n\n<!-- block:b013 -->\nThe visitor was a neighbour, Mrs. Ribby; she had called to borrow some yeast.\n\n<!-- block:b014 -->\nMrs. Tabitha came downstairs mewing dreadfully—\"Come in, Cousin Ribby, come in, and sit ye down! I'm in sad trouble, Cousin Ribby,\" said Tabitha, shedding tears. \"I've lost my dear son Thomas; I'm afraid the rats have got him.\" She wiped her eyes with her apron.\n\n<!-- block:b015 -->\n\"He's a bad kitten, Cousin Tabitha; he made a cat's cradle of my best bonnet last time I came to tea. Where have you looked for him?\"\n\n<!-- block:b016 -->\n\"All over the house! The rats are too many for me. What a thing it is to have an unruly family!\" said Mrs. Tabitha Twitchit.\n\n<!-- block:b017 -->\n\"I'm not afraid of rats; I will help you to find him; and whip him too! What is all that soot in the fender?\"\n\n<!-- block:b018 -->\n\"The chimney wants sweeping—Oh, dear me, Cousin Ribby—now Moppet and Mittens are gone!\"\n\n<!-- block:b019 -->\n\"They have both got out of the cupboard!\"\n\n<!-- block:b020 -->\nRibby and Tabitha set to work to search the house thoroughly again. They poked under the beds with Ribby's umbrella, and they rummaged in cupboards. They even fetched a candle, and looked inside a clothes chest in one of the attics. They could not find anything, but once they heard a door bang and somebody scuttered downstairs.\n"
+      },
+      {
+        "id": "page-03",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-03.md",
+        "blockIds": [
+          "b021",
+          "b022",
+          "b023",
+          "b024",
+          "b025",
+          "b026",
+          "b027",
+          "b028",
+          "b029",
+          "b030",
+          "b031",
+          "b032",
+          "b033",
+          "b034"
+        ],
+        "markdown": "<!-- block:b021 -->\n\"Yes, it is infested with rats,\" said Tabitha tearfully. \"I caught seven young ones out of one hole in the back kitchen, and we had them for dinner last Saturday. And once I saw the old father rat—an enormous old rat, Cousin Ribby. I was just going to jump upon him, when he showed his yellow teeth at me and whisked down the hole.\"\n\n<!-- block:b022 -->\n\"The rats get upon my nerves, Cousin Ribby,\" said Tabitha.\n\n<!-- block:b023 -->\nRibby and Tabitha searched and searched. They both heard a curious roly-poly noise under the attic floor. But there was nothing to be seen.\n\n<!-- block:b024 -->\nThey returned to the kitchen. \"Here's one of your kittens at least,\" said Ribby, dragging Moppet out of the flour barrel.\n\n<!-- block:b025 -->\nThey shook the flour off her and set her down on the kitchen floor. She seemed to be in a terrible fright.\n\n<!-- block:b026 -->\n\"Oh! Mother, Mother,\" said Moppet, \"there's been an old woman rat in the kitchen, and she's stolen some of the dough!\"\n\n<!-- block:b027 -->\nThe two cats ran to look at the dough pan. Sure enough there were marks of little scratching fingers, and a lump of dough was gone!\n\n<!-- block:b028 -->\n\"Which way did she go, Moppet?\"\n\n<!-- block:b029 -->\nBut Moppet had been too much frightened to peep out of the barrel again.\n\n<!-- block:b030 -->\nRibby and Tabitha took her with them to keep her safely in sight, while they went on with their search.\n\n<!-- block:b031 -->\nThey went into the dairy.\n\n<!-- block:b032 -->\nThe first thing they found was Mittens, hiding in an empty jar.\n\n<!-- block:b033 -->\nThey tipped up the jar, and she scrambled out.\n\n<!-- block:b034 -->\n\"Oh, Mother, Mother!\" said Mittens—\n"
+      },
+      {
+        "id": "page-04",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-04.md",
+        "blockIds": [
+          "b035",
+          "b036",
+          "b037",
+          "b038",
+          "b039",
+          "b040",
+          "b041",
+          "b042",
+          "b043",
+          "b044",
+          "b045"
+        ],
+        "markdown": "<!-- block:b035 -->\n\"Oh! Mother, Mother, there has been an old man rat in the dairy—a dreadful 'normous big rat, mother; and he's stolen a pat of butter and the rolling-pin.\"\n\n<!-- block:b036 -->\nRibby and Tabitha looked at one another.\n\n<!-- block:b037 -->\n\"A rolling-pin and butter! Oh, my poor son Thomas!\" exclaimed Tabitha, wringing her paws.\n\n<!-- block:b038 -->\n\"A rolling-pin?\" said Ribby. \"Did we not hear a roly-poly noise in the attic when we were looking into that chest?\"\n\n<!-- block:b039 -->\nRibby and Tabitha rushed upstairs again. Sure enough the roly-poly noise was still going on quite distinctly under the attic floor.\n\n<!-- block:b040 -->\n\"This is serious, Cousin Tabitha,\" said Ribby. \"We must send for John Joiner at once, with a saw.\"\n\n<!-- block:b041 -->\nNow this is what had been happening to Tom Kitten, and it shows how very unwise it is to go up a chimney in a very old house, where a person does not know his way, and where there are enormous rats.\n\n<!-- block:b042 -->\nTom Kitten did not want to be shut up in a cupboard. When he saw that his mother was going to bake, he determined to hide.\n\n<!-- block:b043 -->\nHe looked about for a nice convenient place, and he fixed upon the chimney.\n\n<!-- block:b044 -->\nThe fire had only just been lighted, and it was not hot; but there was a white choky smoke from the green sticks. Tom Kitten got upon the fender and looked up. It was a big old-fashioned fire-place.\n\n<!-- block:b045 -->\nThe chimney itself was wide enough inside for a man to stand up and walk about. So there was plenty of room for a little Tom Cat.\n"
+      },
+      {
+        "id": "page-05",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-05.md",
+        "blockIds": [
+          "b046",
+          "b047",
+          "b048",
+          "b049",
+          "b050",
+          "b051",
+          "b052",
+          "b053",
+          "b054",
+          "b055",
+          "b056"
+        ],
+        "markdown": "<!-- block:b046 -->\nHe jumped right up into the fire-place, balancing himself upon the iron bar where the kettle hangs.\n\n<!-- block:b047 -->\nTom Kitten took another big jump off the bar, and landed on a ledge high up inside the chimney, knocking down some soot into the fender.\n\n<!-- block:b048 -->\nTom Kitten coughed and choked with the smoke; and he could hear the sticks beginning to crackle and burn in the fire-place down below. He made up his mind to climb right to the top, and get out on the slates, and try to catch sparrows.\n\n<!-- block:b049 -->\n\"I cannot go back. If I slipped I might fall in the fire and singe my beautiful tail and my little blue jacket.\"\n\n<!-- block:b050 -->\nThe chimney was a very big old-fashioned one. It was built in the days when people burnt logs of wood upon the hearth.\n\n<!-- block:b051 -->\nThe chimney stack stood up above the roof like a little stone tower, and the daylight shone down from the top, under the slanting slates that kept out the rain.\n\n<!-- block:b052 -->\nTom Kitten was getting very frightened! He climbed up, and up, and up.\n\n<!-- block:b053 -->\nThen he waded sideways through inches of soot. He was like a little sweep himself.\n\n<!-- block:b054 -->\nIt was most confusing in the dark. One flue seemed to lead into another.\n\n<!-- block:b055 -->\nThere was less smoke, but Tom Kitten felt quite lost.\n\n<!-- block:b056 -->\nHe scrambled up and up; but before he reached the chimney top he came to a place where somebody had loosened a stone in the wall. There were some mutton bones lying about—\n"
+      },
+      {
+        "id": "page-06",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-06.md",
+        "blockIds": [
+          "b057",
+          "b058",
+          "b059",
+          "b060",
+          "b061",
+          "b062",
+          "b063",
+          "b064",
+          "b065",
+          "b066",
+          "b067"
+        ],
+        "markdown": "<!-- block:b057 -->\n\"This seems funny,\" said Tom Kitten. \"Who has been gnawing bones up here in the chimney? I wish I had never come! And what a funny smell? It is something like mouse; only dreadfully strong. It makes me sneeze,\" said Tom Kitten.\n\n<!-- block:b058 -->\nHe squeezed through the hole in the wall, and dragged himself along a most uncomfortably tight passage where there was scarcely any light.\n\n<!-- block:b059 -->\nHe groped his way carefully for several yards; he was at the back of the skirting-board in the attic, where there is a little mark * in the picture.\n\n<!-- block:b060 -->\nAll at once he fell head over heels in the dark, down a hole, and landed on a heap of very dirty rags.\n\n<!-- block:b061 -->\nWhen Tom Kitten picked himself up and looked about him—he found himself in a place that he had never seen before, although he had lived all his life in the house.\n\n<!-- block:b062 -->\nIt was a very small stuffy fusty room, with boards, and rafters, and cobwebs, and lath and plaster.\n\n<!-- block:b063 -->\nOpposite to him—as far away as he could sit—was an enormous rat.\n\n<!-- block:b064 -->\n\"What do you mean by tumbling into my bed all covered with smuts?\" said the rat, chattering his teeth.\n\n<!-- block:b065 -->\n\"Please sir, the chimney wants sweeping,\" said poor Tom Kitten.\n\n<!-- block:b066 -->\n\"Anna Maria! Anna Maria!\" squeaked the rat. There was a pattering noise and an old woman rat poked her head round a rafter.\n\n<!-- block:b067 -->\nAll in a minute she rushed upon Tom Kitten, and before he knew what was happening—\n"
+      },
+      {
+        "id": "page-07",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-07.md",
+        "blockIds": [
+          "b068",
+          "b069",
+          "b070",
+          "b071",
+          "b072",
+          "b073",
+          "b074",
+          "b075",
+          "b076",
+          "b077",
+          "b078",
+          "b079",
+          "b080",
+          "b081"
+        ],
+        "markdown": "<!-- block:b068 -->\nHis coat was pulled off, and he was rolled up in a bundle, and tied with string in very hard knots.\n\n<!-- block:b069 -->\nAnna Maria did the tying. The old rat watched her and took snuff. When she had finished, they both sat staring at him with their mouths open.\n\n<!-- block:b070 -->\n\"Anna Maria,\" said the old man rat (whose name was Samuel Whiskers),—\"Anna Maria, make me a kitten dumpling roly-poly pudding for my dinner.\"\n\n<!-- block:b071 -->\n\"It requires dough and a pat of butter, and a rolling-pin,\" said Anna Maria, considering Tom Kitten with her head on one side.\n\n<!-- block:b072 -->\n\"No,\" said Samuel Whiskers, \"make it properly, Anna Maria, with breadcrumbs.\"\n\n<!-- block:b073 -->\n\"Nonsense! Butter and dough,\" replied Anna Maria.\n\n<!-- block:b074 -->\nThe two rats consulted together for a few minutes and then went away.\n\n<!-- block:b075 -->\nSamuel Whiskers got through a hole in the wainscot, and went boldly down the front staircase to the dairy to get the butter. He did not meet anybody.\n\n<!-- block:b076 -->\nHe made a second journey for the rolling-pin. He pushed it in front of him with his paws, like a brewer's man trundling a barrel.\n\n<!-- block:b077 -->\nHe could hear Ribby and Tabitha talking, but they were busy lighting the candle to look into the chest.\n\n<!-- block:b078 -->\nThey did not see him.\n\n<!-- block:b079 -->\nAnna Maria went down by way of the skirting-board and a window shutter to the kitchen to steal the dough.\n\n<!-- block:b080 -->\nShe borrowed a small saucer, and scooped up the dough with her paws.\n\n<!-- block:b081 -->\nShe did not observe Moppet.\n"
+      },
+      {
+        "id": "page-08",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-08.md",
+        "blockIds": [
+          "b082",
+          "b083",
+          "b084",
+          "b085",
+          "b086",
+          "b087",
+          "b088",
+          "b089",
+          "b090",
+          "b091",
+          "b092",
+          "b093"
+        ],
+        "markdown": "<!-- block:b082 -->\nWhile Tom Kitten was left alone under the floor of the attic, he wriggled about and tried to mew for help.\n\n<!-- block:b083 -->\nBut his mouth was full of soot and cobwebs, and he was tied up in such very tight knots, he could not make anybody hear him.\n\n<!-- block:b084 -->\nExcept a spider, which came out of a crack in the ceiling and examined the knots critically, from a safe distance.\n\n<!-- block:b085 -->\nIt was a judge of knots because it had a habit of tying up unfortunate blue-bottles. It did not offer to assist him.\n\n<!-- block:b086 -->\nTom Kitten wriggled and squirmed until he was quite exhausted.\n\n<!-- block:b087 -->\nPresently the rats came back and set to work to make him into a dumpling. First they smeared him with butter, and then they rolled him in the dough.\n\n<!-- block:b088 -->\n\"Will not the string be very indigestible, Anna Maria?\" inquired Samuel Whiskers.\n\n<!-- block:b089 -->\nAnna Maria said she thought that it was of no consequence; but she wished that Tom Kitten would hold his head still, as it disarranged the pastry. She laid hold of his ears.\n\n<!-- block:b090 -->\nTom Kitten bit and spat, and mewed and wriggled; and the rolling-pin went roly-poly, roly; roly, poly, roly. The rats each held an end.\n\n<!-- block:b091 -->\n\"His tail is sticking out! You did not fetch enough dough, Anna Maria.\"\n\n<!-- block:b092 -->\n\"I fetched as much as I could carry,\" replied Anna Maria.\n\n<!-- block:b093 -->\n\"I do not think\"—said Samuel Whiskers, pausing to take a look at Tom Kitten—\"I do not think it will be a good pudding. It smells sooty.\"\n"
+      },
+      {
+        "id": "page-09",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-09.md",
+        "blockIds": [
+          "b094",
+          "b095",
+          "b096",
+          "b097",
+          "b098",
+          "b099",
+          "b100",
+          "b101",
+          "b102",
+          "b103",
+          "b104",
+          "b105"
+        ],
+        "markdown": "<!-- block:b094 -->\nAnna Maria was about to argue the point, when all at once there began to be other sounds up above—the rasping noise of a saw; and the noise of a little dog, scratching and yelping!\n\n<!-- block:b095 -->\nThe rats dropped the rolling-pin, and listened attentively.\n\n<!-- block:b096 -->\n\"We are discovered and interrupted, Anna Maria; let us collect our property—and other people's,—and depart at once.\"\n\n<!-- block:b097 -->\n\"I fear that we shall be obliged to leave this pudding.\"\n\n<!-- block:b098 -->\n\"But I am persuaded that the knots would have proved indigestible, whatever you may urge to the contrary.\"\n\n<!-- block:b099 -->\n\"Come away at once and help me to tie up some mutton bones in a counterpane,\" said Anna Maria. \"I have got half a smoked ham hidden in the chimney.\"\n\n<!-- block:b100 -->\nSo it happened that by the time John Joiner had got the plank up—there was nobody under the floor except the rolling-pin and Tom Kitten in a very dirty dumpling!\n\n<!-- block:b101 -->\nBut there was a strong smell of rats; and John Joiner spent the rest of the morning sniffing and whining, and wagging his tail, and going round and round with his head in the hole like a gimlet.\n\n<!-- block:b102 -->\nThen he nailed the plank down again and put his tools in his bag, and came downstairs.\n\n<!-- block:b103 -->\nThe cat family had quite recovered. They invited him to stay to dinner.\n\n<!-- block:b104 -->\nThe dumpling had been peeled off Tom Kitten, and made separately into a bag pudding, with currants in it to hide the smuts.\n\n<!-- block:b105 -->\nThey had been obliged to put Tom Kitten into a hot bath to get the butter off.\n"
+      },
+      {
+        "id": "page-10",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-10.md",
+        "blockIds": [
+          "b106",
+          "b107",
+          "b108",
+          "b109",
+          "b110",
+          "b111",
+          "b112",
+          "b113",
+          "b114",
+          "b115",
+          "b116",
+          "b117"
+        ],
+        "markdown": "<!-- block:b106 -->\nJohn Joiner smelt the pudding; but he regretted that he had not time to stay to dinner, because he had just finished making a wheel-barrow for Miss Potter, and she had ordered two hen-coops.\n\n<!-- block:b107 -->\nAnd when I was going to the post late in the afternoon—I looked up the lane from the corner, and I saw Mr. Samuel Whiskers and his wife on the run, with big bundles on a little wheel-barrow, which looked very like mine.\n\n<!-- block:b108 -->\nThey were just turning in at the gate to the barn of Farmer Potatoes.\n\n<!-- block:b109 -->\nSamuel Whiskers was puffing and out of breath. Anna Maria was still arguing in shrill tones.\n\n<!-- block:b110 -->\nShe seemed to know her way, and she seemed to have a quantity of luggage.\n\n<!-- block:b111 -->\nI am sure I never gave her leave to borrow my wheel-barrow!\n\n<!-- block:b112 -->\nThey went into the barn, and hauled their parcels with a bit of string to the top of the hay mow.\n\n<!-- block:b113 -->\nAfter that, there were no more rats for a long time at Tabitha Twitchit's.\n\n<!-- block:b114 -->\nAs for Farmer Potatoes, he has been driven nearly distracted. There are rats, and rats, and rats in his barn! They eat up the chicken food, and steal the oats and bran, and make holes in the meal bags.\n\n<!-- block:b115 -->\nAnd they are all descended from Mr. and Mrs. Samuel Whiskers—children and grand-children and great great grand-children.\n\n<!-- block:b116 -->\nThere is no end to them!\n\n<!-- block:b117 -->\nMoppet and Mittens have grown up into very good rat-catchers.\n"
+      },
+      {
+        "id": "page-11",
+        "title": "The Tale of Samuel Whiskers",
+        "path": "editions/full-classic/pages/page-11.md",
+        "blockIds": [
+          "b118",
+          "b119",
+          "b120",
+          "b121"
+        ],
+        "markdown": "<!-- block:b118 -->\nThey go out rat-catching in the village, and they find plenty of employment. They charge so much a dozen, and earn their living very comfortably.\n\n<!-- block:b119 -->\nThey hang up the rats' tails in a row on the barn door, to show how many they have caught—dozens and dozens of them.\n\n<!-- block:b120 -->\nBut Tom Kitten has always been afraid of a rat; he never durst face anything that is bigger than—\n\n<!-- block:b121 -->\nA Mouse.\n"
+      }
+    ]
+  },
+  "visualBible": {
+    "style": "Original soft storybook watercolour, warm Edwardian farmhouse; no imitation of a particular artist or tracing",
+    "characters": "Tabitha grey tabby in cream apron; Ribby older brown tabby in blue apron and bonnet; Tom grey tabby in blue jacket; Moppet and Mittens distinguished by muted lavender and pale yellow dresses. Samuel brown rat plum waistcoat, Anna Maria brown rat rust dress and cap; John Joiner small scruffy terrier.",
+    "safety": "No confinement mechanics, restraint, threats of eating a child character, chimney climbing or actionable danger; use off-screen suspense and reassuring rescue."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-baking-day",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-01-baking-day.webp",
+      "scenePlan": "Tabitha older tabby cat in cream apron in farmhouse; kittens Moppet and Mittens distinct dresses, flour barrel and dough; cheerful kitchen, no hazards.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "baking-day-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b010"
+      }
+    },
+    {
+      "id": "generated-02-cousin-ribby-helps",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-02-cousin-ribby-helps.webp",
+      "scenePlan": "Two cats Tabitha and Ribby wearing aprons, Ribby carrying umbrella, looking under old stair and attic cupboards; warm not frightening.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "cousin-ribby-helps-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-02.md",
+        "blockId": "b014"
+      }
+    },
+    {
+      "id": "generated-03-clues-in-the-kitchen",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-03-clues-in-the-kitchen.webp",
+      "scenePlan": "Tabitha and Ribby listening to Mittens beside overturned empty jar, flour-dusted Moppet standing safe, missing butter on shelf and dough pan; curious clue scene.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "clues-in-the-kitchen-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-04.md",
+        "blockId": "b035"
+      }
+    },
+    {
+      "id": "generated-04-toms-unwise-hiding-place",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-04-toms-unwise-hiding-place.webp",
+      "scenePlan": "Tom grey tabby in little blue coat peeps from a dim soot-dusted passage, daylight far away, worried gentle face; no real fire, no climbing tutorial or injury.",
+      "modern": {
+        "chapter": "chapters/04.md",
+        "blockId": "toms-unwise-hiding-place-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-05.md",
+        "blockId": "b052"
+      }
+    },
+    {
+      "id": "generated-05-the-rats-hidden-room",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-05-the-rats-hidden-room.webp",
+      "scenePlan": "Large brown rats Samuel wearing plum vest and Anna Maria cream cap with rust dress looking surprised from safe distance at soot-covered Tom sitting among cloth bundles. Do not depict binding, food treatment, injury, threat or violence.",
+      "modern": {
+        "chapter": "chapters/05.md",
+        "blockId": "the-rats-hidden-room-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-06.md",
+        "blockId": "b063"
+      }
+    },
+    {
+      "id": "generated-06-a-missing-rolling-pin",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-06-a-missing-rolling-pin.webp",
+      "scenePlan": "Samuel rat walking with rolling pin along skirting, Anna Maria carrying small saucer of dough; distant warm kitchen, no child in danger.",
+      "modern": {
+        "chapter": "chapters/06.md",
+        "blockId": "a-missing-rolling-pin-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-07.md",
+        "blockId": "b075"
+      }
+    },
+    {
+      "id": "generated-07-the-roly-poly-noise",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-07-the-roly-poly-noise.webp",
+      "scenePlan": "John Joiner a friendly scruffy terrier carpenter and Tabitha listening by attic plank, two rats hurriedly moving away with bags in a distant cutaway; no bound kitten, no food preparation depiction.",
+      "modern": {
+        "chapter": "chapters/07.md",
+        "blockId": "the-roly-poly-noise-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-09.md",
+        "blockId": "b094"
+      }
+    },
+    {
+      "id": "generated-08-a-kitten-rescued",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-08-a-kitten-rescued.webp",
+      "scenePlan": "Happy clean Tom in blue coat reunited with Tabitha, Ribby, Moppet and Mittens, carpenter dog at doorway with closed tool bag; separate currant pudding in kitchen, no injury.",
+      "modern": {
+        "chapter": "chapters/08.md",
+        "blockId": "a-kitten-rescued-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-09.md",
+        "blockId": "b104"
+      }
+    },
+    {
+      "id": "generated-09-a-new-home-for-the-rats",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-09-a-new-home-for-the-rats.webp",
+      "scenePlan": "Samuel and Anna Maria pushing wheelbarrow laden with bags toward barn, leafy lane and hayloft, little rats playing safely; no conflict.",
+      "modern": {
+        "chapter": "chapters/09.md",
+        "blockId": "a-new-home-for-the-rats-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-10.md",
+        "blockId": "b115"
+      }
+    },
+    {
+      "id": "generated-10-tom-learns-a-lesson",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-samuel-whiskers-10-tom-learns-a-lesson.webp",
+      "scenePlan": "Tom safely at home by window, tiny mouse peeks from garden, sisters beside him; peaceful farmhouse, no dead mice or hunting.",
+      "modern": {
+        "chapter": "chapters/10.md",
+        "blockId": "tom-learns-a-lesson-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-11.md",
+        "blockId": "b120"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-baking-day",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "four source-and-crop reviewed candidates; no images materialized",
+    "qualifiedAssetCount": 0,
+    "sourceReviewedCandidateCount": 4,
+    "receipt": "HISTORIC-CANDIDATE-REVIEW.json",
+    "classicOnly": true
+  }
+}

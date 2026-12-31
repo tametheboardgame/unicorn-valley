@@ -1,0 +1,690 @@
+{
+  "notice": "Hidden editorial/source checkpoint, not runtime book.json. No artwork generated or imported; no publication.",
+  "publication": {
+    "status": "draft"
+  },
+  "id": "the-tale-of-mr-tod",
+  "title": "The Tale of Mr. Tod",
+  "originalPublication": 1912,
+  "defaultEdition": "story-house",
+  "description": "Peter and Benjamin set out to bring seven little rabbits home safely.",
+  "tags": [
+    "animals",
+    "adventure",
+    "classic"
+  ],
+  "classicSource": {
+    "title": "The Tale of Mr. Tod",
+    "author": "Beatrix Potter",
+    "originalPublication": 1912,
+    "digitalWitness": "https://www.gutenberg.org/files/19805/19805-h/19805-h.htm",
+    "sha256": "419eaf47b4e365eb468e8dc91d2266549e43c599a142f888d732a04c61f00388",
+    "byteCount": 66033,
+    "transcription": "PG19805 HTML p elements zero-based indices 6–180 inclusive; discarded empty page labels and stripped bracketed [Pg N] transcription markers only; entity and paragraph whitespace normalization. Original narrative beginning author introduces disagreeable pair through Bouncer forgiven at final dinner.",
+    "rights": "The original text by Beatrix Potter (died 1943), first published before 1932, is public domain in the UK and US. Later edition apparatus and unverified artwork excluded.",
+    "editionQualifier": "Named Gutenberg later Warne impression; not a verified 1912 physical impression. Original text only, not later apparatus.",
+    "dedication": "FOR FRANCIS WILLIAM OF ULVA ——SOMEDAY!"
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapters": [
+      {
+        "id": "two-unwelcome-neighbours",
+        "title": "Two Unwelcome Neighbours",
+        "path": "chapters/01.md",
+        "blockIds": [
+          "two-unwelcome-neighbours-p1",
+          "two-unwelcome-neighbours-p2"
+        ],
+        "markdown": "<!-- block:two-unwelcome-neighbours-p1 -->\nMr Tod was a fox with several houses scattered about the woodland. The rabbits always tried to keep out of his way. He seldom stayed in one place for very long.\n\n<!-- block:two-unwelcome-neighbours-p2 -->\nTommy Brock was a badger who wandered at night. He had a rather cheeky habit of moving into Mr Tod's empty houses without asking. Neither was a particularly good neighbour.\n"
+      },
+      {
+        "id": "grandfathers-visitor",
+        "title": "Grandfather's Visitor",
+        "path": "chapters/02.md",
+        "blockIds": [
+          "grandfathers-visitor-p1",
+          "grandfathers-visitor-p2"
+        ],
+        "markdown": "<!-- block:grandfathers-visitor-p1 -->\nOne spring afternoon old Mr Bouncer was looking after Benjamin Bunny and Flopsy's seven little rabbits. The babies slept snugly in their nest while their grandfather sat near the door.\n\n<!-- block:grandfathers-visitor-p2 -->\nTommy Brock came along the path with a sack and stopped for a chat. Mr Bouncer invited him in for some cake. Before very long, Mr Bouncer had fallen asleep.\n"
+      },
+      {
+        "id": "the-missing-babies",
+        "title": "The Missing Babies",
+        "path": "chapters/03.md",
+        "blockIds": [
+          "the-missing-babies-p1",
+          "the-missing-babies-p2"
+        ],
+        "markdown": "<!-- block:the-missing-babies-p1 -->\nWhen Flopsy and Benjamin came home, they had a terrible surprise. All seven little rabbits were missing! Mr Bouncer could not explain what had happened, but they soon realised Tommy Brock had been there.\n\n<!-- block:the-missing-babies-p2 -->\nBenjamin hurried out to find his family. In the damp grass he could see the badger's footprints leading away through the wood.\n"
+      },
+      {
+        "id": "peter-joins-the-search",
+        "title": "Peter Joins the Search",
+        "path": "chapters/04.md",
+        "blockIds": [
+          "peter-joins-the-search-p1",
+          "peter-joins-the-search-p2"
+        ],
+        "markdown": "<!-- block:peter-joins-the-search-p1 -->\nThe trail led Benjamin near one of Mr Tod's houses, then along a wall into a meadow. There he met his cousin Peter Rabbit, who had been gathering dandelions.\n\n<!-- block:peter-joins-the-search-p2 -->\nPeter had seen Tommy Brock carrying a sack, and had wondered what was moving inside it. Benjamin told him the seven babies were missing. Peter did not hesitate: together they hurried after the badger.\n"
+      },
+      {
+        "id": "up-bull-banks",
+        "title": "Up Bull Banks",
+        "path": "chapters/05.md",
+        "blockIds": [
+          "up-bull-banks-p1",
+          "up-bull-banks-p2"
+        ],
+        "markdown": "<!-- block:up-bull-banks-p1 -->\nOn the hillside they spoke to Cottontail. She had seen Tommy Brock passing in the distance, headed up towards Bull Banks. The cousins kept climbing until they reached a lonely old house among the rocks.\n\n<!-- block:up-bull-banks-p2 -->\nThe sun was setting. They peeped through the kitchen window. There were plates and an empty pie dish, but no fire burning and nobody to be seen. They could not find the little rabbits anywhere.\n"
+      },
+      {
+        "id": "a-sound-in-the-kitchen",
+        "title": "A Sound in the Kitchen",
+        "path": "chapters/06.md",
+        "blockIds": [
+          "a-sound-in-the-kitchen-p1",
+          "a-sound-in-the-kitchen-p2"
+        ],
+        "markdown": "<!-- block:a-sound-in-the-kitchen-p1 -->\nRound at the bedroom window, they heard a deep grunting snore. Tommy Brock had fallen fast asleep in Mr Tod's bed! Neither window would open, so the two cousins waited quietly outside.\n\n<!-- block:a-sound-in-the-kitchen-p2 -->\nWhen the moon rose, its light shone into the kitchen. They noticed a little iron oven door move. The young rabbits were still alive inside! Benjamin was relieved, but how could they reach them?\n"
+      },
+      {
+        "id": "a-tunnel-in-the-earth",
+        "title": "A Tunnel in the Earth",
+        "path": "chapters/07.md",
+        "blockIds": [
+          "a-tunnel-in-the-earth-p1",
+          "a-tunnel-in-the-earth-p2"
+        ],
+        "markdown": "<!-- block:a-tunnel-in-the-earth-p1 -->\nA rabbit is very good at digging, and Peter and Benjamin decided to burrow underneath the wall. They worked together for hours, but the stones kept getting in their way.\n\n<!-- block:a-tunnel-in-the-earth-p2 -->\nAs dawn approached, Benjamin heard a noise from the hill. Someone was coming! Both cousins hurried into the partly dug tunnel and waited as quietly as they could.\n"
+      },
+      {
+        "id": "mr-tod-returns",
+        "title": "Mr Tod Returns",
+        "path": "chapters/08.md",
+        "blockIds": [
+          "mr-tod-returns-p1",
+          "mr-tod-returns-p2"
+        ],
+        "markdown": "<!-- block:mr-tod-returns-p1 -->\nMr Tod returned to his house in a particularly grumpy mood. He soon discovered someone had been making a terrible mess in his kitchen. Worst of all, Tommy Brock was asleep in his bed!\n\n<!-- block:mr-tod-returns-p2 -->\nThe fox crept backwards and forwards, trying to think how to make the badger leave. He was furious, while Tommy pretended to be fast asleep.\n"
+      },
+      {
+        "id": "a-foolish-plan",
+        "title": "A Foolish Plan",
+        "path": "chapters/09.md",
+        "blockIds": [
+          "a-foolish-plan-p1",
+          "a-foolish-plan-p2"
+        ],
+        "markdown": "<!-- block:a-foolish-plan-p1 -->\nMr Tod thought up a very foolish prank involving a pail of water. He spent so long preparing it that Tommy Brock, who was pretending to sleep, noticed exactly what he was doing.\n\n<!-- block:a-foolish-plan-p2 -->\nMeanwhile Peter and Benjamin were still hiding nearby. They only cared about getting the babies home safely.\n"
+      },
+      {
+        "id": "the-badgers-trick",
+        "title": "The Badger's Trick",
+        "path": "chapters/10.md",
+        "blockIds": [
+          "the-badgers-trick-p1",
+          "the-badgers-trick-p2"
+        ],
+        "markdown": "<!-- block:the-badgers-trick-p1 -->\nAs soon as the fox went outside, Tommy slipped out of bed. He left a bundle under the blanket and wandered into the kitchen to make his breakfast.\n\n<!-- block:the-badgers-trick-p2 -->\nThere was a splash! Mr Tod was sure that his trick had worked. But when he went into the kitchen, there was Tommy Brock drinking tea from his favourite teapot. What a surprise!\n"
+      },
+      {
+        "id": "a-chance-to-help",
+        "title": "A Chance to Help",
+        "path": "chapters/11.md",
+        "blockIds": [
+          "a-chance-to-help-p1",
+          "a-chance-to-help-p2"
+        ],
+        "markdown": "<!-- block:a-chance-to-help-p1 -->\nMr Tod and Tommy Brock began a dreadful quarrel. There was a great crashing and clattering from the old house. Soon the two argumentative neighbours tumbled outside and away down the hill.\n\n<!-- block:a-chance-to-help-p2 -->\nFrom their hiding place the cousins heard the noise growing more distant. At last it was safe for them to come out.\n"
+      },
+      {
+        "id": "the-little-rabbits-are-safe",
+        "title": "The Little Rabbits Are Safe",
+        "path": "chapters/12.md",
+        "blockIds": [
+          "the-little-rabbits-are-safe-p1",
+          "the-little-rabbits-are-safe-p2"
+        ],
+        "markdown": "<!-- block:the-little-rabbits-are-safe-p1 -->\nPeter watched at the door while Benjamin gathered his courage and went into the kitchen. At first he was frightened that the badger might come back.\n\n<!-- block:the-little-rabbits-are-safe-p2 -->\nPeter encouraged him to hurry and reminded him that all seven little rabbits were waiting for their daddy. Benjamin made his way towards the oven, careful not to disturb anything else.\n"
+      },
+      {
+        "id": "home-at-last",
+        "title": "Home at Last",
+        "path": "chapters/13.md",
+        "blockIds": [
+          "home-at-last-p1",
+          "home-at-last-p2"
+        ],
+        "markdown": "<!-- block:home-at-last-p1 -->\nBack at home Flopsy and Mr Bouncer had been worrying all night. Then suddenly Peter and Benjamin burst through the door with all seven little rabbits safe and sound. They were hungry and tired, but soon had food and a warm bed.\n\n<!-- block:home-at-last-p2 -->\nFlopsy was delighted, and old Mr Bouncer was very sorry and relieved. The family forgave him, and everyone sat down together. The two brave cousins could finally tell their story.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-01.md",
+        "blockIds": [
+          "b001",
+          "b002",
+          "b003",
+          "b004",
+          "b005",
+          "b006",
+          "b007",
+          "b008"
+        ],
+        "markdown": "<!-- block:b001 -->\nI have made many books about well-behaved people. Now, for a change, I am going to make a story about two disagreeable people, called Tommy Brock and Mr. Tod.\n\n<!-- block:b002 -->\nNobody could call Mr. Tod \"nice.\" The rabbits could not bear him; they could smell him half a mile off. He was of a wandering habit and he had foxey whiskers; they never knew where he would be next.\n\n<!-- block:b003 -->\nOne day he was living in a stick-house in the coppice, causing terror to the family of old Mr. Benjamin Bouncer. Next day he moved into a pollard willow near the lake, frightening the wild ducks and the water rats.\n\n<!-- block:b004 -->\nIn winter and early spring he might generally be found in an earth amongst the rocks at the top of Bull Banks, under Oatmeal Crag.\n\n<!-- block:b005 -->\nHe had half a dozen houses, but he was seldom at home.\n\n<!-- block:b006 -->\nThe houses were not always empty when Mr. Tod moved out; because sometimes Tommy Brock moved in; (without asking leave).\n\n<!-- block:b007 -->\nTommy Brock was a short bristly fat waddling person with a grin; he grinned all over his face. He was not nice in his habits. He ate wasp nests and frogs and worms; and he waddled about by moonlight, digging things up.\n\n<!-- block:b008 -->\nHis clothes were very dirty; and as he slept in the day-time, he always went to bed in his boots. And the bed which he went to bed in, was generally Mr. Tod's.\n"
+      },
+      {
+        "id": "page-02",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-02.md",
+        "blockIds": [
+          "b009",
+          "b010",
+          "b011",
+          "b012",
+          "b013"
+        ],
+        "markdown": "<!-- block:b009 -->\nNow Tommy Brock did occasionally eat rabbit-pie; but it was only very little young ones occasionally, when other food was really scarce. He was friendly with old Mr. Bouncer; they agreed in disliking the wicked otters and Mr. Tod; they often talked over that painful subject.\n\n<!-- block:b010 -->\nOld Mr. Bouncer was stricken in years. He sat in the spring sunshine outside the burrow, in a muffler; smoking a pipe of rabbit tobacco.\n\n<!-- block:b011 -->\nHe lived with his son Benjamin Bunny and his daughter-in-law Flopsy, who had a young family. Old Mr. Bouncer was in charge of the family that afternoon, because Benjamin and Flopsy had gone out.\n\n<!-- block:b012 -->\nThe little rabbit-babies were just old enough to open their blue eyes and kick. They lay in a fluffy bed of rabbit wool and hay, in a shallow burrow, separate from the main rabbit hole. To tell the truth—old Mr. Bouncer had forgotten them.\n\n<!-- block:b013 -->\nHe sat in the sun, and conversed cordially with Tommy Brock, who was passing through the wood with a sack and a little spud which he used for digging, and some mole traps. He complained bitterly about the scarcity of pheasants' eggs, and accused Mr. Tod of poaching them. And the otters had cleared off all the frogs while he was asleep in winter—\"I have not had a good square meal for a fortnight, I am living on pig-nuts. I shall have to turn vegetarian and eat my own tail!\" said Tommy Brock.\n"
+      },
+      {
+        "id": "page-03",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-03.md",
+        "blockIds": [
+          "b014",
+          "b015",
+          "b016",
+          "b017",
+          "b018",
+          "b019",
+          "b020"
+        ],
+        "markdown": "<!-- block:b014 -->\nIt was not much of a joke, but it tickled old Mr. Bouncer; because Tommy Brock was so fat and stumpy and grinning.\n\n<!-- block:b015 -->\nSo old Mr. Bouncer laughed; and pressed Tommy Brock to come inside, to taste a slice of seed-cake and \"a glass of my daughter Flopsy's cowslip wine.\" Tommy Brock squeezed himself into the rabbit hole with alacrity.\n\n<!-- block:b016 -->\nThen old Mr. Bouncer smoked another pipe, and gave Tommy Brock a cabbage leaf cigar which was so very strong that it made Tommy Brock grin more than ever; and the smoke filled the burrow. Old Mr. Bouncer coughed and laughed; and Tommy Brock puffed and grinned.\n\n<!-- block:b017 -->\nAnd Mr. Bouncer laughed and coughed, and shut his eyes because of the cabbage smoke . . .\n\n<!-- block:b018 -->\nWhen Flopsy and Benjamin came back—old Mr. Bouncer woke up. Tommy Brock and all the young rabbit-babies had disappeared!\n\n<!-- block:b019 -->\nMr. Bouncer would not confess that he had admitted anybody into the rabbit hole. But the smell of badger was undeniable; and there were round heavy footmarks in the sand. He was in disgrace; Flopsy wrung her ears, and slapped him.\n\n<!-- block:b020 -->\nBenjamin Bunny set off at once after Tommy Brock.\n"
+      },
+      {
+        "id": "page-04",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-04.md",
+        "blockIds": [
+          "b021",
+          "b022",
+          "b023",
+          "b024",
+          "b025"
+        ],
+        "markdown": "<!-- block:b021 -->\nThere was not much difficulty in tracking him; he had left his foot-mark and gone slowly up the winding footpath through the wood. Here he had rooted up the moss and wood sorrel. There he had dug quite a deep hole for dog darnel; and had set a mole trap. A little stream crossed the way. Benjamin skipped lightly over dry-foot; the badger's heavy steps showed plainly in the mud.\n\n<!-- block:b022 -->\nThe path led to a part of the thicket where the trees had been cleared; there were leafy oak stumps, and a sea of blue hyacinths—but the smell that made Benjamin stop, was not the smell of flowers!\n\n<!-- block:b023 -->\nMr. Tod's stick house was before him and, for once, Mr. Tod was at home. There was not only a foxey flavour in proof of it—there was smoke coming out of the broken pail that served as a chimney.\n\n<!-- block:b024 -->\nBenjamin Bunny sat up, staring; his whiskers twitched. Inside the stick house somebody dropped a plate, and said something. Benjamin stamped his foot, and bolted.\n\n<!-- block:b025 -->\nHe never stopped till he came to the other side of the wood. Apparently Tommy Brock had turned the same way. Upon the top of the wall, there were again the marks of badger; and some ravellings of a sack had caught on a briar.\n"
+      },
+      {
+        "id": "page-05",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-05.md",
+        "blockIds": [
+          "b026",
+          "b027",
+          "b028",
+          "b029",
+          "b030",
+          "b031",
+          "b032",
+          "b033",
+          "b034"
+        ],
+        "markdown": "<!-- block:b026 -->\nBenjamin climbed over the wall, into a meadow. He found another mole trap newly set; he was still upon the track of Tommy Brock. It was getting late in the afternoon. Other rabbits were coming out to enjoy the evening air. One of them in a blue coat by himself, was busily hunting for dandelions.—\"Cousin Peter! Peter Rabbit, Peter Rabbit!\" shouted Benjamin Bunny.\n\n<!-- block:b027 -->\nThe blue coated rabbit sat up with pricked ears—\n\n<!-- block:b028 -->\n\"Whatever is the matter, Cousin Benjamin? Is it a cat? or John Stoat Ferret?\"\n\n<!-- block:b029 -->\n\"No, no, no! He's bagged my family—Tommy Brock—in a sack—have you seen him?\"\n\n<!-- block:b030 -->\n\"Tommy Brock? how many, Cousin Benjamin?\"\n\n<!-- block:b031 -->\n\"Seven, Cousin Peter, and all of them twins! Did he come this way? Please tell me quick!\"\n\n<!-- block:b032 -->\n\"Yes, yes; not ten minutes since ... he said they were caterpillars; I did think they were kicking rather hard, for caterpillars.\"\n\n<!-- block:b033 -->\n\"Which way? which way has he gone, Cousin Peter?\"\n\n<!-- block:b034 -->\n\"He had a sack with something 'live in it; I watched him set a mole trap. Let me use my mind, Cousin Benjamin; tell me from the beginning.\" Benjamin did so.\n"
+      },
+      {
+        "id": "page-06",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-06.md",
+        "blockIds": [
+          "b035",
+          "b036",
+          "b037",
+          "b038",
+          "b039"
+        ],
+        "markdown": "<!-- block:b035 -->\n\"My Uncle Bouncer has displayed a lamentable want of discretion for his years;\" said Peter reflectively, \"but there are two hopeful circumstances. Your family is alive and kicking; and Tommy Brock has had refreshment. He will probably go to sleep, and keep them for breakfast.\" \"Which way?\" \"Cousin Benjamin, compose yourself. I know very well which way. Because Mr. Tod was at home in the stick-house he has gone to Mr. Tod's other house, at the top of Bull Banks. I partly know, because he offered to leave any message at Sister Cottontail's; he said he would be passing.\" (Cottontail had married a black rabbit, and gone to live on the hill).\n\n<!-- block:b036 -->\nPeter hid his dandelions, and accompanied the afflicted parent, who was all of a twitter. They crossed several fields and began to climb the hill; the tracks of Tommy Brock were plainly to be seen. He seemed to have put down the sack every dozen yards, to rest.\n\n<!-- block:b037 -->\n\"He must be very puffed; we are close behind him, by the scent. What a nasty person!\" said Peter.\n\n<!-- block:b038 -->\nThe sunshine was still warm and slanting on the hill pastures. Half way up, Cottontail was sitting in her doorway, with four or five half-grown little rabbits playing about her; one black and the others brown.\n\n<!-- block:b039 -->\nCottontail had seen Tommy Brock passing in the distance. Asked whether her husband was at home she replied that Tommy Brock had rested twice while she watched him.\n"
+      },
+      {
+        "id": "page-07",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-07.md",
+        "blockIds": [
+          "b040",
+          "b041",
+          "b042",
+          "b043",
+          "b044",
+          "b045",
+          "b046",
+          "b047"
+        ],
+        "markdown": "<!-- block:b040 -->\nHe had nodded, and pointed to the sack, and seemed doubled up with laughing.—\"Come away, Peter; he will be cooking them; come quicker!\" said Benjamin Bunny.\n\n<!-- block:b041 -->\nThey climbed up and up;—\"He was at home; I saw his black ears peeping out of the hole.\" \"They live too near the rocks to quarrel with their neighbours. Come on, Cousin Benjamin!\"\n\n<!-- block:b042 -->\nWhen they came near the wood at the top of Bull Banks, they went cautiously. The trees grew amongst heaped up rocks; and there, beneath a crag—Mr. Tod had made one of his homes. It was at the top of a steep bank; the rocks and bushes overhung it. The rabbits crept up carefully, listening and peeping.\n\n<!-- block:b043 -->\nThis house was something between a cave, a prison, and a tumbledown pig-stye. There was a strong door, which was shut and locked.\n\n<!-- block:b044 -->\nThe setting sun made the window panes glow like red flame; but the kitchen fire was not alight. It was neatly laid with dry sticks, as the rabbits could see, when they peeped through the window.\n\n<!-- block:b045 -->\nBenjamin sighed with relief.\n\n<!-- block:b046 -->\nBut there were preparations upon the kitchen table which made him shudder. There was an immense empty pie-dish of blue willow pattern, and a large carving knife and fork, and a chopper.\n\n<!-- block:b047 -->\nAt the other end of the table was a partly unfolded tablecloth, a plate, a tumbler, a knife and fork, salt-cellar, mustard and a chair—in short, preparations for one person's supper.\n"
+      },
+      {
+        "id": "page-08",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-08.md",
+        "blockIds": [
+          "b048",
+          "b049",
+          "b050",
+          "b051",
+          "b052",
+          "b053",
+          "b054",
+          "b055",
+          "b056"
+        ],
+        "markdown": "<!-- block:b048 -->\nNo person was to be seen, and no young rabbits. The kitchen was empty and silent; the clock had run down. Peter and Benjamin flattened their noses against the window, and stared into the dusk.\n\n<!-- block:b049 -->\nThen they scrambled round the rocks to the other side of the house. It was damp and smelly, and overgrown with thorns and briars.\n\n<!-- block:b050 -->\nThe rabbits shivered in their shoes.\n\n<!-- block:b051 -->\n\"Oh my poor rabbit babies! What a dreadful place; I shall never see them again!\" sighed Benjamin.\n\n<!-- block:b052 -->\nThey crept up to the bedroom window. It was closed and bolted like the kitchen. But there were signs that this window had been recently open; the cobwebs were disturbed, and there were fresh dirty footmarks upon the window-sill.\n\n<!-- block:b053 -->\nThe room inside was so dark, that at first they could make out nothing; but they could hear a noise—a slow deep regular snoring grunt. And as their eyes became accustomed to the darkness, they perceived that somebody was asleep on Mr. Tod's bed, curled up under the blanket.—\"He has gone to bed in his boots,\" whispered Peter.\n\n<!-- block:b054 -->\nBenjamin, who was all of a twitter, pulled Peter off the window-sill.\n\n<!-- block:b055 -->\nTommy Brock's snores continued, grunty and regular from Mr. Tod's bed. Nothing could be seen of the young family.\n\n<!-- block:b056 -->\nThe sun had set; an owl began to hoot in the wood. There were many unpleasant things lying about, that had much better have been buried; rabbit bones and skulls, and chickens' legs and other horrors. It was a shocking place, and very dark.\n"
+      },
+      {
+        "id": "page-09",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-09.md",
+        "blockIds": [
+          "b057",
+          "b058",
+          "b059",
+          "b060",
+          "b061",
+          "b062",
+          "b063",
+          "b064"
+        ],
+        "markdown": "<!-- block:b057 -->\nThey went back to the front of the house, and tried in every way to move the bolt of the kitchen window. They tried to push up a rusty nail between the window sashes; but it was of no use, especially without a light.\n\n<!-- block:b058 -->\nThey sat side by side outside the window, whispering and listening.\n\n<!-- block:b059 -->\nIn half an hour the moon rose over the wood. It shone full and clear and cold, upon the house amongst the rocks, and in at the kitchen window. But alas, no little rabbit babies were to be seen!\n\n<!-- block:b060 -->\nThe moonbeams twinkled on the carving knife and the pie dish, and made a path of brightness across the dirty floor.\n\n<!-- block:b061 -->\nThe light showed a little door in a wall beside the kitchen fireplace—a little iron door belonging to a brick oven, of that old-fashioned sort that used to be heated with faggots of wood.\n\n<!-- block:b062 -->\nAnd presently at the same moment Peter and Benjamin noticed that whenever they shook the window—the little door opposite shook in answer. The young family were alive; shut up in the oven!\n\n<!-- block:b063 -->\nBenjamin was so excited that it was a mercy he did not awake Tommy Brock, whose snores continued solemnly in Mr. Tod's bed.\n\n<!-- block:b064 -->\nBut there really was not very much comfort in the discovery. They could not open the window; and although the young family was alive—the little rabbits were quite incapable of letting themselves out; they were not old enough to crawl.\n"
+      },
+      {
+        "id": "page-10",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-10.md",
+        "blockIds": [
+          "b065",
+          "b066",
+          "b067",
+          "b068",
+          "b069"
+        ],
+        "markdown": "<!-- block:b065 -->\nAfter much whispering, Peter and Benjamin decided to dig a tunnel. They began to burrow a yard or two lower down the bank. They hoped that they might be able to work between the large stones under the house; the kitchen floor was so dirty that it was impossible to say whether it was made of earth or flags.\n\n<!-- block:b066 -->\nThey dug and dug for hours. They could not tunnel straight on account of stones; but by the end of the night they were under the kitchen floor. Benjamin was on his back, scratching upwards. Peter's claws were worn down; he was outside the tunnel, shuffling sand away. He called out that it was morning—sunrise; and that the jays were making a noise down below in the woods.\n\n<!-- block:b067 -->\nBenjamin Bunny came out of the dark tunnel, shaking the sand from his ears; he cleaned his face with his paws. Every minute the sun shone warmer on the top of the hill. In the valley there was a sea of white mist, with golden tops of trees showing through.\n\n<!-- block:b068 -->\nAgain from the fields down below in the mist there came the angry cry of a jay—followed by the sharp yelping bark of a fox!\n\n<!-- block:b069 -->\nThen those two rabbits lost their heads completely. They did the most foolish thing that they could have done. They rushed into their short new tunnel, and hid themselves at the top end of it, under Mr. Tod's kitchen floor.\n"
+      },
+      {
+        "id": "page-11",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-11.md",
+        "blockIds": [
+          "b070",
+          "b071",
+          "b072",
+          "b073"
+        ],
+        "markdown": "<!-- block:b070 -->\nMr. Tod was coming up Bull Banks, and he was in the very worst of tempers. First he had been upset by breaking the plate. It was his own fault; but it was a china plate, the last of the dinner service that had belonged to his grandmother, old Vixen Tod. Then the midges had been very bad. And he had failed to catch a hen pheasant on her nest; and it had contained only five eggs, two of them addled. Mr. Tod had had an unsatisfactory night.\n\n<!-- block:b071 -->\nAs usual, when out of humour, he determined to move house. First he tried the pollard willow, but it was damp; and the otters had left a dead fish near it. Mr. Tod likes nobody's leavings but his own.\n\n<!-- block:b072 -->\nHe made his way up the hill; his temper was not improved by noticing unmistakable marks of badger. No one else grubs up the moss so wantonly as Tommy Brock.\n\n<!-- block:b073 -->\nMr. Tod slapped his stick upon the earth and fumed; he guessed where Tommy Brock had gone to. He was further annoyed by the jay bird which followed him persistently. It flew from tree to tree and scolded, warning every rabbit within hearing that either a cat or a fox was coming up the plantation. Once when it flew screaming over his head—Mr. Tod snapped at it, and barked.\n"
+      },
+      {
+        "id": "page-12",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-12.md",
+        "blockIds": [
+          "b074",
+          "b075",
+          "b076",
+          "b077",
+          "b078",
+          "b079"
+        ],
+        "markdown": "<!-- block:b074 -->\nHe approached his house very carefully, with a large rusty key. He sniffed and his whiskers bristled. The house was locked up, but Mr. Tod had his doubts whether it was empty. He turned the rusty key in the lock; the rabbits below could hear it. Mr. Tod opened the door cautiously and went in.\n\n<!-- block:b075 -->\nThe sight that met Mr. Tod's eyes in Mr. Tod's kitchen made Mr. Tod furious. There was Mr. Tod's chair, and Mr. Tod's pie dish, and his knife and fork and mustard and salt cellar and his table-cloth that he had left folded up in the dresser—all set out for supper (or breakfast)—without doubt for that odious Tommy Brock.\n\n<!-- block:b076 -->\nThere was a smell of fresh earth and dirty badger, which fortunately overpowered all smell of rabbit.\n\n<!-- block:b077 -->\nBut what absorbed Mr. Tod's attention was a noise—a deep slow regular snoring grunting noise, coming from his own bed.\n\n<!-- block:b078 -->\nHe peeped through the hinges of the half-open bedroom door. Then he turned and came out of the house in a hurry. His whiskers bristled and his coat-collar stood on end with rage.\n\n<!-- block:b079 -->\nFor the next twenty minutes Mr. Tod kept creeping cautiously into the house, and retreating hurriedly out again. By degrees he ventured further in—right into the bedroom. When he was outside the house, he scratched up the earth with fury. But when he was inside—he did not like the look of Tommy Brock's teeth.\n"
+      },
+      {
+        "id": "page-13",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-13.md",
+        "blockIds": [
+          "b080",
+          "b081",
+          "b082",
+          "b083",
+          "b084",
+          "b085",
+          "b086"
+        ],
+        "markdown": "<!-- block:b080 -->\nHe was lying on his back with his mouth open, grinning from ear to ear. He snored peacefully and regularly; but one eye was not perfectly shut.\n\n<!-- block:b081 -->\nMr. Tod came in and out of the bedroom. Twice he brought in his walking-stick, and once he brought in the coal-scuttle. But he thought better of it, and took them away.\n\n<!-- block:b082 -->\nWhen he came back after removing the coal-scuttle, Tommy Brock was lying a little more sideways; but he seemed even sounder asleep. He was an incurably indolent person; he was not in the least afraid of Mr. Tod; he was simply too lazy and comfortable to move.\n\n<!-- block:b083 -->\nMr. Tod came back yet again into the bedroom with a clothes line. He stood a minute watching Tommy Brock and listening attentively to the snores. They were very loud indeed, but seemed quite natural.\n\n<!-- block:b084 -->\nMr. Tod turned his back towards the bed, and undid the window. It creaked; he turned round with a jump. Tommy Brock, who had opened one eye—shut it hastily. The snores continued.\n\n<!-- block:b085 -->\nMr. Tod's proceedings were peculiar, and rather uneasy, (because the bed was between the window and the door of the bedroom). He opened the window a little way, and pushed out the greater part of the clothes line on to the window sill. The rest of the line, with a hook at the end, remained in his hand.\n\n<!-- block:b086 -->\nTommy Brock snored conscientiously. Mr. Tod stood and looked at him for a minute; then he left the room again.\n"
+      },
+      {
+        "id": "page-14",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-14.md",
+        "blockIds": [
+          "b087",
+          "b088",
+          "b089",
+          "b090",
+          "b091",
+          "b092",
+          "b093",
+          "b094",
+          "b095",
+          "b096"
+        ],
+        "markdown": "<!-- block:b087 -->\nTommy Brock opened both eyes, and looked at the rope and grinned. There was a noise outside the window. Tommy Brock shut his eyes in a hurry.\n\n<!-- block:b088 -->\nMr. Tod had gone out at the front door, and round to the back of the house. On the way, he stumbled over the rabbit burrow. If he had had any idea who was inside it, he would have pulled them out quickly.\n\n<!-- block:b089 -->\nHis foot went through the tunnel nearly upon the top of Peter Rabbit and Benjamin, but fortunately he thought that it was some more of Tommy Brock's work.\n\n<!-- block:b090 -->\nHe took up the coil of line from the sill, listened for a moment, and then tied the rope to a tree.\n\n<!-- block:b091 -->\nTommy Brock watched him with one eye, through the window. He was puzzled.\n\n<!-- block:b092 -->\nMr. Tod fetched a large heavy pailful of water from the spring, and staggered with it through the kitchen into his bedroom.\n\n<!-- block:b093 -->\nTommy Brock snored industriously, with rather a snort.\n\n<!-- block:b094 -->\nMr. Tod put down the pail beside the bed, took up the end of rope with the hook—hesitated, and looked at Tommy Brock. The snores were almost apoplectic; but the grin was not quite so big.\n\n<!-- block:b095 -->\nMr. Tod gingerly mounted a chair by the head of the bedstead. His legs were dangerously near to Tommy Brock's teeth.\n\n<!-- block:b096 -->\nHe reached up and put the end of rope, with the hook, over the head of the tester bed, where the curtains ought to hang.\n"
+      },
+      {
+        "id": "page-15",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-15.md",
+        "blockIds": [
+          "b097",
+          "b098",
+          "b099",
+          "b100",
+          "b101",
+          "b102",
+          "b103"
+        ],
+        "markdown": "<!-- block:b097 -->\n(Mr. Tod's curtains were folded up, and put away, owing to the house being unoccupied. So was the counterpane. Tommy Brock was covered with a blanket only.) Mr. Tod standing on the unsteady chair looked down upon him attentively; he really was a first prize sound sleeper!\n\n<!-- block:b098 -->\nIt seemed as though nothing would waken him—not even the flapping rope across the bed.\n\n<!-- block:b099 -->\nMr. Tod descended safely from the chair, and endeavoured to get up again with the pail of water. He intended to hang it from the hook, dangling over the head of Tommy Brock, in order to make a sort of shower-bath, worked by a string, through the window.\n\n<!-- block:b100 -->\nBut naturally being a thin-legged person (though vindictive and sandy whiskered)—he was quite unable to lift the heavy weight to the level of the hook and rope. He very nearly overbalanced himself.\n\n<!-- block:b101 -->\nThe snores became more and more apoplectic. One of Tommy Brock's hind legs twitched under the blanket, but still he slept on peacefully.\n\n<!-- block:b102 -->\nMr. Tod and the pail descended from the chair without accident. After considerable thought, he emptied the water into a wash-basin and jug. The empty pail was not too heavy for him; he slung it up wobbling over the head of Tommy Brock.\n\n<!-- block:b103 -->\nSurely there never was such a sleeper! Mr. Tod got up and down, down and up on the chair.\n"
+      },
+      {
+        "id": "page-16",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-16.md",
+        "blockIds": [
+          "b104",
+          "b105",
+          "b106",
+          "b107",
+          "b108",
+          "b109",
+          "b110",
+          "b111"
+        ],
+        "markdown": "<!-- block:b104 -->\nAs he could not lift the whole pailful of water at once, he fetched a milk jug, and ladled quarts of water into the pail by degrees. The pail got fuller and fuller, and swung like a pendulum. Occasionally a drop splashed over; but still Tommy Brock snored regularly and never moved,—except one eye.\n\n<!-- block:b105 -->\nAt last Mr. Tod's preparations were complete. The pail was full of water; the rope was tightly strained over the top of the bed, and across the window sill to the tree outside.\n\n<!-- block:b106 -->\n\"It will make a great mess in my bedroom; but I could never sleep in that bed again without a spring cleaning of some sort,\" said Mr. Tod.\n\n<!-- block:b107 -->\nMr. Tod took a last look at the badger and softly left the room. He went out of the house, shutting the front door. The rabbits heard his footsteps over the tunnel.\n\n<!-- block:b108 -->\nHe ran round behind the house, intending to undo the rope in order to let fall the pailful of water upon Tommy Brock—\n\n<!-- block:b109 -->\n\"I will wake him up with an unpleasant surprise,\" said Mr. Tod.\n\n<!-- block:b110 -->\nThe moment he had gone, Tommy Brock got up in a hurry; he rolled Mr. Tod's dressing-gown into a bundle, put it into the bed beneath the pail of water instead of himself, and left the room also—grinning immensely.\n\n<!-- block:b111 -->\nHe went into the kitchen, lighted the fire and boiled the kettle; for the moment he did not trouble himself to cook the baby rabbits.\n"
+      },
+      {
+        "id": "page-17",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-17.md",
+        "blockIds": [
+          "b112",
+          "b113",
+          "b114",
+          "b115",
+          "b116",
+          "b117",
+          "b118",
+          "b119"
+        ],
+        "markdown": "<!-- block:b112 -->\nWhen Mr. Tod got to the tree, he found that the weight and strain had dragged the knot so tight that it was past untying. He was obliged to gnaw it with his teeth. He chewed and gnawed for more than twenty minutes. At last the rope gave way with such a sudden jerk that it nearly pulled his teeth out, and quite knocked him over backwards.\n\n<!-- block:b113 -->\nInside the house there was a great crash and splash, and the noise of a pail rolling over and over.\n\n<!-- block:b114 -->\nBut no screams. Mr. Tod was mystified; he sat quite still, and listened attentively. Then he peeped in at the window. The water was dripping from the bed, the pail had rolled into a corner.\n\n<!-- block:b115 -->\nIn the middle of the bed under the blanket, was a wet flattened something—much dinged in, in the middle where the pail had caught it (as it were across the tummy). Its head was covered by the wet blanket and it was not snoring any longer.\n\n<!-- block:b116 -->\nThere was nothing stirring, and no sound except the drip, drop, drop drip of water trickling from the mattress.\n\n<!-- block:b117 -->\nMr. Tod watched it for half an hour; his eyes glistened.\n\n<!-- block:b118 -->\nThen he cut a caper, and became so bold that he even tapped at the window; but the bundle never moved.\n\n<!-- block:b119 -->\nYes—there was no doubt about it—it had turned out even better than he had planned; the pail had hit poor old Tommy Brock, and killed him dead!\n"
+      },
+      {
+        "id": "page-18",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-18.md",
+        "blockIds": [
+          "b120",
+          "b121",
+          "b122",
+          "b123",
+          "b124",
+          "b125",
+          "b126",
+          "b127"
+        ],
+        "markdown": "<!-- block:b120 -->\n\"I will bury that nasty person in the hole which he has dug. I will bring my bedding out, and dry it in the sun,\" said Mr. Tod.\n\n<!-- block:b121 -->\n\"I will wash the tablecloth and spread it on the grass in the sun to bleach. And the blanket must be hung up in the wind; and the bed must be thoroughly disinfected, and aired with a warming-pan; and warmed with a hot-water bottle.\"\n\n<!-- block:b122 -->\n\"I will get soft soap, and monkey soap, and all sorts of soap; and soda and scrubbing brushes; and persian powder; and carbolic to remove the smell. I must have a disinfecting. Perhaps I may have to burn sulphur.\"\n\n<!-- block:b123 -->\nHe hurried round the house to get a shovel from the kitchen—\"First I will arrange the hole—then I will drag out that person in the blanket....\"\n\n<!-- block:b124 -->\nHe opened the door....\n\n<!-- block:b125 -->\nTommy Brock was sitting at Mr. Tod's kitchen table, pouring out tea from Mr. Tod's tea-pot into Mr. Tod's tea-cup. He was quite dry himself and grinning; and he threw the cup of scalding tea all over Mr. Tod.\n\n<!-- block:b126 -->\nThen Mr. Tod rushed upon Tommy Brock, and Tommy Brock grappled with Mr. Tod amongst the broken crockery, and there was a terrific battle all over the kitchen. To the rabbits underneath it sounded as if the floor would give way at each crash of falling furniture.\n\n<!-- block:b127 -->\nThey crept out of their tunnel, and hung about amongst the rocks and bushes, listening anxiously.\n"
+      },
+      {
+        "id": "page-19",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-19.md",
+        "blockIds": [
+          "b128",
+          "b129",
+          "b130",
+          "b131",
+          "b132",
+          "b133",
+          "b134",
+          "b135",
+          "b136",
+          "b137",
+          "b138",
+          "b139",
+          "b140",
+          "b141",
+          "b142",
+          "b143"
+        ],
+        "markdown": "<!-- block:b128 -->\nInside the house the racket was fearful. The rabbit babies in the oven woke up trembling; perhaps it was fortunate they were shut up inside.\n\n<!-- block:b129 -->\nEverything was upset except the kitchen table.\n\n<!-- block:b130 -->\nAnd everything was broken, except the mantelpiece and the kitchen fender. The crockery was smashed to atoms.\n\n<!-- block:b131 -->\nThe chairs were broken, and the window, and the clock fell with a crash, and there were handfuls of Mr. Tod's sandy whiskers.\n\n<!-- block:b132 -->\nThe vases fell off the mantelpiece, the canisters fell off the shelf; the kettle fell off the hob. Tommy Brock put his foot in a jar of raspberry jam.\n\n<!-- block:b133 -->\nAnd the boiling water out of the kettle fell upon the tail of Mr. Tod.\n\n<!-- block:b134 -->\nWhen the kettle fell, Tommy Brock, who was still grinning, happened to be uppermost; and he rolled Mr. Tod over and over like a log, out at the door.\n\n<!-- block:b135 -->\nThen the snarling and worrying went on outside; and they rolled over the bank, and down hill, bumping over the rocks. There will never be any love lost between Tommy Brock and Mr. Tod.\n\n<!-- block:b136 -->\nAs soon as the coast was clear, Peter Rabbit and Benjamin Bunny came out of the bushes—\n\n<!-- block:b137 -->\n\"Now for it! Run in, Cousin Benjamin! Run in and get them! while I watch at the door.\"\n\n<!-- block:b138 -->\nBut Benjamin was frightened—\n\n<!-- block:b139 -->\n\"Oh; oh! they are coming back!\"\n\n<!-- block:b140 -->\n\"No they are not.\"\n\n<!-- block:b141 -->\n\"Yes they are!\"\n\n<!-- block:b142 -->\n\"What dreadful bad language! I think they have fallen down the stone quarry.\"\n\n<!-- block:b143 -->\nStill Benjamin hesitated, and Peter kept pushing him—\n"
+      },
+      {
+        "id": "page-20",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-20.md",
+        "blockIds": [
+          "b144",
+          "b145",
+          "b146",
+          "b147",
+          "b148",
+          "b149",
+          "b150",
+          "b151",
+          "b152"
+        ],
+        "markdown": "<!-- block:b144 -->\n\"Be quick, it's all right. Shut the oven door, Cousin Benjamin, so that he won't miss them.\"\n\n<!-- block:b145 -->\nDecidedly there were lively doings in Mr. Tod's kitchen!\n\n<!-- block:b146 -->\nAt home in the rabbit hole, things had not been quite comfortable.\n\n<!-- block:b147 -->\nAfter quarrelling at supper, Flopsy and old Mr. Bouncer had passed a sleepless night, and quarrelled again at breakfast. Old Mr. Bouncer could no longer deny that he had invited company into the rabbit hole; but he refused to reply to the questions and reproaches of Flopsy. The day passed heavily.\n\n<!-- block:b148 -->\nOld Mr. Bouncer, very sulky, was huddled up in a corner, barricaded with a chair. Flopsy had taken away his pipe and hidden the tobacco. She had been having a complete turn out and spring-cleaning, to relieve her feelings. She had just finished. Old Mr. Bouncer, behind his chair, was wondering anxiously what she would do next.\n\n<!-- block:b149 -->\nIn Mr. Tod's kitchen, amongst the wreckage, Benjamin Bunny picked his way to the oven nervously, through a thick cloud of dust. He opened the oven door, felt inside, and found something warm and wriggling. He lifted it out carefully, and rejoined Peter Rabbit.\n\n<!-- block:b150 -->\n\"I've got them! Can we get away? Shall we hide, Cousin Peter?\"\n\n<!-- block:b151 -->\nPeter pricked his ears; distant sounds of fighting still echoed in the wood.\n\n<!-- block:b152 -->\nFive minutes afterwards two breathless rabbits came scuttering away down Bull Banks, half carrying half dragging a sack between them, bumpetty bump over the grass. They reached home safely and burst into the rabbit hole.\n"
+      },
+      {
+        "id": "page-21",
+        "title": "The Tale of Mr. Tod",
+        "path": "editions/full-classic/pages/page-21.md",
+        "blockIds": [
+          "b153",
+          "b154",
+          "b155"
+        ],
+        "markdown": "<!-- block:b153 -->\nGreat was old Mr. Bouncer's relief and Flopsy's joy when Peter and Benjamin arrived in triumph with the young family. The rabbit-babies were rather tumbled and very hungry; they were fed and put to bed. They soon recovered.\n\n<!-- block:b154 -->\nA long new pipe and a fresh supply of rabbit tobacco was presented to Mr. Bouncer. He was rather upon his dignity; but he accepted.\n\n<!-- block:b155 -->\nOld Mr. Bouncer was forgiven, and they all had dinner. Then Peter and Benjamin told their story—but they had not waited long enough to be able to tell the end of the battle between Tommy Brock and Mr. Tod.\n"
+      }
+    ]
+  },
+  "visualBible": {
+    "style": "Original soft storybook watercolour, warm rural Edwardian countryside; no imitation or tracing",
+    "characters": "Peter rabbit blue jacket; Benjamin rabbit green jacket; Flopsy in rose shawl; Bouncer elderly rabbit with scarf; exactly seven babies, in basket. Mr Tod rusty fox ochre coat; Tommy Brock black-white badger brown coat and boots.",
+    "safety": "No injuries, graphic violence, threatening close-ups or traps shown in working detail. Show the rescuers and safe return; gentle suspense."
+  },
+  "plannedArt": [
+    {
+      "id": "generated-01-two-unwelcome-neighbours",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-01-two-unwelcome-neighbours.webp",
+      "scenePlan": "Original woodland, tall rust-red fox in ochre coat watching from distance and black-white badger Tommy in brown coat, boots, near rustic cottage; gentle comic expression.",
+      "modern": {
+        "chapter": "chapters/01.md",
+        "blockId": "two-unwelcome-neighbours-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-01.md",
+        "blockId": "b006"
+      }
+    },
+    {
+      "id": "generated-02-grandfathers-visitor",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-02-grandfathers-visitor.webp",
+      "scenePlan": "Seven tiny baby rabbits in warm nest, elderly brown rabbit Bouncer grey scarf in chair, badger Tommy visiting with sack kept aside, calm domestic scene.",
+      "modern": {
+        "chapter": "chapters/02.md",
+        "blockId": "grandfathers-visitor-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-02.md",
+        "blockId": "b012"
+      }
+    },
+    {
+      "id": "generated-03-the-missing-babies",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-03-the-missing-babies.webp",
+      "scenePlan": "Worried Flopsy russet-brown rabbit in rose dress beside empty nest, Benjamin tan-brown rabbit in green coat gently leaves; footprints visible, no babies in danger.",
+      "modern": {
+        "chapter": "chapters/03.md",
+        "blockId": "the-missing-babies-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-03.md",
+        "blockId": "b018"
+      }
+    },
+    {
+      "id": "generated-04-peter-joins-the-search",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-04-peter-joins-the-search.webp",
+      "scenePlan": "Benjamin green jacket and Peter in familiar blue jacket, meadow wall and dandelions; Benjamin explains urgently, Peter kindly listens.",
+      "modern": {
+        "chapter": "chapters/04.md",
+        "blockId": "peter-joins-the-search-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-05.md",
+        "blockId": "b029"
+      }
+    },
+    {
+      "id": "generated-05-up-bull-banks",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-05-up-bull-banks.webp",
+      "scenePlan": "Peter and Benjamin looking up towards lonely stone house among rocks with setting golden sun, window closed, empty kitchen seen faintly; no knives, harm or threat.",
+      "modern": {
+        "chapter": "chapters/05.md",
+        "blockId": "up-bull-banks-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-07.md",
+        "blockId": "b042"
+      }
+    },
+    {
+      "id": "generated-06-a-sound-in-the-kitchen",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-06-a-sound-in-the-kitchen.webp",
+      "scenePlan": "Moonlit closed kitchen window, two rabbits looking at small closed iron oven door from outside; stove unlit, no interior babies, hopeful expressions.",
+      "modern": {
+        "chapter": "chapters/06.md",
+        "blockId": "a-sound-in-the-kitchen-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-09.md",
+        "blockId": "b062"
+      }
+    },
+    {
+      "id": "generated-07-a-tunnel-in-the-earth",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-07-a-tunnel-in-the-earth.webp",
+      "scenePlan": "Two rabbits with dusty ears crouched by a shallow earth burrow under stone wall at early dawn, wide enough safe fantasy scene; not instructional.",
+      "modern": {
+        "chapter": "chapters/07.md",
+        "blockId": "a-tunnel-in-the-earth-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-10.md",
+        "blockId": "b065"
+      }
+    },
+    {
+      "id": "generated-08-mr-tod-returns",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-08-mr-tod-returns.webp",
+      "scenePlan": "Mr Tod rust-red fox ochre coat in ruffled but recognisable kitchen, peeking from door at sleeping badger boots beside bed; no violence.",
+      "modern": {
+        "chapter": "chapters/08.md",
+        "blockId": "mr-tod-returns-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-12.md",
+        "blockId": "b075"
+      }
+    },
+    {
+      "id": "generated-09-a-foolish-plan",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-09-a-foolish-plan.webp",
+      "scenePlan": "Mr Tod standing puzzled in bedroom beside ordinary pail of water on floor, Tommy opens one eye behind blanket; no mechanism or harmful detail, comic scene.",
+      "modern": {
+        "chapter": "chapters/09.md",
+        "blockId": "a-foolish-plan-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-16.md",
+        "blockId": "b105"
+      }
+    },
+    {
+      "id": "generated-10-the-badgers-trick",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-10-the-badgers-trick.webp",
+      "scenePlan": "Tommy Brock calmly pouring tea at kitchen table, Mr Tod startled in doorway, wet empty blanket far behind, no injury or active fight.",
+      "modern": {
+        "chapter": "chapters/10.md",
+        "blockId": "the-badgers-trick-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-18.md",
+        "blockId": "b125"
+      }
+    },
+    {
+      "id": "generated-11-a-chance-to-help",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-11-a-chance-to-help.webp",
+      "scenePlan": "Peter and Benjamin behind bushes looking toward now-empty cottage doorway, far-away fox and badger as tiny silhouettes arguing at distance; no violence, no injury.",
+      "modern": {
+        "chapter": "chapters/11.md",
+        "blockId": "a-chance-to-help-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-19.md",
+        "blockId": "b135"
+      }
+    },
+    {
+      "id": "generated-12-the-little-rabbits-are-safe",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-12-the-little-rabbits-are-safe.webp",
+      "scenePlan": "Peter standing guard at open cottage door, Benjamin moving toward closed iron oven door, unlit kitchen, scattered harmless bowls; no depiction of trapped babies.",
+      "modern": {
+        "chapter": "chapters/12.md",
+        "blockId": "the-little-rabbits-are-safe-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-20.md",
+        "blockId": "b144"
+      }
+    },
+    {
+      "id": "generated-13-home-at-last",
+      "status": "not-generated",
+      "plannedDestination": "illustrations/generated/the-tale-of-mr-tod-13-home-at-last.webp",
+      "scenePlan": "Warm rabbit home, exactly seven baby rabbits being lovingly cuddled and fed by Flopsy and Benjamin, Peter blue jacket and Bouncer grey scarf smiling nearby.",
+      "modern": {
+        "chapter": "chapters/13.md",
+        "blockId": "home-at-last-p1"
+      },
+      "classic": {
+        "page": "editions/full-classic/pages/page-21.md",
+        "blockId": "b153"
+      }
+    }
+  ],
+  "coverPlan": {
+    "candidate": "generated-01-two-unwelcome-neighbours",
+    "status": "not-generated"
+  },
+  "historicArt": {
+    "status": "hold",
+    "qualifiedAssetCount": 0
+  }
+}

@@ -1,0 +1,627 @@
+{
+  "id": "the-tale-of-samuel-whiskers",
+  "stage": "hidden-source-draft",
+  "source": {
+    "title": "The Tale of Samuel Whiskers; or, The Roly-Poly Pudding",
+    "author": "Beatrix Potter",
+    "originalPublication": 1908,
+    "digitalWitness": "https://www.gutenberg.org/cache/epub/15575/pg15575-images.html",
+    "sha256": "b749116fa9b436eb30232ec806272454d15f261b55ba8efce942dfee5fb4d815",
+    "byteCount": 56053,
+    "transcription": "PG15575 HTML p elements 25–202 inclusive; discard empty illustration-only p elements; decode character entities and fold whitespace. Original narrative begins Mrs Tabitha Twitchit and ends A Mouse. Same 1908 book originally titled The Roly-Poly Pudding, not duplicate.",
+    "rights": "The original text by Beatrix Potter (died 1943), first published before 1932, is public domain in the UK and US. Later edition apparatus and unverified artwork excluded.",
+    "editionQualifier": "Named Gutenberg text witness; original 1908 title The Roly-Poly Pudding (same work, not another catalogue entry). No claim of exact first-print transcription.",
+    "dedication": "In remembrance of ‘SAMMY,’ the intelligent pink-eyed Representative of a Persecuted (but Irrepressible) Race."
+  },
+  "counts": {
+    "paragraphs": 121,
+    "words": 2561
+  },
+  "blocks": [
+    {
+      "index": 25,
+      "text": "Once upon a time there was an old cat, called Mrs. Tabitha Twitchit, who was an anxious parent. She used to lose her kittens continually, and whenever they were lost they were always in mischief!",
+      "id": "b001"
+    },
+    {
+      "index": 26,
+      "text": "On baking day she determined to shut them up in a cupboard.",
+      "id": "b002"
+    },
+    {
+      "index": 27,
+      "text": "She caught Moppet and Mittens, but she could not find Tom.",
+      "id": "b003"
+    },
+    {
+      "index": 28,
+      "text": "Mrs. Tabitha went up and down all over the house, mewing for Tom Kitten. She looked in the pantry under the staircase, and she searched the best spare bedroom that was all covered up with dust sheets. She went right upstairs and looked into the attics, but she could not find him anywhere.",
+      "id": "b004"
+    },
+    {
+      "index": 29,
+      "text": "It was an old, old house, full of cupboards and passages. Some of the walls were four feet thick, and there used to be queer noises inside them, as if there might be a little secret staircase. Certainly there were odd little jagged doorways in the wainscot, and things disappeared at night—especially cheese and bacon.",
+      "id": "b005"
+    },
+    {
+      "index": 30,
+      "text": "Mrs. Tabitha became more and more distracted, and mewed dreadfully.",
+      "id": "b006"
+    },
+    {
+      "index": 32,
+      "text": "While their mother was searching the house, Moppet and Mittens had got into mischief.",
+      "id": "b007"
+    },
+    {
+      "index": 33,
+      "text": "The cupboard door was not locked, so they pushed it open and came out.",
+      "id": "b008"
+    },
+    {
+      "index": 35,
+      "text": "They went straight to the dough which was set to rise in a pan before the fire.",
+      "id": "b009"
+    },
+    {
+      "index": 36,
+      "text": "They patted it with their little soft paws—\"Shall we make dear little muffins?\" said Mittens to Moppet.",
+      "id": "b010"
+    },
+    {
+      "index": 38,
+      "text": "But just at that moment somebody knocked at the front door, and Moppet jumped into the flour barrel in a fright.",
+      "id": "b011"
+    },
+    {
+      "index": 40,
+      "text": "Mittens ran away to the dairy, and hid in an empty jar on the stone shelf where the milk pans stand.",
+      "id": "b012"
+    },
+    {
+      "index": 42,
+      "text": "The visitor was a neighbour, Mrs. Ribby; she had called to borrow some yeast.",
+      "id": "b013"
+    },
+    {
+      "index": 44,
+      "text": "Mrs. Tabitha came downstairs mewing dreadfully—\"Come in, Cousin Ribby, come in, and sit ye down! I'm in sad trouble, Cousin Ribby,\" said Tabitha, shedding tears. \"I've lost my dear son Thomas; I'm afraid the rats have got him.\" She wiped her eyes with her apron.",
+      "id": "b014"
+    },
+    {
+      "index": 45,
+      "text": "\"He's a bad kitten, Cousin Tabitha; he made a cat's cradle of my best bonnet last time I came to tea. Where have you looked for him?\"",
+      "id": "b015"
+    },
+    {
+      "index": 46,
+      "text": "\"All over the house! The rats are too many for me. What a thing it is to have an unruly family!\" said Mrs. Tabitha Twitchit.",
+      "id": "b016"
+    },
+    {
+      "index": 48,
+      "text": "\"I'm not afraid of rats; I will help you to find him; and whip him too! What is all that soot in the fender?\"",
+      "id": "b017"
+    },
+    {
+      "index": 50,
+      "text": "\"The chimney wants sweeping—Oh, dear me, Cousin Ribby—now Moppet and Mittens are gone!\"",
+      "id": "b018"
+    },
+    {
+      "index": 51,
+      "text": "\"They have both got out of the cupboard!\"",
+      "id": "b019"
+    },
+    {
+      "index": 53,
+      "text": "Ribby and Tabitha set to work to search the house thoroughly again. They poked under the beds with Ribby's umbrella, and they rummaged in cupboards. They even fetched a candle, and looked inside a clothes chest in one of the attics. They could not find anything, but once they heard a door bang and somebody scuttered downstairs.",
+      "id": "b020"
+    },
+    {
+      "index": 54,
+      "text": "\"Yes, it is infested with rats,\" said Tabitha tearfully. \"I caught seven young ones out of one hole in the back kitchen, and we had them for dinner last Saturday. And once I saw the old father rat—an enormous old rat, Cousin Ribby. I was just going to jump upon him, when he showed his yellow teeth at me and whisked down the hole.\"",
+      "id": "b021"
+    },
+    {
+      "index": 55,
+      "text": "\"The rats get upon my nerves, Cousin Ribby,\" said Tabitha.",
+      "id": "b022"
+    },
+    {
+      "index": 57,
+      "text": "Ribby and Tabitha searched and searched. They both heard a curious roly-poly noise under the attic floor. But there was nothing to be seen.",
+      "id": "b023"
+    },
+    {
+      "index": 59,
+      "text": "They returned to the kitchen. \"Here's one of your kittens at least,\" said Ribby, dragging Moppet out of the flour barrel.",
+      "id": "b024"
+    },
+    {
+      "index": 60,
+      "text": "They shook the flour off her and set her down on the kitchen floor. She seemed to be in a terrible fright.",
+      "id": "b025"
+    },
+    {
+      "index": 61,
+      "text": "\"Oh! Mother, Mother,\" said Moppet, \"there's been an old woman rat in the kitchen, and she's stolen some of the dough!\"",
+      "id": "b026"
+    },
+    {
+      "index": 62,
+      "text": "The two cats ran to look at the dough pan. Sure enough there were marks of little scratching fingers, and a lump of dough was gone!",
+      "id": "b027"
+    },
+    {
+      "index": 63,
+      "text": "\"Which way did she go, Moppet?\"",
+      "id": "b028"
+    },
+    {
+      "index": 64,
+      "text": "But Moppet had been too much frightened to peep out of the barrel again.",
+      "id": "b029"
+    },
+    {
+      "index": 65,
+      "text": "Ribby and Tabitha took her with them to keep her safely in sight, while they went on with their search.",
+      "id": "b030"
+    },
+    {
+      "index": 67,
+      "text": "They went into the dairy.",
+      "id": "b031"
+    },
+    {
+      "index": 69,
+      "text": "The first thing they found was Mittens, hiding in an empty jar.",
+      "id": "b032"
+    },
+    {
+      "index": 71,
+      "text": "They tipped up the jar, and she scrambled out.",
+      "id": "b033"
+    },
+    {
+      "index": 72,
+      "text": "\"Oh, Mother, Mother!\" said Mittens—",
+      "id": "b034"
+    },
+    {
+      "index": 74,
+      "text": "\"Oh! Mother, Mother, there has been an old man rat in the dairy—a dreadful 'normous big rat, mother; and he's stolen a pat of butter and the rolling-pin.\"",
+      "id": "b035"
+    },
+    {
+      "index": 75,
+      "text": "Ribby and Tabitha looked at one another.",
+      "id": "b036"
+    },
+    {
+      "index": 76,
+      "text": "\"A rolling-pin and butter! Oh, my poor son Thomas!\" exclaimed Tabitha, wringing her paws.",
+      "id": "b037"
+    },
+    {
+      "index": 77,
+      "text": "\"A rolling-pin?\" said Ribby. \"Did we not hear a roly-poly noise in the attic when we were looking into that chest?\"",
+      "id": "b038"
+    },
+    {
+      "index": 78,
+      "text": "Ribby and Tabitha rushed upstairs again. Sure enough the roly-poly noise was still going on quite distinctly under the attic floor.",
+      "id": "b039"
+    },
+    {
+      "index": 80,
+      "text": "\"This is serious, Cousin Tabitha,\" said Ribby. \"We must send for John Joiner at once, with a saw.\"",
+      "id": "b040"
+    },
+    {
+      "index": 84,
+      "text": "Now this is what had been happening to Tom Kitten, and it shows how very unwise it is to go up a chimney in a very old house, where a person does not know his way, and where there are enormous rats.",
+      "id": "b041"
+    },
+    {
+      "index": 85,
+      "text": "Tom Kitten did not want to be shut up in a cupboard. When he saw that his mother was going to bake, he determined to hide.",
+      "id": "b042"
+    },
+    {
+      "index": 86,
+      "text": "He looked about for a nice convenient place, and he fixed upon the chimney.",
+      "id": "b043"
+    },
+    {
+      "index": 87,
+      "text": "The fire had only just been lighted, and it was not hot; but there was a white choky smoke from the green sticks. Tom Kitten got upon the fender and looked up. It was a big old-fashioned fire-place.",
+      "id": "b044"
+    },
+    {
+      "index": 88,
+      "text": "The chimney itself was wide enough inside for a man to stand up and walk about. So there was plenty of room for a little Tom Cat.",
+      "id": "b045"
+    },
+    {
+      "index": 90,
+      "text": "He jumped right up into the fire-place, balancing himself upon the iron bar where the kettle hangs.",
+      "id": "b046"
+    },
+    {
+      "index": 92,
+      "text": "Tom Kitten took another big jump off the bar, and landed on a ledge high up inside the chimney, knocking down some soot into the fender.",
+      "id": "b047"
+    },
+    {
+      "index": 94,
+      "text": "Tom Kitten coughed and choked with the smoke; and he could hear the sticks beginning to crackle and burn in the fire-place down below. He made up his mind to climb right to the top, and get out on the slates, and try to catch sparrows.",
+      "id": "b048"
+    },
+    {
+      "index": 95,
+      "text": "\"I cannot go back. If I slipped I might fall in the fire and singe my beautiful tail and my little blue jacket.\"",
+      "id": "b049"
+    },
+    {
+      "index": 97,
+      "text": "The chimney was a very big old-fashioned one. It was built in the days when people burnt logs of wood upon the hearth.",
+      "id": "b050"
+    },
+    {
+      "index": 98,
+      "text": "The chimney stack stood up above the roof like a little stone tower, and the daylight shone down from the top, under the slanting slates that kept out the rain.",
+      "id": "b051"
+    },
+    {
+      "index": 100,
+      "text": "Tom Kitten was getting very frightened! He climbed up, and up, and up.",
+      "id": "b052"
+    },
+    {
+      "index": 102,
+      "text": "Then he waded sideways through inches of soot. He was like a little sweep himself.",
+      "id": "b053"
+    },
+    {
+      "index": 103,
+      "text": "It was most confusing in the dark. One flue seemed to lead into another.",
+      "id": "b054"
+    },
+    {
+      "index": 104,
+      "text": "There was less smoke, but Tom Kitten felt quite lost.",
+      "id": "b055"
+    },
+    {
+      "index": 105,
+      "text": "He scrambled up and up; but before he reached the chimney top he came to a place where somebody had loosened a stone in the wall. There were some mutton bones lying about—",
+      "id": "b056"
+    },
+    {
+      "index": 106,
+      "text": "\"This seems funny,\" said Tom Kitten. \"Who has been gnawing bones up here in the chimney? I wish I had never come! And what a funny smell? It is something like mouse; only dreadfully strong. It makes me sneeze,\" said Tom Kitten.",
+      "id": "b057"
+    },
+    {
+      "index": 108,
+      "text": "He squeezed through the hole in the wall, and dragged himself along a most uncomfortably tight passage where there was scarcely any light.",
+      "id": "b058"
+    },
+    {
+      "index": 110,
+      "text": "He groped his way carefully for several yards; he was at the back of the skirting-board in the attic, where there is a little mark * in the picture.",
+      "id": "b059"
+    },
+    {
+      "index": 112,
+      "text": "All at once he fell head over heels in the dark, down a hole, and landed on a heap of very dirty rags.",
+      "id": "b060"
+    },
+    {
+      "index": 113,
+      "text": "When Tom Kitten picked himself up and looked about him—he found himself in a place that he had never seen before, although he had lived all his life in the house.",
+      "id": "b061"
+    },
+    {
+      "index": 114,
+      "text": "It was a very small stuffy fusty room, with boards, and rafters, and cobwebs, and lath and plaster.",
+      "id": "b062"
+    },
+    {
+      "index": 115,
+      "text": "Opposite to him—as far away as he could sit—was an enormous rat.",
+      "id": "b063"
+    },
+    {
+      "index": 116,
+      "text": "\"What do you mean by tumbling into my bed all covered with smuts?\" said the rat, chattering his teeth.",
+      "id": "b064"
+    },
+    {
+      "index": 118,
+      "text": "\"Please sir, the chimney wants sweeping,\" said poor Tom Kitten.",
+      "id": "b065"
+    },
+    {
+      "index": 120,
+      "text": "\"Anna Maria! Anna Maria!\" squeaked the rat. There was a pattering noise and an old woman rat poked her head round a rafter.",
+      "id": "b066"
+    },
+    {
+      "index": 122,
+      "text": "All in a minute she rushed upon Tom Kitten, and before he knew what was happening—",
+      "id": "b067"
+    },
+    {
+      "index": 123,
+      "text": "His coat was pulled off, and he was rolled up in a bundle, and tied with string in very hard knots.",
+      "id": "b068"
+    },
+    {
+      "index": 124,
+      "text": "Anna Maria did the tying. The old rat watched her and took snuff. When she had finished, they both sat staring at him with their mouths open.",
+      "id": "b069"
+    },
+    {
+      "index": 125,
+      "text": "\"Anna Maria,\" said the old man rat (whose name was Samuel Whiskers),—\"Anna Maria, make me a kitten dumpling roly-poly pudding for my dinner.\"",
+      "id": "b070"
+    },
+    {
+      "index": 126,
+      "text": "\"It requires dough and a pat of butter, and a rolling-pin,\" said Anna Maria, considering Tom Kitten with her head on one side.",
+      "id": "b071"
+    },
+    {
+      "index": 130,
+      "text": "\"No,\" said Samuel Whiskers, \"make it properly, Anna Maria, with breadcrumbs.\"",
+      "id": "b072"
+    },
+    {
+      "index": 132,
+      "text": "\"Nonsense! Butter and dough,\" replied Anna Maria.",
+      "id": "b073"
+    },
+    {
+      "index": 133,
+      "text": "The two rats consulted together for a few minutes and then went away.",
+      "id": "b074"
+    },
+    {
+      "index": 134,
+      "text": "Samuel Whiskers got through a hole in the wainscot, and went boldly down the front staircase to the dairy to get the butter. He did not meet anybody.",
+      "id": "b075"
+    },
+    {
+      "index": 136,
+      "text": "He made a second journey for the rolling-pin. He pushed it in front of him with his paws, like a brewer's man trundling a barrel.",
+      "id": "b076"
+    },
+    {
+      "index": 137,
+      "text": "He could hear Ribby and Tabitha talking, but they were busy lighting the candle to look into the chest.",
+      "id": "b077"
+    },
+    {
+      "index": 138,
+      "text": "They did not see him.",
+      "id": "b078"
+    },
+    {
+      "index": 140,
+      "text": "Anna Maria went down by way of the skirting-board and a window shutter to the kitchen to steal the dough.",
+      "id": "b079"
+    },
+    {
+      "index": 142,
+      "text": "She borrowed a small saucer, and scooped up the dough with her paws.",
+      "id": "b080"
+    },
+    {
+      "index": 143,
+      "text": "She did not observe Moppet.",
+      "id": "b081"
+    },
+    {
+      "index": 144,
+      "text": "While Tom Kitten was left alone under the floor of the attic, he wriggled about and tried to mew for help.",
+      "id": "b082"
+    },
+    {
+      "index": 145,
+      "text": "But his mouth was full of soot and cobwebs, and he was tied up in such very tight knots, he could not make anybody hear him.",
+      "id": "b083"
+    },
+    {
+      "index": 146,
+      "text": "Except a spider, which came out of a crack in the ceiling and examined the knots critically, from a safe distance.",
+      "id": "b084"
+    },
+    {
+      "index": 147,
+      "text": "It was a judge of knots because it had a habit of tying up unfortunate blue-bottles. It did not offer to assist him.",
+      "id": "b085"
+    },
+    {
+      "index": 148,
+      "text": "Tom Kitten wriggled and squirmed until he was quite exhausted.",
+      "id": "b086"
+    },
+    {
+      "index": 150,
+      "text": "Presently the rats came back and set to work to make him into a dumpling. First they smeared him with butter, and then they rolled him in the dough.",
+      "id": "b087"
+    },
+    {
+      "index": 151,
+      "text": "\"Will not the string be very indigestible, Anna Maria?\" inquired Samuel Whiskers.",
+      "id": "b088"
+    },
+    {
+      "index": 153,
+      "text": "Anna Maria said she thought that it was of no consequence; but she wished that Tom Kitten would hold his head still, as it disarranged the pastry. She laid hold of his ears.",
+      "id": "b089"
+    },
+    {
+      "index": 155,
+      "text": "Tom Kitten bit and spat, and mewed and wriggled; and the rolling-pin went roly-poly, roly; roly, poly, roly. The rats each held an end.",
+      "id": "b090"
+    },
+    {
+      "index": 157,
+      "text": "\"His tail is sticking out! You did not fetch enough dough, Anna Maria.\"",
+      "id": "b091"
+    },
+    {
+      "index": 158,
+      "text": "\"I fetched as much as I could carry,\" replied Anna Maria.",
+      "id": "b092"
+    },
+    {
+      "index": 159,
+      "text": "\"I do not think\"—said Samuel Whiskers, pausing to take a look at Tom Kitten—\"I do not think it will be a good pudding. It smells sooty.\"",
+      "id": "b093"
+    },
+    {
+      "index": 160,
+      "text": "Anna Maria was about to argue the point, when all at once there began to be other sounds up above—the rasping noise of a saw; and the noise of a little dog, scratching and yelping!",
+      "id": "b094"
+    },
+    {
+      "index": 162,
+      "text": "The rats dropped the rolling-pin, and listened attentively.",
+      "id": "b095"
+    },
+    {
+      "index": 163,
+      "text": "\"We are discovered and interrupted, Anna Maria; let us collect our property—and other people's,—and depart at once.\"",
+      "id": "b096"
+    },
+    {
+      "index": 164,
+      "text": "\"I fear that we shall be obliged to leave this pudding.\"",
+      "id": "b097"
+    },
+    {
+      "index": 166,
+      "text": "\"But I am persuaded that the knots would have proved indigestible, whatever you may urge to the contrary.\"",
+      "id": "b098"
+    },
+    {
+      "index": 167,
+      "text": "\"Come away at once and help me to tie up some mutton bones in a counterpane,\" said Anna Maria. \"I have got half a smoked ham hidden in the chimney.\"",
+      "id": "b099"
+    },
+    {
+      "index": 169,
+      "text": "So it happened that by the time John Joiner had got the plank up—there was nobody under the floor except the rolling-pin and Tom Kitten in a very dirty dumpling!",
+      "id": "b100"
+    },
+    {
+      "index": 171,
+      "text": "But there was a strong smell of rats; and John Joiner spent the rest of the morning sniffing and whining, and wagging his tail, and going round and round with his head in the hole like a gimlet.",
+      "id": "b101"
+    },
+    {
+      "index": 173,
+      "text": "Then he nailed the plank down again and put his tools in his bag, and came downstairs.",
+      "id": "b102"
+    },
+    {
+      "index": 174,
+      "text": "The cat family had quite recovered. They invited him to stay to dinner.",
+      "id": "b103"
+    },
+    {
+      "index": 175,
+      "text": "The dumpling had been peeled off Tom Kitten, and made separately into a bag pudding, with currants in it to hide the smuts.",
+      "id": "b104"
+    },
+    {
+      "index": 176,
+      "text": "They had been obliged to put Tom Kitten into a hot bath to get the butter off.",
+      "id": "b105"
+    },
+    {
+      "index": 177,
+      "text": "John Joiner smelt the pudding; but he regretted that he had not time to stay to dinner, because he had just finished making a wheel-barrow for Miss Potter, and she had ordered two hen-coops.",
+      "id": "b106"
+    },
+    {
+      "index": 178,
+      "text": "And when I was going to the post late in the afternoon—I looked up the lane from the corner, and I saw Mr. Samuel Whiskers and his wife on the run, with big bundles on a little wheel-barrow, which looked very like mine.",
+      "id": "b107"
+    },
+    {
+      "index": 179,
+      "text": "They were just turning in at the gate to the barn of Farmer Potatoes.",
+      "id": "b108"
+    },
+    {
+      "index": 180,
+      "text": "Samuel Whiskers was puffing and out of breath. Anna Maria was still arguing in shrill tones.",
+      "id": "b109"
+    },
+    {
+      "index": 181,
+      "text": "She seemed to know her way, and she seemed to have a quantity of luggage.",
+      "id": "b110"
+    },
+    {
+      "index": 182,
+      "text": "I am sure I never gave her leave to borrow my wheel-barrow!",
+      "id": "b111"
+    },
+    {
+      "index": 184,
+      "text": "They went into the barn, and hauled their parcels with a bit of string to the top of the hay mow.",
+      "id": "b112"
+    },
+    {
+      "index": 186,
+      "text": "After that, there were no more rats for a long time at Tabitha Twitchit's.",
+      "id": "b113"
+    },
+    {
+      "index": 188,
+      "text": "As for Farmer Potatoes, he has been driven nearly distracted. There are rats, and rats, and rats in his barn! They eat up the chicken food, and steal the oats and bran, and make holes in the meal bags.",
+      "id": "b114"
+    },
+    {
+      "index": 190,
+      "text": "And they are all descended from Mr. and Mrs. Samuel Whiskers—children and grand-children and great great grand-children.",
+      "id": "b115"
+    },
+    {
+      "index": 192,
+      "text": "There is no end to them!",
+      "id": "b116"
+    },
+    {
+      "index": 194,
+      "text": "Moppet and Mittens have grown up into very good rat-catchers.",
+      "id": "b117"
+    },
+    {
+      "index": 195,
+      "text": "They go out rat-catching in the village, and they find plenty of employment. They charge so much a dozen, and earn their living very comfortably.",
+      "id": "b118"
+    },
+    {
+      "index": 198,
+      "text": "They hang up the rats' tails in a row on the barn door, to show how many they have caught—dozens and dozens of them.",
+      "id": "b119"
+    },
+    {
+      "index": 200,
+      "text": "But Tom Kitten has always been afraid of a rat; he never durst face anything that is bigger than—",
+      "id": "b120"
+    },
+    {
+      "index": 202,
+      "text": "A Mouse.",
+      "id": "b121"
+    }
+  ]
+}

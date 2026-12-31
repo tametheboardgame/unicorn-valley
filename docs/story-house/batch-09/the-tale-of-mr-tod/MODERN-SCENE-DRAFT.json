@@ -1,0 +1,195 @@
+{
+  "id": "the-tale-of-mr-tod",
+  "stage": "hidden-editorial-draft",
+  "title": "The Tale of Mr. Tod",
+  "targetAge": 7,
+  "visualBible": {
+    "style": "Original soft storybook watercolour, warm rural Edwardian countryside; no imitation or tracing",
+    "characters": "Peter rabbit blue jacket; Benjamin rabbit green jacket; Flopsy in rose shawl; Bouncer elderly rabbit with scarf; exactly seven babies, in basket. Mr Tod rusty fox ochre coat; Tommy Brock black-white badger brown coat and boots.",
+    "safety": "No injuries, graphic violence, threatening close-ups or traps shown in working detail. Show the rescuers and safe return; gentle suspense."
+  },
+  "scenes": [
+    {
+      "id": "two-unwelcome-neighbours",
+      "title": "Two Unwelcome Neighbours",
+      "sourceBlocks": {
+        "first": "b001",
+        "last": "b009"
+      },
+      "classicArtAnchor": "b006",
+      "paragraphs": [
+        "Mr Tod was a fox with several houses scattered about the woodland. The rabbits always tried to keep out of his way. He seldom stayed in one place for very long.",
+        "Tommy Brock was a badger who wandered at night. He had a rather cheeky habit of moving into Mr Tod's empty houses without asking. Neither was a particularly good neighbour."
+      ],
+      "artPlan": "Original woodland, tall rust-red fox in ochre coat watching from distance and black-white badger Tommy in brown coat, boots, near rustic cottage; gentle comic expression."
+    },
+    {
+      "id": "grandfathers-visitor",
+      "title": "Grandfather's Visitor",
+      "sourceBlocks": {
+        "first": "b010",
+        "last": "b017"
+      },
+      "classicArtAnchor": "b012",
+      "paragraphs": [
+        "One spring afternoon old Mr Bouncer was looking after Benjamin Bunny and Flopsy's seven little rabbits. The babies slept snugly in their nest while their grandfather sat near the door.",
+        "Tommy Brock came along the path with a sack and stopped for a chat. Mr Bouncer invited him in for some cake. Before very long, Mr Bouncer had fallen asleep."
+      ],
+      "artPlan": "Seven tiny baby rabbits in warm nest, elderly brown rabbit Bouncer grey scarf in chair, badger Tommy visiting with sack kept aside, calm domestic scene."
+    },
+    {
+      "id": "the-missing-babies",
+      "title": "The Missing Babies",
+      "sourceBlocks": {
+        "first": "b018",
+        "last": "b021"
+      },
+      "classicArtAnchor": "b018",
+      "paragraphs": [
+        "When Flopsy and Benjamin came home, they had a terrible surprise. All seven little rabbits were missing! Mr Bouncer could not explain what had happened, but they soon realised Tommy Brock had been there.",
+        "Benjamin hurried out to find his family. In the damp grass he could see the badger's footprints leading away through the wood."
+      ],
+      "artPlan": "Worried Flopsy russet-brown rabbit in rose dress beside empty nest, Benjamin tan-brown rabbit in green coat gently leaves; footprints visible, no babies in danger."
+    },
+    {
+      "id": "peter-joins-the-search",
+      "title": "Peter Joins the Search",
+      "sourceBlocks": {
+        "first": "b022",
+        "last": "b037"
+      },
+      "classicArtAnchor": "b029",
+      "paragraphs": [
+        "The trail led Benjamin near one of Mr Tod's houses, then along a wall into a meadow. There he met his cousin Peter Rabbit, who had been gathering dandelions.",
+        "Peter had seen Tommy Brock carrying a sack, and had wondered what was moving inside it. Benjamin told him the seven babies were missing. Peter did not hesitate: together they hurried after the badger."
+      ],
+      "artPlan": "Benjamin green jacket and Peter in familiar blue jacket, meadow wall and dandelions; Benjamin explains urgently, Peter kindly listens."
+    },
+    {
+      "id": "up-bull-banks",
+      "title": "Up Bull Banks",
+      "sourceBlocks": {
+        "first": "b038",
+        "last": "b048"
+      },
+      "classicArtAnchor": "b042",
+      "paragraphs": [
+        "On the hillside they spoke to Cottontail. She had seen Tommy Brock passing in the distance, headed up towards Bull Banks. The cousins kept climbing until they reached a lonely old house among the rocks.",
+        "The sun was setting. They peeped through the kitchen window. There were plates and an empty pie dish, but no fire burning and nobody to be seen. They could not find the little rabbits anywhere."
+      ],
+      "artPlan": "Peter and Benjamin looking up towards lonely stone house among rocks with setting golden sun, window closed, empty kitchen seen faintly; no knives, harm or threat."
+    },
+    {
+      "id": "a-sound-in-the-kitchen",
+      "title": "A Sound in the Kitchen",
+      "sourceBlocks": {
+        "first": "b049",
+        "last": "b064"
+      },
+      "classicArtAnchor": "b062",
+      "paragraphs": [
+        "Round at the bedroom window, they heard a deep grunting snore. Tommy Brock had fallen fast asleep in Mr Tod's bed! Neither window would open, so the two cousins waited quietly outside.",
+        "When the moon rose, its light shone into the kitchen. They noticed a little iron oven door move. The young rabbits were still alive inside! Benjamin was relieved, but how could they reach them?"
+      ],
+      "artPlan": "Moonlit closed kitchen window, two rabbits looking at small closed iron oven door from outside; stove unlit, no interior babies, hopeful expressions."
+    },
+    {
+      "id": "a-tunnel-in-the-earth",
+      "title": "A Tunnel in the Earth",
+      "sourceBlocks": {
+        "first": "b065",
+        "last": "b069"
+      },
+      "classicArtAnchor": "b065",
+      "paragraphs": [
+        "A rabbit is very good at digging, and Peter and Benjamin decided to burrow underneath the wall. They worked together for hours, but the stones kept getting in their way.",
+        "As dawn approached, Benjamin heard a noise from the hill. Someone was coming! Both cousins hurried into the partly dug tunnel and waited as quietly as they could."
+      ],
+      "artPlan": "Two rabbits with dusty ears crouched by a shallow earth burrow under stone wall at early dawn, wide enough safe fantasy scene; not instructional."
+    },
+    {
+      "id": "mr-tod-returns",
+      "title": "Mr Tod Returns",
+      "sourceBlocks": {
+        "first": "b070",
+        "last": "b082"
+      },
+      "classicArtAnchor": "b075",
+      "paragraphs": [
+        "Mr Tod returned to his house in a particularly grumpy mood. He soon discovered someone had been making a terrible mess in his kitchen. Worst of all, Tommy Brock was asleep in his bed!",
+        "The fox crept backwards and forwards, trying to think how to make the badger leave. He was furious, while Tommy pretended to be fast asleep."
+      ],
+      "artPlan": "Mr Tod rust-red fox ochre coat in ruffled but recognisable kitchen, peeking from door at sleeping badger boots beside bed; no violence."
+    },
+    {
+      "id": "a-foolish-plan",
+      "title": "A Foolish Plan",
+      "sourceBlocks": {
+        "first": "b083",
+        "last": "b109"
+      },
+      "classicArtAnchor": "b105",
+      "paragraphs": [
+        "Mr Tod thought up a very foolish prank involving a pail of water. He spent so long preparing it that Tommy Brock, who was pretending to sleep, noticed exactly what he was doing.",
+        "Meanwhile Peter and Benjamin were still hiding nearby. They only cared about getting the babies home safely."
+      ],
+      "artPlan": "Mr Tod standing puzzled in bedroom beside ordinary pail of water on floor, Tommy opens one eye behind blanket; no mechanism or harmful detail, comic scene."
+    },
+    {
+      "id": "the-badgers-trick",
+      "title": "The Badger's Trick",
+      "sourceBlocks": {
+        "first": "b110",
+        "last": "b125"
+      },
+      "classicArtAnchor": "b125",
+      "paragraphs": [
+        "As soon as the fox went outside, Tommy slipped out of bed. He left a bundle under the blanket and wandered into the kitchen to make his breakfast.",
+        "There was a splash! Mr Tod was sure that his trick had worked. But when he went into the kitchen, there was Tommy Brock drinking tea from his favourite teapot. What a surprise!"
+      ],
+      "artPlan": "Tommy Brock calmly pouring tea at kitchen table, Mr Tod startled in doorway, wet empty blanket far behind, no injury or active fight."
+    },
+    {
+      "id": "a-chance-to-help",
+      "title": "A Chance to Help",
+      "sourceBlocks": {
+        "first": "b126",
+        "last": "b135"
+      },
+      "classicArtAnchor": "b135",
+      "paragraphs": [
+        "Mr Tod and Tommy Brock began a dreadful quarrel. There was a great crashing and clattering from the old house. Soon the two argumentative neighbours tumbled outside and away down the hill.",
+        "From their hiding place the cousins heard the noise growing more distant. At last it was safe for them to come out."
+      ],
+      "artPlan": "Peter and Benjamin behind bushes looking toward now-empty cottage doorway, far-away fox and badger as tiny silhouettes arguing at distance; no violence, no injury."
+    },
+    {
+      "id": "the-little-rabbits-are-safe",
+      "title": "The Little Rabbits Are Safe",
+      "sourceBlocks": {
+        "first": "b136",
+        "last": "b145"
+      },
+      "classicArtAnchor": "b144",
+      "paragraphs": [
+        "Peter watched at the door while Benjamin gathered his courage and went into the kitchen. At first he was frightened that the badger might come back.",
+        "Peter encouraged him to hurry and reminded him that all seven little rabbits were waiting for their daddy. Benjamin made his way towards the oven, careful not to disturb anything else."
+      ],
+      "artPlan": "Peter standing guard at open cottage door, Benjamin moving toward closed iron oven door, unlit kitchen, scattered harmless bowls; no depiction of trapped babies."
+    },
+    {
+      "id": "home-at-last",
+      "title": "Home at Last",
+      "sourceBlocks": {
+        "first": "b146",
+        "last": "b155"
+      },
+      "classicArtAnchor": "b153",
+      "paragraphs": [
+        "Back at home Flopsy and Mr Bouncer had been worrying all night. Then suddenly Peter and Benjamin burst through the door with all seven little rabbits safe and sound. They were hungry and tired, but soon had food and a warm bed.",
+        "Flopsy was delighted, and old Mr Bouncer was very sorry and relieved. The family forgave him, and everyone sat down together. The two brave cousins could finally tell their story."
+      ],
+      "artPlan": "Warm rabbit home, exactly seven baby rabbits being lovingly cuddled and fed by Flopsy and Benjamin, Peter blue jacket and Bouncer grey scarf smiling nearby."
+    }
+  ]
+}
