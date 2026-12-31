@@ -1,0 +1,44 @@
+{
+  "titleId": "the-magic-porridge-pot",
+  "status": "editorial_draft",
+  "bible": "Warm European woodland cottage; little brown-haired girl, blue pinafore over cream blouse; widow rust-red dress and white apron; elderly woman moss-green shawl; one consistent small black iron pot with curved handle. No scalding danger, injuries or lettering.",
+  "scenes": [
+    {
+      "id": "woodland-kindness",
+      "title": "A Kind Heart",
+      "text": "At the edge of a forest lived a little girl and her mother. Their cottage was warm when they had firewood, but food was hard to find. One morning, the girl went to collect sticks. Her tummy rumbled as she carried a bundle through the trees. Then she saw an old woman bending painfully to pick up fallen branches. The girl put down her own sticks at once. ‘Let me help you,’ she said. She gathered a bundle for the woman and tied it neatly, though she still had to hurry home to her mother.",
+      "art": "Girl kneels in woodland gathering fallen branches beside grateful elderly woman, own bundle nearby."
+    },
+    {
+      "id": "magic-gift",
+      "title": "The Little Iron Pot",
+      "text": "The old woman smiled. ‘Kindness deserves kindness,’ she said, drawing a little iron pot from beneath her cloak. ‘When you are hungry, say: Boil little pot, till the porridge is hot. When you have enough, say: Cease little pot, the porridge is hot.’ The girl repeated both rhymes until she remembered them perfectly. Then she thanked the woman and hurried home, carrying the precious pot in both hands. She had never imagined that such an ordinary-looking thing could hold a wonderful secret.",
+      "art": "Green-shawled woman gifting the little iron pot to the child, focus on hands and faces."
+    },
+    {
+      "id": "dinner-for-all",
+      "title": "Enough to Share",
+      "text": "At home, the girl set the pot safely on the hearth and spoke the first rhyme. What a surprise! Golden porridge bubbled inside, filling bowl after bowl. Her mother helped to ladle it out, and the girl said the second rhyme. The bubbling stopped. The mother was delighted. ‘At last we can have a proper dinner!’ she said. But the girl remembered the neighbours who had shared food with them during the hungry days. ‘Let's give them some first,’ she suggested. Together they filled a covered kettle, and the girl carried it next door once it was cool enough.",
+      "art": "Widow serves from pot on hearth, daughter arranging bowls and covered kettle for neighbours."
+    },
+    {
+      "id": "forgotten-rhyme",
+      "title": "Too Much Porridge",
+      "text": "While the girl was away, her mother looked at the bowls. What if they needed more later? She remembered the first rhyme and spoke it. Up bubbled the porridge. It reached the very top, then began to spill over. ‘Oh dear! Stop, little pot!’ she cried. Nothing happened. She had forgotten the second rhyme. Soon every bowl, plate and saucepan was full. A golden stream slid across the floor and out of the door. The mother stepped safely aside, astonished as the stream flowed down the garden path.",
+      "art": "Widow stands back, astonished at golden fantasy stream flowing through cottage doorway."
+    },
+    {
+      "id": "stream-of-porridge",
+      "title": "The Golden Stream",
+      "text": "Coming home, the girl met a most peculiar sight. A ribbon of porridge wound along the lane! She guessed what had happened and ran to the cottage. The mother pointed towards the pot. ‘I couldn't remember the words!’ she called. The girl stayed back from the hot porridge and spoke clearly: ‘Cease little pot, the porridge is hot.’ At once the bubbling stopped. The whole village seemed to smell of breakfast. Everyone laughed with relief, and the neighbours brought buckets and helped clear the lane when it had cooled.",
+      "art": "Girl stands back from pot, speaking; golden stream and distant neighbours safely positioned."
+    },
+    {
+      "id": "wisdom-and-kindness",
+      "title": "Just Enough",
+      "text": "From then on, the girl and her mother used the pot carefully. They remembered both rhymes and only made as much as they needed. There was always enough to share with people who were hungry, and visitors came from far away to taste their delicious porridge. Their little cottage became a place of warmth and welcome. The girl never forgot the old woman in the forest, or the lesson that had started the adventure: a small act of kindness can make a very big difference.",
+      "art": "Joyful community shares bowls at cottage table; small pot stopped on hearth."
+    }
+  ],
+  "words": 538
+}

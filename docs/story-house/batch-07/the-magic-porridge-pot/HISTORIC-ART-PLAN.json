@@ -1,0 +1,54 @@
+{
+  "status": "source_review_exact_output_hashes_reproduced_not_materialised",
+  "transform": "PDF rectangle at 3x render, PNG; RGB WebP quality 88 method 6",
+  "records": [
+    {
+      "title": "the-magic-porridge-pot",
+      "name": "gift-pot",
+      "sourceUrl": "https://archive.org/download/mothersnurseryta00pyle_1/mothersnurseryta00pyle_1.pdf",
+      "sourceSha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+      "leaf": 162,
+      "sourceRectPDF": [
+        133.91111111111113,
+        104.79999999999998,
+        522.8355555555555,
+        397.0755555555555
+      ],
+      "anchor": "p006",
+      "eligible": true,
+      "classicOnly": true,
+      "modernReuse": false,
+      "width": 1168,
+      "height": 878,
+      "bytes": 100022,
+      "webpSha256": "781452c98cddc323159bb40d967b61320e28ff397e459f7f15ecbcd3ca6ce59c",
+      "pngSha256": "11a4811b276516d77dbb7256281d2ca216e054cb519ed7166edfa3433f72beb1",
+      "rights": "Katharine Pyle, 1918, public domain UK/US",
+      "alt": "An elderly woman gives the small pot to a little girl."
+    },
+    {
+      "title": "the-magic-porridge-pot",
+      "name": "overflow-pot",
+      "sourceUrl": "https://archive.org/download/mothersnurseryta00pyle_1/mothersnurseryta00pyle_1.pdf",
+      "sourceSha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+      "leaf": 166,
+      "sourceRectPDF": [
+        151.37777777777777,
+        265.49333333333334,
+        534.48,
+        553.1111111111111
+      ],
+      "anchor": "p023",
+      "eligible": true,
+      "classicOnly": true,
+      "modernReuse": false,
+      "width": 1150,
+      "height": 864,
+      "bytes": 107860,
+      "webpSha256": "8c52f9cfc8a354672d2070557c4afc9fd10761d1abc2ec3e6972301c7aa5d999",
+      "pngSha256": "816edac0346d2debdc8f557c790a5b75964d7e92c4db0fc586db1ef4f563fe02",
+      "rights": "Katharine Pyle, 1918, public domain UK/US",
+      "alt": "The widow holds the overflowing pot."
+    }
+  ]
+}

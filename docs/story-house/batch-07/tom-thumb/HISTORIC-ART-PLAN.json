@@ -1,0 +1,54 @@
+{
+  "status": "source_review_exact_output_hashes_reproduced_not_materialised",
+  "transform": "PDF rectangle at 3x render, PNG; RGB WebP quality 88 method 6",
+  "records": [
+    {
+      "title": "tom-thumb",
+      "name": "mouse-knight",
+      "sourceUrl": "https://archive.org/download/englishfairytal00jacogoog/englishfairytal00jacogoog.pdf",
+      "sourceSha256": "0404ac358e046115a03c87dfac59dc8d5f01266dec112680a2c9eac771aaaed0",
+      "leaf": 174,
+      "sourceRectPDF": [
+        77.83223684210526,
+        147.21777777777777,
+        327.6029605263158,
+        319.2077777777777
+      ],
+      "anchor": "p023",
+      "eligible": true,
+      "classicOnly": true,
+      "modernReuse": false,
+      "width": 750,
+      "height": 517,
+      "bytes": 41916,
+      "webpSha256": "7c8ced146c9b9044c6a31f3d6bb0e7abe518324b816a6ad60ec08bc009a4785b",
+      "pngSha256": "d07754e5e7314edeafa9a11f5beb8811610de14a260557cddd34aba5a037feee",
+      "rights": "John D. Batten, 1890, public domain UK/US",
+      "alt": "Tom rides a mouse in knightly clothes."
+    },
+    {
+      "title": "tom-thumb",
+      "name": "spider-held",
+      "sourceUrl": "https://archive.org/download/englishfairytal00jacogoog/englishfairytal00jacogoog.pdf",
+      "sourceSha256": "0404ac358e046115a03c87dfac59dc8d5f01266dec112680a2c9eac771aaaed0",
+      "leaf": 176,
+      "sourceRectPDF": [
+        78.53980263157894,
+        297.2666666666667,
+        304.2532894736842,
+        399.1866666666667
+      ],
+      "anchor": "p034",
+      "eligible": false,
+      "classicOnly": true,
+      "modernReuse": false,
+      "width": 678,
+      "height": 307,
+      "bytes": 17708,
+      "webpSha256": "7dae940aa37daa1adc35d22aa4e1a2d8a640dd69b746e54e10cda2a7f3c72f0e",
+      "pngSha256": "aea1ded5a16dfe5a7847728a2d2e4e979626f6248fee7d99f9b721d879e15faf",
+      "rights": "John D. Batten, 1890, public domain UK/US",
+      "alt": "Held: violent death context"
+    }
+  ]
+}
