@@ -1,0 +1,215 @@
+{
+	"title": "The Queen Bee",
+	"bible": "Young adult prince Finn (source Witling nickname retained as once-used insult, never narrator label): chestnut hair, warm brown eyes, moss-green tunic over cream sleeves, brown trousers and boots, embroidered acorn clasp. Older brothers: short dark hair navy coat, long golden hair russet coat; same human proportion and no armour. Ordinary tiny dark ants (many, realistic six legs), mallard ducks with green-headed drake and two mottled hens (real bird proportions), honeybee queen slightly larger golden-brown abdomen, worker bees small six-legged natural anatomy not human faces; do not imply bees accept human handling. Enchanted grey castle, stone horse statues, gentle silver-haired caretaker; 3 same-age adult princesses with nearly identical blonde braided hair and cream/lilac pastel dresses, one honey-gold ribbon only after awakened (prior selection indistinguishable). The enchanted pearl task, bronze key, three sleepers, bee identifies honey safely from small dish, consent at end; no fire setting, weapons, harm to wildlife, forced marriage. Warm natural watercolour storybook.",
+	"generatedPlan": [
+		{
+			"id": "generated-01-ants-ducks-bees",
+			"filename": "the-queen-bee-01-ants-ducks-bees.webp",
+			"modernAnchor": {
+				"chapterId": "ants-ducks-bees",
+				"blockId": "ants-ducks-bees"
+			},
+			"classicAnchor": {
+				"chapterId": "page-01",
+				"blockId": "p001"
+			},
+			"prompt": "Woodland trail, young adult Finn crouches at intact ant hill, raises polite hand to exact two older brothers; distant ducks on lake and bee tree, little animals safe. Cover scene.",
+			"status": "planned_only_no_generation"
+		},
+		{
+			"id": "generated-02-the-silent-castle",
+			"filename": "the-queen-bee-02-the-silent-castle.webp",
+			"modernAnchor": {
+				"chapterId": "the-silent-castle",
+				"blockId": "the-silent-castle"
+			},
+			"classicAnchor": {
+				"chapterId": "page-02",
+				"blockId": "p006"
+			},
+			"prompt": "Enchanted grey castle courtyard, stone horse statues in stables, Finn with two brothers listening to silver-haired caretaker beside locked door, moonlit calm architecture.",
+			"status": "planned_only_no_generation"
+		},
+		{
+			"id": "generated-03-pearls-in-moss",
+			"filename": "the-queen-bee-03-pearls-in-moss.webp",
+			"modernAnchor": {
+				"chapterId": "pearls-in-moss",
+				"blockId": "pearls-in-moss"
+			},
+			"classicAnchor": {
+				"chapterId": "page-03",
+				"blockId": "p007"
+			},
+			"prompt": "Finn sitting in mossy woodland with basket and hundreds of tiny natural dark ants carrying glistening small pearls, pearl pile visible; no absurd giant ants, same Finn.",
+			"status": "planned_only_no_generation"
+		},
+		{
+			"id": "generated-04-lake-key",
+			"filename": "the-queen-bee-04-lake-key.webp",
+			"modernAnchor": {
+				"chapterId": "lake-key",
+				"blockId": "lake-key"
+			},
+			"classicAnchor": {
+				"chapterId": "page-03",
+				"blockId": "p008"
+			},
+			"prompt": "At safe lakeside bank, Finn retrieves bronze key resting on flat stone as three natural mallards swim nearby, drake green head, two brown hens; no person swimming.",
+			"status": "planned_only_no_generation"
+		},
+		{
+			"id": "generated-05-three-sleepers",
+			"filename": "the-queen-bee-05-three-sleepers.webp",
+			"modernAnchor": {
+				"chapterId": "three-sleepers",
+				"blockId": "three-sleepers"
+			},
+			"classicAnchor": {
+				"chapterId": "page-03",
+				"blockId": "p009"
+			},
+			"prompt": "Quiet sleeping chamber with exactly three adult women in identical pale lavender/ivory dresses and blonde braids, separate beds, Finn stands respectfully at foot, three small dishes, lone queen bee entering open window.",
+			"status": "planned_only_no_generation"
+		},
+		{
+			"id": "generated-06-castle-awakens",
+			"filename": "the-queen-bee-06-castle-awakens.webp",
+			"modernAnchor": {
+				"chapterId": "castle-awakens",
+				"blockId": "castle-awakens"
+			},
+			"classicAnchor": {
+				"chapterId": "page-03",
+				"blockId": "p009"
+			},
+			"prompt": "Same three adult sisters awakening in pale dresses, queen bee beside third honey dish, Finn and caretaker respectfully at door, warm enchantment glow; exactly three, no kiss/contact.",
+			"status": "planned_only_no_generation"
+		},
+		{
+			"id": "generated-07-small-acts-kindness",
+			"filename": "the-queen-bee-07-small-acts-kindness.webp",
+			"modernAnchor": {
+				"chapterId": "small-acts-kindness",
+				"blockId": "small-acts-kindness"
+			},
+			"classicAnchor": {
+				"chapterId": "page-04",
+				"blockId": "p010"
+			},
+			"prompt": "Sunlit castle wildflower garden, adult Finn and now-awake youngest princess with honey-gold ribbon, other two sisters and brothers chatting by garden, ants/ducks/bee in natural habitat, peaceful celebration. No forced marriage.",
+			"status": "planned_only_no_generation"
+		}
+	],
+	"historicAssets": [
+		{
+			"id": "crane-ant-headpiece",
+			"sourceJpeg": "illus-291.jpg",
+			"sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-291.jpg",
+			"sourceJpegProof": {
+				"sha256": "9b4224a972e8a0fc2a5ec5fdd1d9b3a28a47caa3194f33d4449f383b2fd66191",
+				"sizeBytes": 54580,
+				"gitBlobSha": "1da34325e6c13c33361c848d85caf22b846a908d"
+			},
+			"physicalLeaf": 300,
+			"physicalPageRender": "/tmp/b06-grimm/source/pages/leaf-300.jpg",
+			"physicalPageProof": {
+				"sha256": "5d3a42f09cda485c816ec56cd06e8e3646dfae2620536117da80daae65632bf2",
+				"sizeBytes": 133310,
+				"gitBlobSha": "c6eb8382c0814e8ced6bc3962716665092eae0e5"
+			},
+			"review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+			"outputPath": "illustrations/historic/crane-ant-headpiece.webp",
+			"dimensions": [640, 214],
+			"outputProof": {
+				"sha256": "03c5d844c6d4f6df5664946529c6cc8a8144676306793f5760bd882833ef8176",
+				"sizeBytes": 54060,
+				"gitBlobSha": "948d8cce4f40ea85bb21058ed3d26f766836043e"
+			},
+			"alt": "The young prince kneels in a woodland clearing near the ants.",
+			"classicAnchor": {
+				"chapterId": "page-01",
+				"blockId": "p001"
+			},
+			"modernAnchor": {
+				"chapterId": "ants-ducks-bees",
+				"blockId": "ants-ducks-bees"
+			},
+			"modernEligible": true,
+			"classicCover": false
+		},
+		{
+			"id": "crane-pearl-initial",
+			"sourceJpeg": "illus-291t.jpg",
+			"sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-291t.jpg",
+			"sourceJpegProof": {
+				"sha256": "cd79e3f1de744d107dd34c97065c1d4249dfe098e616ca5ba9225c9cdec9b210",
+				"sizeBytes": 6483,
+				"gitBlobSha": "e9876ae1822bb17e97d79973f6d420ba2a905639"
+			},
+			"physicalLeaf": 300,
+			"physicalPageRender": "/tmp/b06-grimm/source/pages/leaf-300.jpg",
+			"physicalPageProof": {
+				"sha256": "5d3a42f09cda485c816ec56cd06e8e3646dfae2620536117da80daae65632bf2",
+				"sizeBytes": 133310,
+				"gitBlobSha": "c6eb8382c0814e8ced6bc3962716665092eae0e5"
+			},
+			"review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+			"outputPath": "illustrations/historic/crane-pearl-initial.webp",
+			"dimensions": [120, 119],
+			"outputProof": {
+				"sha256": "fc7e2bac84c15f2b352692c7ca6216ad16a3964f383727851d289a16762ab78a",
+				"sizeBytes": 6286,
+				"gitBlobSha": "80530245c3eb2c8daae5fe6e909206f0193cfa6e"
+			},
+			"alt": "Ornamental initial T surrounded by pearls and key.",
+			"classicAnchor": {
+				"chapterId": "page-03",
+				"blockId": "p007"
+			},
+			"modernAnchor": {
+				"chapterId": "pearls-in-moss",
+				"blockId": "pearls-in-moss"
+			},
+			"modernEligible": true,
+			"classicCover": false
+		},
+		{
+			"id": "crane-three-princesses-tailpiece",
+			"sourceJpeg": "illus-293.jpg",
+			"sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-293.jpg",
+			"sourceJpegProof": {
+				"sha256": "823465cb42a12141198b14e04c1a677e9fe673250f66869c4c91be70ec2b71e7",
+				"sizeBytes": 58981,
+				"gitBlobSha": "6b350542a783a5d98f8d6df08b1e111188943ee1"
+			},
+			"physicalLeaf": 302,
+			"physicalPageRender": "/tmp/b06-grimm/source/pages/leaf-302.jpg",
+			"physicalPageProof": {
+				"sha256": "8e5bbb90bc378ccf59327bb7098084d35dc8360bddec486562b9fbdabdd44777",
+				"sizeBytes": 121812,
+				"gitBlobSha": "44f3a9f0acbcb43f9dffd1e7502cd920f3d78cf3"
+			},
+			"review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+			"outputPath": "illustrations/historic/crane-three-princesses-tailpiece.webp",
+			"dimensions": [553, 480],
+			"outputProof": {
+				"sha256": "b5c1042b2ea13e830dcc2150e6d39fba054c190933225a3581edc2cbb51c6060",
+				"sizeBytes": 54020,
+				"gitBlobSha": "0a335d4858785803383a4b6ca4f071d7247d1bf2"
+			},
+			"alt": "Three young women in an ornate circular portrait.",
+			"classicAnchor": {
+				"chapterId": "page-04",
+				"blockId": "p010"
+			},
+			"modernAnchor": {
+				"chapterId": "castle-awakens",
+				"blockId": "castle-awakens"
+			},
+			"modernEligible": true,
+			"classicCover": true
+		}
+	],
+	"status": "local_source_preflight_only"
+}

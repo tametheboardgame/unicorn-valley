@@ -1,0 +1,117 @@
+{
+	"title": "The Golden Bird",
+	"rights": "Walter Crane (1845–1915), actual original 1882 Macmillan illustrations, matched PG19068 1886 reproduction; UK life+70 expired end 1985, US pre-1923 publication. No later art. Cover is original interior art, not publisher cover facsimile.",
+	"assets": [
+		{
+			"id": "crane-golden-bird-headpiece",
+			"sourceJpeg": "illus-263.jpg",
+			"sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-263.jpg",
+			"sourceJpegProof": {
+				"sha256": "b4d0ef30816d42899ba94e6220c2e51b2bf61da08bff42d8858177d46e2a190a",
+				"sizeBytes": 49978,
+				"gitBlobSha": "8b4fc42bec4838baf2a7d01a3386863b2754dd95"
+			},
+			"physicalLeaf": 272,
+			"physicalPageRender": "/tmp/b06-grimm/source/pages/leaf-272.jpg",
+			"physicalPageProof": {
+				"sha256": "a4a9fcc55d176353bf71a670fd65421a299aec6082e93974193274e278c6d1ff",
+				"sizeBytes": 148473,
+				"gitBlobSha": "66fea53b1b82e4e944465bffbc079e39c03aa5e1"
+			},
+			"review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+			"outputPath": "illustrations/historic/crane-golden-bird-headpiece.webp",
+			"dimensions": [640, 218],
+			"outputProof": {
+				"sha256": "c1c1b97362623308802604d9e436c9fa579697280d25ce45234dcf392fa4e94f",
+				"sizeBytes": 49476,
+				"gitBlobSha": "4b9b88d3a79d0a11c3975130203a9f501e16e509"
+			},
+			"alt": "Golden bird amid curling orchard branches.",
+			"classicAnchor": {
+				"chapterId": "page-01",
+				"blockId": "p001"
+			},
+			"modernAnchor": {
+				"chapterId": "golden-apples",
+				"blockId": "golden-apples"
+			},
+			"modernEligible": true,
+			"classicCover": false
+		},
+		{
+			"id": "crane-orchard-initial",
+			"sourceJpeg": "illus-263i.jpg",
+			"sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-263i.jpg",
+			"sourceJpegProof": {
+				"sha256": "c9f63a45e06f68c4280958c7cf99be4b2b821b298d49d2ceefad199efea72556",
+				"sizeBytes": 6367,
+				"gitBlobSha": "5681609b6fe6420a928f6b69e0ee9032259caee1"
+			},
+			"physicalLeaf": 272,
+			"physicalPageRender": "/tmp/b06-grimm/source/pages/leaf-272.jpg",
+			"physicalPageProof": {
+				"sha256": "a4a9fcc55d176353bf71a670fd65421a299aec6082e93974193274e278c6d1ff",
+				"sizeBytes": 148473,
+				"gitBlobSha": "66fea53b1b82e4e944465bffbc079e39c03aa5e1"
+			},
+			"review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+			"outputPath": "illustrations/historic/crane-orchard-initial.webp",
+			"dimensions": [120, 120],
+			"outputProof": {
+				"sha256": "9e4f9e3054d86e5f855a0c8be0a2205c25434bde2ed8bd854312a30c1d5dc3b1",
+				"sizeBytes": 6346,
+				"gitBlobSha": "4826b26c76ac0b13998c2bfe55313c0713b2537e"
+			},
+			"alt": "Ornamental initial I beneath golden apple branches.",
+			"classicAnchor": {
+				"chapterId": "page-01",
+				"blockId": "p001"
+			},
+			"modernAnchor": {
+				"chapterId": "golden-apples",
+				"blockId": "golden-apples"
+			},
+			"modernEligible": true,
+			"classicCover": false
+		},
+		{
+			"id": "crane-fox-plate",
+			"sourceJpeg": "illus-264.jpg",
+			"sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-264.jpg",
+			"sourceJpegProof": {
+				"sha256": "16fd72cdd607bc1a714039916572f938de91dda167bdf57d9d8a5f112d7c74dd",
+				"sizeBytes": 254232,
+				"gitBlobSha": "99a99f9f2b9f40981cd3f60f074780ec4485ef25"
+			},
+			"physicalLeaf": 273,
+			"physicalPageRender": "/tmp/b06-grimm/source/pages/leaf-273.jpg",
+			"physicalPageProof": {
+				"sha256": "c173dbc5d78cfe629a12bc62fec23426002c16b86f29b2f259871991d54bacc3",
+				"sizeBytes": 168541,
+				"gitBlobSha": "d1f3da5e54e54abd03c06586d9b2431485cadda6"
+			},
+			"review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+			"outputPath": "illustrations/historic/crane-fox-plate.webp",
+			"dimensions": [633, 1013],
+			"outputProof": {
+				"sha256": "a3c2a09bf09af9599d3e47a969ef7397f4a38000977245dcf7a01782cf07e47d",
+				"sizeBytes": 261064,
+				"gitBlobSha": "30cdfffbff9e9790e6d85d6096cc0bea1f1526ea"
+			},
+			"alt": "The prince and princess on the golden horse hear the fox ask what he will receive for his reward.",
+			"classicAnchor": {
+				"chapterId": "page-10",
+				"blockId": "p034"
+			},
+			"modernAnchor": {
+				"chapterId": "a-friend-rewarded",
+				"blockId": "a-friend-rewarded"
+			},
+			"modernEligible": true,
+			"classicCover": true
+		}
+	],
+	"excluded": [
+		"illus-272.jpg decorative fox-head tailpiece, excluded because context is cutting the fox’s head and feet; no age-seven visual depiction of that episode."
+	]
+}
