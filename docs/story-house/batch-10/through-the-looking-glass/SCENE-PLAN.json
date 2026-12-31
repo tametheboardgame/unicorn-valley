@@ -1,0 +1,258 @@
+{
+  "status": "planned-not-generated",
+  "continuity": "Use approved Wonderland Alice reference, exact dress, face and proportions; subject-specific visual bible applies. No separate modern cover generation; strongest approved scene reused.",
+  "scenes": [
+    {
+      "id": "winter-parlour",
+      "chapter": 1,
+      "blockId": "m01-p01",
+      "description": "Alice kneels beside the fire, laughing as black kitten Kitty tangles a ball of wool; white kitten Snowdrop with mother Dinah, snowfall visible beyond window.",
+      "alt": "Alice kneels beside the fire, laughing as black kitten Kitty tangles a ball of wool; white kitten Snowdrop with mother Dinah, snowfall visible beyond window.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "through-the-mirror",
+      "chapter": 1,
+      "blockId": "m01-p02",
+      "description": "Alice climbs through the tall parlour mirror, one foot in the real room and one in the reversed room, softly rippling glass, no dangerous leap.",
+      "alt": "Alice climbs through the tall parlour mirror, one foot in the real room and one in the reversed room, softly rippling glass, no dangerous leap.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "walking-chess-pieces",
+      "chapter": 1,
+      "blockId": "m01-p03",
+      "description": "Alice gently lifts the little White Queen to the table as the White King peers up, delicate ivory and red chess figures in the reversed parlour.",
+      "alt": "Alice gently lifts the little White Queen to the table as the White King peers up, delicate ivory and red chess figures in the reversed parlour.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "talking-flowers",
+      "chapter": 2,
+      "blockId": "m02-p01",
+      "description": "Alice listens to expressive Tiger-lily and daisies along a winding spring garden path; flower faces subtle and botanical.",
+      "alt": "Alice listens to expressive Tiger-lily and daisies along a winding spring garden path; flower faces subtle and botanical.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "chessboard-country",
+      "chapter": 2,
+      "blockId": "m02-p03",
+      "description": "Alice and the Red Queen stand on a hill overlooking green chessboard fields divided by shimmering brooks and clipped hedges.",
+      "alt": "Alice and the Red Queen stand on a hill overlooking green chessboard fields divided by shimmering brooks and clipped hedges.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "railway-carriage",
+      "chapter": 3,
+      "blockId": "m03-p01",
+      "description": "Victorian train compartment containing curious goat, beetle and paper-suited gentleman, Alice sitting safely inside.",
+      "alt": "Victorian train compartment containing curious goat, beetle and paper-suited gentleman, Alice sitting safely inside.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "impossible-insects",
+      "chapter": 3,
+      "blockId": "m03-p02",
+      "description": "Alice and tiny Gnat examine a wooden rocking-horse-fly, plum-pudding snap-dragon-fly, and bread-winged butter-fly on flowering branches.",
+      "alt": "Alice and tiny Gnat examine a wooden rocking-horse-fly, plum-pudding snap-dragon-fly, and bread-winged butter-fly on flowering branches.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "the-fawn",
+      "chapter": 3,
+      "blockId": "m03-p04",
+      "description": "Alice walks with a gentle spotted fawn among green woodland trees, both curious and peaceful.",
+      "alt": "Alice walks with a gentle spotted fawn among green woodland trees, both curious and peaceful.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "tweedle-twins",
+      "chapter": 4,
+      "blockId": "m04-p01",
+      "description": "Alice meets matching round-faced Tweedledum and Tweedledee in striped matching Victorian outfits beneath a tree.",
+      "alt": "Alice meets matching round-faced Tweedledum and Tweedledee in striped matching Victorian outfits beneath a tree.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "walrus-and-carpenter",
+      "chapter": 4,
+      "blockId": "m04-p02",
+      "description": "Imaginary story-within-story: Walrus and Carpenter stroll beside moonlit and sunlit sea, little oysters at a safe distance; no eating or harm.",
+      "alt": "Imaginary story-within-story: Walrus and Carpenter stroll beside moonlit and sunlit sea, little oysters at a safe distance; no eating or harm.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "sleeping-king",
+      "chapter": 4,
+      "blockId": "m04-p03",
+      "description": "The Red King sleeps peacefully on the ground under a tree while Alice and the twins wonder about dreams.",
+      "alt": "The Red King sleeps peacefully on the ground under a tree while Alice and the twins wonder about dreams.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "white-queen-shawl",
+      "chapter": 5,
+      "blockId": "m05-p01",
+      "description": "Alice helps kind, flustered White Queen adjust a white shawl, silver brooch closed safely.",
+      "alt": "Alice helps kind, flustered White Queen adjust a white shawl, silver brooch closed safely.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "sheep-shop",
+      "chapter": 5,
+      "blockId": "m05-p03",
+      "description": "An elderly spectacled Sheep knits behind counter in magical shop, whimsical shelves of jars and goods fade in reflection.",
+      "alt": "An elderly spectacled Sheep knits behind counter in magical shop, whimsical shelves of jars and goods fade in reflection.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "river-rushes",
+      "chapter": 5,
+      "blockId": "m05-p04",
+      "description": "Alice and Sheep float in a wide stable rowboat amid luminous rushes; calm water and safe distance from shore hazards.",
+      "alt": "Alice and Sheep float in a wide stable rowboat amid luminous rushes; calm water and safe distance from shore hazards.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "humpty-on-wall",
+      "chapter": 6,
+      "blockId": "m06-p01",
+      "description": "Proud egg-shaped Humpty Dumpty balances securely on a low stone wall, Alice talks from the path, no fall.",
+      "alt": "Proud egg-shaped Humpty Dumpty balances securely on a low stone wall, Alice talks from the path, no fall.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "word-suitcases",
+      "chapter": 6,
+      "blockId": "m06-p03",
+      "description": "Alice and Humpty discuss nonsense words, visual metaphor of an open little suitcase containing two fanciful whimsical shapes, no lettering.",
+      "alt": "Alice and Humpty discuss nonsense words, visual metaphor of an open little suitcase containing two fanciful whimsical shapes, no lettering.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "white-king-and-messengers",
+      "chapter": 7,
+      "blockId": "m07-p01",
+      "description": "Kind White King with notebook greets Alice and Haigha and Hatta in a clearing; no soldiers or weapons.",
+      "alt": "Kind White King with notebook greets Alice and Haigha and Hatta in a clearing; no soldiers or weapons.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "unicorn-meets-child",
+      "chapter": 7,
+      "blockId": "m07-p03",
+      "description": "A noble pale unicorn with a single spiralling horn, a regal tawny lion and Alice exchange surprised friendly looks; crown on the King's head, no fighting.",
+      "alt": "A noble pale unicorn with a single spiralling horn, a regal tawny lion and Alice exchange surprised friendly looks; crown on the King's head, no fighting.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "plum-cake",
+      "chapter": 7,
+      "blockId": "m07-p04",
+      "description": "Alice shares plum cake with Lion, Unicorn and White King seated together at a peaceful open-air picnic.",
+      "alt": "Alice shares plum cake with Lion, Unicorn and White King seated together at a peaceful open-air picnic.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "white-knight-inventions",
+      "chapter": 8,
+      "blockId": "m08-p02",
+      "description": "Gentle White Knight in rounded silver armour beside patient white horse covered in improbable boxes and practical-looking funny inventions; no weapons or combat.",
+      "alt": "Gentle White Knight in rounded silver armour beside patient white horse covered in improbable boxes and practical-looking funny inventions; no weapons or combat.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "knights-farewell-song",
+      "chapter": 8,
+      "blockId": "m08-p03",
+      "description": "Alice listens to White Knight singing at sunset beside brook and quiet horse, golden light and calm nostalgia.",
+      "alt": "Alice listens to White Knight singing at sunset beside brook and quiet horse, golden light and calm nostalgia.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "golden-crown",
+      "chapter": 8,
+      "blockId": "m08-p05",
+      "description": "Alice stands after crossing final brook, delighted at a small golden crown above her blue ribbon.",
+      "alt": "Alice stands after crossing final brook, delighted at a small golden crown above her blue ribbon.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "three-queens",
+      "chapter": 9,
+      "blockId": "m09-p01",
+      "description": "Crowned Alice between tall Red Queen and White Queen beside garden, puzzled examination; no aggressive gestures.",
+      "alt": "Crowned Alice between tall Red Queen and White Queen beside garden, puzzled examination; no aggressive gestures.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "queen-alice-hall",
+      "chapter": 9,
+      "blockId": "m09-p02",
+      "description": "Crowned Alice enters warm palace banquet through ornate arch, guests bow amid glowing chandeliers; no lettering.",
+      "alt": "Crowned Alice enters warm palace banquet through ornate arch, guests bow amid glowing chandeliers; no lettering.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "talking-pudding",
+      "chapter": 9,
+      "blockId": "m09-p03",
+      "description": "Crowned Alice looks surprised as a friendly animated pudding on a silver dish bows to her, Red and White Queens nearby.",
+      "alt": "Crowned Alice looks surprised as a friendly animated pudding on a silver dish bows to her, Red and White Queens nearby.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "queen-to-kitten",
+      "chapter": 10,
+      "blockId": "m10-p01",
+      "description": "Soft magical dissolving silhouette of Red Queen becomes small black kitten. Alice's hands open gently below, no shaking or restraint.",
+      "alt": "Soft magical dissolving silhouette of Red Queen becomes small black kitten. Alice's hands open gently below, no shaking or restraint.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "awake-again",
+      "chapter": 11,
+      "blockId": "m11-p01",
+      "description": "Alice wakes in same parlour holding black kitten gently against chest, mirror and glowing hearth exactly match opening.",
+      "alt": "Alice wakes in same parlour holding black kitten gently against chest, mirror and glowing hearth exactly match opening.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "id": "who-dreamed-it",
+      "chapter": 12,
+      "blockId": "m12-p03",
+      "description": "Alice cuddles the two kittens by hearth at dusk, chess pieces and reflecting glass suggest a dream; no other Alice or Red King in actual room.",
+      "alt": "Alice cuddles the two kittens by hearth at dusk, chess pieces and reflecting glass suggest a dream; no other Alice or Red King in actual room.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "status": "source-preflight-only; no crop materialized; all images require final exact crop, source hash and visual acceptance before ingest",
+  "source": {
+    "title": "Through the Looking-Glass, and What Alice Found There",
+    "author": "Lewis Carroll (Charles Lutwidge Dodgson, 1832–1898)",
+    "illustrator": "John Tenniel (1820–1914)",
+    "edition": "Macmillan and Co., London, title page dated 1872; not claiming a particular first impression",
+    "url": "https://archive.org/details/throughlookinggl01carr",
+    "pdfUrl": "https://archive.org/download/throughlookinggl01carr/throughlookinggl01carr.pdf",
+    "pdfSha256": "effb40faa2dc7ac000ae770b012739374ece35cb464382fcd6093b2820daddf3",
+    "pdfPages": 248,
+    "proof": "Full PDF contact sheets visually reviewed; larger rendered pages reviewed; PDF page 9 title attributes fifty illustrations by John Tenniel; leaf numbers below one-based PDF pages. This is a rights-qualified physical source, not a crop-ready set. Two of stated fifty not independently identified; no claim to complete historic artwork or all images."
+  },
+  "rights": "Public domain originals in UK and US by publication date and artist death. Source reproduction attribution retained; no modern copyrighted colour treatment. Historic images Classic-only unless separately appropriate/approved.",
+  "candidates": [
+    {
+      "pdfPage": 8,
+      "printedPage": "frontispiece",
+      "visualDescription": "White Knight, Alice and horse beside forest",
+      "anchor": "c08-b095",
+      "disposition": "eligible pending crop; frontispiece source, not a numbered page",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic frontispiece (source location); suggested reader context anchor if separately reused, no duplication needed"
+    },
+    {
+      "pdfPage": 17,
+      "printedPage": 1,
+      "visualDescription": "Black kitten playing with ball of worsted",
+      "anchor": "c01-b003",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 21,
+      "printedPage": 5,
+      "visualDescription": "Alice and kitten in high-backed armchair",
+      "anchor": "c01-b006",
+      "disposition": "eligible; no punishment imagery",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 27,
+      "printedPage": 11,
+      "visualDescription": "Alice entering the mirror from mantelpiece",
+      "anchor": "c01-b012",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 28,
+      "printedPage": 12,
+      "visualDescription": "Alice emerges on opposite side of looking-glass",
+      "anchor": "c01-b013",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 33,
+      "printedPage": 17,
+      "visualDescription": "Alice's hand lifts White King chess figure",
+      "anchor": "c01-b025",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 39,
+      "printedPage": 23,
+      "visualDescription": "Jabberwock with knight and weapon",
+      "anchor": "c01-b041",
+      "disposition": "hold: frightening monster and weapon",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 45,
+      "printedPage": 29,
+      "visualDescription": "Talking flowers and Alice among garden plants",
+      "anchor": "c02-b008",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 51,
+      "printedPage": 35,
+      "visualDescription": "Alice meeting Red Queen",
+      "anchor": "c02-b046",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 54,
+      "printedPage": 38,
+      "visualDescription": "Alice and Queen look over chessboard landscape",
+      "anchor": "c02-b060",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 57,
+      "printedPage": 41,
+      "visualDescription": "Red Queen and Alice rushing across grass",
+      "anchor": "c02-b066",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 66,
+      "printedPage": 50,
+      "visualDescription": "Railway guard looks into Alice's curious carriage",
+      "anchor": "c03-b012",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 72,
+      "printedPage": 56,
+      "visualDescription": "Rocking-horse-fly on branch",
+      "anchor": "c03-b042",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 73,
+      "printedPage": 57,
+      "visualDescription": "Snap-dragon-fly on branch",
+      "anchor": "c03-b047",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 74,
+      "printedPage": 58,
+      "visualDescription": "Bread-and-Butterfly",
+      "anchor": "c03-b051",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 79,
+      "printedPage": 63,
+      "visualDescription": "Alice embraces gentle fawn's neck",
+      "anchor": "c03-b077",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 83,
+      "printedPage": 67,
+      "visualDescription": "Alice facing Tweedle brothers under trees",
+      "anchor": "c04-b003",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 89,
+      "printedPage": 73,
+      "visualDescription": "Walrus and Carpenter walk on shore",
+      "anchor": "c04-b029",
+      "disposition": "eligible; story-within-story",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 92,
+      "printedPage": 76,
+      "visualDescription": "Walrus and Carpenter surrounded by oyster children",
+      "anchor": "c04-b029",
+      "disposition": "hold: predation context and multiple illustrations adjacent to same poem",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 94,
+      "printedPage": 78,
+      "visualDescription": "Walrus and Carpenter weep/eat near oysters",
+      "anchor": "c04-b029",
+      "disposition": "hold: predation context",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 96,
+      "printedPage": 80,
+      "visualDescription": "Sleeping Red King",
+      "anchor": "c04-b038",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 100,
+      "printedPage": 84,
+      "visualDescription": "Tweedledum distressed at broken rattle, Alice beside him",
+      "anchor": "c04-b061",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 103,
+      "printedPage": 87,
+      "visualDescription": "Brothers in makeshift armour",
+      "anchor": "c04-b079",
+      "disposition": "hold: battle preparation",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 109,
+      "printedPage": 93,
+      "visualDescription": "Alice adjusts White Queen's disordered hair",
+      "anchor": "c05-b010",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 112,
+      "printedPage": 96,
+      "visualDescription": "White Queen with shawl by tree",
+      "anchor": "c05-b040",
+      "disposition": "hold: distress/pricked-finger passage, no art required",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 118,
+      "printedPage": 102,
+      "visualDescription": "Spectacled Sheep knitting at shop counter",
+      "anchor": "c05-b062",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 126,
+      "printedPage": 110,
+      "visualDescription": "Alice and Sheep in shop interior",
+      "anchor": "c05-b096",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 134,
+      "printedPage": 118,
+      "visualDescription": "Humpty Dumpty balancing on wall, Alice below",
+      "anchor": "c06-b002",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 143,
+      "printedPage": 127,
+      "visualDescription": "Fantastic Jabberwocky creatures and a bird on pedestal",
+      "anchor": "c06-b093",
+      "disposition": "hold: frightening creature montage",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 149,
+      "printedPage": 133,
+      "visualDescription": "Poem illustration of little man carrying objects",
+      "anchor": "c06-b113",
+      "disposition": "hold: exact poem line placement not yet established",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 154,
+      "printedPage": 138,
+      "visualDescription": "Crowded king's horses and soldiers",
+      "anchor": "c07-b001",
+      "disposition": "hold: combat-associated imagery",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 158,
+      "printedPage": 142,
+      "visualDescription": "White King with Alice and Messenger",
+      "anchor": "c07-b017",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 164,
+      "printedPage": 148,
+      "visualDescription": "Lion and Unicorn's crowd",
+      "anchor": "c07-b043",
+      "disposition": "hold: fight adjacency",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 168,
+      "printedPage": 152,
+      "visualDescription": "Alice, White King, Lion and Unicorn at plum-cake",
+      "anchor": "c07-b078",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 172,
+      "printedPage": 156,
+      "visualDescription": "Alice beside tree with dish and cake as drum noise grows",
+      "anchor": "c07-b095",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 176,
+      "printedPage": 160,
+      "visualDescription": "Two armed knights on horseback",
+      "anchor": "c08-b010",
+      "disposition": "hold: armed combat",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 182,
+      "printedPage": 166,
+      "visualDescription": "White Knight riding horse with inventions",
+      "anchor": "c08-b041",
+      "disposition": "eligible; no unsafe fall depicted in selected composition",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 188,
+      "printedPage": 172,
+      "visualDescription": "Alice pulling White Knight from tumble",
+      "anchor": "c08-b069",
+      "disposition": "hold: physical accident",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 195,
+      "printedPage": 179,
+      "visualDescription": "Aged man sitting on a gate from song",
+      "anchor": "c08-b095",
+      "disposition": "eligible; song vignette",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 200,
+      "printedPage": 184,
+      "visualDescription": "Alice discovers golden crown",
+      "anchor": "c08-b104",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 206,
+      "printedPage": 190,
+      "visualDescription": "Alice with Red and White Queens",
+      "anchor": "c09-b027",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 214,
+      "printedPage": 198,
+      "visualDescription": "Queens sleeping against Alice",
+      "anchor": "c09-b080",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 217,
+      "printedPage": 201,
+      "visualDescription": "Arched Queen Alice doorway, Alice meeting frog",
+      "anchor": "c09-b086",
+      "disposition": "eligible; historic textual inscription kept",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 221,
+      "printedPage": 205,
+      "visualDescription": "Animated mutton at banquet",
+      "anchor": "c09-b112",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 228,
+      "printedPage": 212,
+      "visualDescription": "Banquet turmoil and plates falling",
+      "anchor": "c09-b138",
+      "disposition": "hold: frightening chaos",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 230,
+      "printedPage": "unnumbered plate before p215",
+      "visualDescription": "Red Queen visibly changing while gripped",
+      "anchor": "c10-b002",
+      "disposition": "hold: shaking context, no child imitation",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 233,
+      "printedPage": "unnumbered plate before p218",
+      "visualDescription": "Black kitten held by Alice",
+      "anchor": "c11-b001",
+      "disposition": "hold: paired shaking transformation illustration",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    },
+    {
+      "pdfPage": 236,
+      "printedPage": 220,
+      "visualDescription": "Alice kneels by cats in parlour",
+      "anchor": "c12-b007",
+      "disposition": "eligible",
+      "sourceVerified": true,
+      "cropStatus": "not-materialized",
+      "placement": "Classic only"
+    }
+  ],
+  "diagram": {
+    "sourceUrl": "https://www.gutenberg.org/cache/epub/12/images/fig01.jpg",
+    "sha256": "e4f0e4f86201522ebd6994356484ab49acf5216eb8a72b3683d60e35b7cb3f4b",
+    "bytes": 259892,
+    "width": 700,
+    "height": 690,
+    "physicalPdfPage": 7,
+    "visualProof": "Actual board decoded, eight chess pieces visually inspected; same layout and styling as physical 1872 page 7; retain Red at top and White at bottom, no mirrored/cropped board.",
+    "anchor": "classic-front-chess-problem",
+    "status": "eligible integral figure pending materialisation"
+  }
+}

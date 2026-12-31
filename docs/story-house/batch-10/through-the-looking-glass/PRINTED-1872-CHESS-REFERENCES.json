@@ -1,0 +1,138 @@
+{
+  "label": "1872 physical chess problem page references (printed visitor aid; PG12 table retains moves but not numbers)",
+  "source": "Macmillan London 1872 PDF leaf 7",
+  "white": [
+    {
+      "move": 1,
+      "description": "Alice meets R. Q.",
+      "pages": [
+        35
+      ]
+    },
+    {
+      "move": 2,
+      "description": "Alice through Q.’s 3d (by railway) to Q.’s 4th (Tweedledum and Tweedledee)",
+      "pages": [
+        48,
+        54
+      ]
+    },
+    {
+      "move": 3,
+      "pages": [
+        91
+      ]
+    },
+    {
+      "move": 4,
+      "pages": [
+        101
+      ]
+    },
+    {
+      "move": 5,
+      "pages": [
+        112
+      ]
+    },
+    {
+      "move": 6,
+      "pages": [
+        155
+      ]
+    },
+    {
+      "move": 7,
+      "pages": [
+        161
+      ]
+    },
+    {
+      "move": 8,
+      "pages": [
+        183
+      ]
+    },
+    {
+      "move": 9,
+      "pages": [
+        196
+      ]
+    },
+    {
+      "move": 10,
+      "pages": [
+        204
+      ]
+    },
+    {
+      "move": 11,
+      "pages": [
+        215
+      ]
+    }
+  ],
+  "red": [
+    {
+      "move": 1,
+      "pages": [
+        45
+      ]
+    },
+    {
+      "move": 2,
+      "pages": [
+        91
+      ]
+    },
+    {
+      "move": 3,
+      "pages": [
+        100
+      ]
+    },
+    {
+      "move": 4,
+      "pages": [
+        111
+      ]
+    },
+    {
+      "move": 5,
+      "pages": [
+        149
+      ]
+    },
+    {
+      "move": 6,
+      "pages": [
+        158
+      ]
+    },
+    {
+      "move": 7,
+      "pages": [
+        182
+      ]
+    },
+    {
+      "move": 8,
+      "pages": [
+        186
+      ]
+    },
+    {
+      "move": 9,
+      "pages": [
+        199
+      ]
+    },
+    {
+      "move": 10,
+      "pages": [
+        211
+      ]
+    }
+  ],
+  "note": "Page references from 1872 visual/OCR witness; not reader pagination. See the complete PG chess move wording and table in CLASSIC-FRONT-MATTER.json. Later 1897 preface explicitly separately attributed."
+}

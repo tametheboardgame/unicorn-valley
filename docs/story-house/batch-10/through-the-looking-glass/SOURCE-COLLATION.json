@@ -1,0 +1,115 @@
+{
+  "ocrSha256": "b733840be06f17567a98fabadc20b9d3eb6fe3fd919fea1f99f385504c1a592a",
+  "ocrBytes": 211432,
+  "chapters": [
+    {
+      "title": "CHAPTER I. Looking-Glass House",
+      "uniqueFiveWordShingles": 3340,
+      "foundAnywhereInPhysicalOCR": 3074,
+      "coveragePercent": 92.04
+    },
+    {
+      "title": "CHAPTER II. The Garden of Live Flowers",
+      "uniqueFiveWordShingles": 2958,
+      "foundAnywhereInPhysicalOCR": 2670,
+      "coveragePercent": 90.26
+    },
+    {
+      "title": "CHAPTER III. Looking-Glass Insects",
+      "uniqueFiveWordShingles": 2965,
+      "foundAnywhereInPhysicalOCR": 2646,
+      "coveragePercent": 89.24
+    },
+    {
+      "title": "CHAPTER IV. Tweedledum And Tweedledee",
+      "uniqueFiveWordShingles": 2991,
+      "foundAnywhereInPhysicalOCR": 2602,
+      "coveragePercent": 86.99
+    },
+    {
+      "title": "CHAPTER V. Wool and Water",
+      "uniqueFiveWordShingles": 3207,
+      "foundAnywhereInPhysicalOCR": 2935,
+      "coveragePercent": 91.52
+    },
+    {
+      "title": "CHAPTER VI. Humpty Dumpty",
+      "uniqueFiveWordShingles": 3091,
+      "foundAnywhereInPhysicalOCR": 2715,
+      "coveragePercent": 87.84
+    },
+    {
+      "title": "CHAPTER VII. The Lion and the Unicorn",
+      "uniqueFiveWordShingles": 2676,
+      "foundAnywhereInPhysicalOCR": 2403,
+      "coveragePercent": 89.8
+    },
+    {
+      "title": "CHAPTER VIII. “It’s my own Invention”",
+      "uniqueFiveWordShingles": 4110,
+      "foundAnywhereInPhysicalOCR": 3758,
+      "coveragePercent": 91.44
+    },
+    {
+      "title": "CHAPTER IX. Queen Alice",
+      "uniqueFiveWordShingles": 4201,
+      "foundAnywhereInPhysicalOCR": 3679,
+      "coveragePercent": 87.57
+    },
+    {
+      "title": "CHAPTER X. Shaking",
+      "uniqueFiveWordShingles": 55,
+      "foundAnywhereInPhysicalOCR": 50,
+      "coveragePercent": 90.91
+    },
+    {
+      "title": "CHAPTER XI. Waking",
+      "uniqueFiveWordShingles": 4,
+      "foundAnywhereInPhysicalOCR": 4,
+      "coveragePercent": 100
+    },
+    {
+      "title": "CHAPTER XII. Which Dreamed it?",
+      "uniqueFiveWordShingles": 711,
+      "foundAnywhereInPhysicalOCR": 607,
+      "coveragePercent": 85.37
+    }
+  ],
+  "method": "Compare distinct normalized lowercase ASCII 5-token shingles in each PG chapter with entire noisy 1872 OCR, punctuation stripped. Corroboration only, not exact page/word matching.",
+  "chapterStartsPrinted": [
+    1,
+    26,
+    46,
+    66,
+    91,
+    113,
+    137,
+    157,
+    185,
+    215,
+    216,
+    218
+  ],
+  "sourceWitness": "https://archive.org/download/throughlookinggl01carr/throughlookinggl01carr_djvu.txt",
+  "namedVariants": [
+    {
+      "location": "Chapter I p2 / PDF18, opening dialogue",
+      "physical1872": "Oh, you wicked wicked little thing!",
+      "pg12": "Oh, you wicked little thing!",
+      "policy": "PG reading retained; edition variation documented from physical OCR."
+    },
+    {
+      "location": "Physical 1872 chess problem, PDF7",
+      "physical1872": "Printed move page numbers, e.g. Alice meets R.Q. p35, R.Q. to K.R.'s 4th p45.",
+      "pg12": "Move listing without page numbers.",
+      "policy": "Keep PG table complete; physical scan is named corroboration, not silently mixed."
+    },
+    {
+      "location": "1897 authorial preface",
+      "physical1872": "Not present in original edition.",
+      "pg12": "Not present.",
+      "later1897": "Four prose paragraphs plus Christmas, 1896 dateline.",
+      "policy": "Separate attributed appendix LATER-1897-PREFACE.md."
+    }
+  ]
+}
