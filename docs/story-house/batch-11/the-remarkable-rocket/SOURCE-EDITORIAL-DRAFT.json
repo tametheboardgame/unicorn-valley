@@ -1,0 +1,1092 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B11",
+  "titleId": "the-remarkable-rocket",
+  "title": "The Remarkable Rocket",
+  "status": "hidden editorial source preflight; no reader build or release",
+  "source": {
+    "namedEdition": "Oscar Wilde, The Happy Prince and Other Tales (first published 1888), Charles Robinson illustrations first published Duckworth 1913; actual witness 1920 reset, New York: Brentano's (NYPL) and named PG30120 transcription of this impression. This is not represented as a 1913 first-impression scan.",
+    "physicalWitness": {
+      "url": "https://archive.org/download/happyprinceother00wild3/happyprinceother00wild3.pdf",
+      "item": "https://archive.org/details/happyprinceother00wild3",
+      "catalogue": "https://archive.org/metadata/happyprinceother00wild3",
+      "library": "New York Public Library",
+      "publication": "1920, New York: Brentano's",
+      "bytes": 8337193,
+      "pdfPages": 166,
+      "sha256": "c19833f887baad2334e81d700bc6dbf4b67a26c905417458feabc2944d1235e4"
+    },
+    "digitalWitness": {
+      "url": "https://www.gutenberg.org/cache/epub/30120/pg30120-images.html",
+      "record": "https://www.gutenberg.org/ebooks/30120",
+      "htmlSha256": "8d5fee562a80e7658acbc54c54a55b662d95de3ebd0c639e528b69d705266a30",
+      "role": "Project Gutenberg named transcription credits source IA happyprinceother00wild3, actual HTML fetched. Exclude eBook header/footer and transcriber apparatus. Source physically matched title/captions and chapter content; token LCS 4392/4413 digital against noisy physical OCR (99.524%)."
+    },
+    "rights": {
+      "author": {
+        "name": "Oscar Wilde",
+        "life": "1854–1900",
+        "authority": "https://www.npg.org.uk/collections/search/person/mp04826/oscar-wilde"
+      },
+      "illustrator": {
+        "name": "Charles Robinson",
+        "life": "1870–1937",
+        "authority": "https://1890s.ca/robinson_bio/",
+        "firstIllustratedEdition": "https://www.royalacademy.org.uk/art-artists/book/the-happy-prince-and-other-tales"
+      },
+      "assessment": "Original text 1888, the attributable Charles Robinson designs first published 1913; exact scanned impression is the 1920 reset. Both authorship and illustrations in UK and US public domain as of 2026 by date of death and historical publication. No modern retailer/edition material used. No claim of a 1913 first printing."
+    },
+    "collation": [
+      "Actual physical leaves 127–162, starting title leaf127, body print pages105–134, physical leaves129,130,133–148,151–162; colour plates 131,149; blanks 132,150; ornamental leaf128. Prior leaf126 is unrelated tailpiece and excluded.",
+      "Complete chapter prose starts ‘The King’s son was going to be married’ and ends ‘I knew I should create a great sensation ... he went out.’ All original prose paragraphs retained including embedded dialogue and onomatopoeia; real plate captions separately noted, not treated as prose. No true internal chapter headings, verse stanza or footnote identified.",
+      "Illustrated opening initial T restored from actual image alt, matching physical page. Original language retained including Wilde's playful Pylotechnic/Pyrotechnic distinction, and original unsafe child action is historical text not activity instruction. Modern narrative rewrites handling to responsible adult intervention."
+    ],
+    "footnotes": []
+  },
+  "classic": {
+    "title": "The Remarkable Rocket",
+    "edition": "Full Classic – Wilde 1888 / Robinson 1913 designs, 1920 reset",
+    "pages": [
+      {
+        "pageId": "classic-01",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "kind": "paragraph",
+            "text": "The King’s son was going to be married, so there were general rejoicings. He had waited a whole year for his bride, and at last she had arrived. She was a Russian Princess, and had driven all the way from Finland in a sledge drawn by six reindeer. The sledge was shaped like a great golden swan, and between the swan’s wings lay the little Princess herself. Her long ermine cloak reached right down to her feet, on her head was a tiny cap of silver tissue, and she was as pale as the Snow Palace in which she had always lived. So pale was she that as she drove through the streets all the people wondered. “She is like a white rose!” they cried, and they threw down flowers on her from the balconies."
+          },
+          {
+            "id": "c-p002",
+            "kind": "paragraph",
+            "text": "At the gate of the Castle the Prince was waiting to receive her. He had dreamy violet eyes, and his hair was like fine gold. When he saw her he sank upon one knee, and kissed her hand."
+          },
+          {
+            "id": "c-p003",
+            "kind": "paragraph",
+            "text": "“Your picture was beautiful,” he murmured, “but you are more beautiful than your picture;” and the little Princess blushed."
+          },
+          {
+            "id": "c-p004",
+            "kind": "paragraph",
+            "text": "“She was like a white rose before,” said a young page to his neighbour, “but she is like a red rose now;” and the whole Court was delighted."
+          },
+          {
+            "id": "c-p005",
+            "kind": "paragraph",
+            "text": "For the next three days everybody went about saying, “White rose, Red rose, Red rose, White rose;” and the King gave orders that the Page’s salary was to be doubled. As he received no salary at all this was not of much use to him, but it was considered a great honour, and was duly published in the Court Gazette."
+          },
+          {
+            "id": "c-p006",
+            "kind": "paragraph",
+            "text": "When the three days were over the marriage was celebrated. It was a magnificent ceremony, and the bride and bridegroom walked hand in hand under a canopy of purple velvet embroidered with little pearls. Then there was a State Banquet, which lasted for five hours. The Prince and Princess sat at the top of the Great Hall and drank out of a cup of clear crystal. Only true lovers could drink out of this cup, for if false lips touched it, it grew grey and dull and cloudy."
+          },
+          {
+            "id": "c-p007",
+            "kind": "paragraph",
+            "text": "“It is quite clear that they love each other,” said the little Page, “as clear as crystal!” and the King doubled his salary a second time."
+          },
+          {
+            "id": "c-p008",
+            "kind": "paragraph",
+            "text": "“What an honour!” cried all the courtiers."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-02",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p009",
+            "kind": "paragraph",
+            "text": "After the banquet there was to be a Ball. The bride and bridegroom were to dance the Rose-dance together, and the King had promised to play the flute. He played very badly, but no one had ever dared to tell him so, because he was the King. Indeed, he knew only two airs, and was never quite certain which one he was playing; but it made no matter, for, whatever he did, everybody cried out, “Charming! charming!”"
+          },
+          {
+            "id": "c-p010",
+            "kind": "paragraph",
+            "text": "The last item on the programme was a grand display of fireworks, to be let off exactly at midnight. The little Princess had never seen a firework in her life, so the King had given orders that the Royal Pyrotechnist should be in attendance on the day of her marriage."
+          },
+          {
+            "id": "c-p011",
+            "kind": "paragraph",
+            "text": "“What are fireworks like?” she had asked the Prince, one morning, as she was walking on the terrace."
+          },
+          {
+            "id": "c-p012",
+            "kind": "paragraph",
+            "text": "“They are like the Aurora Borealis,” said the King, who always answered questions that were addressed to other people, “only much more natural. I prefer them to stars myself, as you always know when they are going to appear, and they are as delightful as my own flute-playing. You must certainly see them.”"
+          },
+          {
+            "id": "c-p013",
+            "kind": "paragraph",
+            "text": "So at the end of the King’s garden a great stand had been set up, and as soon as the Royal Pyrotechnist had put everything in its proper place, the fireworks began to talk to each other."
+          },
+          {
+            "id": "c-p014",
+            "kind": "paragraph",
+            "text": "“The world is certainly very beautiful,” cried a little Squib. “Just look at those yellow tulips. Why! if they were real Crackers they could not be lovelier. I am very glad I have travelled. Travel improves the mind wonderfully, and does away with all one’s prejudices.”"
+          },
+          {
+            "id": "c-p015",
+            "kind": "paragraph",
+            "text": "“The King’s garden is not the world, you foolish Squib,” said a big Roman Candle; “the world is an enormous place, and it would take you three days to see it thoroughly.”"
+          },
+          {
+            "id": "c-p016",
+            "kind": "paragraph",
+            "text": "“Any place you love is the world to you,” exclaimed the pensive Catherine Wheel, who had been attached to an old deal box in early life, and prided herself on her broken heart; “but love is not fashionable any more, the poets have killed it. They wrote so much about it that nobody believed them, and I am not surprised. True love suffers, and is silent. I remember myself once—— But it is no matter now. Romance is a thing of the past.”"
+          }
+        ]
+      },
+      {
+        "pageId": "classic-03",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p017",
+            "kind": "paragraph",
+            "text": "“Nonsense!” said the Roman Candle, “Romance never dies. It is like the moon, and lives for ever. The bride and bridegroom, for instance, love each other very dearly. I heard all about them this morning from a brown-paper cartridge, who happened to be staying in the same drawer as myself, and he knew the latest Court news.”"
+          },
+          {
+            "id": "c-p018",
+            "kind": "paragraph",
+            "text": "But the Catherine Wheel shook her head. “Romance is dead, Romance is dead, Romance is dead,” she murmured. She was one of those people who think that, if you say the same thing over and over a great many times, it becomes true in the end."
+          },
+          {
+            "id": "c-p019",
+            "kind": "paragraph",
+            "text": "Suddenly, a sharp, dry cough was heard, and they all looked round."
+          },
+          {
+            "id": "c-p020",
+            "kind": "paragraph",
+            "text": "It came from a tall, supercilious-looking Rocket, who was tied to the end of a long stick. He always coughed before he made any observation, so as to attract attention."
+          },
+          {
+            "id": "c-p021",
+            "kind": "paragraph",
+            "text": "“Ahem! ahem!” he said, and everybody listened except the poor Catherine Wheel, who was still shaking her head, and murmuring, “Romance is dead.”"
+          },
+          {
+            "id": "c-p022",
+            "kind": "paragraph",
+            "text": "“Order! order!” cried out a Cracker. He was something of a politician, and had always taken a prominent part in the local elections, so he knew the proper Parliamentary expressions to use."
+          },
+          {
+            "id": "c-p023",
+            "kind": "paragraph",
+            "text": "“Quite dead,” whispered the Catherine Wheel, and she went off to sleep."
+          },
+          {
+            "id": "c-p024",
+            "kind": "paragraph",
+            "text": "As soon as there was perfect silence, the Rocket coughed a third time and began. He spoke with a very slow, distinct voice, as if he was dictating his memoirs, and always looked over the shoulder of the person to whom he was talking. In fact, he had a most distinguished manner."
+          },
+          {
+            "id": "c-p025",
+            "kind": "paragraph",
+            "text": "“How fortunate it is for the King’s son,” he remarked, “that he is to be married on the very day on which I am to be let off! Really, if it had been arranged beforehand, it could not have turned out better for him; but Princes are always lucky.”"
+          },
+          {
+            "id": "c-p026",
+            "kind": "paragraph",
+            "text": "“Dear me!” said the little Squib, “I thought it was quite the other way, and that we were to be let off in the Prince’s honour.”"
+          }
+        ]
+      },
+      {
+        "pageId": "classic-04",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p027",
+            "kind": "paragraph",
+            "text": "“It may be so with you,” he answered; “indeed, I have no doubt that it is, but with me it is different. I am a very remarkable Rocket, and come of remarkable parents. My mother was the most celebrated Catherine Wheel of her day, and was renowned for her graceful dancing. When she made her great public appearance she spun round nineteen times before she went out, and each time that she did so she threw into the air seven pink stars. She was three feet and a half in diameter, and made of the very best gunpowder. My father was a Rocket like myself, and of French extraction. He flew so high that the people were afraid that he would never come down again. He did, though, for he was of a kindly disposition, and he made a most brilliant descent in a shower of golden rain. The newspapers wrote about his performance in very flattering terms. Indeed, the Court Gazette called him a triumph of Pylotechnic art.”"
+          },
+          {
+            "id": "c-p028",
+            "kind": "paragraph",
+            "text": "“Pyrotechnic, Pyrotechnic, you mean,” said a Bengal Light; “I know it is Pyrotechnic, for I saw it written on my own canister.”"
+          },
+          {
+            "id": "c-p029",
+            "kind": "paragraph",
+            "text": "“Well, I said Pylotechnic,” answered the Rocket, in a severe tone of voice, and the Bengal Light felt so crushed that he began at once to bully the little squibs, in order to show that he was still a person of some importance."
+          },
+          {
+            "id": "c-p030",
+            "kind": "paragraph",
+            "text": "“I was saying,” continued the Rocket, “I was saying—— What was I saying?”"
+          },
+          {
+            "id": "c-p031",
+            "kind": "paragraph",
+            "text": "“You were talking about yourself,” replied the Roman Candle."
+          },
+          {
+            "id": "c-p032",
+            "kind": "paragraph",
+            "text": "“Of course; I knew I was discussing some interesting subject when I was so rudely interrupted. I hate rudeness and bad manners of every kind, for I am extremely sensitive. No one in the whole world is so sensitive as I am, I am quite sure of that.”"
+          },
+          {
+            "id": "c-p033",
+            "kind": "paragraph",
+            "text": "“What is a sensitive person?” said the Cracker to the Roman Candle."
+          },
+          {
+            "id": "c-p034",
+            "kind": "paragraph",
+            "text": "“A person who, because he has corns himself, always treads on other people’s toes,” answered the Roman Candle in a low whisper; and the Cracker nearly exploded with laughter."
+          },
+          {
+            "id": "c-p035",
+            "kind": "paragraph",
+            "text": "“Pray, what are you laughing at?” inquired the Rocket; “I am not laughing.”"
+          },
+          {
+            "id": "c-p036",
+            "kind": "paragraph",
+            "text": "“I am laughing because I am happy,” replied the Cracker."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-05",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p037",
+            "kind": "paragraph",
+            "text": "“That is a very selfish reason,” said the Rocket angrily. “What right have you to be happy? You should be thinking about others. In fact, you should be thinking about me. I am always thinking about myself, and I expect everybody else to do the same. That is what is called sympathy. It is a beautiful virtue, and I possess it in a high degree. Suppose, for instance, anything happened to me to-night, what a misfortune that would be for every one! The Prince and Princess would never be happy again, their whole married life would be spoiled; and as for the King, I know he would not get over it. Really, when I begin to reflect on the importance of my position, I am almost moved to tears.”"
+          },
+          {
+            "id": "c-p038",
+            "kind": "paragraph",
+            "text": "“If you want to give pleasure to others,” cried the Roman Candle, “you had better keep yourself dry.”"
+          },
+          {
+            "id": "c-p039",
+            "kind": "paragraph",
+            "text": "“Certainly,” exclaimed the Bengal Light, who was now in better spirits; “that is only common sense.”"
+          },
+          {
+            "id": "c-p040",
+            "kind": "paragraph",
+            "text": "“Common sense, indeed!” said the Rocket indignantly; “you forget that I am very uncommon, and very remarkable. Why, anybody can have common sense, provided that they have no imagination. But I have imagination, for I never think of things as they really are; I always think of them as being quite different. As for keeping myself dry, there is evidently no one here who can at all appreciate an emotional nature. Fortunately for myself, I don’t care. The only thing that sustains one through life is the consciousness of the immense inferiority of everybody else, and this is a feeling I have always cultivated. But none of you have any hearts. Here you are laughing and making merry just as if the Prince and Princess had not just been married.”"
+          },
+          {
+            "id": "c-p041",
+            "kind": "paragraph",
+            "text": "“Well, really,” exclaimed a small Fire-balloon, “why not? It is a most joyful occasion, and when I soar up into the air I intend to tell the stars all about it. You will see them twinkle when I talk to them about the pretty bride.”"
+          }
+        ]
+      },
+      {
+        "pageId": "classic-06",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p042",
+            "kind": "paragraph",
+            "text": "“Ah! what a trivial view of life!” said the Rocket; “but it is only what I expected. There is nothing in you; you are hollow and empty. Why, perhaps the Prince and Princess may go to live in a country where there is a deep river, and perhaps they may have one only son, a little fair-haired boy with violet eyes like the Prince himself; and perhaps some day he may go out to walk with his nurse; and perhaps the nurse may go to sleep under a great elder-tree; and perhaps the little boy may fall into the deep river and be drowned. What a terrible misfortune! Poor people, to lose their only son! It is really too dreadful! I shall never get over it.”"
+          },
+          {
+            "id": "c-p043",
+            "kind": "paragraph",
+            "text": "“But they have not lost their only son,” said the Roman Candle; “no misfortune has happened to them at all.”"
+          },
+          {
+            "id": "c-p044",
+            "kind": "paragraph",
+            "text": "“I never said that they had,” replied the Rocket; “I said that they might. If they had lost their only son there would be no use in saying anything more about the matter. I hate people who cry over spilt milk. But when I think that they might lose their only son, I certainly am much affected.”"
+          },
+          {
+            "id": "c-p045",
+            "kind": "paragraph",
+            "text": "“You certainly are!” cried the Bengal Light. “In fact, you are the most affected person I ever met.”"
+          },
+          {
+            "id": "c-p046",
+            "kind": "paragraph",
+            "text": "“You are the rudest person I ever met,” said the Rocket, “and you cannot understand my friendship for the Prince.”"
+          },
+          {
+            "id": "c-p047",
+            "kind": "paragraph",
+            "text": "“Why, you don’t even know him,” growled the Roman Candle."
+          },
+          {
+            "id": "c-p048",
+            "kind": "paragraph",
+            "text": "“I never said I knew him,” answered the Rocket. “I dare say that if I knew him I should not be his friend at all. It is a very dangerous thing to know one’s friends.”"
+          },
+          {
+            "id": "c-p049",
+            "kind": "paragraph",
+            "text": "“You had really better keep yourself dry,” said the Fire-balloon. “That is the important thing.”"
+          },
+          {
+            "id": "c-p050",
+            "kind": "paragraph",
+            "text": "“Very important for you, I have no doubt,” answered the Rocket, “but I shall weep if I choose;” and he actually burst into real tears, which flowed down his stick like rain-drops, and nearly drowned two little beetles, who were just thinking of setting up house together, and were looking for a nice dry spot to live in."
+          },
+          {
+            "id": "c-p051",
+            "kind": "paragraph",
+            "text": "“He must have a truly romantic nature,” said the Catherine Wheel, “for he weeps when there is nothing at all to weep about;” and she heaved a deep sigh and thought about the deal box."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-07",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p052",
+            "kind": "paragraph",
+            "text": "But the Roman Candle and the Bengal Light were quite indignant, and kept saying, “Humbug! humbug!” at the top of their voices. They were extremely practical, and whenever they objected to anything they called it humbug."
+          },
+          {
+            "id": "c-p053",
+            "kind": "paragraph",
+            "text": "Then the moon rose like a wonderful silver shield; and the stars began to shine, and a sound of music came from the palace."
+          },
+          {
+            "id": "c-p054",
+            "kind": "paragraph",
+            "text": "The Prince and Princess were leading the dance. They danced so beautifully that the tall white lilies peeped in at the window and watched them, and the great red poppies nodded their heads and beat time."
+          },
+          {
+            "id": "c-p055",
+            "kind": "paragraph",
+            "text": "Then ten o’clock struck, and then eleven, and then twelve, and at the last stroke of midnight every one came out on the terrace, and the King sent for the Royal Pyrotechnist."
+          },
+          {
+            "id": "c-p056",
+            "kind": "paragraph",
+            "text": "“Let the fireworks begin,” said the King; and the Royal Pyrotechnist made a low bow, and marched down to the end of the garden. He had six attendants with him, each of whom carried a lighted torch at the end of a long pole."
+          },
+          {
+            "id": "c-p057",
+            "kind": "paragraph",
+            "text": "It was certainly a magnificent display."
+          },
+          {
+            "id": "c-p058",
+            "kind": "paragraph",
+            "text": "Whizz! Whizz! went the Catherine Wheel, as she spun round and round. Boom! Boom! went the Roman Candle. Then the Squibs danced all over the place, and the Bengal Lights made everything look scarlet. “Good-bye,” cried the Fire-balloon as he soared away, dropping tiny blue sparks. Bang! Bang! answered the Crackers, who were enjoying themselves immensely. Every one was a great success except the Remarkable Rocket. He was so damp with crying that he could not go off at all. The best thing in him was the gunpowder, and that was so wet with tears that it was of no use. All his poor relations, to whom he would never speak, except with a sneer, shot up into the sky like wonderful golden flowers with blossoms of fire. Huzza! Huzza! cried the Court; and the little Princess laughed with pleasure."
+          },
+          {
+            "id": "c-p059",
+            "kind": "paragraph",
+            "text": "“I suppose they are reserving me for some grand occasion,” said the Rocket; “no doubt that is what it means,” and he looked more supercilious than ever."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-08",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p060",
+            "kind": "paragraph",
+            "text": "The next day the workmen came to put everything tidy. “This is evidently a deputation,” said the Rocket; “I will receive them with becoming dignity”: so he put his nose in the air, and began to frown severely as if he were thinking about some very important subject. But they took no notice of him at all till they were just going away. Then one of them caught sight of him. “Hallo!” he cried, “what a bad rocket!” and he threw him over the wall into the ditch."
+          },
+          {
+            "id": "c-p061",
+            "kind": "paragraph",
+            "text": "“Bad Rocket? Bad Rocket?” he said, as he whirled through the air; “impossible! Grand Rocket, that is what the man said. Bad and Grand sound very much the same, indeed they often are the same;” and he fell into the mud."
+          },
+          {
+            "id": "c-p062",
+            "kind": "paragraph",
+            "text": "“It is not comfortable here,” he remarked, “but no doubt it is some fashionable watering-place, and they have sent me away to recruit my health. My nerves are certainly very much shattered, and I require rest.”"
+          },
+          {
+            "id": "c-p063",
+            "kind": "paragraph",
+            "text": "Then a little Frog, with bright jewelled eyes, and a green mottled coat, swam up to him."
+          },
+          {
+            "id": "c-p064",
+            "kind": "paragraph",
+            "text": "“A new arrival, I see!” said the Frog. “Well, after all there is nothing like mud. Give me rainy weather and a ditch, and I am quite happy. Do you think it will be a wet afternoon? I am sure I hope so, but the sky is quite blue and cloudless. What a pity!”"
+          },
+          {
+            "id": "c-p065",
+            "kind": "paragraph",
+            "text": "“Ahem! ahem!” said the Rocket, and he began to cough."
+          },
+          {
+            "id": "c-p066",
+            "kind": "paragraph",
+            "text": "“What a delightful voice you have!” cried the Frog. “Really it is quite like a croak, and croaking is of course the most musical sound in the world. You will hear our glee-club this evening. We sit in the old duck pond close by the farmer’s house, and as soon as the moon rises we begin. It is so entrancing that everybody lies awake to listen to us. In fact, it was only yesterday that I heard the farmer’s wife say to her mother that she could not get a wink of sleep at night on account of us. It is most gratifying to find oneself so popular.”"
+          },
+          {
+            "id": "c-p067",
+            "kind": "paragraph",
+            "text": "“Ahem! ahem!” said the Rocket angrily. He was very much annoyed that he could not get a word in."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-09",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p068",
+            "kind": "paragraph",
+            "text": "“A delightful voice, certainly,” continued the Frog; “I hope you will come over to the duck-pond. I am off to look for my daughters. I have six beautiful daughters, and I am so afraid the Pike may meet them. He is a perfect monster, and would have no hesitation in breakfasting off them. Well, good-bye: I have enjoyed our conversation very much, I assure you.”"
+          },
+          {
+            "id": "c-p069",
+            "kind": "paragraph",
+            "text": "“Conversation, indeed!” said the Rocket. “You have talked the whole time yourself. That is not conversation.”"
+          },
+          {
+            "id": "c-p070",
+            "kind": "paragraph",
+            "text": "“Somebody must listen,” answered the Frog, “and I like to do all the talking myself. It saves time, and prevents arguments.”"
+          },
+          {
+            "id": "c-p071",
+            "kind": "paragraph",
+            "text": "“But I like arguments,” said the Rocket."
+          },
+          {
+            "id": "c-p072",
+            "kind": "paragraph",
+            "text": "“I hope not,” said the Frog complacently. “Arguments are extremely vulgar, for everybody in good society holds exactly the same opinions. Good-bye a second time; I see my daughters in the distance;” and the little Frog swam away."
+          },
+          {
+            "id": "c-p073",
+            "kind": "paragraph",
+            "text": "“You are a very irritating person,” said the Rocket, “and very ill-bred. I hate people who talk about themselves, as you do, when one wants to talk about oneself, as I do. It is what I call selfishness, and selfishness is a most detestable thing, especially to any one of my temperament, for I am well known for my sympathetic nature. In fact, you should take example by me; you could not possibly have a better model. Now that you have the chance you had better avail yourself of it, for I am going back to Court almost immediately. I am a great favourite at Court; in fact, the Prince and Princess were married yesterday in my honour. Of course you know nothing of these matters, for you are a provincial.”"
+          },
+          {
+            "id": "c-p074",
+            "kind": "paragraph",
+            "text": "“There is no good talking to him,” said a dragon-fly, who was sitting on the top of a large brown bulrush; “no good at all, for he has gone away.”"
+          },
+          {
+            "id": "c-p075",
+            "kind": "paragraph",
+            "text": "“Well, that is his loss, not mine,” answered the Rocket. “I am not going to stop talking to him merely because he pays no attention. I like hearing myself talk. It is one of my greatest pleasures. I often have long conversations all by myself, and I am so clever that sometimes I don’t understand a single word of what I am saying.”"
+          },
+          {
+            "id": "c-p076",
+            "kind": "paragraph",
+            "text": "“Then you should certainly lecture on Philosophy,” said the Dragon-fly, and he spread a pair of lovely gauze wings and soared away into the sky."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-10",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p077",
+            "kind": "paragraph",
+            "text": "“How very silly of him not to stay here!” said the Rocket. “I am sure that he has not often got such a chance of improving his mind. However, I don’t care a bit. Genius like mine is sure to be appreciated some day;” and he sank down a little deeper into the mud."
+          },
+          {
+            "id": "c-p078",
+            "kind": "paragraph",
+            "text": "After some time a large White Duck swam up to him. She had yellow legs, and webbed feet, and was considered a great beauty on account of her waddle."
+          },
+          {
+            "id": "c-p079",
+            "kind": "paragraph",
+            "text": "“Quack, quack, quack,” she said. “What a curious shape you are! May I ask were you born like that, or is it the result of an accident?”"
+          },
+          {
+            "id": "c-p080",
+            "kind": "paragraph",
+            "text": "“It is quite evident that you have always lived in the country,” answered the Rocket, “otherwise you would know who I am. However, I excuse your ignorance. It would be unfair to expect other people to be as remarkable as oneself. You will no doubt be surprised to hear that I can fly up into the sky, and come down in a shower of golden rain.”"
+          },
+          {
+            "id": "c-p081",
+            "kind": "paragraph",
+            "text": "“I don’t think much of that,” said the Duck, “as I cannot see what use it is to any one. Now, if you could plough the fields like the ox, or draw a cart like the horse, or look after the sheep like the collie-dog, that would be something.”"
+          },
+          {
+            "id": "c-p082",
+            "kind": "paragraph",
+            "text": "“My good creature,” cried the Rocket in a very haughty tone of voice, “I see that you belong to the lower orders. A person of my position is never useful. We have certain accomplishments, and that is more than sufficient. I have no sympathy myself with industry of any kind, least of all with such industries as you seem to recommend. Indeed, I have always been of opinion that hard work is simply the refuge of people who have nothing whatever to do.”"
+          },
+          {
+            "id": "c-p083",
+            "kind": "paragraph",
+            "text": "“Well, well,” said the Duck, who was of a very peaceable disposition, and never quarrelled with any one, “everybody has different tastes. I hope, at any rate, that you are going to take up your residence here.”"
+          },
+          {
+            "id": "c-p084",
+            "kind": "paragraph",
+            "text": "“Oh! dear no,” cried the Rocket. “I am merely a visitor, a distinguished visitor. The fact is that I find this place rather tedious. There is neither society here, nor solitude. In fact, it is essentially suburban. I shall probably go back to Court, for I know that I am destined to make a sensation in the world.”"
+          }
+        ]
+      },
+      {
+        "pageId": "classic-11",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p085",
+            "kind": "paragraph",
+            "text": "“I had thoughts of entering public life once myself,” remarked the Duck; “there are so many things that need reforming. Indeed, I took the chair at a meeting some time ago, and we passed resolutions condemning everything that we did not like. However, they did not seem to have much effect. Now I go in for domesticity, and look after my family.”"
+          },
+          {
+            "id": "c-p086",
+            "kind": "paragraph",
+            "text": "“I am made for public life,” said the Rocket, “and so are all my relations, even the humblest of them. Whenever we appear we excite great attention. I have not actually appeared myself, but when I do so it will be a magnificent sight. As for domesticity, it ages one rapidly, and distracts one’s mind from higher things.”"
+          },
+          {
+            "id": "c-p087",
+            "kind": "paragraph",
+            "text": "“Ah! the higher things of life, how fine they are!” said the Duck; “and that reminds me how hungry I feel:” and she swam away down the stream, saying, “Quack, quack, quack.”"
+          },
+          {
+            "id": "c-p088",
+            "kind": "paragraph",
+            "text": "“Come back! come back!” screamed the Rocket, “I have a great deal to say to you;” but the Duck paid no attention to him. “I am glad that she has gone,” he said to himself, “she has a decidedly middle-class mind;” and he sank a little deeper still into the mud, and began to think about the loneliness of genius, when suddenly two little boys in white smocks came running down the bank, with a kettle and some faggots."
+          },
+          {
+            "id": "c-p089",
+            "kind": "paragraph",
+            "text": "“This must be the deputation,” said the Rocket, and he tried to look very dignified."
+          },
+          {
+            "id": "c-p090",
+            "kind": "paragraph",
+            "text": "“Hallo!” cried one of the boys, “look at this old stick! I wonder how it came here;” and he picked the Rocket out of the ditch."
+          },
+          {
+            "id": "c-p091",
+            "kind": "paragraph",
+            "text": "“Old Stick!” said the Rocket, “impossible! Gold Stick, that is what he said. Gold Stick is very complimentary. In fact, he mistakes me for one of the Court dignitaries!”"
+          },
+          {
+            "id": "c-p092",
+            "kind": "paragraph",
+            "text": "“Let us put it into the fire!” said the other boy, “it will help to boil the kettle.”"
+          },
+          {
+            "id": "c-p093",
+            "kind": "paragraph",
+            "text": "So they piled the faggots together, and put the Rocket on top, and lit the fire."
+          },
+          {
+            "id": "c-p094",
+            "kind": "paragraph",
+            "text": "“This is magnificent,” cried the Rocket, “they are going to let me off in broad daylight, so that everyone can see me.”"
+          },
+          {
+            "id": "c-p095",
+            "kind": "paragraph",
+            "text": "“We will go to sleep now,” they said, “and when we wake up the kettle will be boiled;” and they lay down on the grass, and shut their eyes."
+          },
+          {
+            "id": "c-p096",
+            "kind": "paragraph",
+            "text": "The Rocket was very damp, so he took a long time to burn. At last, however, the fire caught him."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-12",
+        "heading": "The Remarkable Rocket",
+        "blocks": [
+          {
+            "id": "c-p097",
+            "kind": "paragraph",
+            "text": "“Now I am going off!” he cried, and he made himself very stiff and straight. “I know I shall go much higher than the stars, much higher than the moon, much higher than the sun. In fact, I shall go so high that——”"
+          },
+          {
+            "id": "c-p098",
+            "kind": "paragraph",
+            "text": "Fizz! Fizz! Fizz! and he went straight up into the air."
+          },
+          {
+            "id": "c-p099",
+            "kind": "paragraph",
+            "text": "“Delightful,” he cried, “I shall go on like this for ever. What a success I am!”"
+          },
+          {
+            "id": "c-p100",
+            "kind": "paragraph",
+            "text": "But nobody saw him."
+          },
+          {
+            "id": "c-p101",
+            "kind": "paragraph",
+            "text": "Then he began to feel a curious tingling sensation all over him."
+          },
+          {
+            "id": "c-p102",
+            "kind": "paragraph",
+            "text": "“Now I am going to explode,” he cried. “I shall set the whole world on fire, and make such a noise that nobody will talk about anything else for a whole year.” And he certainly did explode. Bang! Bang! Bang! went the gunpowder. There was no doubt about it."
+          },
+          {
+            "id": "c-p103",
+            "kind": "paragraph",
+            "text": "But nobody heard him, not even the two little boys, for they were sound asleep."
+          },
+          {
+            "id": "c-p104",
+            "kind": "paragraph",
+            "text": "Then all that was left of him was the stick, and this fell down on the back of a Goose who was taking a walk by the side of the ditch."
+          },
+          {
+            "id": "c-p105",
+            "kind": "paragraph",
+            "text": "“Good heavens!” cried the Goose. “It is going to rain sticks;” and she rushed into the water."
+          },
+          {
+            "id": "c-p106",
+            "kind": "paragraph",
+            "text": "“I knew I should create a great sensation,” gasped the Rocket, and he went out."
+          }
+        ]
+      }
+    ],
+    "readerNote": "Historic satire refers to hypothetical child death and children handling an old firework; these are story events, not recommended behaviour. Adult co-reading recommended. Modern version keeps the Rocket's absurd self-importance and unobserved ending, with safe firework boundaries."
+  },
+  "modern": {
+    "age": "7+",
+    "language": "UK English",
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "A royal celebration",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "The king's son was getting married to a princess who had come from far away over the snow in a golden swan-shaped sledge pulled by six reindeer. Everybody in the kingdom was delighted."
+          },
+          {
+            "id": "m-p002",
+            "text": "The prince and princess were very fond of each other. They celebrated with a wonderful banquet and a Rose-dance, and at midnight there was to be a splendid fireworks display, arranged by the royal fireworks expert."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "The fireworks start to talk",
+        "blocks": [
+          {
+            "id": "m-p003",
+            "text": "At the end of the garden the fireworks waited for their turn. ‘What a lovely world!’ said a small Squib, looking at the yellow tulips. A Roman Candle told him there were much bigger things to see beyond the garden."
+          },
+          {
+            "id": "m-p004",
+            "text": "A thoughtful Catherine Wheel wondered aloud whether romance still existed. Then a tall Rocket gave a sharp cough and waited until the others paid attention."
+          },
+          {
+            "id": "m-p005",
+            "text": "‘How lucky for the prince that his wedding is happening on the very day I am going to be displayed!’ said the Rocket. The others thought the rocket was there for the wedding, not the other way around."
+          },
+          {
+            "id": "m-p006",
+            "text": "He told them all about his remarkable parents, made a mistake in a long word, and was offended when the Bengal Light corrected him. He was quite certain that nobody could be as clever or sensitive as he was."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "Too many tears",
+        "blocks": [
+          {
+            "id": "m-p007",
+            "text": "The Rocket wondered why the others were so cheerful. What if something unfortunate happened in the future? He began to imagine all sorts of sad possibilities, although nothing bad had actually happened."
+          },
+          {
+            "id": "m-p008",
+            "text": "‘You really ought to stop worrying and enjoy the celebration,’ said the Roman Candle. But the Rocket insisted that his feelings were more important than everybody else's."
+          },
+          {
+            "id": "m-p009",
+            "text": "He cried and cried, until tears ran all the way down to the ground. Two tiny beetles had to find a drier spot to sit. The other fireworks tried to explain that he might spoil his chance of joining in, but he would not listen."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "A magnificent display",
+        "blocks": [
+          {
+            "id": "m-p010",
+            "text": "Midnight came. The royal fireworks expert carried out the display, while the wedding guests watched from a safe place on the terrace. The Catherine Wheel, Roman Candle and all the other fireworks filled the night with glittering colours."
+          },
+          {
+            "id": "m-p011",
+            "text": "The Rocket did not shine at all. He had become too damp. ‘They're probably saving me for a more important occasion,’ he told himself."
+          },
+          {
+            "id": "m-p012",
+            "text": "In the morning the grown-ups collecting the display equipment found the failed Rocket. In the confusion of the old fairy tale he ended up in a muddy ditch, and mistook the workmen's words for praise."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "The frog and the dragonfly",
+        "blocks": [
+          {
+            "id": "m-p013",
+            "text": "A frog with jewelled green eyes swam over to meet him. ‘Lovely weather for mud!’ said the frog. Then he talked so much about his family and the wonderful sound of croaking that the Rocket could hardly get a word in."
+          },
+          {
+            "id": "m-p014",
+            "text": "The Rocket was furious. He wanted someone to listen to him for a change. A dragonfly pointed out that the frog had already gone away, but the Rocket went on talking anyway."
+          },
+          {
+            "id": "m-p015",
+            "text": "‘Perhaps you should give a lecture,’ suggested the dragonfly, before flying away too. The Rocket was certain that they had both missed a wonderful opportunity to hear his brilliant ideas."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-06",
+        "heading": "The duck and the muddy ditch",
+        "blocks": [
+          {
+            "id": "m-p016",
+            "text": "A white duck with bright yellow feet swam over. She wondered why he had such a peculiar shape. The Rocket explained that he was a very grand firework with important public duties."
+          },
+          {
+            "id": "m-p017",
+            "text": "‘Can you do anything useful?’ asked the duck. The Rocket said that being useful was not nearly as important as being remarkable. The duck, who had a family to look after, decided it was time for her dinner."
+          },
+          {
+            "id": "m-p018",
+            "text": "Later two boys saw the strange object in the ditch. They did not touch it, but told a responsible grown-up, who understood that an old firework needed to be dealt with safely."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-07",
+        "heading": "A very remarkable sensation",
+        "blocks": [
+          {
+            "id": "m-p019",
+            "text": "In this fairy tale, the fireworks expert took the old Rocket away. He eventually had one last chance to sparkle, far from the village and under the expert's care. ‘At last!’ cried the Rocket. ‘Everyone will see how remarkable I am!’"
+          },
+          {
+            "id": "m-p020",
+            "text": "But it was daylight, and there was no audience. His tiny final sparkle vanished almost at once. A goose nearby heard a little rustle and hurried into the pond, rather surprised."
+          },
+          {
+            "id": "m-p021",
+            "text": "‘I knew I should create a great sensation!’ the Rocket declared. Nobody had heard him, of course. His adventure was over, and the world went on quite happily without knowing how important he thought he was."
+          }
+        ]
+      }
+    ],
+    "characterContinuity": "Same expressive tall fanciful non-technical Rocket shape with small face; round Catherine Wheel, round Squib, tall Roman Candle, Fire-balloon, Bengal Light appear as abstract story characters, not real instruction images. Consistent palace, golden swan sledge with six reindeer, prince golden hair and violet eyes, adult Russian princess silver attire, small green frog, four-winged dragonfly, white duck with yellow webbed feet, goose. Children never handle fireworks; no ignition, components, assembly, flame contact or realistic hardware details."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "original-01",
+      "anchor": "cover",
+      "prompt": "Expressive tall fanciful rocket character among stylised firework characters and flowers, distant palace fireworks already in sky, storybook painted fantasy, no text or real device detail.",
+      "alt": "The proud Rocket stands among other fireworks in a royal garden.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-02",
+      "anchor": "m-p001",
+      "prompt": "Golden swan sledge with six anatomically plausible reindeer, warmly dressed princess arriving at snowy palace.",
+      "alt": "A princess arrives in a golden swan-shaped sledge.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-03",
+      "anchor": "m-p002",
+      "prompt": "Adult prince and princess at Rose-dance in richly lit ballroom, smiling and fully clothed.",
+      "alt": "The prince and princess celebrate at their wedding.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-04",
+      "anchor": "m-p003",
+      "prompt": "Little round Squib and tall Roman Candle as abstract fantasy characters in garden with yellow tulips, no construction details.",
+      "alt": "The fireworks admire the palace garden.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-05",
+      "anchor": "m-p004",
+      "prompt": "Tall pompous Rocket with abstract stick silhouette and simple face, Catherine Wheel round/hoop shape, garden evening.",
+      "alt": "The Rocket waits for the other fireworks to listen.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-06",
+      "anchor": "m-p006",
+      "prompt": "Bengal Light and Roman Candle react to Rocket's pompous speeches, no practical ignition forms.",
+      "alt": "The fireworks listen to the Rocket boast.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-07",
+      "anchor": "m-p009",
+      "prompt": "Proud tearful Rocket, two tiny beetles shelter under leaf, no drowning.",
+      "alt": "The Rocket cries while the little beetles move away.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-08",
+      "anchor": "m-p010",
+      "prompt": "Distant colourful fireworks over palace with wedding guests well back on terrace, display expert at safe distance, no equipment details.",
+      "alt": "Colourful fireworks brighten the midnight sky above the palace.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-09",
+      "anchor": "m-p011",
+      "prompt": "Damp Rocket remains lonely after distant fireworks, dark garden and fading sparkles.",
+      "alt": "The Rocket is left behind in the quiet garden.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-10",
+      "anchor": "m-p012",
+      "prompt": "Professional cleanup staff at distance and Rocket already in a muddy ditch, no hazardous objects handled or techniques.",
+      "alt": "The Rocket finds himself in a muddy ditch.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-11",
+      "anchor": "m-p013",
+      "prompt": "Jewelled-eye green mottled frog beside ditch, Rocket listening impatiently.",
+      "alt": "The frog talks to the Rocket beside the water.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-12",
+      "anchor": "m-p014",
+      "prompt": "Dragonfly with correctly four wings perches on reed, frog swimming away, Rocket grumpy.",
+      "alt": "A dragonfly speaks to the Rocket.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-13",
+      "anchor": "m-p016",
+      "prompt": "White duck with yellow webbed feet swims up to the Rocket, reflected light.",
+      "alt": "A white duck wonders about the Rocket.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-14",
+      "anchor": "m-p018",
+      "prompt": "Two boys point from a safe distance towards the ditch and tell a trusted adult, no touching.",
+      "alt": "Two boys tell a grown-up about the old firework.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-15",
+      "anchor": "m-p019",
+      "prompt": "Distant empty field with abstract tiny sparkle high in sky, professional care established only in text, no practical ignition depiction.",
+      "alt": "A tiny sparkle disappears in the bright sky.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-16",
+      "anchor": "m-p020",
+      "prompt": "Goose surprised by harmless rustle and waddles into pond, spring scene, no falling object collision.",
+      "alt": "A surprised goose hurries into the pond.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-17",
+      "anchor": "m-p021",
+      "prompt": "Peaceful bright landscape, animals carry on, no burnt rocket debris or fire details.",
+      "alt": "The world continues peacefully after the Rocket's adventure.",
+      "status": "planned only; no generated asset"
+    }
+  ],
+  "historicArt": [
+    {
+      "pdfLeaf": 127,
+      "printedPage": null,
+      "description": "Decorative title border with rocket and smoke",
+      "classicAnchor": "c-p001",
+      "disposition": "held; firework hardware motif",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 128,
+      "printedPage": null,
+      "description": "Stylised smoke ornament",
+      "classicAnchor": "c-p001",
+      "disposition": "held; firework motif, exact scene not necessary",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 129,
+      "printedPage": 105,
+      "description": "Small framed prince motif, separate illustrated initial T",
+      "classicAnchor": "c-p001",
+      "disposition": "qualified prince headpiece only; hold illustrated firework initial",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 130,
+      "printedPage": 106,
+      "description": "Prince and bride at foot of page",
+      "classicAnchor": "c-p002",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 131,
+      "printedPage": null,
+      "description": "Full colour plate The Russian Princess, swan sleigh and reindeer",
+      "classicAnchor": "c-p001",
+      "disposition": "qualified Classic cover candidate",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 134,
+      "printedPage": 108,
+      "description": "Small prince and princess silhouette/line drawing",
+      "classicAnchor": "c-p009",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 135,
+      "printedPage": 109,
+      "description": "Small low decoration associated with facing spread",
+      "classicAnchor": "c-p014",
+      "disposition": "held; motif unclear at contact size",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 136,
+      "printedPage": 110,
+      "description": "Roman Candle margin drawing",
+      "classicAnchor": "c-p015",
+      "disposition": "held; actual firework motif",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 137,
+      "printedPage": 111,
+      "description": "Tall firework margin drawing",
+      "classicAnchor": "c-p020",
+      "disposition": "held; actual firework motif",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 139,
+      "printedPage": 113,
+      "description": "Sparks/decorative firework motif",
+      "classicAnchor": "c-p027",
+      "disposition": "held; actual firework motif",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 140,
+      "printedPage": 114,
+      "description": "Exploding decoration lower margin",
+      "classicAnchor": null,
+      "disposition": "held; actual firework motif",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 142,
+      "printedPage": 116,
+      "description": "Narrow firework in page margin",
+      "classicAnchor": "c-p039",
+      "disposition": "held; actual firework motif",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 143,
+      "printedPage": 117,
+      "description": "Round anthropomorphic Fire-balloon head",
+      "classicAnchor": "c-p041",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 144,
+      "printedPage": 118,
+      "description": "Seated woman/bench illustration adjacent imagined child tragedy",
+      "classicAnchor": "c-p042",
+      "disposition": "held; exact emotional scene association uncertain",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 147,
+      "printedPage": 121,
+      "description": "Rocket/spark decoration beneath display passage",
+      "classicAnchor": "c-p057",
+      "disposition": "held; firework motif",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 148,
+      "printedPage": 122,
+      "description": "Spark plume margin illustration",
+      "classicAnchor": "c-p059",
+      "disposition": "held; firework motif",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 149,
+      "printedPage": null,
+      "description": "Full colour plate ‘Let the fireworks begin,’ with king directing attendants",
+      "classicAnchor": "c-p056",
+      "disposition": "held; historic caricature and scene need child-suitability review",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 151,
+      "printedPage": 123,
+      "description": "Framed frog head among reeds",
+      "classicAnchor": "c-p063",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 155,
+      "printedPage": 127,
+      "description": "Dragonfly decorative vignette",
+      "classicAnchor": "c-p074",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 156,
+      "printedPage": 128,
+      "description": "Duck outline beside water",
+      "classicAnchor": "c-p078",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 159,
+      "printedPage": 131,
+      "description": "Two children carrying objects near ditch",
+      "classicAnchor": "c-p088",
+      "disposition": "held; adjacent unsafe firework handling",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    },
+    {
+      "pdfLeaf": 162,
+      "printedPage": 134,
+      "description": "Spent firework/smoke tailpiece",
+      "classicAnchor": "c-p106",
+      "disposition": "held; firework motif",
+      "assetStatus": "Actual 1920 physical source contact inspected; final individual crop dimensions and finished continuity review pending."
+    }
+  ],
+  "promotionGate": {
+    "publicationEnabled": false,
+    "activationEnabled": false,
+    "requires": "Actual original art generation after reset; individual historical crop/asset child-suitability review, complete reader integration and protected CI, continuity and root release approval."
+  }
+}
