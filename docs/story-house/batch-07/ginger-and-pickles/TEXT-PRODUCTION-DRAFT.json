@@ -1,0 +1,265 @@
+{
+  "stage": "text-prepared-art-blocked",
+  "publication": {
+    "status": "draft"
+  },
+  "notice": "NOT a runtime book.json. Cover, illustrationSets and rights for generated images must only be created after actual assets exist and are verified. No runtime activation; no catalogue change.",
+  "id": "ginger-and-pickles",
+  "title": "Ginger and Pickles",
+  "description": "A village shop's generous credit turns into unpaid bills, and a new shopkeeper brings a cheerful fresh start.",
+  "catalogueBlurb": "A yellow cat, a little terrier and a shop that never collects its money.",
+  "tags": [
+    "classic-retelling",
+    "animals",
+    "village-life",
+    "humour"
+  ],
+  "year": 1909,
+  "defaultEditionId": "story-house",
+  "classicSource": {
+    "url": "https://www.gutenberg.org/files/14877/14877-h/14877-h.htm",
+    "sha256": "172248559f6b35877af8b08ea79ab5a898b202dc8fc2a5276e44fa3ae9fd7710",
+    "blocks": 63,
+    "words": 1108
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapterCount": 7,
+    "chapters": [
+      {
+        "id": "the-village-shop",
+        "title": "The Village Shop",
+        "path": "chapters/01.md",
+        "markdown": "<!-- block:the-village-shop-p01 -->\nAt the heart of a small village stood a shop with a cheerful sign: Ginger and Pickles. Inside were shelves of sugar, spotted handkerchiefs and shiny sweets. Dolls and rabbits came to buy their groceries.\n\n<!-- block:the-village-shop-p02 -->\nGinger, a yellow cat, and Pickles, a little terrier, ran the shop together. Some customers were nervous of them, especially the tiny mice and rabbits. The two shopkeepers agreed to treat every visitor politely.\n"
+      },
+      {
+        "id": "pay-another-day",
+        "title": "Pay Another Day",
+        "path": "chapters/02.md",
+        "markdown": "<!-- block:pay-another-day-p01 -->\nThe shop had a very unusual rule. You could carry away your shopping without paying, provided you promised to pay another day.\n\n<!-- block:pay-another-day-p02 -->\nPickles would write the amount in a great big notebook. The customers kept coming back, and the notebook quickly filled with names and numbers. But nobody put any coins in the till!\n"
+      },
+      {
+        "id": "empty-till",
+        "title": "The Empty Till",
+        "path": "chapters/03.md",
+        "markdown": "<!-- block:empty-till-p01 -->\nGinger and Pickles sold far more goods than the shopkeeper Tabitha Twitchit. Unlike them, however, Tabitha asked to be paid straight away.\n\n<!-- block:empty-till-p02 -->\nThere was so little money that Pickles and Ginger had to eat the things on their shelves for supper. They sat by candlelight, sharing a gloomy evening. Pickles worried because his dog licence needed paying for, too.\n"
+      },
+      {
+        "id": "doing-the-sums",
+        "title": "Doing the Sums",
+        "path": "chapters/04.md",
+        "markdown": "<!-- block:doing-the-sums-p01 -->\nIn the back room the two friends added up all the outstanding bills. Samuel Whiskers had a particularly long one.\n\n<!-- block:doing-the-sums-p02 -->\nPickles wondered where all the crackers had gone. Ginger reminded him that he had eaten them himself. The friends decided to send the bills out again and ask everyone to pay.\n"
+      },
+      {
+        "id": "the-unexpected-visitor",
+        "title": "The Unexpected Visitor",
+        "path": "chapters/05.md",
+        "markdown": "<!-- block:the-unexpected-visitor-p01 -->\nSuddenly they heard a noise in the shop. A tiny toy policeman stood by the counter, writing in a notebook. Pickles barked nervously, but the policeman paid him no attention.\n\n<!-- block:the-unexpected-visitor-p02 -->\nSoon the strange visitor was gone. An envelope lay on the counter. Inside was another bill, this time for taxes! The shopkeepers realised they could not afford to keep their shop open.\n"
+      },
+      {
+        "id": "closed-for-business",
+        "title": "Closed for Business",
+        "path": "chapters/06.md",
+        "markdown": "<!-- block:closed-for-business-p01 -->\nThey put up the shutters and went away. Ginger settled near the rabbit burrows, and Pickles found a new job.\n\n<!-- block:closed-for-business-p02 -->\nMeanwhile Tabitha raised her prices. Mr Dormouse and his daughter tried selling sweets and candles, but their candles melted in warm weather. The villagers missed having a good little shop.\n"
+      },
+      {
+        "id": "a-happy-new-shop",
+        "title": "A Happy New Shop",
+        "path": "chapters/07.md",
+        "markdown": "<!-- block:a-happy-new-shop-p01 -->\nThen Sally Henny Penny decided to open the shop again. Her shelves were full of wonderful bargains, and the villagers hurried through the door.\n\n<!-- block:a-happy-new-shop-p02 -->\nSally sometimes found counting the change a little confusing. But she always asked people to pay when they bought something, and there was something for everybody to enjoy.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "chapterCount": 7,
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "Ginger and Pickles",
+        "path": "editions/full-classic/pages/page-01.md",
+        "markdown": "<!-- block:b001 -->\nOnce upon a time there was a village shop. The name over the window was \"Ginger and Pickles.\"\n\n<!-- block:b002 -->\nIt was a little small shop just the right size for Dolls—Lucinda and Jane Doll-cook always bought their groceries at Ginger and Pickles.\n\n<!-- block:b003 -->\nThe counter inside was a convenient height for rabbits. Ginger and Pickles sold red spotty pocket-handkerchiefs at a penny three farthings.\n\n<!-- block:b004 -->\nThey also sold sugar, and snuff and galoshes.\n\n<!-- block:b005 -->\nIn fact, although it was such a small shop it sold nearly everything—except a few things that you want in a hurry—like bootlaces, hair-pins and mutton chops.\n\n<!-- block:b006 -->\nGinger and Pickles were the people who kept the shop. Ginger was a yellow tom-cat, and Pickles was a terrier.\n\n<!-- block:b007 -->\nThe rabbits were always a little bit afraid of Pickles.\n\n<!-- block:b008 -->\nThe shop was also patronized by mice—only the mice were rather afraid of Ginger.\n\n<!-- block:b009 -->\nGinger usually requested Pickles to serve them, because he said it made his mouth water.\n\n<!-- block:b010 -->\n\"I cannot bear,\" said he, \"to see them going out at the door carrying their little parcels.\"\n\n<!-- block:b011 -->\n\"I have the same feeling about rats,\" replied Pickles, \"but it would never do to eat our own customers; they would leave us and go to Tabitha Twitchit's.\"\n\n<!-- block:b012 -->\n\"On the contrary, they would go nowhere,\" replied Ginger gloomily.\n\n<!-- block:b013 -->\n(Tabitha Twitchit kept the only other shop in the village. She did not give credit.)\n",
+        "sourceBlocks": [
+          1,
+          13
+        ]
+      },
+      {
+        "id": "page-02",
+        "title": "Ginger and Pickles",
+        "path": "editions/full-classic/pages/page-02.md",
+        "markdown": "<!-- block:b014 -->\nGinger and Pickles gave unlimited credit.\n\n<!-- block:b015 -->\nNow the meaning of \"credit\" is this—when a customer buys a bar of soap, instead of the customer pulling out a purse and paying for it—she says she will pay another time.\n\n<!-- block:b016 -->\nAnd Pickles makes a low bow and says, \"With pleasure, madam,\" and it is written down in a book.\n\n<!-- block:b017 -->\nThe customers come again and again, and buy quantities, in spite of being afraid of Ginger and Pickles.\n\n<!-- block:b018 -->\nBut there is no money in what is called the \"till.\"\n\n<!-- block:b019 -->\nThe customers came in crowds every day and bought quantities, especially the toffee customers. But there was always no money; they never paid for as much as a pennyworth of peppermints.\n\n<!-- block:b020 -->\nBut the sales were enormous, ten times as large as Tabitha Twitchit's.\n",
+        "sourceBlocks": [
+          14,
+          20
+        ]
+      },
+      {
+        "id": "page-03",
+        "title": "Ginger and Pickles",
+        "path": "editions/full-classic/pages/page-03.md",
+        "markdown": "<!-- block:b021 -->\nAs there was always no money, Ginger and Pickles were obliged to eat their own goods.\n\n<!-- block:b022 -->\nPickles ate biscuits and Ginger ate a dried haddock.\n\n<!-- block:b023 -->\nThey ate them by candle-light after the shop was closed.\n\n<!-- block:b024 -->\nWhen it came to Jan. 1st there was still no money, and Pickles was unable to buy a dog licence.\n\n<!-- block:b025 -->\n\"It is very unpleasant, I am afraid of the police,\" said Pickles.\n\n<!-- block:b026 -->\n\"It is your own fault for being a terrier; I do not require a licence, and neither does Kep, the Collie dog.\"\n\n<!-- block:b027 -->\n\"It is very uncomfortable, I am afraid I shall be summoned. I have tried in vain to get a licence upon credit at the Post Office;\" said Pickles. \"The place is full of policemen. I met one as I was coming home.\"\n\n<!-- block:b028 -->\n\"Let us send in the bill again to Samuel Whiskers, Ginger, he owes 22/9 for bacon.\"\n\n<!-- block:b029 -->\n\"I do not believe that he intends to pay at all,\" replied Ginger.\n\n<!-- block:b030 -->\n\"And I feel sure that Anna Maria pockets things—Where are all the cream crackers?\"\n\n<!-- block:b031 -->\n\"You have eaten them yourself,\" replied Ginger.\n",
+        "sourceBlocks": [
+          21,
+          31
+        ]
+      },
+      {
+        "id": "page-04",
+        "title": "Ginger and Pickles",
+        "path": "editions/full-classic/pages/page-04.md",
+        "markdown": "<!-- block:b032 -->\nGinger and Pickles retired into the back parlour.\n\n<!-- block:b033 -->\nThey did accounts. They added up sums and sums, and sums.\n\n<!-- block:b034 -->\n\"Samuel Whiskers has run up a bill as long as his tail; he has had an ounce and three-quarters of snuff since October.\"\n\n<!-- block:b035 -->\n\"What is seven pounds of butter at 1/3, and a stick of sealing wax and four matches?\"\n\n<!-- block:b036 -->\n\"Send in all the bills again to everybody 'with compts,'\" replied Ginger.\n",
+        "sourceBlocks": [
+          32,
+          36
+        ]
+      },
+      {
+        "id": "page-05",
+        "title": "Ginger and Pickles",
+        "path": "editions/full-classic/pages/page-05.md",
+        "markdown": "<!-- block:b037 -->\nAfter a time they heard a noise in the shop, as if something had been pushed in at the door. They came out of the back parlour. There was an envelope lying on the counter, and a policeman writing in a note-book!\n\n<!-- block:b038 -->\nPickles nearly had a fit, he barked and he barked and made little rushes.\n\n<!-- block:b039 -->\n\"Bite him, Pickles! bite him!\" spluttered Ginger behind a sugar-barrel, \"he's only a German doll!\"\n\n<!-- block:b040 -->\nThe policeman went on writing in his notebook; twice he put his pencil in his mouth, and once he dipped it in the treacle.\n\n<!-- block:b041 -->\nPickles barked till he was hoarse. But still the policeman took no notice. He had bead eyes, and his helmet was sewed on with stitches.\n\n<!-- block:b042 -->\nAt length on his last little rush—Pickles found that the shop was empty. The policeman had disappeared.\n\n<!-- block:b043 -->\nBut the envelope remained.\n\n<!-- block:b044 -->\n\"Do you think that he has gone to fetch a real live policeman? I am afraid it is a summons,\" said Pickles.\n\n<!-- block:b045 -->\n\"No,\" replied Ginger, who had opened the envelope, \"it is the rates and taxes, £3 19 11-3/4.\"\n\n<!-- block:b046 -->\n\"This is the last straw,\" said Pickles, \"let us close the shop.\"\n",
+        "sourceBlocks": [
+          37,
+          46
+        ]
+      },
+      {
+        "id": "page-06",
+        "title": "Ginger and Pickles",
+        "path": "editions/full-classic/pages/page-06.md",
+        "markdown": "<!-- block:b047 -->\nThey put up the shutters, and left. But they have not removed from the neighbourhood. In fact some people wish they had gone further.\n\n<!-- block:b048 -->\nGinger is living in the warren. I do not know what occupation he pursues; he looks stout and comfortable.\n\n<!-- block:b049 -->\nPickles is at present a gamekeeper.\n\n<!-- block:b050 -->\nThe closing of the shop caused great inconvenience. Tabitha Twitchit immediately raised the price of everything a half-penny; and she continued to refuse to give credit.\n\n<!-- block:b051 -->\nOf course there are the tradesmen's carts—the butcher, the fish-man and Timothy Baker.\n\n<!-- block:b052 -->\nBut a person cannot live on \"seed wigs\" and sponge-cake and butter-buns—not even when the sponge-cake is as good as Timothy's!\n\n<!-- block:b053 -->\nAfter a time Mr. John Dormouse and his daughter began to sell peppermints and candles.\n\n<!-- block:b054 -->\nBut they did not keep \"self-fitting sixes\"; and it takes five mice to carry one seven inch candle.\n\n<!-- block:b055 -->\nBesides—the candles which they sell behave very strangely in warm weather.\n\n<!-- block:b056 -->\nAnd Miss Dormouse refused to take back the ends when they were brought back to her with complaints.\n\n<!-- block:b057 -->\nAnd when Mr. John Dormouse was complained to, he stayed in bed, and would say nothing but \"very snug;\" which is not the way to carry on a retail business.\n",
+        "sourceBlocks": [
+          47,
+          57
+        ]
+      },
+      {
+        "id": "page-07",
+        "title": "Ginger and Pickles",
+        "path": "editions/full-classic/pages/page-07.md",
+        "markdown": "<!-- block:b058 -->\nSo everybody was pleased when Sally Henny Penny sent out a printed poster to say that she was going to re-open the shop—Henny's Opening Sale! Grand co-operative Jumble! Penny's penny prices! Come buy, come try, come buy!\"\n\n<!-- block:b059 -->\nThe poster really was most 'ticing.\n\n<!-- block:b060 -->\nThere was a rush upon the opening day. The shop was crammed with customers, and there were crowds of mice upon the biscuit canisters.\n\n<!-- block:b061 -->\nSally Henny Penny gets rather flustered when she tries to count out change, and she insists on being paid cash; but she is quite harmless.\n\n<!-- block:b062 -->\nAnd she has laid in a remarkable assortment of bargains.\n\n<!-- block:b063 -->\nThere is something to please everybody.\n",
+        "sourceBlocks": [
+          58,
+          63
+        ]
+      }
+    ]
+  },
+  "visualBible": "Landscape 3:2 original illuminated watercolor/gouache, delicate pencil, painterly Edwardian miniature village. Ginger upright yellow ginger-tabby tomcat cream muzzle, same green waistcoat/ivory shirt, long slim tail. Pickles small rough-coated white-and-tan terrier, teal vest and burgundy bow tie, short tail. Tiny rabbit/doll/mouse scale, same oak counter, jars, shop door and shutters. Sally Henny Penny warm brown hen. No title lettering, threatening violence, extra limbs or modern objects.",
+  "plannedArt": [
+    {
+      "id": "generated-01-the-village-shop",
+      "plannedDestination": "illustrations/generated/ginger-and-pickles-01-the-village-shop.webp",
+      "status": "not-generated",
+      "scene": "Warm village shop, upright yellow cat Ginger and small rough-coated terrier Pickles behind counter, tiny doll and rabbit customers, handkerchiefs and jars. No signage text needed.",
+      "modern": {
+        "chapterId": "the-village-shop",
+        "blockId": "the-village-shop-p01"
+      },
+      "classic": {
+        "chapterId": "page-01",
+        "blockId": "b001"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-02-pay-another-day",
+      "plannedDestination": "illustrations/generated/ginger-and-pickles-02-pay-another-day.webp",
+      "status": "not-generated",
+      "scene": "Same shop and characters; polite Pickles writes in ledger while rabbit collects wrapped soap; empty till clearly visible.",
+      "modern": {
+        "chapterId": "pay-another-day",
+        "blockId": "pay-another-day-p02"
+      },
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "b016"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-03-empty-till",
+      "plannedDestination": "illustrations/generated/ginger-and-pickles-03-empty-till.webp",
+      "status": "not-generated",
+      "scene": "Evening in dim shop, candle, Pickles biscuits and Ginger fish, both worried but gentle.",
+      "modern": {
+        "chapterId": "empty-till",
+        "blockId": "empty-till-p02"
+      },
+      "classic": {
+        "chapterId": "page-03",
+        "blockId": "b023"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-04-doing-the-sums",
+      "plannedDestination": "illustrations/generated/ginger-and-pickles-04-doing-the-sums.webp",
+      "status": "not-generated",
+      "scene": "Two shopkeepers accounting at cluttered little table, ledger and papers, empty cracker plate. No readable invented numbers.",
+      "modern": {
+        "chapterId": "doing-the-sums",
+        "blockId": "doing-the-sums-p01"
+      },
+      "classic": {
+        "chapterId": "page-04",
+        "blockId": "b033"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-05-the-unexpected-visitor",
+      "plannedDestination": "illustrations/generated/ginger-and-pickles-05-the-unexpected-visitor.webp",
+      "status": "not-generated",
+      "scene": "Toy policeman with stitched helmet on counter, sealed envelope, worried terrier and cat at safe distance; whimsical, no threatening violence.",
+      "modern": {
+        "chapterId": "the-unexpected-visitor",
+        "blockId": "the-unexpected-visitor-p01"
+      },
+      "classic": {
+        "chapterId": "page-05",
+        "blockId": "b037"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-06-closed-for-business",
+      "plannedDestination": "illustrations/generated/ginger-and-pickles-06-closed-for-business.webp",
+      "status": "not-generated",
+      "scene": "Closed shutters with orderly village path, customers with baskets walking past, tiny Dormouse's candles softening, no printed words.",
+      "modern": {
+        "chapterId": "closed-for-business",
+        "blockId": "closed-for-business-p02"
+      },
+      "classic": {
+        "chapterId": "page-06",
+        "blockId": "b055"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-07-a-happy-new-shop",
+      "plannedDestination": "illustrations/generated/ginger-and-pickles-07-a-happy-new-shop.webp",
+      "status": "not-generated",
+      "scene": "Friendly brown hen Sally behind same shop counter receiving coins; bustling friendly rabbits, dolls and mice; shelves well stocked.",
+      "modern": {
+        "chapterId": "a-happy-new-shop",
+        "blockId": "a-happy-new-shop-p01"
+      },
+      "classic": {
+        "chapterId": "page-07",
+        "blockId": "b060"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    }
+  ],
+  "coverCandidateIds": [
+    "generated-01-the-village-shop",
+    "generated-07-a-happy-new-shop"
+  ],
+  "historicArt": "held; no assets declared",
+  "knownBlocker": "Image generation HTTP 429 team usage limit; no image generated. Resume only after provider stated reset and root approves exact stage."
+}

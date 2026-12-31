@@ -1,0 +1,296 @@
+{
+  "stage": "text-prepared-art-blocked",
+  "publication": {
+    "status": "draft"
+  },
+  "notice": "NOT a runtime book.json. Cover, illustrationSets and rights for generated images must only be created after actual assets exist and are verified. No runtime activation; no catalogue change.",
+  "id": "the-tale-of-johnny-town-mouse",
+  "title": "The Tale of Johnny Town-Mouse",
+  "description": "Timmy Willie and Johnny discover that a different sort of home can suit each of them perfectly.",
+  "catalogueBlurb": "Two mouse friends discover that town and country have different kinds of happiness.",
+  "tags": [
+    "classic-retelling",
+    "mice",
+    "friendship",
+    "home"
+  ],
+  "year": 1918,
+  "defaultEditionId": "story-house",
+  "classicSource": {
+    "url": "https://www.gutenberg.org/cache/epub/15284/pg15284-images.html",
+    "sha256": "ab5df0bd7d3a777e1da0a87c9034a15dc7159b80f382dc69699210c91c44dd19",
+    "blocks": 34,
+    "words": 1277
+  },
+  "modern": {
+    "id": "story-house",
+    "readingMode": "flowing",
+    "chapterCount": 8,
+    "chapters": [
+      {
+        "id": "peas-in-a-hamper",
+        "title": "Peas in a Hamper",
+        "path": "chapters/01.md",
+        "markdown": "<!-- block:peas-in-a-hamper-p01 -->\nTimmy Willie was a little mouse who lived in a beautiful country garden. One morning he discovered a basket full of vegetables beside the garden gate.\n\n<!-- block:peas-in-a-hamper-p02 -->\nHe squeezed through a gap in the wicker and tasted some sweet peas. They were so delicious that he forgot where he was and fell asleep.\n"
+      },
+      {
+        "id": "a-bumpy-ride",
+        "title": "A Bumpy Ride",
+        "path": "chapters/02.md",
+        "markdown": "<!-- block:a-bumpy-ride-p01 -->\nTimmy woke up with a start. Someone was lifting the basket into a horse-drawn cart! It rattled along the road for miles.\n\n<!-- block:a-bumpy-ride-p02 -->\nAt last the hamper arrived in a busy town house. The kitchen was full of sounds: clattering dishes, barking dogs and a singing bird. Timmy had never heard anything quite so noisy.\n"
+      },
+      {
+        "id": "a-surprising-dinner",
+        "title": "A Surprising Dinner",
+        "path": "chapters/03.md",
+        "markdown": "<!-- block:a-surprising-dinner-p01 -->\nWhen the cook opened the basket, Timmy jumped out. He hurried into a tiny hole in the wall and tumbled straight into a very elegant mouse dinner party.\n\n<!-- block:a-surprising-dinner-p02 -->\nThe host, Johnny Town-Mouse, was surprised at first. But he quickly welcomed Timmy and introduced his friends, who all wore splendid little white ties.\n"
+      },
+      {
+        "id": "a-noisy-house",
+        "title": "A Noisy House",
+        "path": "chapters/04.md",
+        "markdown": "<!-- block:a-noisy-house-p01 -->\nThe town mice offered Timmy a delicious dinner with lots of little courses. But the unfamiliar food and the constant noise made him nervous. The other mice brought sweet treats down from the kitchen, sometimes narrowly escaping the cat.\n\n<!-- block:a-noisy-house-p02 -->\nJohnny offered his guest a soft sofa cushion to sleep in. Yet Timmy could smell the cat, so he chose to spend the night near the fireplace instead.\n"
+      },
+      {
+        "id": "missing-his-garden",
+        "title": "Missing His Garden",
+        "path": "chapters/05.md",
+        "markdown": "<!-- block:missing-his-garden-p01 -->\nAfter a few days, Johnny noticed that Timmy was tired and homesick. Timmy told him about his sandy burrow, his stored seeds and the flowers outside. He missed listening to the birds, bees and lambs.\n\n<!-- block:missing-his-garden-p02 -->\nJohnny thought the garden sounded rather quiet, but he wanted his friend to feel better. He explained that the empty vegetable hamper went back to the garden every Saturday.\n"
+      },
+      {
+        "id": "home-at-last",
+        "title": "Home at Last",
+        "path": "chapters/06.md",
+        "markdown": "<!-- block:home-at-last-p01 -->\nTimmy said goodbye to his new friends and climbed into the hamper with a little cake and a cabbage leaf. Soon the cart carried him home.\n\n<!-- block:home-at-last-p02 -->\nHow wonderful to sit in his own garden again! On Saturdays, Timmy looked out for Johnny, who had half promised to visit.\n"
+      },
+      {
+        "id": "a-visitor-in-spring",
+        "title": "A Visitor in Spring",
+        "path": "chapters/07.md",
+        "markdown": "<!-- block:a-visitor-in-spring-p01 -->\nWinter passed, and one spring day Timmy was warming his fur in the sunshine when he saw Johnny walking along the path with a smart little brown bag.\n\n<!-- block:a-visitor-in-spring-p02 -->\nTimmy welcomed him and suggested herb pudding in the sun. But Johnny was worried about the damp earth, and he jumped at the sound of a cow. Timmy gently explained that it was only their enormous, friendly neighbour.\n"
+      },
+      {
+        "id": "every-mouse-has-a-home",
+        "title": "Every Mouse Has a Home",
+        "path": "chapters/08.md",
+        "markdown": "<!-- block:every-mouse-has-a-home-p01 -->\nJohnny told Timmy about the commotion back in town. Then a lawn-mower made a dreadful noise, and Timmy explained that it was nothing to worry about. The grass clippings would make a lovely soft bed.\n\n<!-- block:every-mouse-has-a-home-p02 -->\nTimmy was sure Johnny would want to stay. But as soon as he could, Johnny travelled back to town. It had been far too quiet for his liking! Timmy loved his garden, Johnny loved his town, and both were happy in their own homes.\n"
+      }
+    ]
+  },
+  "classic": {
+    "id": "full-classic",
+    "readingMode": "paged-prose",
+    "chapterCount": 8,
+    "pages": [
+      {
+        "id": "page-01",
+        "title": "The Tale of Johnny Town-Mouse",
+        "path": "editions/full-classic/pages/page-01.md",
+        "markdown": "<!-- block:b001 -->\nJohnny Town-mouse was born in a cupboard. Timmy Willie was born in a garden. Timmy Willie was a little country mouse who went to town by mistake in a hamper. The gardener sent vegetables to town once a week by carrier; he packed them in a big hamper.\n\n<!-- block:b002 -->\nThe gardener left the hamper by the garden gate, so that the carrier could pick it up when he passed. Timmy Willie crept in through a hole in the wicker-work, and after eating some peas—Timmy Willie fell fast asleep.\n",
+        "sourceBlocks": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "page-02",
+        "title": "The Tale of Johnny Town-Mouse",
+        "path": "editions/full-classic/pages/page-02.md",
+        "markdown": "<!-- block:b003 -->\nHe awoke in a fright, while the hamper was being lifted into the carrier's cart. Then there was a jolting, and a clattering of horse's feet; other packages were thrown in; for miles and miles—jolt—jolt—jolt! and Timmy Willie trembled amongst the jumbled up vegetables.\n\n<!-- block:b004 -->\nAt last the cart stopped at a house, where the hamper was taken out, carried in, and set down. The cook gave the carrier sixpence; the back door banged, and the cart rumbled away. But there was no quiet; there seemed to be hundreds of carts passing. Dogs barked; boys whistled in the street; the cook laughed, the parlour maid ran up and down-stairs; and a canary sang like a steam engine.\n\n<!-- block:b005 -->\nTimmy Willie, who had lived all his life in a garden, was almost frightened to death. Presently the cook opened the hamper and began to unpack the vegetables. Out sprang the terrified Timmy Willie.\n",
+        "sourceBlocks": [
+          3,
+          5
+        ]
+      },
+      {
+        "id": "page-03",
+        "title": "The Tale of Johnny Town-Mouse",
+        "path": "editions/full-classic/pages/page-03.md",
+        "markdown": "<!-- block:b006 -->\nUp jumped the cook on a chair, exclaiming \"A mouse! a mouse! Call the cat! Fetch me the poker, Sarah!\" Timmy Willie did not wait for Sarah with the poker; he rushed along the skirting board till he came to a little hole, and in he popped.\n\n<!-- block:b007 -->\nHe dropped half a foot, and crashed into the middle of a mouse dinner party, breaking three glasses.—\"Who in the world is this?\" inquired Johnny Town-mouse. But after the first exclamation of surprise he instantly recovered his manners.\n\n<!-- block:b008 -->\nWith the utmost politeness he introduced Timmy Willie to nine other mice, all with long tails and white neckties. Timmy Willie's own tail was insignificant. Johnny Town-mouse and his friends noticed it; but they were too well bred to make personal remarks; only one of them asked Timmy Willie if he had ever been in a trap?\n",
+        "sourceBlocks": [
+          6,
+          8
+        ]
+      },
+      {
+        "id": "page-04",
+        "title": "The Tale of Johnny Town-Mouse",
+        "path": "editions/full-classic/pages/page-04.md",
+        "markdown": "<!-- block:b009 -->\nThe dinner was of eight courses; not much of anything, but truly elegant. All the dishes were unknown to Timmy Willie, who would have been a little afraid of tasting them; only he was very hungry, and very anxious to behave with company manners. The continual noise upstairs made him so nervous, that he dropped a plate. \"Never mind, they don't belong to us,\" said Johnny.\n\n<!-- block:b010 -->\n\"Why don't those youngsters come back with the dessert?\" It should be explained that two young mice, who were waiting on the others, went skirmishing upstairs to the kitchen between courses. Several times they had come tumbling in, squeaking and laughing; Timmy Willie learnt with horror that they were being chased by the cat. His appetite failed, he felt faint. \"Try some jelly?\" said Johnny Town-mouse.\n\n<!-- block:b011 -->\n\"No? Would you rather go to bed? I will show you a most comfortable sofa pillow.\"\n\n<!-- block:b012 -->\nThe sofa pillow had a hole in it. Johnny Town-mouse quite honestly recommended it as the best bed, kept exclusively for visitors. But the sofa smelt of cat. Timmy Willie preferred to spend a miserable night under the fender.\n\n<!-- block:b013 -->\nIt was just the same next day. An excellent breakfast was provided—for mice accustomed to eat bacon; but Timmy Willie had been reared on roots and salad. Johnny Town-mouse and his friends racketted about under the floors, and came boldly out all over the house in the evening. One particularly loud crash had been caused by Sarah tumbling downstairs with the tea-tray; there were crumbs and sugar and smears of jam to be collected, in spite of the cat.\n",
+        "sourceBlocks": [
+          9,
+          13
+        ]
+      },
+      {
+        "id": "page-05",
+        "title": "The Tale of Johnny Town-Mouse",
+        "path": "editions/full-classic/pages/page-05.md",
+        "markdown": "<!-- block:b014 -->\nTimmy Willie longed to be at home in his peaceful nest in a sunny bank. The food disagreed with him; the noise prevented him from sleeping. In a few days he grew so thin that Johnny Town-mouse noticed it, and questioned him. He listened to Timmy Willie's story and inquired about the garden. \"It sounds rather a dull place? What do you do when it rains?\"\n\n<!-- block:b015 -->\n\"When it rains, I sit in my little sandy burrow and shell corn and seeds from my Autumn store. I peep out at the throstles and blackbirds on the lawn, and my friend Cock Robin. And when the sun comes out again, you should see my garden and the flowers—roses and pinks and pansies—no noise except the birds and bees, and the lambs in the meadows.\"\n\n<!-- block:b016 -->\n\"There goes that cat again!\" exclaimed Johnny Town-mouse. When they had taken refuge in the coal-cellar he resumed the conversation; \"I confess I am a little disappointed; we have endeavoured to entertain you, Timothy William.\"\n\n<!-- block:b017 -->\n\"Oh yes, yes, you have been most kind; but I do feel so ill,\" said Timmy Willie.\n\n<!-- block:b018 -->\n\"It may be that your teeth and digestion are unaccustomed to our food; perhaps it might be wiser for you to return in the hamper.\"\n\n<!-- block:b019 -->\n\"Oh? Oh!\" cried Timmy Willie.\n\n<!-- block:b020 -->\n\"Why of course for the matter of that we could have sent you back last week,\" said Johnny rather huffily—\"did you not know that the hamper goes back empty on Saturdays?\"\n",
+        "sourceBlocks": [
+          14,
+          20
+        ]
+      },
+      {
+        "id": "page-06",
+        "title": "The Tale of Johnny Town-Mouse",
+        "path": "editions/full-classic/pages/page-06.md",
+        "markdown": "<!-- block:b021 -->\nSo Timmy Willie said good-bye to his new friends, and hid in the hamper with a crumb of cake and a withered cabbage leaf; and after much jolting, he was set down safely in his own garden.\n\n<!-- block:b022 -->\nSometimes on Saturdays he went to look at the hamper lying by the gate, but he knew better than to get in again. And nobody got out, though Johnny Town-mouse had half promised a visit.\n",
+        "sourceBlocks": [
+          21,
+          22
+        ]
+      },
+      {
+        "id": "page-07",
+        "title": "The Tale of Johnny Town-Mouse",
+        "path": "editions/full-classic/pages/page-07.md",
+        "markdown": "<!-- block:b023 -->\nThe winter passed; the sun came out again; Timmy Willie sat by his burrow warming his little fur coat and sniffing the smell of violets and spring grass. He had nearly forgotten his visit to town. When up the sandy path all spick and span with a brown leather bag came Johnny Town-mouse!\n\n<!-- block:b024 -->\nTimmy Willie received him with open arms. \"You have come at the best of all the year, we will have herb pudding and sit in the sun.\"\n\n<!-- block:b025 -->\n\"H'm'm! it is a little damp,\" said Johnny Town-mouse, who was carrying his tail under his arm, out of the mud.\n\n<!-- block:b026 -->\n\"What is that fearful noise?\" he started violently.\n\n<!-- block:b027 -->\n\"That?\" said Timmy Willie, \"that is only a cow; I will beg a little milk, they are quite harmless, unless they happen to lie down upon you. How are all our friends?\"\n",
+        "sourceBlocks": [
+          23,
+          27
+        ]
+      },
+      {
+        "id": "page-08",
+        "title": "The Tale of Johnny Town-Mouse",
+        "path": "editions/full-classic/pages/page-08.md",
+        "markdown": "<!-- block:b028 -->\nJohnny's account was rather middling. He explained why he was paying his visit so early in the season; the family had gone to the sea-side for Easter; the cook was doing spring cleaning, on board wages, with particular instructions to clear out the mice. There were four kittens, and the cat had killed the canary.\n\n<!-- block:b029 -->\n\"They say we did it; but I know better,\" said Johnny Town-mouse. \"Whatever is that fearful racket?\"\n\n<!-- block:b030 -->\n\"That is only the lawn-mower; I will fetch some of the grass clippings presently to make your bed. I am sure you had better settle in the country, Johnny.\"\n\n<!-- block:b031 -->\n\"H'm'm—we shall see by Tuesday week; the hamper is stopped while they are at the sea-side.\"\n\n<!-- block:b032 -->\n\"I am sure you will never want to live in town again,\" said Timmy Willie.\n\n<!-- block:b033 -->\nBut he did. He went back in the very next hamper of vegetables; he said it was too quiet!!\n\n<!-- block:b034 -->\nOne place suits one person, another place suits another person. For my part I prefer to live in the country, like Timmy Willie.\n",
+        "sourceBlocks": [
+          28,
+          34
+        ]
+      }
+    ]
+  },
+  "visualBible": "Landscape 3:2 original hand-painted watercolor and gouache, warm historical setting. Timmy Willie small russet-brown mouse with cream chest, plain short tail, no formal wear. Johnny taller upright brown mouse, long tail, tailored deep blue jacket, white necktie, cream shirt, dark trousers, same brown leather travel bag in spring visit. Same wicker vegetable hamper and garden gate, sunny earth burrow and town kitchen under-floor rooms. No exaggerated anatomy, injury, modern objects, text or lettering.",
+  "plannedArt": [
+    {
+      "id": "generated-01-peas-in-a-hamper",
+      "plannedDestination": "illustrations/generated/the-tale-of-johnny-town-mouse-01-peas-in-a-hamper.webp",
+      "status": "not-generated",
+      "scene": "Small russet-brown Timmy Willie with short plain tail, garden flowers and closed gate, wicker vegetable hamper with fresh peas.",
+      "modern": {
+        "chapterId": "peas-in-a-hamper",
+        "blockId": "peas-in-a-hamper-p02"
+      },
+      "classic": {
+        "chapterId": "page-01",
+        "blockId": "b002"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-02-a-bumpy-ride",
+      "plannedDestination": "illustrations/generated/the-tale-of-johnny-town-mouse-02-a-bumpy-ride.webp",
+      "status": "not-generated",
+      "scene": "Hamper on horse cart with countryside giving way to town, tiny Timmy peeping through wicker. Warm historical watercolor.",
+      "modern": {
+        "chapterId": "a-bumpy-ride",
+        "blockId": "a-bumpy-ride-p01"
+      },
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "b003"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-03-a-surprising-dinner",
+      "plannedDestination": "illustrations/generated/the-tale-of-johnny-town-mouse-03-a-surprising-dinner.webp",
+      "status": "not-generated",
+      "scene": "Timmy tumbling beside table with tipped glasses but no broken-glass injury; upright brown Johnny, tailored jacket and white tie, nine formally dressed mice.",
+      "modern": {
+        "chapterId": "a-surprising-dinner",
+        "blockId": "a-surprising-dinner-p02"
+      },
+      "classic": {
+        "chapterId": "page-03",
+        "blockId": "b007"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-04-a-noisy-house",
+      "plannedDestination": "illustrations/generated/the-tale-of-johnny-town-mouse-04-a-noisy-house.webp",
+      "status": "not-generated",
+      "scene": "Small Timmy looking uncertain beside lavish mouse meal, Johnny kind, cat silhouette far outside tiny safe doorway. No actual chase or harm.",
+      "modern": {
+        "chapterId": "a-noisy-house",
+        "blockId": "a-noisy-house-p01"
+      },
+      "classic": {
+        "chapterId": "page-04",
+        "blockId": "b010"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-05-missing-his-garden",
+      "plannedDestination": "illustrations/generated/the-tale-of-johnny-town-mouse-05-missing-his-garden.webp",
+      "status": "not-generated",
+      "scene": "Johnny thoughtfully listens to tired Timmy in cosy cellar; gentle thought-like vignette of sunny flower garden.",
+      "modern": {
+        "chapterId": "missing-his-garden",
+        "blockId": "missing-his-garden-p02"
+      },
+      "classic": {
+        "chapterId": "page-05",
+        "blockId": "b016"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-06-home-at-last",
+      "plannedDestination": "illustrations/generated/the-tale-of-johnny-town-mouse-06-home-at-last.webp",
+      "status": "not-generated",
+      "scene": "Timmy settles on sunny garden bank next to familiar hamper, cheeky robin, warm peace.",
+      "modern": {
+        "chapterId": "home-at-last",
+        "blockId": "home-at-last-p01"
+      },
+      "classic": {
+        "chapterId": "page-06",
+        "blockId": "b021"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-07-a-visitor-in-spring",
+      "plannedDestination": "illustrations/generated/the-tale-of-johnny-town-mouse-07-a-visitor-in-spring.webp",
+      "status": "not-generated",
+      "scene": "Same Timmy welcomes smart Johnny and brown leather bag beside burrow; distant cow on sunny meadow, Johnny holding long tail away from mud.",
+      "modern": {
+        "chapterId": "a-visitor-in-spring",
+        "blockId": "a-visitor-in-spring-p01"
+      },
+      "classic": {
+        "chapterId": "page-07",
+        "blockId": "b023"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    },
+    {
+      "id": "generated-08-every-mouse-has-a-home",
+      "plannedDestination": "illustrations/generated/the-tale-of-johnny-town-mouse-08-every-mouse-has-a-home.webp",
+      "status": "not-generated",
+      "scene": "The two mice say friendly goodbye near garden hamper and path; final split vignette leafy burrow and warm town cupboard, both safe and content.",
+      "modern": {
+        "chapterId": "every-mouse-has-a-home",
+        "blockId": "every-mouse-has-a-home-p02"
+      },
+      "classic": {
+        "chapterId": "page-08",
+        "blockId": "b033"
+      },
+      "note": "Only enable placement after actual generated scene, exact image validation and final independent continuity review."
+    }
+  ],
+  "coverCandidateIds": [
+    "generated-01-peas-in-a-hamper",
+    "generated-08-every-mouse-has-a-home"
+  ],
+  "historicArt": "held; no assets declared",
+  "knownBlocker": "Image generation HTTP 429 team usage limit; no image generated. Resume only after provider stated reset and root approves exact stage."
+}
