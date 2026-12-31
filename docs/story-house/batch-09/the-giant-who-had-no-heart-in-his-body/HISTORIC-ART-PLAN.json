@@ -1,0 +1,80 @@
+{
+  "titleId": "the-giant-who-had-no-heart-in-his-body",
+  "publicationEnabled": false,
+  "qualifiedCount": 0,
+  "records": [],
+  "namedEditionFinding": "Actual 1859 tale leaves visually reviewed: no story artwork.",
+  "alternateDasentEditionFinding": "PG64189, 1862 A Selection from the Norse Tales for the Use of Children, does not list an illustration for either tale.",
+  "holds": [
+    {
+      "edition": "Round the Yule Log: Norwegian Folk and Fairy Tales, 1881, H. L. Brækstad (different translation)",
+      "source": "https://archive.org/download/roundyulelognor00asbjgoog/roundyulelognor00asbjgoog.pdf",
+      "sha256": "a10236f38818779c6e02363516ff7e9ea452ace634b896f4fa32df0fe77acf60",
+      "candidates": [
+        "PDF leaf 77 chapter vignette",
+        "PDF leaf 78 full plate"
+      ],
+      "reason": "Related edition, not the named Dasent witness. Artist-level attribution and individual crop/placement not fully established; some scan masks. No assets qualified."
+    }
+  ],
+  "modernOriginalArt": {
+    "status": "pending-no-assets-created",
+    "plannedScenes": [
+      {
+        "sceneId": "seven-sons",
+        "anchor": "Seven Sons",
+        "plan": "Six grown princes and six princesses in travelling group near giant's rocky hillside, twelve distinct statues implied by shimmering magic; no frightening expressions."
+      },
+      {
+        "sceneId": "boots-sets-out",
+        "anchor": "The Youngest Prince",
+        "plan": "Boots shares small bread with black raven on forest path, old tawny horse standing safely nearby."
+      },
+      {
+        "sceneId": "salmon-and-wolf",
+        "anchor": "Two More Friends",
+        "plan": "Boots with grey wolf at meadow; old tawny horse rests safely with woodcutter, brook and silver salmon nearby."
+      },
+      {
+        "sceneId": "stone-statues",
+        "anchor": "The Giant's House",
+        "plan": "Boots and Graylegs face exactly six male and six female stone figures outside rocky house; distant blue dress princess through doorway."
+      },
+      {
+        "sceneId": "doorstep",
+        "anchor": "The First Hiding Place",
+        "plan": "Elin and Boots examine stone doorstep while giant away, flowers arranged neatly, grey wolf distant outside."
+      },
+      {
+        "sceneId": "cupboard",
+        "anchor": "The Second Hiding Place",
+        "plan": "Elin decorates wooden cupboard with flowers and garland; giant nearby discloses secret, Boots sheltered behind curtain."
+      },
+      {
+        "sceneId": "lake-island",
+        "anchor": "Across the Lake",
+        "plan": "Boots and Graylegs in small rowboat on calm lake, stone church on island and bronze keys high on tower."
+      },
+      {
+        "sceneId": "raven-keys",
+        "anchor": "The Raven Returns",
+        "plan": "Black raven delivers keys to Boots at church door; round well and white duck glimpsed inside."
+      },
+      {
+        "sceneId": "salmon-egg",
+        "anchor": "The Heart in the Egg",
+        "plan": "Silver-pink salmon balances luminous pale egg at well surface, Boots cups hands safely, white duck nearby, grey wolf watches."
+      },
+      {
+        "sceneId": "giants-promise",
+        "anchor": "A Heart of Gold",
+        "plan": "Boots returns glowing egg to enormous giant, gentle gold light enters chest; Elin and restored travellers watch in safety."
+      },
+      {
+        "sceneId": "home-feast",
+        "anchor": "A Homecoming Feast",
+        "plan": "Warm castle banquet, king and seven adult sons with six princesses plus Elin, Boots beside Elin, grey wolf and raven outside garden window; peaceful communal celebration."
+      }
+    ]
+  }
+}

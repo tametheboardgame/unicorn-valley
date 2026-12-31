@@ -1,0 +1,101 @@
+{
+  "titleId": "east-of-the-sun-and-west-of-the-moon",
+  "publicationEnabled": false,
+  "qualifiedCount": 0,
+  "records": [],
+  "namedEditionFinding": "Actual 1859 tale leaves visually reviewed: no story artwork.",
+  "alternateDasentEditionFinding": "PG64189, 1862 A Selection from the Norse Tales for the Use of Children, does not list an illustration for either tale.",
+  "holds": [
+    {
+      "edition": "Andrew Lang, The Blue Fairy Book, 1889, Ford illustrations candidate",
+      "source": "https://commons.wikimedia.org/wiki/Category:Blue_Fairy_Book/East_of_the_Sun_and_West_of_the_Moon",
+      "candidates": [
+        "Andrew Lang - The Blue Fairy Book p.21.jpg",
+        "East of the Sun and West of the Moon-The Blue Fairy Book-0050.jpg",
+        "East of the Sun and West of the Moon-The Blue Fairy Book-0053.jpg",
+        "East of the Sun and West of the Moon-The Blue Fairy Book-0056.jpg",
+        "East of the Sun and West of the Moon-The Blue Fairy Book-0058.jpg"
+      ],
+      "reason": "Actual source image access returned HTTP 403; no pixels, crop or precise placements qualified. No retry or bypass."
+    },
+    {
+      "edition": "Kay Nielsen later illustrations",
+      "reason": "Explicitly excluded; not used or sought."
+    }
+  ],
+  "modernOriginalArt": {
+    "status": "pending-no-assets-created",
+    "plannedScenes": [
+      {
+        "sceneId": "three-taps",
+        "anchor": "Three Taps at the Window",
+        "plan": "White Bear at cottage window on rainy autumn Thursday, grown Astrid and family safely inside by hearth."
+      },
+      {
+        "sceneId": "bear-journey",
+        "anchor": "The Bear's Invitation",
+        "plan": "Astrid rides calm White Bear through snowy woodland to stone doorway, red cloak and bundle."
+      },
+      {
+        "sceneId": "silver-bell",
+        "anchor": "The Castle in the Hill",
+        "plan": "Warm golden hall, bear beside adult Astrid in teal wool holding small silver bell; no bed scene."
+      },
+      {
+        "sceneId": "visit-home",
+        "anchor": "A Visit Home",
+        "plan": "Family reunion inside prosperous cozy farmhouse, mother hands Astrid a small unlit candle."
+      },
+      {
+        "sceneId": "three-wax-drops",
+        "anchor": "Three Drops of Wax",
+        "plan": "Astrid holds candle at safe distance, seated adult prince in ivory shirt, three wax drops visible near sleeve, no injury."
+      },
+      {
+        "sceneId": "lost-castle",
+        "anchor": "The Castle Vanishes",
+        "plan": "Astrid under crag with rust-red-shawled elderly guide, one golden apple and cream horse."
+      },
+      {
+        "sceneId": "golden-comb-wheel",
+        "anchor": "Three Golden Gifts",
+        "plan": "Third blue-grey-shawled guide by golden wheel, Astrid holds her bundle with apple and comb, grey horse nearby, coherent gifts."
+      },
+      {
+        "sceneId": "three-winds",
+        "anchor": "The Winds of the World",
+        "plan": "Astrid with three distinctive gentle cloud spirits East pink, West lilac, South golden, looking towards distant icy silver mountains, no duplicates."
+      },
+      {
+        "sceneId": "north-wind",
+        "anchor": "Riding the North Wind",
+        "plan": "Vast silver-blue cloud North Wind carrying Astrid above sea towards towered sunset-moon castle, safe fantastical flight."
+      },
+      {
+        "sceneId": "golden-apple",
+        "anchor": "The First Visit",
+        "plan": "Troll princess in mauve admiring golden apple from window; Astrid outside, no caricature."
+      },
+      {
+        "sceneId": "golden-comb",
+        "anchor": "The Second Visit",
+        "plan": "Astrid with golden carding-comb and concerned friendly castle prisoners at nearby door, prince's chamber glimpsed; no actual drug administration."
+      },
+      {
+        "sceneId": "golden-wheel",
+        "anchor": "The Third Visit",
+        "plan": "Adult Astrid and adult prince talk joyfully in lamp-lit chamber, three small wax marks on ivory sleeve, golden wheel outside."
+      },
+      {
+        "sceneId": "washing-shirt",
+        "anchor": "The Three Wax Marks",
+        "plan": "Astrid washes ivory shirt in basin, three marks disappearing, prince and troll queen/princess witness, no humiliation."
+      },
+      {
+        "sceneId": "home-and-freedom",
+        "anchor": "Far from the Castle",
+        "plan": "Freed travellers depart castle into sunrise; adult Astrid and prince together, North Wind distant silver cloud, peaceful ending."
+      }
+    ]
+  }
+}

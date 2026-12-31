@@ -1,0 +1,97 @@
+{
+  "titleId": "east-of-the-sun-and-west-of-the-moon",
+  "title": "East of the Sun and West of the Moon",
+  "edition": "modern",
+  "status": "editorial-draft-hidden-art-pending",
+  "publicationEnabled": false,
+  "readingAudience": "age seven and family read-aloud",
+  "wordCount": 1200,
+  "sceneCount": 14,
+  "continuityBible": "Original high-quality hand-painted Nordic folk tale in warm, detailed watercolour/gouache. Adult heroine Astrid (young grown woman, chestnut braided hair, teal wool dress, deep red travelling cloak, brown boots, canvas bundle). White Bear exactly adult polar-white enchanted bear, gentle dark eyes, no clothing; adult Prince in ivory linen shirt, navy waistcoat when human, brown wavy hair, three amber wax drops right sleeve until wash. Queen of trolls in deep emerald, grown troll princess in mauve and gold, expressive but no body-based mockery. Three distinct elderly guides: golden apple woman rust-red, carding comb woman sage, spinning wheel woman blue-grey; horses cream, brown, grey respectively; gifts consistent. Four winds personified as stylised gentle winged clouds with distinct east pink dawn, west lilac dusk, south golden summer, north icy silver/blue and ancient. No realistic peril, no injury or forced marriage, no frightening faces, no text.",
+  "scenes": [
+    {
+      "id": "three-taps",
+      "title": "Three Taps at the Window",
+      "text": "Long ago, a family lived in a small farmhouse in the north, where the winters were long and there was little food to share. Their youngest grown-up daughter, Astrid, loved her family dearly. On a stormy Thursday evening, three taps sounded at the window. Outside stood a great White Bear, with thoughtful eyes. He asked whether Astrid would visit his enchanted castle for a little while. In return he would help the family through the winter. Astrid said she needed time to think. The bear agreed to return the following Thursday.",
+      "art": "White Bear at cottage window on rainy autumn Thursday, grown Astrid and family safely inside by hearth."
+    },
+    {
+      "id": "bear-journey",
+      "title": "The Bear's Invitation",
+      "text": "During the next week Astrid talked with her parents. She decided, of her own free will, to accept the bear's invitation and help discover why he was under a spell. She packed a little bundle. On Thursday the White Bear returned. Astrid climbed onto his shaggy back, and they journeyed through the forest until they reached a steep hill. He knocked on the rock, and a hidden door opened into a wonderful castle filled with shimmering silver and gold. A table of hot food waited for them.",
+      "art": "Astrid rides calm White Bear through snowy woodland to stone doorway, red cloak and bundle."
+    },
+    {
+      "id": "silver-bell",
+      "title": "The Castle in the Hill",
+      "text": "The bear gave Astrid a little silver bell. Whenever she needed something, she could ring it. They spent the days exploring the castle and talking, and gradually became friends. At night, however, the bear vanished into a separate chamber. Sometimes Astrid heard a man's voice from the other room, and when she asked, the bear explained that he was under a spell. ‘If you wait a year before looking closely at me in my human form, the enchantment may lift,’ he said. Astrid promised to be patient.",
+      "art": "Warm golden hall, bear beside adult Astrid in teal wool holding small silver bell; no bed scene."
+    },
+    {
+      "id": "visit-home",
+      "title": "A Visit Home",
+      "text": "After many weeks Astrid began to miss her family. The bear took her home, where everything was warm and comfortable now. Her mother worried when Astrid told her about the spell. ‘Take a little candle,’ she said. ‘Perhaps its light will help you understand what is happening.’ Astrid tucked the candle into her bundle. The bear reminded her gently of the promise she had made. Back at the castle, curiosity got the better of her.",
+      "art": "Family reunion inside prosperous cozy farmhouse, mother hands Astrid a small unlit candle."
+    },
+    {
+      "id": "three-wax-drops",
+      "title": "Three Drops of Wax",
+      "text": "That evening Astrid lit the candle and peered into the enchanted chamber. There she saw a handsome young prince in an ivory shirt asleep in a chair. In her surprise, three tiny drops of wax fell onto his sleeve. The prince awoke, and explained that his stepmother had turned him into a bear by day. Now the spell would take him to a castle east of the sun and west of the moon. There he was expected to marry a troll princess, although he did not wish to. Astrid apologised for breaking her promise, and vowed to help him find freedom.",
+      "art": "Astrid holds candle at safe distance, seated adult prince in ivory shirt, three wax drops visible near sleeve, no injury."
+    },
+    {
+      "id": "lost-castle",
+      "title": "The Castle Vanishes",
+      "text": "When Astrid awoke, the castle and the prince were gone. She found herself on a grassy patch in the forest with only her travelling bundle. She felt sad, but she remembered the prince's kindness and set off to find him. For many days she followed woodland paths, until beneath a great crag she met an elderly woman who was tossing a golden apple from hand to hand. The woman lent Astrid a cream-coloured horse and gave her the golden apple, hoping it would help on her journey.",
+      "art": "Astrid under crag with rust-red-shawled elderly guide, one golden apple and cream horse."
+    },
+    {
+      "id": "golden-comb-wheel",
+      "title": "Three Golden Gifts",
+      "text": "The first horse carried Astrid to a second crag, where another elderly woman sat combing flax. She gave Astrid a golden carding-comb and lent her a brown horse. Farther on, a third woman spun thread on a golden wheel. She gave Astrid the wheel and told her to seek the East Wind. Astrid thanked each woman, sent each borrowed horse safely home and carried the three precious gifts carefully. She had no idea how they could help, but she knew that each was given with kindness.",
+      "art": "Third blue-grey-shawled guide by golden wheel, Astrid holds her bundle with apple and comb, grey horse nearby, coherent gifts."
+    },
+    {
+      "id": "three-winds",
+      "title": "The Winds of the World",
+      "text": "The East Wind had heard of the distant castle but did not know how to reach it. He carried Astrid to his brother, the West Wind. The West Wind had travelled farther, but not far enough, so he took her to the golden South Wind. Even the South Wind could not find the castle. ‘Our eldest brother, the North Wind, has travelled to the farthest places,’ he said. Together they went to his icy home.",
+      "art": "Astrid with three distinctive gentle cloud spirits East pink, West lilac, South golden, looking towards distant icy silver mountains, no duplicates."
+    },
+    {
+      "id": "north-wind",
+      "title": "Riding the North Wind",
+      "text": "The North Wind was mighty and noisy, but when he heard why Astrid had come, he agreed to help. ‘Once I carried an aspen leaf to that castle,’ he said. ‘The journey tired me very much. We must rest first.’ At dawn Astrid climbed onto his broad cloud-like back, and they flew across an enormous sea. Waves glittered far below. At last, tired but safe, the North Wind set Astrid on a shore beneath the castle windows. She thanked him and made sure he could rest.",
+      "art": "Vast silver-blue cloud North Wind carrying Astrid above sea towards towered sunset-moon castle, safe fantastical flight."
+    },
+    {
+      "id": "golden-apple",
+      "title": "The First Visit",
+      "text": "Astrid sat beneath the castle windows and turned the golden apple in her hands. A troll princess noticed it and offered to buy it. Astrid asked for permission to visit the prince instead. The troll princess agreed, but when Astrid reached the prince's chamber he was sound asleep under an enchantment. Astrid spoke his name and waited, but he could not wake. In the morning she had to leave. The apple was gone, and she was still determined to help.",
+      "art": "Troll princess in mauve admiring golden apple from window; Astrid outside, no caricature."
+    },
+    {
+      "id": "golden-comb",
+      "title": "The Second Visit",
+      "text": "The next day Astrid showed the golden carding-comb, and again the troll princess traded a visit for the gift. But the prince remained asleep. Astrid was worried. Two friendly people who were also trapped in the castle had heard her talking to him. They managed to warn him about the sleeping spell. The prince realised that his enchanted evening drink was keeping him asleep. He decided not to take it the following night.",
+      "art": "Astrid with golden carding-comb and concerned friendly castle prisoners at nearby door, prince's chamber glimpsed; no actual drug administration."
+    },
+    {
+      "id": "golden-wheel",
+      "title": "The Third Visit",
+      "text": "On the third day Astrid offered the golden spinning-wheel. This time the prince was awake when she came to see him. He greeted her gladly, and she told him of the three women, the four winds and the long journey across the sea. Together they made a plan to break the spell. The prince still had the ivory shirt with three wax marks. A riddle of the enchantment said that only someone who remembered the truth about those marks could wash them away.",
+      "art": "Adult Astrid and adult prince talk joyfully in lamp-lit chamber, three small wax marks on ivory sleeve, golden wheel outside."
+    },
+    {
+      "id": "washing-shirt",
+      "title": "The Three Wax Marks",
+      "text": "The next morning the prince showed the shirt to the Queen of the trolls and her daughter. They tried washing it, but the marks only grew darker. Astrid came forward and explained honestly how the wax had fallen. Then she dipped the shirt into a bowl of clean water. The three spots vanished, and the shirt shone white. The enchantment broke. The troll princess stepped aside, and the prince was free to choose his own future. The castle doors swung open, releasing everyone who had been trapped inside.",
+      "art": "Astrid washes ivory shirt in basin, three marks disappearing, prince and troll queen/princess witness, no humiliation."
+    },
+    {
+      "id": "home-and-freedom",
+      "title": "Far from the Castle",
+      "text": "The prince thanked Astrid and asked if she would like to travel home together. She said yes. They helped the other people leave the castle, and shared the silver and gold that had been kept there. The North Wind had rested, and helped everyone find a safe path home. Astrid and the prince became dear friends and, in time, chose to marry. Their long adventure had taught them that a promise matters, but kindness, honesty and courage can put right a mistake. And they never forgot the helpers who had guided them east of the sun and west of the moon.",
+      "art": "Freed travellers depart castle into sunrise; adult Astrid and prince together, North Wind distant silver cloud, peaceful ending."
+    }
+  ]
+}
