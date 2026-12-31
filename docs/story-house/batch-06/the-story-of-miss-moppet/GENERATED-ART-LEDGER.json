@@ -1,0 +1,283 @@
+{
+	"schemaVersion": 1,
+	"titleId": "the-story-of-miss-moppet",
+	"manifestCommit": "aca788f3145e62f4ef97add199d4d29dee343e46",
+	"materializedCommit": "80907f7d4830d8dba912ebcabaf19e4a6fe1d582",
+	"wifRun": 52908305330,
+	"scope": "Six visually selected original illustrations; no historical art or first impression claim.",
+	"visualNotes": [
+		"01 matching kitten/mouse scale; 02 missed pounce and safe high mouse; 03 loose blue cloth and clear head; 04 kitten uncovered and approaching mouse; 05 corrected duplicate cloth to one loose cloth with mouse emerging; 06 corrected vanished hole to visibly empty hole and high dancing mouse."
+	],
+	"assets": [
+		{
+			"id": "generated-01-mouse-peeps",
+			"filename": "the-story-of-miss-moppet-01-mouse-peeps.webp",
+			"modernAnchor": {
+				"chapterId": "a-little-noise",
+				"blockId": "mouse-peeps"
+			},
+			"classicAnchor": {
+				"chapterId": "page-01",
+				"blockId": "panel-02",
+				"sourceLeaf": 16
+			},
+			"alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard.",
+			"source": {
+				"id": "1kcYl0-uZGNwmqQlaDWPjinJNvPqI8LG5",
+				"title": "everhorn-story-house-b06-the-story-of-miss-moppet-01-mouse-peeps.png",
+				"mime_type": "image/png",
+				"size": "3490101",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "7d27a04633313c09586a2b5c207621e7",
+				"sha256_checksum": "733eb8126a7aaa368583ae98e609f938361efdab2c0d67926552aa8d1a9347bc"
+			},
+			"output": {
+				"n": "01",
+				"path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+				"size": 500518,
+				"sha256": "dc1b46400bd0dc7a1bcc8333e04cbeab6a5ab31afadb0a1208365915bfc0b57d",
+				"blob": "787f0073dec51434a1cffd0641780af380023d8a",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "787f0073dec51434a1cffd0641780af380023d8a",
+				"remoteBytes": 500518,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-02-moppet-misses",
+			"filename": "the-story-of-miss-moppet-02-moppet-misses.webp",
+			"modernAnchor": {
+				"chapterId": "a-little-noise",
+				"blockId": "moppet-misses"
+			},
+			"classicAnchor": {
+				"chapterId": "page-01",
+				"blockId": "panel-03",
+				"sourceLeaf": 19
+			},
+			"alt": "The mouse darts safely away while Miss Moppet sits rubbing her head beside the hard cupboard.",
+			"source": {
+				"id": "1DXYfJHvAP4ifsAER-ttP2NFjKcwiEiDT",
+				"title": "everhorn-story-house-b06-the-story-of-miss-moppet-02-moppet-misses.png",
+				"mime_type": "image/png",
+				"size": "3245955",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "01c614d0d9cc11097124cedae0aea7fa",
+				"sha256_checksum": "401efcc48167f28de973948aa00fb0725c7433f1e3e995eaf8358f7a4a966256"
+			},
+			"output": {
+				"n": "02",
+				"path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-02-moppet-misses.webp",
+				"size": 427702,
+				"sha256": "75b3aa3803a192ab4cb72ed87ab418a8df190340b4f865c76afa22880586d759",
+				"blob": "0a1ae975f3cd9923eb9d47e5d1d2d6ca28f5a97c",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "0a1ae975f3cd9923eb9d47e5d1d2d6ca28f5a97c",
+				"remoteBytes": 427702,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-03-rest-by-fire",
+			"filename": "the-story-of-miss-moppet-03-rest-by-fire.webp",
+			"modernAnchor": {
+				"chapterId": "a-clever-trick",
+				"blockId": "rest-by-fire"
+			},
+			"classicAnchor": {
+				"chapterId": "page-02",
+				"blockId": "panel-06",
+				"sourceLeaf": 24
+			},
+			"alt": "Miss Moppet rests on her red cushion with a loose blue cloth on her forehead; the mouse looks down from the bell-pull.",
+			"source": {
+				"id": "1Q1UEibOUrNQeHvSSvfSjdrVI-QvxYbGi",
+				"title": "everhorn-story-house-b06-the-story-of-miss-moppet-03-rest-by-fire.png",
+				"mime_type": "image/png",
+				"size": "3184562",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "717c7ea44a9aa08bfe94c6ba762984cd",
+				"sha256_checksum": "eec06498ca5a4ad894558e3cce8d0ca455c457fdf5e29516e546bbfe3f188928"
+			},
+			"output": {
+				"n": "03",
+				"path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-03-rest-by-fire.webp",
+				"size": 417962,
+				"sha256": "15520d624bf0937dc62218ca7e6360719a8de9116a4d23046bbc408bf59509b8",
+				"blob": "14040e9a9bef5bd63aeaba1051c73aecd45faab6",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "14040e9a9bef5bd63aeaba1051c73aecd45faab6",
+				"remoteBytes": 417962,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-04-mouse-comes-close",
+			"filename": "the-story-of-miss-moppet-04-mouse-comes-close.webp",
+			"modernAnchor": {
+				"chapterId": "a-clever-trick",
+				"blockId": "mouse-comes-close"
+			},
+			"classicAnchor": {
+				"chapterId": "page-03",
+				"blockId": "panel-09",
+				"sourceLeaf": 31
+			},
+			"alt": "The little green-jacketed mouse ventures nearer while Miss Moppet peeps round the edge of her blue cloth.",
+			"source": {
+				"id": "1RpS46zfBPaIGzQkM3hI3w1G-96MLv33L",
+				"title": "everhorn-story-house-b06-the-story-of-miss-moppet-04-mouse-comes-close.png",
+				"mime_type": "image/png",
+				"size": "3164546",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "5b36deeafd562488b755ba8f05f55e40",
+				"sha256_checksum": "288b41ada84ddddf4c2441b66ae1741c765a6f91b5321d09504ffdaf2ccb7c68"
+			},
+			"output": {
+				"n": "04",
+				"path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-04-mouse-comes-close.webp",
+				"size": 413016,
+				"sha256": "3fc3a2cf56e778caa9ac39e57d73fdbb15372bb87ef817e5a7bc434bb7f3f342",
+				"blob": "2af08ece70ae55b109863135d281c2201ef91ba3",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "2af08ece70ae55b109863135d281c2201ef91ba3",
+				"remoteBytes": 413016,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-05-blue-cloth-trick",
+			"filename": "the-story-of-miss-moppet-05-blue-cloth-trick.webp",
+			"modernAnchor": {
+				"chapterId": "mouse-escapes",
+				"blockId": "blue-cloth-trick"
+			},
+			"classicAnchor": {
+				"chapterId": "page-04",
+				"blockId": "panel-12",
+				"sourceLeaf": 36
+			},
+			"alt": "The mischievous mouse slips through a small hole in the old blue cloth laid loose on the floor.",
+			"source": {
+				"id": "1RThVa7U2s1DNewSGyF8RVWxJlc_MpNOO",
+				"title": "everhorn-story-house-b06-the-story-of-miss-moppet-05-blue-cloth-trick.png",
+				"mime_type": "image/png",
+				"size": "3060371",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "fe2baaec8a54d8851de61a2bf8055962",
+				"sha256_checksum": "4ed14f437a2c954a421de259b28cd9dc66e0bd2d4dc1f3fe77a5ec92b9655fcd"
+			},
+			"output": {
+				"n": "05",
+				"path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-05-blue-cloth-trick.webp",
+				"size": 386652,
+				"sha256": "c6c61fb23350abec795f1b810513a1f24667c98c8eada76572461893418e404f",
+				"blob": "f1040d48804dfcbc494bab70fe472fc27c6ccbf5",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "f1040d48804dfcbc494bab70fe472fc27c6ccbf5",
+				"remoteBytes": 386652,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-06-mouse-dances",
+			"filename": "the-story-of-miss-moppet-06-mouse-dances.webp",
+			"modernAnchor": {
+				"chapterId": "mouse-escapes",
+				"blockId": "mouse-dances"
+			},
+			"classicAnchor": {
+				"chapterId": "page-05",
+				"blockId": "panel-14",
+				"sourceLeaf": 41
+			},
+			"alt": "The mouse dances a jig on the cupboard top as a surprised Miss Moppet watches him below.",
+			"source": {
+				"id": "1UP6IZYbBQQjUPGLusefQBBlAFkO5GNgy",
+				"title": "everhorn-story-house-b06-the-story-of-miss-moppet-06-mouse-dances.png",
+				"mime_type": "image/png",
+				"size": "2822671",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "3c1b7fb419f9ca3d8c3c330af2cd04ab",
+				"sha256_checksum": "6fc1d6f152a41abc87ee6416dc33f6ed0c6b071ba6288fc5496fbb2f78571405"
+			},
+			"output": {
+				"n": "06",
+				"path": "public/stories/the-story-of-miss-moppet/illustrations/generated/the-story-of-miss-moppet-06-mouse-dances.webp",
+				"size": 351960,
+				"sha256": "559a4fd28a82dc98ea6f7af7e606d28f8954c357ddb67582a9b15e1ab6cbcf27",
+				"blob": "1be4e7e2435766332e6ea1a68d9d8dbe7374fe0e",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "1be4e7e2435766332e6ea1a68d9d8dbe7374fe0e",
+				"remoteBytes": 351960,
+				"pass": true
+			}
+		}
+	]
+}

@@ -1,0 +1,323 @@
+{
+	"schemaVersion": 2,
+	"id": "the-story-of-miss-moppet",
+	"title": "The Story of Miss Moppet",
+	"description": "A mischievous mouse teases a curious kitten, and a little trick turns into a very funny escape.",
+	"catalogueBlurb": "A tiny mouse, a curious kitten and a trick that does not go quite to plan.",
+	"cover": {
+		"path": "illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+		"alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard."
+	},
+	"coverSets": [
+		{
+			"id": "modern",
+			"label": "Modern Covers",
+			"cover": {
+				"path": "illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+				"alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard."
+			},
+			"rights": {
+				"status": "original",
+				"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+				"notes": "Six original scene-specific paintings; consistent ginger tabby, small green-jacketed mouse, red cushion and blue cloth. The original duster action is depicted as a gentle loose cloth trick; no later Warne art used. Exact staged PNGs and independently recomputed WIF WebPs verified."
+			}
+		}
+	],
+	"series": null,
+	"tags": ["classic-retelling", "cats", "mice", "humour", "illustrated"],
+	"discovery": {
+		"format": "Picture Book",
+		"genres": ["Classics", "Humour"],
+		"audiences": ["Read Together", "Early Reader", "Independent Reader"],
+		"length": "Quick Read"
+	},
+	"publication": {
+		"status": "published"
+	},
+	"defaultEditionId": "story-house",
+	"editions": [
+		{
+			"id": "story-house",
+			"label": "Story House Edition",
+			"readingMode": "flowing",
+			"chapters": [
+				{
+					"id": "a-little-noise",
+					"title": "A Little Noise",
+					"path": "chapters/01.md"
+				},
+				{
+					"id": "a-clever-trick",
+					"title": "A Clever Trick",
+					"path": "chapters/02.md"
+				},
+				{
+					"id": "mouse-escapes",
+					"title": "The Mouse’s Last Laugh",
+					"path": "chapters/03.md"
+				}
+			],
+			"author": "Beatrix Potter, retold by Quill",
+			"rights": {
+				"text": {
+					"status": "original",
+					"source": "Independent age-seven Everhorn retelling of Beatrix Potter’s 1906 public-domain work",
+					"sourceUrl": "https://www.gutenberg.org/ebooks/14848",
+					"notes": "New UK English wording and gentle loose cloth scene; complete original text separately available."
+				},
+				"illustrations": {
+					"status": "original",
+					"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+					"notes": "Six original scene-specific paintings; consistent ginger tabby, small green-jacketed mouse, red cushion and blue cloth. The original duster action is depicted as a gentle loose cloth trick; no later Warne art used. Exact staged PNGs and independently recomputed WIF WebPs verified."
+				},
+				"edition": {
+					"status": "original",
+					"source": "Everhorn Story House modern edition"
+				},
+				"originalPublicationYear": 1906,
+				"curatorNotes": "Independent retelling with original new scene artwork; the original text is separately available in Full Classic."
+			},
+			"defaultIllustrationSetId": "modern",
+			"illustrationSets": [
+				{
+					"id": "modern",
+					"label": "Modern Illustrations",
+					"rights": {
+						"status": "original",
+						"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+						"notes": "Six original scene-specific paintings; consistent ginger tabby, small green-jacketed mouse, red cushion and blue cloth. The original duster action is depicted as a gentle loose cloth trick; no later Warne art used. Exact staged PNGs and independently recomputed WIF WebPs verified."
+					},
+					"chapters": [
+						{
+							"chapterId": "a-little-noise",
+							"illustrations": [
+								{
+									"id": "generated-01-mouse-peeps",
+									"path": "illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+									"alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "mouse-peeps"
+								},
+								{
+									"id": "generated-02-moppet-misses",
+									"path": "illustrations/generated/the-story-of-miss-moppet-02-moppet-misses.webp",
+									"alt": "The mouse darts safely away while Miss Moppet sits rubbing her head beside the hard cupboard.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "moppet-misses"
+								}
+							]
+						},
+						{
+							"chapterId": "a-clever-trick",
+							"illustrations": [
+								{
+									"id": "generated-03-rest-by-fire",
+									"path": "illustrations/generated/the-story-of-miss-moppet-03-rest-by-fire.webp",
+									"alt": "Miss Moppet rests on her red cushion with a loose blue cloth on her forehead; the mouse looks down from the bell-pull.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "rest-by-fire"
+								},
+								{
+									"id": "generated-04-mouse-comes-close",
+									"path": "illustrations/generated/the-story-of-miss-moppet-04-mouse-comes-close.webp",
+									"alt": "The little green-jacketed mouse ventures nearer while Miss Moppet peeps round the edge of her blue cloth.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "mouse-comes-close"
+								}
+							]
+						},
+						{
+							"chapterId": "mouse-escapes",
+							"illustrations": [
+								{
+									"id": "generated-05-blue-cloth-trick",
+									"path": "illustrations/generated/the-story-of-miss-moppet-05-blue-cloth-trick.webp",
+									"alt": "The mischievous mouse slips through a small hole in the old blue cloth laid loose on the floor.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "blue-cloth-trick"
+								},
+								{
+									"id": "generated-06-mouse-dances",
+									"path": "illustrations/generated/the-story-of-miss-moppet-06-mouse-dances.webp",
+									"alt": "The mouse dances a jig on the cupboard top as a surprised Miss Moppet watches him below.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "mouse-dances"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "full-classic",
+			"label": "Full Classic",
+			"readingMode": "paged-prose",
+			"chapters": [
+				{
+					"id": "page-01",
+					"title": "The Story of Miss Moppet",
+					"path": "editions/full-classic/pages/page-01.md"
+				},
+				{
+					"id": "page-02",
+					"title": "The Story of Miss Moppet",
+					"path": "editions/full-classic/pages/page-02.md"
+				},
+				{
+					"id": "page-03",
+					"title": "The Story of Miss Moppet",
+					"path": "editions/full-classic/pages/page-03.md"
+				},
+				{
+					"id": "page-04",
+					"title": "The Story of Miss Moppet",
+					"path": "editions/full-classic/pages/page-04.md"
+				},
+				{
+					"id": "page-05",
+					"title": "The Story of Miss Moppet",
+					"path": "editions/full-classic/pages/page-05.md"
+				}
+			],
+			"author": "Beatrix Potter",
+			"rights": {
+				"text": {
+					"status": "public-domain",
+					"source": "Original 1906 Beatrix Potter, The Story of Miss Moppet, Frederick Warne & Co., original-work complete text collated to later authorized Warne New York/London ISBN 0 7232 0612 0 physical text witness plus dated PG14848 and PG582. Not a physical first-impression facsimile.",
+					"sourceUrl": "https://www.gutenberg.org/ebooks/14848",
+					"notes": "1906 original work; complete text collated to three matching witnesses (225 normalized lexical tokens), physical later authorized Warne printing and PG14848/PG582; no physical first-impression claim. Original panorama panel 12 photograph separately verified, not used as an asset. All modern/later edition artwork and contributor matter excluded."
+				},
+				"illustrations": {
+					"status": "original",
+					"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+					"notes": "Six original scene-specific paintings; consistent ginger tabby, small green-jacketed mouse, red cushion and blue cloth. The original duster action is depicted as a gentle loose cloth trick; no later Warne art used. Exact staged PNGs and independently recomputed WIF WebPs verified."
+				},
+				"edition": {
+					"status": "original",
+					"source": "Everhorn Story House reading presentation of the complete original text",
+					"notes": "Five reader pages preserve fourteen original narrative panels in order."
+				},
+				"originalPublicationYear": 1906,
+				"curatorNotes": "Original 1906 words, not a facsimile. The modern illustrations gently adapt the original duster actions; no historical artwork was qualified."
+			},
+			"defaultIllustrationSetId": "modern",
+			"illustrationSets": [
+				{
+					"id": "modern",
+					"label": "Modern Illustrations",
+					"rights": {
+						"status": "original",
+						"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+						"notes": "Six original scene-specific paintings; consistent ginger tabby, small green-jacketed mouse, red cushion and blue cloth. The original duster action is depicted as a gentle loose cloth trick; no later Warne art used. Exact staged PNGs and independently recomputed WIF WebPs verified."
+					},
+					"chapters": [
+						{
+							"chapterId": "page-01",
+							"illustrations": [
+								{
+									"id": "generated-01-mouse-peeps",
+									"path": "illustrations/generated/the-story-of-miss-moppet-01-mouse-peeps.webp",
+									"alt": "Miss Moppet hears a tiny noise as the little green-jacketed mouse peeks from behind the oak cupboard.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "panel-02"
+								},
+								{
+									"id": "generated-02-moppet-misses",
+									"path": "illustrations/generated/the-story-of-miss-moppet-02-moppet-misses.webp",
+									"alt": "The mouse darts safely away while Miss Moppet sits rubbing her head beside the hard cupboard.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "panel-03"
+								}
+							]
+						},
+						{
+							"chapterId": "page-02",
+							"illustrations": [
+								{
+									"id": "generated-03-rest-by-fire",
+									"path": "illustrations/generated/the-story-of-miss-moppet-03-rest-by-fire.webp",
+									"alt": "Miss Moppet rests on her red cushion with a loose blue cloth on her forehead; the mouse looks down from the bell-pull.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "panel-06"
+								}
+							]
+						},
+						{
+							"chapterId": "page-03",
+							"illustrations": [
+								{
+									"id": "generated-04-mouse-comes-close",
+									"path": "illustrations/generated/the-story-of-miss-moppet-04-mouse-comes-close.webp",
+									"alt": "The little green-jacketed mouse ventures nearer while Miss Moppet peeps round the edge of her blue cloth.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "panel-09"
+								}
+							]
+						},
+						{
+							"chapterId": "page-04",
+							"illustrations": [
+								{
+									"id": "generated-05-blue-cloth-trick",
+									"path": "illustrations/generated/the-story-of-miss-moppet-05-blue-cloth-trick.webp",
+									"alt": "The mischievous mouse slips through a small hole in the old blue cloth laid loose on the floor.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "panel-12"
+								}
+							]
+						},
+						{
+							"chapterId": "page-05",
+							"illustrations": [
+								{
+									"id": "generated-06-mouse-dances",
+									"path": "illustrations/generated/the-story-of-miss-moppet-06-mouse-dances.webp",
+									"alt": "The mouse dances a jig on the cupboard top as a surprised Miss Moppet watches him below.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "panel-14"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}
