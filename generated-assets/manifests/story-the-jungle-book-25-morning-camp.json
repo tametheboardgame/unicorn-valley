@@ -1,15 +1,15 @@
 {
-	"schemaVersion": 1,
-	"source": {
-		"provider": "google-drive",
-		"fileId": "1XqwRSc3QuXZW0agqel5xJDnNVcAIDuVx"
-	},
-	"expectedSourceName": "everhorn-story-house-b06-the-jungle-book-25-morning-camp.png",
-	"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-25-morning-camp.webp",
-	"transform": {
-		"maxWidth": 1600,
-		"maxHeight": 1600,
-		"quality": 88
-	},
-	"revision": 1
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1XqwRSc3QuXZW0agqel5xJDnNVcAIDuVx"
+  },
+  "expectedSourceName": "everhorn-story-house-b06-the-jungle-book-25-morning-camp.png",
+  "destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-25-morning-camp.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
 }

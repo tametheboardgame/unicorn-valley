@@ -1,0 +1,278 @@
+{
+  "id": "the-jungle-book",
+  "wifCommit": "7d3a7d37574b63cec6363045a1d826b43aee6828",
+  "all27ExactWebpMatches": true,
+  "allDecoded": true,
+  "assets": [
+    {
+      "id": "01-a-little-brother",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-01-a-little-brother.webp",
+      "expectedWebpSha256": "9d1488d7e67767ed785fe7621bd870abbbf3b82156a63898a5d0339683d8cd75",
+      "actualWebpSha256": "9d1488d7e67767ed785fe7621bd870abbbf3b82156a63898a5d0339683d8cd75",
+      "actualWebpBytes": 495612,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "62ee2397067957af6fe84ebdf77b52d42e384202",
+      "exactByteMatch": true
+    },
+    {
+      "id": "02-council-rock",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-02-council-rock.webp",
+      "expectedWebpSha256": "d968a70bcd83d4a7b706dc915f481972d40b742e11d9e93a6a0b88c85c362033",
+      "actualWebpSha256": "d968a70bcd83d4a7b706dc915f481972d40b742e11d9e93a6a0b88c85c362033",
+      "actualWebpBytes": 523742,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "aa60bff0cea6f5a738625924057f8e0a5f107b09",
+      "exactByteMatch": true
+    },
+    {
+      "id": "03-red-flower",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-03-red-flower.webp",
+      "expectedWebpSha256": "a32bd32a41cb9d00d6951b12ac77af9e6c419e2cf6b79645ced163057c4d12be",
+      "actualWebpSha256": "a32bd32a41cb9d00d6951b12ac77af9e6c419e2cf6b79645ced163057c4d12be",
+      "actualWebpBytes": 506152,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "fe2266a09fcc01d99bd10b3fde123bb029b639ed",
+      "exactByteMatch": true
+    },
+    {
+      "id": "04-pack-sings",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-04-pack-sings.webp",
+      "expectedWebpSha256": "39c362a02e8eb8f8dcd04ba8138b5b78239463f58fb9a978dcaa2604392f955f",
+      "actualWebpSha256": "39c362a02e8eb8f8dcd04ba8138b5b78239463f58fb9a978dcaa2604392f955f",
+      "actualWebpBytes": 531312,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "057a72cb6967059ef158b7c7ec2094f155a9a050",
+      "exactByteMatch": true
+    },
+    {
+      "id": "05-lesson",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-05-lesson.webp",
+      "expectedWebpSha256": "bf6648abf3cf0fac950f02b507bb38a73e805adee82938bd1b492f8f27b22b5d",
+      "actualWebpSha256": "bf6648abf3cf0fac950f02b507bb38a73e805adee82938bd1b492f8f27b22b5d",
+      "actualWebpBytes": 578306,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "87c016ace636926b3343e737cb29b7848f519e12",
+      "exactByteMatch": true
+    },
+    {
+      "id": "06-cold-lairs",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-06-cold-lairs.webp",
+      "expectedWebpSha256": "17b7c69361d63062a90b43a421623c57f6c25762479421f20281b8f2a836a845",
+      "actualWebpSha256": "17b7c69361d63062a90b43a421623c57f6c25762479421f20281b8f2a836a845",
+      "actualWebpBytes": 593984,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "541aeb979641d48801ed44942c6e5e280ad1c14e",
+      "exactByteMatch": true
+    },
+    {
+      "id": "07-older-friend",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-07-older-friend.webp",
+      "expectedWebpSha256": "d8d6922c8df8f7a870528193aa8b2b9c8794f461f55f9fad189095c23bb07029",
+      "actualWebpSha256": "d8d6922c8df8f7a870528193aa8b2b9c8794f461f55f9fad189095c23bb07029",
+      "actualWebpBytes": 559114,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "e999ed61c48f37b2464f3e5b2b65493d7c8048f3",
+      "exactByteMatch": true
+    },
+    {
+      "id": "08-noisy-troop",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-08-noisy-troop.webp",
+      "expectedWebpSha256": "1c38f151215405d7f29e59022d018f3169b8cf0f1d1a8b0f248d02851112e493",
+      "actualWebpSha256": "1c38f151215405d7f29e59022d018f3169b8cf0f1d1a8b0f248d02851112e493",
+      "actualWebpBytes": 526378,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "2a7dded09a359ae8596d5f01fc7ef67d8f0c276a",
+      "exactByteMatch": true
+    },
+    {
+      "id": "09-human-home",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-09-human-home.webp",
+      "expectedWebpSha256": "3d113b0c3f446ec1998507df448121a76c053d44ef1a5dc92f1de38b8196809e",
+      "actualWebpSha256": "3d113b0c3f446ec1998507df448121a76c053d44ef1a5dc92f1de38b8196809e",
+      "actualWebpBytes": 493770,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "565a8ca4ec0754e32b817f1e7d2db2e2dc75d3bd",
+      "exactByteMatch": true
+    },
+    {
+      "id": "10-grey-brother",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-10-grey-brother.webp",
+      "expectedWebpSha256": "5753b45d60291276b95247b3b7e8eeb367125998f88b00eb837cf34c38b84067",
+      "actualWebpSha256": "5753b45d60291276b95247b3b7e8eeb367125998f88b00eb837cf34c38b84067",
+      "actualWebpBytes": 521394,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "746c7f4360f4b3991d0fb424533859ec9e4cb4ec",
+      "exactByteMatch": true
+    },
+    {
+      "id": "11-two-homes",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-11-two-homes.webp",
+      "expectedWebpSha256": "1cbfc2b95433f16bfa8aa607a9e1dc88fe5364e4de3983df2e33da0c3073b20f",
+      "actualWebpSha256": "1cbfc2b95433f16bfa8aa607a9e1dc88fe5364e4de3983df2e33da0c3073b20f",
+      "actualWebpBytes": 506810,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "2448979a80776083811ccd9fc0f9bbbc7819471d",
+      "exactByteMatch": true
+    },
+    {
+      "id": "12-mowglis-song",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-12-mowglis-song.webp",
+      "expectedWebpSha256": "112549fe1e43ae4898b747b4f4a8e34c2d4005d0de73c8b08e478a42d8536e06",
+      "actualWebpSha256": "112549fe1e43ae4898b747b4f4a8e34c2d4005d0de73c8b08e478a42d8536e06",
+      "actualWebpBytes": 555988,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "e1ec58f4e9e0c3552ff82ad3fae0f2959abf4690",
+      "exactByteMatch": true
+    },
+    {
+      "id": "13-little-seal",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-13-little-seal.webp",
+      "expectedWebpSha256": "87a41ab8490e62d030e41ef30264a8d0f42c6f3192db81b34c462840f7dadf65",
+      "actualWebpSha256": "87a41ab8490e62d030e41ef30264a8d0f42c6f3192db81b34c462840f7dadf65",
+      "actualWebpBytes": 395160,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "873acf67b64f071d4306f95ed3879f9d3365305e",
+      "exactByteMatch": true
+    },
+    {
+      "id": "14-wide-ocean",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-14-wide-ocean.webp",
+      "expectedWebpSha256": "b9488cd2241d604c532ac5f2fab7f0e96c8d9b4a6ea1c384c3a77b288a504a2a",
+      "actualWebpSha256": "b9488cd2241d604c532ac5f2fab7f0e96c8d9b4a6ea1c384c3a77b288a504a2a",
+      "actualWebpBytes": 392614,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "67bfdaf3ae1c116789942ee2cdd9b528a4168f99",
+      "exactByteMatch": true
+    },
+    {
+      "id": "15-seals-beach",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-15-seals-beach.webp",
+      "expectedWebpSha256": "f2f7d32e8058feb374f58e202ec5118ab1b2fa0cdc105b084c2d9f4e9b3c6a9c",
+      "actualWebpSha256": "f2f7d32e8058feb374f58e202ec5118ab1b2fa0cdc105b084c2d9f4e9b3c6a9c",
+      "actualWebpBytes": 488350,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "65beb7df53e51acadc2cdbe05d415e33cab65127",
+      "exactByteMatch": true
+    },
+    {
+      "id": "16-lukannon",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-16-lukannon.webp",
+      "expectedWebpSha256": "b20589b0ec128f361285249609e6450d8746326c4ab71f62c544f2e5bc511248",
+      "actualWebpSha256": "b20589b0ec128f361285249609e6450d8746326c4ab71f62c544f2e5bc511248",
+      "actualWebpBytes": 473354,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "b12c2a7b89d8f9ecf6ab37f628127f8b62052938",
+      "exactByteMatch": true
+    },
+    {
+      "id": "17-mongoose-door",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-17-mongoose-door.webp",
+      "expectedWebpSha256": "f295d42922831f3d32e2a7f2016140dee4da1b04fe7b7451ae2a5933db3ba61a",
+      "actualWebpSha256": "f295d42922831f3d32e2a7f2016140dee4da1b04fe7b7451ae2a5933db3ba61a",
+      "actualWebpBytes": 601716,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "e6e82a31d34c996ec842cf1964ca96da9e3b10c4",
+      "exactByteMatch": true
+    },
+    {
+      "id": "18-garden",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-18-garden.webp",
+      "expectedWebpSha256": "37835a71e452fc68ed924773daebed9dc3c952164f77453592fc7155769a3d17",
+      "actualWebpSha256": "37835a71e452fc68ed924773daebed9dc3c952164f77453592fc7155769a3d17",
+      "actualWebpBytes": 593530,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "37331d32214449de5920b55d0e8c4216ee750949",
+      "exactByteMatch": true
+    },
+    {
+      "id": "19-brave-friend",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-19-brave-friend.webp",
+      "expectedWebpSha256": "4a770e1ed5e65f51c74b2dc877abaa372c9936bf1fea2e5380a418afc0ce2986",
+      "actualWebpSha256": "4a770e1ed5e65f51c74b2dc877abaa372c9936bf1fea2e5380a418afc0ce2986",
+      "actualWebpBytes": 563540,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "c3a17f39c4404758a161c6f4787c04567267e306",
+      "exactByteMatch": true
+    },
+    {
+      "id": "20-tailorbird-sings",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-20-tailorbird-sings.webp",
+      "expectedWebpSha256": "179b765023b4ba5c5feeb730a63b382c3131d0dfb4144bd41b87e1fb580cebaf",
+      "actualWebpSha256": "179b765023b4ba5c5feeb730a63b382c3131d0dfb4144bd41b87e1fb580cebaf",
+      "actualWebpBytes": 490504,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "6ec4184ef44c7513ac0a26865ef2a7810bb82fcc",
+      "exactByteMatch": true
+    },
+    {
+      "id": "21-little-keeper",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-21-little-keeper.webp",
+      "expectedWebpSha256": "eb61db8f3d7d0a0ca52b2b6e7ea3537b7e2209eb12d05f647a551c9823a52716",
+      "actualWebpSha256": "eb61db8f3d7d0a0ca52b2b6e7ea3537b7e2209eb12d05f647a551c9823a52716",
+      "actualWebpBytes": 519616,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "0ba337411484889cde89de57ca899f75914ae7ac",
+      "exactByteMatch": true
+    },
+    {
+      "id": "22-secret-dance",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-22-secret-dance.webp",
+      "expectedWebpSha256": "aa2dd0e42d4c33200f5facf5cdf87467b6882a28bd461bde097c3c96e0b42f7a",
+      "actualWebpSha256": "aa2dd0e42d4c33200f5facf5cdf87467b6882a28bd461bde097c3c96e0b42f7a",
+      "actualWebpBytes": 486930,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "f2f217864daa74a275393f732861a9d0455fcb4b",
+      "exactByteMatch": true
+    },
+    {
+      "id": "23-mothers-song",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-23-mothers-song.webp",
+      "expectedWebpSha256": "5c8aade4956865ee5f971ae47137528c6aa68666bb19c822cd4d0649f617c681",
+      "actualWebpSha256": "5c8aade4956865ee5f971ae47137528c6aa68666bb19c822cd4d0649f617c681",
+      "actualWebpBytes": 426178,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "f69bc6c71b0af6b7abdc35b6b7a110c592042852",
+      "exactByteMatch": true
+    },
+    {
+      "id": "24-rain-camp",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-24-rain-camp.webp",
+      "expectedWebpSha256": "e22330c091b0daa826aa54cd736e2bc3c858c4929438025199e31e44c62c2dfa",
+      "actualWebpSha256": "e22330c091b0daa826aa54cd736e2bc3c858c4929438025199e31e44c62c2dfa",
+      "actualWebpBytes": 588836,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "aa736a3a94aa688b18be6c21fb29eaac80d9f046",
+      "exactByteMatch": true
+    },
+    {
+      "id": "25-morning-camp",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-25-morning-camp.webp",
+      "expectedWebpSha256": "a7381efb80f53d8151cb014ddc533f00e2de2b14dca1b056643c9991b4c681e2",
+      "actualWebpSha256": "a7381efb80f53d8151cb014ddc533f00e2de2b14dca1b056643c9991b4c681e2",
+      "actualWebpBytes": 627844,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "61d6f62be6da78f0bbff0995327046b8ebc0bf16",
+      "exactByteMatch": true
+    },
+    {
+      "id": "26-everyone-part",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-26-everyone-part.webp",
+      "expectedWebpSha256": "68d77143b7ee0b02c3aafb751336d6a4a19b76f8b3a8479125e12feeef0e7efa",
+      "actualWebpSha256": "68d77143b7ee0b02c3aafb751336d6a4a19b76f8b3a8479125e12feeef0e7efa",
+      "actualWebpBytes": 545776,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "dbcbb966691bd78de02401c45c8e3cb7e275d298",
+      "exactByteMatch": true
+    },
+    {
+      "id": "cover",
+      "url": "https://raw.githubusercontent.com/tametheboardgame/unicorn-valley/7d3a7d37574b63cec6363045a1d826b43aee6828/public/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+      "expectedWebpSha256": "ce4bf1a9cd912d67996b5b8296c17dd32a3b7f00ebfacbba9e85655083740fcf",
+      "actualWebpSha256": "ce4bf1a9cd912d67996b5b8296c17dd32a3b7f00ebfacbba9e85655083740fcf",
+      "actualWebpBytes": 664526,
+      "actualDimensions": [1024, 1536],
+      "gitBlobSha": "80cbd303ad184b95c4a3eeb6593a6f2c819598c9",
+      "exactByteMatch": true
+    }
+  ]
+}

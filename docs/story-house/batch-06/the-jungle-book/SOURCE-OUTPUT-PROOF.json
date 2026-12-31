@@ -1,129 +1,132 @@
 {
-	"classicSourceSha256": "9d5fa23e8999378240d47703ab65f35173942f013d0a4a27e67eafbedd8160d7",
-	"modernManuscriptSha256": "2977b40bd295b290bfaa52696687461c8a3bbb6c3ed107c26757726b6b9f343b",
-	"scenePlanSha256": "ebdb0225e2e0fe00e4f0f83fb46a1582ae4fa896cd693e8f0cd81cfb4559acc1",
-	"classicBlockCount": 1031,
-	"classicSections": 15,
-	"classicPages": 159,
-	"modernChapters": 14,
-	"modernScenes": 26,
-	"historicClassicPlacements": 6,
-	"historicCoverCount": 0,
-	"modernPending": 0,
-	"physicalPdfSha256": "7804410b5695cf789edc7babd8325bc03520f89dc24e49fbd30b13d2972ad388",
-	"classicOutputTextSha256": "58e0ceb62de67cb33eebb785b627408bfefdd8c0c539ddd440c2b3bfaafdeed2",
-	"sourcePhysicalReceipts": [
-		{
-			"section": 0,
-			"title": "Preface",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Preface",
-			"sourceHtmlSha256": "4e31c1b88507aa7244bca3df9e90c7fe95275505d80cf11f36c7f6403e4c473c",
-			"physicalOcrIndices": [17, 19]
-		},
-		{
-			"section": 1,
-			"title": "Mowgli's Brothers",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Mowgli's_Brothers",
-			"sourceHtmlSha256": "841b0f31f58447bc9568eadc55450bc1032e7974c801d1f900ab90695b51db2f",
-			"physicalOcrIndices": [22, 64]
-		},
-		{
-			"section": 2,
-			"title": "Hunting-Song of the Seeonee Pack",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Hunting-Song_of_the_Seeonee_Pack",
-			"sourceHtmlSha256": "aa5f91c4a81e5ba8fcfa456e918a0b0be4c221f22435eaede763c94dd0058ec4",
-			"physicalOcrIndices": [64, 66]
-		},
-		{
-			"section": 3,
-			"title": "Kaa's Hunting",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Kaa's_Hunting",
-			"sourceHtmlSha256": "2988a111bea2a1af047ee5ab8f405f6b0f1c4d7004f5c847e00d29523c4cfbdd",
-			"physicalOcrIndices": [67, 110]
-		},
-		{
-			"section": 4,
-			"title": "Road-Song of the Bandar-log",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Road-Song_of_the_Bandar-log",
-			"sourceHtmlSha256": "2e825173a5d720f4ee1744f62006ec93640149d7980e466ee803a7e6b22e3429",
-			"physicalOcrIndices": [111, 112]
-		},
-		{
-			"section": 5,
-			"title": "\"Tiger! Tiger!\"",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/\"Tiger!_Tiger!\"",
-			"sourceHtmlSha256": "47aa849ee229a192a264c7d4f3b80ee7bfce84aa8f11f66b05aabde21d45235f",
-			"physicalOcrIndices": [113, 153]
-		},
-		{
-			"section": 6,
-			"title": "Mowgli's Song",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Mowgli's_Song",
-			"sourceHtmlSha256": "af255a89aa079add70c33e863b3a6199424b0959e355bd68c8850745149e19dd",
-			"physicalOcrIndices": [153, 156]
-		},
-		{
-			"section": 7,
-			"title": "The White Seal",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/The_White_Seal",
-			"sourceHtmlSha256": "a9addda5ee2fd196a17d84934d22d9c10f89521893b7b0cff57282775ad609a6",
-			"physicalOcrIndices": [157, 192]
-		},
-		{
-			"section": 8,
-			"title": "Lukannon",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Lukannon",
-			"sourceHtmlSha256": "d3c1983baf44e594fb6598a9cd4cc9afc8817befaa82965a29e12334757cc63e",
-			"physicalOcrIndices": [192, 194]
-		},
-		{
-			"section": 9,
-			"title": "\"Rikki-Tikki-Tavi\"",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/\"Rikki-Tikki-Tavi\"",
-			"sourceHtmlSha256": "c6fb4aac7008822cced33b3a051497fe1d9bd9170106fb0e60ff100d151a2676",
-			"physicalOcrIndices": [195, 234]
-		},
-		{
-			"section": 10,
-			"title": "Darzee's Chaunt",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Darzee's_Chaunt",
-			"sourceHtmlSha256": "3c1eac2040123351ae2b8b3c9913f7c0c8966980da5c10c6cee22b47791d3d75",
-			"physicalOcrIndices": [234, 235]
-		},
-		{
-			"section": 11,
-			"title": "Toomai of the Elephants",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Toomai_of_the_Elephants",
-			"sourceHtmlSha256": "8ba1dc942a3802dc9c654852232ab98013a411e2c8e6e08c37876cfac353168f",
-			"physicalOcrIndices": [236, 283]
-		},
-		{
-			"section": 12,
-			"title": "Shiv and the Grasshopper",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Shiv_and_the_Grasshopper",
-			"sourceHtmlSha256": "d3abfc72cbc9bc44644fe3cdad360c59ef0af9b82844656e6de6f341c5f99e32",
-			"physicalOcrIndices": [283, 285]
-		},
-		{
-			"section": 13,
-			"title": "Her Majesty's Servants",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Her_Majesty's_Servants",
-			"sourceHtmlSha256": "983503a99103310117cbc7c6da514d86bcddb72053b0c3c3e668c3eac40e0231",
-			"physicalOcrIndices": [286, 322]
-		},
-		{
-			"section": 14,
-			"title": "Parade-Song of the Camp Animals",
-			"sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Parade-Song_of_the_Camp_Animals",
-			"sourceHtmlSha256": "28f63b943527224e60909308e3ca8eb3e3e02582a4b0198d0e61983b966e7fbb",
-			"physicalOcrIndices": [322, 325]
-		}
-	],
-	"modernVisualSelected": 27,
-	"modernDriveMetadataVerified": 27,
-	"modernWifPending": 27,
-	"modernPlacementCount": 26,
-	"modernCoverCount": 1,
-	"noClassicTextMutationAfterArt": true,
-	"modernManuscriptPlacementProof": "14 exact immutable section files, all 26 scene blocks compared byte-for-byte trimmed markdown against the accepted revised Modern manuscript. No chapter changes made."
+  "classicSourceSha256": "9d5fa23e8999378240d47703ab65f35173942f013d0a4a27e67eafbedd8160d7",
+  "modernManuscriptSha256": "2977b40bd295b290bfaa52696687461c8a3bbb6c3ed107c26757726b6b9f343b",
+  "scenePlanSha256": "ebdb0225e2e0fe00e4f0f83fb46a1582ae4fa896cd693e8f0cd81cfb4559acc1",
+  "classicBlockCount": 1031,
+  "classicSections": 15,
+  "classicPages": 159,
+  "modernChapters": 14,
+  "modernScenes": 26,
+  "historicClassicPlacements": 6,
+  "historicCoverCount": 0,
+  "modernPending": 0,
+  "physicalPdfSha256": "7804410b5695cf789edc7babd8325bc03520f89dc24e49fbd30b13d2972ad388",
+  "classicOutputTextSha256": "58e0ceb62de67cb33eebb785b627408bfefdd8c0c539ddd440c2b3bfaafdeed2",
+  "sourcePhysicalReceipts": [
+    {
+      "section": 0,
+      "title": "Preface",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Preface",
+      "sourceHtmlSha256": "4e31c1b88507aa7244bca3df9e90c7fe95275505d80cf11f36c7f6403e4c473c",
+      "physicalOcrIndices": [17, 19]
+    },
+    {
+      "section": 1,
+      "title": "Mowgli's Brothers",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Mowgli's_Brothers",
+      "sourceHtmlSha256": "841b0f31f58447bc9568eadc55450bc1032e7974c801d1f900ab90695b51db2f",
+      "physicalOcrIndices": [22, 64]
+    },
+    {
+      "section": 2,
+      "title": "Hunting-Song of the Seeonee Pack",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Hunting-Song_of_the_Seeonee_Pack",
+      "sourceHtmlSha256": "aa5f91c4a81e5ba8fcfa456e918a0b0be4c221f22435eaede763c94dd0058ec4",
+      "physicalOcrIndices": [64, 66]
+    },
+    {
+      "section": 3,
+      "title": "Kaa's Hunting",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Kaa's_Hunting",
+      "sourceHtmlSha256": "2988a111bea2a1af047ee5ab8f405f6b0f1c4d7004f5c847e00d29523c4cfbdd",
+      "physicalOcrIndices": [67, 110]
+    },
+    {
+      "section": 4,
+      "title": "Road-Song of the Bandar-log",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Road-Song_of_the_Bandar-log",
+      "sourceHtmlSha256": "2e825173a5d720f4ee1744f62006ec93640149d7980e466ee803a7e6b22e3429",
+      "physicalOcrIndices": [111, 112]
+    },
+    {
+      "section": 5,
+      "title": "\"Tiger! Tiger!\"",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/\"Tiger!_Tiger!\"",
+      "sourceHtmlSha256": "47aa849ee229a192a264c7d4f3b80ee7bfce84aa8f11f66b05aabde21d45235f",
+      "physicalOcrIndices": [113, 153]
+    },
+    {
+      "section": 6,
+      "title": "Mowgli's Song",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Mowgli's_Song",
+      "sourceHtmlSha256": "af255a89aa079add70c33e863b3a6199424b0959e355bd68c8850745149e19dd",
+      "physicalOcrIndices": [153, 156]
+    },
+    {
+      "section": 7,
+      "title": "The White Seal",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/The_White_Seal",
+      "sourceHtmlSha256": "a9addda5ee2fd196a17d84934d22d9c10f89521893b7b0cff57282775ad609a6",
+      "physicalOcrIndices": [157, 192]
+    },
+    {
+      "section": 8,
+      "title": "Lukannon",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Lukannon",
+      "sourceHtmlSha256": "d3c1983baf44e594fb6598a9cd4cc9afc8817befaa82965a29e12334757cc63e",
+      "physicalOcrIndices": [192, 194]
+    },
+    {
+      "section": 9,
+      "title": "\"Rikki-Tikki-Tavi\"",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/\"Rikki-Tikki-Tavi\"",
+      "sourceHtmlSha256": "c6fb4aac7008822cced33b3a051497fe1d9bd9170106fb0e60ff100d151a2676",
+      "physicalOcrIndices": [195, 234]
+    },
+    {
+      "section": 10,
+      "title": "Darzee's Chaunt",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Darzee's_Chaunt",
+      "sourceHtmlSha256": "3c1eac2040123351ae2b8b3c9913f7c0c8966980da5c10c6cee22b47791d3d75",
+      "physicalOcrIndices": [234, 235]
+    },
+    {
+      "section": 11,
+      "title": "Toomai of the Elephants",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Toomai_of_the_Elephants",
+      "sourceHtmlSha256": "8ba1dc942a3802dc9c654852232ab98013a411e2c8e6e08c37876cfac353168f",
+      "physicalOcrIndices": [236, 283]
+    },
+    {
+      "section": 12,
+      "title": "Shiv and the Grasshopper",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Shiv_and_the_Grasshopper",
+      "sourceHtmlSha256": "d3abfc72cbc9bc44644fe3cdad360c59ef0af9b82844656e6de6f341c5f99e32",
+      "physicalOcrIndices": [283, 285]
+    },
+    {
+      "section": 13,
+      "title": "Her Majesty's Servants",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Her_Majesty's_Servants",
+      "sourceHtmlSha256": "983503a99103310117cbc7c6da514d86bcddb72053b0c3c3e668c3eac40e0231",
+      "physicalOcrIndices": [286, 322]
+    },
+    {
+      "section": 14,
+      "title": "Parade-Song of the Camp Animals",
+      "sourceUrl": "https://en.wikisource.org/wiki/The_Jungle_Book_(Century_edition)/Parade-Song_of_the_Camp_Animals",
+      "sourceHtmlSha256": "28f63b943527224e60909308e3ca8eb3e3e02582a4b0198d0e61983b966e7fbb",
+      "physicalOcrIndices": [322, 325]
+    }
+  ],
+  "modernVisualSelected": 27,
+  "modernDriveMetadataVerified": 27,
+  "modernWifPending": 0,
+  "modernPlacementCount": 26,
+  "modernCoverCount": 1,
+  "noClassicTextMutationAfterArt": true,
+  "modernManuscriptPlacementProof": "14 exact immutable section files, all 26 scene blocks compared byte-for-byte trimmed markdown against the accepted revised Modern manuscript. No chapter changes made.",
+  "modernWifVerified": 27,
+  "modernWifVisualVerified": 27,
+  "exactWifCommit": "7d3a7d37574b63cec6363045a1d826b43aee6828"
 }
