@@ -1,0 +1,666 @@
+{
+  "schemaVersion": 2,
+  "id": "the-golden-goose",
+  "title": "The Golden Goose",
+  "description": "A kind youngest son finds a golden goose, makes a princess laugh and receives magical help to complete impossible tasks.",
+  "catalogueBlurb": "A kind young man, a golden goose and a princess who learns to laugh.",
+  "cover": {
+    "path": "illustrations/generated/the-golden-goose-03-discovery.webp",
+    "alt": "The young man gently holds a living golden goose among the mossy roots of an ancient tree."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-magic-ship.webp",
+        "alt": "Decorative ship with sails and wheels, able to travel on land and water."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-golden-goose-03-discovery.webp",
+        "alt": "The young man gently holds a living golden goose among the mossy roots of an ancient tree."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Ten selected original scenes individually visually reviewed; precise continuity of young man, old grey man, three sisters, princess, and living golden goose. Procession scene depicts exactly eight ordered adults (hero plus seven followers), no extras. All source Drive checksums and actual materialised WebP exact-byte evidence recorded in title ledger. No modern publisher or protected adaptation designs."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "courage", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original age-seven Everhorn retelling based on Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Ten selected original scenes individually visually reviewed; precise continuity of young man, old grey man, three sisters, princess, and living golden goose. Procession scene depicts exactly eight ordered adults (hero plus seven followers), no extras. All source Drive checksums and actual materialised WebP exact-byte evidence recorded in title ledger. No modern publisher or protected adaptation designs."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+      },
+      "chapters": [
+        {
+          "id": "grey-man",
+          "title": "The Little Grey Man",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "shared-lunch",
+          "title": "A Shared Lunch",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "discovery",
+          "title": "A Golden Discovery",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "sticky-sisters",
+          "title": "Three Sticky Sisters",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "procession",
+          "title": "A Very Peculiar Parade",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "princess-laughs",
+          "title": "The Princess Laughs",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "magical-thirst",
+          "title": "The Magical Thirst",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "bread-mountain",
+          "title": "A Mountain of Bread",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "ship",
+          "title": "The Ship That Sailed Anywhere",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "kindness",
+          "title": "Kindness Is the Treasure",
+          "path": "chapters/10.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Ten selected original scenes individually visually reviewed; precise continuity of young man, old grey man, three sisters, princess, and living golden goose. Procession scene depicts exactly eight ordered adults (hero plus seven followers), no extras. All source Drive checksums and actual materialised WebP exact-byte evidence recorded in title ledger. No modern publisher or protected adaptation designs."
+          },
+          "chapters": [
+            {
+              "chapterId": "grey-man",
+              "illustrations": [
+                {
+                  "id": "generated-01-grey-man",
+                  "blockId": "grey-man",
+                  "path": "illustrations/generated/the-golden-goose-01-grey-man.webp",
+                  "alt": "An older brother turns away as the little grey man asks him to share food in the forest.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "shared-lunch",
+              "illustrations": [
+                {
+                  "id": "generated-02-shared-lunch",
+                  "blockId": "shared-lunch",
+                  "path": "illustrations/generated/the-golden-goose-02-shared-lunch.webp",
+                  "alt": "The kind youngest son offers cake to the little grey man while holding his flask of juice.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "discovery",
+              "illustrations": [
+                {
+                  "id": "generated-03-discovery",
+                  "blockId": "discovery",
+                  "path": "illustrations/generated/the-golden-goose-03-discovery.webp",
+                  "alt": "The young man gently holds a living golden goose among the mossy roots of an ancient tree.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "sticky-sisters",
+              "illustrations": [
+                {
+                  "id": "generated-04-sticky-sisters",
+                  "blockId": "sticky-sisters",
+                  "path": "illustrations/generated/the-golden-goose-04-sticky-sisters.webp",
+                  "alt": "Three adult sisters are gently stuck together by magic after the eldest touches the golden goose’s feathers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "procession",
+              "illustrations": [
+                {
+                  "id": "generated-05-procession",
+                  "blockId": "procession",
+                  "path": "illustrations/generated/the-golden-goose-05-procession.webp",
+                  "alt": "The young man carries the golden goose, followed by the red sister touching the goose’s exposed golden wing, the blue and cream sisters, a parson, a sexton and two farmers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "princess-laughs",
+              "illustrations": [
+                {
+                  "id": "generated-06-princess-laughs",
+                  "blockId": "princess-laughs",
+                  "path": "illustrations/generated/the-golden-goose-06-princess-laughs.webp",
+                  "alt": "The princess laughs from her palace balcony as the young man stands below holding the golden goose.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "magical-thirst",
+              "illustrations": [
+                {
+                  "id": "generated-07-magical-thirst",
+                  "blockId": "magical-thirst",
+                  "path": "illustrations/generated/the-golden-goose-07-magical-thirst.webp",
+                  "alt": "Ruby droplets of berry cordial vanish in golden sparkles above barrels as a magical helper and the young man watch.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "bread-mountain",
+              "illustrations": [
+                {
+                  "id": "generated-08-bread-mountain",
+                  "blockId": "bread-mountain",
+                  "path": "illustrations/generated/the-golden-goose-08-bread-mountain.webp",
+                  "alt": "A mountain of bread disappears into magical sparkles while the helper, young man and king look on.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "ship",
+              "illustrations": [
+                {
+                  "id": "generated-09-ship",
+                  "blockId": "ship",
+                  "path": "illustrations/generated/the-golden-goose-09-ship.webp",
+                  "alt": "The young man, little grey man and golden goose travel in a magical sailing ship on wheels from the water onto grass.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "kindness",
+              "illustrations": [
+                {
+                  "id": "generated-10-kindness",
+                  "blockId": "kindness",
+                  "path": "illustrations/generated/the-golden-goose-10-kindness.webp",
+                  "alt": "The grown-up hero and princess walk in their palace garden with the happy golden goose.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Modern images with separately attributed 1882 Walter Crane illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Historic + Modern alternate uses actual compatible source artwork; historical credit displayed per image."
+          },
+          "chapters": [
+            {
+              "chapterId": "grey-man",
+              "illustrations": [
+                {
+                  "id": "generated-01-grey-man",
+                  "blockId": "grey-man",
+                  "path": "illustrations/generated/the-golden-goose-01-grey-man.webp",
+                  "alt": "An older brother turns away as the little grey man asks him to share food in the forest.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "shared-lunch",
+              "illustrations": [
+                {
+                  "id": "generated-02-shared-lunch",
+                  "blockId": "shared-lunch",
+                  "path": "illustrations/generated/the-golden-goose-02-shared-lunch.webp",
+                  "alt": "The kind youngest son offers cake to the little grey man while holding his flask of juice.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "discovery",
+              "illustrations": [
+                {
+                  "id": "generated-03-discovery",
+                  "blockId": "discovery",
+                  "path": "illustrations/generated/the-golden-goose-03-discovery.webp",
+                  "alt": "The young man gently holds a living golden goose among the mossy roots of an ancient tree.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "sticky-sisters",
+              "illustrations": [
+                {
+                  "id": "generated-04-sticky-sisters",
+                  "blockId": "sticky-sisters",
+                  "path": "illustrations/generated/the-golden-goose-04-sticky-sisters.webp",
+                  "alt": "Three adult sisters are gently stuck together by magic after the eldest touches the golden goose’s feathers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "procession",
+              "illustrations": [
+                {
+                  "id": "crane-procession-headpiece",
+                  "path": "illustrations/historic/crane-procession-headpiece.webp",
+                  "alt": "The young man carries the goose, followed by the first five: three sisters, the parson and the sexton, before the two farmers join.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 218,
+                  "caption": "Walter Crane, 1882: the first five followers, before the two farmers join.",
+                  "blockId": "procession"
+                }
+              ]
+            },
+            {
+              "chapterId": "princess-laughs",
+              "illustrations": [
+                {
+                  "id": "generated-06-princess-laughs",
+                  "blockId": "princess-laughs",
+                  "path": "illustrations/generated/the-golden-goose-06-princess-laughs.webp",
+                  "alt": "The princess laughs from her palace balcony as the young man stands below holding the golden goose.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "magical-thirst",
+              "illustrations": [
+                {
+                  "id": "generated-07-magical-thirst",
+                  "blockId": "magical-thirst",
+                  "path": "illustrations/generated/the-golden-goose-07-magical-thirst.webp",
+                  "alt": "Ruby droplets of berry cordial vanish in golden sparkles above barrels as a magical helper and the young man watch.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "bread-mountain",
+              "illustrations": [
+                {
+                  "id": "generated-08-bread-mountain",
+                  "blockId": "bread-mountain",
+                  "path": "illustrations/generated/the-golden-goose-08-bread-mountain.webp",
+                  "alt": "A mountain of bread disappears into magical sparkles while the helper, young man and king look on.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "ship",
+              "illustrations": [
+                {
+                  "id": "crane-magic-ship",
+                  "path": "illustrations/historic/crane-magic-ship.webp",
+                  "alt": "Decorative ship with sails and wheels, able to travel on land and water.",
+                  "placement": "full-width",
+                  "width": 480,
+                  "height": 484,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "ship"
+                }
+              ]
+            },
+            {
+              "chapterId": "kindness",
+              "illustrations": [
+                {
+                  "id": "generated-10-kindness",
+                  "blockId": "kindness",
+                  "path": "illustrations/generated/the-golden-goose-10-kindness.webp",
+                  "alt": "The grown-up hero and princess walk in their palace garden with the happy golden goose.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Jacob and Wilhelm Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan, complete The Golden Goose text",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "All attributed source prose and verse retained, visually compared to original print; punctuation from named PG transcription. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Historical language and original events remain unchanged, including coercion, threatening events and historical punishments. The Modern edition is age-appropriate default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Golden Goose",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Golden Goose (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Golden Goose (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Golden Goose (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Golden Goose (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Golden Goose (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Golden Goose (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "crane-procession-headpiece",
+                  "path": "illustrations/historic/crane-procession-headpiece.webp",
+                  "alt": "The young man carries the goose, followed by the first five: three sisters, the parson and the sexton, before the two farmers join.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 218,
+                  "caption": "Walter Crane, 1882: the first five followers, before the two farmers join.",
+                  "blockId": "p021"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-gift-initial",
+                  "path": "illustrations/historic/crane-gift-initial.webp",
+                  "alt": "Ornamental initial T framing two figures.",
+                  "placement": "full-width",
+                  "width": 119,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p001"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "crane-magic-ship",
+                  "path": "illustrations/historic/crane-magic-ship.webp",
+                  "alt": "Decorative ship with sails and wheels, able to travel on land and water.",
+                  "placement": "full-width",
+                  "width": 480,
+                  "height": 484,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p035"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Ten selected original scenes individually visually reviewed; precise continuity of young man, old grey man, three sisters, princess, and living golden goose. Procession scene depicts exactly eight ordered adults (hero plus seven followers), no extras. All source Drive checksums and actual materialised WebP exact-byte evidence recorded in title ledger. No modern publisher or protected adaptation designs."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-grey-man",
+                  "blockId": "p004",
+                  "path": "illustrations/generated/the-golden-goose-01-grey-man.webp",
+                  "alt": "An older brother turns away as the little grey man asks him to share food in the forest.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-shared-lunch",
+                  "blockId": "p015",
+                  "path": "illustrations/generated/the-golden-goose-02-shared-lunch.webp",
+                  "alt": "The kind youngest son offers cake to the little grey man while holding his flask of juice.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-04-sticky-sisters",
+                  "blockId": "p019",
+                  "path": "illustrations/generated/the-golden-goose-04-sticky-sisters.webp",
+                  "alt": "Three adult sisters are gently stuck together by magic after the eldest touches the golden goose’s feathers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-05-procession",
+                  "blockId": "p021",
+                  "path": "illustrations/generated/the-golden-goose-05-procession.webp",
+                  "alt": "The young man carries the golden goose, followed by the red sister touching the goose’s exposed golden wing, the blue and cream sisters, a parson, a sexton and two farmers.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-09-ship",
+                  "blockId": "p035",
+                  "path": "illustrations/generated/the-golden-goose-09-ship.webp",
+                  "alt": "The young man, little grey man and golden goose travel in a magical sailing ship on wheels from the water onto grass.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

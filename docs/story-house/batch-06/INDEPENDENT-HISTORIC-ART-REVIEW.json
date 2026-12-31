@@ -1,0 +1,877 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B06",
+  "reviewed": 55,
+  "records": [
+    {
+      "path": "public/stories/mother-holle/illustrations/historic/crane-apple-initial.webp",
+      "gitBlobSha": "3ab2e18acefc8c6212d101bd6ba1620a6080e51a",
+      "sha256": "5f747f3f67ba407f0cb712de975191ed27018ed49d440b844591cb6f6e1af4d1",
+      "bytes": 6198,
+      "dimensions": [116, 120],
+      "workerCommit": "ad3031834230320303d351dece6c5063b52559f5",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "mother-holle",
+        "id": "crane-apple-initial",
+        "outputSHA256": "5f747f3f67ba407f0cb712de975191ed27018ed49d440b844591cb6f6e1af4d1",
+        "sourceSHA256": "827f027de9baeaec63c897746acfbf075ab36b2adcbbdff9951d96f89e642dd3",
+        "dimensions": [116, 120],
+        "modernEligible": true
+      }
+    },
+    {
+      "path": "public/stories/mother-holle/illustrations/historic/crane-mother-hulda-headpiece.webp",
+      "gitBlobSha": "52fc56f34979b1df6833f5599bb0909893ce2761",
+      "sha256": "67cd698c827c2d601311e8666c6ce2b07ec3660df3b5caf37b53fb285210b26a",
+      "bytes": 54602,
+      "dimensions": [640, 213],
+      "workerCommit": "ad3031834230320303d351dece6c5063b52559f5",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "mother-holle",
+        "id": "crane-mother-hulda-headpiece",
+        "outputSHA256": "67cd698c827c2d601311e8666c6ce2b07ec3660df3b5caf37b53fb285210b26a",
+        "sourceSHA256": "4312c0cca3d6518a3244946659ae158806fde4108eaab4f4b532dcba22c20377",
+        "dimensions": [640, 213],
+        "modernEligible": true
+      }
+    },
+    {
+      "path": "public/stories/mother-holle/illustrations/historic/crane-rooster-tailpiece.webp",
+      "gitBlobSha": "77ad632526796a997f9d4aaabf173a5f5e0a9646",
+      "sha256": "36622a6dc87b2e4e276a67c5d17323c646356360197478e66ab9fa1df94b75f7",
+      "bytes": 68666,
+      "dimensions": [480, 589],
+      "workerCommit": "ad3031834230320303d351dece6c5063b52559f5",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "mother-holle",
+        "id": "crane-rooster-tailpiece",
+        "outputSHA256": "36622a6dc87b2e4e276a67c5d17323c646356360197478e66ab9fa1df94b75f7",
+        "sourceSHA256": "4cb293776de937fb0bde18b5e8fc95c257fc08456cbe64cceb26cb279b3836ff",
+        "dimensions": [480, 589],
+        "modernEligible": true
+      }
+    },
+    {
+      "path": "public/stories/mother-holle/illustrations/historic/crane-well-plate.webp",
+      "gitBlobSha": "e08bedc9dd47f88402c0a622926b43ddb2545b36",
+      "sha256": "25ecb4109a883f418807400949324ce21ab24095881705c1c8dbe2f7eb762155",
+      "bytes": 246064,
+      "dimensions": [633, 1024],
+      "workerCommit": "ad3031834230320303d351dece6c5063b52559f5",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "mother-holle",
+        "id": "crane-well-plate",
+        "outputSHA256": "25ecb4109a883f418807400949324ce21ab24095881705c1c8dbe2f7eb762155",
+        "sourceSHA256": "75422093b7ebde6e10a8b2848a0d1d77513970cb6481c848e67062b594c60640",
+        "dimensions": [633, 1024],
+        "modernEligible": false
+      }
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/historic/batten-letter-at-inn.webp",
+      "gitBlobSha": "f8a8ab2e11452c7024620b8a27408580f9d79485",
+      "sha256": "18d60fcad9adf7a686172b1c0cc0fb0355f34dd81c029044542729f6edcd9da6",
+      "bytes": 83912,
+      "dimensions": [769, 515],
+      "workerCommit": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "JACOBS-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "path": "batten-letter-at-inn.webp",
+        "sha256": "18d60fcad9adf7a686172b1c0cc0fb0355f34dd81c029044542729f6edcd9da6",
+        "bytes": 83912
+      }
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/historic/crane-fox-plate.webp",
+      "gitBlobSha": "30cdfffbff9e9790e6d85d6096cc0bea1f1526ea",
+      "sha256": "a3c2a09bf09af9599d3e47a969ef7397f4a38000977245dcf7a01782cf07e47d",
+      "bytes": 261064,
+      "dimensions": [633, 1013],
+      "workerCommit": "c3db2903d101a5605491769748d6185d01a079e8",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-golden-bird",
+        "id": "crane-fox-plate",
+        "outputSHA256": "a3c2a09bf09af9599d3e47a969ef7397f4a38000977245dcf7a01782cf07e47d",
+        "sourceSHA256": "16fd72cdd607bc1a714039916572f938de91dda167bdf57d9d8a5f112d7c74dd",
+        "dimensions": [633, 1013],
+        "modernEligible": true
+      }
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/historic/crane-golden-bird-headpiece.webp",
+      "gitBlobSha": "4b9b88d3a79d0a11c3975130203a9f501e16e509",
+      "sha256": "c1c1b97362623308802604d9e436c9fa579697280d25ce45234dcf392fa4e94f",
+      "bytes": 49476,
+      "dimensions": [640, 218],
+      "workerCommit": "c3db2903d101a5605491769748d6185d01a079e8",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-golden-bird",
+        "id": "crane-golden-bird-headpiece",
+        "outputSHA256": "c1c1b97362623308802604d9e436c9fa579697280d25ce45234dcf392fa4e94f",
+        "sourceSHA256": "b4d0ef30816d42899ba94e6220c2e51b2bf61da08bff42d8858177d46e2a190a",
+        "dimensions": [640, 218],
+        "modernEligible": true
+      }
+    },
+    {
+      "path": "public/stories/the-golden-bird/illustrations/historic/crane-orchard-initial.webp",
+      "gitBlobSha": "4826b26c76ac0b13998c2bfe55313c0713b2537e",
+      "sha256": "9e4f9e3054d86e5f855a0c8be0a2205c25434bde2ed8bd854312a30c1d5dc3b1",
+      "bytes": 6346,
+      "dimensions": [120, 120],
+      "workerCommit": "c3db2903d101a5605491769748d6185d01a079e8",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-golden-bird",
+        "id": "crane-orchard-initial",
+        "outputSHA256": "9e4f9e3054d86e5f855a0c8be0a2205c25434bde2ed8bd854312a30c1d5dc3b1",
+        "sourceSHA256": "c9f63a45e06f68c4280958c7cf99be4b2b821b298d49d2ceefad199efea72556",
+        "dimensions": [120, 120],
+        "modernEligible": true
+      }
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/historic/gs02.webp",
+      "gitBlobSha": "8195de0afd7ef0dbed8156e768dcd1a194c0fd85",
+      "sha256": "e72ee45972107e4fe083179ed4ad1e8eead167c65c01ed10072e9896eef6b9a4",
+      "bytes": 116920,
+      "dimensions": [644, 400],
+      "workerCommit": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "JUNGLE-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "id": "gs02",
+        "sourceSha": "bfab41c394195dbb23c3aa80de036bf65ba92800489433a3de61b9961c22d191",
+        "outputSha": "e72ee45972107e4fe083179ed4ad1e8eead167c65c01ed10072e9896eef6b9a4",
+        "dimensions": [644, 400],
+        "physicalPage": 5,
+        "section": 1,
+        "afterBlock": 19
+      }
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/historic/gs16.webp",
+      "gitBlobSha": "718338124b982d6438aa7e363f453d3a27355f2f",
+      "sha256": "f62e528587e1c5778964bf4977fda7724dab79b88c160eae928b55e5ee9e03aa",
+      "bytes": 49148,
+      "dimensions": [463, 400],
+      "workerCommit": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "JUNGLE-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "id": "gs16",
+        "sourceSha": "9db1fead70812b3aa8fa2803d52410bf58c11476b507f017cb5516064408e901",
+        "outputSha": "f62e528587e1c5778964bf4977fda7724dab79b88c160eae928b55e5ee9e03aa",
+        "dimensions": [463, 400],
+        "physicalPage": 178,
+        "section": 9,
+        "afterBlock": 16
+      }
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/historic/gs19.webp",
+      "gitBlobSha": "f1aca65a30f2dfa1111c7ef0840183587f162637",
+      "sha256": "4aa76da748a4d26c3b78ddccbc6ecca0b6114087b3a7adf0ee3d9fbed6f43b2f",
+      "bytes": 61470,
+      "dimensions": [465, 400],
+      "workerCommit": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "JUNGLE-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "id": "gs19",
+        "sourceSha": "99acd8cd17757cd24bfd13e52d99ffb20c44ac5e0e10e1eaf7b4ca72cec68f0e",
+        "outputSha": "4aa76da748a4d26c3b78ddccbc6ecca0b6114087b3a7adf0ee3d9fbed6f43b2f",
+        "dimensions": [465, 400],
+        "physicalPage": 181,
+        "section": 9,
+        "afterBlock": 21
+      }
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/historic/gs22.webp",
+      "gitBlobSha": "30aa6671e6a3818531353db4a0ec22d7be0c44d1",
+      "sha256": "fc8b65bb5800a6a1e2400e147467197ff9ad8e008b9de01c6f5f19e3d5e1bf8b",
+      "bytes": 105658,
+      "dimensions": [496, 400],
+      "workerCommit": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "JUNGLE-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "id": "gs22",
+        "sourceSha": "e8475ef291bc9a4c9a807436b22ecbd4e3ff428e052f8e0c836a69630046436d",
+        "outputSha": "fc8b65bb5800a6a1e2400e147467197ff9ad8e008b9de01c6f5f19e3d5e1bf8b",
+        "dimensions": [496, 400],
+        "physicalPage": 192,
+        "section": 9,
+        "afterBlock": 43
+      }
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/historic/gs26.webp",
+      "gitBlobSha": "efb50801c47689c9799bd7846961c5fd4cc78e9a",
+      "sha256": "8650ade0945f1eeca6a334f5ff4a077e5792f2f6693612a4972727b9fa47aeb2",
+      "bytes": 57764,
+      "dimensions": [436, 400],
+      "workerCommit": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "JUNGLE-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "id": "gs26",
+        "sourceSha": "f44403a4b1f30ae9738e586de5d19122b2b0418f90beba44dd6761874b185f93",
+        "outputSha": "8650ade0945f1eeca6a334f5ff4a077e5792f2f6693612a4972727b9fa47aeb2",
+        "dimensions": [436, 400],
+        "physicalPage": 210,
+        "section": 9,
+        "afterBlock": 114
+      }
+    },
+    {
+      "path": "public/stories/the-jungle-book/illustrations/historic/gs27.webp",
+      "gitBlobSha": "c624165cb3abf954ee9f673425b094548e9cf69a",
+      "sha256": "cc20aaf8610af1ce801bd1bc7af318f6465c39b1434de76c71ae49a24433a5f9",
+      "bytes": 67514,
+      "dimensions": [585, 400],
+      "workerCommit": "dc8fc3c16293f3a3a2ee50110e04010ce772d654",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "JUNGLE-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "id": "gs27",
+        "sourceSha": "6098e4d74cff6df8c65d12ab612c88a62ae3653bba6d94bf2709b458392d1bff",
+        "outputSha": "cc20aaf8610af1ce801bd1bc7af318f6465c39b1434de76c71ae49a24433a5f9",
+        "dimensions": [585, 400],
+        "physicalPage": 219,
+        "section": 11,
+        "afterBlock": 4
+      }
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/historic/crane-ant-headpiece.webp",
+      "gitBlobSha": "948d8cce4f40ea85bb21058ed3d26f766836043e",
+      "sha256": "03c5d844c6d4f6df5664946529c6cc8a8144676306793f5760bd882833ef8176",
+      "bytes": 54060,
+      "dimensions": [640, 214],
+      "workerCommit": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-queen-bee",
+        "id": "crane-ant-headpiece",
+        "outputSHA256": "03c5d844c6d4f6df5664946529c6cc8a8144676306793f5760bd882833ef8176",
+        "sourceSHA256": "9b4224a972e8a0fc2a5ec5fdd1d9b3a28a47caa3194f33d4449f383b2fd66191",
+        "dimensions": [640, 214],
+        "modernEligible": true
+      }
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/historic/crane-pearl-initial.webp",
+      "gitBlobSha": "80530245c3eb2c8daae5fe6e909206f0193cfa6e",
+      "sha256": "fc7e2bac84c15f2b352692c7ca6216ad16a3964f383727851d289a16762ab78a",
+      "bytes": 6286,
+      "dimensions": [120, 119],
+      "workerCommit": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-queen-bee",
+        "id": "crane-pearl-initial",
+        "outputSHA256": "fc7e2bac84c15f2b352692c7ca6216ad16a3964f383727851d289a16762ab78a",
+        "sourceSHA256": "cd79e3f1de744d107dd34c97065c1d4249dfe098e616ca5ba9225c9cdec9b210",
+        "dimensions": [120, 119],
+        "modernEligible": true
+      }
+    },
+    {
+      "path": "public/stories/the-queen-bee/illustrations/historic/crane-three-princesses-tailpiece.webp",
+      "gitBlobSha": "0a335d4858785803383a4b6ca4f071d7247d1bf2",
+      "sha256": "b5c1042b2ea13e830dcc2150e6d39fba054c190933225a3581edc2cbb51c6060",
+      "bytes": 54020,
+      "dimensions": [553, 480],
+      "workerCommit": "8318145d54afb136307d710f76ff2f450cd63d81",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "GRIMM-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-queen-bee",
+        "id": "crane-three-princesses-tailpiece",
+        "outputSHA256": "b5c1042b2ea13e830dcc2150e6d39fba054c190933225a3581edc2cbb51c6060",
+        "sourceSHA256": "823465cb42a12141198b14e04c1a677e9fe673250f66869c4c91be70ec2b71e7",
+        "dimensions": [553, 480],
+        "modernEligible": true
+      }
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/historic/tegner-leaf-361.webp",
+      "gitBlobSha": "5945588d0fa5f5524a0b5e955915abb70b3ae751",
+      "sha256": "bf9429bc686567883061418963653c96e37fd5c46ed77208419d5f48b94f655b",
+      "bytes": 66304,
+      "dimensions": [624, 521],
+      "workerCommit": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "ANDERSEN-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-shepherdess-and-the-chimney-sweep",
+        "leaf": 361,
+        "sha256": "bf9429bc686567883061418963653c96e37fd5c46ed77208419d5f48b94f655b",
+        "bytes": 66304,
+        "dimensions": [624, 521],
+        "classicOnly": false
+      }
+    },
+    {
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/historic/tegner-leaf-364.webp",
+      "gitBlobSha": "4bc28ad499c4334de93fd809d397162326b10857",
+      "sha256": "709ab066f3e5f6e3116f7345cfee29dd1b68589c516afdcb532a8cb3edc59f03",
+      "bytes": 76602,
+      "dimensions": [747, 630],
+      "workerCommit": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "ANDERSEN-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-shepherdess-and-the-chimney-sweep",
+        "leaf": 364,
+        "sha256": "709ab066f3e5f6e3116f7345cfee29dd1b68589c516afdcb532a8cb3edc59f03",
+        "bytes": 76602,
+        "dimensions": [747, 630],
+        "classicOnly": false
+      }
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/historic/tegner-leaf-208.webp",
+      "gitBlobSha": "89ebc25a5171b155865e75d2b79e011c031116e3",
+      "sha256": "2ddc09e5316e31543b838bfb559dc5c10a05add80fab570099db5bda623a948a",
+      "bytes": 81316,
+      "dimensions": [624, 783],
+      "workerCommit": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "ANDERSEN-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-swineherd",
+        "leaf": 208,
+        "sha256": "2ddc09e5316e31543b838bfb559dc5c10a05add80fab570099db5bda623a948a",
+        "bytes": 81316,
+        "dimensions": [624, 783],
+        "classicOnly": false
+      }
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/historic/tegner-leaf-209.webp",
+      "gitBlobSha": "eb2d2a2b4e236098c4ef0a9a0a311a71cfc097e5",
+      "sha256": "1ad08829390610ff204ce629e2ec3213a4ba95be6d7c1adc1d39d9a4c2f4dfa9",
+      "bytes": 105760,
+      "dimensions": [747, 466],
+      "workerCommit": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "ANDERSEN-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-swineherd",
+        "leaf": 209,
+        "sha256": "1ad08829390610ff204ce629e2ec3213a4ba95be6d7c1adc1d39d9a4c2f4dfa9",
+        "bytes": 105760,
+        "dimensions": [747, 466],
+        "classicOnly": false
+      }
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/historic/tegner-leaf-211.webp",
+      "gitBlobSha": "c01147e015ae8cf976c54be66b56904d5fac9ab1",
+      "sha256": "6ea9144904a943f1992ea302d93fe5ddde4defee6f736a41cf6a9d62e9b371f7",
+      "bytes": 138554,
+      "dimensions": [741, 1032],
+      "workerCommit": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "ANDERSEN-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-swineherd",
+        "leaf": 211,
+        "sha256": "6ea9144904a943f1992ea302d93fe5ddde4defee6f736a41cf6a9d62e9b371f7",
+        "bytes": 138554,
+        "dimensions": [741, 1032],
+        "classicOnly": true
+      }
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/historic/tegner-leaf-214.webp",
+      "gitBlobSha": "d896801823d1bf9a96fe783d56840c492cad2710",
+      "sha256": "24f2a2680af0a5ddd2365b585873d328ebd515ba20ffc21d64bc9a83dec6447d",
+      "bytes": 56888,
+      "dimensions": [460, 467],
+      "workerCommit": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "ANDERSEN-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-swineherd",
+        "leaf": 214,
+        "sha256": "24f2a2680af0a5ddd2365b585873d328ebd515ba20ffc21d64bc9a83dec6447d",
+        "bytes": 56888,
+        "dimensions": [460, 467],
+        "classicOnly": false
+      }
+    },
+    {
+      "path": "public/stories/the-swineherd/illustrations/historic/tegner-leaf-215.webp",
+      "gitBlobSha": "24a93a498e06a468bc598ce021c09ec320997bf6",
+      "sha256": "3e2544f55422c13f80517ccb131e7b6dfb04d5a5173f453721c7fd55cb0d5940",
+      "bytes": 20036,
+      "dimensions": [340, 308],
+      "workerCommit": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "ANDERSEN-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "title": "the-swineherd",
+        "leaf": 215,
+        "sha256": "3e2544f55422c13f80517ccb131e7b6dfb04d5a5173f453721c7fd55cb0d5940",
+        "bytes": 20036,
+        "dimensions": [340, 308],
+        "classicOnly": false
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-07.webp",
+      "gitBlobSha": "83462f705f0eefad781c8b83d477629f850e71d0",
+      "sha256": "063f845f18636705383660bff91a565165f096e6cb4bfc6ae1b7a04309c696af",
+      "bytes": 78784,
+      "dimensions": [1000, 463],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-07",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-09.webp",
+      "gitBlobSha": "b65380bc10af8a8160682ceb99e4e0a2da89e7ca",
+      "sha256": "a9f20833433219eab84b6095179f51c07ce69f122140269c9eb232943fa3a618",
+      "bytes": 163790,
+      "dimensions": [770, 1000],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-09",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-11.webp",
+      "gitBlobSha": "306a2839f5391d0f228789eddc81742ad665a095",
+      "sha256": "3f8299fb75a38bfd73f55e97bbb6674df4eb5523521c044ab3f05334d50070ab",
+      "bytes": 72082,
+      "dimensions": [1000, 687],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-11",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-12.webp",
+      "gitBlobSha": "e1bdbfc78fbdd93c503fd8dd5d7f08dd27cd8a53",
+      "sha256": "551bcabe17c70bf8060da5a44d0370460476400b5901aaf0f0064faeaf1ceba5",
+      "bytes": 59476,
+      "dimensions": [561, 724],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-12",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-16.webp",
+      "gitBlobSha": "6c21e94dd7a6ee26bfdd6931d3d8d1bca07b2579",
+      "sha256": "a661d179aa6f2cdefb159116627dbd1ca3f309f10a0f7ab8070ac093dcfd8780",
+      "bytes": 50356,
+      "dimensions": [1000, 691],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-16",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-18.webp",
+      "gitBlobSha": "cab80fb17c0c5226b2ff9848c3b328859df4e9f8",
+      "sha256": "74525e24b83d216558553c93f686ab68fa6c6705e16fe695432bd9af7dda0ed8",
+      "bytes": 118050,
+      "dimensions": [758, 1000],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-18",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-20.webp",
+      "gitBlobSha": "56f42a0c8d613a39e082d115060a52feada1d9b3",
+      "sha256": "6a48bb3f1efb3cdc1c3dae652871a50302feeb07bdb5bf93402960282d897630",
+      "bytes": 152572,
+      "dimensions": [1000, 804],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-20",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-21.webp",
+      "gitBlobSha": "8db84b6dfdd799ad3e6ebf1e4ea1d3a2e6be890d",
+      "sha256": "bbd309185beefd6247f74ac76c3b8c0878551e438f542b23062e9be796358828",
+      "bytes": 120980,
+      "dimensions": [1000, 748],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-21",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-23.webp",
+      "gitBlobSha": "df4a0a59268e38f6a25f8aff34b8f8327129bda2",
+      "sha256": "7b83b8115804a12f2791572801dd669b3387ff3cfae501da9c9eac706295f7a0",
+      "bytes": 106134,
+      "dimensions": [764, 1000],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-23",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-25.webp",
+      "gitBlobSha": "7755a64ffaa75e6d4739725584b4bc260d4b7011",
+      "sha256": "04e479563f99f2630849b9e91d192d8fede785b5eb3c960a6fea3e8c9a066f28",
+      "bytes": 110902,
+      "dimensions": [1000, 791],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-25",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-27.webp",
+      "gitBlobSha": "4515737c0ed4a14ae4a6a15d4bea1fcb6022b42c",
+      "sha256": "18ac5ebff652f9baceb880b2870812b2adf748252176d6837ae202f27e2cd10c",
+      "bytes": 94128,
+      "dimensions": [753, 1000],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-27",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-29.webp",
+      "gitBlobSha": "aa11f47033a9a7c44d57cdf63bf5ddfde17d9c66",
+      "sha256": "47e409ce7a561178cf293e652a0d2d7023b774d16824daa5ef2bb6c61be0d974",
+      "bytes": 61610,
+      "dimensions": [1000, 602],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-29",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-31.webp",
+      "gitBlobSha": "68e5e17e44bcca543d667bfa1d3e1cdfc5481524",
+      "sha256": "b6d9c9f48de873799589dc194f00cbce3c1cacc0de32364a689230d6d9cac335",
+      "bytes": 101500,
+      "dimensions": [759, 1000],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-31",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-33.webp",
+      "gitBlobSha": "2f8e2885e0cd91c92eca341292b01b5800d37d81",
+      "sha256": "95e319e9ff297fb8f4d404b9b8dad1429fe1b946329f7a9df9d359672a482cc4",
+      "bytes": 98466,
+      "dimensions": [1000, 614],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-33",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-34.webp",
+      "gitBlobSha": "fb6ba396cfcb68e81097b53e1f6b3e7cd0656abe",
+      "sha256": "33602ee6c71ffe9348dbec549955bbc7b5543a95746b4b4c14618f1f8b84970b",
+      "bytes": 60954,
+      "dimensions": [1000, 630],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-34",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-35.webp",
+      "gitBlobSha": "06eeee9e2fcf14284274d045f6765fb9f890a903",
+      "sha256": "eee9de1667f991a9c65bd7212337b4b3a594a74996a88d30168bd53d8c0386f6",
+      "bytes": 50304,
+      "dimensions": [1000, 638],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-35",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-36a.webp",
+      "gitBlobSha": "b83ea7b491fc1d2aaf81810781f557c7e2f8a64c",
+      "sha256": "d64a99d2f5e08348683dc193580d40a138fca2d6c7967f2e6173e48a8b3debc4",
+      "bytes": 29280,
+      "dimensions": [494, 476],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-36a",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-36b.webp",
+      "gitBlobSha": "711e1ea0452035334d3e722a3ed529d938941cbe",
+      "sha256": "ee2ab051700ac2ddb3e367f2b26ed16ba54507ff3baf460c90573b951ab438bf",
+      "bytes": 32954,
+      "dimensions": [501, 445],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-36b",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-38.webp",
+      "gitBlobSha": "1981f501b95d613e8c2db3eea0aa3251e0e5b89c",
+      "sha256": "eeb54ad55eaa43edcee047de68af21451a11c008f3cb1d62fb0546f9feb9e107",
+      "bytes": 105772,
+      "dimensions": [760, 1000],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-38",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-40.webp",
+      "gitBlobSha": "2f9f353be1f6b7d82c48477966e2529bedd10ab5",
+      "sha256": "22c3aefff9633ba16e332299612116288e90fd8358de5117f8f452b057dc3c72",
+      "bytes": 24348,
+      "dimensions": [528, 387],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-40",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-41.webp",
+      "gitBlobSha": "4176d818eaf3b744fdd8f124bb55c2911ba30295",
+      "sha256": "ab3d92f7d742febc2fe46a252793844fb1274277a4b215335fa2c08600590872",
+      "bytes": 32770,
+      "dimensions": [437, 469],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-41",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-43.webp",
+      "gitBlobSha": "f5a93113916f04cda051be46e4b6112953848944",
+      "sha256": "02ac02d08224629ad658c8d28e53531130053603379135027cfd16dc8edbe21d",
+      "bytes": 61430,
+      "dimensions": [761, 1000],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-43",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-45.webp",
+      "gitBlobSha": "5867bda8d4d458459ad873f79a0e2efab094c153",
+      "sha256": "b75afc60ffe6265a0caea8fc8960c102851f4ad76786ce5074438b06a4073948",
+      "bytes": 40810,
+      "dimensions": [1000, 708],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-45",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-46.webp",
+      "gitBlobSha": "2b2b923a786dc4c2d9b2730f94cb1674e0c1a662",
+      "sha256": "07e5b422a9d4ff648311021f26036fca3999899e0386b9009059e9b739a450a1",
+      "bytes": 39718,
+      "dimensions": [482, 536],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-46",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-47.webp",
+      "gitBlobSha": "3f6f672658a4ed4a93832f23c63cf1ce05cbea59",
+      "sha256": "977781fdde3c9a40b8f85a0266d30cd0ea5668b1998bbd3fa42ccb160f42f158",
+      "bytes": 36636,
+      "dimensions": [512, 595],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-47",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-48.webp",
+      "gitBlobSha": "5ba7c8641716a989980bbbe7e65da038e65d6c7a",
+      "sha256": "b25afb9cb1eafcd23681cb0e10ba34abc85d896279815b26ac331f6bad68cd16",
+      "bytes": 48180,
+      "dimensions": [580, 491],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-48",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-50.webp",
+      "gitBlobSha": "e32213b6f571359d8688197e47e3803954f51fbd",
+      "sha256": "20ea029c6c42eb1dcb02da79a40e40bbff2e95fe4cb74b19b54add232f442052",
+      "bytes": 139592,
+      "dimensions": [763, 1000],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-50",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-52.webp",
+      "gitBlobSha": "622555bdb7f8d7dd4a20e1f906d0634358b499e9",
+      "sha256": "3b73fe283bf45101e1f0ee31a0024b8c361cc3a46d1e0453f413038cb6b5ebb5",
+      "bytes": 7300,
+      "dimensions": [298, 143],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-52",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-copyright-vignette.webp",
+      "gitBlobSha": "fed81c8e1e7bbed3b316e5e998afca73aa906487",
+      "sha256": "dc7bf3d8885dccc868fe5af5835727f2f855a490362e0afeb9e74d0c2d27b16d",
+      "bytes": 16660,
+      "dimensions": [690, 235],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-copyright-vignette",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/full-classic/potter-cover.webp",
+      "gitBlobSha": "6943c7d965a826ad2dc5f64ceaca6c7c043d67ed",
+      "sha256": "6a6ab1aa4dad83c4cf51ca91994bfba6292d6a765dad38b2064560e47fabb70f",
+      "bytes": 110498,
+      "dimensions": [767, 1000],
+      "workerCommit": "624482e9188681e8100801a0d9277076092ac446",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "POTTER-ROOT-PREFLIGHT.json + HISTORIC-TRANSPORT-RECONCILIATION.json",
+      "reviewDetails": {
+        "id": "potter-cover",
+        "sourceScanSha256": "736c54cac43490d75cfa6efa8aa1ad69e0b32a7d1d49cabbd805103ddfb7eb41"
+      }
+    },
+    {
+      "path": "public/stories/why-the-sea-is-salt/illustrations/historic/ford-1889-quern-barter.webp",
+      "gitBlobSha": "05bce8426ddf2795d6ce7922ad3550ef7f9accb4",
+      "sha256": "1eb44c8e4791a253af2fdba0f4244e129aa4f0dc23775f3be7c9263ad7bc2b15",
+      "bytes": 711704,
+      "dimensions": [1600, 1139],
+      "workerCommit": "e03ca1975a069e2734222a843692756b27114198",
+      "actualSourceAndOutputVisual": "pass",
+      "reviewReceipt": "NORSE-ROOT-PREFLIGHT.json",
+      "reviewDetails": {
+        "path": "historic/ford-1889-quern-barter.webp",
+        "sha256": "1eb44c8e4791a253af2fdba0f4244e129aa4f0dc23775f3be7c9263ad7bc2b15",
+        "bytes": 711704
+      }
+    }
+  ]
+}

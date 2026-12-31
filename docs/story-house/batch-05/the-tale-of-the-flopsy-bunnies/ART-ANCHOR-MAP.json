@@ -1,0 +1,841 @@
+{
+  "historicCover": {
+    "printedPage": null,
+    "sourceLeaf": 8,
+    "sourceScan": "flopsy-ku.pdf",
+    "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+    "sourceRenderSize": [1299, 1750],
+    "cropLTRB": [371, 321, 1202, 1396],
+    "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-cover.webp",
+    "webpSize": [773, 1000],
+    "webpBytes": 144032,
+    "webpSha256": "ae6f8e7a9f47bbff3a25cf4aaf7fa4585666c85ad8ab4b218d8e8b5abda1c5c3",
+    "gitBlobSha": "48d9c2f63f834b6e50dbf9875c2b3a2922294cb5",
+    "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+    "role": "historic cover (original frontispiece, not publisher cover facsimile)",
+    "alt": "Mr McGregor walking away in a leafy garden with rabbits visible among cabbages."
+  },
+  "historicalStoryPlates": [
+    {
+      "printedPage": 8,
+      "sourceLeaf": 12,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [274, 425, 1124, 1253],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-08.webp",
+      "webpSize": [850, 828],
+      "webpBytes": 124128,
+      "webpSha256": "b44b7a590f462480e8595c6e8f8320d79dea1f24bbf32a8f45164b6bbca7e7c6",
+      "gitBlobSha": "f8d80c181b16037b5baa3af654b1d1fa6554f640",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p09-b03",
+        "sourceTextPage": 9
+      },
+      "modernAnchor": {
+        "chapterId": "hungry-family",
+        "blockId": "sleepy-bunnies"
+      },
+      "alt": "Little rabbits asleep beside tall flowering lettuce.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 11,
+      "sourceLeaf": 15,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [210, 346, 1059, 1328],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-11.webp",
+      "webpSize": [849, 982],
+      "webpBytes": 211516,
+      "webpSha256": "474d224b211f172ed12e954281b8971328234c84f1d05ebc508c73a1eee444f4",
+      "gitBlobSha": "e6df7d02fb94693b17b12de6b108be7be10b5042",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p10-b01",
+        "sourceTextPage": 10
+      },
+      "modernAnchor": {
+        "chapterId": "hungry-family",
+        "blockId": "flopsy-family"
+      },
+      "alt": "Flopsy and Benjamin at their family burrow with their little rabbits.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 14,
+      "sourceLeaf": 18,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [285, 407, 1145, 1300],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-14.webp",
+      "webpSize": [860, 893],
+      "webpBytes": 187978,
+      "webpSha256": "4d51f91df3fc60379a48a92d1dc79fd27b3b34f72087f9b72f879fb02778583a",
+      "gitBlobSha": "6d6376cb39e42ebd0d28023b8d57da5067cb4f82",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p15-b01",
+        "sourceTextPage": 15
+      },
+      "modernAnchor": {
+        "chapterId": "hungry-family",
+        "blockId": "flopsy-family"
+      },
+      "alt": "Benjamin and the children at Peter Rabbit and Mother’s original florists noticeboard.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 17,
+      "sourceLeaf": 21,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [164, 346, 977, 1317],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-17.webp",
+      "webpSize": [813, 971],
+      "webpBytes": 206044,
+      "webpSha256": "16f757dd0fc36bb05e4bd95eb4e466b88fb6e0a1ca275a3e5c5b7cd33cb921ef",
+      "gitBlobSha": "2079d490d265d1f9751b764a93057ef6cd7c312e",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p16-b01",
+        "sourceTextPage": 16
+      },
+      "modernAnchor": {
+        "chapterId": "hungry-family",
+        "blockId": "flopsy-family"
+      },
+      "alt": "Peter Rabbit and his mother in the nursery garden, facing the hungry family at the fence.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 20,
+      "sourceLeaf": 24,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [253, 292, 1134, 1400],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-20.webp",
+      "webpSize": [795, 1000],
+      "webpBytes": 136682,
+      "webpSha256": "0d3fa4cdbdf17deeabfc8c822af830d9408a557bf73943b79a2d2c0c5c11c310",
+      "gitBlobSha": "5cb3e7c861e9556da787a285c05a5dc3deff8418",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p21-b01",
+        "sourceTextPage": 21
+      },
+      "modernAnchor": {
+        "chapterId": "hungry-family",
+        "blockId": "lettuce-picnic"
+      },
+      "alt": "Benjamin and the little bunnies crossing the green field towards the rubbish heap.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 23,
+      "sourceLeaf": 27,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [178, 392, 1070, 1253],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-23.webp",
+      "webpSize": [892, 861],
+      "webpBytes": 174620,
+      "webpSha256": "1061bf6d3b824f8ab46c252b97c7306abdd57572ab865c8e6bc282f1ee93e8d4",
+      "gitBlobSha": "7bf30af1295b5aacd4ccc366a606fa61c52642f9",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p22-b01",
+        "sourceTextPage": 22
+      },
+      "modernAnchor": {
+        "chapterId": "hungry-family",
+        "blockId": "lettuce-picnic"
+      },
+      "alt": "Six little rabbits among the overgrown lettuces.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 26,
+      "sourceLeaf": 30,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [289, 385, 1170, 1275],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-26.webp",
+      "webpSize": [881, 890],
+      "webpBytes": 163654,
+      "webpSha256": "5664a191115852d8ccd482232dadb603e275db97587e598d5ad80376e93032b9",
+      "gitBlobSha": "21f450af2dad84bbe55730ec45c934a4b913437f",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p27-b02",
+        "sourceTextPage": 27
+      },
+      "alt": "Benjamin underneath a paper bag and little bunnies asleep in the grass.",
+      "role": "original story plate",
+      "modernArtEligibility": "classic_only_original_paper_bag_over_head; modern adaptation uses safe loose folded paper shade"
+    },
+    {
+      "printedPage": 29,
+      "sourceLeaf": 33,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [171, 428, 1042, 1346],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-29.webp",
+      "webpSize": [871, 918],
+      "webpBytes": 155804,
+      "webpSha256": "4636f7f312e76e8c86615980012b23e1b6bf5e0ad7f663a7d17d18a7a960deb5",
+      "gitBlobSha": "737ab55eb3dda2e3169524012ab9dcfe5caa77ff",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p28-b02",
+        "sourceTextPage": 28
+      },
+      "modernAnchor": {
+        "chapterId": "unexpected-danger",
+        "blockId": "mouse-meeting"
+      },
+      "alt": "Thomasina Tittlemouse among an old jar and garden rubbish.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 32,
+      "sourceLeaf": 36,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [299, 432, 1092, 1310],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-32.webp",
+      "webpSize": [793, 878],
+      "webpBytes": 135918,
+      "webpSha256": "e3f89bdd0d173c9180d84d38b9b7e605054b71c5f6026e8ea5c3350b815c0cef",
+      "gitBlobSha": "c6bb97c36f6a8509bc0087d04f8fca14bb18efa6",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p33-b01",
+        "sourceTextPage": 33
+      },
+      "alt": "Thomasina wakes Benjamin under his paper bag.",
+      "role": "original story plate",
+      "modernArtEligibility": "classic_only_original_paper_bag_over_head; modern adaptation uses safe loose folded paper shade"
+    },
+    {
+      "printedPage": 35,
+      "sourceLeaf": 39,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [214, 289, 1052, 1307],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-35.webp",
+      "webpSize": [823, 1000],
+      "webpBytes": 158330,
+      "webpSha256": "1ddd2762f3a60a1b87c0c3418b79c41c857c62504e020bad2583110205f5c231",
+      "gitBlobSha": "5ec7ca780fd11b53585952857683ac16d2d183ac",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p34-b01",
+        "sourceTextPage": 34
+      },
+      "alt": "Mr McGregor’s boots above the wall as grass cuttings fall over rabbits.",
+      "role": "original story plate",
+      "modernArtEligibility": "classic_only_original_paper_bag_over_head; modern adaptation uses safe loose folded paper shade"
+    },
+    {
+      "printedPage": 38,
+      "sourceLeaf": 42,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [321, 253, 1159, 1325],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-38.webp",
+      "webpSize": [782, 1000],
+      "webpBytes": 126384,
+      "webpSha256": "11f096d1e0fd901840a5e8ce8f9c9b39ce6b551701c11ffe8d369ba95d206cb0",
+      "gitBlobSha": "6768fe61d33a99eee861823bc904b387198863d5",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p39-b03",
+        "sourceTextPage": 39
+      },
+      "alt": "Mr McGregor looks down from the top of the wall at ears protruding from grass.",
+      "role": "original story plate",
+      "modernArtEligibility": "classic_only_original_paper_bag_over_head; modern adaptation uses safe loose folded paper shade"
+    },
+    {
+      "printedPage": 41,
+      "sourceLeaf": 45,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [178, 428, 952, 1360],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-41.webp",
+      "webpSize": [774, 932],
+      "webpBytes": 154342,
+      "webpSha256": "913d8bdce9ac1647e39b985281b7e1d5d901c1f15104cd1f1851c95c2f3f956b",
+      "gitBlobSha": "98211968a81aa43c88f9e2c62d56e763d6f2de1e",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p40-b03",
+        "sourceTextPage": 40
+      },
+      "modernAnchor": {
+        "chapterId": "unexpected-danger",
+        "blockId": "sack-of-bunnies"
+      },
+      "alt": "Mr McGregor’s hands drop a sleeping rabbit into the coarse sack.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 44,
+      "sourceLeaf": 48,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [303, 342, 1156, 1332],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-44.webp",
+      "webpSize": [853, 990],
+      "webpBytes": 182712,
+      "webpSha256": "e5dabe77fba4345743622e9bdaba18f92aceebe532868e0180409736aa383cf9",
+      "gitBlobSha": "348e469a805f46d7cf50f2476657c52105c86f8a",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p45-b01",
+        "sourceTextPage": 45
+      },
+      "modernAnchor": {
+        "chapterId": "unexpected-danger",
+        "blockId": "flopsy-arrives"
+      },
+      "alt": "Mr McGregor tying the sack on top of the garden wall.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 47,
+      "sourceLeaf": 51,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [178, 332, 1027, 1328],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-47.webp",
+      "webpSize": [849, 996],
+      "webpBytes": 196150,
+      "webpSha256": "47ffba6ae87811f513827ecca0c196ae63f52dbc26fc5bd3cd13789eb3374b0f",
+      "gitBlobSha": "8643e1bb11706a2c0e4a2794d6e3782896e74bdd",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p46-b01",
+        "sourceTextPage": 46
+      },
+      "modernAnchor": {
+        "chapterId": "unexpected-danger",
+        "blockId": "flopsy-arrives"
+      },
+      "alt": "Flopsy crossing the green field towards the wall.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 50,
+      "sourceLeaf": 54,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [317, 342, 1113, 1271],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-50.webp",
+      "webpSize": [796, 929],
+      "webpBytes": 178666,
+      "webpSha256": "f766db7ed645698e08a7b94cdbec961f71f981f8094be36741cc83729aa65d06",
+      "gitBlobSha": "2db7bab9b13d99d3828dbd89443ffcd02c7e882e",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p51-b03",
+        "sourceTextPage": 51
+      },
+      "modernAnchor": {
+        "chapterId": "clever-mouse",
+        "blockId": "mouse-rescue"
+      },
+      "alt": "Thomasina sits beside the tied sack while Benjamin and Flopsy worry.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 53,
+      "sourceLeaf": 57,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [160, 389, 1081, 1307],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-53.webp",
+      "webpSize": [921, 918],
+      "webpBytes": 205368,
+      "webpSha256": "b2d033496ef6a974e44c0d52f2497825bf13dbd6cbeaa8c451f35878bb0559d8",
+      "gitBlobSha": "4a27dc6bbd6e5e4215be745b21cc213a2f7cdb55",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p52-b02",
+        "sourceTextPage": 52
+      },
+      "modernAnchor": {
+        "chapterId": "clever-mouse",
+        "blockId": "sack-swap"
+      },
+      "alt": "Benjamin and Flopsy beside the open sack with vegetables, all rescued bunnies nearby.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 56,
+      "sourceLeaf": 60,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [271, 325, 1249, 1217],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-56.webp",
+      "webpSize": [978, 892],
+      "webpBytes": 194524,
+      "webpSha256": "ecaa3ba9a945dd4d2861fb3ee828ae69c6e9a46dd1074f7d213c482f222f92ee",
+      "gitBlobSha": "36f544badc190d364110abca9df9bb594a25036e",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p57-b01",
+        "sourceTextPage": 57
+      },
+      "modernAnchor": {
+        "chapterId": "clever-mouse",
+        "blockId": "sack-swap"
+      },
+      "alt": "Rabbit faces hidden behind a leafy bush.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 59,
+      "sourceLeaf": 63,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [182, 339, 1034, 1417],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-59.webp",
+      "webpSize": [790, 1000],
+      "webpBytes": 156512,
+      "webpSha256": "3857bd695d70af4690cc822d4dbdddab03325552df60ff0bd154e2eaa01db8d0",
+      "gitBlobSha": "320d2d906ac0817c4b42ee435dbbf1a27b2202fa",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p58-b03",
+        "sourceTextPage": 58
+      },
+      "modernAnchor": {
+        "chapterId": "window-surprise",
+        "blockId": "window-listening"
+      },
+      "alt": "Mr McGregor walks carrying the sack while the rabbits follow down a garden path.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 62,
+      "sourceLeaf": 66,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [274, 325, 1141, 1407],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-62.webp",
+      "webpSize": [801, 1000],
+      "webpBytes": 163072,
+      "webpSha256": "ece5c4f32759858888f4adddb639e9eb2d54bca98290317eff6692b3a94226fb",
+      "gitBlobSha": "a692a6a22d7c3f06863d26611eedc929d1458638",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p63-b01",
+        "sourceTextPage": 63
+      },
+      "modernAnchor": {
+        "chapterId": "window-surprise",
+        "blockId": "window-listening"
+      },
+      "alt": "Rabbits watch the gardener disappear through the leafy garden arch.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 65,
+      "sourceLeaf": 69,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [185, 264, 1038, 1460],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-65.webp",
+      "webpSize": [713, 1000],
+      "webpBytes": 127968,
+      "webpSha256": "b7df186b6395bc1306271c25dae172d9ab4d0266fabff64ba0815f5adc60c80a",
+      "gitBlobSha": "38f6d4ba1520b67bef55dfff02db24a9c19ec55a",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p63-b02",
+        "sourceTextPage": 63
+      },
+      "modernAnchor": {
+        "chapterId": "window-surprise",
+        "blockId": "window-listening"
+      },
+      "alt": "The bunnies approach the cottage window along a flower-filled path.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 68,
+      "sourceLeaf": 72,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [253, 364, 1163, 1264],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-68.webp",
+      "webpSize": [910, 900],
+      "webpBytes": 193944,
+      "webpSha256": "c25fad5e3ec630c279bec348f4af366ee305dab6a3563866427b9c06c3cb3319",
+      "gitBlobSha": "a4406159490117e2371f1cb564568f7c92fec6cf",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p64-b02",
+        "sourceTextPage": 64
+      },
+      "modernAnchor": {
+        "chapterId": "window-surprise",
+        "blockId": "window-listening"
+      },
+      "alt": "The little rabbits gather beneath the kitchen window.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 71,
+      "sourceLeaf": 75,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [189, 314, 1049, 1385],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-71.webp",
+      "webpSize": [803, 1000],
+      "webpBytes": 129726,
+      "webpSha256": "c4f844a21f3390068d933123e1c2e09d14179cd171f448bfe49003bf3a5732e2",
+      "gitBlobSha": "618f9b3fd5e4c5bf83f1aa7027a67c1f910c3dd0",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p69-b05",
+        "sourceTextPage": 69
+      },
+      "modernAnchor": {
+        "chapterId": "window-surprise",
+        "blockId": "window-listening"
+      },
+      "alt": "The smallest bunny peeks from the windowsill near a potted geranium.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 74,
+      "sourceLeaf": 78,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [278, 339, 1152, 1342],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-74.webp",
+      "webpSize": [871, 1000],
+      "webpBytes": 152662,
+      "webpSha256": "ec8cd2ad4b4f2e6fdc0cb58d8076f366aebd05d51290a927dd0251949b4f87fa",
+      "gitBlobSha": "0aa5eb907aadef7222817fa01642449e02e37022",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p70-b01",
+        "sourceTextPage": 70
+      },
+      "modernAnchor": {
+        "chapterId": "window-surprise",
+        "blockId": "window-listening"
+      },
+      "alt": "A little bunny listens at the window, with Mrs McGregor faintly visible within.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 77,
+      "sourceLeaf": 81,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [182, 378, 995, 1325],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-77.webp",
+      "webpSize": [813, 947],
+      "webpBytes": 165104,
+      "webpSha256": "55f368a9099d487f4f2e6a388756ab154578f123de6c98e40a9c8a71aaf8d1c5",
+      "gitBlobSha": "9758f1de42c8ae928a35f9b8d2503c9d06dec49d",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p76-b01",
+        "sourceTextPage": 76
+      },
+      "modernAnchor": {
+        "chapterId": "window-surprise",
+        "blockId": "marrow-surprise"
+      },
+      "alt": "The youngest bunny is struck by a marrow as it flies out of the window, other rabbits below.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 81,
+      "sourceLeaf": 85,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [174, 367, 1042, 1400],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-81.webp",
+      "webpSize": [840, 1000],
+      "webpBytes": 165472,
+      "webpSha256": "6541996204b96da27ebb20c5c67f4e39ec8a508314cd99e68fd4b9b249bb818a",
+      "gitBlobSha": "23d036c39f50fa9ff46cee428fbb9f6d54b28e61",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p80-b01",
+        "sourceTextPage": 80
+      },
+      "modernAnchor": {
+        "chapterId": "window-surprise",
+        "blockId": "marrow-surprise"
+      },
+      "alt": "The rabbit family hurries away through the garden gate.",
+      "role": "original story plate"
+    },
+    {
+      "printedPage": 84,
+      "sourceLeaf": 88,
+      "sourceScan": "flopsy-ku.pdf",
+      "sourceScanSha256": "512ed917cb51097f205b04633ee9c8482a75faf8d54b04495ffa8f6bfaf5fe9c",
+      "sourceRenderSize": [1299, 1750],
+      "cropLTRB": [289, 310, 1191, 1392],
+      "webpPath": "/tmp/b05-potter/flopsy-historic-candidates/potter-84.webp",
+      "webpSize": [834, 1000],
+      "webpBytes": 113344,
+      "webpSha256": "5d8f8986582e10ac298dd924d007a69ea53f1724fb258859ce3c65dab6c046d6",
+      "gitBlobSha": "15d49e99dc0fb7a6749078b74e2b057adddd149b",
+      "review": "Actual original full source page, crop boundary, final decoded colour WebP and narrative anchors visually inspected; corrected first automatic crop to remove binding artefacts and include whole artwork.",
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p85-b02",
+        "sourceTextPage": 85
+      },
+      "modernAnchor": {
+        "chapterId": "christmas-thanks",
+        "blockId": "mouse-christmas"
+      },
+      "alt": "Thomasina wearing her soft rabbit-wool winter hood and muff in snowy leaves.",
+      "role": "original story plate"
+    }
+  ],
+  "generatedPlan": [
+    {
+      "id": "generated-01-flopsy-family",
+      "filename": "the-tale-of-the-flopsy-bunnies-01-flopsy-family.webp",
+      "modernAnchor": {
+        "chapterId": "hungry-family",
+        "blockId": "flopsy-family"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p10-b01",
+        "sourceTextPage": 10
+      },
+      "prompt": "Cheerful family in early Edwardian English rabbit nursery garden, Benjamin and Flopsy plus precisely six small rabbits; warm watercolour picturebook cover, clear ears/count, Peter farther in blue coat near vegetables. Benjamin has russet-red jacket, Flopsy cream top and soft blue apron, natural brown rabbit children with small individual ribbon colours.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Approved actual cover and opening: two adult rabbits, six separately visible children, consistent russet red father and pale blue mother.",
+      "sourceSha256": "da69ff4672c4d88928ffe8120bc2544e54014c74e0b3b7d1480bcdf8e8bcee70",
+      "webpSha256": "c4a2ab99ee521b283f78acd77c1319314eb64746be80b2a97ba4082245d3958b"
+    },
+    {
+      "id": "generated-02-lettuce-picnic",
+      "filename": "the-tale-of-the-flopsy-bunnies-02-lettuce-picnic.webp",
+      "modernAnchor": {
+        "chapterId": "hungry-family",
+        "blockId": "lettuce-picnic"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p21-b01",
+        "sourceTextPage": 21
+      },
+      "prompt": "Benjamin and precisely six small wild brown bunnies outside garden wall approaching overgrown flowering lettuces amongst old jam jars and paper bags, no modern plastics.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Six children and father at the overgrown lettuce among old boot and pottery; intact anatomy and appropriate setting.",
+      "sourceSha256": "a7577c71fc0b636a8ca290a84ce2fbdd46f862d6b57f248a1ccbe287edd1917f",
+      "webpSha256": "3554a48420be059f402320ce5402b91efc85abf85e29d7061006503b265eb853"
+    },
+    {
+      "id": "generated-03-sleepy-bunnies",
+      "filename": "the-tale-of-the-flopsy-bunnies-03-sleepy-bunnies.webp",
+      "modernAnchor": {
+        "chapterId": "hungry-family",
+        "blockId": "sleepy-bunnies"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p27-b01",
+        "sourceTextPage": 27
+      },
+      "prompt": "Six brown rabbit children peacefully asleep on grass in afternoon sun, three-quarter view all six distinct; Benjamin crouches beside them behind a folded loose paper shade, head fully uncovered, no danger yet.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Six identifiable sleeping rabbits; Benjamin's head fully uncovered behind loose paper shade.",
+      "sourceSha256": "792b0ca096f32c2ff062ced53c1222800635aa29098cb17dbf25b768cafd783e",
+      "webpSha256": "a0c88290113ec60e474a4dfdf58c293fa5689b843af38b8f1026dd30df5a0afa"
+    },
+    {
+      "id": "generated-04-mouse-meeting",
+      "filename": "the-tale-of-the-flopsy-bunnies-04-mouse-meeting.webp",
+      "modernAnchor": {
+        "chapterId": "unexpected-danger",
+        "blockId": "mouse-meeting"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p33-b01",
+        "sourceTextPage": 33
+      },
+      "prompt": "Tiny warm brown woodmouse Thomasina, natural fur as in this original outdoor adventure, round ears, cream belly and one long thin tail, brushing the folded loose paper shade where Benjamin wakes, head fully uncovered, six sleeping children in background.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "First scene rejected for count and disconnected tail; corrected actual art shows six, same Benjamin, tiny natural honey-brown Thomasina with single continuous tail.",
+      "sourceSha256": "2f148f2903246a9b1fde293fbb3e6fb042f22137ee2b14e07cb49931de50a471",
+      "webpSha256": "29814c2b2c444781455779c4998088489bb271e4b7e522454931915bcbbe22bf"
+    },
+    {
+      "id": "generated-05-sack-of-bunnies",
+      "filename": "the-tale-of-the-flopsy-bunnies-05-sack-of-bunnies.webp",
+      "modernAnchor": {
+        "chapterId": "unexpected-danger",
+        "blockId": "sack-of-bunnies"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p40-b03",
+        "sourceTextPage": 40
+      },
+      "prompt": "From rabbit-eye view elderly Mr McGregor with canvas sack beside grass cuttings and six small brown rabbits, no distress or graphic depiction; Benjamin sheltered behind folded loose paper, head fully uncovered and mouse in jar in foreground.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Gardener counts six distinct children, open sack and actual child-safe posture, paper shade and mouse in open jar.",
+      "sourceSha256": "878c6ea02672dcafec32c0626960e51213e5a62ad1fcbc436b2ae30fefc83e07",
+      "webpSha256": "aaaab457578037f9dbd82f475b015d6299cb2004442f6892d19d8faecbd995b1"
+    },
+    {
+      "id": "generated-06-flopsy-arrives",
+      "filename": "the-tale-of-the-flopsy-bunnies-06-flopsy-arrives.webp",
+      "modernAnchor": {
+        "chapterId": "unexpected-danger",
+        "blockId": "flopsy-arrives"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p46-b02",
+        "sourceTextPage": 46
+      },
+      "prompt": "Flopsy in soft blue apron with cream shoulder wrap meets worried russet-red-jacket Benjamin near tied rustic sack on garden wall; tiny Thomasina beside them, empathetic, no extra rabbits visible.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Two adult parents tug the knot of the same tied sack; all six children implied inside, tiny Thomasina in foreground.",
+      "sourceSha256": "b56e47220c90166e64c7155aabe0f6d3cff019c6491d093889172cdd36702f73",
+      "webpSha256": "4a4e54541a93fcd6ea9646853fdfd61d1820b703801fd488528e0506c7f65f16"
+    },
+    {
+      "id": "generated-07-mouse-rescue",
+      "filename": "the-tale-of-the-flopsy-bunnies-07-mouse-rescue.webp",
+      "modernAnchor": {
+        "chapterId": "clever-mouse",
+        "blockId": "mouse-rescue"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p51-b03",
+        "sourceTextPage": 51
+      },
+      "prompt": "Tiny mouse gnaws corner of sack while parents gently receive escaping sixth bunny, clearly six small children safely out or emerging in total, no injury.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Five children safely out, sixth stepping from nibbled opening, parents and Thomasina consistent.",
+      "sourceSha256": "4149dffe2d2a8fc899962b909f4fc1f79f8af022fb9b6abb8c56bd54f93dc33d",
+      "webpSha256": "8a9ae7f9dd9e12db80eec0e09237aad5fab0ca1143dd9eb3f792fe716f75f486"
+    },
+    {
+      "id": "generated-08-sack-swap",
+      "filename": "the-tale-of-the-flopsy-bunnies-08-sack-swap.webp",
+      "modernAnchor": {
+        "chapterId": "clever-mouse",
+        "blockId": "sack-swap"
+      },
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p52-b02",
+        "sourceTextPage": 52
+      },
+      "prompt": "Brown-jacket Benjamin and blue-apron Flopsy pack three marrows, two turnips, old shoe brush into now-empty sack; all six children tucked safely beside hedge; preserve tied sack fabric.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Three marrows (one held, two in sack), two turnips and shoe brush; children intentionally off-frame safe, tied sack and nibbled hole continuity.",
+      "sourceSha256": "e2a618ae1195549704308c39c07a685549f0df9ccd6402d3a67c99e70db22269",
+      "webpSha256": "1bfe49df7cf7d5b157a0a5ff396339e5b9480d4735bc0361feaed156483c1e1c"
+    },
+    {
+      "id": "generated-09-marrow-surprise",
+      "filename": "the-tale-of-the-flopsy-bunnies-09-marrow-surprise.webp",
+      "modernAnchor": {
+        "chapterId": "window-surprise",
+        "blockId": "marrow-surprise"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p76-b01",
+        "sourceTextPage": 76
+      },
+      "prompt": "Kitchen window comic reveal with spoiled marrows and old turnips, two frustrated gardeners in background, rabbit family safely outside, youngest startled not visibly injured; no weapons, no violent act.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "Comic aftermath; thirds of vegetables and brush consistent, marrows visible in sack/on grass, youngest comforted by parents, other five intentionally outside frame. No depicted impact or injury.",
+      "sourceSha256": "b012684c91aabd701380c59713652d8c0bd9101bc35a103f588a89a6fd2cb5dc",
+      "webpSha256": "fff6f1855ade99a6a9d353641d75c97e530cb1b855f91905ca750407d8ff9ff7"
+    },
+    {
+      "id": "generated-10-mouse-christmas",
+      "filename": "the-tale-of-the-flopsy-bunnies-10-mouse-christmas.webp",
+      "modernAnchor": {
+        "chapterId": "christmas-thanks",
+        "blockId": "mouse-christmas"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p85-b02",
+        "sourceTextPage": 85
+      },
+      "prompt": "Snowy Christmas gift scene, same petite warm brown Thomasina wearing soft rabbit-wool cloak and hood, muff and mittens, Flopsy and Benjamin plus six small rabbits visiting warmly; happy and cosy.",
+      "status": "selected_original_WIF_verified",
+      "actualReview": "First scene rejected for five children; corrected actual scene exactly six small rabbits plus both parents and wool-clad Thomasina with hood, muff and mittens, one visible mouse tail.",
+      "sourceSha256": "66f5d604f4c3b2a2c3049be4e6aab26e97378beeab56df39714dd763172e1e15",
+      "webpSha256": "ae8eefcdbd3ac2b5ca1ec2c52e67b793e4956f52fbce7277cae0466fb9524011"
+    }
+  ],
+  "crossTitleContinuity": "Thomasina is the same tiny honey-brown woodmouse, cream belly, round ears and one long thin tail. In Flopsy Bunnies she is unadorned outdoors and receives soft wool attire only at Christmas. In her own housekeeper story the original pink-and-white stripe blouse with white ruff, red bow at nape, cream bib apron and blue striped skirt. Mr Jackson is substantially larger, mottled tan/olive toad, plum-purple coat and dark sage waistcoat. Flopsy cream shoulder wrap/soft blue apron, Benjamin russet red jacket, Peter blue jacket. Six small rabbits throughout; only explicitly show full count where composition allows. No repeated tail, ears, extra animals, clothing changes, text or graphic injury."
+}

@@ -1,4 +1,4 @@
-import { carvedPanel } from './WorldScenery';
+import { carvedPanel, SceneryGroup, SceneryDrawing } from './WorldScenery';
 import { brookArt, lily, refraction, tussock } from './BrookWater';
 import { brookSign, cupArch } from './BrookWaymarks';
 import { willowCrown, woodPiece, woodTree, groveArch, mushroom } from './WoodsArt';
@@ -110,7 +110,13 @@ function addFacetedRock(
   crack.lineTo(width * 0.14, height * 0.08);
   crack.strokePath();
 
-  return scene.add.container(x, y, [shadow, body, highlight, crack]).setDepth(depth);
+  return scene.add
+    .existing(
+      new SceneryGroup(scene, [-width, -height, width, height])
+        .setPosition(x, y)
+        .add([shadow, body, highlight, crack]),
+    )
+    .setDepth(depth);
 }
 
 function addNaturalRock(
@@ -345,11 +351,9 @@ function createWoodlandThreshold(
 function createBrookEastWoodland(scene: Phaser.Scene): void {
   // Keep trunks behind the rock perimeter and canopy above it; a single
   // woodland container cannot interleave both correctly.
-  const woodlandTrunks = name(
-    scene.add.container(0, 0).setDepth(5.85),
-    'crystal-brook:east-woodland-trunks',
-  );
-  const woodland = name(scene.add.container(0, 0).setDepth(6.45), 'crystal-brook:east-woodland');
+  const trees = () => scene.add.existing(new SceneryGroup(scene, [3120, 110, 3980, 2250]));
+  const woodlandTrunks = name(trees().setDepth(5.85), 'crystal-brook:east-woodland-trunks');
+  const woodland = name(trees().setDepth(6.45), 'crystal-brook:east-woodland');
 
   const treePositions = [
     [3345, 430, 0.78],
@@ -490,7 +494,10 @@ function createMeadowCrystalBrookGateway(scene: Phaser.Scene): void {
   const { pool, waterfall, outletStream } = area;
 
   const layer = (id: string, depth: number) =>
-    name(scene.add.graphics().setDepth(depth), 'meadow-crystal-brook:' + id);
+    name(
+      scene.add.existing(new SceneryDrawing(scene, [2100, -100, 3950, 2300])).setDepth(depth),
+      'meadow-crystal-brook:' + id,
+    );
   const shore = meadowBasin(pool.shoreline, outletStream.outerWidth);
   layer('pool-shadow', 2.38).setPosition(9, 11).fillStyle(0x223e57, 0.22).fillPoints(shore, true);
   layer('outlet-stream', 2.5).fillStyle(0x227584).fillPoints(shore, true);

@@ -1,0 +1,88 @@
+{
+  "title": "the-three-sillies",
+  "status": "offline decoded exact output and text/block anchors; root integrated browser gate separate",
+  "classicCompleteSha256": "82afc9cbfc0e451354d08b1a09419151a6824b79bc0ac29ec688f81e8742204a",
+  "placements": [
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "a-worry-in-the-cellar",
+      "block": "mallet-worry",
+      "path": "illustrations/generated/01-a-worry-in-the-cellar.webp",
+      "sha256": "bbff1cc1d3c8086c3673b070d6bec3c94bebef68e6e5b23fee5c86f89607bc07",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "three-worried-people",
+      "block": "the-simple-answer",
+      "path": "illustrations/generated/02-three-worried-people.webp",
+      "sha256": "5f30fc69a5b168604bd1161c1b15c7b35beb4dcf4772e84ed6cd0541ebf080c2",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "cow-and-roof",
+      "block": "grass-on-the-roof",
+      "path": "illustrations/generated/03-cow-and-roof.webp",
+      "sha256": "3a37a71bc20b4ebac10380fb6d43f6098a7bdc216440a4067a4bce509c5978c2",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "troublesome-trousers",
+      "block": "trousers",
+      "path": "illustrations/generated/04-troublesome-trousers.webp",
+      "sha256": "dd74d65b245f55a5f33f3c4c7735216df069b77a095ef2a2a9c54f0f3d928692",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-moon-in-the-pond",
+      "block": "moon-reflection",
+      "path": "illustrations/generated/05-the-moon-in-the-pond.webp",
+      "sha256": "029a0a6f0046dbe9a3f559850b5391e03845e9b4746895e25775f202e54d4e37",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "home-again",
+      "block": "home-and-laughter",
+      "path": "illustrations/generated/06-home-again.webp",
+      "sha256": "12ac9f9ca0577c61cf57563533629a1d6e6343cd9c73762221fc5a6cd931fe9e",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "classic",
+      "chapter": "page-04",
+      "block": "p005",
+      "path": "illustrations/historic/batten-cow-and-ladder.webp",
+      "sha256": "e626c93ab829ab85cb5264d0b190a025c647bef50278cb02d5b268cd0a15337e",
+      "dimensions": [822, 708]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "modern",
+      "chapter": "page-01",
+      "block": "p001",
+      "path": "illustrations/generated/01-a-worry-in-the-cellar.webp",
+      "sha256": "bbff1cc1d3c8086c3673b070d6bec3c94bebef68e6e5b23fee5c86f89607bc07",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "modern",
+      "chapter": "page-05",
+      "block": "p007",
+      "path": "illustrations/generated/04-troublesome-trousers.webp",
+      "sha256": "dd74d65b245f55a5f33f3c4c7735216df069b77a095ef2a2a9c54f0f3d928692",
+      "dimensions": [1536, 1024]
+    }
+  ]
+}

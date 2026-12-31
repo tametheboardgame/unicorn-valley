@@ -526,6 +526,9 @@ test.describe('Crystal Brook art and touch', () => {
       // Dense shoreline planting must share surfaces rather than upload per placement.
       expect(art.length).toBeGreaterThan(keys.length * 3);
       expect(keys).toContain('brook-art:bank:falls');
+      const gravel = art.filter((o) => o.name === 'crystal-brook:path-gravel');
+      expect(gravel.length).toBeGreaterThan(20);
+      expect([...new Set(gravel.map((o) => o.textureKey))]).toEqual(['brook-art:bank:gravel']);
       expect(keys).toContain('brook-art:bank:nursery');
       expect(keys).toContain('brook-art:bank:keystone');
       expect(keys).toContain('brook-art:bank:sky-mirror');

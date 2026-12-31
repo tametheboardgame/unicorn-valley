@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "12TVEQVisyloRc_QDFHlaG4PeSUyMNMCk"
+  },
+  "expectedSourceName": "sh2-b04-the-wild-swans-11-roses-bloom-v01.png",
+  "destination": "public/stories/the-wild-swans/illustrations/generated/the-wild-swans-11-roses-bloom.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

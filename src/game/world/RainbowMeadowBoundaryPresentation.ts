@@ -1,3 +1,5 @@
+import { meadowHedges } from './MeadowPlanting';
+import { SceneryDrawing } from './WorldScenery';
 import Phaser from 'phaser';
 import { RAINBOW_MEADOW_LAYOUT } from './RainbowMeadowMap';
 import { worldDepthForY } from './WorldDepth';
@@ -6,6 +8,7 @@ function createHedge(
   scene: Phaser.Scene,
   hedge: (typeof RAINBOW_MEADOW_LAYOUT.boundaries.hedges)[number],
 ): void {
+  const bush = meadowHedges(scene);
   const horizontal = hedge.width >= hedge.height;
   const length = horizontal ? hedge.width : hedge.height;
   const count = Math.max(3, Math.ceil(length / 58));
@@ -16,21 +19,7 @@ function createHedge(
     const wobble = index % 2 === 0 ? -7 : 7;
     const worldX = hedge.x + (horizontal ? primaryOffset : wobble);
     const worldY = hedge.y + (horizontal ? wobble : primaryOffset);
-    const bush = scene.add
-      .graphics()
-      .setPosition(worldX, worldY)
-      .setName(`rainbow-meadow:boundary:hedge:${hedge.id}:bush:${index}`)
-      .setDepth(worldDepthForY(worldY, 0.12));
-
-    bush.fillStyle(index % 3 === 0 ? 0x5f9860 : 0x6eaa69, 1);
-    bush.fillEllipse(0, 0, 72, 58);
-    bush.fillStyle(0x86ba73, 0.78);
-    bush.fillEllipse(-8, -8, 44, 30);
-
-    if (index % 3 === 1) {
-      bush.fillStyle(index % 2 === 0 ? 0xffd47e : 0xf2a4c3, 0.9);
-      bush.fillCircle(14, -17, 5);
-    }
+    bush(worldX, worldY, index).setName(`rainbow-meadow:boundary:hedge:${hedge.id}:bush:${index}`);
   }
 }
 
@@ -72,7 +61,7 @@ function createBoundaryRock(
   rock: (typeof RAINBOW_MEADOW_LAYOUT.boundaries.crystalRocks)[number],
 ): void {
   const graphics = scene.add
-    .graphics()
+    .existing(new SceneryDrawing(scene, [-rock.width, -rock.height, rock.width, rock.height]))
     .setPosition(rock.x, rock.y)
     .setName(`rainbow-meadow:boundary:crystal-rock:${rock.id}`)
     .setDepth(worldDepthForY(rock.y + rock.height / 2, 0.24));
@@ -108,8 +97,9 @@ function createWildflowerPocket(
   scene: Phaser.Scene,
   pocket: (typeof RAINBOW_MEADOW_LAYOUT.boundaries.wildflowerPockets)[number],
 ): void {
+  const radius = pocket.width / 2 + 10;
   const graphics = scene.add
-    .graphics()
+    .existing(new SceneryDrawing(scene, [-radius, -45, radius, 40]))
     .setPosition(pocket.x, pocket.y)
     .setName(`rainbow-meadow:boundary:wildflowers:${pocket.id}`)
     .setDepth(worldDepthForY(pocket.y, -0.08));

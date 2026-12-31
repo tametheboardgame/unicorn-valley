@@ -1,0 +1,103 @@
+{
+  "status": "local_only_no_publish",
+  "title": "The Tale of Mrs. Tittlemouse",
+  "modernChapters": [
+    {
+      "id": "tidy-mouse",
+      "title": "A Very Tidy Little House",
+      "path": "chapters/01.md"
+    },
+    {
+      "id": "mystery-honey",
+      "title": "A Buzz in the Storeroom",
+      "path": "chapters/02.md"
+    },
+    {
+      "id": "wet-visitor",
+      "title": "Mr Jackson Comes to Call",
+      "path": "chapters/03.md"
+    },
+    {
+      "id": "too-many-guests",
+      "title": "What a Terrible Mess!",
+      "path": "chapters/04.md"
+    },
+    {
+      "id": "tea-party",
+      "title": "A Party at the Window",
+      "path": "chapters/05.md"
+    }
+  ],
+  "classicChapters": [
+    {
+      "id": "page-01",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "path": "editions/full-classic/pages/page-01.md",
+      "sourcePrintedPages": [9, 10, 15]
+    },
+    {
+      "id": "page-02",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "path": "editions/full-classic/pages/page-02.md",
+      "sourcePrintedPages": [16, 21, 22]
+    },
+    {
+      "id": "page-03",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "path": "editions/full-classic/pages/page-03.md",
+      "sourcePrintedPages": [27, 28, 33]
+    },
+    {
+      "id": "page-04",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "path": "editions/full-classic/pages/page-04.md",
+      "sourcePrintedPages": [34, 39, 40]
+    },
+    {
+      "id": "page-05",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "path": "editions/full-classic/pages/page-05.md",
+      "sourcePrintedPages": [45, 46, 51]
+    },
+    {
+      "id": "page-06",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "path": "editions/full-classic/pages/page-06.md",
+      "sourcePrintedPages": [52, 57, 58]
+    },
+    {
+      "id": "page-07",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "path": "editions/full-classic/pages/page-07.md",
+      "sourcePrintedPages": [63, 64, 69]
+    },
+    {
+      "id": "page-08",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "path": "editions/full-classic/pages/page-08.md",
+      "sourcePrintedPages": [70, 75, 76]
+    },
+    {
+      "id": "page-09",
+      "title": "The Tale of Mrs. Tittlemouse",
+      "path": "editions/full-classic/pages/page-09.md",
+      "sourcePrintedPages": [80, 85]
+    }
+  ],
+  "coverPlan": {
+    "id": "generated-01-hedge-house",
+    "filename": "the-tale-of-mrs-tittlemouse-01-hedge-house.webp",
+    "modernAnchor": {
+      "chapterId": "tidy-mouse",
+      "blockId": "hedge-house"
+    },
+    "classicAnchor": {
+      "chapterId": "page-01",
+      "blockId": "p09-b01",
+      "sourceTextPage": 9
+    },
+    "prompt": "Cover: petite warm honey-brown woodmouse Thomasina, cream bib apron, pale blue striped skirt, pink-and-white striped blouse with white ruff and red bow at nape, round ears and one long thin tail, standing in leafy hedge doorway, tiny house decor.",
+    "status": "planned_only_no_generation"
+  },
+  "sourceAttribution": "Beatrix Potter, The Tale of Mrs. Tittlemouse (London, Frederick Warne and Co., and New York, 1910), University of Michigan Library copy, HathiTrust record 001418591, Google digitization; exact first printing not asserted."
+}

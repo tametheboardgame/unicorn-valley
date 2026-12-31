@@ -1,0 +1,189 @@
+{
+  "editionChapters": 18,
+  "placements": 25,
+  "allAnchorsFound": true,
+  "classicExcludedModern": [
+    "01-mothers-gift",
+    "02-lost-handkerchief",
+    "04-friend-by-gate",
+    "07-secret-told-to-iron",
+    "09-free-to-choose"
+  ],
+  "checked": [
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "mothers-gift",
+      "block": "mothers-gift",
+      "art": "generated-01-mothers-gift"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "lost-handkerchief",
+      "block": "lost-handkerchief",
+      "art": "generated-02-lost-handkerchief"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "false-princess",
+      "block": "false-princess",
+      "art": "generated-03-false-princess"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "friend-by-gate",
+      "block": "friend-by-gate",
+      "art": "generated-04-friend-by-gate"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "the-wind",
+      "block": "the-wind",
+      "art": "generated-05-the-wind"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "kings-discovery",
+      "block": "kings-discovery",
+      "art": "generated-06-kings-discovery"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "secret-told-to-iron",
+      "block": "secret-told-to-iron",
+      "art": "generated-07-secret-told-to-iron"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "truth-at-last",
+      "block": "truth-at-last",
+      "art": "generated-08-truth-at-last"
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "free-to-choose",
+      "block": "free-to-choose",
+      "art": "generated-09-free-to-choose"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "mothers-gift",
+      "block": "mothers-gift",
+      "art": "generated-01-mothers-gift"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "lost-handkerchief",
+      "block": "lost-handkerchief",
+      "art": "generated-02-lost-handkerchief"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "false-princess",
+      "block": "false-princess",
+      "art": "generated-03-false-princess"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "friend-by-gate",
+      "block": "friend-by-gate",
+      "art": "generated-04-friend-by-gate"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "the-wind",
+      "block": "the-wind",
+      "art": "crane-geese-headpiece"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "kings-discovery",
+      "block": "kings-discovery",
+      "art": "generated-06-kings-discovery"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "secret-told-to-iron",
+      "block": "secret-told-to-iron",
+      "art": "generated-07-secret-told-to-iron"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "truth-at-last",
+      "block": "truth-at-last",
+      "art": "generated-08-truth-at-last"
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "free-to-choose",
+      "block": "free-to-choose",
+      "art": "generated-09-free-to-choose"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-05",
+      "block": "p024",
+      "art": "crane-geese-headpiece"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-01",
+      "block": "p001",
+      "art": "crane-parting-initial"
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-06",
+      "block": "p043",
+      "art": "crane-wind-plate"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-03",
+      "block": "p013",
+      "art": "generated-03-false-princess"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-05",
+      "block": "p025",
+      "art": "generated-05-the-wind"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-06",
+      "block": "p042",
+      "art": "generated-06-kings-discovery"
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-08",
+      "block": "p048",
+      "art": "generated-08-truth-at-last"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "the-tailor-of-gloucester",
+  "scene": "singers-in-snow",
+  "revision": 2,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3309394,
+  "sourceSha256": "79c660ee22688f3820bccd737d4d6cfab99de86b88ae0ec86982fe3893a07fe7",
+  "driveId": "1rQ2kBJ69ZOqVez6KYMZnxoB0Burcr0Dq",
+  "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-07-singers-in-snow-v02.png",
+  "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-07-singers-in-snow.webp",
+  "visualReview": "Revision 2 accepted. Revision 1 rejected: mannequin displayed finished red garment prematurely. Corrected exact scene preserves moonlit Gloucester, Simpkin, birds and distant dancers, now only flat unstitched red silk/cream satin/yellow pieces and bolts inside locked shop; no mannequin/finished coat.",
+  "sourceSize": [1536, 1024],
+  "webpBytes": 487304,
+  "webpSha256": "6a00397494f00ac048f3d160e0a4ddeed4dc7dafdeaaa68bc5127ee5e61a580d",
+  "webpSize": [1536, 1024]
+}

@@ -1,0 +1,1078 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B05",
+  "reviewed": 119,
+  "records": [
+    {
+      "path": "public/stories/the-bremen-town-musicians/illustrations/historic/crane-donkey-initial.webp",
+      "gitBlobSha": "5f956887a434cb41d9dc57e26becba0e5a9f5111",
+      "sha256": "23b90441cea1f2d4ce8b3457e9f4f835220e349c5bed0e1de681d754bd0b6b8d",
+      "bytes": 6158,
+      "dimensions": [116, 120],
+      "workerCommit": "3bcebb89c0232993cdaf4404c56cbbf4568fa48c",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-bremen-town-musicians/illustrations/historic/crane-robber-tailpiece.webp",
+      "gitBlobSha": "2ed98e089372b9728f48e60a1b67886f89c7bfb9",
+      "sha256": "f9f74fc2e2f23ed53a92a3df5073913ae7c2b7d624eeea9edec9eb4f3ac074de",
+      "bytes": 88556,
+      "dimensions": [613, 480],
+      "workerCommit": "3bcebb89c0232993cdaf4404c56cbbf4568fa48c",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-bremen-town-musicians/illustrations/historic/crane-woodland-headpiece.webp",
+      "gitBlobSha": "d1b8023cab3752efd365a4c448f15c4dbb74e66a",
+      "sha256": "655119e7c07f9290b0793f247107799daf89193369c778d88c72b3c1e3707755",
+      "bytes": 61172,
+      "dimensions": [640, 214],
+      "workerCommit": "3bcebb89c0232993cdaf4404c56cbbf4568fa48c",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/coverpage.webp",
+      "gitBlobSha": "5db879f6680cd0b3bac94547b7abcc503a5a0729",
+      "sha256": "1a227ad7bfaa91901ceef12c42603edf3a4f0ef5dc3877dee6091e9c9b717731",
+      "bytes": 59910,
+      "dimensions": [308, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs01.webp",
+      "gitBlobSha": "887fae41ce35b43d811e6602954b8313752c91f5",
+      "sha256": "d796e90c160a0e16da97e9a898131628a94452413a89508957304edc113c2951",
+      "bytes": 74566,
+      "dimensions": [338, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs02.webp",
+      "gitBlobSha": "dd67190672bf3e39fd4ac9e312eae6c3def4361e",
+      "sha256": "04bbbb5fdef3d243ba3a136705031dba11f357ab5f073d88745d960b6825a0f6",
+      "bytes": 35994,
+      "dimensions": [329, 400],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs03.webp",
+      "gitBlobSha": "90580c44b01ad807c3f006b9f570753f116a8518",
+      "sha256": "f9cc533ff996075f39f4160d4ad4d485939431dd525456c0d9d4ccb07d6f4269",
+      "bytes": 45412,
+      "dimensions": [267, 450],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs04.webp",
+      "gitBlobSha": "54f8404ec3cbc6734cd9301a0c80643a53ff1e88",
+      "sha256": "fd11a0a77d0efe1a039b47bca807100f8312c41cf13a33f731ce55c75d8d6294",
+      "bytes": 70670,
+      "dimensions": [324, 600],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs05.webp",
+      "gitBlobSha": "9bcaf9664b3f6d3fabea44a43555206dab742f85",
+      "sha256": "eb5cc02d887a87f05e4f3123a44ad408fa33d0ddbf656cfd1cd13f839d467284",
+      "bytes": 66252,
+      "dimensions": [421, 450],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs06.webp",
+      "gitBlobSha": "ec49762bb2741dd2d5b303706994c06acde612ec",
+      "sha256": "3f2d18961247726134bac5437a88aa512ffd03a7084048dacf2d919180635a35",
+      "bytes": 33000,
+      "dimensions": [500, 326],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs07.webp",
+      "gitBlobSha": "2811789c1646663869b1475c61cf874628c05ce9",
+      "sha256": "8287c4b042697b8cc35ae3f64895d55de49d287fdc9c67030f94f2a28ad9997a",
+      "bytes": 52872,
+      "dimensions": [467, 400],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs08.webp",
+      "gitBlobSha": "8e5deb480aa9dcc48ed2d34e6afe5925dd35d2bb",
+      "sha256": "24b3273a2b0d0334e7745f68dd2f955e1f9d9918e456837e0182eafd0b8439e0",
+      "bytes": 55682,
+      "dimensions": [450, 337],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs09.webp",
+      "gitBlobSha": "3779f17fec3a386ac22e61e1d057cedd8284a7f8",
+      "sha256": "5ff0620a2fc9f5da1f8ad0909d8ce58db7300ebcb767ea840695077b80723f3a",
+      "bytes": 68614,
+      "dimensions": [379, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs10.webp",
+      "gitBlobSha": "b0d1b689ff0c74cf8e62a398224b4dd99817d0d3",
+      "sha256": "c24a7fa20c10136b439aa153403f41a9b7865c97e502d5f2c957615cfbf612c3",
+      "bytes": 49016,
+      "dimensions": [450, 392],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs11.webp",
+      "gitBlobSha": "dee28a198c0fca6b2ab85d60aa1c314b081f6b5c",
+      "sha256": "f39a01b88c9916d95d8baa83b3ffc4fdb1664d9136a58d8f35115f1139402d6f",
+      "bytes": 46904,
+      "dimensions": [381, 450],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs12.webp",
+      "gitBlobSha": "a3b62ddacaa7088a54ca149ef622cda2373188f9",
+      "sha256": "31eb317e078ad003a0e7807a2c576de9f92c864f1281035d0659c54364963d5a",
+      "bytes": 67598,
+      "dimensions": [446, 475],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs13.webp",
+      "gitBlobSha": "6ceaf68f5030d92cf0301740b4f70d190daaaf07",
+      "sha256": "630a424bd0fe3d8ab9144c15f45d9f5dc1cb39f6ba8100f83480626377eea1cc",
+      "bytes": 36928,
+      "dimensions": [500, 335],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs14.webp",
+      "gitBlobSha": "c7bc8d53bb07df800bf7bf62fd00f424e11cea92",
+      "sha256": "9b7b0d5a0656b62c4da9789753fb7627e4168774b6f72c044a7dcd74c47353ca",
+      "bytes": 68956,
+      "dimensions": [421, 510],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs15.webp",
+      "gitBlobSha": "4c669287ec74dfa2bb83b203b40afc0b511ae342",
+      "sha256": "d3835ceba950661fc50211d897d9b44f340accdecd39d19fa3cd4063d6605786",
+      "bytes": 62230,
+      "dimensions": [473, 511],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs16.webp",
+      "gitBlobSha": "48bce877289c6a65742f6a84fedefd35f2ed8979",
+      "sha256": "4c52b1b4b2b7835d0abfd7eb5686301f6c6fa5e77aea7338b0a6523dc8f84bb8",
+      "bytes": 66758,
+      "dimensions": [465, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs17.webp",
+      "gitBlobSha": "2191bead3976ff6975f00cfc2259223eec97091e",
+      "sha256": "934e1addc37d9f487d87b84d5089b396fc721ddc6e956989739ea5a9615418dd",
+      "bytes": 48782,
+      "dimensions": [304, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs18.webp",
+      "gitBlobSha": "8b6b37f689fd98f1aff8e883fac3f5781320d125",
+      "sha256": "cc48576fa3d810b441749b801bdc923e07212256f915285344a61aea5c993499",
+      "bytes": 44910,
+      "dimensions": [284, 450],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs19.webp",
+      "gitBlobSha": "3f596f581d8e825bad142f794ed812729bc962d6",
+      "sha256": "d259a2a3f75f82df3a20cd6c9aca20eda43bbec56ccd4d8e0a0089cc104a0bf2",
+      "bytes": 54484,
+      "dimensions": [370, 600],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs20.webp",
+      "gitBlobSha": "12e1f95894200e623d1c7cf4b8bc801f8a3316fd",
+      "sha256": "eaf974304a86624eb03ddc51ca112c7d936856125dd62cee7cd883ed7a9b53fe",
+      "bytes": 71012,
+      "dimensions": [438, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs21.webp",
+      "gitBlobSha": "441c77d46d6ee6e29e863259b725c6f48e232c15",
+      "sha256": "4b00797c1037da2bfd3e2c695b6df4f4d51706dfa3b6807fa0529aa0103b0ec4",
+      "bytes": 56262,
+      "dimensions": [470, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs22.webp",
+      "gitBlobSha": "65259bca5455a371c5ef6723e075fc71cfd3c412",
+      "sha256": "b97b0868f6a9f111a79aa8560c214b02c771fb5ff5c60ed9737c59f241f1af8c",
+      "bytes": 64282,
+      "dimensions": [432, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs23.webp",
+      "gitBlobSha": "c14396137fbeae85fb4b7d83f83e28ccba379d88",
+      "sha256": "d57bd7118d2eafa5fd047c16a9b00dec04b945420f80777e2a9a1d41dfd577de",
+      "bytes": 61872,
+      "dimensions": [452, 510],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs24.webp",
+      "gitBlobSha": "529218d1c9873321e590e4d58a9614f5233de94e",
+      "sha256": "75402fad7c3449578da8196a6cf14b13408960011466fbfcedee9d69d95b7e82",
+      "bytes": 92176,
+      "dimensions": [424, 600],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs25.webp",
+      "gitBlobSha": "28db163c0de88c82e4d51b759cfe705506cfedea",
+      "sha256": "7eb5619a795bc2dea9b4e2cce17d701560d694201450c550ac4ae08f646071c3",
+      "bytes": 82812,
+      "dimensions": [318, 550],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs26.webp",
+      "gitBlobSha": "e731d8959ba2b04f964987c9269bc9532fa0654f",
+      "sha256": "62c2a7d8126c6fb27fc0b8144ad93be59022266c71c84734d4d00f94c26d3717",
+      "bytes": 51806,
+      "dimensions": [450, 419],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs27.webp",
+      "gitBlobSha": "d4a56eedad949fdcc3de8dfae9363bbef51f26c6",
+      "sha256": "63fc377fe7292617a2d1acb47decb208dead9f40c5a72e84fbbb1e415d91409c",
+      "bytes": 57908,
+      "dimensions": [417, 510],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs28.webp",
+      "gitBlobSha": "27fca7968d43b6795e3fe9e130b30240c8457733",
+      "sha256": "7bfbcd7c06d16571a8f81c907034221565b6105df7ce142049cbd1a6a6df852a",
+      "bytes": 75388,
+      "dimensions": [467, 600],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs29.webp",
+      "gitBlobSha": "211a9a8eee8dd2c04d3dc5719007c9153ba37585",
+      "sha256": "2000f61d488521303ff7ace597201906e007d86147e9605b45decc6410848042",
+      "bytes": 122470,
+      "dimensions": [450, 510],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs30.webp",
+      "gitBlobSha": "06dad50f2a6983f9c7bac4408826c281f665570d",
+      "sha256": "03ede2b69405ca92aaddd48e44087ecc43832e818d510c856d9d9e6ba31b2b09",
+      "bytes": 27914,
+      "dimensions": [244, 412],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs31.webp",
+      "gitBlobSha": "a08cfc0ca62073fc427b48e74d31ef37c3d8054c",
+      "sha256": "9c1aaba1b416eee10fba1e5bf7b61ef6d70ec034b92996f9ccbb5a6e47b8d68c",
+      "bytes": 86544,
+      "dimensions": [500, 369],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs32.webp",
+      "gitBlobSha": "71bec2e3b0f6e3ef8da60805278f990f7fc3ba9b",
+      "sha256": "f6b945b97c8c75079d6801eee72a01d52741406edff7260d41193289848690c8",
+      "bytes": 50278,
+      "dimensions": [315, 575],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs33.webp",
+      "gitBlobSha": "3fe31756d277e131666d3684b0e6708b199ea4eb",
+      "sha256": "18c6805b24176cf6734a748d81d54ef9edfc63d3244c36296fba6758f998c3b1",
+      "bytes": 72832,
+      "dimensions": [500, 533],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs34.webp",
+      "gitBlobSha": "7846172b3990863d5f68a7687ade32a2d431de89",
+      "sha256": "b175056b8115719ace64df51e8cc9dc6b6404f5e62f4921bf8b4ad1ae731ca24",
+      "bytes": 47624,
+      "dimensions": [339, 510],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs35.webp",
+      "gitBlobSha": "b47c3172ad09ae5fbe224449994d9949c2198988",
+      "sha256": "d1def6b24579763a43b4623c0a88bb26d993acb6ab662edb08d8b481d6695cc5",
+      "bytes": 57792,
+      "dimensions": [500, 336],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs36.webp",
+      "gitBlobSha": "77edccccb89c746cd04ff476b5e8dc2a9605598e",
+      "sha256": "c0c5ea278ea2f23e3f11ebe283ddfe6dc5252cc5c8079e29f0b89ea3065db9ff",
+      "bytes": 76814,
+      "dimensions": [471, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs37.webp",
+      "gitBlobSha": "9f443761f9b69566c4f69b0b6bf8a5daac108e26",
+      "sha256": "701e8bff110f7be71a26b6648c90fc5f6611f674e42e95ab7f6ac1928c3626ec",
+      "bytes": 48792,
+      "dimensions": [510, 393],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs38.webp",
+      "gitBlobSha": "20dd98a8495b9295f61b13ad42eab1cfa2817d09",
+      "sha256": "2ddebe3d55c6a4ae729d26257750b7538b5e2016a3954efb966b40a7452b374d",
+      "bytes": 68924,
+      "dimensions": [336, 550],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs39.webp",
+      "gitBlobSha": "044f5059b478f93aa7ef1dcf2f673c02fb3b0ae9",
+      "sha256": "52a989e11fcb03f8337915148490720c15205c796a6d20030fc9530875a7149a",
+      "bytes": 71376,
+      "dimensions": [468, 475],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs40.webp",
+      "gitBlobSha": "d0c927a5b25a6a5fbf6f2741c4fa860baaf98837",
+      "sha256": "3314426feec6a6443dab81bd3e09a1b8972d08d72ab9d12ac8ee6e1720684d3d",
+      "bytes": 64832,
+      "dimensions": [468, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs41.webp",
+      "gitBlobSha": "25a553f51dd13b5e5d377712fab726aed875c21b",
+      "sha256": "a195b756d0921a631aebf5cc59a20f6d7f2f75d5f94f8ba54a7ce9d8d2fc1cfa",
+      "bytes": 67096,
+      "dimensions": [381, 550],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs42.webp",
+      "gitBlobSha": "b470351c36161cf68dc950770dec362fec9f2bb6",
+      "sha256": "b2ccc9d0dba0afc5927abef1e5a8048259c9a581403f9d522b4f9550059c80fe",
+      "bytes": 46500,
+      "dimensions": [510, 189],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs43.webp",
+      "gitBlobSha": "7383b227dc5308c61499cc4b361783f9db74e224",
+      "sha256": "6378195fe8573cb648c8ed1e46d2bad2cf79732103b966c7f8e73f96e3506d4d",
+      "bytes": 83260,
+      "dimensions": [380, 600],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs44.webp",
+      "gitBlobSha": "46bccb845f8ffb8558dd36589fab7f9113fcf471",
+      "sha256": "94c3e7aa327395d48212ab4a4a91ae360f797b8a03666b0e71e37b467cd6c2d9",
+      "bytes": 68062,
+      "dimensions": [430, 500],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs45.webp",
+      "gitBlobSha": "1cdbdbe00b709ebe041e1f14f22dae2ce9249a0c",
+      "sha256": "f318c9b914a48a96b026abdf02cf8d5bd97dd45edbdcf4ef01db24c9ae021384",
+      "bytes": 85416,
+      "dimensions": [525, 461],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs46.webp",
+      "gitBlobSha": "dccdbf9a36ab369dfb9a370c588b06129383b78b",
+      "sha256": "9e22b6d7941e46fac38e744c75a2af4008f2ea34a9d1f88e7de407e93fff70bc",
+      "bytes": 54790,
+      "dimensions": [320, 510],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-enchanted-castle/illustrations/historic/gs47.webp",
+      "gitBlobSha": "afb90563b7fd411139caf426d83e9f7225f66dad",
+      "sha256": "39f9a2b414933e9bbdb641423738fc2ee7e04485f89c2c144e66ea58f9d5fc30",
+      "bytes": 115774,
+      "dimensions": [491, 600],
+      "workerCommit": "6c735bb807cb9c54f98a4e87a83fda58581a8dc7",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-flying-trunk/illustrations/historic/tegner-leaf-268.webp",
+      "gitBlobSha": "9788e021697986f1865febb34a055ac5624c4aea",
+      "sha256": "73a22e4c5c4940a62736ed26cb6eb89b10af0d8239511990f84f558289e69453",
+      "bytes": 61896,
+      "dimensions": [658, 648],
+      "workerCommit": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-flying-trunk/illustrations/historic/tegner-leaf-269.webp",
+      "gitBlobSha": "e9a3a1c9cd5bd809eec072d45e85606926ca1917",
+      "sha256": "9a44b0e5006619d7a6f3733e5f20fd9b9f8d0ba33308bd48e3382933ba241f47",
+      "bytes": 33744,
+      "dimensions": [444, 445],
+      "workerCommit": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-flying-trunk/illustrations/historic/tegner-leaf-271.webp",
+      "gitBlobSha": "2e1958099d2959d5d3cbb7d442ca13af893a95e7",
+      "sha256": "5ddeb4316af8c6676ba5e7a7ba0770226cda6171524a2654ec1a2dc81c27b1e5",
+      "bytes": 150032,
+      "dimensions": [760, 1146],
+      "workerCommit": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-flying-trunk/illustrations/historic/tegner-leaf-275.webp",
+      "gitBlobSha": "9a6b42defe0c788242e452a137fabc13dba8f759",
+      "sha256": "87e5c785535da06d3cc70464d413c3f9c9fada18e6eff3d982442b57f950f7c4",
+      "bytes": 121074,
+      "dimensions": [740, 585],
+      "workerCommit": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-flying-trunk/illustrations/historic/tegner-leaf-276.webp",
+      "gitBlobSha": "0082cabfe7bbaf641eec839d1229748efe5d0c56",
+      "sha256": "f2e07ab992b42374b157ad5257a6b2c38ab3587727592dd6fae15bc1ebf749bc",
+      "bytes": 20964,
+      "dimensions": [339, 390],
+      "workerCommit": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-goose-girl/illustrations/historic/crane-geese-headpiece.webp",
+      "gitBlobSha": "78d588ef37d73a313acd61ab76a973c8e0cb5184",
+      "sha256": "ef9d3722f662b704b179647bb8a91e28fcdcb828d5017d3b5bd0101bc1056a1f",
+      "bytes": 50136,
+      "dimensions": [640, 216],
+      "workerCommit": "390038ddd819b2f38280ee18bb270e3cc326383a",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-goose-girl/illustrations/historic/crane-parting-initial.webp",
+      "gitBlobSha": "77a756376259aedbf17e482d5d57eefa975d6371",
+      "sha256": "9784a3dfc7407af364dc37a35d2dbf89fce4904219b7da5efa8a16658060f90f",
+      "bytes": 6344,
+      "dimensions": [118, 120],
+      "workerCommit": "390038ddd819b2f38280ee18bb270e3cc326383a",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-goose-girl/illustrations/historic/crane-wind-plate.webp",
+      "gitBlobSha": "ed485676020f4293b50f02888ee5595f3465f282",
+      "sha256": "d6e8b31d69990a0141383905fba7f5af360f1af919daacf2976b6b83f81e96f9",
+      "bytes": 290184,
+      "dimensions": [628, 1019],
+      "workerCommit": "390038ddd819b2f38280ee18bb270e3cc326383a",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-steadfast-tin-soldier/illustrations/historic/tegner-leaf-488.webp",
+      "gitBlobSha": "eb362de0afb3d197d4ee73b64424bd9644b32f65",
+      "sha256": "a8d6008c939605d134f3803ec72fc4d7815c6bec0596c8902f9e19c2cfb82af0",
+      "bytes": 25242,
+      "dimensions": [545, 394],
+      "workerCommit": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-steadfast-tin-soldier/illustrations/historic/tegner-leaf-489.webp",
+      "gitBlobSha": "6c4da68e633da361cba8087c4f75c9be1f29e3a8",
+      "sha256": "cddc1ca64d12778601ef6223a97baf55b8197e9c22b79f1770e4ab4595b2ac7f",
+      "bytes": 40938,
+      "dimensions": [697, 299],
+      "workerCommit": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-steadfast-tin-soldier/illustrations/historic/tegner-leaf-491.webp",
+      "gitBlobSha": "0b38623525f8bc4e2db5de4ca0b5c24c1b9cff41",
+      "sha256": "b50a8fdfeaf15731747f2208bdbd9147eb28d09f680d7186b461aa0885a1085c",
+      "bytes": 160262,
+      "dimensions": [755, 1126],
+      "workerCommit": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-steadfast-tin-soldier/illustrations/historic/tegner-leaf-493.webp",
+      "gitBlobSha": "caf71206b8106737d67ed892645b8991e99eaeb3",
+      "sha256": "a599a4d9ca4044166143e81b8f77f5f0e35bd166e179da6db63dec9556845a2b",
+      "bytes": 110652,
+      "dimensions": [749, 563],
+      "workerCommit": "c4d3a359185a9f1f405b81d7b3c64dc8f24fcba9",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-08.webp",
+      "gitBlobSha": "e805c015f2c17cbfba816a66036dbaac17853186",
+      "sha256": "d756bea9ea8e6e1327706cebb0687dba25241c086c4967031e6e95d9ed6cd398",
+      "bytes": 75542,
+      "dimensions": [603, 672],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-11.webp",
+      "gitBlobSha": "2c60f257251cc0e867b2b8ce8c0cd0b80cee1c0f",
+      "sha256": "2fdea948e66ee5d3bed21d8e13617c0e426c1a1174a1b50f29c61fa95d5dfb2d",
+      "bytes": 70272,
+      "dimensions": [598, 682],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-14.webp",
+      "gitBlobSha": "d0fe63441de900770a4bebefd879c477a9fac144",
+      "sha256": "40be45942d456e9dc21264a50ee7adb029640a91402bdf6924494107d0526f46",
+      "bytes": 63334,
+      "dimensions": [613, 682],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-17.webp",
+      "gitBlobSha": "76fa7d745ad7a4cbdbcc5109076874f828d444ee",
+      "sha256": "152287c04341cc3a4848cbffb6acf9d3065a0995238d003878b34e84be1b7a63",
+      "bytes": 50952,
+      "dimensions": [507, 636],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-20.webp",
+      "gitBlobSha": "f9b09e0130b6edb922385871f13a90847ebc265d",
+      "sha256": "0dbf6a17c941352e29b27eac8052de74ef37a006ba8665a9d9d715cac064e526",
+      "bytes": 77324,
+      "dimensions": [613, 656],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-23.webp",
+      "gitBlobSha": "13147dd82f8daf9f32aff587f090131b5efaef2b",
+      "sha256": "f8092b682ece3f04d2e5f3bc823002f13114a4e21a8207f7b809cd6d67079118",
+      "bytes": 79874,
+      "dimensions": [583, 697],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-26.webp",
+      "gitBlobSha": "e1daadcd31a156445f8e20e3726d9229ba3bcf1e",
+      "sha256": "ba4d5457d0501c4f8fe877c8a2d1ecb6bc0efd30a1ca6135277263511a066011",
+      "bytes": 58516,
+      "dimensions": [547, 661],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-29.webp",
+      "gitBlobSha": "da22a694e47f05a18d928ace7bfcad2770e33275",
+      "sha256": "ed63805ea1522cb91af456b9fdd20f642405dca06f59bd9b9554af0d28ce4d3e",
+      "bytes": 59682,
+      "dimensions": [567, 656],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-32.webp",
+      "gitBlobSha": "83ae578a6538df75d75a1238bcf7f95f7763860a",
+      "sha256": "89488bb2e271cd7a7f18116b0d041c101c8e1b69ef703c736fe5bbc2166a81f7",
+      "bytes": 68472,
+      "dimensions": [572, 671],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-35.webp",
+      "gitBlobSha": "a4db6e232ac36ddcdfb5a844e3b1e281765ed9bc",
+      "sha256": "722fa5d0be1ed73fc2e134f4180e7440100110df0eae4b0f611b3a447315fdf4",
+      "bytes": 64182,
+      "dimensions": [602, 628],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-38.webp",
+      "gitBlobSha": "a9232f56c53dfdc845b5d53bffa03d2f65d6e1e2",
+      "sha256": "02bd6189783e8e78d4bd5c4e8c68e25c5fd6dacc83c0aaa228cfa0816ff8b325",
+      "bytes": 67340,
+      "dimensions": [600, 613],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-41.webp",
+      "gitBlobSha": "3e33070ff36c4b504e5b804c9a31a8d1586cbaf9",
+      "sha256": "f4e54b00041af2cfbd730c1fd7decb96da4df78b680007d6176977a8818eccb2",
+      "bytes": 54188,
+      "dimensions": [540, 613],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-44.webp",
+      "gitBlobSha": "7d7fac658281941d8183ef558789ba8e10b8e639",
+      "sha256": "2f8e0a4b3de9fc1c1db40a3c4d5cad43726197f8e0ea9e72c7cbc27ad91e7e52",
+      "bytes": 35272,
+      "dimensions": [534, 461],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-47.webp",
+      "gitBlobSha": "c2138642e597649e7466b8c9125dd37af7a2cd3e",
+      "sha256": "25a65b4487dbce2fc5a6215e2e6ecf40f44e46c2d25f904bea5441b6d735f780",
+      "bytes": 67330,
+      "dimensions": [585, 664],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-50.webp",
+      "gitBlobSha": "3dc9e927c2e9ee849294f74b40edfb736d0af55d",
+      "sha256": "3c6ec00568e5d3ee749e2cd6831a6ce13ca55e1eabaaa73d2ed0a2648db6cd27",
+      "bytes": 31122,
+      "dimensions": [547, 449],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-53.webp",
+      "gitBlobSha": "40d6f6a032f8eb04ba614fa606677b0b0a0d8fac",
+      "sha256": "691458ba462fa99d4d536921935f41d468a84591a702e8a70402cb1d9c2e4575",
+      "bytes": 71590,
+      "dimensions": [575, 685],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-56.webp",
+      "gitBlobSha": "a8aecb60f4195edff2394a00a3d24b33bd964de8",
+      "sha256": "9884a7f60be13ec68b342f9ba2ff12b983f0a7801add7261c74f1d1139a9c1bd",
+      "bytes": 49128,
+      "dimensions": [588, 626],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-59.webp",
+      "gitBlobSha": "d0664cf64cc0b147d78db9d91051adb4316ba9c3",
+      "sha256": "1aeb91c0c5b09441f57a99d85fb8829d9bfdd543b13fbd837632736c3142bece",
+      "bytes": 77080,
+      "dimensions": [613, 761],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-62.webp",
+      "gitBlobSha": "93ed2f6c7b37ce80adc8ea269171ae6a06cbc1df",
+      "sha256": "209efcc7b48dd36f7bb3988b07d85fae72465e58e2acdb355e761aa89a3eb72d",
+      "bytes": 49044,
+      "dimensions": [611, 677],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-65.webp",
+      "gitBlobSha": "91e20134566ce56c8ac51bfb198d0359a46d3b0d",
+      "sha256": "b0517dd6eb2236b3cc2c0dbba71c6a68ca4c0ebc4f6d32a02d7195bb2b3d80fd",
+      "bytes": 46504,
+      "dimensions": [582, 471],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-68.webp",
+      "gitBlobSha": "b249530dcc688751722e3d0cb9d3efe680b08f95",
+      "sha256": "f9be829e83d486e6685082f07b91a5e9dd66e74194455b10996ce3a36bf65ff5",
+      "bytes": 58652,
+      "dimensions": [618, 633],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-71.webp",
+      "gitBlobSha": "e8fd92c699f1227e269d6ce10c61423dfc500563",
+      "sha256": "5128ff3d1fc01a3acca9c8797cae0fa9b4d45377481e93567e40caae0e201a2d",
+      "bytes": 52944,
+      "dimensions": [537, 626],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-74.webp",
+      "gitBlobSha": "eee5999bfa8b518878b5091b11fc363d81ddf7cb",
+      "sha256": "2accda944bb5ed85c7a6c6e4cadace88d463a9b0299b121fc5229491d18b6b15",
+      "bytes": 48756,
+      "dimensions": [593, 626],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-77.webp",
+      "gitBlobSha": "84e84a179506324c0be74bd68792f3adfa334073",
+      "sha256": "ab1146afd6083401471f7cf067181050720946ff43daff9206dbf909b126d42a",
+      "bytes": 60122,
+      "dimensions": [580, 616],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-81.webp",
+      "gitBlobSha": "2bbe36e97dfc814058c165791fed97e96840ce7c",
+      "sha256": "c0ff2495225ae3495ca8ce04f19904b5f9d405fed3785b2b360054c48dc3ea48",
+      "bytes": 70208,
+      "dimensions": [620, 694],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-84.webp",
+      "gitBlobSha": "b3f6817a9a1ddb05dc0114c7803c7a39623f3470",
+      "sha256": "7238bb7f26df2d472309c2683b719f00fc105135ff0fa80dc16e75520528c8e0",
+      "bytes": 64986,
+      "dimensions": [679, 621],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-mrs-tittlemouse/illustrations/full-classic/potter-cover.webp",
+      "gitBlobSha": "bcbfef1b0c53d85e12a94cd9216078184658bcf2",
+      "sha256": "692bdd2bfaf8c00ff8ff9d874dcfce6f6a1c755877b39bca714eac5d41dcc5c8",
+      "bytes": 74954,
+      "dimensions": [567, 682],
+      "workerCommit": "7569ac90142324ac05e2c8ed278cb23c44e159cd",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-08.webp",
+      "gitBlobSha": "f8d80c181b16037b5baa3af654b1d1fa6554f640",
+      "sha256": "b44b7a590f462480e8595c6e8f8320d79dea1f24bbf32a8f45164b6bbca7e7c6",
+      "bytes": 124128,
+      "dimensions": [850, 828],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-11.webp",
+      "gitBlobSha": "e6df7d02fb94693b17b12de6b108be7be10b5042",
+      "sha256": "474d224b211f172ed12e954281b8971328234c84f1d05ebc508c73a1eee444f4",
+      "bytes": 211516,
+      "dimensions": [849, 982],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-14.webp",
+      "gitBlobSha": "6d6376cb39e42ebd0d28023b8d57da5067cb4f82",
+      "sha256": "4d51f91df3fc60379a48a92d1dc79fd27b3b34f72087f9b72f879fb02778583a",
+      "bytes": 187978,
+      "dimensions": [860, 893],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-17.webp",
+      "gitBlobSha": "2079d490d265d1f9751b764a93057ef6cd7c312e",
+      "sha256": "16f757dd0fc36bb05e4bd95eb4e466b88fb6e0a1ca275a3e5c5b7cd33cb921ef",
+      "bytes": 206044,
+      "dimensions": [813, 971],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-20.webp",
+      "gitBlobSha": "5cb3e7c861e9556da787a285c05a5dc3deff8418",
+      "sha256": "0d3fa4cdbdf17deeabfc8c822af830d9408a557bf73943b79a2d2c0c5c11c310",
+      "bytes": 136682,
+      "dimensions": [795, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-23.webp",
+      "gitBlobSha": "7bf30af1295b5aacd4ccc366a606fa61c52642f9",
+      "sha256": "1061bf6d3b824f8ab46c252b97c7306abdd57572ab865c8e6bc282f1ee93e8d4",
+      "bytes": 174620,
+      "dimensions": [892, 861],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-26.webp",
+      "gitBlobSha": "21f450af2dad84bbe55730ec45c934a4b913437f",
+      "sha256": "5664a191115852d8ccd482232dadb603e275db97587e598d5ad80376e93032b9",
+      "bytes": 163654,
+      "dimensions": [881, 890],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-29.webp",
+      "gitBlobSha": "737ab55eb3dda2e3169524012ab9dcfe5caa77ff",
+      "sha256": "4636f7f312e76e8c86615980012b23e1b6bf5e0ad7f663a7d17d18a7a960deb5",
+      "bytes": 155804,
+      "dimensions": [871, 918],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-32.webp",
+      "gitBlobSha": "c6bb97c36f6a8509bc0087d04f8fca14bb18efa6",
+      "sha256": "e3f89bdd0d173c9180d84d38b9b7e605054b71c5f6026e8ea5c3350b815c0cef",
+      "bytes": 135918,
+      "dimensions": [793, 878],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-35.webp",
+      "gitBlobSha": "5ec7ca780fd11b53585952857683ac16d2d183ac",
+      "sha256": "1ddd2762f3a60a1b87c0c3418b79c41c857c62504e020bad2583110205f5c231",
+      "bytes": 158330,
+      "dimensions": [823, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-38.webp",
+      "gitBlobSha": "6768fe61d33a99eee861823bc904b387198863d5",
+      "sha256": "11f096d1e0fd901840a5e8ce8f9c9b39ce6b551701c11ffe8d369ba95d206cb0",
+      "bytes": 126384,
+      "dimensions": [782, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-41.webp",
+      "gitBlobSha": "98211968a81aa43c88f9e2c62d56e763d6f2de1e",
+      "sha256": "913d8bdce9ac1647e39b985281b7e1d5d901c1f15104cd1f1851c95c2f3f956b",
+      "bytes": 154342,
+      "dimensions": [774, 932],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-44.webp",
+      "gitBlobSha": "348e469a805f46d7cf50f2476657c52105c86f8a",
+      "sha256": "e5dabe77fba4345743622e9bdaba18f92aceebe532868e0180409736aa383cf9",
+      "bytes": 182712,
+      "dimensions": [853, 990],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-47.webp",
+      "gitBlobSha": "8643e1bb11706a2c0e4a2794d6e3782896e74bdd",
+      "sha256": "47ffba6ae87811f513827ecca0c196ae63f52dbc26fc5bd3cd13789eb3374b0f",
+      "bytes": 196150,
+      "dimensions": [849, 996],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-50.webp",
+      "gitBlobSha": "2db7bab9b13d99d3828dbd89443ffcd02c7e882e",
+      "sha256": "f766db7ed645698e08a7b94cdbec961f71f981f8094be36741cc83729aa65d06",
+      "bytes": 178666,
+      "dimensions": [796, 929],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-53.webp",
+      "gitBlobSha": "4a27dc6bbd6e5e4215be745b21cc213a2f7cdb55",
+      "sha256": "b2d033496ef6a974e44c0d52f2497825bf13dbd6cbeaa8c451f35878bb0559d8",
+      "bytes": 205368,
+      "dimensions": [921, 918],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-56.webp",
+      "gitBlobSha": "36f544badc190d364110abca9df9bb594a25036e",
+      "sha256": "ecaa3ba9a945dd4d2861fb3ee828ae69c6e9a46dd1074f7d213c482f222f92ee",
+      "bytes": 194524,
+      "dimensions": [978, 892],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-59.webp",
+      "gitBlobSha": "320d2d906ac0817c4b42ee435dbbf1a27b2202fa",
+      "sha256": "3857bd695d70af4690cc822d4dbdddab03325552df60ff0bd154e2eaa01db8d0",
+      "bytes": 156512,
+      "dimensions": [790, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-62.webp",
+      "gitBlobSha": "a692a6a22d7c3f06863d26611eedc929d1458638",
+      "sha256": "ece5c4f32759858888f4adddb639e9eb2d54bca98290317eff6692b3a94226fb",
+      "bytes": 163072,
+      "dimensions": [801, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-65.webp",
+      "gitBlobSha": "38f6d4ba1520b67bef55dfff02db24a9c19ec55a",
+      "sha256": "b7df186b6395bc1306271c25dae172d9ab4d0266fabff64ba0815f5adc60c80a",
+      "bytes": 127968,
+      "dimensions": [713, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-68.webp",
+      "gitBlobSha": "a4406159490117e2371f1cb564568f7c92fec6cf",
+      "sha256": "c25fad5e3ec630c279bec348f4af366ee305dab6a3563866427b9c06c3cb3319",
+      "bytes": 193944,
+      "dimensions": [910, 900],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-71.webp",
+      "gitBlobSha": "618f9b3fd5e4c5bf83f1aa7027a67c1f910c3dd0",
+      "sha256": "c4f844a21f3390068d933123e1c2e09d14179cd171f448bfe49003bf3a5732e2",
+      "bytes": 129726,
+      "dimensions": [803, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-74.webp",
+      "gitBlobSha": "0aa5eb907aadef7222817fa01642449e02e37022",
+      "sha256": "ec8cd2ad4b4f2e6fdc0cb58d8076f366aebd05d51290a927dd0251949b4f87fa",
+      "bytes": 152662,
+      "dimensions": [871, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-77.webp",
+      "gitBlobSha": "9758f1de42c8ae928a35f9b8d2503c9d06dec49d",
+      "sha256": "55f368a9099d487f4f2e6a388756ab154578f123de6c98e40a9c8a71aaf8d1c5",
+      "bytes": 165104,
+      "dimensions": [813, 947],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-81.webp",
+      "gitBlobSha": "23d036c39f50fa9ff46cee428fbb9f6d54b28e61",
+      "sha256": "6541996204b96da27ebb20c5c67f4e39ec8a508314cd99e68fd4b9b249bb818a",
+      "bytes": 165472,
+      "dimensions": [840, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-84.webp",
+      "gitBlobSha": "15d49e99dc0fb7a6749078b74e2b057adddd149b",
+      "sha256": "5d8f8986582e10ac298dd924d007a69ea53f1724fb258859ce3c65dab6c046d6",
+      "bytes": 113344,
+      "dimensions": [834, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/full-classic/potter-cover.webp",
+      "gitBlobSha": "48d9c2f63f834b6e50dbf9875c2b3a2922294cb5",
+      "sha256": "ae6f8e7a9f47bbff3a25cf4aaf7fa4585666c85ad8ab4b218d8e8b5abda1c5c3",
+      "bytes": 144032,
+      "dimensions": [773, 1000],
+      "workerCommit": "73a6366f60565ae7e5af11f18d73b868675eef15",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-three-heads-of-the-well/illustrations/historic/batten-princess-and-well.webp",
+      "gitBlobSha": "48351d2bf6b88243d1f1fc5022f84d2b69c4322d",
+      "sha256": "e703485390d7af6b2626c6e30a8925798742dc341600e4016cdef33bba79e5dd",
+      "bytes": 94878,
+      "dimensions": [779, 569],
+      "workerCommit": "44c15851bca4e09a47724c28dab15ccc148f3356",
+      "actualSourceAndOutputVisual": "pass"
+    },
+    {
+      "path": "public/stories/the-three-sillies/illustrations/historic/batten-cow-and-ladder.webp",
+      "gitBlobSha": "9fe389cf43d6e4a313f2c989026212ad44cf265b",
+      "sha256": "e626c93ab829ab85cb5264d0b190a025c647bef50278cb02d5b268cd0a15337e",
+      "bytes": 111750,
+      "dimensions": [822, 708],
+      "workerCommit": "44c15851bca4e09a47724c28dab15ccc148f3356",
+      "actualSourceAndOutputVisual": "pass"
+    }
+  ]
+}

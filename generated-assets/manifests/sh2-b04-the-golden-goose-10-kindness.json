@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1dxytVx1fPU9_x6Bkkmo3BMX5NnrCUxbj"
+  },
+  "expectedSourceName": "sh2-b04-the-golden-goose-10-kindness-v01.png",
+  "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-10-kindness.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

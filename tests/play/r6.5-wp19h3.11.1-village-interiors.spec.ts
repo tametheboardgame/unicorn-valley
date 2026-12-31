@@ -282,9 +282,12 @@ test('H3.11.4 gives Story House a dedicated storykeeper and physical reading roo
   expect(lanternLayout.cardHeight).toBeGreaterThanOrEqual(218);
   expect(lanternLayout.metaBottom).toBeLessThanOrEqual(lanternLayout.cardBottom - 14);
 
-  const searchToggle = page.getByRole('button', { name: 'Search' });
-  const filterToggle = page.getByRole('button', { name: 'Filters' });
-  const categoryToggle = page.getByRole('button', { name: /Categories/ });
+  // Book cards include their cover alt text and summaries in their accessible names.
+  // Scope these role locators to the library toolbar, not the growing catalogue.
+  const controlToggles = page.locator('.story-library-control-toggles');
+  const searchToggle = controlToggles.getByRole('button', { name: 'Search' });
+  const filterToggle = controlToggles.getByRole('button', { name: 'Filters' });
+  const categoryToggle = controlToggles.getByRole('button', { name: /Categories/ });
   await expect(searchToggle).toHaveAttribute('aria-expanded', 'false');
   await expect(filterToggle).toHaveAttribute('aria-expanded', 'false');
   await expect(categoryToggle).toHaveAttribute('aria-expanded', 'false');
@@ -581,4 +584,61 @@ test('SH1.2A switches independent illustration sets and remembers the choice', a
   await page.getByRole('button', { name: 'Library' }).click();
   await page.locator('.story-library-book[data-story-id="the-duck-bread-baker"]').click();
   await expect(page.locator('.story-reader-illustration-switch')).toHaveCount(0);
+});
+
+test('bedtime appearance works in the physical Story House without changing Adventure state', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?diagnostics=1');
+  await startInterior(page, 'library');
+  const openAtShelf = async () => {
+    await page.evaluate(() => {
+      (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: Diagnostics }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__?.setArcadeSpritePosition(
+        'VillageInteriorScene',
+        'world-player-unicorn',
+        960,
+        805,
+      );
+    });
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { name: 'Story House Library' })).toBeVisible();
+  };
+  const save = () => page.evaluate(() => localStorage.getItem('unicorn-valley.save'));
+  await openAtShelf();
+  const before = await save();
+  const root = page.locator('.story-reader-overlay');
+  const theme = page.getByRole('button', { name: 'Dark mode', exact: true });
+  await expect(root).toHaveAttribute('data-reader-theme', 'light');
+  await theme.click();
+  await expect(root).toHaveAttribute('data-reader-theme', 'dark');
+  expect(await save()).toBe(before);
+  await page.locator('.story-library-book[data-story-id="rapunzel"]').click();
+  const settings = page.getByRole('button', { name: 'Reading settings', exact: true });
+  const paper = page.locator('.story-reader-paper');
+  await expect(paper).toHaveAttribute('data-chapter-id', 'garden-bargain');
+  await expect(settings).toHaveAttribute('aria-expanded', 'false');
+  await settings.click();
+  await expect(settings).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('button', { name: 'Make text larger' })).toBeVisible();
+  await settings.click();
+  await expect(settings).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('button', { name: 'Make text larger' })).toBeHidden();
+  await expect(paper).toHaveAttribute('data-chapter-id', 'garden-bargain');
+  await page.getByRole('button', { name: 'Library' }).click();
+  await page.getByRole('button', { name: 'Close Story House Library' }).click();
+  await expect(root).toHaveCount(0);
+  await openAtShelf();
+  await expect(root).toHaveAttribute('data-reader-theme', 'dark');
+  await expect(theme).toHaveAttribute('aria-pressed', 'true');
+  const beforeSecondToggle = await save();
+  await theme.click();
+  await expect(root).toHaveAttribute('data-reader-theme', 'light');
+  expect(await save()).toBe(beforeSecondToggle);
+  await page.getByRole('button', { name: 'Close Story House Library' }).click();
+  await expect(root).toHaveCount(0);
+  expect((await snapshot(page)).activeScenes).toContain('VillageInteriorScene');
 });

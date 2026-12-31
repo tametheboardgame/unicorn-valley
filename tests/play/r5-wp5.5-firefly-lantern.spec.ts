@@ -108,8 +108,7 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   page,
 }) => {
   const lamp = 'FireflyLanternScene';
-  const start = Date.now();
-  await page.clock.install({ time: start });
+  await page.clock.install();
   await openDiagnostics(page);
   const read = () => page.evaluate(() => localStorage.getItem('unicorn-valley.save'));
   const before = await read();
@@ -147,9 +146,9 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   await waitForNamedObject(page, 'firefly-mode-selector');
   await click('r5-final-firefly-selector-button:1');
   await waitForNamedObject(page, 'firefly-difficulty-selector');
-  // Stop at the untimed selector, before Swift starts. The virtual instant
-  // must still be in the future if a slow renderer delays the clock command.
-  await page.clock.pauseAt(start + 60_000);
+  // Pause from the live page clock at the untimed selector. A fixed jump from
+  // boot made Phaser spend hundreds of steps catching up before Swift started.
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1500);
   await clickNamedObject(page, lamp, 'r5-final-firefly-selector-button:3');
   // Run the first ten 64 ms steps together, before the first light at 650 ms.
   // All Phaser frames still run, without ten diagnostic round trips on Ready.

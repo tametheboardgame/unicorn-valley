@@ -1,0 +1,35 @@
+{
+  "titleId": "the-old-woman-and-her-pig",
+  "cover": "pyle-pig-at-stile",
+  "source": "Mother’s Nursery Tales, E. P. Dutton & Company, New York, 1918",
+  "assets": [
+    {
+      "id": "pyle-pig-at-stile",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_094.jpg",
+      "sourceSha256": "b3975886ed85829445e2ed43700dd3904f1a7dbc383fdf39bc059adc9c2f56cf",
+      "outputSha256": "be22024fc5b38440d4372be3ec7abacc63591d08f38504c188558839a5e057a9",
+      "sourceDimensions": [467, 469],
+      "dimensions": [467, 469],
+      "artist": "Katharine Pyle (1863–1938)",
+      "publicationYear": 1918,
+      "alt": "Pyle’s black-and-white original drawing of a bonneted woman standing beside her reluctant little pig, with a basket of belongings.",
+      "classic": {
+        "chapterId": "page-02",
+        "blockId": "p009"
+      },
+      "modernChapterId": "not-over-the-stile",
+      "modernBlockId": "the-stile",
+      "sourcePrintedPage": 94,
+      "sourceScanPhysicalLeaf": 108,
+      "caption": "Original illustration by Katharine Pyle, 1918: The pig would not go over the stile.",
+      "review": "pass",
+      "reviewEvidence": "Actual Gutenberg source JPEG and converted WebP visually compared with physical 1918 leaf108: woman, pig, linework and belongings identical. Source shows tether; clearly identified optional historic artwork, not Modern artwork depiction. No violence shown.",
+      "path": "illustrations/historic/pyle-pig-at-stile.webp",
+      "transportStatus": "Historical-source WebP integrated via established normal Git blob route, verified exact source bytes; no generated-image transport bypass.",
+      "gitBlobSha": "0e5dfb9074f97dcbebcf07c3c4194099cd22a44c",
+      "outputBytes": 35300
+    }
+  ],
+  "rightsStatus": "UK and US public domain; author and historic artist died 1938.",
+  "reviewStatus": "Physical plate and converted WebP actually inspected, exact anchor verified. Repository transport uses historical-source normal Git path only; exact blob SHA verified against independent local bytes."
+}

@@ -1,0 +1,69 @@
+{
+  "coverRecommendation": "03-underwater-journey (Urashima and turtle, visible palace gate; central safe crop, title overlay elsewhere)",
+  "modernScenes": [
+    {
+      "id": "01-kindness",
+      "chapter": "kindness",
+      "prompt": "A young adult Japanese fisherman kneels on the shore after the children have peacefully handed over the small green sea turtle. Four children look softened, a string of old holed coins, simple Japanese timber fishing cottages, rocky bay, warm twilight. One small turtle, no cruel action.",
+      "alt": "Urashima gently saves the little turtle on the shore.",
+      "classicAnchor": "c-p013"
+    },
+    {
+      "id": "02-turtle-returns",
+      "chapter": "turtle-returns",
+      "prompt": "Urashima in same indigo work robe and simple wooden fishing skiff, one small same sea turtle at side of the boat raising head as if talking. Blue soft dawn with distant coastal hills, no other people in foreground.",
+      "alt": "The grateful turtle surprises Urashima by speaking to him by his boat.",
+      "classicAnchor": "c-p022"
+    },
+    {
+      "id": "03-underwater-journey",
+      "chapter": "underwater-journey",
+      "prompt": "Urashima safely seated on enlarged same turtle (very large sea turtle shell, green olive shell with amber markings), brilliantly luminous underwater magical journey, silver fish, rays through azure ocean, distant Japanese-inspired palace gate. No diving equipment or distress; explicitly fantastical.",
+      "alt": "The huge enchanted turtle carries Urashima through the blue water towards the palace.",
+      "classicAnchor": "c-p042"
+    },
+    {
+      "id": "04-palace",
+      "chapter": "palace",
+      "prompt": "Urashima has arrived on the magical dry palace forecourt, red bream and flounder/cuttlefish courtly greeters in flowing sea-silk garments, graceful Japanese timber inspired curved tiled roofs, coral and pearl fantasy ornament. Princess Otohime takes centre as adult woman with long black hair, flowing red and sea-green robes with subtle gold. Do not show rescued turtle simultaneously with Otohime (she was turtle).",
+      "alt": "Princess Otohime welcomes Urashima in the enchanted sea palace.",
+      "classicAnchor": "c-p053"
+    },
+    {
+      "id": "05-celebration",
+      "chapter": "celebration",
+      "prompt": "Urashima and Otohime as adult couple, seated in graceful Japanese-inspired ceremonial coral hall at celebration; she wears same red sea-green layered robe, he retains indigo work robe with simple festive gold sash. Fish musicians and courtly attendants carry delicate trays; beautiful restrained warm lantern glow. No explicit alcohol or exaggerated royal stereotypes.",
+      "alt": "Urashima and Otohime celebrate together at the Sea King’s palace.",
+      "classicAnchor": "c-p056"
+    },
+    {
+      "id": "06-four-seasons",
+      "chapter": "four-seasons",
+      "prompt": "Wide elegant continuous circular magical Japanese garden seen from slightly elevated viewpoint, four distinct areas connected by path: east plum and cherry blossom, south lush green leaves, west scarlet maple and chrysanthemums, north bamboo and trees in snow beside frozen pond. Couple stand hand in hand on central path. No abrupt borders or composite panels.",
+      "alt": "Otohime shows Urashima a single garden with spring, summer, autumn and winter all together.",
+      "classicAnchor": "c-p062"
+    },
+    {
+      "id": "07-farewell",
+      "chapter": "farewell",
+      "prompt": "At the magical shore, Otohime presents a rectangular black-red lacquer treasure box decorated subtly with gold wave pattern, tied precisely with red cord and tassels, to Urashima. Heartfelt farewell; same clothes. A DIFFERENT large green sea turtle awaits near shallow water, distinct shell in muted teal with ivory markings. Attendants in background.",
+      "alt": "Otohime gives Urashima the sealed treasure box before he goes home.",
+      "classicAnchor": "c-p077"
+    },
+    {
+      "id": "08-changed-village",
+      "chapter": "changed-village",
+      "prompt": "Urashima in same original indigo robe, same lacquer box unopened under one arm, speaking sadly with unfamiliar resident at a changed traditional wooden house, same distinctive blue coastal hills and shoreline but rebuilt timber homes with subtle changes. No modern skyscrapers; centuries elapsed in old Japan. Frame conveys concern, not threat.",
+      "alt": "Urashima learns from a village resident that three hundred years have passed.",
+      "classicAnchor": "c-p094"
+    },
+    {
+      "id": "09-purple-mist",
+      "chapter": "purple-mist",
+      "prompt": "Urashima kneels on familiar beach at dusk with opened same small rectangular lacquer box and untied red cord, three delicate wisps of purple mist rise towards sea, the fisherman now visibly elderly with white hair, bent posture, recognisable same indigo robe. Solemn calm, alive and looking seaward at moment of transition; no corpse, no gore, no invented reunion.",
+      "alt": "Three wisps of purple mist rise from the open box as Urashima grows old.",
+      "classicAnchor": "c-p099"
+    }
+  ],
+  "classicMapping": "All nine modern original art scenes can illustrate compatible Classic passages at recorded anchors. Scene 09 at c-p099 (purple mist) shows old age transformation and does not depict death; c-p100 explains the consequence. Historics excluded; never label modern art historic."
+}

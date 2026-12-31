@@ -1,0 +1,18 @@
+# SH2-B04 · independent continuity and actual reader qualification
+
+Second ten of the exact approved next-100 programme. David approved the entire 100-title slate and autonomous gated releases at 13:48 GMT on 30 December 2026. No substitutions. Candidate based on main `97cd9627dcde31aeb2a3d33d2930658963e15c39`; approved bedtime reader #466 is fully qualified on production. Existing 47 catalogue records are identical; 57 books, 105 editions, 2,152 pages after registration.
+
+## Editorial and artwork review
+
+All ten complete Modern manuscripts independently read. Each named Classic complete against the title-specific original historical edition, with text and artwork contributor rights independently checked for UK/US. Original source details, collation, anchors, and WIF receipts are recorded under individual title dossiers. Where later original historical art is separately qualified, it is labelled as a distinct illustration source; no unqualified contribution or new protected adaptation used.
+
+- Independently opened and visually inspected all 109 selected original PNGs and all 109 exact WIF matching WebPs for identities, anatomy, props, sequence, setting, continuity, relevance, and crop. Final Git blob lengths and SHA match. [Modern evidence](INDEPENDENT-MODERN-ART-REVIEW.json).
+- Actual 76 historical source plates and exact corresponding WebPs independently reviewed and checked. [Historical evidence](INDEPENDENT-HISTORIC-ART-REVIEW.json).
+- Targeted corrections: Hansel edible-house scene is now clearly daylight in both manuscripts; Snow White's curved glass lid matches the preceding scene; Golden Goose procession shows the first sister attached to the goose wing and all seven followers; eleven swans, seven miners, three distinct Billy Goats/two horns each, Potter garment/buttonhole and pond character continuity pass. Anne's red braids, green hair incident, short auburn hair and later maturity match the timeline; Matthew's death is not depicted graphically. The exact later Gibbs cover is separate from the 1908 Classic text; unqualified Claus interior plates excluded. Norse 1879 Norwegian artwork credited separately from Dasent's 1859 text.
+- Independently viewed all ten Modern and Classic selectable shelf cover images in the actual UI. Hansel's initial edible-house shelf crop partially clipped one sibling; changed only Modern shelf cover to the already-reviewed scene 07 embrace. Both exact selected cover variants and both entrances rechecked; Classic unchanged.
+
+## Actual reader and integration
+
+[Reader qualification](READER-QUALIFICATION.json): **1,070** actual new-title page visits and **706** decoded figure placements, both Title and physical Adventure Story House entrances, 800×1280 touch; Title Light, physical Dark; every exact available edition/illustration set. Path, alt, original dimensions, order, prose anchors, absence of synthetic continuation headings and no Adventure state change checked. Additionally full representative existing Tom Kitten (26 visits, 68 decoded placements), compact 390px portrait and landscape rotation, dark theme and correct bookmark reopening on both entrances; all passed without browser errors.
+
+Three catalogue blurbs shortened to fit the existing schema; Billy Goats Modern reading mode corrected to paged-prose because the manuscript uses multiple stable blocks. No text, illustration anchors or actual art bytes changed by those publication edits. All previous entries remain identical. Local catalogue generator, typecheck/Vite build and 221 unit files/1,338 tests passed. Exact full remote protected CI, immutable preview and both production deployment gates remain required before release. No shared runtime, game world, saves, or unrelated book paths changed.

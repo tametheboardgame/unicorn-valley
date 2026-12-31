@@ -1,0 +1,940 @@
+{
+  "historicCover": {
+    "role": "historic cover frontispiece",
+    "pdfPage": 9,
+    "printedPage": null,
+    "pgImageStem": 4,
+    "sourceImage": "OEBPS/8240068743910678876_4.jpg",
+    "sourceSHA256": "9250fcb838b2bf33d9f45dbba663b5eaaec5335d2017e8a60697d99da9254809",
+    "sourceBytes": 84547,
+    "webpPath": "tailor-historic-candidates/potter-frontispiece.webp",
+    "width": 825,
+    "height": 975,
+    "bytes": 61490,
+    "webpSha256": "0d059f2990a89815b647c91e6679dbc791c82b642e6ea8cd70bd95986875253e",
+    "gitBlobSha": "f3eb099c4b36abaadcb2b7f92cc18a8baaa5fe36",
+    "review": "Original frontispiece visually matched to exact named LoC physical print; historical Git blob and byte count verified; distinct selectable Classic cover.",
+    "alt": "An elaborately dressed lady and gentleman greet each other, in the original frontispiece."
+  },
+  "historicalStoryPlates": [
+    {
+      "role": "story-plate",
+      "pdfPage": 13,
+      "printedPage": 8,
+      "pgImageStem": 8,
+      "sourceImage": "OEBPS/8240068743910678876_8.jpg",
+      "sourceSHA256": "04ed8c200fdbdc14ddeb891aaa02d941ab78a861ed604ed2265c16c2fba49a67",
+      "sourceBytes": 112127,
+      "webpPath": "tailor-historic-candidates/potter-08.webp",
+      "width": 815,
+      "height": 975,
+      "bytes": 85148,
+      "webpSha256": "cd16151956b75fef896ee07fe512b8fd4e867215224f09dd0151cc95f290892b",
+      "gitBlobSha": "b18f16ee3b76bb23321c088da81a02f4de022234",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p09-b02",
+        "sourceTextPage": 9
+      },
+      "modernAnchor": {
+        "chapterId": "a-coat-for-christmas",
+        "blockId": "cover-tailor"
+      },
+      "alt": "The old tailor sits cross-legged beside his shop window, sewing fine silk."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 16,
+      "printedPage": 11,
+      "pgImageStem": 11,
+      "sourceImage": "OEBPS/8240068743910678876_11.jpg",
+      "sourceSHA256": "32482ab22d848c9c63f8c63fced89f803a94bc5447e8effffab702acf8e48cbb",
+      "sourceBytes": 92505,
+      "webpPath": "tailor-historic-candidates/potter-11.webp",
+      "width": 975,
+      "height": 825,
+      "bytes": 68434,
+      "webpSha256": "d23a0a1c84b2f67714c364758c354a64018d680e05a89b8011cf52a211962189",
+      "gitBlobSha": "80c30a20b7748d55d8c00ffb3903cf2e45970343",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p10-b02",
+        "sourceTextPage": 10
+      },
+      "modernAnchor": {
+        "chapterId": "a-coat-for-christmas",
+        "blockId": "cover-tailor"
+      },
+      "alt": "Little mice measure and fit pieces of coloured cloth for their own clothes."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 19,
+      "printedPage": 14,
+      "pgImageStem": 12,
+      "sourceImage": "OEBPS/8240068743910678876_12.jpg",
+      "sourceSHA256": "95dd02e3d3f0c38cbc0d20d164f3680f2e824c7977cf7a91215c4dba5c06dd51",
+      "sourceBytes": 126706,
+      "webpPath": "tailor-historic-candidates/potter-14.webp",
+      "width": 800,
+      "height": 960,
+      "bytes": 102368,
+      "webpSha256": "eddb479979c4d7922e6e38950bbda979e167191bfe6a0c1b321001f669970533",
+      "gitBlobSha": "0901654c9c4bb71e0d967b5859cc9e1abf24191a",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p15-b03",
+        "sourceTextPage": 15
+      },
+      "modernAnchor": {
+        "chapterId": "a-coat-for-christmas",
+        "blockId": "cut-pattern"
+      },
+      "alt": "A tiny lady mouse dressed in a bonnet and patterned gown sits among the rich cloth."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 22,
+      "printedPage": 17,
+      "pgImageStem": 15,
+      "sourceImage": "OEBPS/8240068743910678876_15.jpg",
+      "sourceSHA256": "a7f4f5df348af43bcdc3a7f284c03a9e5b69595fdb0a4962d69c6c8f68d914d3",
+      "sourceBytes": 111862,
+      "webpPath": "tailor-historic-candidates/potter-17.webp",
+      "width": 800,
+      "height": 980,
+      "bytes": 85650,
+      "webpSha256": "e7d79e79fbbdfebc81a78b7606f78d8438abcece75bf77ad16e632a96637f783",
+      "gitBlobSha": "225246b96fc8d00f1fe50238290f3da0136df2c5",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p16-b02",
+        "sourceTextPage": 16
+      },
+      "modernAnchor": {
+        "chapterId": "a-coat-for-christmas",
+        "blockId": "cut-pattern"
+      },
+      "alt": "The tailor leaves his workshop and its neatly arranged silk pieces."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 25,
+      "printedPage": 20,
+      "pgImageStem": 16,
+      "sourceImage": "OEBPS/8240068743910678876_16.jpg",
+      "sourceSHA256": "a1d45324d3127263e382ea8ffccefedc91bb616351afeb4b9ae3fccf908e0ed3",
+      "sourceBytes": 91515,
+      "webpPath": "tailor-historic-candidates/potter-20.webp",
+      "width": 950,
+      "height": 990,
+      "bytes": 65430,
+      "webpSha256": "c6998288e6e8da5bacb6af4246129b17c0ea88a748a70bde7c33452ec85e2df9",
+      "gitBlobSha": "bc542a45fdd79b6efa8b90b8afd8c9106bdc2199",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p21-b02",
+        "sourceTextPage": 21
+      },
+      "modernAnchor": {
+        "chapterId": "a-coat-for-christmas",
+        "blockId": "cut-pattern"
+      },
+      "alt": "The tailor shuffles through the snow-covered streets of Gloucester."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 28,
+      "printedPage": 23,
+      "pgImageStem": 19,
+      "sourceImage": "OEBPS/8240068743910678876_19.jpg",
+      "sourceSHA256": "af400d796540c4755e9357bd62ee74f909a56ec38a8ad313836f5d26439f9d9e",
+      "sourceBytes": 123334,
+      "webpPath": "tailor-historic-candidates/potter-23.webp",
+      "width": 825,
+      "height": 990,
+      "bytes": 97012,
+      "webpSha256": "334131977c82ddcd28e1fabcad303c4832e44e13453af22c381a38536860306c",
+      "gitBlobSha": "79b555785415d81dae5e303ae0c0d023801c4342",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p22-b01",
+        "sourceTextPage": 22
+      },
+      "modernAnchor": {
+        "chapterId": "mice-under-the-cups",
+        "blockId": "last-fourpence"
+      },
+      "alt": "Simpkin, a striped cat, sits beside the dresser and its collection of crockery."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 31,
+      "printedPage": 26,
+      "pgImageStem": 20,
+      "sourceImage": "OEBPS/8240068743910678876_20.jpg",
+      "sourceSHA256": "e6adf95390734da12b158d3e97218c43592230a78b48638202c88726e8b637d5",
+      "sourceBytes": 109905,
+      "webpPath": "tailor-historic-candidates/potter-26.webp",
+      "width": 825,
+      "height": 990,
+      "bytes": 83220,
+      "webpSha256": "c10a48ed8ba1a918da4de89d9f7c1299a767a4101e52f5c1107f67bfdf0e2d13",
+      "gitBlobSha": "ca9b2f6911861ed14250fbaf1355c5d880750b5e",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p27-b02",
+        "sourceTextPage": 27
+      },
+      "modernAnchor": {
+        "chapterId": "mice-under-the-cups",
+        "blockId": "last-fourpence"
+      },
+      "alt": "The tired tailor sits beside the hearth after sending Simpkin to the shops."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 34,
+      "printedPage": 29,
+      "pgImageStem": 23,
+      "sourceImage": "OEBPS/8240068743910678876_23.jpg",
+      "sourceSHA256": "0d8801e87468e0d789caaefe8ad498dca5fae6563fb28fd18d0e7501d2bdcca4",
+      "sourceBytes": 108614,
+      "webpPath": "tailor-historic-candidates/potter-29.webp",
+      "width": 825,
+      "height": 975,
+      "bytes": 82726,
+      "webpSha256": "c9c95de73645f5743d7ce4da48c5bc4db996b612bd5355028995266aa7cad530",
+      "gitBlobSha": "319d267456fe1bcf1dd9c5929853e07557d17a91",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p28-b04",
+        "sourceTextPage": 28
+      },
+      "modernAnchor": {
+        "chapterId": "mice-under-the-cups",
+        "blockId": "free-mice"
+      },
+      "alt": "The tailor bends towards the dresser to investigate the little tapping noises."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 37,
+      "printedPage": 32,
+      "pgImageStem": 24,
+      "sourceImage": "OEBPS/8240068743910678876_24.jpg",
+      "sourceSHA256": "1aa35446da9b1cac63f8624158ea6311405937163368093fb665f0777f263a96",
+      "sourceBytes": 62356,
+      "webpPath": "tailor-historic-candidates/potter-32.webp",
+      "width": 800,
+      "height": 950,
+      "bytes": 41142,
+      "webpSha256": "7fb6fe936f10d449684b8d9285d3c9643e789a0a3a45b22741aeb5c7c7e3f0cd",
+      "gitBlobSha": "95bed266debaf103dbeb0522f08b7725b61b1bba",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p33-b01",
+        "sourceTextPage": 33
+      },
+      "modernAnchor": {
+        "chapterId": "mice-under-the-cups",
+        "blockId": "free-mice"
+      },
+      "alt": "A tiny lady mouse steps out from underneath an upturned tea-cup."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 40,
+      "printedPage": 35,
+      "pgImageStem": 27,
+      "sourceImage": "OEBPS/8240068743910678876_27.jpg",
+      "sourceSHA256": "af5e22071b8e9b6ac220940a412a5b4a3e0c5cb9a547cd45bb78f123074b9717",
+      "sourceBytes": 66912,
+      "webpPath": "tailor-historic-candidates/potter-35.webp",
+      "width": 810,
+      "height": 960,
+      "bytes": 43866,
+      "webpSha256": "32323b240de51bf77a98825afeacbadecdd8a1d208ef4f90cb0b73aa3e2a979a",
+      "gitBlobSha": "b441f911254c43af850b695457c36929231a3205",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p34-b02",
+        "sourceTextPage": 34
+      },
+      "modernAnchor": {
+        "chapterId": "mice-under-the-cups",
+        "blockId": "free-mice"
+      },
+      "alt": "A gentleman mouse in a small waistcoat bows beside a tea-cup."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 43,
+      "printedPage": 38,
+      "pgImageStem": 28,
+      "sourceImage": "OEBPS/8240068743910678876_28.jpg",
+      "sourceSHA256": "8e8e8ba248c7cd3447c6e20d7e2a9035f74fb66fc5d93feb465f87a65418e8dd",
+      "sourceBytes": 93458,
+      "webpPath": "tailor-historic-candidates/potter-38.webp",
+      "width": 815,
+      "height": 975,
+      "bytes": 69520,
+      "webpSha256": "5a4287149f47f7458df3d5ceebd67206ea65a809e709d8c3e6ac679c50ed7d5a",
+      "gitBlobSha": "4ac2034d3a663a931ab9e9a080f7985fa6514762",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p39-b02",
+        "sourceTextPage": 39
+      },
+      "modernAnchor": {
+        "chapterId": "mice-under-the-cups",
+        "blockId": "free-mice"
+      },
+      "alt": "Other little mice gather amongst the bowls and cups, listening to the tailor."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 46,
+      "printedPage": 41,
+      "pgImageStem": 31,
+      "sourceImage": "OEBPS/8240068743910678876_31.jpg",
+      "sourceSHA256": "4b46b89b47af37250207d97e5c42fb072708be42cdf9501628bcf6ed9335892e",
+      "sourceBytes": 78632,
+      "webpPath": "tailor-historic-candidates/potter-41.webp",
+      "width": 806,
+      "height": 952,
+      "bytes": 55390,
+      "webpSha256": "d52dc7b34714320b918c51c759a07e2cf0d88b1d1f01f5f39fea240c5282f7ca",
+      "gitBlobSha": "cbc5e232e6b875a50276beab092c39c1f79c8e9d",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p40-b02",
+        "sourceTextPage": 40
+      },
+      "modernAnchor": {
+        "chapterId": "christmas-eve",
+        "blockId": "hidden-twist"
+      },
+      "alt": "Simpkin arrives at the kitchen door carrying the bread, sausages and little milk jug."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 49,
+      "printedPage": 44,
+      "pgImageStem": 32,
+      "sourceImage": "OEBPS/8240068743910678876_32.jpg",
+      "sourceSHA256": "bd5ba28b4345d004efdee8d4831ba849f2ddf9c3ff6a7da3ec7999f29de9d9e1",
+      "sourceBytes": 104571,
+      "webpPath": "tailor-historic-candidates/potter-44.webp",
+      "width": 800,
+      "height": 975,
+      "bytes": 80672,
+      "webpSha256": "17045b7ead4b48f3ac0fcf1ae66b83d1a7f617a05ea06abec211eaa8bba2f09b",
+      "gitBlobSha": "58e715f5b985d4638c836671bab5cb7fdccd7726",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p45-b01",
+        "sourceTextPage": 45
+      },
+      "modernAnchor": {
+        "chapterId": "christmas-eve",
+        "blockId": "hidden-twist"
+      },
+      "alt": "Simpkin hides the silk twist in the teapot on the dresser."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 52,
+      "printedPage": 47,
+      "pgImageStem": 35,
+      "sourceImage": "OEBPS/8240068743910678876_35.jpg",
+      "sourceSHA256": "065ae7144f887d21aabd95c6273259c40f190a4bb9b9c1f6bd82d243c20ff7d1",
+      "sourceBytes": 115654,
+      "webpPath": "tailor-historic-candidates/potter-47.webp",
+      "width": 815,
+      "height": 965,
+      "bytes": 90584,
+      "webpSha256": "e750cf0fb5c088afa49c266c115183cb41a8100dfd23a58e9f1de8c3ad3b1171",
+      "gitBlobSha": "dd489d9f36f47909f3c1c4b11d61362930f9af9a",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p46-b03",
+        "sourceTextPage": 46
+      },
+      "modernAnchor": {
+        "chapterId": "christmas-eve",
+        "blockId": "sick-tailor"
+      },
+      "alt": "Little mice gather around the cherry-red silk and the sewing materials."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 55,
+      "printedPage": 50,
+      "pgImageStem": 36,
+      "sourceImage": "OEBPS/8240068743910678876_36.jpg",
+      "sourceSHA256": "d8afc03890b202624761d27abd67157bc7de84519793cfae7e0103b00ae589ff",
+      "sourceBytes": 65827,
+      "webpPath": "tailor-historic-candidates/potter-50.webp",
+      "width": 825,
+      "height": 950,
+      "bytes": 42606,
+      "webpSha256": "27293e1195830b2734539700d739ce91b1d9ffca15f8013d5eb47a836ba35174",
+      "gitBlobSha": "3cd295c465c2b92ae4bfe3f68711ed121802eaa6",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p51-b02",
+        "sourceTextPage": 51
+      },
+      "modernAnchor": {
+        "chapterId": "christmas-eve",
+        "blockId": "sick-tailor"
+      },
+      "alt": "The unwell tailor lies under his bedcovers in the four-post bed."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 58,
+      "printedPage": 53,
+      "pgImageStem": 39,
+      "sourceImage": "OEBPS/8240068743910678876_39.jpg",
+      "sourceSHA256": "d69a7abfd4561dc0b20adf0767f3ae0ab507668e3ee46f91efe8a2523229f6b2",
+      "sourceBytes": 98098,
+      "webpPath": "tailor-historic-candidates/potter-53.webp",
+      "width": 800,
+      "height": 975,
+      "bytes": 72538,
+      "webpSha256": "7a3d03e55c500c7bb99dcaf078764aa13726e8a01ab5007fbe5bd083f467ad89",
+      "gitBlobSha": "f8ba39d63273aaba36d03388427c6681c9acaea0",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p52-b02",
+        "sourceTextPage": 52
+      },
+      "modernAnchor": {
+        "chapterId": "secret-sewing-party",
+        "blockId": "singers-in-snow"
+      },
+      "alt": "Simpkin creeps through the doorway into the snow on Christmas Eve."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 61,
+      "printedPage": 56,
+      "pgImageStem": 40,
+      "sourceImage": "OEBPS/8240068743910678876_40.jpg",
+      "sourceSHA256": "55657fc767316145eb82f5911b5ecd39a4686aee60f4784786c811e66af3c683",
+      "sourceBytes": 88444,
+      "webpPath": "tailor-historic-candidates/potter-56.webp",
+      "width": 815,
+      "height": 975,
+      "bytes": 65458,
+      "webpSha256": "ef7cc4d92e7a8997187b0eccf8498a7cdb1fcb517a75edd241fa65667a686737",
+      "gitBlobSha": "defa7ac78d368a138e887b978f29761083fd2bb1",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p57-b03",
+        "sourceTextPage": 57
+      },
+      "modernAnchor": {
+        "chapterId": "secret-sewing-party",
+        "blockId": "singers-in-snow"
+      },
+      "alt": "A quiet snowy Gloucester street beneath the old timber-framed houses."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 64,
+      "printedPage": 59,
+      "pgImageStem": 43,
+      "sourceImage": "OEBPS/8240068743910678876_43.jpg",
+      "sourceSHA256": "06c7f63a2bf584ad4307b20951af731ed4e2a76bb2acec70ab81013c7919efc5",
+      "sourceBytes": 82004,
+      "webpPath": "tailor-historic-candidates/potter-59.webp",
+      "width": 825,
+      "height": 1000,
+      "bytes": 57506,
+      "webpSha256": "6953f47a01f251f9cd96dd62b7e04975d7489f85e5ceeae33a4a9ca5a42e4205",
+      "gitBlobSha": "c02ac4c634d875b88d4f59f8f5e558b48b172387",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p58-b06",
+        "sourceTextPage": 58
+      },
+      "modernAnchor": {
+        "chapterId": "secret-sewing-party",
+        "blockId": "singers-in-snow"
+      },
+      "alt": "The snowy houses of Gloucester under the Christmas Eve moon."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 67,
+      "printedPage": 62,
+      "pgImageStem": 44,
+      "sourceImage": "OEBPS/8240068743910678876_44.jpg",
+      "sourceSHA256": "35a9d2b65d4db96daf4c10bb537e58844946d055fda1ee44364c6280766b2c29",
+      "sourceBytes": 109565,
+      "webpPath": "tailor-historic-candidates/potter-62.webp",
+      "width": 975,
+      "height": 825,
+      "bytes": 84350,
+      "webpSha256": "e75aa476d8f0f694cd8e9e4d8a4ee7814d7d4e263381615736609edd7715eb6b",
+      "gitBlobSha": "b64ae49e4260ba018c21fe2e02c23d3c4e520b7d",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p63-b01",
+        "sourceTextPage": 63
+      },
+      "modernAnchor": {
+        "chapterId": "secret-sewing-party",
+        "blockId": "sewing-mice"
+      },
+      "alt": "Mice sew and sing amid candles, embroidery and a bright piece of silk."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 70,
+      "printedPage": 65,
+      "pgImageStem": 47,
+      "sourceImage": "OEBPS/8240068743910678876_47.jpg",
+      "sourceSHA256": "33c9a8147971d3a08a81371ee0c6b18cf4714a3c0fcc46ac9fe75f3fe1e68a4b",
+      "sourceBytes": 96115,
+      "webpPath": "tailor-historic-candidates/potter-65.webp",
+      "width": 975,
+      "height": 825,
+      "bytes": 71518,
+      "webpSha256": "f3be2a811cf295395867ea4d0f98b23979a43f36b2baae0940b00dd0bae6f069",
+      "gitBlobSha": "48f0997fac677b0b9090d144d15d68d35840fa48",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p64-b03",
+        "sourceTextPage": 64
+      },
+      "modernAnchor": {
+        "chapterId": "secret-sewing-party",
+        "blockId": "sewing-mice"
+      },
+      "alt": "Simpkin watches from outside while mice make music and stitch inside the shop."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 73,
+      "printedPage": 68,
+      "pgImageStem": 48,
+      "sourceImage": "OEBPS/8240068743910678876_48.jpg",
+      "sourceSHA256": "739371e1cab4efb9d362200f867edc5cf138692996bfcb1287488405ec8dcc35",
+      "sourceBytes": 103622,
+      "webpPath": "tailor-historic-candidates/potter-68.webp",
+      "width": 975,
+      "height": 825,
+      "bytes": 80536,
+      "webpSha256": "9b40d8dbe2e8d2c342977889bd7f016403a7d1f5f07b8dda832681d8f3df18ee",
+      "gitBlobSha": "3f9c754a5dd433ce09e25b840267b937bb77179a",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p69-b04",
+        "sourceTextPage": 69
+      },
+      "modernAnchor": {
+        "chapterId": "secret-sewing-party",
+        "blockId": "sewing-mice"
+      },
+      "alt": "The little mice lift their thimbles and call out at Simpkin."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 76,
+      "printedPage": 71,
+      "pgImageStem": 51,
+      "sourceImage": "OEBPS/8240068743910678876_51.jpg",
+      "sourceSHA256": "f31ced5812a19d36d60098afabac59813a7e12a7a920898295d6b3a405a496a2",
+      "sourceBytes": 101737,
+      "webpPath": "tailor-historic-candidates/potter-71.webp",
+      "width": 815,
+      "height": 965,
+      "bytes": 75434,
+      "webpSha256": "a8da1505a26f8443205b327edd17ff3464583c596f79fa6a3c69d90155f22579",
+      "gitBlobSha": "777d101723e99614dec271eba0597023ed6bce80",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p70-b05",
+        "sourceTextPage": 70
+      },
+      "modernAnchor": {
+        "chapterId": "a-christmas-surprise",
+        "blockId": "repentant-simpkin"
+      },
+      "alt": "Simpkin sits beside the tailor's bed as he returns the missing twist."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 79,
+      "printedPage": 74,
+      "pgImageStem": 52,
+      "sourceImage": "OEBPS/8240068743910678876_52.jpg",
+      "sourceSHA256": "a37165a9e947e007d01903eddccc14c76569710eb15a12b50ca922234c1afa36",
+      "sourceBytes": 104823,
+      "webpPath": "tailor-historic-candidates/potter-74.webp",
+      "width": 791,
+      "height": 976,
+      "bytes": 80196,
+      "webpSha256": "635e85e4be6ed69d4ed86191b22a4bd5bfa82f8b851b13573626d8656eaa8cf1",
+      "gitBlobSha": "a2b9f2b3f00006f3ff07a741b4c490571e7bcf07",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p75-b02",
+        "sourceTextPage": 75
+      },
+      "modernAnchor": {
+        "chapterId": "a-christmas-surprise",
+        "blockId": "repentant-simpkin"
+      },
+      "alt": "The snow-covered city of Gloucester gleams in the Christmas morning light."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 82,
+      "printedPage": 77,
+      "pgImageStem": 55,
+      "sourceImage": "OEBPS/8240068743910678876_55.jpg",
+      "sourceSHA256": "6fd3d7b4624f4a12d022764b506c483afda2a66f68146131345e96a66945cca1",
+      "sourceBytes": 116850,
+      "webpPath": "tailor-historic-candidates/potter-77.webp",
+      "width": 825,
+      "height": 980,
+      "bytes": 88726,
+      "webpSha256": "15b50a718986842d049c9ae2316f367ff4bf841e4568abf523cae01b3e6a32e3",
+      "gitBlobSha": "9f275c4cb376be481a25d28ec3d02cd59f4da994",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p76-b05",
+        "sourceTextPage": 76
+      },
+      "modernAnchor": {
+        "chapterId": "a-christmas-surprise",
+        "blockId": "finished-coat"
+      },
+      "alt": "The tailor and Simpkin discover the splendid cherry-coloured coat and waistcoat on the shop table."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 86,
+      "printedPage": 81,
+      "pgImageStem": 57,
+      "sourceImage": "OEBPS/8240068743910678876_57.jpg",
+      "sourceSHA256": "73bcc2f474ed54dc6448b34b454e779819987dd488e1baaba4bc0a65372177da",
+      "sourceBytes": 131973,
+      "webpPath": "tailor-historic-candidates/potter-81.webp",
+      "width": 800,
+      "height": 962,
+      "bytes": 109504,
+      "webpSha256": "b2cba34a4053039e1fa8863b35d6980e2cb6bea2d9de63a83f6b755b47310187",
+      "gitBlobSha": "8ebf7eef53289029ba25b86a5ce3bc7c6be6e9f8",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p80-b03",
+        "sourceTextPage": 80
+      },
+      "modernAnchor": {
+        "chapterId": "a-christmas-surprise",
+        "blockId": "finished-coat"
+      },
+      "alt": "The elaborate floral embroidery and the tiny note 'No more twist' at the unfinished buttonhole."
+    },
+    {
+      "role": "story-plate",
+      "pdfPage": 89,
+      "printedPage": 84,
+      "pgImageStem": 58,
+      "sourceImage": "OEBPS/8240068743910678876_58.jpg",
+      "sourceSHA256": "1462cc0be973400af8cd1536c690490ded529e78e78c59fe51e680c8e6ac8f9c",
+      "sourceBytes": 113767,
+      "webpPath": "tailor-historic-candidates/potter-84.webp",
+      "width": 788,
+      "height": 952,
+      "bytes": 94686,
+      "webpSha256": "66b3f3e4a290ed3838a6fe7f869b2ac3a2a573f1309de0284b345cb45c22e5b6",
+      "gitBlobSha": "57d99df7930ad4a389c4c2d5e08266ae91ba80f6",
+      "review": "visually matched original LoC illustration; paired source narrative and independent modern story anchors reviewed",
+      "classicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p85-b03",
+        "sourceTextPage": 85
+      },
+      "modernAnchor": {
+        "chapterId": "a-christmas-surprise",
+        "blockId": "finished-coat"
+      },
+      "alt": "Little mice among the fine embroidered silk and lace of the tailor's beautiful work."
+    }
+  ],
+  "generatedPlan": [
+    {
+      "id": "generated-01-cover-tailor",
+      "filename": "the-tailor-of-gloucester-01-cover-tailor.webp",
+      "modernAnchor": {
+        "chapterId": "a-coat-for-christmas",
+        "blockId": "cover-tailor"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p09-b02",
+        "sourceTextPage": 9
+      },
+      "prompt": "The old tailor cutting cherry-red silk and cream satin in snowy Westgate Street, spectacles, threadbare clothes, few tiny scraps; no finished coat yet.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "The elderly tailor cuts cherry-red silk beside the snowy shop window, with cream satin and yellow lining fabric nearby.",
+      "sourceReceipt": "GENERATED-ART-01-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1senlfccPhiSEvzrJJaIDeJD9cGCBszdg",
+      "sourceSha256": "a70f858b8a71a08c1efc7a8b15c59a617f280fb9956a3307b385fa1752fc8cb6",
+      "webpSha256": "1cd28eede21d42c5ba718ffca38ef22176375b301abefb09b755fd8c95d2116f",
+      "actualGitBlobSha": "1cdcd92474c515e87910c327913cea186d3111d7",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "generated-02-cut-pattern",
+      "filename": "the-tailor-of-gloucester-02-cut-pattern.webp",
+      "modernAnchor": {
+        "chapterId": "a-coat-for-christmas",
+        "blockId": "cut-pattern"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p16-b01",
+        "sourceTextPage": 16
+      },
+      "prompt": "Close view of carefully labelled silk pieces, yellow taffeta and tailor searching for missing cherry-coloured twisted silk. No text required.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "The tailor searches his sewing basket beside separate pieces of red silk, cream satin and yellow taffeta.",
+      "sourceReceipt": "GENERATED-ART-02-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1jImP9pz-s4l02BI9cxkxayvtT9EmQEvx",
+      "sourceSha256": "7a3c944c0a1e38ba1be6477b7fabe8b7c984148857a31271cb736bee6553154a",
+      "webpSha256": "8bb9fd656778f8f240f93f90dbeaa942babeec7553f7b47ee44175ce385627d0",
+      "actualGitBlobSha": "4ed10d6f4fe3006e7bf57b369a4545c727f69817",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "generated-03-last-fourpence",
+      "filename": "the-tailor-of-gloucester-03-last-fourpence.webp",
+      "modernAnchor": {
+        "chapterId": "mice-under-the-cups",
+        "blockId": "last-fourpence"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p22-b03",
+        "sourceTextPage": 22
+      },
+      "prompt": "At home elderly tailor gives brown tabby Simpkin one fourpenny coin, small china milk jug. Mice still hidden beneath cups; dusk and snow outside.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "The tailor offers Simpkin his last fourpenny coin and the little china milk jug.",
+      "sourceReceipt": "GENERATED-ART-03-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "18LsmAUBXHxxcTnx6NQC9xClBCfAzKRtK",
+      "sourceSha256": "a92ccc3d4f118c5c2de27fe9e2e64d8327214b55d3b7e4f1083b72c8035cbba8",
+      "webpSha256": "44f4bed07ee42d5b0a3d74801eb9b5f9afc3501b36df903f19c93c14130b9699",
+      "actualGitBlobSha": "3bacae90c48d684bcc7ca3e8f4a65916d9bed311",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "generated-04-free-mice",
+      "filename": "the-tailor-of-gloucester-04-free-mice.webp",
+      "modernAnchor": {
+        "chapterId": "mice-under-the-cups",
+        "blockId": "free-mice"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p28-b06",
+        "sourceTextPage": 28
+      },
+      "prompt": "Old tailor lifts up one china teacup, tiny mouse wearing homemade dressing-gown/waistcoat steps free, other cups on dresser; gentle joy.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "A little mouse in a grey-blue dressing gown emerges from the floral teacup lifted by the kindly tailor.",
+      "sourceReceipt": "GENERATED-ART-04-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1Ap6xUanTJQ0xT3RZ7iE6NDKAqFAM5oA7",
+      "sourceSha256": "077ab86b12c43f1d863706dbb75361721df8cb3a6f275051b563dc0b1962491e",
+      "webpSha256": "ca3622b5c64ffc5cdd7be780ae53fbc0b78b5b5cf6fe7a1ab0dcafde008aa250",
+      "actualGitBlobSha": "654bd7c6d2b59f6f0958da81ae9d1b51d44a70f8",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "generated-05-hidden-twist",
+      "filename": "the-tailor-of-gloucester-05-hidden-twist.webp",
+      "modernAnchor": {
+        "chapterId": "christmas-eve",
+        "blockId": "hidden-twist"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p45-b01",
+        "sourceTextPage": 45
+      },
+      "prompt": "Simpkin returns with provisions, then hides one small cherry-coloured silk parcel inside teapot, angry but no harm to mice; tailor sad.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Simpkin hides the small red-tied silk parcel in the teapot while the tailor sits nearby.",
+      "sourceReceipt": "GENERATED-ART-05-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1zY5OEVKnjKR2b71osj3-HIa0DMExuUa3",
+      "sourceSha256": "9fd8dc46edacb5aa8c29f42d49e28c11f762380461a96c857246ccb739471a7b",
+      "webpSha256": "ff1107502ab5d39178ef054827cc7c7f66cac24c7c3897e36acfd3e35423c26e",
+      "actualGitBlobSha": "e5d6c249bd54ad327355bcf78ad6002f47ca96e0",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "generated-06-sick-tailor",
+      "filename": "the-tailor-of-gloucester-06-sick-tailor.webp",
+      "modernAnchor": {
+        "chapterId": "christmas-eve",
+        "blockId": "sick-tailor"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p46-b01",
+        "sourceTextPage": 46
+      },
+      "prompt": "Old tailor sick under patched quilt, warm bedroom, Simpkin nearby. Dark snow and Christmas lights outside.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Simpkin watches over the old tailor asleep under a patchwork quilt as snow falls outside.",
+      "sourceReceipt": "GENERATED-ART-06-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1Ebyb2B_pQG0V1cY_UG6i_FBhrV6xICAn",
+      "sourceSha256": "a62cff21d45841dcf9d5bc1ad85e02834c30ec15c5bba7036090bbeb76c6d211",
+      "webpSha256": "7069df3f78b9f6de3f665cc2f7f6c1a8c8c9004bbf6986c0de7423ae1d730558",
+      "actualGitBlobSha": "d0c841424a8809bf427a932a69517bc30d3f56fe",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "generated-07-singers-in-snow",
+      "filename": "the-tailor-of-gloucester-07-singers-in-snow.webp",
+      "modernAnchor": {
+        "chapterId": "secret-sewing-party",
+        "blockId": "singers-in-snow"
+      },
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p52-b02",
+        "sourceTextPage": 52
+      },
+      "prompt": "One striped cat Simpkin pads down moonlit snowy Gloucester cobblestone streets, cat dancers silhouetted in a garret window and birds on roof; all animals small and coherent. He sees the warm glow from the locked shop ahead. One cat Simpkin, not a collage or multiple positions.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Simpkin pads through snowy Gloucester towards the locked illuminated shop, with birds and distant dancing cats above.",
+      "sourceReceipt": "GENERATED-ART-07-SOURCE-RECEIPT.json",
+      "revision": 2,
+      "driveId": "1rQ2kBJ69ZOqVez6KYMZnxoB0Burcr0Dq",
+      "sourceSha256": "79c660ee22688f3820bccd737d4d6cfab99de86b88ae0ec86982fe3893a07fe7",
+      "webpSha256": "6a00397494f00ac048f3d160e0a4ddeed4dc7dafdeaaa68bc5127ee5e61a580d",
+      "actualGitBlobSha": "1a2f16c56985dad917bbeb0735906ceb2b72f570",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "generated-08-sewing-mice",
+      "filename": "the-tailor-of-gloucester-08-sewing-mice.webp",
+      "modernAnchor": {
+        "chapterId": "secret-sewing-party",
+        "blockId": "sewing-mice"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p63-b01",
+        "sourceTextPage": 63
+      },
+      "prompt": "Tiny brown mice seated in workshop under candlelight sewing rich red cherry silk coat with roses/pansies and cream embroidered satin waistcoat, visible size-correct thimbles; Simpkin only outside.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Six little mice work on the red embroidered coat and cream satin waistcoat by candlelight, with barely any red thread left.",
+      "sourceReceipt": "GENERATED-ART-08-SOURCE-RECEIPT.json",
+      "revision": 2,
+      "driveId": "16DbuPtSe8WUVOukAWed2zvlOUn16sBps",
+      "sourceSha256": "e710908d03e0be37dc52e91932eacda6bdfd583c4f661625573ad4afe4d82ba9",
+      "webpSha256": "becd93e8fdf88f67037c3feeda020fd9e78c7e20134949a3fcf79576da74876e",
+      "actualGitBlobSha": "369602556571be368cafe59237c2e43bc4c7960a",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "generated-09-repentant-simpkin",
+      "filename": "the-tailor-of-gloucester-09-repentant-simpkin.webp",
+      "modernAnchor": {
+        "chapterId": "a-christmas-surprise",
+        "blockId": "repentant-simpkin"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p70-b05",
+        "sourceTextPage": 70
+      },
+      "prompt": "At dawn Simpkin gently presents red silk twist skein on patchwork bed, tailor recovered, grateful.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "Simpkin returns the cherry-red silk twist to the recovering tailor in his snowy cottage at dawn.",
+      "sourceReceipt": "GENERATED-ART-09-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "19XsKXKlZmcKUi5wO6R_3KuHyUmjXACR9",
+      "sourceSha256": "252c7fe6dc421f0f73a4d96c431bb587cc7e7ffe1c68ebf5e6bbddc7f2a22989",
+      "webpSha256": "1a369c57a41d873a7854ca83f8be0407f22734974575548e17e982034ef91853",
+      "actualGitBlobSha": "939fb7b7debc4eba112d6d1d600a03a6f5fa246d",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "generated-10-finished-coat",
+      "filename": "the-tailor-of-gloucester-10-finished-coat.webp",
+      "modernAnchor": {
+        "chapterId": "a-christmas-surprise",
+        "blockId": "finished-coat"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p76-b05",
+        "sourceTextPage": 76
+      },
+      "prompt": "Clean workshop, elderly tailor in threadbare frock coat and striped Simpkin see one finished cherry-red corded silk coat with embroidered pansies and roses and fine yellow taffeta lining, plus cream satin waistcoat with poppies and blue cornflowers, cherry-red buttonholes and only one unfinished. Tiny unreadable note beside missing buttonhole. No mice remain, no second coat. V&A factual reference waistcoat 652A-1898, Potter added cherry-coloured buttonholes, no museum photograph.",
+      "status": "exact_generated_WIF_verified",
+      "plannedAlt": "The delighted tailor sees the matching embroidered coat and waistcoat with one unstitched pale buttonhole, holding the returned twist.",
+      "sourceReceipt": "GENERATED-ART-10-SOURCE-RECEIPT.json",
+      "revision": 1,
+      "driveId": "1_db5ELOeD-2OSfn2mD1_d6lt7UD01-R2",
+      "sourceSha256": "8674845e508ea63ebf6bb4fa63234546512707eb22bb1d7b687f35dfc266f867",
+      "webpSha256": "b28c459ddf0a065f9bd23338d50d2aff419a4d8c8bbc66f7631ff53f914bd212",
+      "actualGitBlobSha": "e7b6d3147dfa7b48f013fc807396d4dba844ebb2",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "referenceNote": "Tailor cream satin floral waistcoat (V&A factual reference 652A-1898; https://www.vam.ac.uk/articles/beatrix-potters-inspirations); Potter added cherry-coloured buttonholes. No museum photo used."
+}

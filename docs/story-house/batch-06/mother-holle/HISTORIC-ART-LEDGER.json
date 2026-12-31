@@ -1,0 +1,148 @@
+{
+  "title": "Mother Hulda",
+  "rights": "Walter Crane (1845–1915), actual original 1882 Macmillan illustrations, matched PG19068 1886 reproduction; UK life+70 expired end 1985, US pre-1923 publication. No later art. Cover is original interior art, not publisher cover facsimile.",
+  "assets": [
+    {
+      "id": "crane-mother-hulda-headpiece",
+      "sourceJpeg": "illus-145.jpg",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-145.jpg",
+      "sourceJpegProof": {
+        "sha256": "4312c0cca3d6518a3244946659ae158806fde4108eaab4f4b532dcba22c20377",
+        "sizeBytes": 54015,
+        "gitBlobSha": "0ee31937e41a28bebaf92b6dad9ba5aab18fc55a"
+      },
+      "physicalLeaf": 154,
+      "physicalPageRender": "[private local evidence: leaf-154.jpg]",
+      "physicalPageProof": {
+        "sha256": "aa626ac6fcb42601ca85c756f955a303c77d5ce3d710f5153d80f8f79d3144ad",
+        "sizeBytes": 137266,
+        "gitBlobSha": "46397eb5ff19ab0689687cc41a07b45c06264dc1"
+      },
+      "review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+      "outputPath": "illustrations/historic/crane-mother-hulda-headpiece.webp",
+      "dimensions": [640, 213],
+      "outputProof": {
+        "sha256": "67cd698c827c2d601311e8666c6ce2b07ec3660df3b5caf37b53fb285210b26a",
+        "sizeBytes": 54602,
+        "gitBlobSha": "52fc56f34979b1df6833f5599bb0909893ce2761"
+      },
+      "alt": "Two women shaking the feather bed, with snowflakes around them.",
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p009"
+      },
+      "modernAnchor": {
+        "chapterId": "snow-feathers",
+        "blockId": "snow-feathers"
+      },
+      "modernEligible": true,
+      "classicCover": false
+    },
+    {
+      "id": "crane-apple-initial",
+      "sourceJpeg": "illus-145a.jpg",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-145a.jpg",
+      "sourceJpegProof": {
+        "sha256": "827f027de9baeaec63c897746acfbf075ab36b2adcbbdff9951d96f89e642dd3",
+        "sizeBytes": 6638,
+        "gitBlobSha": "8daad483a203e60dea15c62e24777b0f754f4784"
+      },
+      "physicalLeaf": 154,
+      "physicalPageRender": "[private local evidence: leaf-154.jpg]",
+      "physicalPageProof": {
+        "sha256": "aa626ac6fcb42601ca85c756f955a303c77d5ce3d710f5153d80f8f79d3144ad",
+        "sizeBytes": 137266,
+        "gitBlobSha": "46397eb5ff19ab0689687cc41a07b45c06264dc1"
+      },
+      "review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+      "outputPath": "illustrations/historic/crane-apple-initial.webp",
+      "dimensions": [116, 120],
+      "outputProof": {
+        "sha256": "5f747f3f67ba407f0cb712de975191ed27018ed49d440b844591cb6f6e1af4d1",
+        "sizeBytes": 6198,
+        "gitBlobSha": "3ab2e18acefc8c6212d101bd6ba1620a6080e51a"
+      },
+      "alt": "Ornamental initial A surrounded by fruit and foliage.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": {
+        "chapterId": "lost-spindle",
+        "blockId": "lost-spindle"
+      },
+      "modernEligible": true,
+      "classicCover": false
+    },
+    {
+      "id": "crane-well-plate",
+      "sourceJpeg": "illus-146.jpg",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-146.jpg",
+      "sourceJpegProof": {
+        "sha256": "75422093b7ebde6e10a8b2848a0d1d77513970cb6481c848e67062b594c60640",
+        "sizeBytes": 250166,
+        "gitBlobSha": "e199a2ebe094c0d7ece3beb24d372c201e788f06"
+      },
+      "physicalLeaf": 155,
+      "physicalPageRender": "[private local evidence: leaf-155.jpg]",
+      "physicalPageProof": {
+        "sha256": "527f8323761c0e3c01f3076c803217e7f53f82256b8e88d39bb3964e72ea9d1c",
+        "sizeBytes": 168089,
+        "gitBlobSha": "f00c93804f45343ec252201b4c8bcafe3f26c1fc"
+      },
+      "review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+      "outputPath": "illustrations/historic/crane-well-plate.webp",
+      "dimensions": [633, 1024],
+      "outputProof": {
+        "sha256": "25ecb4109a883f418807400949324ce21ab24095881705c1c8dbe2f7eb762155",
+        "sizeBytes": 246064,
+        "gitBlobSha": "e08bedc9dd47f88402c0a622926b43ddb2545b36"
+      },
+      "alt": "The distressed girl sits beside the well, with the fallen spindle below.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p003"
+      },
+      "modernAnchor": null,
+      "modernEligible": false,
+      "classicCover": false
+    },
+    {
+      "id": "crane-rooster-tailpiece",
+      "sourceJpeg": "illus-150.jpg",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-150.jpg",
+      "sourceJpegProof": {
+        "sha256": "4cb293776de937fb0bde18b5e8fc95c257fc08456cbe64cceb26cb279b3836ff",
+        "sizeBytes": 76094,
+        "gitBlobSha": "a9a3ccbf2929408188500e7e677041e00741290e"
+      },
+      "physicalLeaf": 159,
+      "physicalPageRender": "[private local evidence: leaf-159.jpg]",
+      "physicalPageProof": {
+        "sha256": "e86d79efa9a8dd82c7f85cc0c695cc985763c7b05dc051093e6fc642964dd7ae",
+        "sizeBytes": 83043,
+        "gitBlobSha": "840e8ae81af0f7172350faf98898b1612150ef40"
+      },
+      "review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+      "outputPath": "illustrations/historic/crane-rooster-tailpiece.webp",
+      "dimensions": [480, 589],
+      "outputProof": {
+        "sha256": "36622a6dc87b2e4e276a67c5d17323c646356360197478e66ab9fa1df94b75f7",
+        "sizeBytes": 68666,
+        "gitBlobSha": "77ad632526796a997f9d4aaabf173a5f5e0a9646"
+      },
+      "alt": "A rooster stands on the rim of a well within an ornate circular frame.",
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p025"
+      },
+      "modernAnchor": {
+        "chapterId": "home-again",
+        "blockId": "home-again"
+      },
+      "modernEligible": true,
+      "classicCover": true
+    }
+  ],
+  "excluded": []
+}

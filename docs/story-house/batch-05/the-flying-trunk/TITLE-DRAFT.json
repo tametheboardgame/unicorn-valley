@@ -1,0 +1,141 @@
+{
+  "id": "the-flying-trunk",
+  "title": "The Flying Trunk",
+  "historicalTitle": "The Flying Trunk",
+  "status": "title_ready_for_batch_integration",
+  "modern": {
+    "chapters": [
+      {
+        "id": "the-four-pennies",
+        "title": "Four Pennies",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "the-city-of-towers",
+        "title": "The City of Towers",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "a-story-for-saturday",
+        "title": "A Story for Saturday",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "the-talking-kitchen",
+        "title": "The Talking Kitchen",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "the-show-in-the-sky",
+        "title": "The Show in the Sky",
+        "path": "chapters/05.md"
+      }
+    ],
+    "wordCount": 767
+  },
+  "classic": {
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Flying Trunk",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "Continued (2)",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "Continued (3)",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "Continued (4)",
+        "path": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "Continued (5)",
+        "path": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "Continued (6)",
+        "path": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "Continued (7)",
+        "path": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "Continued (8)",
+        "path": "editions/full-classic/pages/page-08.md"
+      }
+    ],
+    "wordCount": 2248,
+    "sourceParagraphMap": {
+      "original-p001": "page-01",
+      "original-p002a": "page-01",
+      "original-p002b": "page-01",
+      "original-p003": "page-01",
+      "original-p004": "page-01",
+      "original-p005": "page-02",
+      "original-p006": "page-02",
+      "original-p007": "page-02",
+      "original-p008": "page-02",
+      "original-p009": "page-02",
+      "original-p010": "page-02",
+      "original-p011": "page-02",
+      "original-p012": "page-03",
+      "original-p013": "page-03",
+      "original-p014": "page-03",
+      "original-p015": "page-03",
+      "original-p016": "page-03",
+      "original-p017": "page-03",
+      "original-p018": "page-03",
+      "original-p019": "page-04",
+      "original-p020": "page-05",
+      "original-p021": "page-05",
+      "original-p022": "page-05",
+      "original-p023": "page-05",
+      "original-p024": "page-05",
+      "original-p025": "page-05",
+      "original-p026": "page-06",
+      "original-p027": "page-06",
+      "original-p028": "page-06",
+      "original-p029": "page-06",
+      "original-p030": "page-06",
+      "original-p031": "page-06",
+      "original-p032": "page-06",
+      "original-p033": "page-06",
+      "original-p034": "page-07",
+      "original-p035": "page-07",
+      "original-p036": "page-07",
+      "original-p037": "page-07",
+      "original-p038": "page-07",
+      "original-p039": "page-07",
+      "original-p040": "page-07",
+      "original-p041": "page-07",
+      "original-p042": "page-08",
+      "original-p043": "page-08",
+      "original-p044": "page-08",
+      "original-p045": "page-08",
+      "original-p046": "page-08",
+      "original-p047": "page-08",
+      "original-p048": "page-08",
+      "original-p049": "page-08"
+    }
+  },
+  "art": {
+    "historic": 5,
+    "planned": 12,
+    "selectedNew": 12,
+    "coverSceneId": "03-flight",
+    "historicCoverLeaf": 275
+  },
+  "editorialSafeguards": "Modern preserves the wasteful fortune, enchanted trunk, Turkish setting, palace courtship, complete nested humorous talking-kitchen episode, show-off celebration, burnt trunk and unreunited ending. It removes the coercive surprise kiss, orientalist deity deception and dated generalisations about Turkish people; the lie becomes a boast of importance while princess chooses her future. No practical fireworks/flame guidance, with moral consequence unchanged. Classic preserves historical cultural stereotypes and nonconsensual kiss; recommend adult co-reading. Historical European-garbed court and rooftop art restricted to Classic only; not claimed to accurately depict Türkiye."
+}

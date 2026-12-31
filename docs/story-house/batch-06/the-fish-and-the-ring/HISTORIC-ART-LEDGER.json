@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "file": "batten-letter-at-inn.webp",
+      "printedPage": 192,
+      "physicalLeaf": 225,
+      "artist": "John D. Batten (1860–1932)",
+      "sourceRectFactor1_6": [174, 396, 584, 670],
+      "dimensions": [769, 515],
+      "sourcePngSha256": "12669cd5c76ea053102803f71bf6b7e2faa16dbbcb7cc3b1da70490544b31784",
+      "bytes": 83912,
+      "webpSha256": "18d60fcad9adf7a686172b1c0cc0fb0355f34dd81c029044542729f6edcd9da6",
+      "classicBlock": "p012",
+      "modernReuse": false,
+      "path": "illustrations/historic/batten-letter-at-inn.webp",
+      "gitBlobSha": "f8a8ab2e11452c7024620b8a27408580f9d79485",
+      "classicPlacement": {
+        "chapterId": "page-03",
+        "blockId": "p012"
+      },
+      "caption": "Original illustration by John D. Batten, 1890.",
+      "alt": "Batten’s original ink drawing of the young woman beside an inn table while the robbers replace the Baron’s letter.",
+      "reason": "Independent original historic depiction of adolescent girl and threatening company differs from modern adult and safer meeting; Historic Classic only.",
+      "transportStatus": "verified exact Git object by root, readback byte equality with local original",
+      "remoteGitBlobSha": "f8a8ab2e11452c7024620b8a27408580f9d79485"
+    }
+  ]
+}

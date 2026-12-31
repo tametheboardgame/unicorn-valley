@@ -1,0 +1,322 @@
+{
+  "wifCommit": "17b99cb419afe95fd56fe886056aac29d57cbeca",
+  "all28ExactWebpMatches": true,
+  "allDecoded": true,
+  "historicalCover": {
+    "path": "public/stories/anne-of-green-gables/illustrations/historic/gibbs-1909-cover.webp",
+    "gitBlobSha": "a73ec4c81f44c7b71ef96542d20f4a5acea194fd",
+    "sha256": "3cdbf255058bfc1f00402bcf1730bcad5f1f6eee4f1fecf6c91154f868b8aa98",
+    "bytes": 496442,
+    "dimensions": [1000, 1456]
+  },
+  "assets": [
+    {
+      "id": "01-station",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-01-station.webp",
+      "sourceSha256": "d0d54958a530f19a9f8fb79daca0a25fe6af0450550d70c16321ad727790bd8d",
+      "sourceFileId": "1kxegxmxt2DSlhAGrXuMu2kJrtn0jvWom",
+      "actualWebpSha256": "303e085d5d0052ec692ddabe72e7d0b2f4fff3be28b14b567e153bc4cea72953",
+      "actualWebpBytes": 479790,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "26b3693b1f952224d18cb6ae155a5c5de11726be",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "02-green-gables",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-02-green-gables.webp",
+      "sourceSha256": "212da05f8acc4acf5a4714ba85f8359232b7e81206c9590cf497934dd2736ea2",
+      "sourceFileId": "1klQJw3oPqMmtZIgUp_fIyNLU4sxa9pGV",
+      "actualWebpSha256": "8af0d66745f8999355159f480a4a1ceb951564d5b2f2d5a9a189a0a494506fb3",
+      "actualWebpBytes": 475410,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "ecbca5569d3085f6f4a314f2151c15d4c877844b",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "03-marillas-choice",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-03-marillas-choice.webp",
+      "sourceSha256": "70ef8d6ca5733521c970f233242d1aa3257a6b3eca123470574335053c38ad27",
+      "sourceFileId": "1pSaCKCNv2r57bXfwDIysTATDAAvUUFk6",
+      "actualWebpSha256": "9ba6676d1b724d8dd826e5b574b0b4db3a8fcec80125966139b1960e9e990665",
+      "actualWebpBytes": 539062,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "e3f870feba21b19c6beeb5a79053c5556f847e79",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "04-home-cherry",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-04-home-cherry.webp",
+      "sourceSha256": "9ecd88fdb1f7fffa6aac14bf93c87dfe741614834c79f97b8374403d4617585b",
+      "sourceFileId": "1LDLz706iiMNmOOCbBfCyogk-PYpaCZq1",
+      "actualWebpSha256": "195fa6ab9db963d3877c2aaf417dcddbd059ea0bfbb6b56d16f4a633c07c89f8",
+      "actualWebpBytes": 513010,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "22181b5a38c97fe5cdefd8ef5e5fba6d49b43dba",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "05-rachel",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-05-rachel.webp",
+      "sourceSha256": "1a39db831359f5b9ba5f407466462db69c90004938926b20262bf5f137e52fd1",
+      "sourceFileId": "1MrZguiKPwuISgibbBD64rkHrYUb1SF4y",
+      "actualWebpSha256": "e920a581a978db15a41e1c1322cc1531a81d1f8a1d10ffa6caf760b21a5590da",
+      "actualWebpBytes": 540340,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "0f9f92f0e38b2384c06543f5b4aa3e4edc741929",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "06-diana",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-06-diana.webp",
+      "sourceSha256": "13568f473bc4e94f943ba442df095f7f9bec945d3de3b88aa01af57768f27973",
+      "sourceFileId": "1033huNsRs2pVkyXFeMjP_derJB5_oc8N",
+      "actualWebpSha256": "9a6967a27c4a0c86ce0ee3c5e0231c3d172b22f83c75ccee84d5fe7a00a6e767",
+      "actualWebpBytes": 581090,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "9fdff39dfb7dca60e3c186427b0af42fa09809a0",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "07-brooch",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-07-brooch.webp",
+      "sourceSha256": "c2fa64c32c46589968bad9a19122d4a54cc9b37948c71b660a56a759634ab75c",
+      "sourceFileId": "10GtEUev-farMzOquH9ekjxXGN9FL8_F6",
+      "actualWebpSha256": "4406f74d81fd89329ed5d01794baf1d32d4dbbb298207faa2121852d38a01657",
+      "actualWebpBytes": 527748,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "873b64f3bb170a503c1ee596311efa6c1ed8dc36",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "08-school",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-08-school.webp",
+      "sourceSha256": "97c8eee5d8fd946f619ae6c8e4494c8b2321c81b78a2fb0d4e88b1c73ad29615",
+      "sourceFileId": "1UT4F7-GUQjRiXDnLUt_2slxA-uj7esXF",
+      "actualWebpSha256": "2a0d5b7d30978766c86d1635bdf8f66f8cc0eb9346813efc01b7daaa6be1efc2",
+      "actualWebpBytes": 362650,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "d4716d608da61df709ac812878c3caf0eb01bdf7",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "09-tea",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-09-tea.webp",
+      "sourceSha256": "93268259a7b7e59b623ef1014e7d028039e0d37caff368a62a288d3c29fea845",
+      "sourceFileId": "11Ai6NrDjEpmL_HCMFiwUcRWE9nD5dZoF",
+      "actualWebpSha256": "c51c5cb195edec184b2a88ec839b90d08b98b37a1c3fc64318b00e2523220ebe",
+      "actualWebpBytes": 552630,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "8eb3f23c86d4d86c55defadaef7edc04cf00fb31",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "10-minnie-may",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-10-minnie-may.webp",
+      "sourceSha256": "c019e45d10661153a021dda18fe5a9ea272138d052cabc6b7d9e6628111c710a",
+      "sourceFileId": "1jJgFtaBmI0cNShWL_I3Cptyq736pM_Ud",
+      "actualWebpSha256": "aabd150197dfa469ab1b689dd354e7f520198984d1134fb7bcd039f7c1d93a2f",
+      "actualWebpBytes": 374848,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "32c0c26df1411f38dbe2d048b2e60a338f97f290",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "11-aunt-josephine",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-11-aunt-josephine.webp",
+      "sourceSha256": "1e57760d1323f3f24b51f99560473faaa0565b5ec40a20034f3c74b1962f186b",
+      "sourceFileId": "1ZIUHWlJuRsdsMYMIlIMDmRgoHokO7IK4",
+      "actualWebpSha256": "b37adfd0ba8cd7949d529ab0006e052064ced50b1b8ed19e7280d706ea7fee51",
+      "actualWebpBytes": 514302,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "248e35756e8a0e8609eee1e4f7237ff8843dec82",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "12-vanilla",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-12-vanilla.webp",
+      "sourceSha256": "cac78d797b2f0db610cc427562f846570dd979f9832ff462f36e909919c862b3",
+      "sourceFileId": "1JN8q_TJTEs1LgwzDWlx1MgjZthKtJZvz",
+      "actualWebpSha256": "403bc1eaa0cd2c37f5536d98ef248ef0fb563549d2e9fe2bee8a09f9f643c94b",
+      "actualWebpBytes": 486398,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "e2e7c7bd5cabb1b09c95b13576ae1fca4db1468f",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "13-dare",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-13-dare.webp",
+      "sourceSha256": "599181fae48f7ec99f1eea7aa923c3f1591714a5a3c78b44a04b31383335ded7",
+      "sourceFileId": "12ymYCJsk-iMA885_F2zw2D7XCDOCS7VK",
+      "actualWebpSha256": "c9c1392adbbd35d6e2ffb0132e027d76c04ece838752a1fd3abba39e0b8830a6",
+      "actualWebpBytes": 588882,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "c9c3ce8dcc6955f24f3db642c5a5d65ea7a83031",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "14-puffed-sleeves",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-14-puffed-sleeves.webp",
+      "sourceSha256": "8cbe44c554e902765b9baf067f4d34ca6dd5cb0e03bc2c00e45b5d9c9fcad12e",
+      "sourceFileId": "1WLsZdbdda_2Q5RZAR51os-UfCHVlgSjD",
+      "actualWebpSha256": "e9af9a4009772dc75d9196ac2d36d62b70368887ce8e94202c37a326934e1a29",
+      "actualWebpBytes": 467860,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "2d5aeb69addca7a1d38236c5f906732f243caec8",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "15-story-club",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-15-story-club.webp",
+      "sourceSha256": "db16bdb25d476aad2ef9ea590d746baf0c7ec6cb394bc3730fc51ec220a56d25",
+      "sourceFileId": "1KODCN0eGC_wB6kl5ES9rLknFNbYduIDm",
+      "actualWebpSha256": "2aed0ab28fba13b6a0fbd04f6d2bdda069ace43dbad45f4309a728c1c6f6fb8a",
+      "actualWebpBytes": 591252,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "a169c5d6de622cc55285f691d90620319da369c8",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "16-green-hair",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-16-green-hair.webp",
+      "sourceSha256": "473f00607887f52eca4686887562bc0f1464c013715d83c77356eb9fd9a25c0e",
+      "sourceFileId": "1rzM8w2666_inVZTNZ0lsHuCDB2P13LcL",
+      "actualWebpSha256": "3f99ee7c9989cd8978cdf57cf7f9013794449e025bfc6e01168b3287fe19f6ec",
+      "actualWebpBytes": 476944,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "38e5c8ec0bb450b11c096e1f72e3ae3a9248950a",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "17-lily-maid",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-17-lily-maid.webp",
+      "sourceSha256": "86ce4fb7f9daa2e5a23a5ef17c0da65e25b212b12bbde5e13acd8f63718fccc8",
+      "sourceFileId": "1vXRYhwsYFInZyhi69NYlDCOLV5NSsZdH",
+      "actualWebpSha256": "1ec10bc232a9d8f6c012c8d2a70a99347627cad80430950fbfec29e18de3b876",
+      "actualWebpBytes": 487768,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "572e92a55e3e97993a99b6f59edfb34c13d8ac99",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "18-gilbert",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-18-gilbert.webp",
+      "sourceSha256": "346a54dad4b3f3b37f0216e90db667376a66e762874911db9b5b6c5bf2dcd9ba",
+      "sourceFileId": "1Nt7gHj3bVqVfzvK-hmNPV1Dac91b-PRu",
+      "actualWebpSha256": "75c9a7e1a098621343cdd66980bbc9c152fa0bd651d7b8ed7e2666b8a64a4d68",
+      "actualWebpBytes": 547754,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "97c814ef40a626bac04dbd6126757c1eae24f88c",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "19-aunt-josephine-town",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-19-aunt-josephine-town.webp",
+      "sourceSha256": "382f45c3c68ddf8fcd3009d7185e62f4554f1d2805e04516837a41803b088d6b",
+      "sourceFileId": "1ihUgbICiTsABTr8ZUub7iM2yWd6zmzFP",
+      "actualWebpSha256": "a79e8599015fad53d368d977b71b1aa6eb8d8ef676b37cf985a3167e76741edb",
+      "actualWebpBytes": 564580,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "d31fc9da2f7d7337fd9d8fba1d6d6118c3bc45ea",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "20-queens-class",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-20-queens-class.webp",
+      "sourceSha256": "f839945f7bce4980c4b5d7005ddaf3e02c030359c544961b922815f8624ade72",
+      "sourceFileId": "1vzI06DJr7-nC_UCV8YbqwmDbXUsLMNYx",
+      "actualWebpSha256": "ef41e80c55bff155a6dd1111f2e8292559d2d8b7dd5ab891adc07ef84f107b43",
+      "actualWebpBytes": 363010,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "b908c38a8bdd588c5336131670bfbdcbf3697e7c",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "21-exams",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-21-exams.webp",
+      "sourceSha256": "078822c7f081d93e87e2cc8720d8f427dace6db839261b6437618843bac17dc0",
+      "sourceFileId": "1p05CwTjbQlHdpy6OYMt3onFC-nbLZnxT",
+      "actualWebpSha256": "7dd8a7e0c16b160fa6bcd6253462c6bfa015cb61a53e672bca288c00ccb32f6a",
+      "actualWebpBytes": 500860,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "48452950a92411b3d0c64848cec9a1da8289ec21",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "22-hotel-concert",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-22-hotel-concert.webp",
+      "sourceSha256": "4f78b1d42c6e0d7eeeb4d3055dce0b5c8361ab36a21f2ffa680751bf51cc1de0",
+      "sourceFileId": "1b4t5P4PrMxPZF0mGxpqaBcsG-hjqqFDl",
+      "actualWebpSha256": "b87007959ce282d52b4150a6ffb204b4158d654fbf66bfbafda7ed4b71ef007d",
+      "actualWebpBytes": 348642,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "f13da87afe51df1343402856084600b43b2ca64e",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "23-queens",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-23-queens.webp",
+      "sourceSha256": "7a91e5ee50cad9811540b092c719f5bf1086c1a2cdf64491aa2e6808dbcef68e",
+      "sourceFileId": "1vY0U1Eh3NOJtWA0cTvtRQJT9EoemmnzI",
+      "actualWebpSha256": "32800c33d69a9744a76fd3219be89f92f703fbe6b60ca6be54ac6f6f23b4bf09",
+      "actualWebpBytes": 386764,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "44d54edf97ef6a1d72097e8325b4595d1f147012",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "24-scholarship",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-24-scholarship.webp",
+      "sourceSha256": "8986199cbc1018dccbbff200fc28f300b11446f2f6093954b3e17c01a11a91a2",
+      "sourceFileId": "17nYds3gsXUGCEhjVac_87UBSMaIMiNrH",
+      "actualWebpSha256": "3ea40bc69b3c10af518bfb6237940ed6b35afd066608b230fa74828774fda907",
+      "actualWebpBytes": 486886,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "76d540fdf17e66f0f5e0f84529ccaff4080eacaf",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "25-matthew",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-25-matthew.webp",
+      "sourceSha256": "e6d47b3ea00ca91ac655158b2a769b20303685ff986a35d175e264b9b20adff2",
+      "sourceFileId": "17XFH6IqBc8Y62u_5kiO49zVoFV6R67_D",
+      "actualWebpSha256": "5d84fc2fca1468c9e3089c93b980b99a929ec99bbe38cf94186c452f37d0b9be",
+      "actualWebpBytes": 448028,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "4d1ebc4424b1d2ad18085d791cfee5f61f8c195d",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "26-marilla",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-26-marilla.webp",
+      "sourceSha256": "347a8c48aeadaf90567b7f808fee0789f38435c43d7a56d5589a47bdd01e5cfe",
+      "sourceFileId": "16LWxePWxY6UzBwGTzZpQbvU6xRarlS-j",
+      "actualWebpSha256": "ec34cd199647598ff3cb1c8bb77ecbcda2f9ea6276ae943d698bbb0e5c7c3e92",
+      "actualWebpBytes": 503540,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "21d06b3d02af92a4ee2b2ab0e64c16c5af64bf5a",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "27-gilberts-kindness",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-27-gilberts-kindness.webp",
+      "sourceSha256": "1204588cb9116530ce20b9a01db994c256135e03be1c7f4164bf163ff836999b",
+      "sourceFileId": "1JXUjfXAfBG8qIzZsXRiHbwsy9zOx1NHF",
+      "actualWebpSha256": "bb503bb40f6c704fa8f49a5b233e7c7a2fa2c1696829ebc783bf6293e959eab5",
+      "actualWebpBytes": 530296,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "27c01b31f513bf6a17f5ef554e6595a92b3a2acc",
+      "exactLocalTransformMatch": true
+    },
+    {
+      "id": "28-bend",
+      "path": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-28-bend.webp",
+      "sourceSha256": "0e842a82b3cccc55c77a281494cedb904ef81e93331eea7a28807a47a43082b6",
+      "sourceFileId": "19pJ0DZdGGZxFN5wUehhrz7kHJ53aWXFH",
+      "actualWebpSha256": "e2f33c005f7b56f5d9bb70aeaadf80973a58990fb5cef1d753796d4c81b37ae5",
+      "actualWebpBytes": 459566,
+      "actualDimensions": [1536, 1024],
+      "gitBlobSha": "8af08f7f2adef01a5ac78c352fdea3bf99ed7c12",
+      "exactLocalTransformMatch": true
+    }
+  ]
+}

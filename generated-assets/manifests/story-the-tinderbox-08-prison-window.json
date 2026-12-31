@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "15O7KD2rbJmqlpcDwR8uf_BM8-lBI7zXS"
+  },
+  "expectedSourceName": "sh2-b04-the-tinderbox-08-prison-window-v01.png",
+  "destination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-08-prison-window.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

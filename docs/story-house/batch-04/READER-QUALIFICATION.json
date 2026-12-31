@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B04",
+  "qualifiedAgainst": "97cd9627dcde31aeb2a3d33d2930658963e15c39",
+  "status": "reader_and_cover_qualification_passed",
+  "scope": {
+    "newTitles": 10,
+    "newEditions": 20,
+    "addedPages": 388,
+    "totalTitles": 57,
+    "totalEditions": 105,
+    "totalPages": 2152,
+    "oldEntriesUnchanged": 47
+  },
+  "independentVisualReview": {
+    "actualModernSourcePNGs": 109,
+    "actualGitModernWebPs": 109,
+    "actualHistoricalArtworks": 76,
+    "unmatchedSourceOrMaterialisedHash": 0
+  },
+  "actualReader": {
+    "pageVisits": 1070,
+    "decodedImagePlacements": 706,
+    "runs": [
+      {
+        "route": "title",
+        "viewport": [800, 1280],
+        "pages": 535,
+        "decodedImagePlacements": 353,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "titles": {
+          "the-tailor-of-gloucester": {
+            "pages": 30,
+            "images": 72,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-tale-of-mr-jeremy-fisher": {
+            "pages": 26,
+            "images": 68,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "hansel-and-gretel": {
+            "pages": 42,
+            "images": 30,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "snow-white": {
+            "pages": 44,
+            "images": 25,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "the-golden-goose": {
+            "pages": 34,
+            "images": 28,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "the-wild-swans": {
+            "pages": 58,
+            "images": 30,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-tinderbox": {
+            "pages": 30,
+            "images": 28,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-three-billy-goats-gruff": {
+            "pages": 12,
+            "images": 12,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/modern"
+            ]
+          },
+          "the-old-woman-and-her-pig": {
+            "pages": 24,
+            "images": 21,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "anne-of-green-gables": {
+            "pages": 235,
+            "images": 39,
+            "editionArtCombinations": ["full-classic/modern", "story-house/modern"]
+          }
+        },
+        "rawReceiptSha256": "cc7a9f065675b4a5c340310fc642a1ce3107f530ce4b0046f0ea4e7f98e4eb26"
+      },
+      {
+        "route": "physical",
+        "viewport": [800, 1280],
+        "pages": 535,
+        "decodedImagePlacements": 353,
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "titles": {
+          "the-tailor-of-gloucester": {
+            "pages": 30,
+            "images": 72,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-tale-of-mr-jeremy-fisher": {
+            "pages": 26,
+            "images": 68,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "hansel-and-gretel": {
+            "pages": 42,
+            "images": 30,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "snow-white": {
+            "pages": 44,
+            "images": 25,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "the-golden-goose": {
+            "pages": 34,
+            "images": 28,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "the-wild-swans": {
+            "pages": 58,
+            "images": 30,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-tinderbox": {
+            "pages": 30,
+            "images": 28,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/classic",
+              "story-house/modern"
+            ]
+          },
+          "the-three-billy-goats-gruff": {
+            "pages": 12,
+            "images": 12,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/modern"
+            ]
+          },
+          "the-old-woman-and-her-pig": {
+            "pages": 24,
+            "images": 21,
+            "editionArtCombinations": [
+              "full-classic/classic",
+              "full-classic/modern",
+              "story-house/historic-companion",
+              "story-house/modern"
+            ]
+          },
+          "anne-of-green-gables": {
+            "pages": 235,
+            "images": 39,
+            "editionArtCombinations": ["full-classic/modern", "story-house/modern"]
+          }
+        },
+        "rawReceiptSha256": "eca6ec5abd7f9de51fc2ac1baf07e3555b78b616c75b80be88ced897df96f0d2"
+      }
+    ],
+    "olderRepresentative": {
+      "route": "title",
+      "viewport": [800, 1280],
+      "pages": 26,
+      "decodedImagePlacements": 68,
+      "adventureSaveUnchanged": true,
+      "errors": [],
+      "titles": {
+        "the-tale-of-tom-kitten": {
+          "pages": 26,
+          "images": 68,
+          "editionArtCombinations": [
+            "full-classic/classic",
+            "full-classic/modern",
+            "story-house/classic",
+            "story-house/modern"
+          ]
+        }
+      },
+      "rawReceiptSha256": "0069487cfa5832b4423914362e1b394ae4340db0f0483b3114977a21101fdf31"
+    },
+    "coverAndBookmarkChecks": [
+      {
+        "route": "title",
+        "covers": [
+          {
+            "id": "the-tailor-of-gloucester",
+            "style": "modern",
+            "src": "/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-01-cover-tailor.webp",
+            "alt": "The elderly tailor cuts cherry-red silk beside the snowy shop window, with cream satin and yellow lining fabric nearby.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "the-tale-of-mr-jeremy-fisher",
+            "style": "modern",
+            "src": "/stories/the-tale-of-mr-jeremy-fisher/illustrations/generated/the-tale-of-mr-jeremy-fisher-01-pond-cottage.webp",
+            "alt": "Jeremy Fisher looks out from his damp cottage at the rain falling on the buttercup-lined pond.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "hansel-and-gretel",
+            "style": "modern",
+            "src": "/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-04-edible-house.webp",
+            "alt": "In bright morning sunshine, Hansel and Gretel discover a cottage made of bread and cakes as a white bird sings overhead.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "snow-white",
+            "style": "modern",
+            "src": "/stories/snow-white/illustrations/generated/snow-white-04-seven-friends.webp",
+            "alt": "Snow White shares supper with seven cheerful miners in their cosy cottage.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "the-golden-goose",
+            "style": "modern",
+            "src": "/stories/the-golden-goose/illustrations/generated/the-golden-goose-03-discovery.webp",
+            "alt": "The young man gently holds a living golden goose among the mossy roots of an ancient tree.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "the-wild-swans",
+            "style": "modern",
+            "src": "/stories/the-wild-swans/illustrations/generated/the-wild-swans-03-youngest-swan.webp",
+            "alt": "Elisa meets a white swan with a little golden crown near the sea.",
+            "w": 1024,
+            "h": 1536,
+            "objectFit": "cover"
+          },
+          {
+            "id": "the-tinderbox",
+            "style": "modern",
+            "src": "/stories/the-tinderbox/illustrations/generated/the-tinderbox-02-three-chests.webp",
+            "alt": "The soldier discovers the largest round-eyed dog on a golden treasure chest.",
+            "w": 1199,
+            "h": 1312,
+            "objectFit": "cover"
+          },
+          {
+            "id": "the-three-billy-goats-gruff",
+            "style": "modern",
+            "src": "/stories/the-three-billy-goats-gruff/illustrations/generated/the-three-billy-goats-gruff-06-meadow-feast.webp",
+            "alt": "Three goat brothers of different sizes graze together in a sunny Norwegian hillside meadow.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "the-old-woman-and-her-pig",
+            "style": "modern",
+            "src": "/stories/the-old-woman-and-her-pig/illustrations/generated/02-not-over-the-stile.webp",
+            "alt": "The little pig stands firmly by a low wooden stile while the woman holds her blackberry pail.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "anne-of-green-gables",
+            "style": "modern",
+            "src": "/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-04-home-cherry.webp",
+            "alt": "Anne smiles from her green-trimmed bedroom window surrounded by white cherry blossom.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "the-tailor-of-gloucester",
+            "style": "classic",
+            "src": "/stories/the-tailor-of-gloucester/illustrations/full-classic/potter-frontispiece.webp",
+            "alt": "An elaborately dressed lady and gentleman greet each other, in the original frontispiece.",
+            "w": 825,
+            "h": 975,
+            "objectFit": "contain"
+          },
+          {
+            "id": "the-tale-of-mr-jeremy-fisher",
+            "style": "classic",
+            "src": "/stories/the-tale-of-mr-jeremy-fisher/illustrations/full-classic/potter-frontispiece.webp",
+            "alt": "Jeremy Fisher sits on a lily leaf holding his fishing rod, in the original frontispiece.",
+            "w": 407,
+            "h": 501,
+            "objectFit": "contain"
+          },
+          {
+            "id": "hansel-and-gretel",
+            "style": "classic",
+            "src": "/stories/hansel-and-gretel/illustrations/historic/crane-duck-headpiece.webp",
+            "alt": "Grethel rides a large white duck while Hansel waits on the bank.",
+            "w": 640,
+            "h": 217,
+            "objectFit": "contain"
+          },
+          {
+            "id": "snow-white",
+            "style": "classic",
+            "src": "/stories/snow-white/illustrations/historic/crane-apple-plate.webp",
+            "alt": "The disguised queen offers an apple to Snow-white at the cottage window, framed by the mirror refrain.",
+            "w": 645,
+            "h": 1019,
+            "objectFit": "contain"
+          },
+          {
+            "id": "the-golden-goose",
+            "style": "classic",
+            "src": "/stories/the-golden-goose/illustrations/historic/crane-magic-ship.webp",
+            "alt": "Decorative ship with sails and wheels, able to travel on land and water.",
+            "w": 480,
+            "h": 484,
+            "objectFit": "contain"
+          },
+          {
+            "id": "the-wild-swans",
+            "style": "classic",
+            "src": "/stories/the-wild-swans/illustrations/historic/tegner-leaf-305.webp",
+            "alt": "Swans carrying Elisa fly over an ocean before a fantastical palace.",
+            "w": 756,
+            "h": 1062,
+            "objectFit": "contain"
+          },
+          {
+            "id": "the-tinderbox",
+            "style": "classic",
+            "src": "/stories/the-tinderbox/illustrations/historic/tegner-leaf-133.webp",
+            "alt": "The soldier lifts a large round-eyed dog away from a treasure chest.",
+            "w": 741,
+            "h": 1117,
+            "objectFit": "contain"
+          },
+          {
+            "id": "the-three-billy-goats-gruff",
+            "style": "classic",
+            "src": "/stories/the-three-billy-goats-gruff/illustrations/historic/sinding-goat-portrait.webp",
+            "alt": "Original 1879 Norwegian wood engraving of a bearded goat with two long horns.",
+            "w": 427,
+            "h": 606,
+            "objectFit": "contain"
+          },
+          {
+            "id": "the-old-woman-and-her-pig",
+            "style": "classic",
+            "src": "/stories/the-old-woman-and-her-pig/illustrations/historic/pyle-pig-at-stile.webp",
+            "alt": "Pyle’s black-and-white original drawing of a bonneted woman standing beside her reluctant little pig, with a basket of belongings.",
+            "w": 467,
+            "h": 469,
+            "objectFit": "contain"
+          },
+          {
+            "id": "anne-of-green-gables",
+            "style": "classic",
+            "src": "/stories/anne-of-green-gables/illustrations/historic/gibbs-1909-cover.webp",
+            "alt": "A worn green cloth book cover with a framed portrait of a young woman and the original gilt title and author.",
+            "w": 1000,
+            "h": 1456,
+            "objectFit": "contain"
+          }
+        ],
+        "bookmark": "up-the-garden-wall",
+        "olderTitle": "the-tale-of-tom-kitten",
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "c0231e5469b74ec3c05b54209dd3ad2976c97aae4f01ed662e8875c91809fdfc",
+        "scope": "initial ten covers, Hansel Modern superseded"
+      },
+      {
+        "route": "title",
+        "covers": [
+          {
+            "id": "hansel-and-gretel",
+            "style": "modern",
+            "src": "/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-07-brave-escape.webp",
+            "alt": "Gretel opens the stable door and hugs her brother in the morning sunlight.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "hansel-and-gretel",
+            "style": "classic",
+            "src": "/stories/hansel-and-gretel/illustrations/historic/crane-duck-headpiece.webp",
+            "alt": "Grethel rides a large white duck while Hansel waits on the bank.",
+            "w": 640,
+            "h": 217,
+            "objectFit": "contain"
+          }
+        ],
+        "bookmark": "up-the-garden-wall",
+        "olderTitle": "the-tale-of-tom-kitten",
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "dfd8f604a47b684752c5563c358659ef6bb38e752b5709254f00e78477498416",
+        "scope": "refined Hansel modern and unchanged Classic, final"
+      },
+      {
+        "route": "physical",
+        "covers": [
+          {
+            "id": "hansel-and-gretel",
+            "style": "modern",
+            "src": "/stories/hansel-and-gretel/illustrations/generated/hansel-and-gretel-07-brave-escape.webp",
+            "alt": "Gretel opens the stable door and hugs her brother in the morning sunlight.",
+            "w": 1536,
+            "h": 1024,
+            "objectFit": "cover"
+          },
+          {
+            "id": "hansel-and-gretel",
+            "style": "classic",
+            "src": "/stories/hansel-and-gretel/illustrations/historic/crane-duck-headpiece.webp",
+            "alt": "Grethel rides a large white duck while Hansel waits on the bank.",
+            "w": 640,
+            "h": 217,
+            "objectFit": "contain"
+          }
+        ],
+        "bookmark": "up-the-garden-wall",
+        "olderTitle": "the-tale-of-tom-kitten",
+        "adventureSaveUnchanged": true,
+        "errors": [],
+        "rawReceiptSha256": "f5ef26630cc3f264d839ad52b9857ad4f513b07ed3eecc8968e782ebf84f2640",
+        "scope": "refined Hansel modern and unchanged Classic, final"
+      }
+    ]
+  },
+  "localValidation": {
+    "catalogueGenerator": "pass",
+    "oldCatalogueEntries": "all 47 exact objects unchanged",
+    "buildTypecheckVite": "pass",
+    "unitFiles": 221,
+    "unitTests": 1338,
+    "finalMetadataChanges": [
+      "All ten publication status published in candidate; no earlier title changes",
+      "Goose, Tailor, Jeremy Fisher catalogue blurbs shortened to 80 characters or less",
+      "Billy Goats Modern mode paged-prose for multiple stable blocks; no text changed",
+      "Hansel Modern shelf cover uses existing scene 07 for both children centred; unchanged full story art and historic cover"
+    ],
+    "catalogueSha256": "d56149c93e203e3dc2f62421aa84cb6eed2f051849948a9e730e374371a4de6b"
+  }
+}

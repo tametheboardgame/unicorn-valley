@@ -1,0 +1,310 @@
+{
+  "titleId": "the-old-woman-and-her-pig",
+  "status": "static_local_exact_file_placement_check_passed_integrated_actual_reader_pending",
+  "publication": "draft",
+  "editionCount": 2,
+  "pageCount": 12,
+  "illustrationSets": 4,
+  "placementCount": 21,
+  "placements": [
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "silver-shilling",
+      "block": "the-market-pig",
+      "path": "illustrations/generated/01-silver-shilling.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "not-over-the-stile",
+      "block": "the-stile",
+      "path": "illustrations/generated/02-not-over-the-stile.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "not-one-would-help",
+      "block": "the-growing-request",
+      "path": "illustrations/generated/03-not-one-would-help.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "cat-on-the-gatepost",
+      "block": "puss-has-a-plan",
+      "path": "illustrations/generated/04-cat-on-the-gatepost.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "a-pail-of-water",
+      "block": "the-kind-haymakers",
+      "path": "illustrations/generated/05-a-pail-of-water.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "the-helpful-chain",
+      "block": "over-at-last",
+      "path": "illustrations/generated/06-the-helpful-chain.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "modern",
+      "chapter": "home-before-midday",
+      "block": "blackberries-for-dinner",
+      "path": "illustrations/generated/07-home-before-midday.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "silver-shilling",
+      "block": "the-market-pig",
+      "path": "illustrations/generated/01-silver-shilling.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "not-over-the-stile",
+      "block": "the-stile",
+      "path": "illustrations/historic/pyle-pig-at-stile.webp",
+      "decodedDimensions": [467, 469],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "not-one-would-help",
+      "block": "the-growing-request",
+      "path": "illustrations/generated/03-not-one-would-help.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "cat-on-the-gatepost",
+      "block": "puss-has-a-plan",
+      "path": "illustrations/generated/04-cat-on-the-gatepost.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "a-pail-of-water",
+      "block": "the-kind-haymakers",
+      "path": "illustrations/generated/05-a-pail-of-water.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "the-helpful-chain",
+      "block": "over-at-last",
+      "path": "illustrations/generated/06-the-helpful-chain.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "story-house",
+      "set": "historic-companion",
+      "chapter": "home-before-midday",
+      "block": "blackberries-for-dinner",
+      "path": "illustrations/generated/07-home-before-midday.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "full-classic",
+      "set": "classic",
+      "chapter": "page-02",
+      "block": "p009",
+      "path": "illustrations/historic/pyle-pig-at-stile.webp",
+      "decodedDimensions": [467, 469],
+      "anchorExists": true
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-01",
+      "block": "p004",
+      "path": "illustrations/generated/01-silver-shilling.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-02",
+      "block": "p006",
+      "path": "illustrations/generated/02-not-over-the-stile.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-02",
+      "block": "p013",
+      "path": "illustrations/generated/03-not-one-would-help.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-04",
+      "block": "p024",
+      "path": "illustrations/generated/04-cat-on-the-gatepost.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-05",
+      "block": "p031",
+      "path": "illustrations/generated/05-a-pail-of-water.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    },
+    {
+      "edition": "full-classic",
+      "set": "modern",
+      "chapter": "page-05",
+      "block": "p037",
+      "path": "illustrations/generated/07-home-before-midday.webp",
+      "decodedDimensions": [1536, 1024],
+      "anchorExists": true
+    }
+  ],
+  "coverSetCount": 2,
+  "coverCropReview": "Actual modern scene02 3:4 centre crop visually retains woman face/pail and pig black left ear and curly tail; no required subject cropped. Historic original cover checked separately.",
+  "browserCheck": "Not claimed or performed in this worker after B03; root actual integrated reader qualification mandatory before publication.",
+  "candidateFiles": [
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/book.json",
+      "bytes": 23460,
+      "gitBlobSha": "177302220dc96085d257bc07511d2cb56d9cc9e2"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/chapters/01.md",
+      "bytes": 594,
+      "gitBlobSha": "f09439f46381d383c0ac3d0c7f22f2f6a0c4d628"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/chapters/02.md",
+      "bytes": 553,
+      "gitBlobSha": "5c6fab293622e0f77b58d58ef88a8e259d356609"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/chapters/03.md",
+      "bytes": 580,
+      "gitBlobSha": "20368abc4d78b383bb444b37c8965a6f7ce63589"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/chapters/04.md",
+      "bytes": 636,
+      "gitBlobSha": "30e676bd1fdfa2d590e52f3b16d7171a68a8fd37"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/chapters/05.md",
+      "bytes": 601,
+      "gitBlobSha": "1020489d0b039a890bafedfa7e3fdeeb26ed1630"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/chapters/06.md",
+      "bytes": 578,
+      "gitBlobSha": "14ac181509ca189d6a5257a30caae0d37e924b25"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/chapters/07.md",
+      "bytes": 557,
+      "gitBlobSha": "e73660e3b38be2682ab31894932fea9b88775280"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/editions/full-classic/pages/page-01.md",
+      "bytes": 1439,
+      "gitBlobSha": "9000f7a1fc9d018433215725a05fa2567f442083"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/editions/full-classic/pages/page-02.md",
+      "bytes": 1778,
+      "gitBlobSha": "e2278ee629fdc362854f93ad9551897dd09e934a"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/editions/full-classic/pages/page-03.md",
+      "bytes": 1993,
+      "gitBlobSha": "1076b8ac199459dda2cbe9daf86f8483bc4b25c2"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/editions/full-classic/pages/page-04.md",
+      "bytes": 1622,
+      "gitBlobSha": "503d78d994b48044152281f923c6fb6d106eb8ac"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/editions/full-classic/pages/page-05.md",
+      "bytes": 1270,
+      "gitBlobSha": "f341407412a11809f89bc5738cb355ef2ff79243"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/01-silver-shilling.webp",
+      "bytes": 526068,
+      "gitBlobSha": "b0ebcea6ba6d90509bc3a5faec1beefae9ef68ab"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/02-not-over-the-stile.webp",
+      "bytes": 574774,
+      "gitBlobSha": "ecd9919d70d4476a1fb4a1575f90974060187745"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/03-not-one-would-help.webp",
+      "bytes": 605228,
+      "gitBlobSha": "4c825544ee75fab7c070f35f69d6b920153d0f06"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/04-cat-on-the-gatepost.webp",
+      "bytes": 573746,
+      "gitBlobSha": "21d58b3c2c3671b3082ef6d4bc39fca9876e4181"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/05-a-pail-of-water.webp",
+      "bytes": 638946,
+      "gitBlobSha": "b71542b2ae72f6f508cd747db70a764670905d5d"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/06-the-helpful-chain.webp",
+      "bytes": 541112,
+      "gitBlobSha": "bcfcb3b8e52ef83acfbfb7dddc05427d67113043"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/illustrations/generated/07-home-before-midday.webp",
+      "bytes": 572288,
+      "gitBlobSha": "8ebd137201de33e1443d7ce0441613c127b8afe5"
+    },
+    {
+      "path": "public/stories/the-old-woman-and-her-pig/illustrations/historic/pyle-pig-at-stile.webp",
+      "bytes": 35300,
+      "gitBlobSha": "0e5dfb9074f97dcbebcf07c3c4194099cd22a44c"
+    }
+  ]
+}

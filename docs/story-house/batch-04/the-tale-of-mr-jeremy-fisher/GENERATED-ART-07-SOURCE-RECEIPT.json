@@ -1,0 +1,17 @@
+{
+  "title": "the-tale-of-mr-jeremy-fisher",
+  "scene": "home-safe",
+  "revision": 1,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3508804,
+  "sourceSha256": "55142b13663ed2bcb2fffa92a87e3c71a3803bf70a542d8d6e971c66818f1332",
+  "driveId": "1zD0NfMr3GZjJzw-g-IyCONt4wGR5quvf",
+  "sourceName": "sh2-b04-the-tale-of-mr-jeremy-fisher-07-home-safe-v01.png",
+  "destination": "public/stories/the-tale-of-mr-jeremy-fisher/illustrations/generated/the-tale-of-mr-jeremy-fisher-07-home-safe.webp",
+  "visualReview": "Accepted: same golden olive frog, both feet bare, raincoat tears and wet highlights, no boots/rod/basket; familiar warm stone cottage and arched door, pond, buttercups, no dinner guests yet.",
+  "sourceSize": [1536, 1024],
+  "webpBytes": 536502,
+  "webpSha256": "c5f74ea3e79e5498630730347c577ce833678d15a15be19b1de52ea0bc051285",
+  "webpSize": [1536, 1024],
+  "gitBlobSha": "3c34208d17c528401a24cda6e897ae9955e31b70"
+}

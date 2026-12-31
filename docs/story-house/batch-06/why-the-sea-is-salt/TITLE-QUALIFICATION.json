@@ -1,0 +1,17 @@
+{
+  "titleId": "why-the-sea-is-salt",
+  "status": "title-assets-qualified-hidden",
+  "modernChapters": 8,
+  "classicPages": 7,
+  "classicParagraphs": 40,
+  "modernImages": 8,
+  "historicImages": 1,
+  "modernIllustrationPlacements": 8,
+  "classicHistoricIllustrationPlacements": 1,
+  "classicModernIllustrationPlacements": 7,
+  "visualReview": "Eight actual selected source PNGs independently inspected by producer and root, final exact WIF outputs decoded and inspected; root independent grouped reader QA pending. Ford full historical plate independently provenance/rights verified and visually reviewed.",
+  "publication": "draft",
+  "cover": "08-salty-sea",
+  "historicalCover": null,
+  "materialisedCommit": "bc1fa784a577495a470ee8a07f18e5df863be374"
+}

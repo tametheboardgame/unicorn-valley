@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "16qwYCg4ot4j6CsVm6E95ux9qbRao9-zs"
+  },
+  "expectedSourceName": "sh2-b05-the-bremen-town-musicians-08-own-home-v01.png",
+  "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-08-own-home.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,315 @@
+{
+  "title": "The Golden Bird",
+  "bible": "A young adult prince named Rowan: warm brown hair, grey-green eyes, blue travelling tunic over white shirt, tan trousers, brown boots, tiny red shoulder clasp, no armour. Elder brothers: one taller with dark curls, green coat, one auburn-haired with burgundy coat. Fox: natural russet-red European fox with ivory muzzle, chest and tail-tip, dark paws, four legs, no clothing, wise amber eyes; enchanted brother as adult with copper hair, warm amber eyes and matching russet mantle. Princess Marigold: adult auburn-brown braid, deep teal dress with amber embroidered trim, cream sleeves, sturdy boots; an active traveller, not carried away. Golden bird: a small natural songbird, luminous bronze-gold plumage with two black eyes, two legs, two wings, no fire/Phoenix anatomy. Golden horse: palomino horse with pale flaxen mane/tail, four hooves, simple leather saddle. Castles: father's grey-stone orchard castle, bird king's ivy-covered amber sandstone hall, horse king's broad stables with green roof, Marigold's honey-coloured castle beneath high hill. Original naturalistic warm watercolour/gouache, no film/game styling. Cover safe centred three-quarter characters; no knives, weapons, arrows, graphic injury, forced kiss or deliberate animal harm.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-golden-apples",
+      "filename": "the-golden-bird-01-golden-apples.webp",
+      "modernAnchor": {
+        "chapterId": "golden-apples",
+        "blockId": "golden-apples"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "prompt": "Moonlit orchard, golden songbird perched in golden apple tree, Rowan quietly stands under branches watching one falling feather, no arrow. Cover scene.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "a2e8cee37bf7ece5f33eefa2e802a368fafc9a01d653ea7ab2e2c51aa0a2b276",
+      "gitBlobSha": "ead378b5d0f79ab9d56f53582adb160baddc49a6",
+      "dimensions": [1536, 1024],
+      "outputBytes": 631470
+    },
+    {
+      "id": "generated-02-the-two-inns",
+      "filename": "the-golden-bird-02-the-two-inns.webp",
+      "modernAnchor": {
+        "chapterId": "the-two-inns",
+        "blockId": "the-two-inns"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p009"
+      },
+      "prompt": "Two inns at twilight, modest warm quiet inn on left and brightly lit festive inn across road, Rowan chooses modest inn beside exact fox, clear distinct buildings.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "9f644a917e31ebde43a67ec7cb163ffc0f122f92951af55ead468ec7e49e1308",
+      "gitBlobSha": "209e9230f87b6edc3db19f076c88ae82f178a21c",
+      "dimensions": [1536, 1024],
+      "outputBytes": 628544
+    },
+    {
+      "id": "generated-03-the-wooden-cage",
+      "filename": "the-golden-bird-03-the-wooden-cage.webp",
+      "modernAnchor": {
+        "chapterId": "the-wooden-cage",
+        "blockId": "the-wooden-cage"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p014"
+      },
+      "prompt": "Ivy sandstone hall, golden songbird in plain open wooden birdcage on low stand, ornate gold cage separate, Rowan hand near gold cage, enchanted bells overhead, no capture or distress.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "613f9faad9ce6b63b38096368d08d143f1f84ff4f5593d8d0c340f5bb0f3422c",
+      "gitBlobSha": "51d0b1f0a6ccee83fd309eff97eabbc221f54465",
+      "dimensions": [1536, 1024],
+      "outputBytes": 614794
+    },
+    {
+      "id": "generated-04-the-plain-saddle",
+      "filename": "the-golden-bird-04-the-plain-saddle.webp",
+      "modernAnchor": {
+        "chapterId": "the-plain-saddle",
+        "blockId": "the-plain-saddle"
+      },
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p017"
+      },
+      "prompt": "Warm broad stable, golden palomino with flaxen mane and tail wearing plain brown leather saddle, ornate unused saddle on rack, Rowan reaching toward it; fox watching outside. Natural four legs.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "82820ad83ce1c8455e47e8149f957ad737376096e2139965c85adbe8dd8fbef3",
+      "gitBlobSha": "6d6ac201ddbbdf441e61595e22385485c22672e9",
+      "dimensions": [1536, 1024],
+      "outputBytes": 601242
+    },
+    {
+      "id": "generated-05-marigolds-castle",
+      "filename": "the-golden-bird-05-marigolds-castle.webp",
+      "modernAnchor": {
+        "chapterId": "marigolds-castle",
+        "blockId": "marigolds-castle"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p021"
+      },
+      "prompt": "Honey-coloured castle garden, Rowan and adult Princess Marigold talking beside open gate, distant enormous hill beyond palace, exact fox at path, princess chooses willingly.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "9a47408a2ead514e43eaee7413c60528f24f8b9138f6abba91909671a6c819d6",
+      "gitBlobSha": "6e6654e35c5b02ce59c0a61102039b23642133ab",
+      "dimensions": [1536, 1024],
+      "outputBytes": 666818
+    },
+    {
+      "id": "generated-06-the-hill-of-magic",
+      "filename": "the-golden-bird-06-the-hill-of-magic.webp",
+      "modernAnchor": {
+        "chapterId": "the-hill-of-magic",
+        "blockId": "the-hill-of-magic"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p026"
+      },
+      "prompt": "Early morning castle overlook, formerly tall hill now flat meadow with soft golden magic sparkles; adult Marigold and Rowan with fox looking out; no demolition hazard.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "716555ae8bf8e475f9fca6ba2f678d943cd7a257069b7622437b5f71b3a02673",
+      "gitBlobSha": "24244632063bdd33916aa92ae6c11c2fd0a49e32",
+      "dimensions": [1536, 1024],
+      "outputBytes": 644646
+    },
+    {
+      "id": "generated-07-a-friend-rewarded",
+      "filename": "the-golden-bird-07-a-friend-rewarded.webp",
+      "modernAnchor": {
+        "chapterId": "a-friend-rewarded",
+        "blockId": "a-friend-rewarded"
+      },
+      "classicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p034"
+      },
+      "prompt": "Exact adult prince and princess travelling together on golden horse, golden bird nearby on branch, natural red fox walking beside them with hopeful wise expression; framed safety and continuity. Historic plate anchor.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "77ace138667e35276e74e4e40339ce13614e8553be02c7ec48449c8b45a37504",
+      "gitBlobSha": "57149dd37dd2e3b64a43060ae74fb9755fea9299",
+      "dimensions": [1536, 1024],
+      "outputBytes": 605356
+    },
+    {
+      "id": "generated-08-brothers-in-trouble",
+      "filename": "the-golden-bird-08-brothers-in-trouble.webp",
+      "modernAnchor": {
+        "chapterId": "brothers-in-trouble",
+        "blockId": "brothers-in-trouble"
+      },
+      "classicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p041"
+      },
+      "prompt": "Village road by modest inn, Rowan and Marigold help two adult brothers settle fair debts at innkeeper counter, horse and bird outside, no gallows or weapons.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "1c02748d98afac2484563e6d45bddb26dccc24bd4bb9721e19cfbc46b9c0ce23",
+      "gitBlobSha": "d2e2f6c291c031a589801be880787d6b5f6911d7",
+      "dimensions": [1536, 1024],
+      "outputBytes": 660498
+    },
+    {
+      "id": "generated-09-the-fox-returns",
+      "filename": "the-golden-bird-09-the-fox-returns.webp",
+      "modernAnchor": {
+        "chapterId": "the-fox-returns",
+        "blockId": "the-fox-returns"
+      },
+      "classicAnchor": {
+        "chapterId": "page-12",
+        "blockId": "p049"
+      },
+      "prompt": "Gentle forest dry brook with low mossy banks, Rowan climbing safe woodland path back to fox, both unhurt, daylight. No fall image.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "41bcfbd5f96a5f93812ccff92c9d58c5e82a0aff3df55eee27ee42db44e07bae",
+      "gitBlobSha": "1c9e4627a165e25fce49dd1a3b18b2ca59d11e0d",
+      "dimensions": [1536, 1024],
+      "outputBytes": 605050
+    },
+    {
+      "id": "generated-10-the-truth-at-last",
+      "filename": "the-golden-bird-10-the-truth-at-last.webp",
+      "modernAnchor": {
+        "chapterId": "the-truth-at-last",
+        "blockId": "the-truth-at-last"
+      },
+      "classicAnchor": {
+        "chapterId": "page-13",
+        "blockId": "p056"
+      },
+      "prompt": "Grey-stone orchard castle courtyard, adult Rowan in borrowed simple cloak, Marigold in teal greets him, gold songbird happily singing, golden horse nuzzles him, older brothers and father in background listening.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "89a4a7478cf4e3a0bc778aa1752e5b5091c563c0b73725e600ae422df38d3978",
+      "gitBlobSha": "a3e0d25f8b2d3d685b64928e101733e523d05526",
+      "dimensions": [1536, 1024],
+      "outputBytes": 678656
+    },
+    {
+      "id": "generated-11-the-foxs-secret",
+      "filename": "the-golden-bird-11-the-foxs-secret.webp",
+      "modernAnchor": {
+        "chapterId": "the-foxs-secret",
+        "blockId": "the-foxs-secret"
+      },
+      "classicAnchor": {
+        "chapterId": "page-13",
+        "blockId": "p058"
+      },
+      "prompt": "Sunlit woodland clearing, one fox-shaped softly glowing magical outline fading into one adult copper-haired man in russet mantle (no duplicate physical figures), joyful Rowan and Marigold recognize brother, golden feather glows; no blades or injury.",
+      "status": "selected_exact_drive_wif",
+      "sourceSha256": "4e6549624e411a4ec1dd76849f2ae22e44ca0c069a8c982d3ee3dd772dada314",
+      "gitBlobSha": "404b94451fdcf716f1f98bee66057d3def9d524e",
+      "dimensions": [1536, 1024],
+      "outputBytes": 568734
+    }
+  ],
+  "historicAssets": [
+    {
+      "id": "crane-golden-bird-headpiece",
+      "sourceJpeg": "illus-263.jpg",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-263.jpg",
+      "sourceJpegProof": {
+        "sha256": "b4d0ef30816d42899ba94e6220c2e51b2bf61da08bff42d8858177d46e2a190a",
+        "sizeBytes": 49978,
+        "gitBlobSha": "8b4fc42bec4838baf2a7d01a3386863b2754dd95"
+      },
+      "physicalLeaf": 272,
+      "physicalPageRender": "[private local evidence: leaf-272.jpg]",
+      "physicalPageProof": {
+        "sha256": "a4a9fcc55d176353bf71a670fd65421a299aec6082e93974193274e278c6d1ff",
+        "sizeBytes": 148473,
+        "gitBlobSha": "66fea53b1b82e4e944465bffbc079e39c03aa5e1"
+      },
+      "review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+      "outputPath": "illustrations/historic/crane-golden-bird-headpiece.webp",
+      "dimensions": [640, 218],
+      "outputProof": {
+        "sha256": "c1c1b97362623308802604d9e436c9fa579697280d25ce45234dcf392fa4e94f",
+        "sizeBytes": 49476,
+        "gitBlobSha": "4b9b88d3a79d0a11c3975130203a9f501e16e509"
+      },
+      "alt": "Golden bird amid curling orchard branches.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": {
+        "chapterId": "golden-apples",
+        "blockId": "golden-apples"
+      },
+      "modernEligible": true,
+      "classicCover": false
+    },
+    {
+      "id": "crane-orchard-initial",
+      "sourceJpeg": "illus-263i.jpg",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-263i.jpg",
+      "sourceJpegProof": {
+        "sha256": "c9f63a45e06f68c4280958c7cf99be4b2b821b298d49d2ceefad199efea72556",
+        "sizeBytes": 6367,
+        "gitBlobSha": "5681609b6fe6420a928f6b69e0ee9032259caee1"
+      },
+      "physicalLeaf": 272,
+      "physicalPageRender": "[private local evidence: leaf-272.jpg]",
+      "physicalPageProof": {
+        "sha256": "a4a9fcc55d176353bf71a670fd65421a299aec6082e93974193274e278c6d1ff",
+        "sizeBytes": 148473,
+        "gitBlobSha": "66fea53b1b82e4e944465bffbc079e39c03aa5e1"
+      },
+      "review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+      "outputPath": "illustrations/historic/crane-orchard-initial.webp",
+      "dimensions": [120, 120],
+      "outputProof": {
+        "sha256": "9e4f9e3054d86e5f855a0c8be0a2205c25434bde2ed8bd854312a30c1d5dc3b1",
+        "sizeBytes": 6346,
+        "gitBlobSha": "4826b26c76ac0b13998c2bfe55313c0713b2537e"
+      },
+      "alt": "Ornamental initial I beneath golden apple branches.",
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": {
+        "chapterId": "golden-apples",
+        "blockId": "golden-apples"
+      },
+      "modernEligible": true,
+      "classicCover": false
+    },
+    {
+      "id": "crane-fox-plate",
+      "sourceJpeg": "illus-264.jpg",
+      "sourceJpegUrl": "https://www.gutenberg.org/files/19068/19068-h/images/illus-264.jpg",
+      "sourceJpegProof": {
+        "sha256": "16fd72cdd607bc1a714039916572f938de91dda167bdf57d9d8a5f112d7c74dd",
+        "sizeBytes": 254232,
+        "gitBlobSha": "99a99f9f2b9f40981cd3f60f074780ec4485ef25"
+      },
+      "physicalLeaf": 273,
+      "physicalPageRender": "[private local evidence: leaf-273.jpg]",
+      "physicalPageProof": {
+        "sha256": "c173dbc5d78cfe629a12bc62fec23426002c16b86f29b2f259871991d54bacc3",
+        "sizeBytes": 168541,
+        "gitBlobSha": "d1f3da5e54e54abd03c06586d9b2431485cadda6"
+      },
+      "review": "Source JPEG and actual physical 1882 print artwork match; original Walter Crane artwork; no later design or new edition matter. Actual decoded output inspected.",
+      "outputPath": "illustrations/historic/crane-fox-plate.webp",
+      "dimensions": [633, 1013],
+      "outputProof": {
+        "sha256": "a3c2a09bf09af9599d3e47a969ef7397f4a38000977245dcf7a01782cf07e47d",
+        "sizeBytes": 261064,
+        "gitBlobSha": "30cdfffbff9e9790e6d85d6096cc0bea1f1526ea"
+      },
+      "alt": "The prince and princess on the golden horse hear the fox ask what he will receive for his reward.",
+      "classicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p034"
+      },
+      "modernAnchor": {
+        "chapterId": "a-friend-rewarded",
+        "blockId": "a-friend-rewarded"
+      },
+      "modernEligible": true,
+      "classicCover": true
+    }
+  ],
+  "status": "hidden_title_complete"
+}

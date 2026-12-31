@@ -1,0 +1,240 @@
+[
+  {
+    "chapter": 1,
+    "classicTokens": 5904,
+    "physicalOCRTokens": 5854,
+    "ratio": 0.991495,
+    "firstLeaf": 17,
+    "lastLeaf": 47,
+    "nontrivialDifferences": [
+      {
+        "operation": "replace",
+        "classic": "a1 che rie",
+        "physicalOCR": "al cherie",
+        "leaf": 23,
+        "context": "che rie said gerald a regular",
+        "after": "and you shan t repent it"
+      },
+      {
+        "operation": "replace",
+        "classic": "a rose garden",
+        "physicalOCR": "rosegarden",
+        "leaf": 36,
+        "context": "of lime trees and came into",
+        "after": "bordered with thick close cut yew"
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "classicTokens": 4817,
+    "physicalOCRTokens": 4771,
+    "ratio": 0.989153,
+    "firstLeaf": 48,
+    "lastLeaf": 73,
+    "nontrivialDifferences": [
+      {
+        "operation": "replace",
+        "classic": "i won t",
+        "physicalOCR": "1 wont",
+        "leaf": 66,
+        "context": "arms that you can t see",
+        "after": "have you hold my legs said"
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "classicTokens": 6379,
+    "physicalOCRTokens": 6330,
+    "ratio": 0.992368,
+    "firstLeaf": 74,
+    "lastLeaf": 104,
+    "nontrivialDifferences": [
+      {
+        "operation": "replace",
+        "classic": "bull s eyes",
+        "physicalOCR": "bullseyes",
+        "leaf": 93,
+        "context": "quarter of a pound of peppermint",
+        "after": "and two bottles of gingerbeer it"
+      },
+      {
+        "operation": "replace",
+        "classic": "a nine pennyworth",
+        "physicalOCR": "ninepennyworth",
+        "leaf": 97,
+        "context": "generous nature you ll get such",
+        "after": "as you ve never had before"
+      },
+      {
+        "operation": "replace",
+        "classic": "i can t",
+        "physicalOCR": "cant",
+        "leaf": 104,
+        "context": "you can t have the ring",
+        "after": "get it off"
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "classicTokens": 4822,
+    "physicalOCRTokens": 4789,
+    "ratio": 0.991156,
+    "firstLeaf": 105,
+    "lastLeaf": 128,
+    "nontrivialDifferences": []
+  },
+  {
+    "chapter": 5,
+    "classicTokens": 6270,
+    "physicalOCRTokens": 6213,
+    "ratio": 0.988544,
+    "firstLeaf": 129,
+    "lastLeaf": 159,
+    "nontrivialDifferences": [
+      {
+        "operation": "replace",
+        "classic": "awfully thrilling",
+        "physicalOCR": "aw fully t h rilling",
+        "leaf": 133,
+        "context": "go oh do it is so",
+        "after": "this pleased gerald of course well"
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "classicTokens": 6214,
+    "physicalOCRTokens": 6146,
+    "ratio": 0.98932,
+    "firstLeaf": 160,
+    "lastLeaf": 189,
+    "nontrivialDifferences": [
+      {
+        "operation": "insert",
+        "classic": "",
+        "physicalOCR": "the enchaxted castle",
+        "leaf": 163,
+        "context": "roses agreed that this settled it",
+        "after": "so the carnations were bought a"
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "classicTokens": 6773,
+    "physicalOCRTokens": 6714,
+    "ratio": 0.989397,
+    "firstLeaf": 190,
+    "lastLeaf": 219,
+    "nontrivialDifferences": [
+      {
+        "operation": "replace",
+        "classic": "them remember",
+        "physicalOCR": "theni re member",
+        "leaf": 201,
+        "context": "when you see me coming with",
+        "after": "they re as harmless as serpents"
+      },
+      {
+        "operation": "replace",
+        "classic": "a search light",
+        "physicalOCR": "searchlight",
+        "leaf": 208,
+        "context": "then gerald s lantern flashing like",
+        "after": "showed a very high and very"
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "classicTokens": 7241,
+    "physicalOCRTokens": 7172,
+    "ratio": 0.988691,
+    "firstLeaf": 220,
+    "lastLeaf": 253,
+    "nontrivialDifferences": [
+      {
+        "operation": "replace",
+        "classic": "water lilies were",
+        "physicalOCR": "waterlilies avere",
+        "leaf": 220,
+        "context": "the marble bordered pool where the",
+        "after": "your hat anything said mabel the"
+      },
+      {
+        "operation": "replace",
+        "classic": "a self supporting",
+        "physicalOCR": "selfsupporting",
+        "leaf": 223,
+        "context": "arms live legs and arms and",
+        "after": "backbone it was alive indeed with"
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "classicTokens": 5660,
+    "physicalOCRTokens": 5616,
+    "ratio": 0.992196,
+    "firstLeaf": 254,
+    "lastLeaf": 281,
+    "nontrivialDifferences": []
+  },
+  {
+    "chapter": 10,
+    "classicTokens": 6320,
+    "physicalOCRTokens": 6278,
+    "ratio": 0.991903,
+    "firstLeaf": 282,
+    "lastLeaf": 309,
+    "nontrivialDifferences": [
+      {
+        "operation": "replace",
+        "classic": "a tree trunk",
+        "physicalOCR": "treetrunk",
+        "leaf": 303,
+        "context": "little procession he stumbled clutched at",
+        "after": "missed his clutch and disappeared with"
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "classicTokens": 6297,
+    "physicalOCRTokens": 6249,
+    "ratio": 0.992029,
+    "firstLeaf": 310,
+    "lastLeaf": 339,
+    "nontrivialDifferences": [
+      {
+        "operation": "insert",
+        "classic": "",
+        "physicalOCR": "the enchanted gastle",
+        "leaf": 334,
+        "context": "you don t mind do you",
+        "after": "he seems to think you ve"
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "classicTokens": 4562,
+    "physicalOCRTokens": 4543,
+    "ratio": 0.990664,
+    "firstLeaf": 340,
+    "lastLeaf": 356,
+    "nontrivialDifferences": [
+      {
+        "operation": "insert",
+        "classic": "",
+        "physicalOCR": "t7nwin brotheks limited the gresham press woking and london",
+        "leaf": 356,
+        "context": "you can t explain them away",
+        "after": ""
+      }
+    ]
+  }
+]

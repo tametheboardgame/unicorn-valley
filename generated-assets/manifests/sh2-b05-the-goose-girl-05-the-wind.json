@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1X5sVxck6yodfTAW5b0xd36ppB8D7VBS2"
+  },
+  "expectedSourceName": "sh2-b05-the-goose-girl-05-the-wind-v01.png",
+  "destination": "public/stories/the-goose-girl/illustrations/generated/the-goose-girl-05-the-wind.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

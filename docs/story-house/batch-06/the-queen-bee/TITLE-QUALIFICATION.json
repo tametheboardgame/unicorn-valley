@@ -1,0 +1,70 @@
+{
+  "title": "the-queen-bee",
+  "sourceCheckpoint": "8eaaf2440064815a7309652ad4308aa94f59631b",
+  "status": "complete hidden, 7 generated and 3 historic assets verified, root integrated review pending",
+  "classic": {
+    "title": "The Queen Bee",
+    "translation": "Lucy Crane (1842–1882)",
+    "namedText": "Macmillan 1886, PG19068 text; later Dropbox/Dover matter excluded",
+    "namedTextUrl": "https://www.gutenberg.org/ebooks/19068",
+    "namedTextHTMLSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "physicalEdition": "Household Stories, Lucy and Walter Crane, Macmillan, London, 1882 (title leaf 13; early physical edition, not represented as a direct 1886 scan or claimed first impression)",
+    "physicalScanUrl": "https://archive.org/details/householdstories00grimrich",
+    "physicalScanSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "printedTextPages": [262, 263, 264],
+    "physicalPDFLeaves": [300, 301, 302],
+    "rawOCRTokenAgreement": 0.9982547993019197,
+    "normalizedNarrativeTokens": 859,
+    "rawOCRTokens": 860,
+    "lexicalDiscrepanciesAllReviewed": ["together/to gether"],
+    "lexicalAgreementAfterCorrectingOCRLineSplitsAndRecognition": 1.0,
+    "namedSourceParagraphVerseBlocks": 10,
+    "footnoteRetained": null,
+    "textSha256": "876169f10b97dea7e485a6b193182832012645ad42aac39cb605c24f2298cd8e",
+    "classicChapters": [
+      {
+        "id": "page-01",
+        "title": "The Queen Bee",
+        "path": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Queen Bee",
+        "path": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Queen Bee",
+        "path": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Queen Bee",
+        "path": "editions/full-classic/pages/page-04.md"
+      }
+    ],
+    "blockToChapter": {
+      "p001": "page-01",
+      "p002": "page-01",
+      "p003": "page-01",
+      "p004": "page-01",
+      "p005": "page-01",
+      "p006": "page-02",
+      "p007": "page-03",
+      "p008": "page-03",
+      "p009": "page-03",
+      "p010": "page-04"
+    }
+  },
+  "modernWordCount": 812,
+  "visualContinuity": "Young adult prince Finn (source Witling nickname retained as once-used insult, never narrator label): chestnut hair, warm brown eyes, moss-green tunic over cream sleeves, brown trousers and boots, embroidered acorn clasp. Older brothers: short dark hair navy coat, long golden hair russet coat; same human proportion and no armour. Ordinary tiny dark ants (many, realistic six legs), mallard ducks with green-headed drake and two mottled hens (real bird proportions), honeybee queen slightly larger golden-brown abdomen, worker bees small six-legged natural anatomy not human faces; do not imply bees accept human handling. Enchanted grey castle, stone horse statues, gentle silver-haired caretaker; 3 same-age adult princesses with nearly identical blonde braided hair and cream/lilac pastel dresses, one honey-gold ribbon only after awakened (prior selection indistinguishable). The enchanted pearl task, bronze key, three sleepers, bee identifies honey safely from small dish, consent at end; no fire setting, weapons, harm to wildlife, forced marriage. Warm natural watercolour storybook.",
+  "modernCover": {
+    "path": "illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+    "alt": "Finn asks his brothers to leave the little ants alone."
+  },
+  "classicCover": {
+    "path": "illustrations/historic/crane-three-princesses-tailpiece.webp",
+    "alt": "Three young women in an ornate circular portrait."
+  },
+  "editorialNote": "Complete Lucy Crane tale preserves the original insults, threats to wildlife, enchantment and coerced marriages. Original Modern retelling retains kindness, tasks, magical rescue and freely chosen adult marriage; safer honey dishes replace touching sleepers. No animal handling or threats pictured."
+}

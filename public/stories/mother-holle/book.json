@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 2,
+  "id": "mother-holle",
+  "title": "Mother Holle",
+  "description": "A girl helps bread, apples and a wise woman who makes snow.",
+  "catalogueBlurb": "A girl helps bread, apples and a wise woman who makes snow.",
+  "cover": {
+    "path": "illustrations/generated/mother-holle-01-lost-spindle.webp",
+    "alt": "Lotte stands on the garden path and discovers a glowing root arch; the well has a closed cover and a rooster on its rim."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-rooster-tailpiece.webp",
+        "alt": "A rooster stands on the rim of a well within an ornate circular frame."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; actual original Mother Hulda artworks matching named PG19068 1886 edition",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Exact original artwork matched actual physical 1882 printed scan, decoded source WebP and Git bytes. UK and US public domain. Historic well plate is Classic text only; alternate Classic cover is safer original rooster tailpiece, not a publisher cover facsimile."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/mother-holle-01-lost-spindle.webp",
+        "alt": "Lotte stands on the garden path and discovers a glowing root arch; the well has a closed cover and a rooster on its rim."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+        "notes": "Seven final original images, individually visually reviewed by title worker and independent root. Scene02/03 corrected for location continuity; after runtime loss only unavailable 05 and 07 regenerated from exact retained anchors; no superseded asset uploaded. Verified exact selected Drive/WIF bytes. Grouped actual runtime/CI pending."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Everhorn age-seven retelling based on Mother Hulda, Household Stories from the Collection of the Bros. Grimm, Lucy Crane (1842–1882), Macmillan attributed 1886 text PG19068, verified against separately identified original 1882 London Macmillan print",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Original age-seven retelling avoids well-jumping, injury, appearance-based judgments, or harsh punishment; safe magical root arch and washable soot. Kindness, helping others and fairness preserved."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+          "notes": "Seven final original images, individually visually reviewed by title worker and independent root. Scene02/03 corrected for location continuity; after runtime loss only unavailable 05 and 07 regenerated from exact retained anchors; no superseded asset uploaded. Verified exact selected Drive/WIF bytes. Grouped actual runtime/CI pending."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Original age-seven retelling avoids well-jumping, injury, appearance-based judgments, or harsh punishment; safe magical root arch and washable soot. Kindness, helping others and fairness preserved."
+      },
+      "chapters": [
+        {
+          "id": "lost-spindle",
+          "title": "The Lost Spindle",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "bread-and-apples",
+          "title": "The Bread and the Apples",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "mother-hulda-house",
+          "title": "A Welcome at the Door",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "snow-feathers",
+          "title": "Snow from a Feather Bed",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "shower-of-gold",
+          "title": "The Golden Doorway",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "miras-turn",
+          "title": "Mira Tries the Same Path",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "home-again",
+          "title": "Home Again",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Seven final original images, individually visually reviewed by title worker and independent root. Scene02/03 corrected for location continuity; after runtime loss only unavailable 05 and 07 regenerated from exact retained anchors; no superseded asset uploaded. Verified exact selected Drive/WIF bytes. Grouped actual runtime/CI pending."
+          },
+          "chapters": [
+            {
+              "chapterId": "lost-spindle",
+              "illustrations": [
+                {
+                  "id": "generated-01-lost-spindle",
+                  "blockId": "lost-spindle",
+                  "path": "illustrations/generated/mother-holle-01-lost-spindle.webp",
+                  "alt": "Lotte stands on the garden path and discovers a glowing root arch; the well has a closed cover and a rooster on its rim.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "bread-and-apples",
+              "illustrations": [
+                {
+                  "id": "generated-02-bread-and-apples",
+                  "blockId": "bread-and-apples",
+                  "path": "illustrations/generated/mother-holle-02-bread-and-apples.webp",
+                  "alt": "Lotte places a baked loaf on an outdoor table beside baskets of apples with the closed oven and round cottage in the distance.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "mother-hulda-house",
+              "illustrations": [
+                {
+                  "id": "generated-03-mother-hulda-house",
+                  "blockId": "mother-hulda-house",
+                  "path": "illustrations/generated/mother-holle-03-mother-hulda-house.webp",
+                  "alt": "Mother Holle warmly welcomes Lotte beside the golden door of her little round cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "snow-feathers",
+              "illustrations": [
+                {
+                  "id": "generated-04-snow-feathers",
+                  "blockId": "snow-feathers",
+                  "path": "illustrations/generated/mother-holle-04-snow-feathers.webp",
+                  "alt": "Mother Holle and Lotte shake a feather quilt together as magical snowflakes float out the open round window.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "shower-of-gold",
+              "illustrations": [
+                {
+                  "id": "generated-05-shower-of-gold",
+                  "blockId": "shower-of-gold",
+                  "path": "illustrations/generated/mother-holle-05-shower-of-gold.webp",
+                  "alt": "Mother Holle returns Lotte's wooden spindle at the golden doorway as little golden lights turn into coins.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "miras-turn",
+              "illustrations": [
+                {
+                  "id": "generated-06-miras-turn",
+                  "blockId": "miras-turn",
+                  "path": "illustrations/generated/mother-holle-06-miras-turn.webp",
+                  "alt": "Mira passes the bread and apple tree on her way to Mother Holle's round cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-again",
+              "illustrations": [
+                {
+                  "id": "generated-07-home-again",
+                  "blockId": "home-again",
+                  "path": "illustrations/generated/mother-holle-07-home-again.webp",
+                  "alt": "Lotte gently helps Mira clean soot from her apron in their farmhouse garden beside bread, apples and magical snowflakes.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; actual original Mother Hulda artworks matching named PG19068 1886 edition",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Exact original artwork matched actual physical 1882 printed scan, decoded source WebP and Git bytes. UK and US public domain. Historic well plate is Classic text only; alternate Classic cover is safer original rooster tailpiece, not a publisher cover facsimile."
+          },
+          "chapters": [
+            {
+              "chapterId": "snow-feathers",
+              "illustrations": [
+                {
+                  "id": "crane-mother-hulda-headpiece",
+                  "blockId": "snow-feathers",
+                  "path": "illustrations/historic/crane-mother-hulda-headpiece.webp",
+                  "alt": "Two women shaking the feather bed, with snowflakes around them.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 213,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "lost-spindle",
+              "illustrations": [
+                {
+                  "id": "crane-apple-initial",
+                  "blockId": "lost-spindle",
+                  "path": "illustrations/historic/crane-apple-initial.webp",
+                  "alt": "Ornamental initial A surrounded by fruit and foliage.",
+                  "placement": "full-width",
+                  "width": 116,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-again",
+              "illustrations": [
+                {
+                  "id": "crane-rooster-tailpiece",
+                  "blockId": "home-again",
+                  "path": "illustrations/historic/crane-rooster-tailpiece.webp",
+                  "alt": "A rooster stands on the rim of a well within an ornate circular frame.",
+                  "placement": "full-width",
+                  "width": 480,
+                  "height": 589,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Brothers Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Mother Hulda, Household Stories from the Collection of the Bros. Grimm, Lucy Crane (1842–1882), Macmillan attributed 1886 text PG19068, verified against separately identified original 1882 London Macmillan print",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Original complete named Mother Hulda (catalogue approved Mother Holle) with all historic events and language unchanged; 26 source blocks and original footnote, exact comparison against printed source. Classic includes dangerous well situation and historical punishment; age-appropriate Modern default."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; actual original Mother Hulda artworks matching named PG19068 1886 edition",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Exact original artwork matched actual physical 1882 printed scan, decoded source WebP and Git bytes. UK and US public domain. Historic well plate is Classic text only; alternate Classic cover is safer original rooster tailpiece, not a publisher cover facsimile."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Original complete named Mother Hulda (catalogue approved Mother Holle) with all historic events and language unchanged; 26 source blocks and original footnote, exact comparison against printed source. Classic includes dangerous well situation and historical punishment; age-appropriate Modern default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "Mother Hulda",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Mother Hulda",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Mother Hulda",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Mother Hulda",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Mother Hulda",
+          "path": "editions/full-classic/pages/page-05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; actual original Mother Hulda artworks matching named PG19068 1886 edition",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Exact original artwork matched actual physical 1882 printed scan, decoded source WebP and Git bytes. UK and US public domain. Historic well plate is Classic text only; alternate Classic cover is safer original rooster tailpiece, not a publisher cover facsimile."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "crane-mother-hulda-headpiece",
+                  "blockId": "p009",
+                  "path": "illustrations/historic/crane-mother-hulda-headpiece.webp",
+                  "alt": "Two women shaking the feather bed, with snowflakes around them.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 213,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-apple-initial",
+                  "blockId": "p001",
+                  "path": "illustrations/historic/crane-apple-initial.webp",
+                  "alt": "Ornamental initial A surrounded by fruit and foliage.",
+                  "placement": "full-width",
+                  "width": 116,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                },
+                {
+                  "id": "crane-well-plate",
+                  "blockId": "p003",
+                  "path": "illustrations/historic/crane-well-plate.webp",
+                  "alt": "The distressed girl sits beside the well, with the fallen spindle below.",
+                  "placement": "full-width",
+                  "width": 633,
+                  "height": 1024,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "crane-rooster-tailpiece",
+                  "blockId": "p025",
+                  "path": "illustrations/historic/crane-rooster-tailpiece.webp",
+                  "alt": "A rooster stands on the rim of a well within an ornate circular frame.",
+                  "placement": "full-width",
+                  "width": 480,
+                  "height": 589,
+                  "caption": "Illustration by Walter Crane, originally published 1882."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork for Everhorn Story House",
+            "notes": "Seven final original images, individually visually reviewed by title worker and independent root. Scene02/03 corrected for location continuity; after runtime loss only unavailable 05 and 07 regenerated from exact retained anchors; no superseded asset uploaded. Verified exact selected Drive/WIF bytes. Grouped actual runtime/CI pending."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-lost-spindle",
+                  "blockId": "p001",
+                  "path": "illustrations/generated/mother-holle-01-lost-spindle.webp",
+                  "alt": "Lotte stands on the garden path and discovers a glowing root arch; the well has a closed cover and a rooster on its rim.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-bread-and-apples",
+                  "blockId": "p005",
+                  "path": "illustrations/generated/mother-holle-02-bread-and-apples.webp",
+                  "alt": "Lotte places a baked loaf on an outdoor table beside baskets of apples with the closed oven and round cottage in the distance.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-03-mother-hulda-house",
+                  "blockId": "p008",
+                  "path": "illustrations/generated/mother-holle-03-mother-hulda-house.webp",
+                  "alt": "Mother Holle warmly welcomes Lotte beside the golden door of her little round cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-04-snow-feathers",
+                  "blockId": "p009",
+                  "path": "illustrations/generated/mother-holle-04-snow-feathers.webp",
+                  "alt": "Mother Holle and Lotte shake a feather quilt together as magical snowflakes float out the open round window.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-05-shower-of-gold",
+                  "blockId": "p013",
+                  "path": "illustrations/generated/mother-holle-05-shower-of-gold.webp",
+                  "alt": "Mother Holle returns Lotte's wooden spindle at the golden doorway as little golden lights turn into coins.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-06-miras-turn",
+                  "blockId": "p017",
+                  "path": "illustrations/generated/mother-holle-06-miras-turn.webp",
+                  "alt": "Mira passes the bread and apple tree on her way to Mother Holle's round cottage.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-07-home-again",
+                  "blockId": "p025",
+                  "path": "illustrations/generated/mother-holle-07-home-again.webp",
+                  "alt": "Lotte gently helps Mira clean soot from her apron in their farmhouse garden beside bread, apples and magical snowflakes.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

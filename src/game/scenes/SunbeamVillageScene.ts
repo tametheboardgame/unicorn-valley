@@ -1,3 +1,4 @@
+import { SceneryDrawing } from '../world/WorldScenery';
 import { AREAS } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { WILLOW_GARDEN_PLANTED_FLAG } from '../../content/r2Quests';
@@ -5,7 +6,14 @@ import { gameEventBus } from '../events/GameEventBus';
 import { moonflowerArt, preloadMoonflowers } from '../world/MoonflowerArt';
 import { varieties } from '../world/MoonflowerCycle';
 import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
-import { GAME_WIDTH } from '../config/gameConstants';
+import {
+  chessInlay,
+  chessSign,
+  sparkle,
+  sunMedallion,
+  candyPin,
+  villageFlowers,
+} from '../world/SunbeamDetails';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
@@ -106,7 +114,6 @@ export class SunbeamVillageScene extends Phaser.Scene {
     camera.setBounds(0, 0, map.width, map.height);
     followExplorationPlayer(this, this.player.sprite);
 
-    this.createHud();
     registerSunbeamVillageInteractions(this);
     void this.createPipStoryHandoff(save);
 
@@ -275,14 +282,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
           this.add.ellipse(0, 18, 48, 22, 0x806b58, 0.18),
           this.add.rectangle(0, 0, 22, 34, 0xc7b08b, 1).setStrokeStyle(3, 0x9b8268, 0.9),
           this.add.circle(0, -22, 16, 0xe8cf84, 1).setStrokeStyle(3, 0xb99755, 0.9),
-          this.add
-            .text(0, -23, '✦', {
-              color: '#fff5cf',
-              fontFamily: 'system-ui, sans-serif',
-              fontSize: '14px',
-              fontStyle: 'bold',
-            })
-            .setOrigin(0.5),
+          sparkle(this, 0, -23, 14),
         ])
         .setName(`sunbeam-composition:${name}`)
         .setDepth(SUNBEAM_VILLAGE_LAYERS.plaza + 0.1);
@@ -309,10 +309,9 @@ export class SunbeamVillageScene extends Phaser.Scene {
   }
 
   private createPathNetwork(): void {
-    const graphics = this.add
-      .graphics()
-      .setName('sunbeam-composition:path-network')
-      .setDepth(SUNBEAM_VILLAGE_LAYERS.path);
+    // Keep the original two passes across the whole path network. Only
+    // submit branches whose rounded caps can reach the current view.
+    let layer = 0;
     const {
       mainApproaches,
       shopBranches,
@@ -343,6 +342,25 @@ export class SunbeamVillageScene extends Phaser.Scene {
         return;
       }
 
+      const xs = points.map((p) => p.x);
+      const ys = points.map((p) => p.y);
+      const pad = width / 2 + 4;
+      const graphics = this.add
+        .existing(
+          new SceneryDrawing(this, [
+            Math.min(...xs) - pad,
+            Math.min(...ys) - pad,
+            Math.max(...xs) + pad,
+            Math.max(...ys) + pad,
+          ]),
+        )
+        .setName(
+          layer === 0
+            ? 'sunbeam-composition:path-network'
+            : 'sunbeam-composition:path-network:' + layer,
+        )
+        .setDepth(SUNBEAM_VILLAGE_LAYERS.path);
+      layer += 1;
       graphics.lineStyle(width, colour, alpha);
       graphics.beginPath();
       graphics.moveTo(first.x, first.y);
@@ -371,7 +389,14 @@ export class SunbeamVillageScene extends Phaser.Scene {
   private createChessPlaza(): void {
     const { centre, width, height, table, sign, seating } = SUNBEAM_VILLAGE_LAYOUT.chessPlaza;
     const ground = this.add
-      .graphics()
+      .existing(
+        new SceneryDrawing(this, [
+          centre.x - width / 2 - 12,
+          centre.y - height / 2 - 12,
+          centre.x + width / 2 + 12,
+          centre.y + height / 2 + 12,
+        ]),
+      )
       .setName('sunbeam-composition:chess-plaza:ground')
       .setDepth(SUNBEAM_VILLAGE_LAYERS.plaza + 0.02);
 
@@ -434,67 +459,16 @@ export class SunbeamVillageScene extends Phaser.Scene {
       this.add.rectangle(0, -11, 112, 80, 0xf0d8aa, 1).setStrokeStyle(3, 0x6d5140, 0.96),
     ];
 
-    const boardWidth = 104;
-    const boardHeight = 72;
-    const squareWidth = boardWidth / 8;
-    const squareHeight = boardHeight / 8;
-    const boardY = -11;
-    for (let row = 0; row < 8; row += 1) {
-      for (let col = 0; col < 8; col += 1) {
-        tableObjects.push(
-          this.add.rectangle(
-            (col - 3.5) * squareWidth,
-            boardY + (row - 3.5) * squareHeight,
-            squareWidth,
-            squareHeight,
-            (row + col) % 2 === 0 ? 0xffedc9 : 0x80604d,
-            1,
-          ),
-        );
-      }
-    }
-
-    const whiteBack = ['♖', '♘', '♗', '♕', '♔', '♗', '♘', '♖'] as const;
-    const blackBack = ['♜', '♞', '♝', '♛', '♚', '♝', '♞', '♜'] as const;
-    for (let row = 0; row < 8; row += 1) {
-      for (const [col, glyph, colour, stroke] of [
-        [0, whiteBack[row], '#fff8df', '#6a5144'],
-        [1, '♙', '#fff8df', '#6a5144'],
-        [6, '♟', '#493a35', '#f2dfb5'],
-        [7, blackBack[row], '#493a35', '#f2dfb5'],
-      ] as const) {
-        tableObjects.push(
-          this.add
-            .text((col - 3.5) * squareWidth, boardY + (row - 3.5) * squareHeight - 1, glyph, {
-              color: colour,
-              fontFamily: 'Georgia, serif',
-              fontSize: '11px',
-              fontStyle: 'bold',
-              stroke,
-              strokeThickness: 1,
-            })
-            .setOrigin(0.5),
-        );
-      }
-    }
-
+    tableObjects.push(chessInlay(this));
     villageScenery(this, table.x, table.y, tableObjects, 144)
       .setName('sunbeam-composition:chess-plaza:table')
       .setDepth(worldDepthForY(table.y + 46, 0.25));
 
-    const signBoard = this.add.graphics();
-    signBoard.fillStyle(0xfff0c7, 1);
-    signBoard.fillRoundedRect(-sign.width / 2, -34, sign.width, 58, 12);
-    signBoard.lineStyle(5, 0x80583f, 0.96);
-    signBoard.strokeRoundedRect(-sign.width / 2, -34, sign.width, 58, 12);
-
     this.add
       .container(sign.x, sign.y, [
-        this.add.rectangle(-58, 30, 12, 64, 0x80583f, 1),
-        this.add.rectangle(58, 30, 12, 64, 0x80583f, 1),
-        signBoard,
+        chessSign(this, sign.width),
         this.add
-          .text(0, -6, '♟  SUNBEAM CHESS', {
+          .text(12, -6, 'SUNBEAM CHESS', {
             color: '#674b3f',
             fontFamily: 'Georgia, serif',
             fontSize: '15px',
@@ -595,20 +569,12 @@ export class SunbeamVillageScene extends Phaser.Scene {
         })
         .setName('sunbeam-composition:village-boundary:locked-south-gate:sign:text')
         .setOrigin(0.5),
-      this.add
-        .text(candySignX - 110, candySignY - 2, '🍭', {
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '26px',
-        })
-        .setName('sunbeam-composition:village-boundary:locked-south-gate:lollipop:left')
-        .setOrigin(0.5),
-      this.add
-        .text(candySignX + 110, candySignY - 2, '🍬', {
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '25px',
-        })
-        .setName('sunbeam-composition:village-boundary:locked-south-gate:candy:right')
-        .setOrigin(0.5),
+      candyPin(this, candySignX - 110, candySignY - 2, false).setName(
+        'sunbeam-composition:village-boundary:locked-south-gate:lollipop:left',
+      ),
+      candyPin(this, candySignX + 110, candySignY - 2, true).setName(
+        'sunbeam-composition:village-boundary:locked-south-gate:candy:right',
+      ),
     ];
 
     this.add
@@ -805,22 +771,8 @@ export class SunbeamVillageScene extends Phaser.Scene {
           fontStyle: 'bold',
         })
         .setOrigin(0.5),
-      this.add
-        .text(-100, -104, '✦', {
-          color: '#fff2b2',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5),
-      this.add
-        .text(148, -104, '✦', {
-          color: '#fff2b2',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5),
+      sparkle(this, -100, -104, 18),
+      sparkle(this, 148, -104, 18),
     );
 
     villageScenery(this, building.x, building.y, objects, 420)
@@ -979,14 +931,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
       this.add.circle(0, 0, 110, 0x8fb9c5, 1),
       this.add.circle(0, 0, 86, repaired ? 0xb8f3f4 : 0x9fe6ed, 1),
       this.add.circle(0, 0, 38, 0xffdc77, 1),
-      this.add
-        .text(0, 0, '☀', {
-          color: '#fff5c4',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '38px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5),
+      sunMedallion(this),
     ];
     if (repaired) {
       for (const [sparkleX, sparkleY] of [
@@ -995,16 +940,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
         [-78, 38],
         [64, 52],
       ] as const) {
-        objects.push(
-          this.add
-            .text(sparkleX, sparkleY, '✦', {
-              color: '#fff2a8',
-              fontFamily: 'system-ui, sans-serif',
-              fontSize: '22px',
-              fontStyle: 'bold',
-            })
-            .setOrigin(0.5),
-        );
+        objects.push(sparkle(this, sparkleX, sparkleY, 22, 0xfff2a8));
       }
     }
     this.add
@@ -1107,7 +1043,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
       this.add.circle(sign.x + 126, sign.y, 8, 0xffe48b, 0.96),
     );
 
-    villageScenery(this, x, y, objects, 380)
+    villageScenery(this, x, y, objects, 380, 226)
       .setName('sunbeam-composition:willow-garden')
       .setDepth(SUNBEAM_VILLAGE_LAYERS.groundDetail);
   }
@@ -1394,16 +1330,7 @@ export class SunbeamVillageScene extends Phaser.Scene {
       [52, 116, 0xd59bd9],
       [86, 132, 0xf09ab4],
     ] as const) {
-      playObjects.push(
-        this.add
-          .text(x, y, '✦', {
-            color: `#${colour.toString(16).padStart(6, '0')}`,
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '24px',
-            fontStyle: 'bold',
-          })
-          .setOrigin(0.5),
-      );
+      playObjects.push(sparkle(this, x, y, 24, colour));
     }
 
     for (const shrub of playground.shrubs) {
@@ -1466,6 +1393,14 @@ export class SunbeamVillageScene extends Phaser.Scene {
           .setStrokeStyle(4, 0x5f503f, 0.92),
         this.add.circle(gatePostX, -150, 22, accent, 1).setStrokeStyle(4, 0xfff3cf, 0.9),
         this.add.circle(gatePostX, 150, 22, accent, 1).setStrokeStyle(4, 0xfff3cf, 0.9),
+      ];
+      villageScenery(this, x, y, objects, 180)
+        .setName(`sunbeam-composition:gateway:${id}`)
+        .setDepth(SUNBEAM_VILLAGE_LAYERS.gateway);
+
+      // The supports finish above the road. Sort them separately from the
+      // southern gatepost, which can legitimately cover a passing traveller.
+      const sign = [
         this.add.rectangle(boardX - supportOffset, supportY, 9, 58, 0x755640, 1),
         this.add.rectangle(boardX + supportOffset, supportY, 9, 58, 0x755640, 1),
         this.add
@@ -1483,10 +1418,9 @@ export class SunbeamVillageScene extends Phaser.Scene {
           .setOrigin(0.5),
       ];
 
-      this.add
-        .container(x, y, objects)
-        .setName(`sunbeam-composition:gateway:${id}`)
-        .setDepth(SUNBEAM_VILLAGE_LAYERS.gateway);
+      villageScenery(this, x, y, sign, 452, 190)
+        .setName(`sunbeam-composition:gateway:${id}:waymark`)
+        .setDepth(worldDepthForY(y + supportY + 29));
     };
 
     createGate('moonflower-glade', west.x + 5, west.y, 'MOONFLOWER GLADE', 'west');
@@ -1536,38 +1470,8 @@ export class SunbeamVillageScene extends Phaser.Scene {
         .setDepth(worldDepthForY(shrub.y + 18, -0.45));
     }
 
-    const flowerOffsets = [
-      [-0.34, 0.08],
-      [-0.16, -0.13],
-      [0.02, 0.1],
-      [0.2, -0.12],
-      [0.36, 0.07],
-    ] as const;
-
     for (const bed of flowerBeds) {
-      const objects: Phaser.GameObjects.GameObject[] = [
-        this.add
-          .ellipse(0, 4, bed.width, bed.height, 0xc99d70, 1)
-          .setStrokeStyle(4, 0x8f6a4e, 0.92),
-        this.add.ellipse(0, 1, bed.width - 14, bed.height - 14, 0x78543e, 1),
-      ];
-
-      for (const [index, [xRatio, yRatio]] of flowerOffsets.entries()) {
-        const x = xRatio * bed.width;
-        const y = yRatio * bed.height;
-        const colour = bed.palette[index % bed.palette.length];
-
-        objects.push(
-          this.add.rectangle(x, y + 7, 4, 18, 0x5f9155, 1),
-          this.add.circle(x - 6, y, 6, colour, 1),
-          this.add.circle(x + 6, y, 6, colour, 1),
-          this.add.circle(x, y - 6, 6, colour, 1),
-          this.add.circle(x, y + 6, 6, colour, 1),
-          this.add.circle(x, y, 4, 0xffe9a6, 1),
-        );
-      }
-
-      villageScenery(this, bed.x, bed.y, objects, 150)
+      villageScenery(this, bed.x, bed.y, [villageFlowers(this, bed)], 150)
         .setName(`sunbeam-landscaping:flower-bed:${bed.id}`)
         .setDepth(worldDepthForY(bed.y + bed.height / 2, -0.5));
     }
@@ -1598,20 +1502,5 @@ export class SunbeamVillageScene extends Phaser.Scene {
     graphics.fillRect(0, 0, 2, 2);
     graphics.generateTexture(COLLISION_TEXTURE_KEY, 2, 2);
     graphics.destroy();
-  }
-
-  private createHud(): void {
-    this.add
-      .text(GAME_WIDTH / 2, 24, 'Sunbeam Village', {
-        color: '#5f4756',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '27px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff7dff2',
-        padding: { x: 18, y: 9 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(SUNBEAM_VILLAGE_LAYERS.ui);
   }
 }

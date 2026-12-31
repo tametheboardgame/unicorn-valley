@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1rzM8w2666_inVZTNZ0lsHuCDB2P13LcL"
+  },
+  "expectedSourceName": "everhorn-story-house-b04-anne-of-green-gables-16-green-hair.png",
+  "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-16-green-hair.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

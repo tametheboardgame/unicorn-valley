@@ -1,0 +1,110 @@
+[
+  {
+    "titleId": "the-steadfast-tin-soldier",
+    "pdfLeaf": 488,
+    "printPage": 454,
+    "cropFractions": [0.255, 0.319, 0.81, 0.58],
+    "path": "the-steadfast-tin-soldier/illustrations/historic/tegner-leaf-488.webp",
+    "alt": "A tin soldier casting mould and old spoon.",
+    "paragraph": 1,
+    "modernBlock": "tin-brothers",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Narrative introductory ornament, exact source caption identifies soldiers made from same spoon.",
+    "outputSha256": "a8d6008c939605d134f3803ec72fc4d7815c6bec0596c8902f9e19c2cfb82af0",
+    "gitBlobSha": "eb362de0afb3d197d4ee73b64424bd9644b32f65",
+    "bytes": 25242,
+    "dimensions": [545, 394],
+    "status": "visual_pass",
+    "visualEvidence": "Actual crop viewed at decoded native dimensions; no scene mismatch. Source art retained as historically attributed, not a modern generated illustration.",
+    "classicPlacement": {
+      "chapterId": "page-01",
+      "blockId": "original-p001"
+    },
+    "modernPlacement": {
+      "chapterId": "birthday-box",
+      "blockId": "tin-brothers"
+    }
+  },
+  {
+    "titleId": "the-steadfast-tin-soldier",
+    "pdfLeaf": 489,
+    "printPage": 455,
+    "cropFractions": [0.13, 0.052, 0.84, 0.25],
+    "path": "the-steadfast-tin-soldier/illustrations/historic/tegner-leaf-489.webp",
+    "alt": "Rows of little tin soldiers, one standing on one leg.",
+    "paragraph": 1,
+    "modernBlock": "tin-brothers",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Narrative headpiece depicts actual toy soldiers, not functional weapon instructions.",
+    "outputSha256": "cddc1ca64d12778601ef6223a97baf55b8197e9c22b79f1770e4ab4595b2ac7f",
+    "gitBlobSha": "6c4da68e633da361cba8087c4f75c9be1f29e3a8",
+    "bytes": 40938,
+    "dimensions": [697, 299],
+    "status": "visual_pass",
+    "visualEvidence": "Actual crop viewed at decoded native dimensions; no scene mismatch. Source art retained as historically attributed, not a modern generated illustration.",
+    "classicPlacement": {
+      "chapterId": "page-01",
+      "blockId": "original-p001"
+    },
+    "modernPlacement": {
+      "chapterId": "birthday-box",
+      "blockId": "tin-brothers"
+    }
+  },
+  {
+    "titleId": "the-steadfast-tin-soldier",
+    "pdfLeaf": 491,
+    "printPage": 457,
+    "cropFractions": [0.09, 0.06, 0.86, 0.808],
+    "path": "the-steadfast-tin-soldier/illustrations/historic/tegner-leaf-491.webp",
+    "alt": "A toy goblin springs out of its box while a paper dancer stands by a cardboard castle.",
+    "paragraph": 3,
+    "modernBlock": "jack-in-box",
+    "classicOnly": false,
+    "coverCandidate": true,
+    "selectionNotes": "Period toy illustration; the dancer, soldier, goblin and other toys are all on the table.",
+    "outputSha256": "b50a8fdfeaf15731747f2208bdbd9147eb28d09f680d7186b461aa0885a1085c",
+    "gitBlobSha": "0b38623525f8bc4e2db5de4ca0b5c24c1b9cff41",
+    "bytes": 160262,
+    "dimensions": [755, 1126],
+    "status": "visual_pass",
+    "visualEvidence": "Actual crop viewed at decoded native dimensions; no scene mismatch. Source art retained as historically attributed, not a modern generated illustration.",
+    "classicPlacement": {
+      "chapterId": "page-03",
+      "blockId": "original-p003"
+    },
+    "modernPlacement": {
+      "chapterId": "midnight-toys",
+      "blockId": "jack-in-box"
+    }
+  },
+  {
+    "titleId": "the-steadfast-tin-soldier",
+    "pdfLeaf": 493,
+    "printPage": 459,
+    "cropFractions": [0.067, 0.23, 0.83, 0.603],
+    "path": "the-steadfast-tin-soldier/illustrations/historic/tegner-leaf-493.webp",
+    "alt": "A clothed water-rat calls after the tiny soldier’s paper boat in the drain.",
+    "paragraph": 6,
+    "modernBlock": "water-rat",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Rat is a fantasy clothed figure. No actual injury or fire.",
+    "outputSha256": "a599a4d9ca4044166143e81b8f77f5f0e35bd166e179da6db63dec9556845a2b",
+    "gitBlobSha": "caf71206b8106737d67ed892645b8991e99eaeb3",
+    "bytes": 110652,
+    "dimensions": [749, 563],
+    "status": "visual_pass",
+    "visualEvidence": "Actual crop viewed at decoded native dimensions; no scene mismatch. Source art retained as historically attributed, not a modern generated illustration.",
+    "classicPlacement": {
+      "chapterId": "page-06",
+      "blockId": "original-p006"
+    },
+    "modernPlacement": {
+      "chapterId": "the-drain-and-the-fish",
+      "blockId": "water-rat"
+    }
+  }
+]

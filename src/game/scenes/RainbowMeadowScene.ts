@@ -1,3 +1,4 @@
+import { meadowFlowers, meadowTree } from '../world/MeadowPlanting';
 import { dottie } from '../../content/valleyCritters';
 import { preloadCritter, visitCritter } from '../world/ValleyCritter';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
@@ -646,22 +647,9 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   private createGroves(): void {
-    for (const tree of RAINBOW_MEADOW_LAYOUT.scenery.trees) {
-      this.createMeadowTree(tree.id, tree.x, tree.y, tree.scale);
-    }
-  }
-
-  private createMeadowTree(id: string, x: number, y: number, scale: number): void {
-    const trunk = this.add.rectangle(0, -48, 34, 96, 0x896349, 1);
-    const left = this.add.circle(-38, -116, 68, 0x5e9d64, 1);
-    const right = this.add.circle(42, -110, 76, 0x68aa68, 1);
-    const top = this.add.circle(3, -164, 82, 0x78b970, 1);
-    const blossom = this.add.circle(48, -150, 14, 0xffc7df, 0.78);
-    this.add
-      .container(x, y, [trunk, left, right, top, blossom])
-      .setName(`rainbow-meadow:tree:${id}`)
-      .setScale(scale)
-      .setDepth(worldDepthForY(y, 0.25));
+    RAINBOW_MEADOW_LAYOUT.scenery.trees.forEach((tree, index) =>
+      meadowTree(this, tree.id, tree.x, tree.y, tree.scale, index % 2),
+    );
   }
 
   private createSunbeamVillageSign(): void {
@@ -774,86 +762,9 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   private createMeadowFlowers(): void {
-    const palettes = [
-      [0xd8c4ee, 0x92cfe1, 0xf7f0d0],
-      [0xa9d8ea, 0xe5c7ef, 0xf4d58a],
-      [0xf0d7e8, 0x9bcfbd, 0xc8b4e8],
-    ] as const;
-    const bloomOffsets = [
-      { x: -24, y: 2, scale: 0.86 },
-      { x: -8, y: -12, scale: 1 },
-      { x: 10, y: 4, scale: 0.78 },
-      { x: 26, y: -7, scale: 0.9 },
-      { x: 2, y: -29, scale: 0.68 },
-    ] as const;
-
-    RAINBOW_MEADOW_LAYOUT.scenery.flowerClusters.forEach(({ x, y }, clusterIndex) => {
-      const depth = worldDepthForY(y, -0.2);
-      const stems = this.add.graphics();
-      stems.lineStyle(3, 0x5d9563, 0.88);
-      stems.fillStyle(0x75a66e, 0.78);
-
-      bloomOffsets.forEach((bloom, bloomIndex) => {
-        const stemBaseY = 18 + (bloomIndex % 2) * 3;
-        stems.lineBetween(bloom.x, stemBaseY, bloom.x + 2, bloom.y + 4);
-        stems.fillEllipse(bloom.x - 5, bloom.y + 11, 11, 5);
-        stems.fillEllipse(bloom.x + 7, bloom.y + 15, 10, 5);
-      });
-
-      const children: Phaser.GameObjects.GameObject[] = [stems];
-      const palette = palettes[clusterIndex % palettes.length] ?? palettes[0];
-
-      bloomOffsets.forEach((bloom, bloomIndex) => {
-        const colour = palette[(clusterIndex + bloomIndex) % palette.length] ?? palette[0];
-        const kind = (clusterIndex + bloomIndex) % 3;
-
-        if (kind === 0) {
-          const petals = [0, 72, 144, 216, 288].map((angle) =>
-            this.add
-              .ellipse(
-                bloom.x + Math.cos(Phaser.Math.DegToRad(angle)) * 7 * bloom.scale,
-                bloom.y + Math.sin(Phaser.Math.DegToRad(angle)) * 7 * bloom.scale,
-                8 * bloom.scale,
-                14 * bloom.scale,
-                colour,
-                0.94,
-              )
-              .setAngle(angle + 90),
-          );
-          children.push(...petals);
-          children.push(this.add.circle(bloom.x, bloom.y, 3.5 * bloom.scale, 0xf2cf75, 0.98));
-        } else if (kind === 1) {
-          const bell = this.add
-            .triangle(
-              bloom.x,
-              bloom.y,
-              -8 * bloom.scale,
-              -6 * bloom.scale,
-              8 * bloom.scale,
-              -6 * bloom.scale,
-              0,
-              10 * bloom.scale,
-              colour,
-              0.94,
-            )
-            .setAngle(bloomIndex % 2 === 0 ? -8 : 9);
-          children.push(bell);
-          children.push(
-            this.add.circle(bloom.x, bloom.y - 6 * bloom.scale, 3 * bloom.scale, 0xf4e6b0, 0.92),
-          );
-        } else {
-          children.push(
-            this.add.star(bloom.x, bloom.y, 5, 3.5 * bloom.scale, 9 * bloom.scale, colour, 0.94),
-          );
-          children.push(this.add.circle(bloom.x, bloom.y, 2.5 * bloom.scale, 0xffefb5, 0.96));
-        }
-      });
-
-      this.add
-        .container(x, y, children)
-        .setName(`rainbow-meadow:wildflower-clump:${clusterIndex}`)
-        .setDepth(depth);
-    });
+    RAINBOW_MEADOW_LAYOUT.scenery.flowerClusters.forEach(({ x, y }, index) =>
+      meadowFlowers(this, x, y, index),
+    );
   }
 
   private createCollisionMap(): Phaser.Physics.Arcade.StaticGroup {

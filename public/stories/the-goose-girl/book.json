@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 2,
+  "id": "the-goose-girl",
+  "title": "The Goose Girl",
+  "description": "A brave princess, a magical horse and a flock of geese help uncover a secret.",
+  "catalogueBlurb": "A brave princess, a magical horse and a flock of geese help uncover a secret.",
+  "cover": {
+    "path": "illustrations/generated/the-goose-girl-01-mothers-gift.webp",
+    "alt": "The queen gives her golden-haired daughter a white handkerchief embroidered with three red hearts, with the two horses and waiting-woman nearby."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/crane-geese-headpiece.webp",
+        "alt": "The princess and Conrad guide a flock of geese beneath trees."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+        "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-goose-girl-01-mothers-gift.webp",
+        "alt": "The queen gives her golden-haired daughter a white handkerchief embroidered with three red hearts, with the two horses and waiting-woman nearby."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Nine original modern scenes visually inspected and exact source Drive/WIF output digests verified. Only four text-compatible generated scenes mapped to Full Classic. Historical Crane art and separate contextual content notes retained."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "courage", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original age-seven Everhorn retelling based on Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Nine original modern scenes visually inspected and exact source Drive/WIF output digests verified. Only four text-compatible generated scenes mapped to Full Classic. Historical Crane art and separate contextual content notes retained."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Modern edition deliberately adapts frightening content, coercion and endings for younger readers; Classic original remains complete."
+      },
+      "chapters": [
+        {
+          "id": "mothers-gift",
+          "title": "A Mother's Gift",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "lost-handkerchief",
+          "title": "The Lost Handkerchief",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "false-princess",
+          "title": "A False Princess",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "friend-by-gate",
+          "title": "A Friend by the Gate",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "the-wind",
+          "title": "The Wind and the Hat",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "kings-discovery",
+          "title": "The King's Discovery",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "secret-told-to-iron",
+          "title": "A Secret Told to Iron",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "truth-at-last",
+          "title": "The Truth at Last",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "free-to-choose",
+          "title": "Free to Choose",
+          "path": "chapters/09.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Nine original modern scenes visually inspected and exact source Drive/WIF output digests verified. Only four text-compatible generated scenes mapped to Full Classic. Historical Crane art and separate contextual content notes retained."
+          },
+          "chapters": [
+            {
+              "chapterId": "mothers-gift",
+              "illustrations": [
+                {
+                  "id": "generated-01-mothers-gift",
+                  "blockId": "mothers-gift",
+                  "path": "illustrations/generated/the-goose-girl-01-mothers-gift.webp",
+                  "alt": "The queen gives her golden-haired daughter a white handkerchief embroidered with three red hearts, with the two horses and waiting-woman nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "lost-handkerchief",
+              "illustrations": [
+                {
+                  "id": "generated-02-lost-handkerchief",
+                  "blockId": "lost-handkerchief",
+                  "path": "illustrations/generated/the-goose-girl-02-lost-handkerchief.webp",
+                  "alt": "The princess reaches from a shallow brook’s bank towards her floating three-heart handkerchief, while the waiting-woman holds a golden cup.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "false-princess",
+              "illustrations": [
+                {
+                  "id": "generated-03-false-princess",
+                  "blockId": "false-princess",
+                  "path": "illustrations/generated/the-goose-girl-03-false-princess.webp",
+                  "alt": "The auburn-haired waiting-woman wears the stolen blue royal gown beside grey Falada, as the prince greets her; the true princess stands in brown clothes beside the bay horse.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "friend-by-gate",
+              "illustrations": [
+                {
+                  "id": "generated-04-friend-by-gate",
+                  "blockId": "friend-by-gate",
+                  "path": "illustrations/generated/the-goose-girl-04-friend-by-gate.webp",
+                  "alt": "The princess speaks to the living grey horse Falada at the stable paddock beside the stone gateway, with the stable-keeper and white geese nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-wind",
+              "illustrations": [
+                {
+                  "id": "generated-05-the-wind",
+                  "blockId": "the-wind",
+                  "path": "illustrations/generated/the-goose-girl-05-the-wind.webp",
+                  "alt": "The princess combs her golden hair under a willow as Conrad runs after his windblown olive hat and white geese gather nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "kings-discovery",
+              "illustrations": [
+                {
+                  "id": "generated-06-kings-discovery",
+                  "blockId": "kings-discovery",
+                  "path": "illustrations/generated/the-goose-girl-06-kings-discovery.webp",
+                  "alt": "The grey-bearded king watches from behind a tree as the princess combs her hair and Conrad chases his hat in the goose meadow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "secret-told-to-iron",
+              "illustrations": [
+                {
+                  "id": "generated-07-secret-told-to-iron",
+                  "blockId": "secret-told-to-iron",
+                  "path": "illustrations/generated/the-goose-girl-07-secret-told-to-iron.webp",
+                  "alt": "The princess tells her story beside a closed cold iron stove, while the kindly king listens from the doorway.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "truth-at-last",
+              "illustrations": [
+                {
+                  "id": "generated-08-truth-at-last",
+                  "blockId": "truth-at-last",
+                  "path": "illustrations/generated/the-goose-girl-08-truth-at-last.webp",
+                  "alt": "At the banquet the golden-haired princess wears her restored blue gown, the prince wears green, the waiting-woman wears garnet, and the king speaks calmly.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "free-to-choose",
+              "illustrations": [
+                {
+                  "id": "generated-09-free-to-choose",
+                  "blockId": "free-to-choose",
+                  "path": "illustrations/generated/the-goose-girl-09-free-to-choose.webp",
+                  "alt": "The princess and prince stroll together in the flower-filled castle garden with the living grey horse Falada and white geese.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Modern images with separately attributed 1882 Walter Crane illustrations",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Historic + Modern alternate uses actual compatible source artwork; historical credit displayed per image."
+          },
+          "chapters": [
+            {
+              "chapterId": "mothers-gift",
+              "illustrations": [
+                {
+                  "id": "generated-01-mothers-gift",
+                  "blockId": "mothers-gift",
+                  "path": "illustrations/generated/the-goose-girl-01-mothers-gift.webp",
+                  "alt": "The queen gives her golden-haired daughter a white handkerchief embroidered with three red hearts, with the two horses and waiting-woman nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "lost-handkerchief",
+              "illustrations": [
+                {
+                  "id": "generated-02-lost-handkerchief",
+                  "blockId": "lost-handkerchief",
+                  "path": "illustrations/generated/the-goose-girl-02-lost-handkerchief.webp",
+                  "alt": "The princess reaches from a shallow brook’s bank towards her floating three-heart handkerchief, while the waiting-woman holds a golden cup.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "false-princess",
+              "illustrations": [
+                {
+                  "id": "generated-03-false-princess",
+                  "blockId": "false-princess",
+                  "path": "illustrations/generated/the-goose-girl-03-false-princess.webp",
+                  "alt": "The auburn-haired waiting-woman wears the stolen blue royal gown beside grey Falada, as the prince greets her; the true princess stands in brown clothes beside the bay horse.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "friend-by-gate",
+              "illustrations": [
+                {
+                  "id": "generated-04-friend-by-gate",
+                  "blockId": "friend-by-gate",
+                  "path": "illustrations/generated/the-goose-girl-04-friend-by-gate.webp",
+                  "alt": "The princess speaks to the living grey horse Falada at the stable paddock beside the stone gateway, with the stable-keeper and white geese nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-wind",
+              "illustrations": [
+                {
+                  "id": "crane-geese-headpiece",
+                  "path": "illustrations/historic/crane-geese-headpiece.webp",
+                  "alt": "The princess and Conrad guide a flock of geese beneath trees.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 216,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "the-wind"
+                }
+              ]
+            },
+            {
+              "chapterId": "kings-discovery",
+              "illustrations": [
+                {
+                  "id": "generated-06-kings-discovery",
+                  "blockId": "kings-discovery",
+                  "path": "illustrations/generated/the-goose-girl-06-kings-discovery.webp",
+                  "alt": "The grey-bearded king watches from behind a tree as the princess combs her hair and Conrad chases his hat in the goose meadow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "secret-told-to-iron",
+              "illustrations": [
+                {
+                  "id": "generated-07-secret-told-to-iron",
+                  "blockId": "secret-told-to-iron",
+                  "path": "illustrations/generated/the-goose-girl-07-secret-told-to-iron.webp",
+                  "alt": "The princess tells her story beside a closed cold iron stove, while the kindly king listens from the doorway.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "truth-at-last",
+              "illustrations": [
+                {
+                  "id": "generated-08-truth-at-last",
+                  "blockId": "truth-at-last",
+                  "path": "illustrations/generated/the-goose-girl-08-truth-at-last.webp",
+                  "alt": "At the banquet the golden-haired princess wears her restored blue gown, the prince wears green, the waiting-woman wears garnet, and the king speaks calmly.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "free-to-choose",
+              "illustrations": [
+                {
+                  "id": "generated-09-free-to-choose",
+                  "blockId": "free-to-choose",
+                  "path": "illustrations/generated/the-goose-girl-09-free-to-choose.webp",
+                  "alt": "The princess and prince stroll together in the flower-filled castle garden with the living grey horse Falada and white geese.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Jacob and Wilhelm Grimm, translated by Lucy Crane",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Household Stories from the Collection of the Bros. Grimm, translated by Lucy Crane (1842–1882), illustrated by Walter Crane (1845–1915), Macmillan & Co., London, 1882; complete Gutenberg 19068 Lucy Crane 1886 edition transcription verified against 1882 printed scan, complete The Goose Girl text",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "All attributed source prose and verse retained, visually compared to original print; punctuation from named PG transcription. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+          "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete attributed text arrangement"
+        },
+        "originalPublicationYear": 1882,
+        "curatorNotes": "Historical language and original events remain unchanged, including coercion, threatening events and historical punishments. The Modern edition is age-appropriate default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Goose Girl",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Goose Girl (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Goose Girl (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Goose Girl (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Goose Girl (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Goose Girl (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Goose Girl (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Goose Girl (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "The Goose Girl (continued)",
+          "path": "editions/full-classic/pages/page-09.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Walter Crane (1845–1915), Household Stories from the Collection of the Bros. Grimm, Macmillan, London, 1882; PG19068 matching 1886 edition",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/19068",
+            "notes": "Actual published artworks matched to independent physical first-print scan. UK/US public domain. Historical interior artwork used as alternate cover, not claimed as an original separate cover."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "crane-geese-headpiece",
+                  "path": "illustrations/historic/crane-geese-headpiece.webp",
+                  "alt": "The princess and Conrad guide a flock of geese beneath trees.",
+                  "placement": "full-width",
+                  "width": 640,
+                  "height": 216,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p024"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "crane-parting-initial",
+                  "path": "illustrations/historic/crane-parting-initial.webp",
+                  "alt": "Ornamental initial T framing two figures.",
+                  "placement": "full-width",
+                  "width": 118,
+                  "height": 120,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p001"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "crane-wind-plate",
+                  "path": "illustrations/historic/crane-wind-plate.webp",
+                  "alt": "The goose girl binds her long hair as Conrad chases his hat; the ornate frame includes a horse-head medallion and a verse.",
+                  "placement": "full-width",
+                  "width": 628,
+                  "height": 1019,
+                  "caption": "Illustration by Walter Crane, originally published 1882.",
+                  "blockId": "p043"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Nine original modern scenes visually inspected and exact source Drive/WIF output digests verified. Only four text-compatible generated scenes mapped to Full Classic. Historical Crane art and separate contextual content notes retained."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-false-princess",
+                  "blockId": "p013",
+                  "path": "illustrations/generated/the-goose-girl-03-false-princess.webp",
+                  "alt": "The auburn-haired waiting-woman wears the stolen blue royal gown beside grey Falada, as the prince greets her; the true princess stands in brown clothes beside the bay horse.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-05-the-wind",
+                  "blockId": "p025",
+                  "path": "illustrations/generated/the-goose-girl-05-the-wind.webp",
+                  "alt": "The princess combs her golden hair under a willow as Conrad runs after his windblown olive hat and white geese gather nearby.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-06-kings-discovery",
+                  "blockId": "p042",
+                  "path": "illustrations/generated/the-goose-girl-06-kings-discovery.webp",
+                  "alt": "The grey-bearded king watches from behind a tree as the princess combs her hair and Conrad chases his hat in the goose meadow.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-08-truth-at-last",
+                  "blockId": "p048",
+                  "path": "illustrations/generated/the-goose-girl-08-truth-at-last.webp",
+                  "alt": "At the banquet the golden-haired princess wears her restored blue gown, the prince wears green, the waiting-woman wears garnet, and the king speaks calmly.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

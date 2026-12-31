@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 2,
+  "id": "the-old-woman-and-her-pig",
+  "title": "The Old Woman and Her Pig",
+  "description": "A little old woman, a curly-tailed pig and a pail of blackberries discover what happens when a whole village helps.",
+  "catalogueBlurb": "A stubborn pig and a chain of kindness turn a walk home into an adventure.",
+  "cover": {
+    "path": "illustrations/generated/02-not-over-the-stile.webp",
+    "alt": "The little pig stands firmly by a low wooden stile while the woman holds her blackberry pail."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/pyle-pig-at-stile.webp",
+        "alt": "Pyle’s black-and-white original drawing of a bonneted woman standing beside her reluctant little pig, with a basket of belongings."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Historic original by Katharine Pyle (d.1938), exact source physical scan matched. UK and US public domain; exact source and checksums in Historic ledger."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/02-not-over-the-stile.webp",
+        "alt": "The little pig stands firmly by a low wooden stile while the woman holds her blackberry pail."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+        "notes": "Selected actual generated images visually reviewed for scene accuracy and continuity. Exact original source PNGs staged through approved Drive WIF workflow; distinct historic illustration credited separately."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "animals", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Katharine Pyle, Mother’s Nursery Tales, 1918",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Retain Pyle's silver shilling, tin pail of fine ripe blackberries, market pig with one black ear and curliest tail, the stile, accumulating repeated pleas in the exact original order, haymakers-water-hay-cow-milk-cat exchange and brisk journey home before midday. Change chain of threats and actual inflicted harm into a chain of helpful magical actions. No forced animal handling or rescue instructions; the pig willingly crosses and keeps his own healthy treat in the story. Traditional fantasy animals/objects talk; no modern adaptations. Classic preserves Pyle's explicit historic threats and actions separately, with a gentle content note."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Selected actual generated images visually reviewed for scene accuracy and continuity. Exact original source PNGs staged through approved Drive WIF workflow; distinct historic illustration credited separately."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Retain Pyle's silver shilling, tin pail of fine ripe blackberries, market pig with one black ear and curliest tail, the stile, accumulating repeated pleas in the exact original order, haymakers-water-hay-cow-milk-cat exchange and brisk journey home before midday. Change chain of threats and actual inflicted harm into a chain of helpful magical actions. No forced animal handling or rescue instructions; the pig willingly crosses and keeps his own healthy treat in the story. Traditional fantasy animals/objects talk; no modern adaptations. Classic preserves Pyle's explicit historic threats and actions separately, with a gentle content note."
+      },
+      "chapters": [
+        {
+          "id": "silver-shilling",
+          "title": "A Silver Shilling",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "not-over-the-stile",
+          "title": "Not Over the Stile!",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "not-one-would-help",
+          "title": "Not One Would Help",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "cat-on-the-gatepost",
+          "title": "The Cat on the Gatepost",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "a-pail-of-water",
+          "title": "A Pail of Water",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "the-helpful-chain",
+          "title": "The Helpful Chain",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "home-before-midday",
+          "title": "Home Before Midday",
+          "path": "chapters/07.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Selected actual generated images visually reviewed for scene accuracy and continuity. Exact original source PNGs staged through approved Drive WIF workflow; distinct historic illustration credited separately."
+          },
+          "chapters": [
+            {
+              "chapterId": "silver-shilling",
+              "illustrations": [
+                {
+                  "id": "generated-01-silver-shilling",
+                  "blockId": "the-market-pig",
+                  "path": "illustrations/generated/01-silver-shilling.webp",
+                  "alt": "The old woman smiles at a little pink pig with one black ear in the market.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "not-over-the-stile",
+              "illustrations": [
+                {
+                  "id": "generated-02-not-over-the-stile",
+                  "blockId": "the-stile",
+                  "path": "illustrations/generated/02-not-over-the-stile.webp",
+                  "alt": "The little pig stands firmly by a low wooden stile while the woman holds her blackberry pail.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "not-one-would-help",
+              "illustrations": [
+                {
+                  "id": "generated-03-not-one-would-help",
+                  "blockId": "the-growing-request",
+                  "path": "illustrations/generated/03-not-one-would-help.webp",
+                  "alt": "A little dog looks at a fallen stick beside the fence, with an ox and brook beyond.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "cat-on-the-gatepost",
+              "illustrations": [
+                {
+                  "id": "generated-04-cat-on-the-gatepost",
+                  "blockId": "puss-has-a-plan",
+                  "path": "illustrations/generated/04-cat-on-the-gatepost.webp",
+                  "alt": "A ginger-and-cream cat perches on a gatepost while the little old woman looks up hopefully.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-pail-of-water",
+              "illustrations": [
+                {
+                  "id": "generated-05-a-pail-of-water",
+                  "blockId": "the-kind-haymakers",
+                  "path": "illustrations/generated/05-a-pail-of-water.webp",
+                  "alt": "The haymakers offer the woman a little bundle of hay after she brings them water.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-helpful-chain",
+              "illustrations": [
+                {
+                  "id": "generated-06-the-helpful-chain",
+                  "blockId": "over-at-last",
+                  "path": "illustrations/generated/06-the-helpful-chain.webp",
+                  "alt": "Piggy follows the friendly little dog over the broad low wooden step.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-before-midday",
+              "illustrations": [
+                {
+                  "id": "generated-07-home-before-midday",
+                  "blockId": "blackberries-for-dinner",
+                  "path": "illustrations/generated/07-home-before-midday.webp",
+                  "alt": "The woman enjoys blackberries beside her cottage, with the happy pig in the garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "historic-companion",
+          "label": "Historic + Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original Everhorn Story House illustrations and separately attributed Katharine Pyle 1918 source artwork",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Clearly labelled mixed Historic + Modern picture-book set: optional original source illustration replaces scene02; all other pages retain modern original art."
+          },
+          "chapters": [
+            {
+              "chapterId": "silver-shilling",
+              "illustrations": [
+                {
+                  "id": "generated-01-silver-shilling",
+                  "blockId": "the-market-pig",
+                  "path": "illustrations/generated/01-silver-shilling.webp",
+                  "alt": "The old woman smiles at a little pink pig with one black ear in the market.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "not-over-the-stile",
+              "illustrations": [
+                {
+                  "id": "pyle-pig-at-stile",
+                  "blockId": "the-stile",
+                  "path": "illustrations/historic/pyle-pig-at-stile.webp",
+                  "alt": "Pyle’s black-and-white original drawing of a bonneted woman standing beside her reluctant little pig, with a basket of belongings.",
+                  "placement": "full-width",
+                  "width": 467,
+                  "height": 469,
+                  "caption": "Original illustration by Katharine Pyle, 1918: The pig would not go over the stile."
+                }
+              ]
+            },
+            {
+              "chapterId": "not-one-would-help",
+              "illustrations": [
+                {
+                  "id": "generated-03-not-one-would-help",
+                  "blockId": "the-growing-request",
+                  "path": "illustrations/generated/03-not-one-would-help.webp",
+                  "alt": "A little dog looks at a fallen stick beside the fence, with an ox and brook beyond.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "cat-on-the-gatepost",
+              "illustrations": [
+                {
+                  "id": "generated-04-cat-on-the-gatepost",
+                  "blockId": "puss-has-a-plan",
+                  "path": "illustrations/generated/04-cat-on-the-gatepost.webp",
+                  "alt": "A ginger-and-cream cat perches on a gatepost while the little old woman looks up hopefully.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-pail-of-water",
+              "illustrations": [
+                {
+                  "id": "generated-05-a-pail-of-water",
+                  "blockId": "the-kind-haymakers",
+                  "path": "illustrations/generated/05-a-pail-of-water.webp",
+                  "alt": "The haymakers offer the woman a little bundle of hay after she brings them water.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-helpful-chain",
+              "illustrations": [
+                {
+                  "id": "generated-06-the-helpful-chain",
+                  "blockId": "over-at-last",
+                  "path": "illustrations/generated/06-the-helpful-chain.webp",
+                  "alt": "Piggy follows the friendly little dog over the broad low wooden step.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "home-before-midday",
+              "illustrations": [
+                {
+                  "id": "generated-07-home-before-midday",
+                  "blockId": "blackberries-for-dinner",
+                  "path": "illustrations/generated/07-home-before-midday.webp",
+                  "alt": "The woman enjoys blackberries beside her cottage, with the happy pig in the garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Katharine Pyle",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Complete named Gutenberg transcription of Katharine Pyle, Mother’s Nursery Tales, 1918",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Complete attributed narrative, paragraph order retained and collated against 1918 physical scan. UK and US public domain, not claim of exact first-print typography."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+          "notes": "Historic original by Katharine Pyle (d.1938), exact source physical scan matched. UK and US public domain; exact source and checksums in Historic ledger."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete attributed Gutenberg text arrangement"
+        },
+        "originalPublicationYear": 1918,
+        "curatorNotes": "Historic source includes threats and harm to animals and people. Read child-friendly Modern text by default; historic wording preserved independently."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Old Woman and Her Pig",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "Katharine Pyle, Mother’s Nursery Tales, 1918",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Historic original by Katharine Pyle (d.1938), exact source physical scan matched. UK and US public domain; exact source and checksums in Historic ledger."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "pyle-pig-at-stile",
+                  "blockId": "p009",
+                  "path": "illustrations/historic/pyle-pig-at-stile.webp",
+                  "alt": "Pyle’s black-and-white original drawing of a bonneted woman standing beside her reluctant little pig, with a basket of belongings.",
+                  "placement": "full-width",
+                  "width": 467,
+                  "height": 469,
+                  "caption": "Original illustration by Katharine Pyle, 1918: The pig would not go over the stile."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/49001",
+            "notes": "Selected actual generated images visually reviewed for scene accuracy and continuity. Exact original source PNGs staged through approved Drive WIF workflow; distinct historic illustration credited separately."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-silver-shilling",
+                  "blockId": "p004",
+                  "path": "illustrations/generated/01-silver-shilling.webp",
+                  "alt": "The old woman smiles at a little pink pig with one black ear in the market.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-not-over-the-stile",
+                  "blockId": "p006",
+                  "path": "illustrations/generated/02-not-over-the-stile.webp",
+                  "alt": "The little pig stands firmly by a low wooden stile while the woman holds her blackberry pail.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-03-not-one-would-help",
+                  "blockId": "p013",
+                  "path": "illustrations/generated/03-not-one-would-help.webp",
+                  "alt": "A little dog looks at a fallen stick beside the fence, with an ox and brook beyond.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-04-cat-on-the-gatepost",
+                  "blockId": "p024",
+                  "path": "illustrations/generated/04-cat-on-the-gatepost.webp",
+                  "alt": "A ginger-and-cream cat perches on a gatepost while the little old woman looks up hopefully.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-05-a-pail-of-water",
+                  "blockId": "p031",
+                  "path": "illustrations/generated/05-a-pail-of-water.webp",
+                  "alt": "The haymakers offer the woman a little bundle of hay after she brings them water.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-home-before-midday",
+                  "blockId": "p037",
+                  "path": "illustrations/generated/07-home-before-midday.webp",
+                  "alt": "The woman enjoys blackberries beside her cottage, with the happy pig in the garden.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "status": "all_10_exact",
+  "verifiedAtCommit": "330f4eb1b6a040a9306e4158b45e4eadfc0ec3c5",
+  "workflowRuns": [52832918372, 52836197748],
+  "assets": [
+    {
+      "scene": "cover-tailor",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-01-cover-tailor.webp",
+      "webpSha256": "1cd28eede21d42c5ba718ffca38ef22176375b301abefb09b755fd8c95d2116f",
+      "expectedGitBlobSha": "1cdcd92474c515e87910c327913cea186d3111d7",
+      "actualGitBlobSha": "1cdcd92474c515e87910c327913cea186d3111d7",
+      "expectedBytes": 547202,
+      "actualBytes": 547202,
+      "dimensions": [1536, 1024],
+      "verified": true
+    },
+    {
+      "scene": "cut-pattern",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-02-cut-pattern.webp",
+      "webpSha256": "8bb9fd656778f8f240f93f90dbeaa942babeec7553f7b47ee44175ce385627d0",
+      "expectedGitBlobSha": "4ed10d6f4fe3006e7bf57b369a4545c727f69817",
+      "actualGitBlobSha": "4ed10d6f4fe3006e7bf57b369a4545c727f69817",
+      "expectedBytes": 534754,
+      "actualBytes": 534754,
+      "dimensions": [1536, 1024],
+      "verified": true
+    },
+    {
+      "scene": "last-fourpence",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-03-last-fourpence.webp",
+      "webpSha256": "44f4bed07ee42d5b0a3d74801eb9b5f9afc3501b36df903f19c93c14130b9699",
+      "expectedGitBlobSha": "3bacae90c48d684bcc7ca3e8f4a65916d9bed311",
+      "actualGitBlobSha": "3bacae90c48d684bcc7ca3e8f4a65916d9bed311",
+      "expectedBytes": 513800,
+      "actualBytes": 513800,
+      "dimensions": [1536, 1024],
+      "verified": true
+    },
+    {
+      "scene": "free-mice",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-04-free-mice.webp",
+      "webpSha256": "ca3622b5c64ffc5cdd7be780ae53fbc0b78b5b5cf6fe7a1ab0dcafde008aa250",
+      "expectedGitBlobSha": "654bd7c6d2b59f6f0958da81ae9d1b51d44a70f8",
+      "actualGitBlobSha": "654bd7c6d2b59f6f0958da81ae9d1b51d44a70f8",
+      "expectedBytes": 456134,
+      "actualBytes": 456134,
+      "dimensions": [1536, 1024],
+      "verified": true
+    },
+    {
+      "scene": "hidden-twist",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-05-hidden-twist.webp",
+      "webpSha256": "ff1107502ab5d39178ef054827cc7c7f66cac24c7c3897e36acfd3e35423c26e",
+      "expectedGitBlobSha": "e5d6c249bd54ad327355bcf78ad6002f47ca96e0",
+      "actualGitBlobSha": "e5d6c249bd54ad327355bcf78ad6002f47ca96e0",
+      "expectedBytes": 492934,
+      "actualBytes": 492934,
+      "dimensions": [1536, 1024],
+      "verified": true
+    },
+    {
+      "scene": "sick-tailor",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-06-sick-tailor.webp",
+      "webpSha256": "7069df3f78b9f6de3f665cc2f7f6c1a8c8c9004bbf6986c0de7423ae1d730558",
+      "expectedGitBlobSha": "d0c841424a8809bf427a932a69517bc30d3f56fe",
+      "actualGitBlobSha": "d0c841424a8809bf427a932a69517bc30d3f56fe",
+      "expectedBytes": 528324,
+      "actualBytes": 528324,
+      "dimensions": [1536, 1024],
+      "verified": true
+    },
+    {
+      "scene": "singers-in-snow",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-07-singers-in-snow.webp",
+      "webpSha256": "6a00397494f00ac048f3d160e0a4ddeed4dc7dafdeaaa68bc5127ee5e61a580d",
+      "expectedGitBlobSha": "1a2f16c56985dad917bbeb0735906ceb2b72f570",
+      "actualGitBlobSha": "1a2f16c56985dad917bbeb0735906ceb2b72f570",
+      "expectedBytes": 487304,
+      "actualBytes": 487304,
+      "dimensions": [1536, 1024],
+      "verified": true
+    },
+    {
+      "scene": "sewing-mice",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-08-sewing-mice.webp",
+      "webpSha256": "becd93e8fdf88f67037c3feeda020fd9e78c7e20134949a3fcf79576da74876e",
+      "expectedGitBlobSha": "369602556571be368cafe59237c2e43bc4c7960a",
+      "actualGitBlobSha": "369602556571be368cafe59237c2e43bc4c7960a",
+      "expectedBytes": 529574,
+      "actualBytes": 529574,
+      "dimensions": [1536, 1024],
+      "verified": true
+    },
+    {
+      "scene": "repentant-simpkin",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-09-repentant-simpkin.webp",
+      "webpSha256": "1a369c57a41d873a7854ca83f8be0407f22734974575548e17e982034ef91853",
+      "expectedGitBlobSha": "939fb7b7debc4eba112d6d1d600a03a6f5fa246d",
+      "actualGitBlobSha": "939fb7b7debc4eba112d6d1d600a03a6f5fa246d",
+      "expectedBytes": 488540,
+      "actualBytes": 488540,
+      "dimensions": [1536, 1024],
+      "verified": true
+    },
+    {
+      "scene": "finished-coat",
+      "path": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-10-finished-coat.webp",
+      "webpSha256": "b28c459ddf0a065f9bd23338d50d2aff419a4d8c8bbc66f7631ff53f914bd212",
+      "expectedGitBlobSha": "e7b6d3147dfa7b48f013fc807396d4dba844ebb2",
+      "actualGitBlobSha": "e7b6d3147dfa7b48f013fc807396d4dba844ebb2",
+      "expectedBytes": 598146,
+      "actualBytes": 598146,
+      "dimensions": [1536, 1024],
+      "verified": true
+    }
+  ]
+}

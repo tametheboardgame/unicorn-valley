@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1vHmWewIy_lp1Ze_StpU5NM8N91Q_WwkZ"
+  },
+  "expectedSourceName": "sh2-b05-the-bremen-town-musicians-03-cat-and-cockerel-v01.png",
+  "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-03-cat-and-cockerel.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

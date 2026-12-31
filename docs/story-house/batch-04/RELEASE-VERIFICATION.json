@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B04",
+  "release": {
+    "pullRequest": 467,
+    "candidateCommit": "00c3fb858d46f9a5dd8af42b6245793017992146",
+    "productCommit": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
+    "tree": "91f14137986a25e3afeb0ada6a878bf67d5493da",
+    "candidateCI": 52844634274,
+    "assetVerification": 52844627000,
+    "immutableSmoke": 52844634265,
+    "productionSmoke": 52850690374,
+    "mainCI": 52850690342,
+    "verifiedAt": "2026-12-30T22:54:22Z",
+    "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
+    "titles": 57,
+    "editions": 105,
+    "pages": 2152,
+    "modernIllustrations": 109,
+    "historicIllustrations": 76,
+    "readerPageVisits": 1070,
+    "decodedPlacements": 706
+  },
+  "productionReader": {
+    "status": "both_production_readers_verified_and_main_ci_green",
+    "productCommit": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
+    "exactCandidateTree": "91f14137986a25e3afeb0ada6a878bf67d5493da",
+    "immutableProductionStartupSaveReloadContinue": 52850690374,
+    "productionHosts": [
+      {
+        "url": "https://everhorn.pages.dev/",
+        "deployment": "156d7688-1048-4196-adc4-dc1764d5196e",
+        "titles": 57,
+        "hanselCover": "hansel-and-gretel-07-brave-escape.webp",
+        "anneCover": "anne-of-green-gables-04-home-cherry.webp",
+        "title": "The Tale of Mr. Jeremy Fisher",
+        "edition": "story-house",
+        "firstChapter": "a-rainy-day-plan",
+        "firstDecodedImages": 2,
+        "secondChapter": "lunch-on-the-pond",
+        "secondDecodedImages": 2,
+        "allSampledDimensions": [1536, 1024],
+        "darkBackground": "rgb(41, 39, 45)",
+        "reopenChapter": "lunch-on-the-pond",
+        "siteErrors": []
+      },
+      {
+        "url": "https://unicorn-valley.pages.dev/",
+        "deployment": "22d0d612-3117-4811-ac50-1ba182eb09a2",
+        "titles": 57,
+        "title": "The Tailor of Gloucester",
+        "modernChapter": "a-coat-for-christmas",
+        "modernDecodedImages": 2,
+        "modernDimensions": [1536, 1024],
+        "classicChapter": "page-01",
+        "classicArt": "classic",
+        "historicalDecodedImages": [
+          {
+            "asset": "potter-08.webp",
+            "dimensions": [815, 975]
+          },
+          {
+            "asset": "potter-11.webp",
+            "dimensions": [975, 825]
+          }
+        ],
+        "otherTwoClassicImages": "present in DOM; not decoded at moment of sample (lazy loading); no claim of full decode",
+        "darkBackground": "rgb(41, 39, 45)",
+        "reopenChapter": "page-02",
+        "reopenEdition": "full-classic",
+        "reopenArt": "classic",
+        "siteErrors": []
+      }
+    ],
+    "notes": "Actual Title screen entrances, no Adventure entry or personal game save changed; disposable browser test tabs closed. All final main required checks passed."
+  },
+  "protectedMain": {
+    "productCommit": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
+    "mainCI": 52850690342,
+    "allRequiredChecksGreen": true,
+    "verifiedAt": "2026-12-30T22:54:22Z",
+    "jobs": [
+      {
+        "name": "Verification plan",
+        "id": 163607293801,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 0 - static and architecture",
+        "id": 163607508986,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 1 - unit contracts",
+        "id": 163607969567,
+        "conclusion": "success"
+      },
+      {
+        "name": "WP3.1 - full Chromium discovery evidence",
+        "id": 163607969610,
+        "conclusion": "success"
+      },
+      {
+        "name": "Current whole-game smoke",
+        "id": 163607969690,
+        "conclusion": "success"
+      },
+      {
+        "name": "Build, static smoke and performance architecture",
+        "id": 163607969713,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 2 - targeted browser smoke",
+        "id": 163607973227,
+        "conclusion": "skipped"
+      },
+      {
+        "name": "WP3.3 - select protected Tier 3 mode",
+        "id": 163608472197,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 4 - cross-browser compatibility",
+        "id": 163608483913,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 3 - full Chromium (1/6)",
+        "id": 163608765973,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 3 - full Chromium (6/6)",
+        "id": 163608766012,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 3 - full Chromium (2/6)",
+        "id": 163608766047,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 3 - full Chromium (4/6)",
+        "id": 163608766075,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 3 - full Chromium (3/6)",
+        "id": 163608766099,
+        "conclusion": "success"
+      },
+      {
+        "name": "Tier 3 - full Chromium (5/6)",
+        "id": 163608766146,
+        "conclusion": "success"
+      },
+      {
+        "name": "WP3.1 - reconcile Chromium evidence (observational)",
+        "id": 163628081879,
+        "conclusion": "success"
+      },
+      {
+        "name": "Merge Gate",
+        "id": 163628081887,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "candidateFormatRemediation": {
+    "firstCI": 52843483298,
+    "artifact": 18279525928,
+    "artifactSha256": "9eccd32ab56b5efb395f50b55e9b4062c521025403ab4cdbd8256b0d580505bb",
+    "formatOnlyChanges": 58,
+    "parsedJSONEqualAll": true,
+    "publicContentUnchanged": true
+  },
+  "supplementalPreview": {
+    "primaryExactAssets": 185,
+    "legacyFullBulkCheck": "not performed; exact catalogue and actual reader verified separately",
+    "primaryReceiptSha256": "0e81bdd8cea5111d732d239cfaa01e4abd5e82e6747084d442c660c61fb31064"
+  },
+  "bedtimeReader": {
+    "pr": 466,
+    "approvedPreviewCommit": "caae66c1d712b4130782b6b314ba0c8195d64b35",
+    "approvedPreview": "https://54800dd1.everhorn.pages.dev/",
+    "ownerApproval": "2026-12-30T19:00:19Z",
+    "candidate": "6ea8cf3130154dea4511aed70ee7b064ed072752",
+    "product": "97cd9627dcde31aeb2a3d33d2930658963e15c39",
+    "tree": "a927fd66fc302fc3172ce68b37aa7fb330a98b2e",
+    "candidateCI": 52819163236,
+    "candidateAttempt": 2,
+    "candidateImmutable": 52819163355,
+    "productionSmoke": 52830348445,
+    "mainCI": 52830348486,
+    "mainAttempt": 2,
+    "mainRetryJob": 163539805390,
+    "verifiedAt": "2026-12-30T21:18:00Z",
+    "localViewportRoutes": 12,
+    "allSixGreen": true,
+    "bothLiveDarkBookmarkPassed": true
+  }
+}

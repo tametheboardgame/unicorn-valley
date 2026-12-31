@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1MnP6WC6JEyrIJ5_oADZqVitsEn75yxeE"
+  },
+  "expectedSourceName": "everhorn-story-house-b05-the-three-heads-of-the-well-03-the-thorn-hedge.png",
+  "destination": "public/stories/the-three-heads-of-the-well/illustrations/generated/03-the-thorn-hedge.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

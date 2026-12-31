@@ -1,0 +1,109 @@
+{
+  "status": "local_only_no_publish",
+  "title": "The Tale of the Pie and the Patty-Pan",
+  "modernChapters": [
+    {
+      "id": "tea-invitation",
+      "title": "An Invitation to Tea",
+      "path": "chapters/01.md"
+    },
+    {
+      "id": "two-ovens",
+      "title": "Two Ovens",
+      "path": "chapters/02.md"
+    },
+    {
+      "id": "the-party",
+      "title": "The Tea Party",
+      "path": "chapters/03.md"
+    },
+    {
+      "id": "doctor-called",
+      "title": "A Very Worried Duchess",
+      "path": "chapters/04.md"
+    },
+    {
+      "id": "the-other-pie",
+      "title": "The Other Pie",
+      "path": "chapters/05.md"
+    },
+    {
+      "id": "the-final-surprise",
+      "title": "The Final Surprise",
+      "path": "chapters/06.md"
+    }
+  ],
+  "classicChapters": [
+    {
+      "id": "page-01",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-01.md",
+      "sourcePrintedPages": [7, 8, 11],
+      "sourceLeaves": [11, 12, 15]
+    },
+    {
+      "id": "page-02",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-02.md",
+      "sourcePrintedPages": [12, 15, 16],
+      "sourceLeaves": [16, 17, 18]
+    },
+    {
+      "id": "page-03",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-03.md",
+      "sourcePrintedPages": [19, 20, 21],
+      "sourceLeaves": [21, 22, 23]
+    },
+    {
+      "id": "page-04",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-04.md",
+      "sourcePrintedPages": [22, 25, 26],
+      "sourceLeaves": [24, 27, 28]
+    },
+    {
+      "id": "page-05",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-05.md",
+      "sourcePrintedPages": [29, 30, 33],
+      "sourceLeaves": [31, 32, 35]
+    },
+    {
+      "id": "page-06",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-06.md",
+      "sourcePrintedPages": [34, 35, 36],
+      "sourceLeaves": [36, 37, 38]
+    },
+    {
+      "id": "page-07",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-07.md",
+      "sourcePrintedPages": [39, 40, 41],
+      "sourceLeaves": [41, 42, 43]
+    },
+    {
+      "id": "page-08",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-08.md",
+      "sourcePrintedPages": [42, 45, 46],
+      "sourceLeaves": [44, 47, 48]
+    },
+    {
+      "id": "page-09",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-09.md",
+      "sourcePrintedPages": [47, 48, 51],
+      "sourceLeaves": [49, 50, 53]
+    },
+    {
+      "id": "page-10",
+      "title": "The Tale of the Pie and the Patty-Pan",
+      "path": "editions/full-classic/pages/page-10.md",
+      "sourcePrintedPages": [52],
+      "sourceLeaves": [54]
+    }
+  ],
+  "sourceAttribution": "Beatrix Potter, The Pie and the Patty-Pan. Frederick Warne & Co., New York, 36 East 22d Street, copyright 1905. U.C. Berkeley Education Psychology Library physical copy (digitized by Google), HathiTrust record 006578051 via validated Wikisource 58-leaf DjVu."
+}

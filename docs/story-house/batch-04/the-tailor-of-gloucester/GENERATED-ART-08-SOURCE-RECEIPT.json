@@ -1,0 +1,16 @@
+{
+  "title": "the-tailor-of-gloucester",
+  "scene": "sewing-mice",
+  "revision": 2,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3444729,
+  "sourceSha256": "e710908d03e0be37dc52e91932eacda6bdfd583c4f661625573ad4afe4d82ba9",
+  "driveId": "16DbuPtSe8WUVOukAWed2zvlOUn16sBps",
+  "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-08-sewing-mice-v02.png",
+  "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-08-sewing-mice.webp",
+  "visualReview": "Revision 2 accepted. Rejected v1 full spool red silk despite plot: replaced with nearly empty spool, short red offcut, one unfinished buttonhole. Six distinct little mice tirelessly sew one cherry-red pansy/rose coat with yellow lining and one cream poppy/cornflower waistcoat. Same free grey-blue-robed mouse; no cat inside, clear candlelit snowy workplace.",
+  "sourceSize": [1536, 1024],
+  "webpBytes": 529574,
+  "webpSha256": "becd93e8fdf88f67037c3feeda020fd9e78c7e20134949a3fcf79576da74876e",
+  "webpSize": [1536, 1024]
+}

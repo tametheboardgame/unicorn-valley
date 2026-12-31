@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1fVqFda0qNSuDO43yy0YeSs9v4cB_Ubj_"
+  },
+  "expectedSourceName": "everhorn-story-house-b05-the-enchanted-castle-01-a-holiday-that-went-wrong.png",
+  "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-01-a-holiday-that-went-wrong.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

@@ -1,0 +1,72 @@
+{
+  "cover": "Scene 06, centered three brothers with bridge behind, corrected two horns on all",
+  "modernScenes": [
+    {
+      "id": "scene-01",
+      "page": "m-01",
+      "name": "Hungry hillside",
+      "prompt": "Three goat brothers of visibly distinct sizes, all on sparse near bank, gazing at lush far meadow across a narrow plank bridge spanning the rushing stream. No troll revealed.",
+      "alt": "Three goat brothers look towards a grassy meadow across the stream.",
+      "selectedRevision": 2,
+      "modernAnchor": "m01-p02",
+      "classicModernAnchor": "c-p001"
+    },
+    {
+      "id": "scene-02",
+      "page": "m-02",
+      "name": "Little Gruff",
+      "prompt": "Small golden goat alone on bridge, troll peers from below with long nose and round eyes; brothers wait near-bank, no danger contact.",
+      "alt": "The smallest goat talks to the troll beneath the bridge.",
+      "selectedRevision": 2,
+      "modernAnchor": "m02-p03",
+      "classicModernAnchor": "c-p008"
+    },
+    {
+      "id": "scene-03",
+      "page": "m-03",
+      "name": "Middle Gruff",
+      "prompt": "Chestnut middle goat on the same bridge, troll below, little golden goat safely on far bank, oldest grey not crossing yet.",
+      "alt": "The middle goat speaks to the troll while his little brother waits across the stream.",
+      "selectedRevision": 2,
+      "modernAnchor": "m03-p03",
+      "classicModernAnchor": "c-p015"
+    },
+    {
+      "id": "scene-04",
+      "page": "m-04",
+      "name": "Big Gruff",
+      "prompt": "Big silver-grey goat on the same bridge, four hooves planted, troll standing on planks opposite him, two smaller brothers safely far bank. No contact.",
+      "alt": "The biggest goat stands his ground against the troll.",
+      "selectedRevision": 1,
+      "modernAnchor": "m04-p06",
+      "classicModernAnchor": "c-p021"
+    },
+    {
+      "id": "scene-05",
+      "page": "m-05",
+      "name": "Splash",
+      "prompt": "Big grey goat upright and safe on bridge, troll making a splash in the stream beside bridge, humorous surprise; no injury, no weapons, no graphic impact. Two little brothers on far bank.",
+      "alt": "The troll splashes into the stream as the biggest goat reaches safety.",
+      "selectedRevision": 1,
+      "modernAnchor": "m05-p03",
+      "classicModernAnchor": null
+    },
+    {
+      "id": "scene-06",
+      "page": "m-06",
+      "name": "Meadow feast",
+      "prompt": "Exactly three same brothers grazing on lush hillside in sun, bridge and stream receding behind, no troll.",
+      "alt": "All three goats share the sunny grassy meadow.",
+      "selectedRevision": 2,
+      "modernAnchor": "m06-p01",
+      "classicModernAnchor": "c-p023"
+    }
+  ],
+  "historicCandidate": {
+    "file": "sinding-goat-portrait.webp",
+    "classicAfter": "c-p001",
+    "distinctEdition": "Norwegian 1879 Norske folke- og huldre-eventyr (actual Commons derivative; 1896 reprint visual identity; SMK publication/creator data)",
+    "modernReuse": false,
+    "approvedByRoot": true
+  }
+}

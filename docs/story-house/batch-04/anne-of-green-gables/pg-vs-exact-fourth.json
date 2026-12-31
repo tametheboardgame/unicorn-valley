@@ -1,0 +1,360 @@
+[
+  {
+    "number": 1,
+    "title": "MRS. RACHEL LYNDE IS SURPRISED",
+    "fourthWords": 2965,
+    "pgWords": 2965,
+    "ratio": 0.999663,
+    "differences": [
+      {
+        "operation": "replace",
+        "fourth": "hopetown",
+        "pg": "hopeton",
+        "context": "from the asylum over in",
+        "after": "in the spring her cousin"
+      }
+    ],
+    "sourceChapterSha256": "e30720c86d01d4597742403d55a02fa496febd06715e8d0d671e8bd1f511fb3f"
+  },
+  {
+    "number": 2,
+    "title": "MATTHEW CUTHBERT IS SURPRISED",
+    "fourthWords": 5163,
+    "pgWords": 5163,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "9b6845f5b49e1a9eb21848a2d8acfaf3f691c82fbd2e31bab90fc63887c73c20"
+  },
+  {
+    "number": 3,
+    "title": "MARILLA CUTHBERT IS SURPRISED",
+    "fourthWords": 2269,
+    "pgWords": 2269,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "099b9ce82681f5422543c59ee93d176eba52f1047cca75c05ea7dda55606fc66"
+  },
+  {
+    "number": 4,
+    "title": "MORNING AT GREEN GABLES",
+    "fourthWords": 2403,
+    "pgWords": 2403,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "5fbea54244bee8d0cbd5683900797e8001b02ea6c0c9b3f44d401707cbd37b14"
+  },
+  {
+    "number": 5,
+    "title": "ANNE’S HISTORY",
+    "fourthWords": 2201,
+    "pgWords": 2201,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "8724ac05a915111cd1114af9f4d3906bab92e260457c00eaa0415f9b58a0be88"
+  },
+  {
+    "number": 6,
+    "title": "MARILLA MAKES UP HER MIND",
+    "fourthWords": 2022,
+    "pgWords": 2022,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "907336843f2ca243c22e330be72c9e1a848c4b918051384be41963211de6d0ff"
+  },
+  {
+    "number": 7,
+    "title": "ANNE SAYS HER PRAYERS",
+    "fourthWords": 1266,
+    "pgWords": 1266,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "cc80d3c22b8410efd9d90bee8b6ce5b7bfd74385c4951f3f0beb9f043687f5d8"
+  },
+  {
+    "number": 8,
+    "title": "ANNE’S BRINGING-UP IS BEGUN",
+    "fourthWords": 3068,
+    "pgWords": 3068,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "79467bedb12c4271e4f538f96b61dc6e8538af907063f8cb7690cc62a46e509c"
+  },
+  {
+    "number": 9,
+    "title": "MRS. RACHEL LYNDE IS PROPERLY HORRIFIED",
+    "fourthWords": 2491,
+    "pgWords": 2491,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "bc554a7177eb637c6c9a37ec27f0d9f3e087258a28ce31552e2489163c5364f5"
+  },
+  {
+    "number": 10,
+    "title": "ANNE’S APOLOGY",
+    "fourthWords": 2607,
+    "pgWords": 2607,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "58cf5b376e82592f25c1eae3651357a1aea06b74cb89bd941a9fe7c346644550"
+  },
+  {
+    "number": 11,
+    "title": "ANNE’S IMPRESSIONS OF SUNDAY-SCHOOL",
+    "fourthWords": 1860,
+    "pgWords": 1860,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "336dd76310a42f8b9c164393535f802ad66aff9f284139ec09850e9a6d89de9c"
+  },
+  {
+    "number": 12,
+    "title": "A SOLEMN VOW AND PROMISE",
+    "fourthWords": 2134,
+    "pgWords": 2134,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "7d2033acbdd396c779228ad4b99a9b3cae6b60f045c910bd50a0c43f662a4baf"
+  },
+  {
+    "number": 13,
+    "title": "THE DELIGHTS OF ANTICIPATION",
+    "fourthWords": 1931,
+    "pgWords": 1931,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "5c1d526ee61102ab51920f8e72501867b4fff44b0b8806018679bc78d4149dd9"
+  },
+  {
+    "number": 14,
+    "title": "ANNE’S CONFESSION",
+    "fourthWords": 3206,
+    "pgWords": 3206,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "7cf807030b6d9569f58d1ccf1df67af120b56261610c8c00e01407fffda257d2"
+  },
+  {
+    "number": 15,
+    "title": "A TEMPEST IN THE SCHOOL TEAPOT",
+    "fourthWords": 5474,
+    "pgWords": 5474,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "74919afc6e240f9b9d25086094147d83c00bcb14a7be3866c1f11083c059b75e"
+  },
+  {
+    "number": 16,
+    "title": "DIANA IS INVITED TO TEA WITH TRAGIC RESULTS",
+    "fourthWords": 4146,
+    "pgWords": 4146,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "38f387787722ad7c68a4aa4712445fe40e535561230f7ad1f4fd98e03a280b06"
+  },
+  {
+    "number": 17,
+    "title": "A NEW INTEREST IN LIFE",
+    "fourthWords": 2087,
+    "pgWords": 2087,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "332ab59787bdc1b8feb5d82f2277a423cd8b1c82b3ddee5bd73f9284133320d2"
+  },
+  {
+    "number": 18,
+    "title": "ANNE TO THE RESCUE",
+    "fourthWords": 3571,
+    "pgWords": 3571,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "abd3c0b2f74a988a693e2eb3df009c20849372c5e76ed8aa55a1f8db9dc6da26"
+  },
+  {
+    "number": 19,
+    "title": "A CONCERT, A CATASTROPHE, AND A CONFESSION",
+    "fourthWords": 4213,
+    "pgWords": 4213,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "1a3351cbddf2783993ca585f9453a8919b8d565aad7568ffa56c3d4e7b8b9e74"
+  },
+  {
+    "number": 20,
+    "title": "A GOOD IMAGINATION GONE WRONG",
+    "fourthWords": 2315,
+    "pgWords": 2315,
+    "ratio": 0.999568,
+    "differences": [
+      {
+        "operation": "replace",
+        "fourth": "resent",
+        "pg": "repent",
+        "context": "that walk bitterly did she",
+        "after": "the license she had given"
+      }
+    ],
+    "sourceChapterSha256": "366943fae244c1b0556a48e6b578291c411d4382a83a41a81e09cbb086a769ab"
+  },
+  {
+    "number": 21,
+    "title": "A NEW DEPARTURE IN FLAVOURINGS",
+    "fourthWords": 3795,
+    "pgWords": 3795,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "6dacbfa077bc2c1dcc06cd504952f00b95675116e7b845e3f277fe08eb4eeb2b"
+  },
+  {
+    "number": 22,
+    "title": "ANNE IS INVITED OUT TO TEA",
+    "fourthWords": 1534,
+    "pgWords": 1534,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "1d86259fbfe034cea812e40d82be99b3791dde26e983a057ca3a783191c39d4e"
+  },
+  {
+    "number": 23,
+    "title": "ANNE COMES TO GRIEF IN AN AFFAIR OF HONOUR",
+    "fourthWords": 2404,
+    "pgWords": 2404,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "08159d46fa21d5d780a1c8355019a443b83b24a2afd80ba4b479948b8a80c9d1"
+  },
+  {
+    "number": 24,
+    "title": "MISS STACY AND HER PUPILS GET UP A CONCERT",
+    "fourthWords": 1591,
+    "pgWords": 1591,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "c1f175a6b5296b02ac69c894341d0894da5a38519c8f9578af7cd965b85ef86e"
+  },
+  {
+    "number": 25,
+    "title": "MATTHEW INSISTS ON PUFFED SLEEVES",
+    "fourthWords": 3623,
+    "pgWords": 3623,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "1c1bacb779421306f7af59d36bdccb5e0a688a26d6c0c0be2baed9cde76171d6"
+  },
+  {
+    "number": 26,
+    "title": "THE STORY CLUB IS FORMED",
+    "fourthWords": 2755,
+    "pgWords": 2755,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "cfe85b9d145b9a11dbdfd13eb1bccf48729c3e33bbf1bec9b3f87afb4dae40c9"
+  },
+  {
+    "number": 27,
+    "title": "VANITY AND VEXATION OF SPIRIT",
+    "fourthWords": 2627,
+    "pgWords": 2627,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "ab22386cce53f38b82047bbca4b3662896e6301792d2db6896861555c3f5a086"
+  },
+  {
+    "number": 28,
+    "title": "AN UNFORTUNATE LILY MAID",
+    "fourthWords": 2925,
+    "pgWords": 2925,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "b7f764533b1c0445f07b8ae8669fe83d1dd28c086f9c59ee4c8957659ced094d"
+  },
+  {
+    "number": 29,
+    "title": "AN EPOCH IN ANNE’S LIFE",
+    "fourthWords": 3333,
+    "pgWords": 3333,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "673828b686249e9be04f7c4a8fcdf148a552146b9f19209db77caa26df22ce3d"
+  },
+  {
+    "number": 30,
+    "title": "THE QUEEN’S CLASS IS ORGANIZED",
+    "fourthWords": 4451,
+    "pgWords": 4451,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "a1f0e96cdc09c51de8f63334779ebb25d0d24da6d5212acad51a13d41344dd48"
+  },
+  {
+    "number": 31,
+    "title": "WHERE THE BROOK AND RIVER MEET",
+    "fourthWords": 2380,
+    "pgWords": 2380,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "2dd219a19908143b865d7db39527582b932df1f47fa75f55e9fa81b25d8ed1ef"
+  },
+  {
+    "number": 32,
+    "title": "THE PASS LIST IS OUT",
+    "fourthWords": 2797,
+    "pgWords": 2797,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "6ef00874e62f1420cd27a13c1b91fe34a01d5680f06f4f84bb83e470fbf64842"
+  },
+  {
+    "number": 33,
+    "title": "THE HOTEL CONCERT",
+    "fourthWords": 3431,
+    "pgWords": 3431,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "4e4fa9fb0cbe9bccf907c1661a88cd376c28d5316127d0756d47a1cebe667da1"
+  },
+  {
+    "number": 34,
+    "title": "A QUEEN’S GIRL",
+    "fourthWords": 2631,
+    "pgWords": 2631,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "d1d2fc1d2be335d982b4562f3c9f9b3558d9c6e46d3761e45c67e6d91421f711"
+  },
+  {
+    "number": 35,
+    "title": "THE WINTER AT QUEEN’S",
+    "fourthWords": 1673,
+    "pgWords": 1673,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "0fd0a4e9da2360f1aa7d6583fddaa822739ed412c1c51f6f7934f9a862f1ea4a"
+  },
+  {
+    "number": 36,
+    "title": "THE GLORY AND THE DREAM",
+    "fourthWords": 2006,
+    "pgWords": 2006,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "d7934b1ba9bfda8924f29a6b87bb35b29929f2a94311ff6e902a14139c9687fb"
+  },
+  {
+    "number": 37,
+    "title": "THE REAPER WHOSE NAME IS DEATH",
+    "fourthWords": 2429,
+    "pgWords": 2429,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "343207ab0b95748d065e0b84f96e8f158de21c76c0b8bfed81d360f61874e937"
+  },
+  {
+    "number": 38,
+    "title": "THE BEND IN THE ROAD",
+    "fourthWords": 3073,
+    "pgWords": 3073,
+    "ratio": 1.0,
+    "differences": [],
+    "sourceChapterSha256": "287a6876c6b68fb23fcc70a3bd72b55fc5287acc3ee310d1e642388653d302c8"
+  }
+]

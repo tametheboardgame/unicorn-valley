@@ -1,0 +1,162 @@
+{
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Three Heads of the Well",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "1": {
+      "chapterId": "page-01",
+      "blockId": "p001"
+    },
+    "2": {
+      "chapterId": "page-02",
+      "blockId": "p002"
+    },
+    "3": {
+      "chapterId": "page-02",
+      "blockId": "p003"
+    },
+    "4": {
+      "chapterId": "page-02",
+      "blockId": "p004"
+    },
+    "5": {
+      "chapterId": "page-02",
+      "blockId": "p005"
+    },
+    "6": {
+      "chapterId": "page-02",
+      "blockId": "p006"
+    },
+    "7": {
+      "chapterId": "page-02",
+      "blockId": "p007"
+    },
+    "8": {
+      "chapterId": "page-02",
+      "blockId": "p008"
+    },
+    "9": {
+      "chapterId": "page-02",
+      "blockId": "p009"
+    },
+    "10": {
+      "chapterId": "page-03",
+      "blockId": "p010"
+    },
+    "11": {
+      "chapterId": "page-03",
+      "blockId": "p011"
+    },
+    "12": {
+      "chapterId": "page-03",
+      "blockId": "p012"
+    },
+    "13": {
+      "chapterId": "page-03",
+      "blockId": "p013"
+    },
+    "14": {
+      "chapterId": "page-03",
+      "blockId": "p014"
+    },
+    "15": {
+      "chapterId": "page-04",
+      "blockId": "p015"
+    },
+    "16": {
+      "chapterId": "page-04",
+      "blockId": "p016"
+    },
+    "17": {
+      "chapterId": "page-04",
+      "blockId": "p017"
+    },
+    "18": {
+      "chapterId": "page-04",
+      "blockId": "p018"
+    },
+    "19": {
+      "chapterId": "page-04",
+      "blockId": "p019"
+    },
+    "20": {
+      "chapterId": "page-04",
+      "blockId": "p020"
+    },
+    "21": {
+      "chapterId": "page-04",
+      "blockId": "p021"
+    },
+    "22": {
+      "chapterId": "page-04",
+      "blockId": "p022"
+    },
+    "23": {
+      "chapterId": "page-04",
+      "blockId": "p023"
+    },
+    "24": {
+      "chapterId": "page-04",
+      "blockId": "p024"
+    },
+    "25": {
+      "chapterId": "page-05",
+      "blockId": "p025"
+    },
+    "26": {
+      "chapterId": "page-05",
+      "blockId": "p026"
+    },
+    "27": {
+      "chapterId": "page-05",
+      "blockId": "p027"
+    },
+    "28": {
+      "chapterId": "page-05",
+      "blockId": "p028"
+    },
+    "29": {
+      "chapterId": "page-05",
+      "blockId": "p029"
+    },
+    "30": {
+      "chapterId": "page-05",
+      "blockId": "p030"
+    }
+  },
+  "sourceReceipt": {
+    "title": "the-three-heads-of-the-well",
+    "sourceBlocks": 30,
+    "words": 1397,
+    "lexicalTokens": 1410,
+    "agreement": 1.0,
+    "sha256": "87405836ae095f689c0226ddf30f3f2b6ba136bb00cbd4030ad94627f71258c1",
+    "physicalPages": [257, 262],
+    "sourceEdition": "Joseph Jacobs, English Fairy Tales, David Nutt London 1890",
+    "sourceNote": "Named Gutenberg #7439 transcription with verse lines preserved; all lexical tokens independently checked against 1890 physical print, combining Harvard PDF with actual uncropped Oxford 1890 source page images."
+  }
+}

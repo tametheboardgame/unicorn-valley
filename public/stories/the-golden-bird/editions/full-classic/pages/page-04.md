@@ -1,0 +1,5 @@
+<!-- block:p012 -->
+And no sooner had he done so than the fox began to run, and off they went over stock and stone, so that the wind whistled in their hair. When they reached the village the young man got down, and, following the fox's advice, went into the mean-looking tavern, without hesitating, and there he passed a quiet night. The next morning, when he went out into the field, the fox, who was sitting there already, said,
+
+<!-- block:p013 -->
+"I will tell you further what you have to do. Go straight on until you come to a castle, before which a great band of soldiers lie, but do not trouble yourself about them, for they will be all asleep and snoring; pass through them and forward into the castle, and go through all the rooms, until you come to one where there is a golden bird hanging in a wooden cage. Near at hand will stand empty a golden cage of state, but you must beware of taking the bird out of his ugly cage and putting him into the fine one; if you do so you will come to harm."

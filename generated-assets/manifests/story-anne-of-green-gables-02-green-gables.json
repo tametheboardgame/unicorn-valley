@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1klQJw3oPqMmtZIgUp_fIyNLU4sxa9pGV"
+  },
+  "expectedSourceName": "everhorn-story-house-b04-anne-of-green-gables-02-green-gables.png",
+  "destination": "public/stories/anne-of-green-gables/illustrations/generated/anne-of-green-gables-02-green-gables.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

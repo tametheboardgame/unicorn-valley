@@ -1,0 +1,16 @@
+{
+  "title": "the-tailor-of-gloucester",
+  "scene": "hidden-twist",
+  "revision": 1,
+  "status": "selected_png_exact_drive_match_local_webp_verified_pending_WIF",
+  "sourceBytes": 3356485,
+  "sourceSha256": "9fd8dc46edacb5aa8c29f42d49e28c11f762380461a96c857246ccb739471a7b",
+  "driveId": "1zY5OEVKnjKR2b71osj3-HIa0DMExuUa3",
+  "sourceName": "everhorn-story-house-b04-the-tailor-of-gloucester-05-hidden-twist.png",
+  "destination": "public/stories/the-tailor-of-gloucester/illustrations/generated/the-tailor-of-gloucester-05-hidden-twist.webp",
+  "visualReview": "Accepted: exact brown-grey cream-chinned striped Simpkin (natural cat), one red-tied silk packet dropped into white floral teapot, loose lid, groceries and milk jug, worried tailor behind. No mouse; snowy dusk.",
+  "sourceSize": [1536, 1024],
+  "webpBytes": 492934,
+  "webpSha256": "ff1107502ab5d39178ef054827cc7c7f66cac24c7c3897e36acfd3e35423c26e",
+  "webpSize": [1536, 1024]
+}

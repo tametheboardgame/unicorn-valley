@@ -1,5 +1,13 @@
+import type { InteriorBrush } from '../world/InteriorPainting';
+import { SceneryDrawing } from '../world/WorldScenery';
 import { brookSign, grottoWaymark } from '../world/BrookWaymarks';
-import { brookBanks, brookCurrent, iceBridge, pathShoulder } from '../world/CrystalBrookArt';
+import {
+  brookArt,
+  brookBanks,
+  brookCurrent,
+  iceBridge,
+  pathShoulder,
+} from '../world/CrystalBrookArt';
 import { wiggle } from '../../content/valleyCritters';
 import { preloadCritter, visitCritter } from '../world/ValleyCritter';
 import Phaser from 'phaser';
@@ -461,7 +469,13 @@ export class CrystalBrookScene extends Phaser.Scene {
 
     const pathEdges = this.add.graphics().setName('crystal-brook:main-path').setDepth(2.84);
     const pathSurfaces = this.add.graphics().setName('crystal-brook:path-surfaces').setDepth(2.86);
-    const pathGravel = this.add.graphics().setName('crystal-brook:path-gravel').setDepth(2.87);
+    // One reusable pair of pebbles. Replaying two vector ellipses per speck
+    // used to submit the entire Valley trail on every frame.
+    const place = brookArt(this);
+    const gravel = (p: InteriorBrush) => {
+      p.oval(6, 4, 4.5, 2, '#bca4737d');
+      p.oval(4, 3, 2, 1, '#fff4ccb3');
+    };
 
     const drawTrail = (
       graphics: Phaser.GameObjects.Graphics,
@@ -505,8 +519,7 @@ export class CrystalBrookScene extends Phaser.Scene {
         const edge = trail.width * (index % 2 === 0 ? 0.32 : -0.32);
         const x = point.x - Math.sin(heading) * edge;
         const y = point.y + Math.cos(heading) * edge;
-        pathGravel.fillStyle(0xbca473, 0.49).fillEllipse(x, y, 9, 4);
-        pathGravel.fillStyle(0xfff4cc, 0.7).fillEllipse(x - 2, y - 1, 4, 2);
+        place('gravel', x, y, 12, 8, gravel, 2.87).setName('crystal-brook:path-gravel');
       }
       const anchor = trail.points[0];
       this.add
@@ -590,7 +603,7 @@ export class CrystalBrookScene extends Phaser.Scene {
   private createReflectionSteppingStones(): void {
     for (const [index, point] of CRYSTAL_BROOK_REFLECTION_STONES.entries()) {
       const stone = this.add
-        .graphics()
+        .existing(new SceneryDrawing(this, [-35, -25, 35, 25]))
         .setPosition(point.x, point.y)
         .setName(`crystal-brook:reflection-stepping-stone:${index}`)
         .setDepth(3.43);

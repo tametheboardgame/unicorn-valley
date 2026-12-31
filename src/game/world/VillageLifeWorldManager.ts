@@ -1,3 +1,4 @@
+import { villageScenery } from './VillageScenery';
 import Phaser from 'phaser';
 import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
 import {
@@ -17,6 +18,7 @@ import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { SUNBEAM_VILLAGE_LAYOUT } from './SunbeamVillageLayout';
+import { noticePins } from './SunbeamDetails';
 import { worldDepthForY } from './WorldDepth';
 
 interface VillageLifePoint {
@@ -56,9 +58,7 @@ const VILLAGE_POINTS: readonly VillageLifePoint[] = [
       scene.add.rectangle(42, 50, 12, 86, 0x795641, 1),
       scene.add.rectangle(0, 0, 126, 96, 0x9a684c, 1).setStrokeStyle(5, 0x6e4939, 0.95),
       scene.add.rectangle(0, -2, 102, 70, 0xffedbd, 1).setStrokeStyle(2, 0xd8a76d, 0.9),
-      scene.add
-        .text(0, -4, '📌  ✦  📜', { fontFamily: 'system-ui, sans-serif', fontSize: '20px' })
-        .setOrigin(0.5),
+      noticePins(scene),
       scene.add.circle(-66, 48, 9, 0xf2a2b8, 0.9),
       scene.add.circle(66, 48, 9, 0xf3cc70, 0.9),
     ],
@@ -174,8 +174,13 @@ export class VillageLifeWorldManager {
     this.destroyState();
     const state: VillageLifeState = { scene, points: [] };
     for (const definition of VILLAGE_POINTS) {
-      const container = scene.add
-        .container(definition.x, definition.y, definition.createProp(scene))
+      const container = villageScenery(
+        scene,
+        definition.x,
+        definition.y,
+        definition.createProp(scene),
+        116,
+      )
         .setName(`village-life:${definition.id}`)
         .setDepth(worldDepthForY(definition.y + 24, 0.3));
       state.points.push({ definition, container });

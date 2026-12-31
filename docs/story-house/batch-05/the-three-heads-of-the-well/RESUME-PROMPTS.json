@@ -1,0 +1,112 @@
+{
+  "continuityBible": "Original rich painterly Story House watercolor and gouache on textured paper, woodlands full of tactile detail, warm expressive adults, fairy-tale old England before King Arthur without movie/TV motifs. King of Colchester: mature adult, deep brown skin, grey close-cropped hair and beard, warm brown eyes, deep navy cloak with subtle gold embroidered trim, modest gold circlet. Kind adult daughter: deep warm brown skin, expressive dark eyes, long thick black braids tied into a low bun with one gold ribbon, honey-yellow linen dress, faded teal green cloak, brown flat boots; plain canvas food bag and pale ceramic water bottle, slender plain willow wand after cave. Stepmother: dignified fair adult, chestnut hair neatly wrapped beneath modest gold circlet, wine-red velvet dress, no illness or caricature. Adult stepsister: fair skin, chestnut-brown ringlets in loose half-up style, burnt orange velvet cloak over cream dress, russet boots, deep red leather food bag and small golden bottle, same face and clothes through sequence; no visual change to face as punishment. Old man: elderly adult medium skin, grey beard, dark beige robe and moss hat, kindly expression, cane, sitting on broad stone before a dark cave. Enchanted golden heads: nonhuman round sculpted ornamental gold faces with eyes and friendly smiles (never severed realistic heads); each with distinct crown silhouette: sunburst crown, leaves, and star-shaped tiara. Three exactly in all group scenes, graceful golden glow from water or on primrose bank, no gore, no wires. Circular grey stone well at forest clearing, low broad wall; exact primrose-yellow flowers on the broad bank and thorn hedge of dense bramble near cave. Kind adult stays seated or standing securely on dry grass beside well, no leaning over water or handling danger. Young adult ruler: olive skin, short curly black hair, dark indigo coat with subtle gold trim and cream shirt, gentle face, no modern design. Cobbler adult: dark brown skin, dark curly hair, warm green vest, cream linen shirt, brown apron, friendly face, simple timber-and-stone shop; no deformity, no injury. Repeat identities, clothing and settings, normal human anatomy; no logos/text/franchise. 1536x1024 landscape. Cover scene04: adult kind daughter and three ornamental gold faces on bank, centre-safe crop.",
+  "scenes": [
+    {
+      "id": "the-colchester-princess",
+      "title": "The Colchester Princess",
+      "block": "the-journey",
+      "classicBlock": 1,
+      "cover": false,
+      "alt": "The kind adult daughter of the King of Colchester says goodbye to her father at the palace gate.",
+      "text": "Long before the days of King Arthur, there lived a king at Colchester. His grown-up daughter was kind and full of good ideas. But after his wife died and he remarried, his new queen and her daughter became jealous of the princess.\n\nThey said unkind things about her, and the king began to listen to them instead of his own daughter.\n\nOne day the princess asked her father if she might go out into the world and seek her fortune. He agreed. The queen gave her only a little bread and cheese and a bottle of water.\n\n“Thank you,” said the princess. She took her small canvas bag and set off along the woodland road.",
+      "prompt": "Colchester palace gate in old England, dignified adult dark-brown-skinned princess with black braids low bun/gold ribbon, honey-yellow dress, faded teal cloak, canvas food bag and pale ceramic water bottle. Mature dark-brown king grey beard in navy embroidered cloak and modest circlet, says goodbye gently. Stepmother fair chestnut hair wine-red velvet and adult stepsister fair chestnut ringlets orange cloak visible behind at respectful distance, no visual caricature. Four adults only, soft morning light, establish exact identities.",
+      "classicReuse": "exclude: visually adult Modern princess, source gives age about fifteen; adult-safe Modern dress and story retained separately.",
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "a-shared-meal",
+      "title": "A Shared Meal",
+      "block": "the-old-man",
+      "classicBlock": 6,
+      "cover": false,
+      "alt": "The princess shares bread and cheese with a kind old man resting beside a cave.",
+      "text": "The princess walked through woods and valleys until she reached a little cave. An old man was sitting on a stone outside it.\n\n“Where are you going, my friend?” he asked.\n\n“I am going to seek my fortune,” she said. “Would you like some of my bread and cheese?”\n\nThe old man was hungry. They sat together and ate. When he had finished, he thanked her warmly.\n\n“You will find a great thorn hedge along your path. Take this willow wand. Tap the hedge three times and ask it to let you through. Beyond it is an enchanted well. Whoever you meet there, remember your kindness.”",
+      "prompt": "Same exact adult princess from scene01 seated on dry woodland stone beside benign elderly man with grey beard, medium skin, dark beige robe and moss hat. They share ordinary bread and cheese from canvas bag, pale ceramic bottle beside, old man holds thin willow wand ready to offer. Cave opening and twisted woodland behind, sunlit clearing, warm expressions, distinct identities.",
+      "classicReuse": "exclude: adult Modern protagonist depiction and water substitute differ from exact historical age and drink.",
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "the-thorn-hedge",
+      "title": "The Thorn Hedge",
+      "block": "the-willow-wand",
+      "classicBlock": 6,
+      "cover": false,
+      "alt": "A clear path has opened through the thorn hedge towards a stone well surrounded by primroses.",
+      "text": "The princess thanked him and followed the woodland path. Presently she found herself in front of a high hedge of thorny branches.\n\nShe took the willow wand and tapped it gently three times.\n\n“Please, hedge, let me come through!”\n\nThe branches began to rustle. A clear pathway opened just wide enough for the princess. She walked through without a scratch, and the branches closed softly behind her.\n\nOn the other side was a lovely clearing. Primroses grew around an old grey stone well, and the sunlight danced on its water.",
+      "prompt": "Original painterly landscape only. Woodland path through a tall thorn hedge opening into a sunlit primrose clearing with a single low circular grey stone well visible at the end. Open path with clear dry grass; no people, no animals, no faces or extra objects, no dangerous thorns in path. Environment continuity anchor: fixed forest hedge, grey circular stone well with broad low rim, golden primroses on bank, same architecture for following well scenes. Landscape 1536×1024, richly detailed warm watercolor gouache, magical light, no text.",
+      "classicReuse": "compatible environment-only image (clear hedge path, well and primroses), no human age or changed magical gifts depicted.",
+      "classicReusePolicy": "compatible"
+    },
+    {
+      "id": "three-golden-guardians",
+      "title": "Three Golden Guardians",
+      "block": "three-guardians",
+      "classicBlock": 8,
+      "cover": true,
+      "alt": "Three friendly enchanted golden sculpted faces rest on a primrose bank beside the princess.",
+      "text": "The princess sat on the grassy bank. From the magical well rose a golden guardian, shaped like a smiling face with a tiny crown. It sang:\n\n“Wash me, and comb me,\nAnd lay me down softly.\nAnd lay me on a bank to dry,\nThat I may look pretty,\nWhen somebody passes by.”\n\n“Of course!” said the princess. She gently cleaned the little guardian with her cloth, combed its golden ornamental curls with a silver comb and placed it beside the primroses.\n\nA second golden guardian rose from the well, then a third. They sang the same song, and she helped them in just the same way.",
+      "prompt": "Same adult princess on broad dry primrose bank beside same circular grey stone well in forest clearing; exactly THREE clearly nonhuman friendly ornamental gold sculpted faces, tiny magical statues on grass, distinct crowns sunburst, green-leaf gold crown, and star-shaped tiara; no realistic flesh, no severed body or injury, each miniature sculpted face intact, expressive golden glow. Princess uses small silver comb or cloth on one sculpture, remaining two rest beside her, safe dry grass. Central balanced friendly composition, centre portrait crop retains princess face and all three ornaments. Rich tactile primroses and woodland.",
+      "classicReuse": "exclude Modern art in Classic: changed guardian design into explicitly nonhuman sculptures; protagonist intentionally adult.",
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "three-kind-gifts",
+      "title": "Three Kind Gifts",
+      "block": "the-gifts",
+      "classicReuse": "excluded: modern gift language and agency differ from source",
+      "cover": false,
+      "alt": "The three glowing golden guardians thank the princess in the forest clearing.",
+      "text": "When all three guardians were shining, they whispered together.\n\n“She has been so kind to us,” said the first. “Let us give her three gifts.”\n\n“I give her the courage to follow her own path,” said the first.\n\n“I give her a voice as sweet as a nightingale,” said the second.\n\n“And I give her good fortune and true friends wherever she goes,” said the third.\n\nA warm golden light filled the clearing. The three guardians thanked the princess, and she watched them float gently back into the well. She picked up her bag and walked on, singing happily.",
+      "prompt": "Same exact princess and same three ornamental gold guardian statues (sunburst, leaf, star crowns), all THREE levitating slightly in magical gentle golden light above grassy bank next to unchanged grey well, kind woman smiling, cloth and silver comb placed safely near primroses. No bodily injury, no human head, no extra statues. Morning light, magical calm, visually distinct from preceding cleaning scene.",
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "a-new-friend",
+      "title": "A New Friend",
+      "block": "the-return",
+      "classicBlock": 14,
+      "cover": false,
+      "alt": "The princess returns to Colchester with her new friend, a young ruler, and is welcomed by her father.",
+      "text": "Farther along the path the princess met a young ruler who was riding through the park. He stopped to hear her song and asked her about her travels.\n\nThey became great friends. Much later, when they both wished it, they chose to marry. The young ruler travelled with her to Colchester so she could see her father again.\n\nA splendid carriage brought them to the palace. The king was delighted to see his daughter safe and happy. He listened to the story of the enchanted well and apologised for not believing her.\n\nThe palace was full of dancing and laughter. Only the queen and her daughter looked cross. The stepsister said, “I want those magical gifts too!”",
+      "prompt": "Same adult princess honey dress and teal cloak, mature king navy coat and grey beard welcome her in familiar Colchester golden-stone palace courtyard, friendly adult young ruler olive skin curly black hair indigo gold-edged coat beside simple ornate jewel-trimmed carriage. Stepmother wine-red dress and stepsister orange cloak behind, recognisable exact faces, no caricature. Warm joyful afternoon. No wedding ceremony or kiss; all adults, natural hands.",
+      "classicReuse": "exclude: rewritten father apology, adult marriage/reconciliation and altered portrayal differ from source.",
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "a-different-journey",
+      "title": "A Different Journey",
+      "block": "the-stepsister",
+      "classicReuse": "excluded: Modern does not portray physical harm or punishment by appearance",
+      "cover": false,
+      "alt": "The stepsister looks thoughtfully at the three friendly golden guardians beside the same well.",
+      "text": "The stepsister dressed in her finest clothes and packed sweetmeats, almonds and a shiny golden bottle. She followed the same road to the cave.\n\nThe old man asked if she might share a little food. “No!” she said, and marched away.\n\nThe hedge would not open for her. At last she found the long path around it, but by the time she reached the well she was tired and muddy. The three golden guardians sang their song.\n\n“Give me my gifts first,” she demanded. She would not help them.\n\nThe guardians sighed and sank quietly into the well. Suddenly, when the stepsister tried to speak, only a tiny whisper came out. She had no gifts at all, and she felt very lonely.",
+      "prompt": "Same adult stepsister from 01/06, fair skin chestnut ringlets, burnt orange velvet cloak and cream dress with modest mud on hem only, russet boots, deep red food bag and golden bottle. Sitting safely on dry grass by EXACT same circular grey well and primroses, three same nonhuman gold ornamental guardians with sunburst, leaf and star crowns, friendly faces now sadly concerned. No actual injury, no disease/punishment face change, no tears or horror, no extra heads, safe dry ground.",
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "the-cobbler",
+      "title": "The Cobbler’s Kindness",
+      "block": "a-kindness-returned",
+      "classicReuse": "excluded: original healing marriage bargain intentionally changed",
+      "cover": false,
+      "alt": "A kind cobbler welcomes the stepsister into his sunlit shoe workshop.",
+      "text": "At last she came to a market town. A kind cobbler saw how tired she looked and invited her to rest in his workshop.\n\n“You don't need to give me anything,” he said. “Everyone needs help sometimes.”\n\nHe offered her a seat and a warm drink. The stepsister managed to whisper, “Thank you.”\n\nTo her surprise the little words came out loud and clear. Her voice had returned!\n\n“I wasn't very kind to the poor old man,” she admitted. “I think I understand what went wrong.”\n\nThe cobbler smiled and offered to teach her how he repaired shoes. She helped him in return. They became friends.",
+      "prompt": "Welcoming timber-and-stone market cobbler's workshop, friendly adult cobbler dark brown skin, dark curly hair, green vest cream linen shirt and brown apron, offering adult stepsister a chair and warm cup beside neatly arranged spare shoes. Same chestnut ringlets orange cloak, cream dress and dark-red bag, mud only on hem. Gentle smiles, no romance pose, no medicines or wounds, warm sun and tactile cobbler tools safely on shelf.",
+      "classicReusePolicy": "excluded"
+    },
+    {
+      "id": "two-happy-homes",
+      "title": "Two Happy Homes",
+      "block": "home-with-kindness",
+      "classicBlock": 30,
+      "classicReuse": "excluded: source ending includes death and banishment, Modern reconciliation differs",
+      "cover": false,
+      "alt": "The sisters and their friends celebrate together beside a thriving little cobbler’s shop.",
+      "text": "The stepsister grew to love her new life. In time she and the cobbler chose to marry, and together they went back to the king.\n\nThe kind princess welcomed her sister. The queen had learnt how much hurt her jealous words had caused, and she was glad her daughter was happy.\n\nThe king gave the cobbler and his new wife a hundred pounds to start a shop of their own. They lived in a lovely little town, mending shoes and spinning thread.\n\nThe two sisters visited each other often. And whenever they shared a meal, they remembered the old man beside the cave and the three golden guardians who had taught them the value of kindness.",
+      "prompt": "Sunny market-town cobbler's shop exterior, no lettering. Same two adult sisters exact faces/hair/outfits (kind honey-yellow dress teal cloak, stepsister burnt orange cloak cream dress), adult cobbler green vest brown apron greeting them, adult young ruler indigo coat and mature King navy trimmed cloak with grey beard and queen wine-red dress gathered nearby if composition remains readable. Prioritize sisters and cobbler central; cordial family reunion, no wedding pose. Market baskets of flowers, cosy timber stone shop, warm joyful daylight.",
+      "classicReusePolicy": "excluded"
+    }
+  ],
+  "quotaResetEpoch": 1798678176,
+  "selected": []
+}

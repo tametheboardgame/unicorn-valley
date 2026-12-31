@@ -1,0 +1,123 @@
+{
+  "title": "The Tinderbox",
+  "status": "complete_WIF_verified_hidden_title_draft",
+  "resetEpoch": null,
+  "resetUtc": null,
+  "selectedNewArt": 10,
+  "remaining": 0,
+  "approvedDriveStagingFolder": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+  "sourcePipeline": "actual imagegen → verified exact staged PNG → generated-assets manifest → WIF exact WebP",
+  "coverSceneId": "02-three-chests",
+  "scenes": [
+    {
+      "id": "01-old-tree",
+      "modern": { "chapterId": "the-hollow-tree", "blockId": "old-tree" },
+      "classic": { "chapterId": "page-01", "blockId": "original-p004" },
+      "alt": "A soldier meets an old witch beside a hollow tree.",
+      "continuityPrompt": "Anchor soldier adult with dark russet short hair and moustache, kind expressive brown eyes, forest green worn military jacket, indigo trousers, brown leather boots/cap, knapsack, closed sword in sheath only; older witch grey plait, dusky plum cloak, blue chequered apron, no ugly caricature. Winding Danish woodland road, hollow oak with twisted roots, warm light.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-01-old-tree-v02.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-01-old-tree.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Same soldier green worn coat, indigo trousers, moustache and cap; friendly older witch plum cloak, silver double braids and blue check apron, hollow tree. No box before descent; v01 rejected premature tinderbox."
+    },
+    {
+      "id": "02-three-chests",
+      "modern": { "chapterId": "the-hollow-tree", "blockId": "three-chests" },
+      "classic": { "chapterId": "page-03", "blockId": "original-p016" },
+      "alt": "The soldier discovers the largest round-eyed dog on a golden treasure chest.",
+      "continuityPrompt": "Modern cover anchor: same soldier and giant friendly dog, warm ochre fur, black muzzle, giant round bronze eyes, round leather collar; chest of gold, blue chequered apron laid safely, corridor with other two open doors only if necessary (do not crowd all three if unreliable), tree root cavern and lamp light. Centre portrait-safe, no menacing style.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-02-three-chests-v01.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-02-three-chests.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Cover anchor: friendly enormous ochre mastiff dark muzzle/ears, large round eyes, leather collar on golden treasure chest. Soldier consistent worn green coat and moustache. Centre-safe portrait crop."
+    },
+    {
+      "id": "03-witch-hauls",
+      "modern": { "chapterId": "the-hollow-tree", "blockId": "witch-hauls" },
+      "classic": { "chapterId": "page-04", "blockId": "original-p020" },
+      "alt": "The older witch helps the soldier out of the hollow tree.",
+      "continuityPrompt": "Same anchor characters, witch in dusky plum and blue apron, soldier at tree opening with knapsack and small brass tinderbox visible, magical forest, no physical injury or quarrel; exact action before witch vanishes/Classic violence.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-03-witch-hauls-v01.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-03-witch-hauls.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Witch helps soldier climb out on rope, same plum/blue checked garments, soldier holds consistent brass star-topped box; no quarrel/harm or drawn weapon."
+    },
+    {
+      "id": "04-first-spark",
+      "modern": { "chapterId": "one-two-three", "blockId": "first-spark" },
+      "classic": { "chapterId": "page-06", "blockId": "original-p033" },
+      "alt": "The smallest round-eyed dog appears in the soldier’s humble attic beside the little tinderbox.",
+      "continuityPrompt": "Same soldier jacket worn, tiny cluttered attic, brass tarnished rectangular palm-sized box with hinged lid and no lettering; smallest dog short chocolate-brown furry terrier, absurd tea-cup-sized round dark eyes and worn blue collar, golden magical light not literal flame how-to. No depiction of ignition mechanisms.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-04-first-spark-v01.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-04-first-spark.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Small shaggy chocolate terrier appears in warm attic, blue collar and large eyes; identical adult soldier and glowing brass tinderbox; no how-to mechanism."
+    },
+    {
+      "id": "05-princess-visits",
+      "modern": { "chapterId": "the-copper-palace", "blockId": "princess-visits" },
+      "classic": { "chapterId": "page-07", "blockId": "original-p039" },
+      "alt": "A princess rides on the back of the magical dog near the copper palace.",
+      "continuityPrompt": "Princess adult young woman dark strawberry braid, pale lavender cloak over cream full-length dress, no romantic contact or kidnapping; she sits securely on magic enlarged small terrier's back, face turned away/obscured (compatible awake modern, sleeping original), copper palace tower lit moon. Same terrier chocolate fur blue collar round eyes, one dog, no crossed limbs.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-05-princess-visits-v02.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-05-princess-visits.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Adult princess chestnut braided hair, lavender cloak and cream gown rides one magically enlarged shaggy chocolate terrier, blue collar; face turned away, compatible Classic sleeping/Modern awake; v01 rejected soldier alongside."
+    },
+    {
+      "id": "06-chalk-crosses",
+      "modern": { "chapterId": "the-copper-palace", "blockId": "chalk-crosses" },
+      "classic": { "chapterId": "page-07", "blockId": "original-p042" },
+      "alt": "The small dog stands by a gate marked with a chalk cross while other gates bear the same mark.",
+      "continuityPrompt": "Danish cobbled row of doors, repeated simple nonreligious chalk X marks all doors; same chocolate terrier/round eyes/blue collar, a piece of chalk held in paw only if anatomically plausible or on ground, court lady in distance, mischievous but gentle.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-06-chalk-crosses-v02.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-06-chalk-crosses.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "One small shaggy chocolate terrier blue collar beside X-marked doors and chalk, one court lady at distance. V01 rejected soldier riding plus extra dog."
+    },
+    {
+      "id": "07-groats-trail",
+      "modern": { "chapterId": "the-copper-palace", "blockId": "groats-trail" },
+      "classic": { "chapterId": "page-08", "blockId": "original-p048" },
+      "alt": "The princess rides the magical dog down a cobbled road as a trail of grain falls behind them.",
+      "continuityPrompt": "Same princess lavender cloak and strawberry braid, face angled away, dog same chocolate short fur round eyes blue collar, tiny attached bag and sparse grain trail in soft lantern light. No guard pursuit depiction, restrained magical scene not a procedural evasion technique.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-07-groats-trail-v01.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-07-groats-trail.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Same princess and enlarged terrier, crown and long braid, lavender cloak, grain trails from small attached bag, face turned away; sparse magical scene."
+    },
+    {
+      "id": "08-prison-window",
+      "modern": { "chapterId": "the-shoemakers-boy", "blockId": "prison-window" },
+      "classic": { "chapterId": "page-09", "blockId": "original-p052" },
+      "alt": "A shoemaker’s boy brings the soldier his old tinderbox at a barred window.",
+      "continuityPrompt": "Same soldier worn green jacket through barred prison window, boy child brown hair and leather apron handing over small brass box, no menacing instruments or violence. Warm late dawn sun, kind connection.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-08-prison-window-v01.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-08-prison-window.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Shoemaker’s boy gives brass star-topped tinderbox to matching soldier through prison window, warm gentle connection."
+    },
+    {
+      "id": "09-three-dogs",
+      "modern": { "chapterId": "the-shoemakers-boy", "blockId": "three-dogs" },
+      "classic": null,
+      "alt": "All three magical dogs appear together in golden light before the astonished royal court.",
+      "continuityPrompt": "Exactly three dogs: small chocolate-blue collar, medium rust/cream fur red collar and mill-wheel eyes, huge ochre black muzzle leather collar and tower-window round bronze eyes; big-to-small readable scale, soldier green jacket, royal court startled at distance but no struggle, no gallows or weapons drawn. Magic light; same characters.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-09-three-dogs-v02.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-09-three-dogs.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Exactly three dogs distinct small chocolate/blue collar, intermediate cream-rust spaniel/red collar, giant ochre dark muzzle/brown collar; soldier stands with box; no harm or mounted rider. Modern only due indoor court incompatible with explicit Classic outdoor gallows. v01 rejected rider/incorrect scale."
+    },
+    {
+      "id": "10-royal-carriage",
+      "modern": { "chapterId": "a-fairer-kingdom", "blockId": "royal-carriage" },
+      "classic": { "chapterId": "page-10", "blockId": "original-p058" },
+      "alt": "Three magical dogs trot in front of the royal wedding carriage.",
+      "continuityPrompt": "Same three consistent dogs, no duplicates, royal carriage behind, soldier same mustache in refined green coat, princess same strawberry braid and lavender formal gown; adult marriage chosen in Modern text. Bright festive Danish town, friendly expressions, flower garlands, no text.",
+      "expectedSourceName": "sh2-b04-the-tinderbox-10-royal-carriage-v01.png",
+      "expectedDestination": "public/stories/the-tinderbox/illustrations/generated/the-tinderbox-10-royal-carriage.webp",
+      "status": "selected_actual_image_reviewed_and_WIF_verified",
+      "reviewEvidence": "Same exactly three dogs/collars and scale trot/dance in front of royal carriage; adult soldier moustache refined green coat, same princess brown braid and lavender/cream formal gown. Festive ending, no lettering or harm."
+    }
+  ]
+}

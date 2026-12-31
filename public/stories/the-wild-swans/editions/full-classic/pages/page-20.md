@@ -1,0 +1,7 @@
+<!-- block:original-p062 -->
+
+He told the king in the confessional what he had seen and what he feared, but as the terrible words came from his lips the carved images of saints shook their heads as if they wanted to say: "It is not true; Elisa is innocent." The archbishop, however, had quite a different explanation: he said that they bore witness against her, and that they shook their heads at her sins. A couple of bitter tears rolled down the king's cheeks, and he went home with doubt in his heart. That night he pretended to sleep, but no peaceful slumber closed his eyes; he saw how Elisa got up from her bed, and every night afterward she did the same. Every time he followed quietly after her, and saw her disappear in her private room.
+
+<!-- block:original-p063 -->
+
+Day by day his brow became darker. Elisa noticed this, but she could not understand the reason. It made her anxious, however, and increased the suffering she endured on her brothers' account. Her hot tears flowed down upon the royal velvet and purple, and lay there like sparkling diamonds, and all who saw the splendor that surrounded her wished to be a queen. She would soon be finished with her work: only one shirt was wanting; but she had no more flax, and not a single nettle. Once more, and only this once, would she have to go to the churchyard and gather a few handfuls of nettles. She thought with dread of the lonely walk and the horrible witches, but her will was as firm as was her trust in the Lord.

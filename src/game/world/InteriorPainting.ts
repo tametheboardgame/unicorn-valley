@@ -12,7 +12,11 @@ export const honey = '#ffce78';
 export const cream = '#fff3ce';
 
 /** Draw each piece once at its world size. No per-frame canvas work, no textures held after exit. */
-export function interiorPainting(scene: Phaser.Scene, prefix: string) {
+export function interiorPainting(
+  scene: Phaser.Scene,
+  prefix: string,
+  place = (x: number, y: number, name: string) => scene.add.image(x, y, name),
+) {
   const scope = bindSceneLifecycle(scene.events);
   return (
     part: string,
@@ -51,7 +55,7 @@ export function interiorPainting(scene: Phaser.Scene, prefix: string) {
         }),
       );
     }
-    return scene.add.image(x, y, name).setName(name).setDepth(depth);
+    return place(x, y, name).setName(name).setDepth(depth);
   };
 }
 

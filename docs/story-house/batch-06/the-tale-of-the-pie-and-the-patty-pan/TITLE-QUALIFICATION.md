@@ -1,0 +1,6 @@
+# Title qualification (hidden draft)
+
+- 6 Modern chapters, 10 Classic reader pages from 28 narrative leaves. Complete named copyright 1905 New York Warne physical source; one damaged word p51 supplied as [slept], same-scan Wikisource kept, alternative later witnesses noted. Missing original artwork pp13/17 not reconstructed.
+- 13/13 new artwork original PNG hashes/bytes/parents verified in existing Drive staging; WIF run 52909667395 completed successfully. All 13 independently recomputed exact WebP SHA/bytes and Git blob SHA matched. Actual scene and continuity review passed; 01 and 07 corrected before final staging.
+- All 30 qualified historical assets attached by existing verified source-only Git blobs, exact remote byte length and SHA verified against local deterministic source crop ledger. 28 Modern historic placements, 29 Classic historic placements, 13 original placements in each. All checked actual Markdown block IDs exist. Classic-only ink mixture image never used in Modern.
+- Both Potter titles remain publication.status draft; global catalogue untouched. Integrated actual browser reader / protected CI / release requires root qualification. No alternate art provider or direct generated-image Git upload.

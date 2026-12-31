@@ -1,0 +1,56 @@
+[
+  {
+    "titleId": "the-shepherdess-and-the-chimney-sweep",
+    "pdfLeaf": 361,
+    "printPage": 329,
+    "cropFractions": [0.155, 0.07, 0.79, 0.416],
+    "path": "the-shepherdess-and-the-chimney-sweep/illustrations/historic/tegner-leaf-361.webp",
+    "alt": "Two porcelain figurines stand together on a table among antiques.",
+    "paragraph": 2,
+    "modernBlock": "porcelain-pair",
+    "classicOnly": false,
+    "coverCandidate": false,
+    "selectionNotes": "Narrative introductory headpiece; avoids the stereotyped grandfather frontispiece.",
+    "outputSha256": "bf9429bc686567883061418963653c96e37fd5c46ed77208419d5f48b94f655b",
+    "gitBlobSha": "5945588d0fa5f5524a0b5e955915abb70b3ae751",
+    "bytes": 66304,
+    "dimensions": [624, 521],
+    "status": "visual_pass",
+    "classicPlacement": {
+      "chapterId": "page-01",
+      "blockId": "original-p002"
+    },
+    "modernPlacement": {
+      "chapterId": "the-porcelain-pair",
+      "blockId": "porcelain-pair"
+    },
+    "visualEvidence": "Decoded native crop visually inspected against physical source and narrative anchor; no caption fragments. Historical artwork is separately credited, not generated."
+  },
+  {
+    "titleId": "the-shepherdess-and-the-chimney-sweep",
+    "pdfLeaf": 364,
+    "printPage": 332,
+    "cropFractions": [0.138, 0.206, 0.899, 0.624],
+    "path": "the-shepherdess-and-the-chimney-sweep/illustrations/historic/tegner-leaf-364.webp",
+    "alt": "The two little ornaments rest together on a chimney under a sky full of stars.",
+    "paragraph": 24,
+    "modernBlock": "rooftops",
+    "classicOnly": false,
+    "coverCandidate": true,
+    "selectionNotes": "Exact rooftop plate with adult porcelain couple, matches actual story event.",
+    "outputSha256": "709ab066f3e5f6e3116f7345cfee29dd1b68589c516afdcb532a8cb3edc59f03",
+    "gitBlobSha": "4bc28ad499c4334de93fd809d397162326b10857",
+    "bytes": 76602,
+    "dimensions": [747, 630],
+    "status": "visual_pass",
+    "classicPlacement": {
+      "chapterId": "page-05",
+      "blockId": "original-p024"
+    },
+    "modernPlacement": {
+      "chapterId": "the-wide-world",
+      "blockId": "rooftops"
+    },
+    "visualEvidence": "Decoded native crop visually inspected against physical source and narrative anchor; no caption fragments. Historical artwork is separately credited, not generated."
+  }
+]

@@ -1,8 +1,13 @@
+import { SceneryDrawing } from './WorldScenery';
 import type Phaser from 'phaser';
 import { worldDepthForY } from './WorldDepth';
 
 export function drawSalon(scene: Phaser.Scene, depth: number): void {
-  const g = scene.add.graphics({ x: 425, y: 585 }).setName('mane-attraction').setDepth(depth);
+  const g = scene.add
+    .existing(new SceneryDrawing(scene, [-214, -300, 214, 66]))
+    .setPosition(425, 585)
+    .setName('mane-attraction')
+    .setDepth(depth);
   g.fillStyle(0x413355, 0.2).fillEllipse(0, 0, 292, 54);
   for (const [width, y] of [
     [100, 17],

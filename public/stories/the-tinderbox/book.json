@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 2,
+  "id": "the-tinderbox",
+  "title": "The Tinderbox",
+  "description": "A soldier finds a mysterious tinderbox and three magical dogs, and learns that keeping promises matters more than treasure.",
+  "catalogueBlurb": "A magical tinderbox, three extraordinary dogs and an unexpected royal adventure.",
+  "cover": {
+    "path": "illustrations/generated/the-tinderbox-02-three-chests.webp",
+    "alt": "The soldier discovers the largest round-eyed dog on a golden treasure chest."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-133.webp",
+        "alt": "The soldier lifts a large round-eyed dog away from a treasure chest."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Actual selected exact historical illustration crops from the verified 1900 NYPL scan, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independently selectable historical and original Modern illustration sets. Leaf 137 is included in Full Classic only."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-tinderbox-02-three-chests.webp",
+        "alt": "The soldier discovers the largest round-eyed dog on a golden treasure chest."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "illustrated", "friendship"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Hans Christian Andersen’s 1835 tale, as translated by H. L. Brækstad in 1900",
+          "sourceUrl": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)/The_Tinderbox",
+          "notes": "Modern omits violent killing, coerced intimacy and tobacco, adds reciprocal choice, return of tinderbox and accountability for broken bargain. Three magical dogs, copper/silver/gold chambers, copper palace, chalk crosses, grain trail, boy and final royal carriage all preserved. Full Classic retains violence, nonconsensual kissing, tobacco and abrupt traditional ending; recommend adult co-reading."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1835,
+        "curatorNotes": "Modern omits violent killing, coerced intimacy and tobacco, adds reciprocal choice, return of tinderbox and accountability for broken bargain. Three magical dogs, copper/silver/gold chambers, copper palace, chalk crosses, grain trail, boy and final royal carriage all preserved. Full Classic retains violence, nonconsensual kissing, tobacco and abrupt traditional ending; recommend adult co-reading."
+      },
+      "chapters": [
+        {
+          "id": "the-hollow-tree",
+          "title": "The Hollow Tree",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "one-two-three",
+          "title": "One, Two, Three",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-copper-palace",
+          "title": "The Copper Palace",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-shoemakers-boy",
+          "title": "The Shoemaker’s Boy",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "a-fairer-kingdom",
+          "title": "A Fairer Kingdom",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual selected exact historical illustration crops from the verified 1900 NYPL scan, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independently selectable historical and original Modern illustration sets. Leaf 137 is included in Full Classic only."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-hollow-tree",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-130",
+                  "path": "illustrations/historic/tegner-leaf-130.webp",
+                  "alt": "The witch pulls the soldier up from the hollow tree.",
+                  "placement": "full-width",
+                  "width": 863,
+                  "height": 583,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "witch-hauls"
+                },
+                {
+                  "id": "tegner-leaf-131",
+                  "path": "illustrations/historic/tegner-leaf-131.webp",
+                  "alt": "A soldier meets an elderly woman near a tree on the road.",
+                  "placement": "full-width",
+                  "width": 765,
+                  "height": 738,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "old-tree"
+                },
+                {
+                  "id": "tegner-leaf-133",
+                  "path": "illustrations/historic/tegner-leaf-133.webp",
+                  "alt": "The soldier lifts a large round-eyed dog away from a treasure chest.",
+                  "placement": "full-width",
+                  "width": 741,
+                  "height": 1117,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "three-chests"
+                }
+              ]
+            },
+            {
+              "chapterId": "a-fairer-kingdom",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-140",
+                  "path": "illustrations/historic/tegner-leaf-140.webp",
+                  "alt": "Three dogs dance before the royal carriage.",
+                  "placement": "full-width",
+                  "width": 716,
+                  "height": 686,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "royal-carriage"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-hollow-tree",
+              "illustrations": [
+                {
+                  "id": "generated-01-old-tree",
+                  "blockId": "old-tree",
+                  "path": "illustrations/generated/the-tinderbox-01-old-tree.webp",
+                  "alt": "A soldier meets an old witch beside a hollow tree.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-three-chests",
+                  "blockId": "three-chests",
+                  "path": "illustrations/generated/the-tinderbox-02-three-chests.webp",
+                  "alt": "The soldier discovers the largest round-eyed dog on a golden treasure chest.",
+                  "width": 1199,
+                  "height": 1312,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-03-witch-hauls",
+                  "blockId": "witch-hauls",
+                  "path": "illustrations/generated/the-tinderbox-03-witch-hauls.webp",
+                  "alt": "The older witch helps the soldier out of the hollow tree.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "one-two-three",
+              "illustrations": [
+                {
+                  "id": "generated-04-first-spark",
+                  "blockId": "first-spark",
+                  "path": "illustrations/generated/the-tinderbox-04-first-spark.webp",
+                  "alt": "The smallest round-eyed dog appears in the soldier’s humble attic beside the little tinderbox.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-copper-palace",
+              "illustrations": [
+                {
+                  "id": "generated-05-princess-visits",
+                  "blockId": "princess-visits",
+                  "path": "illustrations/generated/the-tinderbox-05-princess-visits.webp",
+                  "alt": "A princess rides on the back of the magical dog near the copper palace.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-chalk-crosses",
+                  "blockId": "chalk-crosses",
+                  "path": "illustrations/generated/the-tinderbox-06-chalk-crosses.webp",
+                  "alt": "The small dog stands by a gate marked with a chalk cross while other gates bear the same mark.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-07-groats-trail",
+                  "blockId": "groats-trail",
+                  "path": "illustrations/generated/the-tinderbox-07-groats-trail.webp",
+                  "alt": "The princess rides the magical dog down a cobbled road as a trail of grain falls behind them.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-shoemakers-boy",
+              "illustrations": [
+                {
+                  "id": "generated-08-prison-window",
+                  "blockId": "prison-window",
+                  "path": "illustrations/generated/the-tinderbox-08-prison-window.webp",
+                  "alt": "A shoemaker’s boy brings the soldier his old tinderbox at a barred window.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-09-three-dogs",
+                  "blockId": "three-dogs",
+                  "path": "illustrations/generated/the-tinderbox-09-three-dogs.webp",
+                  "alt": "All three magical dogs appear together in golden light before the astonished royal court.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-fairer-kingdom",
+              "illustrations": [
+                {
+                  "id": "generated-10-royal-carriage",
+                  "blockId": "royal-carriage",
+                  "path": "illustrations/generated/the-tinderbox-10-royal-carriage.webp",
+                  "alt": "Three magical dogs trot in front of the royal wedding carriage.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900, printed 97–110, text 99–100,103–104,107–109",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Complete named historical English story, collated against physical 1900 scan and raw OCR. No intentional abridgment, no other edition. Reflow, typographic spacing, corrections of observed transcription defects only. UK/US rights verified."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Actual selected exact historical illustration crops from the verified 1900 NYPL scan, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independently selectable historical and original Modern illustration sets. Leaf 137 is included in Full Classic only."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1835,
+        "curatorNotes": "Modern omits violent killing, coerced intimacy and tobacco, adds reciprocal choice, return of tinderbox and accountability for broken bargain. Three magical dogs, copper/silver/gold chambers, copper palace, chalk crosses, grain trail, boy and final royal carriage all preserved. Full Classic retains violence, nonconsensual kissing, tobacco and abrupt traditional ending; recommend adult co-reading."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Tinderbox",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "Continued (9)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "Continued (10)",
+          "path": "editions/full-classic/pages/page-10.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual selected exact historical illustration crops from the verified 1900 NYPL scan, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independently selectable historical and original Modern illustration sets. Leaf 137 is included in Full Classic only."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-131",
+                  "path": "illustrations/historic/tegner-leaf-131.webp",
+                  "alt": "A soldier meets an elderly woman near a tree on the road.",
+                  "placement": "full-width",
+                  "width": 765,
+                  "height": 738,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p001"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-133",
+                  "path": "illustrations/historic/tegner-leaf-133.webp",
+                  "alt": "The soldier lifts a large round-eyed dog away from a treasure chest.",
+                  "placement": "full-width",
+                  "width": 741,
+                  "height": 1117,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p016"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-130",
+                  "path": "illustrations/historic/tegner-leaf-130.webp",
+                  "alt": "The witch pulls the soldier up from the hollow tree.",
+                  "placement": "full-width",
+                  "width": 863,
+                  "height": 583,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p020"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-137",
+                  "path": "illustrations/historic/tegner-leaf-137.webp",
+                  "alt": "A procession marches through town while people gather in the street.",
+                  "placement": "full-width",
+                  "width": 765,
+                  "height": 1167,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p051"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-140",
+                  "path": "illustrations/historic/tegner-leaf-140.webp",
+                  "alt": "Three dogs dance before the royal carriage.",
+                  "placement": "full-width",
+                  "width": 716,
+                  "height": 686,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p058"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-old-tree",
+                  "blockId": "original-p004",
+                  "path": "illustrations/generated/the-tinderbox-01-old-tree.webp",
+                  "alt": "A soldier meets an old witch beside a hollow tree.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-02-three-chests",
+                  "blockId": "original-p016",
+                  "path": "illustrations/generated/the-tinderbox-02-three-chests.webp",
+                  "alt": "The soldier discovers the largest round-eyed dog on a golden treasure chest.",
+                  "width": 1199,
+                  "height": 1312,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-03-witch-hauls",
+                  "blockId": "original-p020",
+                  "path": "illustrations/generated/the-tinderbox-03-witch-hauls.webp",
+                  "alt": "The older witch helps the soldier out of the hollow tree.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-04-first-spark",
+                  "blockId": "original-p033",
+                  "path": "illustrations/generated/the-tinderbox-04-first-spark.webp",
+                  "alt": "The smallest round-eyed dog appears in the soldier’s humble attic beside the little tinderbox.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-05-princess-visits",
+                  "blockId": "original-p039",
+                  "path": "illustrations/generated/the-tinderbox-05-princess-visits.webp",
+                  "alt": "A princess rides on the back of the magical dog near the copper palace.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-chalk-crosses",
+                  "blockId": "original-p042",
+                  "path": "illustrations/generated/the-tinderbox-06-chalk-crosses.webp",
+                  "alt": "The small dog stands by a gate marked with a chalk cross while other gates bear the same mark.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-07-groats-trail",
+                  "blockId": "original-p048",
+                  "path": "illustrations/generated/the-tinderbox-07-groats-trail.webp",
+                  "alt": "The princess rides the magical dog down a cobbled road as a trail of grain falls behind them.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-08-prison-window",
+                  "blockId": "original-p052",
+                  "path": "illustrations/generated/the-tinderbox-08-prison-window.webp",
+                  "alt": "A shoemaker’s boy brings the soldier his old tinderbox at a barred window.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "generated-10-royal-carriage",
+                  "blockId": "original-p058",
+                  "path": "illustrations/generated/the-tinderbox-10-royal-carriage.webp",
+                  "alt": "Three magical dogs trot in front of the royal wedding carriage.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

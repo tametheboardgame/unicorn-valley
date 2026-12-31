@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B04",
+  "status": "released_verified",
+  "reviewBatchSize": 10,
+  "releasePolicy": "approved_programme_autonomous_visual_editorial_source_reader_and_protected_CI_gates",
+  "baseline": {
+    "releasedHead": "97cd9627dcde31aeb2a3d33d2930658963e15c39",
+    "publicationCount": 47,
+    "editions": 85,
+    "pages": 1764,
+    "priorBatchPR": 463
+  },
+  "request": {
+    "date": "2026-12-30",
+    "scope": "David explicitly approved the exact 100-title slate and automatic publication of each qualified ten-title batch on 30 Dec. No separate routine batch review approval required. All programme gates mandatory."
+  },
+  "assetPipeline": "Existing approved Drive staging / WIF materialisation / WebP / preview; no paid or alternate service.",
+  "qualityGates": [
+    "Audit actual publication and contributor rights UK/US; source pointers are candidates, not finished collation or asset clearance.",
+    "Complete standalone original child-friendly modern retelling and verified unabridged named Classic edition, independently selectable.",
+    "Use qualified historic illustrations/cover where available; retain source, credit and exact scene anchors; no later editions or film-derived designs.",
+    "Generate coherent new original art; visually inspect each image and verify exact Drive readback and Git WebP; avoid artificial continuation headings.",
+    "Check all edition, page and image mappings and actual title/adventure reader, save/resume and reflow; no catalogue, source or runtime changes outside the ten title folders and canonical catalogue.",
+    "Documented grouped Dot visual/editorial/source/reader review and protected CI; publish only after all ten qualified on exact candidate. User's programme approval covers release; stop on material blockers or changed slate."
+  ],
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tailor-of-gloucester",
+      "title": "The Tailor of Gloucester",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1903",
+      "kind": "short-form/poetry",
+      "stage": "released_verified"
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-mr-jeremy-fisher",
+      "title": "The Tale of Mr. Jeremy Fisher",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1906",
+      "kind": "short-form/poetry",
+      "stage": "released_verified"
+    },
+    {
+      "order": 3,
+      "id": "hansel-and-gretel",
+      "title": "Hansel and Gretel",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Hansel and Grethel",
+      "kind": "short-form/poetry",
+      "stage": "released_verified"
+    },
+    {
+      "order": 4,
+      "id": "snow-white",
+      "title": "Snow White",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Snow-white (not Snow-White and Rose-Red)",
+      "kind": "short-form/poetry",
+      "stage": "released_verified"
+    },
+    {
+      "order": 5,
+      "id": "the-golden-goose",
+      "title": "The Golden Goose",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "released_verified"
+    },
+    {
+      "order": 6,
+      "id": "the-wild-swans",
+      "title": "The Wild Swans",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "released_verified"
+    },
+    {
+      "order": 7,
+      "id": "the-tinderbox",
+      "title": "The Tinderbox",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Tinder-box",
+      "kind": "short-form/poetry",
+      "stage": "released_verified"
+    },
+    {
+      "order": 8,
+      "id": "the-three-billy-goats-gruff",
+      "title": "The Three Billy Goats Gruff",
+      "sourceKey": "N",
+      "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+      "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Three Billy-goats Gruff",
+      "kind": "short-form/poetry",
+      "stage": "released_verified"
+    },
+    {
+      "order": 9,
+      "id": "the-old-woman-and-her-pig",
+      "title": "The Old Woman and Her Pig",
+      "sourceKey": "PY",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle d.1938, author and illustrator",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Little Old Woman and Her Pig",
+      "kind": "short-form/poetry",
+      "stage": "released_verified"
+    },
+    {
+      "order": 10,
+      "id": "anne-of-green-gables",
+      "title": "Anne of Green Gables",
+      "sourceKey": "AN",
+      "sourceEdition": "L. M. Montgomery, Anne of Green Gables, 1908",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/64365",
+      "rightsCandidate": "Montgomery d.1942; verify early impression and Claus artists' eligibility independently",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "long-form/collection",
+      "stage": "released_verified"
+    }
+  ],
+  "productionCheckpoint": {
+    "utc": "2026-12-30T21:25:00Z",
+    "manuscriptsReviewed": 10,
+    "qualifiedHistoricAssets": 76,
+    "plannedOriginals": 109,
+    "groups": [
+      {
+        "branch": "agent/story-house-b04-potter",
+        "head": "da0adf6a6ded8b9af3575198660b8899b2975138",
+        "titles": 2,
+        "originals": 18,
+        "historic": 54,
+        "selectedOriginals": 6,
+        "exactDriveReceipts": 4,
+        "status": "Tailor hidden complete, Jeremy01–05 scoped assets complete",
+        "tailorOriginals": 10,
+        "rootTailorSourceVisualPass": 10,
+        "rootTailorFinalWifVisualAndExactRemotePass": 10,
+        "tailorWifRuns": [52832918372, 52836197748]
+      },
+      {
+        "branch": "agent/story-house-b04-grimm",
+        "head": "7b5348a6f623620c9b575a4bce8bc6c4c20612f6",
+        "titles": 2,
+        "originals": 19,
+        "historic": 10,
+        "status": "two hidden titles complete; source and WIF visual/remote all 19 accepted, corrected Hansel04 daytime and Snow09 lid",
+        "selectedOriginals": 9,
+        "rootSourceVisualPass": 19,
+        "rootRevisionRequested": null,
+        "rootFinalWifVisualAndExactRemotePass": 19,
+        "wifRuns": [52832044837, 52834670877, 52838269166]
+      },
+      {
+        "branch": "agent/story-house-b04-andersen",
+        "head": "968cbafc3705a0c848912afd33f7aaa851bf74a3",
+        "titles": 2,
+        "originals": 21,
+        "historic": 9,
+        "selectedOriginals": 21,
+        "exactDriveReceipts": 21,
+        "rootSourceVisualPass": 21,
+        "wifRun": 52831262055,
+        "rootFinalWifVisualAndExactRemotePass": 21,
+        "status": "two hidden titles complete pending grouped reader"
+      },
+      {
+        "branch": "agent/story-house-b04-pyle",
+        "head": "93eb654de534ac7d96e1813fdf16d73329aeb975",
+        "titles": 1,
+        "originals": 7,
+        "historic": 1,
+        "selectedOriginals": 7,
+        "exactDriveReceipts": 7,
+        "wifRun": 52831381056,
+        "rootSourceVisualPass": 7,
+        "rootFinalWifVisualAndExactRemotePass": 7,
+        "status": "hidden title complete pending grouped reader"
+      },
+      {
+        "branch": "agent/story-house-b04-anne",
+        "head": "b13fd73ec673be20e486b0b265bb7e3141cbe7a6",
+        "titles": 1,
+        "originals": 28,
+        "historic": 1,
+        "status": "hidden title complete, all 28 root source and final visual/decode/remote hash checks passed",
+        "rootSourceVisualPass": 28,
+        "selectedOriginals": 28,
+        "exactDriveReceipts": 28,
+        "wifRun": 52837351689,
+        "rootFinalWifVisualAndExactRemotePass": 28
+      },
+      {
+        "branch": "agent/story-house-b04-norse",
+        "head": "34f5ade71e0875a3c17aed0f18daf81bf4219dc1",
+        "titles": 1,
+        "originals": 6,
+        "historic": 1,
+        "selectedOriginals": 6,
+        "rootSourceVisualPass": 6,
+        "finalWifPending": false,
+        "wifRun": 52828920319,
+        "rootFinalWifVisualAndExactRemotePass": 6,
+        "status": "hidden_title_complete_pending_grouped_reader"
+      },
+      {
+        "branch": "agent/story-house-b04-goose",
+        "base": "212e43ea72474f9c5c35e101a8e63c1ce97085a0",
+        "titles": 1,
+        "originals": 10,
+        "status": "hidden title complete pending grouped reader",
+        "head": "0ba9e99c801ed3904bebb6fafa9199f6921b0951",
+        "selectedOriginals": 10,
+        "rootSourceVisualPass": 10,
+        "rootRevisionRequested": null,
+        "rootFinalWifVisualAndExactRemotePass": 10,
+        "wifRuns": [52832355332, 52833175778]
+      },
+      {
+        "branch": "agent/story-house-b04-jeremy-final",
+        "base": "bb9b9190644378be704f144c0994f273fd0a65ab",
+        "title": "the-tale-of-mr-jeremy-fisher",
+        "originalsRemaining": 3,
+        "selectedOriginals": 3,
+        "status": "hidden complete across two scoped heads; root merge path-by-path",
+        "head": "c16b156f1d9f33b73f394780e20c858a2a7d1634",
+        "source01to05Head": "4f2e006892c3f042f9025b39a7a6124d97a2c213",
+        "wifRuns": [52832918372, 52832860781],
+        "rootSourceVisualPass": 8,
+        "rootFinalWifVisualAndExactRemotePass": 8
+      }
+    ],
+    "notes": [
+      "Exact prior historical asset branches reviewed; local source and preflight receipts retained. All ten modern manuscripts root-reviewed.",
+      "All six groups resumed after 19:49:09 quota reset. Norse six selected sources independently visually checked; WIF pending.",
+      "Do not integrate before approved reader #466 has completed release qualification. Reconcile latest main; do not publish until all title assets, reader journeys, and protected checks pass.",
+      "Reader #466 merged at 97cd9627dcde31aeb2a3d33d2930658963e15c39; production qualification in progress, grouped book integration still gated.",
+      "Norse actual source and final output checked independently, all six exact remote Git blob SHA/size. All eleven Wild Swans source images independently inspected; W11 alt correction requested.",
+      "Four of ten hidden titles completed, 34 selected original final outputs root visual and exact remote verification (Norse 6 + Andersen 21 + Pyle 7). All 76 historic preflight verified. Goose and Hansel source review requested one targeted correction each; other scenes accepted.",
+      "Reader #466 main 97cd9627 deployed both hosts and actual live smoke passed; final full main CI 52830348486 pending. No grouped integration yet.",
+      "Six hidden titles complete. Goose revised procession passed actual root source and final remote output; Jeremy eight outputs from two scoped heads root exact verified. 52 root-verified modern outputs total. Anne 01–08/17 and Tailor01–05 actual source visual pass; final output pending. Do not integrate until reader full main qualifies.",
+      "Seven hidden titles complete; 62 original exact WIF output root checks. Tailor all 10 and final modern manuscript independently verified. Anne 28 selected exact and source visual reviewed, combined WIF run active. Snow 09 glass cover continuity correction requested; 10 final transfer. Reader main final CI had aggregate bookmark test budget timeout (all actual actions/assertions eventually passed trace), targeted retry shard5 in progress; no B04 remote grouped integration before main green.",
+      "All ten title drafts complete with actual root review of 109 new selected PNGs and 109 WIF-matching WebPs; 76 historic source/output preflight passed. Scoped exact remote tree list 812 paths includes 185 WebPs and 109 manifests; excluded legacy Snow-White and Rose-Red manifests, used separate Jeremy selected paths, six Norse prefix manifests, excluded inherited Goose from Grimm.",
+      "Disposable local fixture only reconstructed all 10 public title paths from exact Git blobs. Publication validator surfaced three >80-character blurbs and Norse incorrect picture-book mode with multiple stable blocks; root shortened blurbs and switched Norse modern to paged-prose preserving all chapter/anchor text. Actual local catalogue now 57, all 47 old entries byte-equivalent. No remote product change before reader release qualification.",
+      "Reader #466 exact main 97cd9627 fully qualified on CI 52830348486 attempt 2; local both-entrance sweep complete, 535 visits / 353 decoded placements each, no browser errors or Adventure change. All 20 cover choices physically viewed; refined Hansel cover scene 07 and both routes passed, old Tom Kitten full 26 visits /68 placements and dark portrait-to-landscape bookmark return verified. No story text/placement changes from the exact qualified local fixture.",
+      "Final exact protected and production gates passed; merged product 88ef7df3c32e7f15e5e4aaaa88d9f25857c26331; 57 titles/105 editions/2152 pages live, verified 2026-12-30T22:54:22Z."
+    ],
+    "completedOriginals": 109,
+    "rootReview": {
+      "modernManuscripts": 10,
+      "originalSources": 109,
+      "exactFinalWebPs": 109,
+      "historicSourcesAndWebPs": 76,
+      "readerPageVisits": 1070,
+      "decodedImagePlacements": 706,
+      "separateOlderBookPages": 26,
+      "priorCatalogueIdentical": 47,
+      "candidateCatalogueTitles": 57,
+      "candidateEditions": 105,
+      "candidatePages": 2152,
+      "status": "released_verified"
+    }
+  },
+  "release": {
+    "pullRequest": 467,
+    "candidateCommit": "00c3fb858d46f9a5dd8af42b6245793017992146",
+    "productCommit": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
+    "tree": "91f14137986a25e3afeb0ada6a878bf67d5493da",
+    "candidateCI": 52844634274,
+    "assetVerification": 52844627000,
+    "immutableSmoke": 52844634265,
+    "productionSmoke": 52850690374,
+    "mainCI": 52850690342,
+    "verifiedAt": "2026-12-30T22:54:22Z",
+    "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
+    "titles": 57,
+    "editions": 105,
+    "pages": 2152,
+    "modernIllustrations": 109,
+    "historicIllustrations": 76,
+    "readerPageVisits": 1070,
+    "decodedPlacements": 706
+  }
+}

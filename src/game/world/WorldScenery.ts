@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
 import { interiorPainting, type InteriorBrush } from './InteriorPainting';
 
-// Phaser checks render flags but does not reject distant sprites. Only cull the
-// repeated scenery in world space. A parent or a rotated camera needs its own transform.
+// Phaser checks render flags but does not reject distant sprites. Cull the first
+// placement and its copies in world space. A parent or a rotated camera needs its own transform.
 class SceneryCopy extends Phaser.GameObjects.Image {
   private readonly extent = new Phaser.Geom.Rectangle();
   override willRender(camera: Phaser.Cameras.Scene2D.Camera): boolean {
@@ -24,6 +24,8 @@ class SceneryCopy extends Phaser.GameObjects.Image {
 // First use owns the pooled canvas until scene shutdown. Variants have explicit keys.
 // Placement, mirroring and scale never require another paint or texture upload.
 export function scenery(scene: Phaser.Scene, prefix: string) {
+  const place = (x: number, y: number, key: string) =>
+    scene.add.existing(new SceneryCopy(scene, x, y, key));
   return (
     id: string,
     x: number,
@@ -35,12 +37,9 @@ export function scenery(scene: Phaser.Scene, prefix: string) {
   ) => {
     const key = prefix + ':' + id;
     if (scene.textures.exists(key)) {
-      return scene.add
-        .existing(new SceneryCopy(scene, x, y, key))
-        .setName(key)
-        .setDepth(depth);
+      return place(x, y, key).setName(key).setDepth(depth);
     }
-    return interiorPainting(scene, prefix)(id, x, y, width, height, depth, draw);
+    return interiorPainting(scene, prefix, place)(id, x, y, width, height, depth, draw);
   };
 }
 
@@ -75,4 +74,57 @@ export function carvedPanel(
   );
   p.box(x + 6, y + 6, width - 12, height - 12, 14, fill, '#ffd082', 2);
   p.line('#fff4cd', 2, x + 38, y + 4, x + width * 0.52, y + 4);
+}
+
+// Phaser Graphics has no reliable path bounds. These limits are local to the
+// artwork and include strokes, shadows and overhangs. Leave transformed groups
+// to Phaser rather than risk clipping a rotated view or a nested decoration.
+type Limits = readonly [left: number, top: number, right: number, bottom: number];
+
+function inView(
+  art: Phaser.GameObjects.Graphics | Phaser.GameObjects.Container,
+  camera: Phaser.Cameras.Scene2D.Camera,
+  [left, top, right, bottom]: Limits,
+) {
+  if (
+    art.parentContainer ||
+    art.rotation ||
+    ('rotation' in camera && camera.rotation !== 0) ||
+    art.scaleX !== 1 ||
+    art.scaleY !== 1 ||
+    art.scrollFactorX !== 1 ||
+    art.scrollFactorY !== 1
+  )
+    return true;
+  const v = camera.worldView;
+  return (
+    art.x + right >= v.left &&
+    art.x + left <= v.right &&
+    art.y + bottom >= v.top &&
+    art.y + top <= v.bottom
+  );
+}
+
+export class SceneryDrawing extends Phaser.GameObjects.Graphics {
+  constructor(
+    scene: Phaser.Scene,
+    private readonly limits: Limits,
+  ) {
+    super(scene);
+  }
+  override willRender(camera: Phaser.Cameras.Scene2D.Camera): boolean {
+    return super.willRender(camera) && inView(this, camera, this.limits);
+  }
+}
+
+export class SceneryGroup extends Phaser.GameObjects.Container {
+  constructor(
+    scene: Phaser.Scene,
+    private readonly limits: Limits,
+  ) {
+    super(scene, 0, 0);
+  }
+  override willRender(camera: Phaser.Cameras.Scene2D.Camera): boolean {
+    return super.willRender(camera) && inView(this, camera, this.limits);
+  }
 }

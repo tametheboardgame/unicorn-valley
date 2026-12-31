@@ -7,6 +7,6 @@
   "branch": null,
   "prNumber": null,
   "baseMainSha": null,
-  "updatedOn": "2026-12-30",
-  "note": "SH2-B03 fully released and verified: 47 books / 85 editions / 1764 pages, ten of the approved 100 additions. Exact product a31e7c7a, both sites, immutable production smoke and full main CI 52797163674 green. B04 source preflight complete and next under standing approval; World unaffected."
+  "updatedOn": "2026-12-31",
+  "note": "SH2-B05 fully released and verified: 67 books / 125 editions / 2437 pages, 30 of approved 100 additions. Exact product 71d6fd4d, both sites, immutable production smoke and full main CI 52899233606 green. B06 next under standing approval; World unaffected."
 }

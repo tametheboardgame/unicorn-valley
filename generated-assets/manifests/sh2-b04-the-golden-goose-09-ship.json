@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1-dgv159tRXIGxqFOdws4StwnItqE5Ck_"
+  },
+  "expectedSourceName": "sh2-b04-the-golden-goose-09-ship-v01.png",
+  "destination": "public/stories/the-golden-goose/illustrations/generated/the-golden-goose-09-ship.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

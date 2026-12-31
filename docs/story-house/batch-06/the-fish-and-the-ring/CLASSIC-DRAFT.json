@@ -1,0 +1,137 @@
+{
+  "chapters": [
+    {
+      "id": "page-01",
+      "title": "The Fish and the Ring",
+      "path": "editions/full-classic/pages/page-01.md"
+    },
+    {
+      "id": "page-02",
+      "title": "Continued (2)",
+      "path": "editions/full-classic/pages/page-02.md"
+    },
+    {
+      "id": "page-03",
+      "title": "Continued (3)",
+      "path": "editions/full-classic/pages/page-03.md"
+    },
+    {
+      "id": "page-04",
+      "title": "Continued (4)",
+      "path": "editions/full-classic/pages/page-04.md"
+    },
+    {
+      "id": "page-05",
+      "title": "Continued (5)",
+      "path": "editions/full-classic/pages/page-05.md"
+    }
+  ],
+  "sourceParagraphMap": {
+    "1": {
+      "chapterId": "page-01",
+      "blockId": "p001"
+    },
+    "2": {
+      "chapterId": "page-01",
+      "blockId": "p002"
+    },
+    "3": {
+      "chapterId": "page-01",
+      "blockId": "p003"
+    },
+    "4": {
+      "chapterId": "page-02",
+      "blockId": "p004"
+    },
+    "5": {
+      "chapterId": "page-02",
+      "blockId": "p005"
+    },
+    "6": {
+      "chapterId": "page-02",
+      "blockId": "p006"
+    },
+    "7": {
+      "chapterId": "page-02",
+      "blockId": "p007"
+    },
+    "8": {
+      "chapterId": "page-02",
+      "blockId": "p008"
+    },
+    "9": {
+      "chapterId": "page-02",
+      "blockId": "p009"
+    },
+    "10": {
+      "chapterId": "page-02",
+      "blockId": "p010"
+    },
+    "11": {
+      "chapterId": "page-02",
+      "blockId": "p011"
+    },
+    "12": {
+      "chapterId": "page-03",
+      "blockId": "p012"
+    },
+    "13": {
+      "chapterId": "page-03",
+      "blockId": "p013"
+    },
+    "14": {
+      "chapterId": "page-03",
+      "blockId": "p014"
+    },
+    "15": {
+      "chapterId": "page-03",
+      "blockId": "p015"
+    },
+    "16": {
+      "chapterId": "page-03",
+      "blockId": "p016"
+    },
+    "17": {
+      "chapterId": "page-03",
+      "blockId": "p017"
+    },
+    "18": {
+      "chapterId": "page-04",
+      "blockId": "p018"
+    },
+    "19": {
+      "chapterId": "page-04",
+      "blockId": "p019"
+    },
+    "20": {
+      "chapterId": "page-04",
+      "blockId": "p020"
+    },
+    "21": {
+      "chapterId": "page-05",
+      "blockId": "p021"
+    }
+  },
+  "sourceReceipt": {
+    "titleId": "the-fish-and-the-ring",
+    "sourceEdition": "Joseph Jacobs, English Fairy Tales, David Nutt, London 1890",
+    "sourceBlocks": 21,
+    "words": 1188,
+    "lexicalTokens": 1190,
+    "agreement": 1.0,
+    "classicSha256": "8562fe750882561ce9e3b59f23003bf11a1f7565959d61fe92f5e1770472e276",
+    "printPages": [190, 194],
+    "physicalLeaves": [223, 227],
+    "sourceHashes": {
+      "1890.pdf": "0404ac358e046115a03c87dfac59dc8d5f01266dec112680a2c9eac771aaaed0",
+      "1890-djvu.xml": "aa9bd452be1cc76853c779888c72d6f622a450d62d314012337b402ba5b10040",
+      "pg7439.html": "352a57222fd4de96b0eca6ea33e151ebd935f4a525855521f9b4d87276bc0378"
+    },
+    "oxfordPageHashes": {
+      "190": "ffcf713fe3f9af87aab2a989a3a828d00d6ee561bc2c4378c6cbd7eaf32ec669",
+      "192": "63a86eaeb9f7b60a033ebc826d4b37f6c055b422474d1b99a477c2047cc62bf0",
+      "194": "71c685ffd43fb2ae3c3b551fc1187d8877d6eab4f0619ec2171ed9322d5ffcc6"
+    },
+    "note": "Exact previous Classic text recovered by independently collating named original PG7439 against Harvard physical print and uncropped Oxford 1890 physical pages. Both letter passages/signatures preserved."
+  }
+}

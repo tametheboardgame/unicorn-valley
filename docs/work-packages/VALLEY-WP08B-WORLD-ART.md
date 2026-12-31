@@ -1,7 +1,7 @@
 ---
 id: VALLEY-WP08B
 title: World art and interaction quality
-status: waiting_human
+status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
@@ -13,7 +13,7 @@ test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove light
 
 # World art and interaction quality
 
-World stream, 30 December 2026. [Valley roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) · [WP08 handoff](VALLEY-WP08-AUTONOMOUS-HANDOFF.md) · [Approved interiors](VALLEY-WP08A-LOOKOUT-AND-HOMES.md).
+World stream, 31 December 2026. [Valley roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) · [WP08 handoff](VALLEY-WP08-AUTONOMOUS-HANDOFF.md) · [Approved interiors](VALLEY-WP08A-LOOKOUT-AND-HOMES.md).
 
 David approved the lookout and three homes visually on 28 December. Every playable area now needs to meet that standard of detail and care. Use the rooms as a benchmark while preserving each place’s character. David approved the Woods as the outdoor benchmark on 29 December. The same standard applies throughout Everhorn, including areas that already had an earlier polish pass. This is a partial WP08B checkpoint. The remaining artwork, WP08C quest audit, WP08D Bag and WP08T whole-Valley checks are still open. Keep Candylane at its later design gate.
 
@@ -41,11 +41,11 @@ A tick records owner visual approval only. Keep physical performance and product
 - [x] Whispering Woods, both approaches, Mooncap Lodge, Fern, Firefly Grove and return.
 - [ ] **Revised after feedback** Crystal Brook outdoors, from the Meadow gorge to the Woods, cascade, pools, ice bridges, cup gate, nursery, Echo and Grotto approach.
 - [ ] **Positive feedback** Crystal Grotto chamber, Echo in both locations, singing pool, plinths, Crystalarium table, Hornsmith workshop, side door and returns.
-- [ ] **Next** Moonflower Glade, seeds, pond, growing plots, garden entrance, Hollow Tree Nook and routes.
+- [ ] **After the performance check** Moonflower Glade, seeds, pond, growing plots, garden entrance, Hollow Tree Nook and routes.
 - [ ] Player cottage inside and out, decoration, styling, egg, hatch, nest, companions and visits.
 - [ ] Sunbeam Village, streets, plaza, garden, all frontages and gates. Inspect Story House from outside and record any issues for Dot.
 - [ ] Bakery and Twinkle & Thread interiors, counters, activities, purchase and return.
-- [ ] Rainbow Meadow, pond, fairways, den, practice and match spaces, waterfall, windmill exterior and approaches.
+- [ ] Rainbow Meadow, shared planting revised for performance. Inspect pond, fairways, den, practice and match spaces, waterfall, windmill exterior and approaches.
 - [ ] Mane Attraction exterior, salon, style preview and return.
 - [ ] Starlight Beach, shore, Shell Cove, ferry, pier, residents, collecting and beach gates.
 - [ ] Arcade ground floor, cabinets, counters, prizes, vending and stairs. Upper floor and all six golf holes.
@@ -55,6 +55,26 @@ A tick records owner visual approval only. Keep physical performance and product
 - [ ] Grand Final Express, arrival, rooms, venue, gallop, surf, kart, champion ceremony and journey home.
 - [ ] Every activity and Just Games entry, in-world access and returns. Use the activity list below and the WP07B ledger, respecting separate owners.
 - [ ] Title, Continue, loading, maker, menus, HUD, dialogue, settings, shop, Bag, Map and Wonderbook. Carry quest, Bag and integrated checks through WP08C, D and T. No Candylane implementation.
+
+## Village and Brook performance
+
+31 December 2026. Check the [draft run for 3e599683](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52828735618) before interpreting the earlier timing notes below. The village entry and movement gates passed in that run. The settled Brook p95 was 213.5 ms against a ceiling of 180 ms. Shard 3 also missed the first Swift target and shard 4 ran out of time at the completed Maple cake. The earlier Woods and Windmill failures did not recur. This draft includes main #471 at `7884c130`. Dot’s Story House files are unchanged from that revision.
+
+### Changes and checks
+
+- At the chess plaza the board and 32 pieces share one inlay. Each planter, the pinned notices, both sweets and the fountain medallion are painted at creation. The exploration HUD owns the one village title. Existing seats, signs, actions, doorways and blocking footprints stay in place.
+- Check the western gorge, pool, gated grotto, eastern tree line and return. Distant groups and individual paintings can skip drawing without becoming hidden to interactions or losing depth. Rotated cameras and parent transforms fall back to Phaser. Each path fleck uses the same 12 × 8 surface. All paintings use the existing paint-before-registration path. The save reader, Vite grouping, render resolution and performance limits are unchanged.
+- Swift previously advanced its test clock to a minute after boot, irrespective of the time spent loading. Freeze just ahead of the current browser clock at the untimed difficulty selector. Keep the game timer, real actions, target checks, save isolation and deadline. The Maple trace showed the finished cake and the final control checks. The unmodified portrait journey passed locally.
+- On return, check the Glade and Meadow gateway sign supports behind the player’s name. The boards sort at the base of their supports, separately from the southern posts. The village check waits for the HUD and checks the chessboard and title in the same frame. It caught a leftover chess glyph which is now an illustrated pawn.
+- On the #471 refresh, two initial timing misses occurred in Rainbow Meadow, a 602.8 ms transition hitch and a 234.1 ms settled p95. Earlier local misses also included the Glade baseline and village entry and movement. The Meadow now shares four hedge variants, three wildflower clusters and two trees. Each retains the authored position and depth. The nine textures were released after both exits in a fresh touch session. Inspect the Mane Attraction and windmill approaches, the southern frame and the east outlet. The wider Meadow visual pass is still open.
+
+### Local evidence
+
+- Compare the same draft and main combination before and after the changes. In a fresh 1024 × 768 touch session, before splitting the paths into 26 independently culled pieces, Sunbeam went from 940 to 720 objects and 91 to 42 text objects. The repeated visit had the same counts. All ten Sunbeam detail textures left the texture manager on both exits.
+- At the Brook entrance, Canvas fills fell from 405 to 211 and image draws from 184 to 139. WebGL draw calls fell from 67 to 55 and the sampled frame buffer submissions from 1,193,038 to 1,069,012 bytes. The gravel adds one 96-pixel texture. These are counts from a local software renderer. Timings varied with contention.
+- Comparing the refreshed production builds from the same 1280 × 720 camera positions, Canvas fills per frame went from 420 to 271 at Sunbeam entry and from 1,195 to 480 in Rainbow Meadow. The Meadow submitted 38 Graphics objects instead of 151. Same-frame Canvas comparisons with and without scenery skipping agreed at 54 positions per scene across Sunbeam, Meadow, Brook and Woods. These 216 checks isolate camera clipping from intentional artwork changes.
+- The production build used 501.6 KiB raw entry and 556.8 KiB gzip across 11 startup chunks. Largest deferred chunk 31.4 KiB gzip, 111 JavaScript chunks in total. Static smoke checked 13 referenced assets.
+- Keep the transition, repeat-visit and movement checks ahead of Moonflower Glade and Hollow Tree Nook. Record CI against the new commit and keep the physical tablet and release gates open. No production release.
 
 ## Ripple at the shallows
 

@@ -1,0 +1,510 @@
+/* Reader-local appearance. The adventure canvas and its settings stay untouched. */
+.story-reader-overlay :is(.story-reader-theme-toggle, .story-reader-settings-toggle) {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 2px solid #b6cbd5;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #536879;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.story-reader-overlay :is(.story-reader-theme-toggle, .story-reader-settings-toggle):hover {
+  border-color: #7f9fb0;
+  background: #e7f2f5;
+}
+
+.story-reader-overlay :is(.story-reader-theme-toggle, .story-reader-settings-toggle):focus-visible {
+  outline: 3px solid #b27c20;
+  outline-offset: 2px;
+}
+
+/* Desktop/tablet keep the original always-visible controls. On a narrow phone
+ * the entire settings panel is hidden from both layout and keyboard navigation
+ * until explicitly opened; the current choices and page stay intact. */
+.story-reader-overlay .story-reader-settings-panel {
+  display: contents;
+}
+
+.story-reader-overlay .story-reader-settings-toggle {
+  display: none;
+}
+
+@media (max-width: 480px) and (orientation: portrait) {
+  .story-reader-overlay .story-reader-settings-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+  }
+
+  .story-reader-overlay .story-reader-settings-toggle::after {
+    content: "▾";
+  }
+
+  .story-reader-overlay .story-reader-settings-toggle[aria-expanded="true"]::after {
+    content: "▴";
+  }
+
+  .story-reader-overlay .story-reader-settings-panel {
+    display: none;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 10px;
+    min-width: 0;
+    padding-top: 5px;
+    border-top: 1px solid #d7cabc;
+  }
+
+  .story-reader-overlay
+    .story-reader-toolbar[data-settings-expanded="true"]
+    .story-reader-settings-panel {
+    display: flex;
+  }
+
+  .story-reader-overlay .story-reader-settings-toggle[aria-expanded="true"] {
+    border-color: #7f9fb0;
+    background: #e7f2f5;
+    color: #506f81;
+  }
+}
+
+/* Reader portrait layouts: no sideways clipping and comfortable touch controls in both themes. */
+@media (max-width: 700px), (max-width: 1000px) and (orientation: portrait) {
+  .story-reader-overlay :is(.story-library-shell, .story-reader-shell) {
+    min-width: 0;
+  }
+
+  .story-reader-overlay .story-library-header {
+    gap: 8px;
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 10px
+      max(10px, env(safe-area-inset-left));
+  }
+
+  .story-reader-overlay .story-library-header > div {
+    min-width: 0;
+  }
+
+  .story-reader-overlay .story-library-controls {
+    max-height: min(46dvh, 340px);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 7px 10px;
+  }
+
+  .story-reader-overlay .story-library-control-toggles {
+    gap: 6px;
+  }
+
+  .story-reader-overlay
+    :is(
+      .story-reader-close,
+      .story-reader-back,
+      .story-library-control-toggle,
+      .story-library-filter select,
+      .story-library-search input,
+      .story-library-clear,
+      .story-library-shelf-tab,
+      .story-reader-theme-toggle,
+      .story-reader-settings-toggle,
+      .story-reader-chapter-button
+    ) {
+    min-height: 44px;
+  }
+
+  .story-reader-overlay .story-library-footer {
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .story-reader-overlay .story-library-shelf {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .story-reader-overlay .story-library-book {
+    column-gap: 10px;
+    min-width: 0;
+  }
+
+  .story-reader-overlay .story-reader-topbar {
+    gap: 6px;
+    min-width: 0;
+    padding: max(6px, env(safe-area-inset-top)) max(7px, env(safe-area-inset-right)) 6px
+      max(7px, env(safe-area-inset-left));
+  }
+
+  .story-reader-overlay .story-reader-title-wrap {
+    flex: 1 1 0;
+  }
+
+  .story-reader-overlay .story-reader-title-wrap span {
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+
+  .story-reader-overlay .story-reader-toolbar {
+    gap: 5px 8px;
+    padding: 6px 7px;
+  }
+
+  .story-reader-overlay .story-reader-control-group {
+    gap: 4px;
+    max-width: 100%;
+    min-width: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .story-reader-overlay
+    .story-reader-toolbar
+    :is(.story-reader-edition-button, .story-reader-tool) {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+
+  .story-reader-overlay .story-reader-toolbar .story-reader-edition-label {
+    font-size: 9px;
+  }
+
+  .story-reader-overlay .story-reader-paper {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .story-reader-overlay .story-reader-illustration {
+    min-width: 0;
+  }
+
+  .story-reader-overlay .story-reader-illustration img {
+    max-width: 100%;
+  }
+
+  .story-reader-overlay .story-reader-picture-copy .story-reader-block p + p {
+    margin-top: 0.6em;
+  }
+
+  .story-reader-overlay .story-reader-chapter-nav {
+    gap: 8px;
+  }
+
+  .story-reader-overlay .story-reader-scroller {
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow-x: hidden;
+  }
+}
+
+/* Tablets in portrait have room for a whole page, not a narrow desktop modal. */
+@media (min-width: 701px) and (max-width: 1000px) and (orientation: portrait) {
+  .story-reader-overlay :is(.story-library-shell, .story-reader-shell) {
+    height: calc(100dvh - 28px);
+    max-height: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .story-reader-overlay .story-reader-paper:not(.story-reader-picture-page) {
+    padding-inline: 16px;
+  }
+
+  .story-reader-overlay .story-reader-picture-page {
+    padding-inline: 10px;
+  }
+
+  .story-reader-overlay .story-library-book {
+    padding: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-reader-overlay :is(.story-reader-paper, .story-reader-turn-feedback) {
+    transition: none;
+  }
+
+  .story-reader-overlay .story-reader-scroller {
+    scroll-behavior: auto;
+  }
+}
+
+/* Opaque surfaces prevent a bright Adventure scene or the original page showing during navigation. */
+.story-reader-overlay[data-reader-theme="dark"] {
+  --reader-night-surround: #13151c;
+  --reader-night-shell: #22232c;
+  --reader-night-paper: #29272d;
+  --reader-night-control: #36343d;
+  --reader-night-hover: #414049;
+  --reader-night-ink: #eadcc3;
+  --reader-night-muted: #c4b9a6;
+  --reader-night-accent: #efcc91;
+  --reader-night-border: #746b62;
+  --reader-night-focus: #f2c982;
+
+  color-scheme: dark;
+  color: var(--reader-night-ink);
+  background: var(--reader-night-surround);
+}
+
+.story-reader-overlay[data-reader-theme="dark"] :is(.story-library-shell, .story-reader-shell) {
+  border-color: #595663;
+  background: var(--reader-night-shell);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 40%);
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(
+    .story-library-header,
+    .story-reader-topbar,
+    .story-reader-toolbar,
+    .story-reader-edition-switch,
+    .story-library-controls,
+    .story-library-stats,
+    .story-library-footer
+  ) {
+  border-color: #45434c;
+  background: var(--reader-night-shell);
+  color: var(--reader-night-muted);
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-shell .story-reader-scroller {
+  background: #1b1c24;
+  scroll-behavior: auto;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-paper {
+  border-color: #514e53;
+  background: var(--reader-night-paper);
+  color: var(--reader-night-ink);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 28%);
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(
+    .story-reader-picture-copy,
+    .story-library-book,
+    .story-library-valley-card,
+    .story-library-valley-detail
+  ) {
+  color: var(--reader-night-ink);
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(
+    .story-library-header h1,
+    .story-library-book-copy strong,
+    .story-reader-title-wrap,
+    .story-reader-chapter-heading h1,
+    .story-reader-block h2,
+    .story-reader-block h3,
+    .story-reader-block h4,
+    .story-library-stats strong,
+    .story-library-valley-heading h2,
+    .story-library-valley-detail strong
+  ) {
+  color: var(--reader-night-accent);
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(
+    .story-reader-eyebrow,
+    .story-library-intro,
+    .story-reader-title-wrap span,
+    .story-reader-edition-label,
+    .story-reader-chapter-heading > p,
+    .story-library-author,
+    .story-library-description,
+    .story-library-meta,
+    .story-library-empty,
+    .story-library-stats small,
+    .story-library-valley-heading p,
+    .story-library-valley-card small,
+    .story-library-search,
+    .story-library-filter,
+    .story-reader-illustration figcaption
+  ) {
+  color: var(--reader-night-muted);
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-library-shelf {
+  background: #1b1c24;
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(
+    .story-reader-close,
+    .story-reader-back,
+    .story-reader-tool,
+    .story-reader-edition-button,
+    .story-reader-chapter-button,
+    .story-library-control-toggle,
+    .story-library-clear,
+    .story-library-shelf-tab,
+    .story-reader-theme-toggle,
+    .story-reader-settings-toggle,
+    .story-library-search input,
+    .story-library-filter select
+  ) {
+  border-color: #938673;
+  background: var(--reader-night-control);
+  color: var(--reader-night-ink);
+  box-shadow: none;
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(
+    .story-reader-close,
+    .story-reader-back,
+    .story-reader-tool,
+    .story-reader-edition-button,
+    .story-reader-chapter-button,
+    .story-library-control-toggle,
+    .story-library-clear,
+    .story-library-shelf-tab,
+    .story-reader-theme-toggle,
+    .story-reader-settings-toggle
+  ):not(:disabled):hover {
+  border-color: var(--reader-night-accent);
+  background: var(--reader-night-hover);
+  color: var(--reader-night-ink);
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(
+    .story-reader-edition-button,
+    .story-library-control-toggle,
+    .story-library-shelf-tab,
+    .story-reader-theme-toggle
+  ):is(.is-active, [aria-pressed="true"]) {
+  border-color: var(--reader-night-accent);
+  background: #514334;
+  color: #ffe5b5;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] :is(button, input, select):focus-visible {
+  outline: 3px solid var(--reader-night-focus);
+  outline-offset: 2px;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-library-search input::placeholder {
+  color: #c4b9a6;
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(
+    .story-library-book,
+    .story-library-valley-cards,
+    .story-library-valley-card,
+    .story-library-valley-detail
+  ) {
+  border-color: var(--reader-night-border);
+  background: #292a35;
+  box-shadow: none;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-library-book:hover {
+  border-color: var(--reader-night-accent);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 28%);
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-library-book.is-in-progress {
+  border-color: #cba56c;
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(.story-library-book.is-completed, .story-library-valley-card.is-read) {
+  border-color: #88b5a0;
+  background: #25312e;
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  .story-library-book.is-completed
+  .story-library-meta {
+  color: #b4d8c4;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-library-badges > span {
+  border-color: #766d69;
+  background: #373742;
+  color: #dfd0b5;
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(.story-reader-control-group, .story-reader-chapter-heading, .story-reader-chapter-nav) {
+  border-color: #69616a;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-block blockquote {
+  border-color: #b59a72;
+  background: #35313a;
+  color: var(--reader-night-ink);
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-block hr {
+  border-color: #c1a576;
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(.story-library-cover, .story-library-cover.is-dual-focus, .story-reader-illustration img) {
+  border-color: #665b54;
+  background: #302b30;
+  box-shadow: none;
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  :is(.story-library-cover img, .story-reader-illustration img) {
+  /* Keep all original artwork and its geometry; softly reduce bright paper/colour on screen only. */
+  background: #302b30;
+  filter: brightness(0.77);
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-turn-feedback {
+  border-color: #8c7960;
+  background: #36323b;
+  color: var(--reader-night-accent);
+  backdrop-filter: none;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-status-card {
+  border-color: #746b62;
+  background: var(--reader-night-shell);
+  color: var(--reader-night-ink);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 35%);
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-settings-toggle {
+  border-color: #938673;
+  background: var(--reader-night-control);
+  color: var(--reader-night-ink);
+  box-shadow: none;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-settings-toggle:hover {
+  border-color: var(--reader-night-accent);
+  background: var(--reader-night-hover);
+}
+
+.story-reader-overlay[data-reader-theme="dark"]
+  .story-reader-settings-toggle[aria-expanded="true"] {
+  border-color: var(--reader-night-accent);
+  background: #514334;
+  color: #ffe5b5;
+}
+
+.story-reader-overlay[data-reader-theme="dark"] .story-reader-settings-panel {
+  border-color: #69616a;
+}
+
+/* Bedtime has no turn animation, and reduced-motion applies to the reader in both themes. */
+.story-reader-overlay[data-reader-theme="dark"]
+:is(.story-reader-paper, .story-reader-turn-feedback) {
+  transition: none;
+}

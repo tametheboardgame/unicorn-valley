@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1f8XGrpqq8SSjaVlbDUEiqEmz0iDa9qvc"
+  },
+  "expectedSourceName": "story-the-tale-of-the-flopsy-bunnies-09-marrow-surprise.png",
+  "destination": "public/stories/the-tale-of-the-flopsy-bunnies/illustrations/generated/the-tale-of-the-flopsy-bunnies-09-marrow-surprise.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

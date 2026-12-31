@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1YlPxRMWDeGiGPqkS6nHmBjiZROsyP_oA"
+  },
+  "expectedSourceName": "sh2-b04-norse-02-little-gruff-v02.png",
+  "destination": "public/stories/the-three-billy-goats-gruff/illustrations/generated/the-three-billy-goats-gruff-02-little-gruff.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

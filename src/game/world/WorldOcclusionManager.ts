@@ -419,10 +419,12 @@ export class WorldOcclusionManager {
       if (object.x < minX || object.x > maxX || object.y < minY || object.y > maxY) {
         continue;
       }
-      // Field plants and their seeds already sort by their roots, even inside a canopy box.
+      // Field plants and village signs already sort at their own roots.
+      // A whole gateway box also includes the post south of the road.
       if (
         object.name.startsWith('moonflower-field:') ||
-        object.name.startsWith('willow-moonflower:')
+        object.name.startsWith('willow-moonflower:') ||
+        (object.name.startsWith('sunbeam-composition:gateway:') && object.name.endsWith(':waymark'))
       ) {
         continue;
       }

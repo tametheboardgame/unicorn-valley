@@ -1,3 +1,4 @@
+import { SceneryDrawing } from './WorldScenery';
 import { brookArt, jewelGarden } from './CrystalBrookArt';
 import Phaser from 'phaser';
 import { CRYSTAL_BROOK_CRYSTAL_SITES, CRYSTAL_BROOK_REFLECTION_POOL } from './CrystalBrookMap';
@@ -146,7 +147,7 @@ export function createCrystalBrookDistrictPresentation(scene: Phaser.Scene): voi
 export function createCrystalBrookReflectionPoolPresentation(scene: Phaser.Scene): void {
   const { x, y } = CRYSTAL_BROOK_REFLECTION_POOL;
   const outer = scene.add
-    .graphics()
+    .existing(new SceneryDrawing(scene, [-196, -110, 196, 110]))
     .setPosition(x, y)
     .setName('crystal-brook:reflection-pool-outer')
     .setDepth(3);
@@ -163,13 +164,13 @@ export function createCrystalBrookReflectionPoolPresentation(scene: Phaser.Scene
     });
   outer.fillStyle(0x227584, 1).fillPoints(trace(0), true);
   const inner = scene.add
-    .graphics()
+    .existing(new SceneryDrawing(scene, [-196, -110, 196, 110]))
     .setPosition(x, y)
     .setName('crystal-brook:reflection-pool-inner')
     .setDepth(3.03);
   inner.fillStyle(0x52d6ce, 1).fillPoints(trace(9), true);
   const deep = scene.add
-    .graphics()
+    .existing(new SceneryDrawing(scene, [-196, -110, 196, 110]))
     .setPosition(x, y)
     .setName('crystal-brook:reflection-pool-deep')
     .setDepth(3.06);

@@ -1,0 +1,141 @@
+{
+  "base": "b662e9abcc0fcc1da06008b3392d9162f6f03ed4",
+  "applied": [
+    {
+      "titleId": "the-swineherd",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-swineherd/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-02",
+      "oldTitle": "Continued (2)",
+      "replacementTitle": "The Swineherd"
+    },
+    {
+      "titleId": "the-swineherd",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-swineherd/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-03",
+      "oldTitle": "Continued (3)",
+      "replacementTitle": "The Swineherd"
+    },
+    {
+      "titleId": "the-swineherd",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-swineherd/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-04",
+      "oldTitle": "Continued (4)",
+      "replacementTitle": "The Swineherd"
+    },
+    {
+      "titleId": "the-swineherd",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-swineherd/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-05",
+      "oldTitle": "Continued (5)",
+      "replacementTitle": "The Swineherd"
+    },
+    {
+      "titleId": "the-swineherd",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-swineherd/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-06",
+      "oldTitle": "Continued (6)",
+      "replacementTitle": "The Swineherd"
+    },
+    {
+      "titleId": "the-shepherdess-and-the-chimney-sweep",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-02",
+      "oldTitle": "Continued (2)",
+      "replacementTitle": "The Shepherdess and the Chimney-Sweep"
+    },
+    {
+      "titleId": "the-shepherdess-and-the-chimney-sweep",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-03",
+      "oldTitle": "Continued (3)",
+      "replacementTitle": "The Shepherdess and the Chimney-Sweep"
+    },
+    {
+      "titleId": "the-shepherdess-and-the-chimney-sweep",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-04",
+      "oldTitle": "Continued (4)",
+      "replacementTitle": "The Shepherdess and the Chimney-Sweep"
+    },
+    {
+      "titleId": "the-shepherdess-and-the-chimney-sweep",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-05",
+      "oldTitle": "Continued (5)",
+      "replacementTitle": "The Shepherdess and the Chimney-Sweep"
+    },
+    {
+      "titleId": "the-shepherdess-and-the-chimney-sweep",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-06",
+      "oldTitle": "Continued (6)",
+      "replacementTitle": "The Shepherdess and the Chimney-Sweep"
+    },
+    {
+      "titleId": "the-shepherdess-and-the-chimney-sweep",
+      "workerHead": "303a1661740bb4e99d679e64a597ad8c160360c3",
+      "path": "public/stories/the-shepherdess-and-the-chimney-sweep/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-07",
+      "oldTitle": "Continued (7)",
+      "replacementTitle": "The Shepherdess and the Chimney-Sweep"
+    },
+    {
+      "titleId": "the-fish-and-the-ring",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "path": "public/stories/the-fish-and-the-ring/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-02",
+      "oldTitle": "Continued (2)",
+      "replacementTitle": "The Fish and the Ring"
+    },
+    {
+      "titleId": "the-fish-and-the-ring",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "path": "public/stories/the-fish-and-the-ring/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-03",
+      "oldTitle": "Continued (3)",
+      "replacementTitle": "The Fish and the Ring"
+    },
+    {
+      "titleId": "the-fish-and-the-ring",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "path": "public/stories/the-fish-and-the-ring/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-04",
+      "oldTitle": "Continued (4)",
+      "replacementTitle": "The Fish and the Ring"
+    },
+    {
+      "titleId": "the-fish-and-the-ring",
+      "workerHead": "063ae3822b40e439e29c9069a5f4f3914fa38aa9",
+      "path": "public/stories/the-fish-and-the-ring/book.json",
+      "edition": "full-classic",
+      "chapterId": "page-05",
+      "oldTitle": "Continued (5)",
+      "replacementTitle": "The Fish and the Ring"
+    }
+  ],
+  "noOtherSemanticManifestChanges": true
+}

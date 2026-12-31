@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "status": "complete_hidden_title_visual_source_WIF_qualified_pending_integrated_reader",
+  "titleId": "the-old-woman-and-her-pig",
+  "title": "The Old Woman and Her Pig",
+  "author": "Katharine Pyle",
+  "modernByline": "Traditional tale, retold by Quill",
+  "description": "A little old woman, a curly-tailed pig and a pail of blackberries discover what happens when a whole village helps.",
+  "catalogueBlurb": "A stubborn pig and a chain of kindness turn a walk home into an adventure.",
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "animals", "kindness", "illustrated"],
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "readingMode": "paged-picture-book",
+    "chapters": [
+      {
+        "id": "silver-shilling",
+        "title": "A Silver Shilling",
+        "path": "chapters/01.md"
+      },
+      {
+        "id": "not-over-the-stile",
+        "title": "Not Over the Stile!",
+        "path": "chapters/02.md"
+      },
+      {
+        "id": "not-one-would-help",
+        "title": "Not One Would Help",
+        "path": "chapters/03.md"
+      },
+      {
+        "id": "cat-on-the-gatepost",
+        "title": "The Cat on the Gatepost",
+        "path": "chapters/04.md"
+      },
+      {
+        "id": "a-pail-of-water",
+        "title": "A Pail of Water",
+        "path": "chapters/05.md"
+      },
+      {
+        "id": "the-helpful-chain",
+        "title": "The Helpful Chain",
+        "path": "chapters/06.md"
+      },
+      {
+        "id": "home-before-midday",
+        "title": "Home Before Midday",
+        "path": "chapters/07.md"
+      }
+    ]
+  },
+  "sceneMap": [
+    {
+      "scene": "01-silver-shilling",
+      "chapterId": "silver-shilling",
+      "blockId": "the-market-pig",
+      "alt": "The old woman smiles at a little pink pig with one black ear in the market.",
+      "preferredCover": false,
+      "classicChapterId": "page-01",
+      "classicBlockId": "p004"
+    },
+    {
+      "scene": "02-not-over-the-stile",
+      "chapterId": "not-over-the-stile",
+      "blockId": "the-stile",
+      "alt": "The little pig stands firmly by a low wooden stile while the woman holds her blackberry pail.",
+      "preferredCover": true,
+      "classicChapterId": "page-02",
+      "classicBlockId": "p006"
+    },
+    {
+      "scene": "03-not-one-would-help",
+      "chapterId": "not-one-would-help",
+      "blockId": "the-growing-request",
+      "alt": "A little dog looks at a fallen stick beside the fence, with an ox and brook beyond.",
+      "preferredCover": false,
+      "classicChapterId": "page-02",
+      "classicBlockId": "p013"
+    },
+    {
+      "scene": "04-cat-on-the-gatepost",
+      "chapterId": "cat-on-the-gatepost",
+      "blockId": "puss-has-a-plan",
+      "alt": "A ginger-and-cream cat perches on a gatepost while the little old woman looks up hopefully.",
+      "preferredCover": false,
+      "classicChapterId": "page-04",
+      "classicBlockId": "p024"
+    },
+    {
+      "scene": "05-a-pail-of-water",
+      "chapterId": "a-pail-of-water",
+      "blockId": "the-kind-haymakers",
+      "alt": "The haymakers offer the woman a little bundle of hay after she brings them water.",
+      "preferredCover": false,
+      "classicChapterId": "page-05",
+      "classicBlockId": "p031"
+    },
+    {
+      "scene": "06-the-helpful-chain",
+      "chapterId": "the-helpful-chain",
+      "blockId": "over-at-last",
+      "alt": "Piggy follows the friendly little dog over the broad low wooden step.",
+      "preferredCover": false,
+      "classicReuse": "Exclude this Modern illustration from Full Classic because original reverse chain is harmful and Modern shows voluntary help instead."
+    },
+    {
+      "scene": "07-home-before-midday",
+      "chapterId": "home-before-midday",
+      "blockId": "blackberries-for-dinner",
+      "alt": "The woman enjoys blackberries beside her cottage, with the happy pig in the garden.",
+      "preferredCover": false,
+      "classicChapterId": "page-05",
+      "classicBlockId": "p037"
+    }
+  ]
+}

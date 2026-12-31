@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1u2cvwLSqTURCSfyFa423S2coqwYiCFL5"
+  },
+  "expectedSourceName": "sh2-b04-old-woman-04-gatepost-v01.png",
+  "destination": "public/stories/the-old-woman-and-her-pig/illustrations/generated/04-cat-on-the-gatepost.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
