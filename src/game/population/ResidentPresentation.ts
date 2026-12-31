@@ -6,7 +6,7 @@ import { createResidentNameTag, unicornNameTagY } from '../ui/CharacterNameTag';
 // One small shared shadow for all resident poses and scenes. A soft edge
 // keeps the contact visible on bright grass as well as dark indoor floors.
 const HOOF_SHADOW = 'resident-hoof-shadow';
-function hoofShadow(sprite: Phaser.GameObjects.Sprite) {
+export function hoofShadow(sprite: Phaser.GameObjects.Sprite) {
   const { scene, displayWidth, displayHeight } = sprite;
   const painter = getPaintedUnicornArt(scene);
   const hoof = painter?.isPaintedUnicornTexture(sprite.texture)

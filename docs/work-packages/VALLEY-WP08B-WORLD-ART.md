@@ -5,10 +5,10 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
-human_gate: Woods approved, positive Brook and Grotto feedback, resident, wayfinding, Glade and Nook reviews, combined world review and separate release approval
+human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, resident, wayfinding and Cottage reviews, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering.
 ---
 
 # World art and interaction quality
@@ -41,9 +41,9 @@ A tick records owner visual approval only. Keep physical performance and product
 - [x] Whispering Woods, both approaches, Mooncap Lodge, Fern, Firefly Grove and return.
 - [ ] **Revised after feedback** Crystal Brook outdoors, from the Meadow gorge to the Woods, cascade, pools, ice bridges, cup gate, nursery, Echo and Grotto approach.
 - [ ] **Positive feedback** Crystal Grotto chamber, Echo in both locations, singing pool, plinths, Crystalarium table, Hornsmith workshop, side door and returns.
-- [ ] **In review** [Moonflower Glade and Hollow Tree Nook](#moonflower-glade-and-hollow-tree-nook), stream and bridge, field, plots, closed gate, cottage frontage and routes. Keep seed and growth checks in the next cottage journey.
-- [ ] **Next** Moonflower Cottage interior, decoration, styling, egg, hatch, nest, companions, visits and return through the new doorway.
-- [ ] Sunbeam Village, streets, plaza, garden, all frontages and gates. Inspect Story House from outside and record any issues for Dot.
+- [x] [Moonflower Glade and Hollow Tree Nook](#moonflower-glade-and-hollow-tree-nook), stream and bridge, field, plots, closed gate, cottage frontage and routes. Visual approval on `a5418872`. See seed and return checks below.
+- [ ] **In review** [Moonflower Cottage](#moonflower-cottage) interior, decoration, styling, egg, hatch, nest, companions, visits and return through the new doorway.
+- [ ] **Next** Sunbeam Village, streets, plaza, garden, all frontages and gates. Inspect Story House from outside and record any issues for Dot.
 - [ ] Bakery and Twinkle & Thread interiors, counters, activities, purchase and return.
 - [ ] Rainbow Meadow, shared planting revised for performance. Inspect pond, fairways, den, practice and match spaces, waterfall, windmill exterior and approaches.
 - [ ] Mane Attraction exterior, salon, style preview and return.
@@ -107,7 +107,7 @@ On the Everhorn preview open `/?diagnostics=1&scene=glade&visit=moonflowers&tour
 
 ### Artwork and cost
 
-Run `node scripts/artwork/moonflower/build.mjs` with the repository Playwright Chromium installed to regenerate the two independent atlases. The seeded plates are drawn offline at double resolution. No canvas painting runs on entry. A second bake reproduced all four files byte for byte. Phaser loads each atlas only when that scene is first needed. Exiting clears placements, keeping at most two new textures for reuse. Both Vite groupings, the save-read cache and paint-before-registration helper are unchanged.
+Run `node scripts/artwork/moonflower/build.mjs` with the repository Playwright Chromium installed to regenerate all three independent atlases, including the later Cottage. Pass `glade` or `nook` for just one scene. The seeded plates are drawn offline at double resolution. No canvas painting runs on entry. A second bake reproduced all four files byte for byte. Phaser loads each atlas only when that scene is first needed. Exiting clears placements, keeping at most two new textures for reuse. Both Vite groupings, the save-read cache and paint-before-registration helper are unchanged.
 
 - The two WebPs add 660 KiB for the Glade and 247 KiB for the Nook at first use, separate from the JavaScript budget. Together they occupy 4,818,944 pixels, about 18.4 MiB decoded at four bytes per pixel before any renderer copies. Confirm memory pressure on a physical tablet.
 - In local software Chromium with touch and the Canvas renderer, Glade children went from 574 to 229 on first entry and from 576 to 231 on the second. The Glade had zero children on both exits. In the sampled moving frame near the tree, Canvas fills fell from 590 to 138 and strokes from 207 to 47. Image draws increased from 47 to 58. These are workload counts, not frame-rate estimates.
@@ -124,6 +124,28 @@ The pinned Phaser 4.2.1 Arcade shader compared an interpolated texture slot with
 - On the corrected production build the same 13 samples ranged from 3,055 to 3,063 with no WebGL errors. Use these counts for comparison on this renderer only. Inspect sprites on physical hardware too.
 - Both atlases stayed resident on return. No repeat atlas upload appeared in the WebGL trace. Other uploads on the Glade and Nook revisits totalled 81,311 and 24,709 pixels respectively.
 - Reran the production transition spec and all four Glade interaction tests after the correction. All five passed. Sunbeam, Meadow and Brook entries took 977.0, 476.8 and 795.2 ms in this run. The Sunbeam result is close to the unchanged 1,000 ms limit. Continue checking timing in CI and on a physical tablet.
+
+## Moonflower Cottage
+
+31 December, draft #457. David approved the Glade and Nook visually on `a5418872`. [Compare the doorway, fireplace and treasure shelf](evidence/wp08b-cottage.jpg) at the same three camera positions on a 1024 × 768 touch viewport. The right column is the new room. The only crop removes the margins outside play.
+
+Open `/?diagnostics=1&scene=glade&visit=moonflowers&tour=cottage` on the Everhorn branch preview. Select sunset before **Willow visits** to see the light change, then tap Willow. Reload for **Come inside**, **Try decorating**, **The strange egg**, **Luma at home** or **Nova visits**. These stops use the existing page-local Glade visit. Their sample inventory, friendships, egg and companion flags exist only in memory. Real saves retain their own story and home choices.
+
+- Carved posts, flower garlands, a lit threshold and moon inlays carry the doorway into the room. Day, sunset and night use the existing clock. Window light, firelight and varnish leave the player's wallpaper and floor visible. The shared location title is the only cottage title.
+- The same illustrations appear in Room Style, Decorate and play. The shelf leaves room for a placed object alongside the full collection. A vase replaces the teapot when placed. The bed layers sit around the sleeping unicorn. The nest and shell show the egg's progress without a floating label. Luma and the two visitors have contact shadows. Keep reduced motion, walk targets, furniture collisions, reach and rewards unchanged.
+- Tested painted mantel and shelf taps with a full collection, the back wall, sleep, decoration, style, window changes, egg and hatch, Luma's stay and follow choice and return visits. In the Glade, collected all three crescents by touch, then went in and out of the cottage. All 34 plants remained and the three seeds stayed collected. Checked that the existing browser save marker was unchanged.
+- Run `node scripts/artwork/moonflower/build.mjs interior` under Node 24 with Playwright Chromium. The generator reads the catalogue and paints 88 frames including 46 decorations, furniture finishes, four egg stages and lighting. A repeat bake reproduced the same files. The atlas tests check catalogue coverage and a two-pixel gutter on each side of each frame. The 911,684-byte WebP loads on first use, 3,958,784 pixels or about 15.1 MiB decoded before renderer copies. Review memory with all three atlases on a physical tablet.
+- In a WebGL trace across two visits, one image and one manifest request, no second upload of the room atlas, 30,895 other pixels uploaded on return. The direct visit had 129 children both times, down from 142. Neither exit left scene children. In one matched walking frame on Canvas, fills dropped from 164 to 66 and arcs from 450 to 228. Image draws rose from 29 to 48. In reversed-order software runs, first entries took 445 and 661 ms, returns 66 and 51 ms. Walking frame p95 varied from 36.8 to 152.8 ms versus 26.2 to 41.7 ms before. Check smoothness on hardware before release.
+- Production entry 486,556 of 532,480 bytes. Startup 562,109 of 573,440 compressed bytes in 11 chunks. Largest deferred chunk 32,141 of 32,768 compressed bytes and 111 of 112 chunks. Static smoke checked 13 assets. Both Vite chunk configurations, the save-read optimisation and paint-before-registration path are unchanged.
+
+### Crystal Brook timing follow-up
+
+[Glade run 52959056036](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52959056036) passed five Chromium shards, cross-browser coverage, build, units and smoke. Shard four failed the transition test at Crystal Brook with a 142.2 ms settled p95 against a 141.345 ms limit. A local run also missed at 122.9 ms against 120 ms.
+
+Keep all seven complete paths with their existing widths and depths. Bound the smoothed trails separately so that unseen trails can skip drawing. Use Phaser polygons to retain the triangulation of the three river outlines and two feeder outlines, including the spring return. No additional texture or change to water, collision or route coordinates. At the gorge, Canvas fills went from 211 to 187 and strokes from 150 to 138. WebGL buffer submissions fell from 1,069,012 to 933,310 bytes with the same 55 draws. Counts elsewhere vary with the view. Across 54 same-frame Canvas comparisons, skipping distant scenery left every pixel unchanged. A second comparison placed reference water at the original draw order. The five outlines matched all 54 Canvas views. In WebGL, eight views matched exactly and one pixel differed in the ninth.
+
+- Two local runs before the Brook change missed a constrained phone timing. On the new build the phone and 30 Hz Continue tests passed. One tablet Gallop frame took 602.6 ms against 254 ms allowed. Meadow entry took 1,179.8 ms with a 631.9 ms hitch. These are software Chromium results. Neither the Glade movement test nor Meadow entry loads the Cottage atlas.
+- On the isolated transition retest, Sunbeam, Meadow and Brook entered in 752.4, 658.4 and 472.8 ms. Settled p95 was 26.1, 107.0 and 81.8 ms respectively, under the unchanged 120 ms ceiling. Brook water and gorge return tests passed. Check tablet movement again and keep the CI and physical device gates open. No change to the budgets, deadlines or test expectations.
 
 ## Ripple at the shallows
 

@@ -1,3 +1,4 @@
+import { preloadCottage } from '../home/CottageArt';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { getCottageFurniturePalette } from '../home/CottageFurnitureVariantCatalogue';
@@ -7,8 +8,6 @@ import {
   COTTAGE_WALL_COLOURS,
   COTTAGE_WALL_KEYS,
   getCottageFloorStyle,
-  getCottageWallpaper,
-  getCottageWallColour,
   type CottageFloorStyleDefinition,
   type CottageWallpaperDefinition,
   type CottageWallColourDefinition,
@@ -58,6 +57,7 @@ export class CottageStyleScene extends Phaser.Scene {
   private choicePage = 0;
   private returnToDecorateMode = true;
   private returnPosition: MapPoint | null = null;
+  private readonly previewPieces: Phaser.GameObjects.Image[] = [];
   private previewGraphics: Phaser.GameObjects.Graphics | null = null;
   private selectionName: Phaser.GameObjects.Text | null = null;
   private selectionDescription: Phaser.GameObjects.Text | null = null;
@@ -70,6 +70,10 @@ export class CottageStyleScene extends Phaser.Scene {
 
   public constructor() {
     super('CottageStyleScene');
+  }
+
+  public preload(): void {
+    preloadCottage(this);
   }
 
   public create(data: CottageStyleSceneData = {}): void {
@@ -140,7 +144,7 @@ export class CottageStyleScene extends Phaser.Scene {
     this.previewGraphics = this.add.graphics().setName('cottage-style-preview').setDepth(5);
 
     this.categorySummary = this.add
-      .text(LEFT_PANEL_X, 555, '', {
+      .text(LEFT_PANEL_X, 579, '', {
         color: UI_COLOURS.softInk,
         fontFamily: UI_FONT,
         fontSize: '13px',
@@ -219,6 +223,7 @@ export class CottageStyleScene extends Phaser.Scene {
       this.clearChoiceObjects();
       this.styles = null;
       this.previewStyle = null;
+      this.previewPieces.length = 0;
       this.previewGraphics = null;
       this.selectionName = null;
       this.selectionDescription = null;
@@ -453,22 +458,26 @@ export class CottageStyleScene extends Phaser.Scene {
 
     const selectedWall =
       this.category === 'wall' || this.category === 'wallpaper' ? this.selectedWall : null;
+    for (const piece of this.previewPieces) piece.destroy();
+    this.previewPieces.length = 0;
     drawCottageStylePreview(
       this.previewGraphics,
+      this.previewPieces,
       this.previewStyle,
       { x: LEFT_PANEL_X, y: 345, width: 478, height: 348 },
       selectedWall,
       this.category === 'furniture' ? this.selectedFurniture : null,
     );
 
-    const activeWall = this.previewStyle.walls[this.selectedWall];
+    const style = this.previewStyle;
+    const activeWall = style.walls[this.selectedWall];
     this.previewGraphics.setName(
       `cottage-style-preview:${this.selectedWall}:${activeWall.wallColourId}|${activeWall.wallpaperId}|${this.previewStyle.floorStyleId}|${this.previewStyle.furnitureVariants[this.selectedFurniture]}`,
     );
 
     const floor = getCottageFloorStyle(this.previewStyle.floorStyleId);
     const lines = COTTAGE_WALL_KEYS.map((wallKey) => {
-      const wallStyle = this.previewStyle!.walls[wallKey];
+      const wallStyle = style.walls[wallKey];
       return `${COTTAGE_WALL_LABELS[wallKey]}: ${getCottageStyleName(wallStyle.wallColourId)} / ${getCottageStyleName(wallStyle.wallpaperId)}`;
     });
     this.categorySummary?.setText(

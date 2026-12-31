@@ -135,36 +135,20 @@ function buildRibbonPolygon(
   return [...left, ...right.reverse()];
 }
 
-function fillVariableRibbon(
-  graphics: Phaser.GameObjects.Graphics,
-  points: readonly CrystalBrookWatercoursePoint[],
-  widthKey: WaterWidthKey,
-  colour: number,
-  alpha: number,
-): void {
-  graphics.fillStyle(colour, alpha);
-  graphics.fillPoints(
-    buildRibbonPolygon(
-      points,
-      (index) => {
-        const width = points[index][widthKey];
-        const erosion = widthKey === 'outerWidth' ? 4 : 7;
-        return width / 2 + erosion * Math.sin(index * 0.73) * Math.cos(index * 0.37);
-      },
-      widthKey,
-    ),
-    true,
+function riverOutline(points: readonly CrystalBrookWatercoursePoint[], widthKey: WaterWidthKey) {
+  return buildRibbonPolygon(
+    points,
+    (index) => {
+      const width = points[index][widthKey];
+      const erosion = widthKey === 'outerWidth' ? 4 : 7;
+      return width / 2 + erosion * Math.sin(index * 0.73) * Math.cos(index * 0.37);
+    },
+    widthKey,
   );
 }
 
-function fillConfluenceRibbon(
-  graphics: Phaser.GameObjects.Graphics,
-  points: readonly { x: number; y: number }[],
-  width: number,
-  colour: number,
-  alpha: number,
-  taperLength: number,
-): void {
+function feederOutline(width: number) {
+  const { points, mouthTaperLength: taperLength } = CRYSTAL_BROOK_REFLECTION_FEEDER;
   // Flare at both mouths and narrow again before the stepping stones.
   // Both layers use the same arc length so the current cannot cross a bank.
   const smoothed = smoothPoints(points);
@@ -183,11 +167,7 @@ function fillConfluenceRibbon(
       Math.min(1, travelled / taperLength)
     );
   });
-  graphics.fillStyle(colour, alpha);
-  graphics.fillPoints(
-    buildRibbonPolygon(smoothed, (index) => widths[index]),
-    true,
-  );
+  return buildRibbonPolygon(smoothed, (index) => widths[index]);
 }
 
 function smoothPoints(
@@ -467,8 +447,6 @@ export class CrystalBrookScene extends Phaser.Scene {
     brookBanks(this);
     grottoWaymark(this);
 
-    const pathEdges = this.add.graphics().setName('crystal-brook:main-path').setDepth(2.84);
-    const pathSurfaces = this.add.graphics().setName('crystal-brook:path-surfaces').setDepth(2.86);
     // One reusable pair of pebbles. Replaying two vector ellipses per speck
     // used to submit the entire Valley trail on every frame.
     const place = brookArt(this);
@@ -477,38 +455,36 @@ export class CrystalBrookScene extends Phaser.Scene {
       p.oval(4, 3, 2, 1, '#fff4ccb3');
     };
 
-    const drawTrail = (
-      graphics: Phaser.GameObjects.Graphics,
-      points: readonly { x: number; y: number }[],
-      width: number,
-      colour: number,
-    ): void => {
-      const first = points[0];
-      if (!first) {
-        return;
-      }
-      const smoothed = smoothPoints(points);
-      graphics.lineStyle(width, colour, 1);
-      graphics.fillStyle(colour, 1);
-      graphics.beginPath();
-      graphics.moveTo(smoothed[0].x, smoothed[0].y);
-      for (const point of smoothed.slice(1)) {
-        graphics.lineTo(point.x, point.y);
-      }
-      graphics.strokePath();
-      for (const point of [first, points[points.length - 1]]) {
-        graphics.fillCircle(point.x, point.y, width / 2);
-      }
-    };
-
-    // H6.5 owns Brook paths locally. Trails terminate at bridge decks, activity approaches
-    // and destination terrain instead of continuing underneath incompatible scenery.
+    // A single map-wide path forced every crossing to render at the gorge.
+    // Bound each complete curve, including its rounded ends and stroke joins.
     for (const trail of CRYSTAL_BROOK_LOCAL_TRAILS) {
-      drawTrail(pathEdges, trail.points, trail.width + 18, 0x786553);
-    }
-    for (const trail of CRYSTAL_BROOK_LOCAL_TRAILS) {
-      drawTrail(pathSurfaces, trail.points, trail.width, 0xf2c88c);
       const centreline = smoothPoints(trail.points);
+      const xs = centreline.map((point) => point.x);
+      const ys = centreline.map((point) => point.y);
+      const pad = trail.width + 18;
+      const bounds = [
+        Math.min(...xs) - pad,
+        Math.min(...ys) - pad,
+        Math.max(...xs) + pad,
+        Math.max(...ys) + pad,
+      ] as const;
+      const drawTrail = (name: string, depth: number, width: number, colour: number) => {
+        const graphics = this.add
+          .existing(new SceneryDrawing(this, bounds))
+          .setName(`crystal-brook:${name}${trail.id === 'meadow-south-bank' ? '' : `:${trail.id}`}`)
+          .setDepth(depth);
+        graphics.lineStyle(width, colour, 1);
+        graphics.fillStyle(colour, 1);
+        graphics.beginPath();
+        graphics.moveTo(centreline[0].x, centreline[0].y);
+        for (const point of centreline.slice(1)) graphics.lineTo(point.x, point.y);
+        graphics.strokePath();
+        for (const point of [trail.points[0], trail.points[trail.points.length - 1]]) {
+          graphics.fillCircle(point.x, point.y, width / 2);
+        }
+      };
+      drawTrail('main-path', 2.84, trail.width + 18, 0x786553);
+      drawTrail('path-surfaces', 2.86, trail.width, 0xf2c88c);
       for (const [index, point] of centreline.entries()) {
         const next = centreline[index + 1];
         if (!next || index % 3 !== 0) continue;
@@ -541,42 +517,35 @@ export class CrystalBrookScene extends Phaser.Scene {
 
   private createWater(): void {
     const watercourse = smoothWatercourse(CRYSTAL_BROOK_WATERCOURSE);
-    const outerWater = this.add.graphics().setName('crystal-brook:watercourse-outer').setDepth(3);
-    fillVariableRibbon(outerWater, watercourse, 'outerWidth', 0x227584, 1);
-
-    const innerWater = this.add
-      .graphics()
-      .setName('crystal-brook:watercourse-inner')
-      .setDepth(3.03);
-    fillVariableRibbon(innerWater, watercourse, 'innerWidth', 0x52d6ce, 1);
-
-    const deepChannel = this.add
-      .graphics()
-      .setName('crystal-brook:watercourse-deep')
-      .setDepth(3.06);
-    fillVariableRibbon(deepChannel, watercourse, 'deepWidth', 0x2088bf, 0.76);
-
-    const reflectionFeeder = this.add
-      .graphics()
-      .setName('crystal-brook:reflection-feeder')
-      // The banks sit beneath both water surfaces.
-      .setDepth(2.99);
-    fillConfluenceRibbon(
-      reflectionFeeder,
-      CRYSTAL_BROOK_REFLECTION_FEEDER.points,
-      CRYSTAL_BROOK_REFLECTION_FEEDER.outerWidth,
+    // Polygon caches the triangulation at creation. Keep the authored world
+    // coordinates, including the off-map ends and the spring's curved return.
+    const water = (
+      name: string,
+      outline: Phaser.Math.Vector2[],
+      depth: number,
+      tint: number,
+      alpha = 1,
+    ) =>
+      this.add
+        .polygon(0, 0, outline, tint, alpha)
+        .setOrigin(0)
+        .setName(`crystal-brook:${name}`)
+        .setDepth(depth);
+    water('watercourse-outer', riverOutline(watercourse, 'outerWidth'), 3, 0x227584);
+    water('watercourse-inner', riverOutline(watercourse, 'innerWidth'), 3.03, 0x52d6ce);
+    water('watercourse-deep', riverOutline(watercourse, 'deepWidth'), 3.06, 0x2088bf, 0.76);
+    // Banks sit below both surfaces. Shallows cross both outlines.
+    water(
+      'reflection-feeder',
+      feederOutline(CRYSTAL_BROOK_REFLECTION_FEEDER.outerWidth),
+      2.99,
       0x227584,
-      1,
-      CRYSTAL_BROOK_REFLECTION_FEEDER.mouthTaperLength,
     );
-    // The shallows must cross the outlines of both the river and the pool.
-    fillConfluenceRibbon(
-      innerWater,
-      CRYSTAL_BROOK_REFLECTION_FEEDER.points,
-      CRYSTAL_BROOK_REFLECTION_FEEDER.innerWidth,
+    water(
+      'reflection-shallows',
+      feederOutline(CRYSTAL_BROOK_REFLECTION_FEEDER.innerWidth),
+      3.03,
       0x52d6ce,
-      1,
-      CRYSTAL_BROOK_REFLECTION_FEEDER.mouthTaperLength,
     );
 
     createCrystalBrookReflectionPoolPresentation(this);

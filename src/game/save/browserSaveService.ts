@@ -13,6 +13,12 @@ class BrowserSaveService extends SaveService {
 
 let browserSaveService: SaveService | null = null;
 
+// This reference is set only inside the page-local repository branch below.
+let flowerPreview: SaveService | null = null;
+export function getFlowerPreviewService() {
+  return flowerPreview;
+}
+
 let racePreview: number | null = null;
 export function takeRacePreviewPlace() {
   const place = racePreview;
@@ -53,6 +59,7 @@ function createService(): SaveService {
           data = null;
         },
       });
+      if (flowers) flowerPreview = service;
       const save = service.createNewGame();
       if (earnings) {
         const place = Number(query.get('place'));

@@ -1,3 +1,4 @@
+import { preloadCottage } from '../home/CottageArt';
 import Phaser from 'phaser';
 import type { ItemId } from '../../content/contentTypes';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -64,6 +65,10 @@ export class CottageDecorateScene extends Phaser.Scene {
 
   public constructor() {
     super('CottageDecorateScene');
+  }
+
+  public preload(): void {
+    preloadCottage(this);
   }
 
   public create(data: CottageDecorateSceneData): void {

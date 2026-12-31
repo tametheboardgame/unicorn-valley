@@ -1,3 +1,4 @@
+import { cottagePicture } from '../home/CottageArt';
 import Phaser from 'phaser';
 import { LUMA_COMPANION_HATCHED_FLAG, PIP_STRANGE_EGG_QUEST_ID } from '../../content/r4EggArc';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
@@ -15,7 +16,7 @@ import {
 } from '../intro/PipIntro';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { createNotificationLabel } from '../ui/NotificationTheme';
+
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
   COTTAGE_SEMANTIC_ANCHOR_IDS,
@@ -29,7 +30,6 @@ import {
   getActivePipEggClue,
   getPipEggStage,
   getValleyLightsEggClue,
-  PIP_EGG_CLUE_SPOTS,
   type PipEggClueSpot,
   type PipEggStage,
 } from './PipEggArc';
@@ -190,11 +190,7 @@ export class PipEggWorldManager {
       return;
     }
 
-    if (
-      !this.gladeMarker ||
-      !this.gladeMarker.container.active ||
-      this.gladeMarker.id !== activeClue.id
-    ) {
+    if (!this.gladeMarker?.container.active || this.gladeMarker.id !== activeClue.id) {
       this.destroyMarker(this.gladeMarker);
       this.gladeMarker = this.createGladeClue(scene, activeClue);
       this.syncGladeInteraction(scene, activeClue);
@@ -683,11 +679,7 @@ export class PipEggWorldManager {
     }
 
     const markerId = `cottage-egg-${stage}`;
-    if (
-      !this.cottageMarker ||
-      !this.cottageMarker.container.active ||
-      this.cottageMarker.id !== markerId
-    ) {
+    if (!this.cottageMarker?.container.active || this.cottageMarker.id !== markerId) {
       this.destroyMarker(this.cottageMarker);
       this.cottageMarker = this.createCottageEgg(scene, stage);
     }
@@ -711,20 +703,14 @@ export class PipEggWorldManager {
     scene: Phaser.Scene,
     stage: Exclude<PipEggStage, 'none' | 'hatch-ready' | 'hatched'>,
   ): WorldMarker {
-    const eggArt = this.createEggArtwork(scene, stage, 0.96);
-    const label = createNotificationLabel(
-      scene,
-      0,
-      66,
-      stage === 'cracking' ? 'The egg is cracking!' : 'Strange egg',
-    );
+    const eggArt = cottagePicture(scene, `egg-${stage}`, 0, -13, 0, `pip-egg-art:${stage}`);
     const zone = scene.add
       .zone(0, -12, 124, 124)
       .setName('cottage-story:egg-inspect')
       .setInteractive({ useHandCursor: true });
     const nestAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.eggNest);
     const container = scene.add
-      .container(nestAnchor.position.x, nestAnchor.position.y, [eggArt, label, zone])
+      .container(nestAnchor.position.x, nestAnchor.position.y, [eggArt, zone])
       .setName(`cottage-story:egg-nest:${stage}`)
       .setDepth(worldDepthForY(nestAnchor.position.y + 28, 0.24));
     zone.on('pointerdown', () => this.inspectCottageEgg(scene));
