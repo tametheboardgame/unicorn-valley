@@ -41,8 +41,9 @@ The staging folder ID is recorded in `generated-assets/config.json`. A source im
 only when Drive reports that it is directly inside that folder.
 
 ChatGPT may create a new staged file or replace an existing staged file in place. Replacement in
-place is preferred during iteration because the Drive file ID remains stable and only the manifest
-revision needs to change.
+place is preferred during iteration. With schema 2 the manifest's content hash and byte count
+must identify the new bytes, and the revision increases. Never commit a private source locator or
+filename.
 
 The staging area is a hand-off boundary, not long-term game content storage.
 
@@ -124,12 +125,12 @@ Example Story House generated illustration:
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "source": {
     "provider": "google-drive",
-    "fileId": "DRIVE_FILE_ID"
+    "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "bytes": 123456
   },
-  "expectedSourceName": "peter-rabbit-garden-v01.png",
   "destination": "public/stories/the-tale-of-peter-rabbit/illustrations/generated/garden-v01.webp",
   "transform": {
     "maxWidth": 1600,
@@ -140,9 +141,25 @@ Example Story House generated illustration:
 }
 ```
 
-`revision` is intentionally informational. Increment it when the staged Drive file is replaced
-in place so a small text commit can request a new materialisation even though the Drive file ID
-has not changed.
+The values above are synthetic placeholders, not a real asset. New manifests must use schema 2.
+Compute the lowercase SHA-256 and exact byte count of the approved original staged bytes before
+upload. The manifest contains neither Drive file ID nor source filename. Increment revision and
+update both identity fields on replacement, using the same public destination.
+
+The materialiser lists only untrashed direct children of the existing configured folder with
+minimal metadata (ID, MIME, size, parent, trash status and SHA-256; never filenames). Search is
+bounded to 100 pages of 100 items; incomplete search, repeated pagination token, duplicate hash
+and size, or missing usable checksum on a same-size eligible candidate stops without downloading.
+A single candidate must match the expected hash, size and folder. The materialiser rechecks its
+metadata immediately before and after download, verifies the downloaded byte count and SHA-256,
+and applies existing size, MIME and destination checks. It does not download unrelated children,
+use a broader search, or fall back to names. Google documents that [SHA-256 metadata is available
+for binary Drive content when provided](https://developers.google.com/workspace/drive/api/reference/rest/v3/files).
+An unavailable checksum is not a reason to widen access.
+
+Schema 1 remains supported for legacy manifests only; do not copy their source locators into new
+manifests or documentation. Success and error diagnostics omit private Drive names, IDs, API URIs
+and configuration data. Investigate private staging issues only within the authorised boundary.
 
 ## Story House provenance rules
 
@@ -159,6 +176,18 @@ For generated Story House illustrations:
    relying on line numbers.
 6. Materialise into a feature/content branch and review in Cloudflare before merge.
 7. Do not run generated-asset materialisation directly against `main`.
+
+## Schema 2 qualification
+
+Run the offline unit suite with the usual pipeline dependencies installed:
+`python -m unittest discover -s scripts/generated-assets -p 'test_materialise_drive_asset.py'`.
+It uses synthetic files/metadata and real Pillow encoding; no Drive calls or credentials.
+
+Before production use, validate the existing WIF identity against a separately authorised,
+non-sensitive synthetic image staged privately in the same folder on a development branch:
+first materialisation and same-destination replacement, metadata/hash/size checks, output
+dimensions and deterministic WebP verification. Commit no private source details; keep the
+staging file transfer private. Do not claim WIF schema 2 proven until the actual run succeeds.
 
 ## R4 acceptance proof
 
