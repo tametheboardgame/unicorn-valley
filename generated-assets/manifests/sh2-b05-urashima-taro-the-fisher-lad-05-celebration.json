@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "19QJgzfRk7e37SCr9ZigfW6OpW0kJz62Z"
+  },
+  "expectedSourceName": "sh2-b05-urashima-taro-the-fisher-lad-05-celebration-v02.png",
+  "destination": "public/stories/urashima-taro-the-fisher-lad/illustrations/generated/urashima-taro-the-fisher-lad-05-celebration.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}
