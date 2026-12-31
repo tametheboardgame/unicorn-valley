@@ -691,10 +691,9 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
     await expect(paper.locator('img[src*="/generated/"]')).toBeVisible();
   });
 
-  test('edition bookmarks survive text resizing, orientation and reload while controls remain visible', async ({
-    page,
-  }) => {
-    test.setTimeout(60_000);
+  // Each bookmark scenario owns a fresh browser context. Shared helpers only
+  // drive the actual reader UI, measure its reading line, and read persisted progress.
+  const createAliceReaderHarness = (page: Page) => {
     const story = 'alices-adventures-in-wonderland';
     const classicKey = `${story}::edition::full-classic`;
     const paper = page.locator('.story-reader-paper');
@@ -749,6 +748,15 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
         },
         { storage: SAVE_KEY, edition: key },
       );
+    return { story, classicKey, paper, shelf, enter, anchor, scrollToBlock, savedBlock };
+  };
+
+  test('Modern edition bookmark survives backgrounding, text resizing, orientation and visible controls', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    const { story, paper, enter, anchor, scrollToBlock, savedBlock } =
+      createAliceReaderHarness(page);
     await enter();
     await expect(paper).toHaveAttribute('data-story-edition-id', 'story-house');
     // Do not change the authored block ID or show the chapter title twice.
@@ -812,6 +820,25 @@ test.describe('VALLEY-WP07C Story House reading contracts', () => {
         .map((button) => button.getAttribute('aria-label') ?? button.textContent);
     });
     expect(clipped).toEqual([]);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect.poll(anchor).toBe('the-long-fall');
+  });
+
+  test('Classic edition bookmark survives delayed art reload and remains isolated from Modern progress', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    const { story, classicKey, paper, shelf, enter, anchor, scrollToBlock, savedBlock } =
+      createAliceReaderHarness(page);
+    // Independently recreate the real Modern reading position and text-size setting
+    // used by the orientation scenario; no injected/fabricated progress and no
+    // dependency on another test's context, browser storage, or execution order.
+    await enter();
+    await expect(paper).toHaveAttribute('data-story-edition-id', 'story-house');
+    await scrollToBlock('the-long-fall');
+    await expect.poll(() => savedBlock(story)).toBe('the-long-fall');
+    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Make text larger' }).tap();
+    await expect.poll(anchor).toBe('the-long-fall');
     await page.setViewportSize({ width: 1280, height: 800 });
     await expect.poll(anchor).toBe('the-long-fall');
     await page

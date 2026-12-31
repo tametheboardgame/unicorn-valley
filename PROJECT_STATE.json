@@ -3,14 +3,14 @@
   "template_initialised": true,
   "project_id": "unicorn-valley",
   "display_name": "Everhorn",
-  "phase": "R6.5 - SH2 batch 04 released; World WP08 independent",
+  "phase": "R6.5 - SH2 batch 05 released; World WP08 independent",
   "current_work_package": null,
   "current_work_package_path": null,
   "status": "planned",
   "autonomy_state": "green",
   "agent_state": "idle",
   "branch": "main",
-  "latest_commit": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
+  "latest_commit": "71d6fd4dfaff7855e8c84b817e401d6ee31322fd",
   "ci_state": "passing",
   "technical_validation_state": "passing",
   "human_acceptance_state": "accepted",
@@ -21,6 +21,6 @@
   "night_shift_state": "not_configured",
   "chat_disposition": "keep",
   "delivery_mode": "pr_required",
-  "last_activity_at": "2026-12-30",
-  "updated_at": "2026-12-30"
+  "last_activity_at": "2026-12-31",
+  "updated_at": "2026-12-31"
 }
