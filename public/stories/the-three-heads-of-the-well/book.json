@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 2,
+  "id": "the-three-heads-of-the-well",
+  "title": "The Three Heads of the Well",
+  "description": "Two sisters meet three enchanted golden guardians and discover that kindness can change a whole kingdom.",
+  "catalogueBlurb": "Three magical heads at a well reward kindness and teach a lesson in care.",
+  "cover": {
+    "path": "illustrations/generated/04-three-golden-guardians.webp",
+    "alt": "The princess gently cleans three miniature golden guardian sculptures on the primrose bank beside the stone well."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/batten-princess-and-well.webp",
+        "alt": "Batten’s original ink drawing of the princess beside the stone well as an enchanted crowned head rises from the water."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "John D. Batten, English Fairy Tales, London David Nutt 1890",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+        "notes": "Original 1890 physical-source illustration by John D. Batten (d.1932); original text source by Joseph Jacobs (d.1916). Qualified UK and US public domain, exact original print and crop provenance separately recorded. Classic-only."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/04-three-golden-guardians.webp",
+        "alt": "The princess gently cleans three miniature golden guardian sculptures on the primrose bank beside the stone well."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+        "notes": "Selected original images visually reviewed for scene accuracy and character continuity. Exact source PNGs staged in the approved Drive folder and verified by SHA-256, MD5 and byte count; distinct 1890 historic illustration separately attributed."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Joseph Jacobs, English Fairy Tales, London David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Preserves Jacobs's setting Colchester before Arthur, bereaved king and two daughters, journey with bread and cheese, generosity to cave-dwelling old man, wand/threefold hedge opening, three golden heads and exact historic request rhyme, comb and primrose bank, three gifts, reunion/court, contrasting stepsister with rich sweetmeats and same route, cobbler and eventual independent livelihood, hundred-pound practical gift. Both daughters are adults in Modern, appearance/disability and poverty are not moral measures; magical heads are nonhuman enchanted gold sculptures, not bodily harm. Kind daughter receives joy, voice and good fortune, adult marriage mutual and much later; stepsister refuses food and returns without magic, her voice temporarily lost through enchanted consequence; kindness restores it, not medicine or a marriage bargain. Queen learns to relent rather than dying by suicide. The fully independent historic edition retains its explicit original discriminatory descriptions, illness, coercion, and death, with an age-content note. Classic art reuse excluded for modified gift/ill-treatment and marriage scenes. Historic J.D. Batten well illustration retained solely in Full Classic, not in Modern where the guardians have nonhuman sculpted designs. Modern art in Full Classic is conservatively limited to compatible environment-only scene03 because source princess is approximately fifteen and Modern is adult; source Historic artwork stays separately credited."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Selected original images visually reviewed for scene accuracy and character continuity. Exact source PNGs staged in the approved Drive folder and verified by SHA-256, MD5 and byte count; distinct 1890 historic illustration separately attributed."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1890,
+        "curatorNotes": "Preserves Jacobs's setting Colchester before Arthur, bereaved king and two daughters, journey with bread and cheese, generosity to cave-dwelling old man, wand/threefold hedge opening, three golden heads and exact historic request rhyme, comb and primrose bank, three gifts, reunion/court, contrasting stepsister with rich sweetmeats and same route, cobbler and eventual independent livelihood, hundred-pound practical gift. Both daughters are adults in Modern, appearance/disability and poverty are not moral measures; magical heads are nonhuman enchanted gold sculptures, not bodily harm. Kind daughter receives joy, voice and good fortune, adult marriage mutual and much later; stepsister refuses food and returns without magic, her voice temporarily lost through enchanted consequence; kindness restores it, not medicine or a marriage bargain. Queen learns to relent rather than dying by suicide. The fully independent historic edition retains its explicit original discriminatory descriptions, illness, coercion, and death, with an age-content note. Classic art reuse excluded for modified gift/ill-treatment and marriage scenes. Historic J.D. Batten well illustration retained solely in Full Classic, not in Modern where the guardians have nonhuman sculpted designs. Modern art in Full Classic is conservatively limited to compatible environment-only scene03 because source princess is approximately fifteen and Modern is adult; source Historic artwork stays separately credited."
+      },
+      "chapters": [
+        {
+          "id": "the-colchester-princess",
+          "title": "The Colchester Princess",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-shared-meal",
+          "title": "A Shared Meal",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-thorn-hedge",
+          "title": "The Thorn Hedge",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "three-golden-guardians",
+          "title": "Three Golden Guardians",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "three-kind-gifts",
+          "title": "Three Kind Gifts",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "a-new-friend",
+          "title": "A New Friend",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "a-different-journey",
+          "title": "A Different Journey",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "the-cobbler",
+          "title": "The Cobbler’s Kindness",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "two-happy-homes",
+          "title": "Two Happy Homes",
+          "path": "chapters/09.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "Selected original images visually reviewed for scene accuracy and character continuity. Exact source PNGs staged in the approved Drive folder and verified by SHA-256, MD5 and byte count; distinct 1890 historic illustration separately attributed."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-colchester-princess",
+              "illustrations": [
+                {
+                  "id": "generated-01-the-colchester-princess",
+                  "blockId": "the-journey",
+                  "path": "illustrations/generated/01-the-colchester-princess.webp",
+                  "alt": "The kind adult daughter of the King of Colchester says goodbye to her father at the palace gate.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-shared-meal",
+              "illustrations": [
+                {
+                  "id": "generated-02-a-shared-meal",
+                  "blockId": "the-old-man",
+                  "path": "illustrations/generated/02-a-shared-meal.webp",
+                  "alt": "The princess shares bread and cheese with a kind old man resting beside a cave.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-thorn-hedge",
+              "illustrations": [
+                {
+                  "id": "generated-03-the-thorn-hedge",
+                  "blockId": "the-willow-wand",
+                  "path": "illustrations/generated/03-the-thorn-hedge.webp",
+                  "alt": "A clear path has opened through the thorn hedge towards a stone well surrounded by primroses.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-golden-guardians",
+              "illustrations": [
+                {
+                  "id": "generated-04-three-golden-guardians",
+                  "blockId": "three-guardians",
+                  "path": "illustrations/generated/04-three-golden-guardians.webp",
+                  "alt": "The princess gently cleans three miniature golden guardian sculptures on the primrose bank beside the stone well.",
+                  "placement": "full-width",
+                  "width": 1199,
+                  "height": 1312,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "three-kind-gifts",
+              "illustrations": [
+                {
+                  "id": "generated-05-three-kind-gifts",
+                  "blockId": "the-gifts",
+                  "path": "illustrations/generated/05-three-kind-gifts.webp",
+                  "alt": "Three miniature golden guardian sculptures rise in a warm magical glow beside the princess.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-new-friend",
+              "illustrations": [
+                {
+                  "id": "generated-06-a-new-friend",
+                  "blockId": "the-return",
+                  "path": "illustrations/generated/06-a-new-friend.webp",
+                  "alt": "The princess returns to Colchester with her new friend, a young ruler, and is welcomed by her father.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-different-journey",
+              "illustrations": [
+                {
+                  "id": "generated-07-a-different-journey",
+                  "blockId": "the-stepsister",
+                  "path": "illustrations/generated/07-a-different-journey.webp",
+                  "alt": "The stepsister looks thoughtfully at the three friendly golden guardians beside the same well.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-cobbler",
+              "illustrations": [
+                {
+                  "id": "generated-08-the-cobbler",
+                  "blockId": "a-kindness-returned",
+                  "path": "illustrations/generated/08-the-cobbler.webp",
+                  "alt": "A kind cobbler welcomes the stepsister into his sunlit shoe workshop.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "two-happy-homes",
+              "illustrations": [
+                {
+                  "id": "generated-09-two-happy-homes",
+                  "blockId": "home-with-kindness",
+                  "path": "illustrations/generated/09-two-happy-homes.webp",
+                  "alt": "The sisters and their friends celebrate together beside a thriving little cobbler’s shop.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Joseph Jacobs",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Complete attributed Joseph Jacobs, English Fairy Tales, London David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Complete named source tale collated 100% lexical agreement with physical 1890 print; original paragraph and verse grouping preserved, not claim of exact typography. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "John D. Batten, English Fairy Tales, London David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Original 1890 physical-source illustration by John D. Batten (d.1932); original text source by Joseph Jacobs (d.1916). Qualified UK and US public domain, exact original print and crop provenance separately recorded. Classic-only."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete attributed classic text arrangement"
+        },
+        "originalPublicationYear": 1890,
+        "curatorNotes": "Historic source includes harsh dated descriptions of disability and appearance, illness, coercion and death; Modern is independently selectable and child-friendly."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Three Heads of the Well",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "John D. Batten, English Fairy Tales, London David Nutt 1890",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "Original 1890 physical-source illustration by John D. Batten (d.1932); original text source by Joseph Jacobs (d.1916). Qualified UK and US public domain, exact original print and crop provenance separately recorded. Classic-only."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "batten-princess-and-well",
+                  "blockId": "p008",
+                  "path": "illustrations/historic/batten-princess-and-well.webp",
+                  "alt": "Batten’s original ink drawing of the princess beside the stone well as an enchanted crowned head rises from the water.",
+                  "placement": "full-width",
+                  "width": 779,
+                  "height": 569,
+                  "caption": "Original illustration by John D. Batten, 1890."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "Selected original images visually reviewed for scene accuracy and character continuity. Exact source PNGs staged in the approved Drive folder and verified by SHA-256, MD5 and byte count; distinct 1890 historic illustration separately attributed."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-03-the-thorn-hedge",
+                  "blockId": "p006",
+                  "path": "illustrations/generated/03-the-thorn-hedge.webp",
+                  "alt": "A clear path has opened through the thorn hedge towards a stone well surrounded by primroses.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

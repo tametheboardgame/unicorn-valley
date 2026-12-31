@@ -1,0 +1,58 @@
+{
+  "runId": 52879892145,
+  "workflow": "Materialise Generated Asset from Drive",
+  "sourceManifestHead": "9373dc2fa78b932ba88f3927f41a302bc053e0be",
+  "materialisedHead": "1c7cd3a5ec75e54ddd5e19a08f480b00a4514bde",
+  "materialisedTree": "78903ea6cf74fc55fea57548c43b7cf191db0d39",
+  "result": "success: exact Git object SHA and byte count equal independently decoded expected output",
+  "assets": [
+    {
+      "path": "public/stories/the-three-sillies/illustrations/generated/01-a-worry-in-the-cellar.webp",
+      "sha256": "bbff1cc1d3c8086c3673b070d6bec3c94bebef68e6e5b23fee5c86f89607bc07",
+      "gitBlobSha": "1e1465490992c34c7d99693ded05617f67f7d523",
+      "bytes": 589848,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1Wto_tcZLX5En2ap--nuEX0-8tVxlUGT8"
+    },
+    {
+      "path": "public/stories/the-three-sillies/illustrations/generated/02-three-worried-people.webp",
+      "sha256": "5f30fc69a5b168604bd1161c1b15c7b35beb4dcf4772e84ed6cd0541ebf080c2",
+      "gitBlobSha": "26ed95158302be1dda33de730e12bf83cd9fbfe3",
+      "bytes": 618668,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1nYSmIhgyxDrZAF_KwIHCknG_0McVFLuK"
+    },
+    {
+      "path": "public/stories/the-three-sillies/illustrations/generated/03-cow-and-roof.webp",
+      "sha256": "3a37a71bc20b4ebac10380fb6d43f6098a7bdc216440a4067a4bce509c5978c2",
+      "gitBlobSha": "0c7e92a3df07429e955d108cc1b39726926df6b2",
+      "bytes": 664716,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1vK1u5kFmbED_1eKh_PFa6WHh7aRcoC3d"
+    },
+    {
+      "path": "public/stories/the-three-sillies/illustrations/generated/04-troublesome-trousers.webp",
+      "sha256": "dd74d65b245f55a5f33f3c4c7735216df069b77a095ef2a2a9c54f0f3d928692",
+      "gitBlobSha": "cad07be69119e34199377fbf9a8de98f71f89ff4",
+      "bytes": 595914,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1KcB2tRuEPW__Xba9QD8f_VHCmEfrCVtm"
+    },
+    {
+      "path": "public/stories/the-three-sillies/illustrations/generated/05-the-moon-in-the-pond.webp",
+      "sha256": "029a0a6f0046dbe9a3f559850b5391e03845e9b4746895e25775f202e54d4e37",
+      "gitBlobSha": "95265c5898bdec0eb54c23d9afec3ed6e83e3f6f",
+      "bytes": 556008,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "16zCTDtwz0qWHM1-d50DAyXaGkFBs87-9"
+    },
+    {
+      "path": "public/stories/the-three-sillies/illustrations/generated/06-home-again.webp",
+      "sha256": "12ac9f9ca0577c61cf57563533629a1d6e6343cd9c73762221fc5a6cd931fe9e",
+      "gitBlobSha": "2dbdac049f36740a5b85cafc5ae6b4aca7b72083",
+      "bytes": 594282,
+      "dimensions": [1536, 1024],
+      "sourceDriveId": "1eO-yy3pr8oP6HBTQsbxUDLdZSU7K8-kJ"
+    }
+  ]
+}

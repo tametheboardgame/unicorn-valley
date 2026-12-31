@@ -1,6 +1,6 @@
 {
   "title": "the-three-sillies",
-  "status": "all sources selected visual pass and exact Drive metadata; expected WebP locally verified; actual WIF pending",
+  "status": "Selected all originals, exact approved Drive readback and actual WIF output hashes verified; integrated release pending",
   "assets": [
     {
       "scene": "01-a-worry-in-the-cellar",
