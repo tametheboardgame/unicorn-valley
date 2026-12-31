@@ -1,8 +1,8 @@
 {
 	"title": "the-enchanted-castle",
-	"state": "8 exact Drive-staged original assets preserved after executor reset; 4 other original selections retained in active tool session but unstaged; no duplicate upload; no manifests or publication until all sources verified",
+	"state": "10 exact Drive-staged originals; 4 additional visually accepted source selections retained in tool session; continued recovery with exact generator SHA and non-deleting ordered chunk verification. Hidden title, no manifests until complete.",
 	"planned": 26,
-	"staged": 8,
+	"staged": 10,
 	"selected": [
 		{
 			"id": "01-a-holiday-that-went-wrong",
@@ -115,28 +115,58 @@
 			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
 			"actualVisualReview": "PASS: four normal-colour exact friends, luminous hall architecture white columns/dream windows, Psyche butterfly-wing draped sculpture.",
 			"alt": "The four friends discover a magnificent hidden hall with dreamlike windows and a butterfly-winged statue of Psyche."
+		},
+		{
+			"id": "04-a-princess-is-really-mabel",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-04-a-princess-is-really-mabel.png",
+			"driveId": "1MuOPCR5DeXm5yfY5V_fWhgwyfVlzOno_",
+			"sourceSha256": "b14a3b6fa94d1eb529ed2bed6a3557c0ed42510c4eaeda77ef331f077d7d9df8",
+			"sourceBytes": 3317154,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: three exact same siblings in carved wood and honey-stone golden mirror anteroom, Kathleen reaches to empty air with only tiny magical light ripple; Mabel fully invisible; mirror shows plausible empty adjacent room, no extra ghost or bodies; picnic basket and same clothes maintained.",
+			"alt": "Kathleen reaches towards the empty space where invisible Mabel stands, while her brothers watch."
+		},
+		{
+			"id": "10-a-play-that-became-too-real",
+			"filename": "everhorn-story-house-b05-the-enchanted-castle-10-a-play-that-became-too-real.png",
+			"driveId": "11PYAkn0aAGb0BTEBs4ab7z_FlP1Hr9IB",
+			"sourceSha256": "4ed3b3c92e77cb8ccc48b856e84a3e405170c4e52c21b5604335842d490dc09b",
+			"sourceBytes": 3823297,
+			"width": 1536,
+			"height": 1024,
+			"revision": 1,
+			"sourceDriveVerified": true,
+			"parent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+			"actualVisualReview": "PASS: four familiar children including pink costumed Beauty Mabel, exact same school stage red curtain. Seven visibly hand-assembled hats/coats/blankets, flat drawn paper faces and sticks, gloves; leading brown coat/top hat/umbrella and paper spectacles established, harmless funny toy forms, no scary anatomy. Stage crown prop only, no text.",
+			"alt": "The children are astonished as their handmade audience of seven clothes-and-paper figures begins to move."
 		}
 	],
 	"pendingSelected": [
-		{
-			"id": "04-a-princess-is-really-mabel",
-			"sourceSha256": "b14a3b6fa94d1eb529ed2bed6a3557c0ed42510c4eaeda77ef331f077d7d9df8",
-			"sourceBytes": 3317154
-		},
 		{
 			"id": "08-a-useful-secret",
 			"sourceSha256": "cc6b377c21d0febd73e6ed3ccdb92cee4ecd6be6715354c44d967ef3f7504e31",
 			"sourceBytes": 3665556
 		},
 		{
-			"id": "10-a-play-that-became-too-real",
-			"sourceSha256": "4ed3b3c92e77cb8ccc48b856e84a3e405170c4e52c21b5604335842d490dc09b",
-			"sourceBytes": 3823297
-		},
-		{
 			"id": "cover",
 			"bytes": 3640720,
 			"sha": "97f3b9fd01205487e614153f87948db580b6f1e7956b58c35bdfe68a2225979d"
+		},
+		{
+			"id": "15-twelve-feet-of-trouble",
+			"sourceBytes": 3773690,
+			"sourceSha256": "ee19a2b06fa75843d82ff24d5c67b8391fede20508170b8b16e6631cd33c3932",
+			"actualVisualReview": "PASS: one naturally enlarged seated Mabel child with established dark hair, brown skin and plum clothes; three exact normal-size siblings and picnic basket, no Mabel duplicate or distorted anatomy; castle garden maze and pleasant summer, respectful modest costume."
+		},
+		{
+			"id": "21-the-ghost-that-was-too-good",
+			"sourceBytes": 3233027,
+			"sourceSha256": "48a5fdee8ac628b00b550fb568f178812084b4f02c0ada9d1d022e8c260b4e28",
+			"actualVisualReview": "PASS: exact Gerald and Jimmy in safe doorway, distinct middle-aged Mr Conway with spectacles and travelling coat, fully clothed intact gently translucent knight, room with period bed and moonlight, no gun, injury, extra figures or text."
 		}
 	]
 }
