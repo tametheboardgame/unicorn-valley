@@ -278,6 +278,11 @@
 .story-reader-overlay[data-reader-theme="dark"] .story-reader-shell .story-reader-scroller {
   background: #1b1c24;
   scroll-behavior: auto;
+  /* Keep the opaque reading surface's paints inside the scrollport and ask
+   * the browser to prepare nearby scroll content before rapid wheel/touch
+   * movement. This avoids promoting the entire long paper to a huge layer. */
+  contain: paint;
+  will-change: scroll-position;
 }
 
 .story-reader-overlay[data-reader-theme="dark"] .story-reader-paper {
