@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "the-red-ettin",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/7439/7439-h/7439-h.htm",
+    "digitalEdition": "PG7439 English Fairy Tales by Anonymous, collected/edited by Joseph Jacobs, actual HTML release 2005 (first posted 2003, updated 2018). Original collection 1890; no exact digital print impression stated.",
+    "htmlBytes": 436152,
+    "htmlSha256": "352a57222fd4de96b0eca6ea33e151ebd935f4a525855521f9b4d87276bc0378",
+    "physicalUrl": "https://archive.org/details/englishfairytale00jaco",
+    "physicalPdf": "https://archive.org/download/englishfairytale00jaco/englishfairytale00jaco.pdf",
+    "physicalEdition": "New York Grosset & Dunlap, actual IA catalogue [1895], printed title page undated and author preface dated July 1 1895; independent later revised witness, not the 1890 first print.",
+    "physicalBytes": 13838929,
+    "physicalSha256": "f66ea8a88333c355aa08a276c905c49752e12f1246d260ecd2bc5cbfa733341e",
+    "physicalLeaves": 314,
+    "collector": "Joseph Jacobs (d1916)",
+    "illustrator": "John Dickson Batten (d1932)",
+    "rights": "Original collected texts and Batten art published 1890/1895; authors' deaths and publication dates establish public domain in UK/US. Later physical edition labelled accurately, Modern retelling original."
+  },
+  "candidates": [
+    {
+      "leaf": 167,
+      "cropNormalised": [
+        0.06,
+        0.3,
+        0.84,
+        0.57
+      ],
+      "width": 525,
+      "height": 292,
+      "bytes": 109740,
+      "sha256": "b920e7fa373dca1a67e019731fcab014982fc356b28936d101e8bb71f84f00f8",
+      "candidateBlob": "ef625ec12d99be3a4c185b43092f3df8174f4442",
+      "id": "batten-strange-beasts",
+      "sourceUrl": "https://archive.org/download/englishfairytale00jaco/englishfairytale00jaco.pdf",
+      "physicalLeaf": 167,
+      "printedPage": 155,
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p005"
+      },
+      "modernAnchor": null,
+      "alt": "Fantastic horned animals in a grassy landscape.",
+      "eligibility": "HELD crop: actual original Batten illustration visually verified in 1895 print leaf167, candidate in-memory crop slightly clips upper part of image, must re-crop exact original artwork; no use until complete crop and sensitivity checked."
+    }
+  ],
+  "eligibleCount": 0,
+  "heldCount": 1,
+  "binaryState": "Actual source and candidate crop/transcode in memory only. Candidate hash is future verification receipt, NOT repository object. No binary upload, no active public paths."
+}

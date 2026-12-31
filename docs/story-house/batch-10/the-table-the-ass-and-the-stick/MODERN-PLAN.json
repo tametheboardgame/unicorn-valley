@@ -1,0 +1,212 @@
+{
+  "title": "The Table, the Ass and the Stick",
+  "sourceTitle": "The Table, the Ass, and the Stick",
+  "bible": "Gentle handpainted storybook for seven-year-old readers. Three adult apprentice brothers: eldest Otto, chestnut hair, blue joiner apron; middle Ben, black curls, ochre miller vest; youngest Finn, dark brown skin, green turner apron and burgundy scarf. Father elderly white-haired tailor with spectacles and plum waistcoat. Mischievous cream goat with brown ears; honest grey donkey with white muzzle; identical replacement plain brown donkey. Magic oak table carved leaf at corner, gold-ass distinct white muzzle, harmless smooth willow stick in blue cloth sack. Innkeeper tawny coat. No violence, animal cruelty, punishment illustration, weapons, money from body, or in-image writing.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-a-tailor-and-three-sons",
+      "filename": "the-table-the-ass-and-the-stick-01-a-tailor-and-three-sons.webp",
+      "modernAnchor": {
+        "chapterId": "a-tailor-and-three-sons",
+        "blockId": "a-tailor-and-three-sons"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Three adult brothers, tailor in plum waistcoat, mischievous cream goat beside willow river.",
+      "alt": "Three adult brothers, tailor in plum waistcoat, mischievous cream goat beside willow river.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-the-goats-secret",
+      "filename": "the-table-the-ass-and-the-stick-02-the-goats-secret.webp",
+      "modernAnchor": {
+        "chapterId": "the-goats-secret",
+        "blockId": "the-goats-secret"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p034"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Tailor watching goat munch grass, then thoughtful expression, safe farm beyond.",
+      "alt": "Tailor watching goat munch grass, then thoughtful expression, safe farm beyond.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-the-magic-table",
+      "filename": "the-table-the-ass-and-the-stick-03-the-magic-table.webp",
+      "modernAnchor": {
+        "chapterId": "the-magic-table",
+        "blockId": "the-magic-table"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p049"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p049"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Otto in blue apron, carved oak table covered with feast, grateful travellers.",
+      "alt": "Otto in blue apron, carved oak table covered with feast, grateful travellers.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-the-innkeepers-trick",
+      "filename": "the-table-the-ass-and-the-stick-04-the-innkeepers-trick.webp",
+      "modernAnchor": {
+        "chapterId": "the-innkeepers-trick",
+        "blockId": "the-innkeepers-trick"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p051"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p051"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Identical-looking plain replacement table, Otto with empty tabletop, neighbours kindly puzzled.",
+      "alt": "Identical-looking plain replacement table, Otto with empty tabletop, neighbours kindly puzzled.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-a-donkey-of-gold",
+      "filename": "the-table-the-ass-and-the-stick-05-a-donkey-of-gold.webp",
+      "modernAnchor": {
+        "chapterId": "a-donkey-of-gold",
+        "blockId": "a-donkey-of-gold"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p061"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p061"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Ben in ochre vest beside gentle grey donkey, golden coins sparkling onto cloth.",
+      "alt": "Ben in ochre vest beside gentle grey donkey, golden coins sparkling onto cloth.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-the-second-trick",
+      "filename": "the-table-the-ass-and-the-stick-06-the-second-trick.webp",
+      "modernAnchor": {
+        "chapterId": "the-second-trick",
+        "blockId": "the-second-trick"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p070"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p070"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Ben, Otto comparing notes beside harmless brown donkey; father listening.",
+      "alt": "Ben, Otto comparing notes beside harmless brown donkey; father listening.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-07-the-stick-in-the-sack",
+      "filename": "the-table-the-ass-and-the-stick-07-the-stick-in-the-sack.webp",
+      "modernAnchor": {
+        "chapterId": "the-stick-in-the-sack",
+        "blockId": "the-stick-in-the-sack"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p080"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Finn receives polished willow stick in blue cloth sack, workshop with bowls and toys.",
+      "alt": "Finn receives polished willow stick in blue cloth sack, workshop with bowls and toys.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-08-a-surprise-at-the-inn",
+      "filename": "the-table-the-ass-and-the-stick-08-a-surprise-at-the-inn.webp",
+      "modernAnchor": {
+        "chapterId": "a-surprise-at-the-inn",
+        "blockId": "a-surprise-at-the-inn"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p087"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Innkeeper surprised by floating willow stick dancing harmlessly at doorway, Finn awake.",
+      "alt": "Innkeeper surprised by floating willow stick dancing harmlessly at doorway, Finn awake.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-09-three-treasures",
+      "filename": "the-table-the-ass-and-the-stick-09-three-treasures.webp",
+      "modernAnchor": {
+        "chapterId": "three-treasures",
+        "blockId": "three-treasures"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-12",
+        "blockId": "p097"
+      },
+      "classicAnchor": {
+        "chapterId": "page-12",
+        "blockId": "p097"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Exactly three brothers reunited with father, grey donkey and carved oak table, colourful feast.",
+      "alt": "Exactly three brothers reunited with father, grey donkey and carved oak table, colourful feast.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-10-the-little-bee",
+      "filename": "the-table-the-ass-and-the-stick-10-the-little-bee.webp",
+      "modernAnchor": {
+        "chapterId": "the-little-bee",
+        "blockId": "the-little-bee"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-13",
+        "blockId": "p101"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Cream goat safely exiting den, friendly fox bear and single bee, daylight no fright.",
+      "alt": "Cream goat safely exiting den, friendly fox bear and single bee, daylight no fright.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-11-a-home-for-everyone",
+      "filename": "the-table-the-ass-and-the-stick-11-a-home-for-everyone.webp",
+      "modernAnchor": {
+        "chapterId": "a-home-for-everyone",
+        "blockId": "a-home-for-everyone"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-12",
+        "blockId": "p100"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Family at outdoor feast with grey donkey, goat grazing safely, willow stick tucked in sack.",
+      "alt": "Family at outdoor feast with grey donkey, goat grazing safely, willow stick tucked in sack.",
+      "status": "planned_not_generated"
+    }
+  ]
+}

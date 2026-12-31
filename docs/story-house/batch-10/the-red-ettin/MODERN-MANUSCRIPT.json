@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "the-red-ettin",
+  "title": "The Red Ettin",
+  "author": "Traditional tale, retold by Quill",
+  "status": "source-only",
+  "chapters": [
+    {
+      "id": "the-leaky-can",
+      "title": "The Leaky Can",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:the-leaky-can -->\nA widow and her two sons lived on a little piece of farmland in Scotland. When the eldest, Callum, was ready to seek his fortune, his mother asked him to fetch water to bake a travelling cake. The old can leaked, so he brought back hardly any water. The cake was tiny, and Callum was worried about going hungry. He chose to take the whole cake instead of sharing it for his mother's blessing. Before leaving, he gave his younger brother Ewan a silver keepsake that would shine while he was safe.\n"
+    },
+    {
+      "id": "the-shepherds-warning",
+      "title": "The Shepherd's Warning",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:the-shepherds-warning -->\nAfter three days Callum met a shepherd watching a flock of sheep. The shepherd told him about the three-headed Red Ettin, who ruled a lonely castle on a hill. The giant had enchanted the king's daughter and many other travellers, keeping them away from home. A rumour said that one day someone would solve the Ettin's three riddles and break the spell. Callum wanted to help. He promised to be careful and followed the path towards the castle.\n"
+    },
+    {
+      "id": "three-riddles",
+      "title": "Three Riddles",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:three-riddles -->\nCallum passed strange beasts with two heads and four rounded horns on each head. He hurried into the castle, where a kindly old cook warned him about its magic. The Ettin arrived and asked three impossible-sounding questions. Callum could not answer them, and the giant gently tapped the floor with his staff. Callum turned into a stone statue, still wearing his familiar scarf. There he stayed until someone could solve the puzzles.\n"
+    },
+    {
+      "id": "a-raven-helps",
+      "title": "A Raven Helps",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:a-raven-helps -->\nAt home Ewan noticed that the silver keepsake had grown dull. 'Callum needs help,' he said. He went to fetch water for his own travelling cake. A black raven called down to him, warning him about the leaking can. Ewan thanked the bird, patched the holes with clay and carried home a full can. He gladly shared his big cake with his mother and left with her blessing. It was still larger than Callum's whole cake had been.\n"
+    },
+    {
+      "id": "the-fairys-gift",
+      "title": "The Fairy's Gift",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:the-fairys-gift -->\nOn the road Ewan met an elderly traveller who asked whether he could spare some food. He shared his cake without hesitation. The traveller smiled and revealed herself as a fairy. She gave him a smooth rowan wand and told him that the Red Ettin's power depended on riddles. They practised three puzzles together until Ewan understood their clever answers. The fairy warned him to use the wand kindly and help everyone he could.\n"
+    },
+    {
+      "id": "the-friendly-beasts",
+      "title": "The Friendly Beasts",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:the-friendly-beasts -->\nThe shepherd repeated his warning when Ewan reached the sheep field. This time he said that hope had come to the land. Ewan approached the strange two-headed beasts calmly. He held up the wand, and it glowed like a welcoming lantern. The beasts lowered their rounded horns and stepped aside. One even helped him find the gate. Inside the castle the old cook told him where his brother was waiting.\n"
+    },
+    {
+      "id": "the-answers",
+      "title": "The Answers",
+      "targetPath": "chapters/07.md",
+      "markdown": "<!-- block:the-answers -->\nThe Red Ettin came into the hall, all three heads speaking at once. The first asked what had no end. 'A bowl,' Ewan answered. The second asked what became more dangerous the smaller it was. 'A bridge.' The third asked when something dead could carry the living. 'A wooden ship carries people over the sea.' The three heads went quiet. Ewan had answered every riddle. The giant's magic could no longer hold anyone prisoner.\n"
+    },
+    {
+      "id": "breaking-the-spell",
+      "title": "Breaking the Spell",
+      "targetPath": "chapters/08.md",
+      "markdown": "<!-- block:breaking-the-spell -->\nEwan asked the Ettin to let everyone go. The giant agreed, and the old cook opened the doors. Many travellers stepped out, including Princess Isla. Downstairs Ewan found Callum's stone statue and touched it with the rowan wand. Callum blinked, stretched his fingers and gave Ewan a huge hug. The Ettin promised to use his castle as a place of welcome rather than enchantment, and the cook smiled.\n"
+    },
+    {
+      "id": "a-joyful-homecoming",
+      "title": "A Joyful Homecoming",
+      "targetPath": "chapters/09.md",
+      "markdown": "<!-- block:a-joyful-homecoming -->\nThe company returned to the king. He thanked Ewan, Callum and the cook for helping one another. Ewan and Isla became good friends and, later, chose to marry. Callum found a new home and the two brothers brought their mother to visit. They never forgot the raven or the kind fairy. Ewan's greatest treasure was not the castle or its riches but the knowledge that listening, sharing and thinking carefully could make a whole kingdom happier.\n"
+    }
+  ]
+}

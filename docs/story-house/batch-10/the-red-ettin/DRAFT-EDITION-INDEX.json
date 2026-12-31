@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "the-red-ettin",
+  "title": "The Red Ettin",
+  "classicSourceTitle": "The Red Ettin",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Traditional tale, collected by Joseph Jacobs",
+    "blockCount": 14,
+    "verseCount": 4,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Red Ettin",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Red Ettin",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Red Ettin",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Red Ettin",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Red Ettin",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The Red Ettin",
+        "targetPath": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "The Red Ettin",
+        "targetPath": "editions/full-classic/pages/page-07.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "the-leaky-can",
+        "title": "The Leaky Can",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "the-shepherds-warning",
+        "title": "The Shepherd's Warning",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "three-riddles",
+        "title": "Three Riddles",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "a-raven-helps",
+        "title": "A Raven Helps",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "the-fairys-gift",
+        "title": "The Fairy's Gift",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "the-friendly-beasts",
+        "title": "The Friendly Beasts",
+        "targetPath": "chapters/06.md"
+      },
+      {
+        "id": "the-answers",
+        "title": "The Answers",
+        "targetPath": "chapters/07.md"
+      },
+      {
+        "id": "breaking-the-spell",
+        "title": "Breaking the Spell",
+        "targetPath": "chapters/08.md"
+      },
+      {
+        "id": "a-joyful-homecoming",
+        "title": "A Joyful Homecoming",
+        "targetPath": "chapters/09.md"
+      }
+    ],
+    "words": 682
+  },
+  "historicEligibleCandidateCount": 0,
+  "historicHeldCount": 1,
+  "historicUploadedCount": 0,
+  "generatedPlannedCount": 9
+}

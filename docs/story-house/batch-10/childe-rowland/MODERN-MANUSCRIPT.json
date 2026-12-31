@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "childe-rowland",
+  "title": "Childe Rowland",
+  "author": "Traditional tale, retold by Quill",
+  "status": "source-only",
+  "chapters": [
+    {
+      "id": "the-lost-ball",
+      "title": "The Lost Ball",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:the-lost-ball -->\nChilde Rowland and his two brothers were playing ball with their sister, Burd Ellen, beside an old church. Rowland kicked the ball so high that it flew over the roof. Ellen ran the opposite way to the sun around the church to find it. The three brothers waited and called her name, but she did not come back. Their mother, the queen, asked them to seek help from the wise magician Merlin. The boys promised they would bring their sister home.\n"
+    },
+    {
+      "id": "merlins-warning",
+      "title": "Merlin's Warning",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:merlins-warning -->\nMerlin listened carefully. 'Walking round that church backwards can open a doorway to Elfland,' he said. 'Your sister is in the Dark Tower of the Elfin King. Visitors may fall under an enchantment unless they remember the special rules.' The eldest brother, Aled, went first, but days passed and he did not return. Hugh followed, and he too disappeared. The queen was very worried. Rowland decided to ask Merlin for guidance.\n"
+    },
+    {
+      "id": "the-golden-charm",
+      "title": "The Golden Charm",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:the-golden-charm -->\nThe queen was reluctant to let her last son go. Rowland promised to listen to Merlin and look for all three missing children. She gave him his father's golden charm, which would protect him from trickery. Merlin taught him two rules. Ask politely for guidance and keep the charm close. Never eat or drink the enchanted food of Elfland until everyone had been freed. Rowland repeated the rules and set off with his own lunch and water.\n"
+    },
+    {
+      "id": "three-guides",
+      "title": "Three Guides",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:three-guides -->\nRowland soon came upon a horse-herd tending beautiful horses whose eyes shone like stars. He asked for directions, and the horse-herd pointed him to a cow-herd. The cow-herd sent him to a grey-cloaked woman looking after hens. Each person was kind, and Rowland thanked them all. The hen-wife knew the secret: walk around the round hill three times opposite to the sun, saying the special words at each turn.\n"
+    },
+    {
+      "id": "the-door-in-the-hill",
+      "title": "The Door in the Hill",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:the-door-in-the-hill -->\nAt last Rowland found a green hill circled by terrace rings. He walked round it once and said, 'Open, door, open, door, and let me come in.' Nothing happened. He walked round again and repeated the words. On the third turn a door appeared in the grassy hillside. Rowland held his golden charm and stepped inside. Behind him the door closed softly, but a warm light shone along the passage.\n"
+    },
+    {
+      "id": "the-pearl-lamp",
+      "title": "The Pearl Lamp",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:the-pearl-lamp -->\nThe passage opened into a hall of wonderful golden and silver pillars. Wreaths of emeralds and diamonds twined above them. A giant pearl hung from the ceiling, with a spinning red jewel inside that filled the room with sunset light. There, on a velvet couch, sat Burd Ellen, brushing her golden hair with a silver comb. Rowland called her name. Ellen rushed to him, delighted and worried all at once.\n"
+    },
+    {
+      "id": "the-enchanted-feast",
+      "title": "The Enchanted Feast",
+      "targetPath": "chapters/07.md",
+      "markdown": "<!-- block:the-enchanted-feast -->\nEllen explained that Aled and Hugh were asleep under the Elfin King's spell. She wanted to lead Rowland to them, but an enchantment made her offer him a golden bowl of bread and milk first. Rowland almost forgot Merlin's warning. Then he saw his sister's anxious expression and remembered the golden charm. He set the bowl down gently. 'I will wait until everyone is free,' he said, and ate a little of the food he had brought himself.\n"
+    },
+    {
+      "id": "the-elfin-king",
+      "title": "The Elfin King",
+      "targetPath": "chapters/08.md",
+      "markdown": "<!-- block:the-elfin-king -->\nSuddenly the great doors opened and the Elfin King strode in. He was surprised that his spell had not worked. Rowland asked him why he had kept his brothers and sister away from home. The king admitted that he was lonely and wanted visitors to stay forever. 'You cannot make friends by trapping people,' Rowland told him. He held up the golden charm, and the king saw that the magic had no power over him. At last the king agreed to set them free.\n"
+    },
+    {
+      "id": "the-four-children",
+      "title": "The Four Children",
+      "targetPath": "chapters/09.md",
+      "markdown": "<!-- block:the-four-children -->\nThe Elfin King led them to a quiet chamber where Aled and Hugh lay asleep. He sprinkled a little sparkling magic on each pillow, and the brothers woke up, blinking in astonishment. Ellen's enchantment lifted too. All four siblings thanked the king for keeping his promise. Rowland told him that visitors could return of their own free will, and the king agreed to make his kingdom a welcoming place.\n"
+    },
+    {
+      "id": "home-to-the-queen",
+      "title": "Home to the Queen",
+      "targetPath": "chapters/10.md",
+      "markdown": "<!-- block:home-to-the-queen -->\nThe four children walked through the glowing passage and out of the grassy hill. The sun was shining. When their mother saw them coming along the path, she ran to meet them. Everyone hugged, and Merlin smiled at Rowland's careful thinking. The ball could wait until another day. That evening the queen listened to the tale of the pearl lamp, the three guides and the magic doorway. And the family never went around the old church backwards again.\n"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "childe-rowland",
+  "title": "Childe Rowland",
+  "classicSourceTitle": "Childe Rowland",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Traditional tale, collected by Joseph Jacobs",
+    "blockCount": 28,
+    "verseCount": 8,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "Childe Rowland",
+        "targetPath": "editions/full-classic/pages/page-10.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "the-lost-ball",
+        "title": "The Lost Ball",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "merlins-warning",
+        "title": "Merlin's Warning",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "the-golden-charm",
+        "title": "The Golden Charm",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "three-guides",
+        "title": "Three Guides",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "the-door-in-the-hill",
+        "title": "The Door in the Hill",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "the-pearl-lamp",
+        "title": "The Pearl Lamp",
+        "targetPath": "chapters/06.md"
+      },
+      {
+        "id": "the-enchanted-feast",
+        "title": "The Enchanted Feast",
+        "targetPath": "chapters/07.md"
+      },
+      {
+        "id": "the-elfin-king",
+        "title": "The Elfin King",
+        "targetPath": "chapters/08.md"
+      },
+      {
+        "id": "the-four-children",
+        "title": "The Four Children",
+        "targetPath": "chapters/09.md"
+      },
+      {
+        "id": "home-to-the-queen",
+        "title": "Home to the Queen",
+        "targetPath": "chapters/10.md"
+      }
+    ],
+    "words": 747
+  },
+  "historicEligibleCandidateCount": 1,
+  "historicHeldCount": 0,
+  "historicUploadedCount": 0,
+  "generatedPlannedCount": 10
+}

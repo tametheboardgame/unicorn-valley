@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "childe-rowland",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/7439/7439-h/7439-h.htm",
+    "digitalEdition": "PG7439 English Fairy Tales by Anonymous, collected/edited by Joseph Jacobs, actual HTML release 2005 (first posted 2003, updated 2018). Original collection 1890; no exact digital print impression stated.",
+    "htmlBytes": 436152,
+    "htmlSha256": "352a57222fd4de96b0eca6ea33e151ebd935f4a525855521f9b4d87276bc0378",
+    "physicalUrl": "https://archive.org/details/englishfairytale00jaco",
+    "physicalPdf": "https://archive.org/download/englishfairytale00jaco/englishfairytale00jaco.pdf",
+    "physicalEdition": "New York Grosset & Dunlap, actual IA catalogue [1895], printed title page undated and author preface dated July 1 1895; independent later revised witness, not the 1890 first print.",
+    "physicalBytes": 13838929,
+    "physicalSha256": "f66ea8a88333c355aa08a276c905c49752e12f1246d260ecd2bc5cbfa733341e",
+    "physicalLeaves": 314,
+    "collector": "Joseph Jacobs (d1916)",
+    "illustrator": "John Dickson Batten (d1932)",
+    "rights": "Original collected texts and Batten art published 1890/1895; authors' deaths and publication dates establish public domain in UK/US. Later physical edition labelled accurately, Modern retelling original."
+  },
+  "candidates": [
+    {
+      "leaf": 149,
+      "cropNormalised": [
+        0.08,
+        0.07,
+        0.82,
+        0.33
+      ],
+      "width": 499,
+      "height": 281,
+      "bytes": 168760,
+      "sha256": "d85fac7acd14fbe851681d83d2067703c2d9f07f8924c9fafa7203b68e9cdec9",
+      "candidateBlob": "b5518a8e0348eafcfe995aaa81e02586e60e3a24",
+      "id": "batten-girl-in-woodland",
+      "sourceUrl": "https://archive.org/download/englishfairytale00jaco/englishfairytale00jaco.pdf",
+      "physicalLeaf": 149,
+      "printedPage": 137,
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "alt": "A girl runs through a densely wooded landscape.",
+      "eligibility": "Eligible Classic opening candidate: actual original Batten 1895 print artwork, entire border viewed, no visible violence. Modern reuse candidate only after lost-ball scene and final review; no automatic map."
+    }
+  ],
+  "eligibleCount": 1,
+  "heldCount": 0,
+  "binaryState": "Actual source and candidate crop/transcode in memory only. Candidate hash is future verification receipt, NOT repository object. No binary upload, no active public paths."
+}

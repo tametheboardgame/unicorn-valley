@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "the-table-the-ass-and-the-stick",
+  "title": "The Table, the Ass and the Stick",
+  "author": "Traditional tale, retold by Quill",
+  "status": "source-only",
+  "chapters": [
+    {
+      "id": "a-tailor-and-three-sons",
+      "title": "A Tailor and Three Sons",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:a-tailor-and-three-sons -->\nAn old tailor lived with his three grown sons and a very mischievous goat. Each day one of the brothers led the goat to the greenest grass by the river. At evening the goat told him she was full. But as soon as their father asked her, she complained that she had not eaten a single blade! The tailor believed her without listening to his sons. First Otto left home, then Ben, then Finn. Each felt very sad, but all three decided to learn a useful trade.\n"
+    },
+    {
+      "id": "the-goats-secret",
+      "title": "The Goat's Secret",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:the-goats-secret -->\nThe tailor finally took the goat out himself. He watched her nibble great mouthfuls of leaves and grass. Yet when he brought her home, she complained again. At last he understood: his sons had always told the truth! He gave the goat a safe paddock with a neighbouring farmer and wished he could find the boys to apologise. His little workshop suddenly seemed far too quiet.\n"
+    },
+    {
+      "id": "the-magic-table",
+      "title": "The Magic Table",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:the-magic-table -->\nOtto became a skilled joiner. When he finished his apprenticeship, his master gave him a plain little wooden table with a carved leaf on one corner. 'Say Table, be covered!' she told him. Otto tried it and an astonishing meal appeared: warm bread, vegetables, fruit, cheese and cups of juice. He thanked his master and set off along the road to surprise his family. Whenever travellers were hungry he invited them to share his table.\n"
+    },
+    {
+      "id": "the-innkeepers-trick",
+      "title": "The Innkeeper's Trick",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:the-innkeepers-trick -->\nOne evening Otto stayed at an inn. Instead of ordering supper he used his table to feed the other guests. The innkeeper secretly swapped it for an ordinary table while Otto slept. At home Otto called all the neighbours to a feast, but nothing happened. His father was glad to have him back and regretted his old mistake. Otto was disappointed, yet he knew what his magic table had done. He went looking for work with his tools.\n"
+    },
+    {
+      "id": "a-donkey-of-gold",
+      "title": "A Donkey of Gold",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:a-donkey-of-gold -->\nBen had learnt to grind grain at a mill. His master gave him a grey donkey with a white muzzle. 'Say Bricklebrit!' she explained. Golden coins appeared beside the donkey's hooves and tinkled onto a cloth. Ben promised to care for his new friend and never make him carry a heavy load. On his way home Ben stopped at the same inn. He took the donkey to a clean stable and paid for supper with two golden coins.\n"
+    },
+    {
+      "id": "the-second-trick",
+      "title": "The Second Trick",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:the-second-trick -->\nThe innkeeper followed Ben and saw the donkey's magic. That night he led the grey donkey into a hidden paddock and put an ordinary brown donkey in the stable instead. When Ben reached his father's house, he discovered his gift no longer made gold. He and Otto compared stories and realised the same innkeeper had tricked them both. They sent a letter to Finn and asked him to be careful.\n"
+    },
+    {
+      "id": "the-stick-in-the-sack",
+      "title": "The Stick in the Sack",
+      "targetPath": "chapters/07.md",
+      "markdown": "<!-- block:the-stick-in-the-sack -->\nFinn had spent years learning how to turn wood into smooth bowls and beautiful toys. His master gave him a sack containing a small willow stick. 'It is magic,' he said. 'It will never hurt anyone. If you call Stick, out of the sack, it will dance around a thief and block the way until they promise to put things right.' Finn smiled. His brothers' letter had given him an idea, and he knew exactly where he would stay that night.\n"
+    },
+    {
+      "id": "a-surprise-at-the-inn",
+      "title": "A Surprise at the Inn",
+      "targetPath": "chapters/08.md",
+      "markdown": "<!-- block:a-surprise-at-the-inn -->\nAt the inn Finn talked about a marvellous treasure in his sack. The innkeeper watched greedily. When Finn pretended to sleep, the innkeeper tugged at the sack. 'Stick, out of the sack!' called Finn. The stick sprang up and gave a merry dance between the innkeeper and the door. Nobody was hurt, but the thief could not sneak away. Finn asked for the table and the donkey. The innkeeper apologised and promised to return them.\n"
+    },
+    {
+      "id": "three-treasures",
+      "title": "Three Treasures",
+      "targetPath": "chapters/09.md",
+      "markdown": "<!-- block:three-treasures -->\nThe next morning Finn led the grey donkey home and brought the little oak table. Otto spotted the carved leaf at once. Ben recognised the donkey's white nose. All three brothers hugged. Their father listened to everything they had learnt, apologised for not trusting them, and promised to believe his sons when they told the truth. Otto covered the table with a feast, and Ben shared gold with their neighbours.\n"
+    },
+    {
+      "id": "the-little-bee",
+      "title": "The Little Bee",
+      "targetPath": "chapters/10.md",
+      "markdown": "<!-- block:the-little-bee -->\nMeanwhile the mischievous goat wandered away from her paddock and squeezed into a fox's empty den. The fox saw two bright eyes and hurried off to ask a bear for help. The bear was just as puzzled, but a tiny bee flew in and recognised the goat. She buzzed a friendly greeting. The goat walked out, and the animals helped her find her way home. Even a very little creature could solve a big problem.\n"
+    },
+    {
+      "id": "a-home-for-everyone",
+      "title": "A Home for Everyone",
+      "targetPath": "chapters/11.md",
+      "markdown": "<!-- block:a-home-for-everyone -->\nThe tailor and his sons repaired the workshop, made bowls, built furniture and ground flour for the village. The table and donkey helped when people needed a little extra. Finn's stick stayed mostly in its sack. The goat grazed peaceably in a meadow where everyone could see that she was well cared for. There was room at their table for friends, neighbours and travellers, and the three brothers never again felt unwelcome at home.\n"
+    }
+  ]
+}

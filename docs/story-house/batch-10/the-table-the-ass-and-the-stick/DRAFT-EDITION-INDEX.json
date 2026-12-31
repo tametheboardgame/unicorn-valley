@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "the-table-the-ass-and-the-stick",
+  "title": "The Table, the Ass and the Stick",
+  "classicSourceTitle": "The Table, the Ass, and the Stick",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Brothers Grimm, translated by Lucy Crane",
+    "blockCount": 108,
+    "verseCount": 8,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-10.md"
+      },
+      {
+        "id": "page-11",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-11.md"
+      },
+      {
+        "id": "page-12",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-12.md"
+      },
+      {
+        "id": "page-13",
+        "title": "The Table, the Ass, and the Stick",
+        "targetPath": "editions/full-classic/pages/page-13.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "a-tailor-and-three-sons",
+        "title": "A Tailor and Three Sons",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "the-goats-secret",
+        "title": "The Goat's Secret",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "the-magic-table",
+        "title": "The Magic Table",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "the-innkeepers-trick",
+        "title": "The Innkeeper's Trick",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "a-donkey-of-gold",
+        "title": "A Donkey of Gold",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "the-second-trick",
+        "title": "The Second Trick",
+        "targetPath": "chapters/06.md"
+      },
+      {
+        "id": "the-stick-in-the-sack",
+        "title": "The Stick in the Sack",
+        "targetPath": "chapters/07.md"
+      },
+      {
+        "id": "a-surprise-at-the-inn",
+        "title": "A Surprise at the Inn",
+        "targetPath": "chapters/08.md"
+      },
+      {
+        "id": "three-treasures",
+        "title": "Three Treasures",
+        "targetPath": "chapters/09.md"
+      },
+      {
+        "id": "the-little-bee",
+        "title": "The Little Bee",
+        "targetPath": "chapters/10.md"
+      },
+      {
+        "id": "a-home-for-everyone",
+        "title": "A Home for Everyone",
+        "targetPath": "chapters/11.md"
+      }
+    ],
+    "words": 829
+  },
+  "historicEligibleCandidateCount": 2,
+  "historicHeldCount": 1,
+  "historicUploadedCount": 0,
+  "generatedPlannedCount": 11
+}

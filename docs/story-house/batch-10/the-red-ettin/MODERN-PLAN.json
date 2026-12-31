@@ -1,0 +1,178 @@
+{
+  "title": "The Red Ettin",
+  "sourceTitle": "The Red Ettin",
+  "bible": "Original warm watercolour Scottish fairy-tale setting. Mother silver-haired woman in blue wool shawl, two grown sons older Callum tall tawny-haired rust tunic, younger Ewan dark curls olive coat, leather satchel. Raven black. Fairy traveller grey cloak, lavender scarf, glowing smooth rowan wand. Exactly three-headed red-haired giant Ettin with gentle fantastical face, no gore; beasts exactly two heads each four rounded horns per head, no attacks. Princess Isla dark braided hair amber dress, adult. Castle on hill, stone pillar Callum recognisable rust scarf, freed prisoners adult women. No weapons, injuries, beheading, abuse, coercion, depicted imprisonment suffering, writing.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-the-leaky-can",
+      "filename": "the-red-ettin-01-the-leaky-can.webp",
+      "modernAnchor": {
+        "chapterId": "the-leaky-can",
+        "blockId": "the-leaky-can"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Mother offers small cake, Callum rust tunic holding leaking can, Ewan olive coat.",
+      "alt": "Mother offers small cake, Callum rust tunic holding leaking can, Ewan olive coat.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-the-shepherds-warning",
+      "filename": "the-red-ettin-02-the-shepherds-warning.webp",
+      "modernAnchor": {
+        "chapterId": "the-shepherds-warning",
+        "blockId": "the-shepherds-warning"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p003"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p003"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Callum and shepherd with flock; distant castle on hill, misty Scottish moor.",
+      "alt": "Callum and shepherd with flock; distant castle on hill, misty Scottish moor.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-three-riddles",
+      "filename": "the-red-ettin-03-three-riddles.webp",
+      "modernAnchor": {
+        "chapterId": "three-riddles",
+        "blockId": "three-riddles"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p008"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Three-headed red giant in great hall, Callum safely enchanted into stone figure; no violence.",
+      "alt": "Three-headed red giant in great hall, Callum safely enchanted into stone figure; no violence.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-a-raven-helps",
+      "filename": "the-red-ettin-04-a-raven-helps.webp",
+      "modernAnchor": {
+        "chapterId": "a-raven-helps",
+        "blockId": "a-raven-helps"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p009"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p009"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Ewan kneels repairing can by well, raven perched nearby, safe clay patch.",
+      "alt": "Ewan kneels repairing can by well, raven perched nearby, safe clay patch.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-the-fairys-gift",
+      "filename": "the-red-ettin-05-the-fairys-gift.webp",
+      "modernAnchor": {
+        "chapterId": "the-fairys-gift",
+        "blockId": "the-fairys-gift"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p010"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p010"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Ewan shares cake with grey-cloaked fairy, smooth magical wand glows gently.",
+      "alt": "Ewan shares cake with grey-cloaked fairy, smooth magical wand glows gently.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-the-friendly-beasts",
+      "filename": "the-red-ettin-06-the-friendly-beasts.webp",
+      "modernAnchor": {
+        "chapterId": "the-friendly-beasts",
+        "blockId": "the-friendly-beasts"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p012"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Ewan holding glowing wand as fantastical two-headed beasts peacefully step aside, castle gate.",
+      "alt": "Ewan holding glowing wand as fantastical two-headed beasts peacefully step aside, castle gate.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-07-the-answers",
+      "filename": "the-red-ettin-07-the-answers.webp",
+      "modernAnchor": {
+        "chapterId": "the-answers",
+        "blockId": "the-answers"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p014"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p014"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Ewan facing three-headed red giant with three thoughtful expressions, no weapons.",
+      "alt": "Ewan facing three-headed red giant with three thoughtful expressions, no weapons.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-08-breaking-the-spell",
+      "filename": "the-red-ettin-08-breaking-the-spell.webp",
+      "modernAnchor": {
+        "chapterId": "breaking-the-spell",
+        "blockId": "breaking-the-spell"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p014"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p014"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Ewan restores Callum from stone gently; old cook and adult Isla greet freed travellers.",
+      "alt": "Ewan restores Callum from stone gently; old cook and adult Isla greet freed travellers.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-09-a-joyful-homecoming",
+      "filename": "the-red-ettin-09-a-joyful-homecoming.webp",
+      "modernAnchor": {
+        "chapterId": "a-joyful-homecoming",
+        "blockId": "a-joyful-homecoming"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p014"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Celebratory castle garden, family and adult Isla/Ewan, Callum and mother, raven on branch.",
+      "alt": "Celebratory castle garden, family and adult Isla/Ewan, Callum and mother, raven on branch.",
+      "status": "planned_not_generated"
+    }
+  ]
+}

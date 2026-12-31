@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only; not release ready",
+  "classicBlocks": 108,
+  "classicPages": 13,
+  "verseBlocks": 8,
+  "allClassicTextExactlyMatchesNamedDigitalSourceWords": true,
+  "layoutNote": "All verse line breaks and source blocks preserved.",
+  "modernChapters": 11,
+  "modernWords": 829,
+  "modernPlans": 11,
+  "classicCompatibleModernPlans": 6,
+  "historicEligibleCandidateCount": 2,
+  "historicHeldCount": 1,
+  "historicUploadedCount": 0,
+  "allAnchorsVerified": true,
+  "physicalCollation": "Actual 1882 physical body and named PG1886 text match all narrative including opening churchyard sentence and final goat/fox/bear/bee coda. OCR splits, joined words, stray i and cropped outer margin on leaf186 explain gaps; no verified substantive textual variant. Keep digital source unchanged.",
+  "publicationStatus": "source-only",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}

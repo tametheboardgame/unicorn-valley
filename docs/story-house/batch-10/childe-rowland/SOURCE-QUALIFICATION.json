@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only; not release ready",
+  "classicBlocks": 28,
+  "classicPages": 10,
+  "verseBlocks": 8,
+  "allClassicTextExactlyMatchesNamedDigitalSourceWords": true,
+  "layoutNote": "One four-line stanza restored as printed on independent physical leaf149, no wording changes.",
+  "modernChapters": 10,
+  "modernWords": 747,
+  "modernPlans": 10,
+  "classicCompatibleModernPlans": 6,
+  "historicEligibleCandidateCount": 1,
+  "historicHeldCount": 0,
+  "historicUploadedCount": 0,
+  "allAnchorsVerified": true,
+  "physicalCollation": "Independent later 1895 revised reprint, not first impression. Physical text shows 'tired and tired' versus PG 'tired and sick', 'and dearest' versus PG 'she now had', farther/further, grey/gray and joined compound deviations; OCR noise also present. First PG stanza is flattened in HTML p, visually confirmed four-line 1895 physical setting; preserve exact PG words, original physical stanza line breaks documented. No silent wording mixing.",
+  "publicationStatus": "source-only",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}

@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "the-red-ettin",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/7439/7439-h/7439-h.htm",
+    "digitalEdition": "PG7439 English Fairy Tales by Anonymous, collected/edited by Joseph Jacobs, actual HTML release 2005 (first posted 2003, updated 2018). Original collection 1890; no exact digital print impression stated.",
+    "htmlBytes": 436152,
+    "htmlSha256": "352a57222fd4de96b0eca6ea33e151ebd935f4a525855521f9b4d87276bc0378",
+    "physicalUrl": "https://archive.org/details/englishfairytale00jaco",
+    "physicalPdf": "https://archive.org/download/englishfairytale00jaco/englishfairytale00jaco.pdf",
+    "physicalEdition": "New York Grosset & Dunlap, actual IA catalogue [1895], printed title page undated and author preface dated July 1 1895; independent later revised witness, not the 1890 first print.",
+    "physicalBytes": 13838929,
+    "physicalSha256": "f66ea8a88333c355aa08a276c905c49752e12f1246d260ecd2bc5cbfa733341e",
+    "physicalLeaves": 314,
+    "collector": "Joseph Jacobs (d1916)",
+    "illustrator": "John Dickson Batten (d1932)",
+    "rights": "Original collected texts and Batten art published 1890/1895; authors' deaths and publication dates establish public domain in UK/US. Later physical edition labelled accurately, Modern retelling original."
+  },
+  "physicalRange": "leaves165–172, printed153–160",
+  "digitalWhitespaceWords": 1680,
+  "digitalTokens": 1687,
+  "physicalTokens": 1686,
+  "matched": 1659,
+  "gaps": [
+    {
+      "digitalIndex": 229,
+      "physicalIndex": 229,
+      "digital": [
+        "like"
+      ],
+      "physical": [
+        "might"
+      ]
+    },
+    {
+      "digitalIndex": 256,
+      "physicalIndex": 256,
+      "digital": [
+        "till"
+      ],
+      "physical": [
+        "tiu"
+      ]
+    },
+    {
+      "digitalIndex": 289,
+      "physicalIndex": 289,
+      "digital": [
+        "well"
+      ],
+      "physical": [
+        "weu"
+      ]
+    },
+    {
+      "digitalIndex": 301,
+      "physicalIndex": 301,
+      "digital": [
+        "ill"
+      ],
+      "physical": [
+        "iu"
+      ]
+    },
+    {
+      "digitalIndex": 358,
+      "physicalIndex": 358,
+      "digital": [
+        "the"
+      ],
+      "physical": [
+        "ilm"
+      ]
+    },
+    {
+      "digitalIndex": 677,
+      "physicalIndex": 677,
+      "digital": [
+        "beasts"
+      ],
+      "physical": [
+        "oeasts"
+      ]
+    },
+    {
+      "digitalIndex": 688,
+      "physicalIndex": 688,
+      "digital": [
+        "his"
+      ],
+      "physical": [
+        "nis"
+      ]
+    },
+    {
+      "digitalIndex": 742,
+      "physicalIndex": 742,
+      "digital": [
+        "young"
+      ],
+      "physical": [
+        "j",
+        "oung"
+      ]
+    },
+    {
+      "digitalIndex": 837,
+      "physicalIndex": 838,
+      "digital": [
+        "able"
+      ],
+      "physical": [
+        "a",
+        "ie"
+      ]
+    },
+    {
+      "digitalIndex": 939,
+      "physicalIndex": 941,
+      "digital": [
+        "bringing"
+      ],
+      "physical": [
+        "brinffino"
+      ]
+    },
+    {
+      "digitalIndex": 1049,
+      "physicalIndex": 1051,
+      "digital": [
+        "travelled"
+      ],
+      "physical": [
+        "traveled"
+      ]
+    },
+    {
+      "digitalIndex": 1070,
+      "physicalIndex": 1072,
+      "digital": [
+        "his",
+        "johnny",
+        "cake"
+      ],
+      "physical": [
+        "hia",
+        "bannock"
+      ]
+    },
+    {
+      "digitalIndex": 1090,
+      "physicalIndex": 1091,
+      "digital": [
+        "johnny",
+        "cake"
+      ],
+      "physical": [
+        "bannock"
+      ]
+    },
+    {
+      "digitalIndex": 1099,
+      "physicalIndex": 1099,
+      "digital": [
+        "magical"
+      ],
+      "physical": [
+        "magic"
+      ]
+    },
+    {
+      "digitalIndex": 1102,
+      "physicalIndex": 1102,
+      "digital": [
+        "she"
+      ],
+      "physical": []
+    },
+    {
+      "digitalIndex": 1105,
+      "physicalIndex": 1104,
+      "digital": [
+        "be"
+      ],
+      "physical": [
+        "bft"
+      ]
+    },
+    {
+      "digitalIndex": 1129,
+      "physicalIndex": 1128,
+      "digital": [
+        "great"
+      ],
+      "physical": [
+        "reat"
+      ]
+    },
+    {
+      "digitalIndex": 1138,
+      "physicalIndex": 1137,
+      "digital": [
+        "he"
+      ],
+      "physical": [
+        "hiq"
+      ]
+    },
+    {
+      "digitalIndex": 1163,
+      "physicalIndex": 1162,
+      "digital": [
+        "farther"
+      ],
+      "physical": [
+        "further"
+      ]
+    },
+    {
+      "digitalIndex": 1188,
+      "physicalIndex": 1187,
+      "digital": [
+        "red"
+      ],
+      "physical": [
+        "eed"
+      ]
+    },
+    {
+      "digitalIndex": 1232,
+      "physicalIndex": 1231,
+      "digital": [
+        "roman"
+      ],
+      "physical": [
+        "koman"
+      ]
+    },
+    {
+      "digitalIndex": 1287,
+      "physicalIndex": 1286,
+      "digital": [
+        "amongst"
+      ],
+      "physical": [
+        "among"
+      ]
+    },
+    {
+      "digitalIndex": 1528,
+      "physicalIndex": 1527,
+      "digital": [
+        "axe"
+      ],
+      "physical": [
+        "ax"
+      ]
+    },
+    {
+      "digitalIndex": 1637,
+      "physicalIndex": 1636,
+      "digital": [
+        "next"
+      ],
+      "physical": [
+        "kext"
+      ]
+    },
+    {
+      "digitalIndex": 1683,
+      "physicalIndex": 1682,
+      "digital": [
+        "rest"
+      ],
+      "physical": [
+        "reit"
+      ]
+    }
+  ],
+  "interpretation": "Independent later 1895 revised reprint, not first impression. Physical OCR shows variants from PG e.g. bannock vs johnny-cake, magic vs magical, traveled/travelled, further/farther, among/amongst, ax/axe, plus likely 'come ... what might' vs 'what like'. Some remaining OCR substitutions/splits are scan artifacts. Do not silently combine editions; named PG7439 remains complete. Original dialect verse preserved.",
+  "verseBlocks": [
+    "p004",
+    "p007",
+    "p011",
+    "p013"
+  ]
+}

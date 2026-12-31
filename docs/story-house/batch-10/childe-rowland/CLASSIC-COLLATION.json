@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "id": "childe-rowland",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/7439/7439-h/7439-h.htm",
+    "digitalEdition": "PG7439 English Fairy Tales by Anonymous, collected/edited by Joseph Jacobs, actual HTML release 2005 (first posted 2003, updated 2018). Original collection 1890; no exact digital print impression stated.",
+    "htmlBytes": 436152,
+    "htmlSha256": "352a57222fd4de96b0eca6ea33e151ebd935f4a525855521f9b4d87276bc0378",
+    "physicalUrl": "https://archive.org/details/englishfairytale00jaco",
+    "physicalPdf": "https://archive.org/download/englishfairytale00jaco/englishfairytale00jaco.pdf",
+    "physicalEdition": "New York Grosset & Dunlap, actual IA catalogue [1895], printed title page undated and author preface dated July 1 1895; independent later revised witness, not the 1890 first print.",
+    "physicalBytes": 13838929,
+    "physicalSha256": "f66ea8a88333c355aa08a276c905c49752e12f1246d260ecd2bc5cbfa733341e",
+    "physicalLeaves": 314,
+    "collector": "Joseph Jacobs (d1916)",
+    "illustrator": "John Dickson Batten (d1932)",
+    "rights": "Original collected texts and Batten art published 1890/1895; authors' deaths and publication dates establish public domain in UK/US. Later physical edition labelled accurately, Modern retelling original."
+  },
+  "physicalRange": "leaves149–157, printed137–145",
+  "digitalWhitespaceWords": 1875,
+  "digitalTokens": 1895,
+  "physicalTokens": 1889,
+  "matched": 1852,
+  "gaps": [
+    {
+      "digitalIndex": 0,
+      "physicalIndex": 0,
+      "digital": [
+        "childe"
+      ],
+      "physical": [
+        "chiixde"
+      ]
+    },
+    {
+      "digitalIndex": 126,
+      "physicalIndex": 126,
+      "digital": [
+        "if"
+      ],
+      "physical": [
+        "it"
+      ]
+    },
+    {
+      "digitalIndex": 155,
+      "physicalIndex": 155,
+      "digital": [
+        "wider",
+        "shins"
+      ],
+      "physical": [
+        "widershins"
+      ]
+    },
+    {
+      "digitalIndex": 196,
+      "physicalIndex": 195,
+      "digital": [
+        "her"
+      ],
+      "physical": [
+        "he"
+      ]
+    },
+    {
+      "digitalIndex": 266,
+      "physicalIndex": 265,
+      "digital": [
+        "tell"
+      ],
+      "physical": [
+        "teu"
+      ]
+    },
+    {
+      "digitalIndex": 309,
+      "physicalIndex": 308,
+      "digital": [
+        "and"
+      ],
+      "physical": [
+        "aud"
+      ]
+    },
+    {
+      "digitalIndex": 333,
+      "physicalIndex": 332,
+      "digital": [
+        "sick"
+      ],
+      "physical": [
+        "tired"
+      ]
+    },
+    {
+      "digitalIndex": 397,
+      "physicalIndex": 396,
+      "digital": [
+        "rowland"
+      ],
+      "physical": [
+        "eowland"
+      ]
+    },
+    {
+      "digitalIndex": 433,
+      "physicalIndex": 432,
+      "digital": [],
+      "physical": [
+        "and",
+        "dearest"
+      ]
+    },
+    {
+      "digitalIndex": 436,
+      "physicalIndex": 437,
+      "digital": [
+        "she",
+        "now",
+        "had"
+      ],
+      "physical": []
+    },
+    {
+      "digitalIndex": 477,
+      "physicalIndex": 475,
+      "digital": [
+        "she"
+      ],
+      "physical": [
+        "sh"
+      ]
+    },
+    {
+      "digitalIndex": 497,
+      "physicalIndex": 495,
+      "digital": [
+        "bye"
+      ],
+      "physical": [
+        "by"
+      ]
+    },
+    {
+      "digitalIndex": 511,
+      "physicalIndex": 509,
+      "digital": [
+        "warlock"
+      ],
+      "physical": [
+        "war",
+        "lock"
+      ]
+    },
+    {
+      "digitalIndex": 578,
+      "physicalIndex": 577,
+      "digital": [
+        "you"
+      ],
+      "physical": [
+        "yon"
+      ]
+    },
+    {
+      "digitalIndex": 761,
+      "physicalIndex": 760,
+      "digital": [
+        "cow",
+        "herd"
+      ],
+      "physical": [
+        "cowherd"
+      ]
+    },
+    {
+      "digitalIndex": 803,
+      "physicalIndex": 801,
+      "digital": [
+        "cow",
+        "herd"
+      ],
+      "physical": [
+        "cowherd"
+      ]
+    },
+    {
+      "digitalIndex": 822,
+      "physicalIndex": 819,
+      "digital": [
+        "farther"
+      ],
+      "physical": [
+        "further"
+      ]
+    },
+    {
+      "digitalIndex": 838,
+      "physicalIndex": 835,
+      "digital": [
+        "childe"
+      ],
+      "physical": [
+        "ciiilde"
+      ]
+    },
+    {
+      "digitalIndex": 854,
+      "physicalIndex": 851,
+      "digital": [
+        "cow",
+        "herd's"
+      ],
+      "physical": [
+        "cowherd's"
+      ]
+    },
+    {
+      "digitalIndex": 873,
+      "physicalIndex": 869,
+      "digital": [
+        "grey"
+      ],
+      "physical": [
+        "gray"
+      ]
+    },
+    {
+      "digitalIndex": 899,
+      "physicalIndex": 895,
+      "digital": [
+        "hen",
+        "wife"
+      ],
+      "physical": [
+        "henwife"
+      ]
+    },
+    {
+      "digitalIndex": 948,
+      "physicalIndex": 943,
+      "digital": [
+        "may"
+      ],
+      "physical": [
+        "maj"
+      ]
+    },
+    {
+      "digitalIndex": 1024,
+      "physicalIndex": 1019,
+      "digital": [],
+      "physical": [
+        "i"
+      ]
+    },
+    {
+      "digitalIndex": 1244,
+      "physicalIndex": 1240,
+      "digital": [
+        "key",
+        "stones"
+      ],
+      "physical": [
+        "keystones"
+      ]
+    },
+    {
+      "digitalIndex": 1272,
+      "physicalIndex": 1267,
+      "digital": [
+        "the"
+      ],
+      "physical": [
+        "tlie"
+      ]
+    },
+    {
+      "digitalIndex": 1338,
+      "physicalIndex": 1333,
+      "digital": [
+        "hall"
+      ],
+      "physical": [
+        "hau"
+      ]
+    },
+    {
+      "digitalIndex": 1377,
+      "physicalIndex": 1372,
+      "digital": [
+        "saw"
+      ],
+      "physical": [
+        "aaw"
+      ]
+    },
+    {
+      "digitalIndex": 1427,
+      "physicalIndex": 1422,
+      "digital": [
+        "o"
+      ],
+      "physical": []
+    },
+    {
+      "digitalIndex": 1441,
+      "physicalIndex": 1435,
+      "digital": [
+        "your"
+      ],
+      "physical": [
+        "four"
+      ]
+    },
+    {
+      "digitalIndex": 1498,
+      "physicalIndex": 1492,
+      "digital": [
+        "childe"
+      ],
+      "physical": [
+        "ghildf"
+      ]
+    },
+    {
+      "digitalIndex": 1633,
+      "physicalIndex": 1627,
+      "digital": [
+        "of"
+      ],
+      "physical": [
+        "ol"
+      ]
+    },
+    {
+      "digitalIndex": 1643,
+      "physicalIndex": 1637,
+      "digital": [
+        "saying"
+      ],
+      "physical": [
+        "siiying"
+      ]
+    },
+    {
+      "digitalIndex": 1699,
+      "physicalIndex": 1693,
+      "digital": [
+        "childe"
+      ],
+      "physical": [
+        "clhilde"
+      ]
+    },
+    {
+      "digitalIndex": 1708,
+      "physicalIndex": 1702,
+      "digital": [
+        "good"
+      ],
+      "physical": [
+        "ood"
+      ]
+    },
+    {
+      "digitalIndex": 1761,
+      "physicalIndex": 1755,
+      "digital": [
+        "brothers"
+      ],
+      "physical": [
+        "orothers"
+      ]
+    },
+    {
+      "digitalIndex": 1796,
+      "physicalIndex": 1790,
+      "digital": [
+        "with"
+      ],
+      "physical": [
+        "syith"
+      ]
+    },
+    {
+      "digitalIndex": 1875,
+      "physicalIndex": 1869,
+      "digital": [
+        "and"
+      ],
+      "physical": [
+        "so"
+      ]
+    }
+  ],
+  "interpretation": "Independent later 1895 revised reprint, not first impression. Physical text shows 'tired and tired' versus PG 'tired and sick', 'and dearest' versus PG 'she now had', farther/further, grey/gray and joined compound deviations; OCR noise also present. First PG stanza is flattened in HTML p, visually confirmed four-line 1895 physical setting; preserve exact PG words, original physical stanza line breaks documented. No silent wording mixing.",
+  "verseBlocks": [
+    "p001",
+    "p002",
+    "p007",
+    "p009",
+    "p015",
+    "p018",
+    "p022",
+    "p026"
+  ]
+}

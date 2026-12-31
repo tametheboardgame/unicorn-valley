@@ -1,0 +1,3 @@
+# Source-only B10 checkpoint
+
+Actual source, physical collation, complete paged Classic and original Modern manuscript retained in docs. Actual candidate art provenance/visual and in-memory transformation receipt only; no binary assets. Do not reconstruct missing artwork from unsupported references or substitute a new title/edition. Generation and WIF remain paused until 2027-01-06 09:47:21 GMT and preceding batch qualification. No alternate provider, spend, upload or activation. Revisit held art after source authorisation, actual full crops and independent visual review; no unverified public asset references.

@@ -1,0 +1,195 @@
+{
+  "title": "Childe Rowland",
+  "sourceTitle": "Childe Rowland",
+  "bible": "Original enchanted medieval Britain, warm illustrated picture-book watercolour. Three older teen/young adult brothers: youngest Rowland copper hair, blue tunic, cream cloak and harmless golden charm, elder Aled brown hair burgundy, middle Hugh dark hair green, sister Burd Ellen golden hair braid lilac dress and silver comb. Mother regal deep blue gown. Merlin elderly white beard grey/indigo robe. Elfin king tall purple/green cloak, silver crown, not grotesque. Horse-herd with calm horses, cow-herd and cows, grey-cloaked hen-wife with hens. Green round hill exactly three terrace rings, pearl lamp containing spinning ruby-like light, golden/silver columns. No weapons, assault, decapitation, threatening images or food denial outside fairy magic.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-the-lost-ball",
+      "filename": "childe-rowland-01-the-lost-ball.webp",
+      "modernAnchor": {
+        "chapterId": "the-lost-ball",
+        "blockId": "the-lost-ball"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Exactly three brothers playing ball, golden-haired Ellen follows ball beside ancient church.",
+      "alt": "Exactly three brothers playing ball, golden-haired Ellen follows ball beside ancient church.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-merlins-warning",
+      "filename": "childe-rowland-02-merlins-warning.webp",
+      "modernAnchor": {
+        "chapterId": "merlins-warning",
+        "blockId": "merlins-warning"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p003"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p003"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Merlin in grey robe, queen and three siblings suggested in magical vision, Rowland listening.",
+      "alt": "Merlin in grey robe, queen and three siblings suggested in magical vision, Rowland listening.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-the-golden-charm",
+      "filename": "childe-rowland-03-the-golden-charm.webp",
+      "modernAnchor": {
+        "chapterId": "the-golden-charm",
+        "blockId": "the-golden-charm"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p010"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Queen gives Rowland golden charm at door, Merlin nearby, satchel with travel provisions.",
+      "alt": "Queen gives Rowland golden charm at door, Merlin nearby, satchel with travel provisions.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-three-guides",
+      "filename": "childe-rowland-04-three-guides.webp",
+      "modernAnchor": {
+        "chapterId": "three-guides",
+        "blockId": "three-guides"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p013"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Rowland greeting grey-cloaked hen-wife, calm hens; distant horse and cow fields.",
+      "alt": "Rowland greeting grey-cloaked hen-wife, calm hens; distant horse and cow fields.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-the-door-in-the-hill",
+      "filename": "childe-rowland-05-the-door-in-the-hill.webp",
+      "modernAnchor": {
+        "chapterId": "the-door-in-the-hill",
+        "blockId": "the-door-in-the-hill"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p017"
+      },
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p017"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Green round terraced hill with magical doorway, Rowland at third circle, golden charm.",
+      "alt": "Green round terraced hill with magical doorway, Rowland at third circle, golden charm.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-the-pearl-lamp",
+      "filename": "childe-rowland-06-the-pearl-lamp.webp",
+      "modernAnchor": {
+        "chapterId": "the-pearl-lamp",
+        "blockId": "the-pearl-lamp"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p020"
+      },
+      "classicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p020"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Magnificent gold-silver pillared hall, glowing giant pearl lamp, Ellen with silver comb, Rowland meeting her.",
+      "alt": "Magnificent gold-silver pillared hall, glowing giant pearl lamp, Ellen with silver comb, Rowland meeting her.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-07-the-enchanted-feast",
+      "filename": "childe-rowland-07-the-enchanted-feast.webp",
+      "modernAnchor": {
+        "chapterId": "the-enchanted-feast",
+        "blockId": "the-enchanted-feast"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p023"
+      },
+      "classicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p023"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Golden bowl bread and milk untouched, Rowland with his own food, Ellen beside him, noble hall.",
+      "alt": "Golden bowl bread and milk untouched, Rowland with his own food, Ellen beside him, noble hall.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-08-the-elfin-king",
+      "filename": "childe-rowland-08-the-elfin-king.webp",
+      "modernAnchor": {
+        "chapterId": "the-elfin-king",
+        "blockId": "the-elfin-king"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p027"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Rowland and elegant elfin king talking in jewel-lit hall, golden charm, Ellen listening.",
+      "alt": "Rowland and elegant elfin king talking in jewel-lit hall, golden charm, Ellen listening.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-09-the-four-children",
+      "filename": "childe-rowland-09-the-four-children.webp",
+      "modernAnchor": {
+        "chapterId": "the-four-children",
+        "blockId": "the-four-children"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p028"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "No automatic reuse; narrative safety and scene context differ.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Exactly four siblings reunited, two brothers waking safely from sleep, Elfin King using harmless sparkle.",
+      "alt": "Exactly four siblings reunited, two brothers waking safely from sleep, Elfin King using harmless sparkle.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-10-home-to-the-queen",
+      "filename": "childe-rowland-10-home-to-the-queen.webp",
+      "modernAnchor": {
+        "chapterId": "home-to-the-queen",
+        "blockId": "home-to-the-queen"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p028"
+      },
+      "classicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p028"
+      },
+      "classicCompatibility": "Candidate for scene-compatible reuse, actual rendered continuity and placement audit required.",
+      "prompt": "Original gentle richly coloured hand-painted watercolour, child-friendly, no logos or lettering, consistent character bible and exact counts. Exactly four siblings safely reunited with queen, Merlin nearby; old church in background.",
+      "alt": "Exactly four siblings safely reunited with queen, Merlin nearby; old church in background.",
+      "status": "planned_not_generated"
+    }
+  ]
+}

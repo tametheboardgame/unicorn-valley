@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only; not release ready",
+  "classicBlocks": 14,
+  "classicPages": 7,
+  "verseBlocks": 4,
+  "allClassicTextExactlyMatchesNamedDigitalSourceWords": true,
+  "layoutNote": "All verse line breaks and source blocks preserved.",
+  "modernChapters": 9,
+  "modernWords": 682,
+  "modernPlans": 9,
+  "classicCompatibleModernPlans": 6,
+  "historicEligibleCandidateCount": 0,
+  "historicHeldCount": 1,
+  "historicUploadedCount": 0,
+  "allAnchorsVerified": true,
+  "physicalCollation": "Independent later 1895 revised reprint, not first impression. Physical OCR shows variants from PG e.g. bannock vs johnny-cake, magic vs magical, traveled/travelled, further/farther, among/amongst, ax/axe, plus likely 'come ... what might' vs 'what like'. Some remaining OCR substitutions/splits are scan artifacts. Do not silently combine editions; named PG7439 remains complete. Original dialect verse preserved.",
+  "publicationStatus": "source-only",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}

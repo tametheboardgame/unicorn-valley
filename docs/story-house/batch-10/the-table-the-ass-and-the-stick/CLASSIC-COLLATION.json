@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "id": "the-table-the-ass-and-the-stick",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+    "digitalEdition": "PG19068, 2006 transcription of named Macmillan 1886 Household Stories from the Collection of the Bros. Grimm via 1963 Dover unabridged republication",
+    "htmlBytes": 578064,
+    "htmlSha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "physicalUrl": "https://archive.org/details/householdstories00grimrich",
+    "physicalPdf": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "physicalEdition": "London Macmillan 1882, U California Libraries scan",
+    "physicalBytes": 19244175,
+    "physicalSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "translator": "Lucy Crane (d1882)",
+    "illustrator": "Walter Crane (d1915)",
+    "rights": "UK/US public domain, first published 1882/1886; public-domain historic source imagery only; original Modern retelling for Story House."
+  },
+  "physicalRange": "leaves177–187, printed149–159",
+  "digitalWhitespaceWords": 3709,
+  "digitalTokens": 3737,
+  "physicalTokens": 3752,
+  "matched": 3711,
+  "gaps": [
+    {
+      "digitalIndex": 109,
+      "physicalIndex": 109,
+      "digital": [],
+      "physical": [
+        "i"
+      ]
+    },
+    {
+      "digitalIndex": 110,
+      "physicalIndex": 111,
+      "digital": [],
+      "physical": [
+        "i"
+      ]
+    },
+    {
+      "digitalIndex": 185,
+      "physicalIndex": 187,
+      "digital": [
+        "how",
+        "can"
+      ],
+      "physical": [
+        "howean"
+      ]
+    },
+    {
+      "digitalIndex": 202,
+      "physicalIndex": 203,
+      "digital": [],
+      "physical": [
+        "i"
+      ]
+    },
+    {
+      "digitalIndex": 460,
+      "physicalIndex": 462,
+      "digital": [
+        "possible"
+      ],
+      "physical": [
+        "pos",
+        "sible"
+      ]
+    },
+    {
+      "digitalIndex": 567,
+      "physicalIndex": 570,
+      "digital": [
+        "animal"
+      ],
+      "physical": [
+        "ani",
+        "mal"
+      ]
+    },
+    {
+      "digitalIndex": 596,
+      "physicalIndex": 600,
+      "digital": [
+        "good",
+        "for"
+      ],
+      "physical": [
+        "goodfor"
+      ]
+    },
+    {
+      "digitalIndex": 949,
+      "physicalIndex": 952,
+      "digital": [
+        "apprenticed"
+      ],
+      "physical": [
+        "appren",
+        "ticed"
+      ]
+    },
+    {
+      "digitalIndex": 1119,
+      "physicalIndex": 1123,
+      "digital": [
+        "provided"
+      ],
+      "physical": [
+        "pro",
+        "vided"
+      ]
+    },
+    {
+      "digitalIndex": 1162,
+      "physicalIndex": 1167,
+      "digital": [
+        "happened"
+      ],
+      "physical": [
+        "hap",
+        "pened"
+      ]
+    },
+    {
+      "digitalIndex": 1452,
+      "physicalIndex": 1458,
+      "digital": [
+        "morning"
+      ],
+      "physical": [
+        "morn",
+        "ing"
+      ]
+    },
+    {
+      "digitalIndex": 1485,
+      "physicalIndex": 1492,
+      "digital": [
+        "received"
+      ],
+      "physical": [
+        "re",
+        "ceived"
+      ]
+    },
+    {
+      "digitalIndex": 1811,
+      "physicalIndex": 1819,
+      "digital": [
+        "thanking"
+      ],
+      "physical": [
+        "thank",
+        "ing"
+      ]
+    },
+    {
+      "digitalIndex": 1896,
+      "physicalIndex": 1905,
+      "digital": [
+        "perhaps"
+      ],
+      "physical": [
+        "per",
+        "haps"
+      ]
+    },
+    {
+      "digitalIndex": 2299,
+      "physicalIndex": 2309,
+      "digital": [
+        "continued"
+      ],
+      "physical": [
+        "con",
+        "tinued"
+      ]
+    },
+    {
+      "digitalIndex": 2359,
+      "physicalIndex": 2370,
+      "digital": [
+        "together"
+      ],
+      "physical": [
+        "to",
+        "gether"
+      ]
+    },
+    {
+      "digitalIndex": 2932,
+      "physicalIndex": 2944,
+      "digital": [
+        "landlord"
+      ],
+      "physical": [
+        "land",
+        "lord"
+      ]
+    },
+    {
+      "digitalIndex": 3049,
+      "physicalIndex": 3062,
+      "digital": [],
+      "physical": [
+        "i"
+      ]
+    },
+    {
+      "digitalIndex": 3235,
+      "physicalIndex": 3249,
+      "digital": [
+        "landlord"
+      ],
+      "physical": [
+        "land",
+        "lord"
+      ]
+    },
+    {
+      "digitalIndex": 3472,
+      "physicalIndex": 3487,
+      "digital": [
+        "so"
+      ],
+      "physical": [
+        "sc"
+      ]
+    },
+    {
+      "digitalIndex": 3497,
+      "physicalIndex": 3512,
+      "digital": [
+        "two"
+      ],
+      "physical": [
+        "twc"
+      ]
+    },
+    {
+      "digitalIndex": 3509,
+      "physicalIndex": 3524,
+      "digital": [
+        "very"
+      ],
+      "physical": [
+        "ver"
+      ]
+    },
+    {
+      "digitalIndex": 3537,
+      "physicalIndex": 3552,
+      "digital": [
+        "like"
+      ],
+      "physical": [
+        "lik"
+      ]
+    },
+    {
+      "digitalIndex": 3549,
+      "physicalIndex": 3564,
+      "digital": [
+        "in"
+      ],
+      "physical": [
+        "ii"
+      ]
+    },
+    {
+      "digitalIndex": 3571,
+      "physicalIndex": 3586,
+      "digital": [
+        "to"
+      ],
+      "physical": [
+        "t"
+      ]
+    },
+    {
+      "digitalIndex": 3584,
+      "physicalIndex": 3599,
+      "digital": [
+        "fiery"
+      ],
+      "physical": [
+        "fier"
+      ]
+    },
+    {
+      "digitalIndex": 3596,
+      "physicalIndex": 3611,
+      "digital": [
+        "to"
+      ],
+      "physical": [
+        "t"
+      ]
+    },
+    {
+      "digitalIndex": 3609,
+      "physicalIndex": 3624,
+      "digital": [
+        "he"
+      ],
+      "physical": [
+        "h"
+      ]
+    }
+  ],
+  "interpretation": "Actual 1882 physical body and named PG1886 text match all narrative including opening churchyard sentence and final goat/fox/bear/bee coda. OCR splits, joined words, stray i and cropped outer margin on leaf186 explain gaps; no verified substantive textual variant. Keep digital source unchanged.",
+  "verseBlocks": [
+    "p005",
+    "p011",
+    "p016",
+    "p022",
+    "p026",
+    "p032",
+    "p040",
+    "p044"
+  ]
+}
