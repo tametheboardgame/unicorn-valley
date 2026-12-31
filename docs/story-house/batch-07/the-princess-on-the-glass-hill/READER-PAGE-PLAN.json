@@ -1,0 +1,255 @@
+{
+  "status": "text-reader-files-prepared-art-and-book-manifest-absent",
+  "chapters": [
+    {
+      "id": "the-meadow-at-midsummer",
+      "title": "The Meadow at Midsummer",
+      "path": "chapters/01.md"
+    },
+    {
+      "id": "two-frightened-brothers",
+      "title": "Two Frightened Brothers",
+      "path": "chapters/02.md"
+    },
+    {
+      "id": "boots-keeps-watch",
+      "title": "Boots Keeps Watch",
+      "path": "chapters/03.md"
+    },
+    {
+      "id": "the-silver-visitor",
+      "title": "The Silver Visitor",
+      "path": "chapters/04.md"
+    },
+    {
+      "id": "the-golden-horse",
+      "title": "The Golden Horse",
+      "path": "chapters/05.md"
+    },
+    {
+      "id": "a-hill-of-glass",
+      "title": "A Hill of Glass",
+      "path": "chapters/06.md"
+    },
+    {
+      "id": "the-brass-knight",
+      "title": "The Brass Knight",
+      "path": "chapters/07.md"
+    },
+    {
+      "id": "the-silver-knight",
+      "title": "The Silver Knight",
+      "path": "chapters/08.md"
+    },
+    {
+      "id": "the-golden-knight",
+      "title": "The Golden Knight",
+      "path": "chapters/09.md"
+    },
+    {
+      "id": "three-golden-apples",
+      "title": "Three Golden Apples",
+      "path": "chapters/10.md"
+    },
+    {
+      "id": "a-joyful-feast",
+      "title": "A Joyful Feast",
+      "path": "chapters/11.md"
+    }
+  ],
+  "classicPages": [
+    {
+      "id": "page-01",
+      "title": "The Princess on the Glass Hill",
+      "path": "editions/full-classic/pages/page-01.md",
+      "blocks": [
+        "c-p001",
+        "c-p002",
+        "c-p003",
+        "c-p004",
+        "c-p005",
+        "c-p006",
+        "c-p007",
+        "c-p008"
+      ]
+    },
+    {
+      "id": "page-02",
+      "title": "The Princess on the Glass Hill",
+      "path": "editions/full-classic/pages/page-02.md",
+      "blocks": [
+        "c-p009",
+        "c-p010",
+        "c-p011",
+        "c-p012",
+        "c-p013",
+        "c-p014",
+        "c-p015",
+        "c-p016",
+        "c-p017"
+      ]
+    },
+    {
+      "id": "page-03",
+      "title": "The Princess on the Glass Hill",
+      "path": "editions/full-classic/pages/page-03.md",
+      "blocks": [
+        "c-p018",
+        "c-p019",
+        "c-p020",
+        "c-p021",
+        "c-p022"
+      ]
+    },
+    {
+      "id": "page-04",
+      "title": "The Princess on the Glass Hill",
+      "path": "editions/full-classic/pages/page-04.md",
+      "blocks": [
+        "c-p023",
+        "c-p024",
+        "c-p025"
+      ]
+    },
+    {
+      "id": "page-05",
+      "title": "The Princess on the Glass Hill",
+      "path": "editions/full-classic/pages/page-05.md",
+      "blocks": [
+        "c-p026",
+        "c-p027",
+        "c-p028",
+        "c-p029",
+        "c-p030"
+      ]
+    },
+    {
+      "id": "page-06",
+      "title": "The Princess on the Glass Hill",
+      "path": "editions/full-classic/pages/page-06.md",
+      "blocks": [
+        "c-p031",
+        "c-p032",
+        "c-p033",
+        "c-p034",
+        "c-p035",
+        "c-p036"
+      ]
+    },
+    {
+      "id": "page-07",
+      "title": "The Princess on the Glass Hill",
+      "path": "editions/full-classic/pages/page-07.md",
+      "blocks": [
+        "c-p037",
+        "c-p038",
+        "c-p039",
+        "c-p040",
+        "c-p041",
+        "c-p042",
+        "c-p043",
+        "c-p044",
+        "c-p045",
+        "c-p046"
+      ]
+    },
+    {
+      "id": "page-08",
+      "title": "The Princess on the Glass Hill",
+      "path": "editions/full-classic/pages/page-08.md",
+      "blocks": [
+        "c-p047",
+        "c-p048",
+        "c-p049",
+        "c-p050",
+        "c-p051",
+        "c-p052",
+        "c-p053",
+        "c-p054"
+      ]
+    }
+  ],
+  "modernSceneAnchors": [
+    {
+      "chapterId": "the-meadow-at-midsummer",
+      "anchor": "the-meadow-at-midsummer-b03",
+      "scene": "Farmer and three adult sons looking over bare meadow beside dark timber barn, midsummer daylight",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "two-frightened-brothers",
+      "anchor": "two-frightened-brothers-b03",
+      "scene": "Eldest brother fleeing timber barn at dusk, safe and unharmed; shaking roof with straw, no destruction",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "boots-keeps-watch",
+      "anchor": "boots-keeps-watch-b03",
+      "scene": "Young adult Boots peers through barn door at brass-tacked horse and brass suit",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "the-silver-visitor",
+      "anchor": "the-silver-visitor-b03",
+      "scene": "Peaceful silver horse in moonlit meadow with silver suit and tack",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "the-golden-horse",
+      "anchor": "the-golden-horse-b03",
+      "scene": "Golden horse by barn, gold tack and armour, Boots gentle",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "a-hill-of-glass",
+      "anchor": "a-hill-of-glass-b03",
+      "scene": "High smooth translucent glass hill adjacent to Scandinavian palace; princess seated atop with exactly three golden apples; distant riders",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "the-brass-knight",
+      "anchor": "the-brass-knight-b03",
+      "scene": "Brass rider one-third up glass hill; princess rolls first apple, avoid physical danger",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "the-silver-knight",
+      "anchor": "the-silver-knight-b03",
+      "scene": "Silver rider two-thirds high, second apple rolling; princess retains final apple",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "the-golden-knight",
+      "anchor": "the-golden-knight-b03",
+      "scene": "Golden knight reaches summit, takes third apple offered from princess lap, no other apples in lap",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "three-golden-apples",
+      "anchor": "three-golden-apples-b03",
+      "scene": "Sooty Boots reveals three golden apples at palace, golden armour beneath old clothes; brothers astonished",
+      "originalPlanned": true
+    },
+    {
+      "chapterId": "a-joyful-feast",
+      "anchor": "a-joyful-feast-b03",
+      "scene": "Joyful banquet in warm palace hall, Boots and princess adults at celebration, no religious or romantic emphasis",
+      "originalPlanned": true
+    }
+  ],
+  "classicArt": [
+    {
+      "sourcePage": 333,
+      "anchor": "c-p011",
+      "chapterId": "page-02",
+      "proposedFilename": "ford-1889-01-first-horse.webp"
+    },
+    {
+      "sourcePage": 338,
+      "anchor": "c-p035",
+      "chapterId": "page-06",
+      "proposedFilename": "ford-1889-02-silver-rider.webp"
+    }
+  ],
+  "publicationDisabled": true
+}
