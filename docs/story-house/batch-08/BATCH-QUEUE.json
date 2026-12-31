@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B08",
+  "status": "source_editorial_only_while_generation_paused",
+  "approvedSlate": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-tale-of-pigling-bland",
+      "title": "The Tale of Pigling Bland",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1913",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-potter",
+      "sourceCheckpoint": "e1dffac9337f9ec4584fcd6f04038561dffc23ea",
+      "plannedOriginals": 11,
+      "historicEligible": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-timmy-tiptoes",
+      "title": "The Tale of Timmy Tiptoes",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1911",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-potter",
+      "sourceCheckpoint": "e1dffac9337f9ec4584fcd6f04038561dffc23ea",
+      "plannedOriginals": 8,
+      "historicEligible": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 3,
+      "id": "the-fisherman-and-his-wife",
+      "title": "The Fisherman and His Wife",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-grimm",
+      "sourceCheckpoint": "bb89064be0241021812b3ed9125c06e0f9607aff",
+      "plannedOriginals": 10,
+      "historicEligible": 3,
+      "actualHistoricAssetCount": 3
+    },
+    {
+      "order": 4,
+      "id": "the-brave-little-tailor",
+      "title": "The Brave Little Tailor",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Gallant Tailor",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-grimm",
+      "sourceCheckpoint": "bb89064be0241021812b3ed9125c06e0f9607aff",
+      "plannedOriginals": 13,
+      "historicEligible": 3,
+      "actualHistoricAssetCount": 3
+    },
+    {
+      "order": 5,
+      "id": "the-three-spinners",
+      "title": "The Three Spinners",
+      "sourceKey": "PY",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle d.1938, author and illustrator",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-pyle",
+      "sourceCheckpoint": "d0faf7eaf6493a3197002af2c13bc08ea1b93807",
+      "plannedOriginals": 8,
+      "historicEligible": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 6,
+      "id": "elder-tree-mother",
+      "title": "Elder-Tree Mother",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-andersen",
+      "sourceCheckpoint": "e40557a93de26004939b4295255f72f820888b25",
+      "plannedOriginals": 16,
+      "historicEligible": 6,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 7,
+      "id": "the-storks",
+      "title": "The Storks",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-andersen",
+      "sourceCheckpoint": "e40557a93de26004939b4295255f72f820888b25",
+      "plannedOriginals": 12,
+      "historicEligible": 3,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 8,
+      "id": "henny-penny",
+      "title": "Henny-Penny",
+      "sourceKey": "E",
+      "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+      "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-jacobs",
+      "sourceCheckpoint": "6a80d2d0346705839b89e0f012b16899ee0c0ed6",
+      "plannedOriginals": 7,
+      "historicEligible": 1,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 9,
+      "id": "dick-whittington-and-his-cat",
+      "title": "Dick Whittington and His Cat",
+      "sourceKey": "E",
+      "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+      "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Whittington and His Cat",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-jacobs",
+      "sourceCheckpoint": "6a80d2d0346705839b89e0f012b16899ee0c0ed6",
+      "plannedOriginals": 10,
+      "historicEligible": 1,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 10,
+      "id": "the-story-of-the-amulet",
+      "title": "The Story of the Amulet",
+      "sourceKey": "AM",
+      "sourceEdition": "E. Nesbit, The Story of the Amulet, 1906",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/837",
+      "rightsCandidate": "Nesbit d.1924; Millar d.1942 if confirmed in selected edition; keep siblings consistent with earlier books",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "long-form/collection",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b08-amulet",
+      "sourceCheckpoint": "b387e0f28d9ec1ac31836d3208634b43a06ffd76",
+      "plannedOriginals": 28,
+      "historicEligible": 0,
+      "actualHistoricAssetCount": 0
+    }
+  ],
+  "counts": {
+    "sourceEditorialDrafts": 10,
+    "plannedOriginalIllustrations": 123,
+    "generatedOriginals": 0,
+    "historicSourceQualified": 17,
+    "historicBinariesCheckpointed": 6
+  },
+  "holds": [
+    "Four integral Amulet diagrams require actual eligible materialisation and manifest anchors; period plates held pending physical visual review.",
+    "Pigling Bland and Timmy Tiptoes physical edition/art unverified; explicitly named text witnesses with no claim first-print artwork.",
+    "All eligible artwork must be independently visually reviewed and final placements verified before grouped release."
+  ],
+  "activationAllowed": false,
+  "imageGenPausedUntil": "2027-01-06T09:47:21Z",
+  "next": "Only after prior B07 programme batch released and qualified, generate/verify art and integrate ten titles in exact slate order. No new spending."
+}
