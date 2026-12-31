@@ -14,7 +14,12 @@
 				"blockId": "p001"
 			},
 			"prompt": "Moonlit orchard, golden songbird perched in golden apple tree, Rowan quietly stands under branches watching one falling feather, no arrow. Cover scene.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "a2e8cee37bf7ece5f33eefa2e802a368fafc9a01d653ea7ab2e2c51aa0a2b276",
+			"driveFileId": "14GihcrZvAM7DRD4HPu8N4ia_k5wUUbk_",
+			"gitBlobSha": "ead378b5d0f79ab9d56f53582adb160baddc49a6",
+			"dimensions": [1536, 1024],
+			"outputBytes": 631470
 		},
 		{
 			"id": "generated-02-the-two-inns",
@@ -28,7 +33,12 @@
 				"blockId": "p009"
 			},
 			"prompt": "Two inns at twilight, modest warm quiet inn on left and brightly lit festive inn across road, Rowan chooses modest inn beside exact fox, clear distinct buildings.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "9f644a917e31ebde43a67ec7cb163ffc0f122f92951af55ead468ec7e49e1308",
+			"driveFileId": "1WfoK39zzqpNARhxbeXZ1eIlQQt2h3Bif",
+			"gitBlobSha": "209e9230f87b6edc3db19f076c88ae82f178a21c",
+			"dimensions": [1536, 1024],
+			"outputBytes": 628544
 		},
 		{
 			"id": "generated-03-the-wooden-cage",
@@ -42,7 +52,12 @@
 				"blockId": "p014"
 			},
 			"prompt": "Ivy sandstone hall, golden songbird in plain open wooden birdcage on low stand, ornate gold cage separate, Rowan hand near gold cage, enchanted bells overhead, no capture or distress.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "613f9faad9ce6b63b38096368d08d143f1f84ff4f5593d8d0c340f5bb0f3422c",
+			"driveFileId": "1T4BuVZQdST-0NXpASU7VnN0fGizbWSki",
+			"gitBlobSha": "51d0b1f0a6ccee83fd309eff97eabbc221f54465",
+			"dimensions": [1536, 1024],
+			"outputBytes": 614794
 		},
 		{
 			"id": "generated-04-the-plain-saddle",
@@ -56,7 +71,12 @@
 				"blockId": "p017"
 			},
 			"prompt": "Warm broad stable, golden palomino with flaxen mane and tail wearing plain brown leather saddle, ornate unused saddle on rack, Rowan reaching toward it; fox watching outside. Natural four legs.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "82820ad83ce1c8455e47e8149f957ad737376096e2139965c85adbe8dd8fbef3",
+			"driveFileId": "1JIYUSMq9IX-8ITONgwUe9O647Av8La7D",
+			"gitBlobSha": "6d6ac201ddbbdf441e61595e22385485c22672e9",
+			"dimensions": [1536, 1024],
+			"outputBytes": 601242
 		},
 		{
 			"id": "generated-05-marigolds-castle",
@@ -70,7 +90,12 @@
 				"blockId": "p021"
 			},
 			"prompt": "Honey-coloured castle garden, Rowan and adult Princess Marigold talking beside open gate, distant enormous hill beyond palace, exact fox at path, princess chooses willingly.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "9a47408a2ead514e43eaee7413c60528f24f8b9138f6abba91909671a6c819d6",
+			"driveFileId": "1C2zRVEpPDUqGn_wp9k7Y4lnsTZXY7Izb",
+			"gitBlobSha": "6e6654e35c5b02ce59c0a61102039b23642133ab",
+			"dimensions": [1536, 1024],
+			"outputBytes": 666818
 		},
 		{
 			"id": "generated-06-the-hill-of-magic",
@@ -84,7 +109,12 @@
 				"blockId": "p026"
 			},
 			"prompt": "Early morning castle overlook, formerly tall hill now flat meadow with soft golden magic sparkles; adult Marigold and Rowan with fox looking out; no demolition hazard.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "716555ae8bf8e475f9fca6ba2f678d943cd7a257069b7622437b5f71b3a02673",
+			"driveFileId": "16Zja4WUwwrWSldfdFIJFz-yfgWvg4IfV",
+			"gitBlobSha": "24244632063bdd33916aa92ae6c11c2fd0a49e32",
+			"dimensions": [1536, 1024],
+			"outputBytes": 644646
 		},
 		{
 			"id": "generated-07-a-friend-rewarded",
@@ -98,7 +128,12 @@
 				"blockId": "p034"
 			},
 			"prompt": "Exact adult prince and princess travelling together on golden horse, golden bird nearby on branch, natural red fox walking beside them with hopeful wise expression; framed safety and continuity. Historic plate anchor.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "77ace138667e35276e74e4e40339ce13614e8553be02c7ec48449c8b45a37504",
+			"driveFileId": "16akkCvXWdzhx4nsTAjYcScG-xuBFebg9",
+			"gitBlobSha": "57149dd37dd2e3b64a43060ae74fb9755fea9299",
+			"dimensions": [1536, 1024],
+			"outputBytes": 605356
 		},
 		{
 			"id": "generated-08-brothers-in-trouble",
@@ -112,7 +147,12 @@
 				"blockId": "p041"
 			},
 			"prompt": "Village road by modest inn, Rowan and Marigold help two adult brothers settle fair debts at innkeeper counter, horse and bird outside, no gallows or weapons.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "1c02748d98afac2484563e6d45bddb26dccc24bd4bb9721e19cfbc46b9c0ce23",
+			"driveFileId": "11vwoBNJ6bpW6zRuLJpG7XkBzJEH-Rm-m",
+			"gitBlobSha": "d2e2f6c291c031a589801be880787d6b5f6911d7",
+			"dimensions": [1536, 1024],
+			"outputBytes": 660498
 		},
 		{
 			"id": "generated-09-the-fox-returns",
@@ -126,7 +166,12 @@
 				"blockId": "p049"
 			},
 			"prompt": "Gentle forest dry brook with low mossy banks, Rowan climbing safe woodland path back to fox, both unhurt, daylight. No fall image.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "41bcfbd5f96a5f93812ccff92c9d58c5e82a0aff3df55eee27ee42db44e07bae",
+			"driveFileId": "1OIFSBCBZCWy7V_7tsNW_CMcOpRADHsa3",
+			"gitBlobSha": "1c9e4627a165e25fce49dd1a3b18b2ca59d11e0d",
+			"dimensions": [1536, 1024],
+			"outputBytes": 605050
 		},
 		{
 			"id": "generated-10-the-truth-at-last",
@@ -140,7 +185,12 @@
 				"blockId": "p056"
 			},
 			"prompt": "Grey-stone orchard castle courtyard, adult Rowan in borrowed simple cloak, Marigold in teal greets him, gold songbird happily singing, golden horse nuzzles him, older brothers and father in background listening.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "89a4a7478cf4e3a0bc778aa1752e5b5091c563c0b73725e600ae422df38d3978",
+			"driveFileId": "14kXOe9ZsXHB67sdvIS18QraqkPCP7TwS",
+			"gitBlobSha": "a3e0d25f8b2d3d685b64928e101733e523d05526",
+			"dimensions": [1536, 1024],
+			"outputBytes": 678656
 		},
 		{
 			"id": "generated-11-the-foxs-secret",
@@ -154,7 +204,12 @@
 				"blockId": "p058"
 			},
 			"prompt": "Sunlit woodland clearing, one fox-shaped softly glowing magical outline fading into one adult copper-haired man in russet mantle (no duplicate physical figures), joyful Rowan and Marigold recognize brother, golden feather glows; no blades or injury.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "4e6549624e411a4ec1dd76849f2ae22e44ca0c069a8c982d3ee3dd772dada314",
+			"driveFileId": "1-3xazUm6A5ldytWOOfLmV-RyOZb4yr5H",
+			"gitBlobSha": "404b94451fdcf716f1f98bee66057d3def9d524e",
+			"dimensions": [1536, 1024],
+			"outputBytes": 568734
 		}
 	],
 	"historicAssets": [
@@ -267,5 +322,5 @@
 			"classicCover": true
 		}
 	],
-	"status": "local_source_preflight_only"
+	"status": "hidden_title_complete"
 }

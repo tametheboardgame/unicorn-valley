@@ -1,6 +1,5 @@
 {
-	"status": "11 selected original sources Drive exact; pending WIF",
-	"selection": "All 11 actual generated sources individually reviewed. First candidate scene07 rejected extra horse hoof; accepted corrected dismounted scene with four hooves before any upload. Consistent Rowan, Princess Marigold, Fox, bird, horse and brothers; gentle transformation and active truth-telling.",
+	"status": "hidden title complete all 11 exact source/WIF",
 	"generated": [
 		{
 			"title": "the-golden-bird",
@@ -40,7 +39,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "7a83e7f31ee78d4d2dae91b4dbd59f9b",
 				"sha256_checksum": "a2e8cee37bf7ece5f33eefa2e802a368fafc9a01d653ea7ab2e2c51aa0a2b276"
-			}
+			},
+			"actualGitBlobSha": "ead378b5d0f79ab9d56f53582adb160baddc49a6",
+			"actualGitBytes": 631470
 		},
 		{
 			"title": "the-golden-bird",
@@ -80,7 +81,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "fd217b1cf1962003ae437f75eb057dfb",
 				"sha256_checksum": "9f644a917e31ebde43a67ec7cb163ffc0f122f92951af55ead468ec7e49e1308"
-			}
+			},
+			"actualGitBlobSha": "209e9230f87b6edc3db19f076c88ae82f178a21c",
+			"actualGitBytes": 628544
 		},
 		{
 			"title": "the-golden-bird",
@@ -120,7 +123,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "a7bf8849c2316f567b7aa82198f0cb1e",
 				"sha256_checksum": "613f9faad9ce6b63b38096368d08d143f1f84ff4f5593d8d0c340f5bb0f3422c"
-			}
+			},
+			"actualGitBlobSha": "51d0b1f0a6ccee83fd309eff97eabbc221f54465",
+			"actualGitBytes": 614794
 		},
 		{
 			"title": "the-golden-bird",
@@ -160,7 +165,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "582b61c63a607821b82187b005585fd9",
 				"sha256_checksum": "82820ad83ce1c8455e47e8149f957ad737376096e2139965c85adbe8dd8fbef3"
-			}
+			},
+			"actualGitBlobSha": "6d6ac201ddbbdf441e61595e22385485c22672e9",
+			"actualGitBytes": 601242
 		},
 		{
 			"title": "the-golden-bird",
@@ -200,7 +207,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "d1667d2620bfa8de2a4a749ba7fc5f1b",
 				"sha256_checksum": "9a47408a2ead514e43eaee7413c60528f24f8b9138f6abba91909671a6c819d6"
-			}
+			},
+			"actualGitBlobSha": "6e6654e35c5b02ce59c0a61102039b23642133ab",
+			"actualGitBytes": 666818
 		},
 		{
 			"title": "the-golden-bird",
@@ -240,7 +249,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "df0fda1ca665191f04abe53e6bc22fd3",
 				"sha256_checksum": "716555ae8bf8e475f9fca6ba2f678d943cd7a257069b7622437b5f71b3a02673"
-			}
+			},
+			"actualGitBlobSha": "24244632063bdd33916aa92ae6c11c2fd0a49e32",
+			"actualGitBytes": 644646
 		},
 		{
 			"title": "the-golden-bird",
@@ -280,7 +291,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "8103d364c7335a1dedc0b17d830eed61",
 				"sha256_checksum": "77ace138667e35276e74e4e40339ce13614e8553be02c7ec48449c8b45a37504"
-			}
+			},
+			"actualGitBlobSha": "57149dd37dd2e3b64a43060ae74fb9755fea9299",
+			"actualGitBytes": 605356
 		},
 		{
 			"title": "the-golden-bird",
@@ -320,7 +333,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "368996473f024b8ee31424ab4b0b082f",
 				"sha256_checksum": "1c02748d98afac2484563e6d45bddb26dccc24bd4bb9721e19cfbc46b9c0ce23"
-			}
+			},
+			"actualGitBlobSha": "d2e2f6c291c031a589801be880787d6b5f6911d7",
+			"actualGitBytes": 660498
 		},
 		{
 			"title": "the-golden-bird",
@@ -360,7 +375,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "1f94104f81876a2279c29b53c1f16ede",
 				"sha256_checksum": "41bcfbd5f96a5f93812ccff92c9d58c5e82a0aff3df55eee27ee42db44e07bae"
-			}
+			},
+			"actualGitBlobSha": "1c9e4627a165e25fce49dd1a3b18b2ca59d11e0d",
+			"actualGitBytes": 605050
 		},
 		{
 			"title": "the-golden-bird",
@@ -400,7 +417,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "a08a66ea207c9c13471bc786036cdfc1",
 				"sha256_checksum": "89a4a7478cf4e3a0bc778aa1752e5b5091c563c0b73725e600ae422df38d3978"
-			}
+			},
+			"actualGitBlobSha": "a3e0d25f8b2d3d685b64928e101733e523d05526",
+			"actualGitBytes": 678656
 		},
 		{
 			"title": "the-golden-bird",
@@ -440,7 +459,10 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "584435a6b33ad496c281f84f1d07c944",
 				"sha256_checksum": "4e6549624e411a4ec1dd76849f2ae22e44ca0c069a8c982d3ee3dd772dada314"
-			}
+			},
+			"actualGitBlobSha": "404b94451fdcf716f1f98bee66057d3def9d524e",
+			"actualGitBytes": 568734
 		}
-	]
+	],
+	"selection": "Actual eleven originals reviewed. Scene07 initial candidate rejected because an extra horse hoof; corrected dismounted conversation before upload. Scene10 Marigold speaks actively, exact brothers. Scene11 fox spell is gentle luminous outline; no harm. Root final immutable visual/runtime QA pending."
 }
