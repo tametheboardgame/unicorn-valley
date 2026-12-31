@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 2,
+  "id": "the-fish-and-the-ring",
+  "title": "The Fish and the Ring",
+  "description": "A magical prediction, a kind-hearted young woman and a little gold ring teach a proud baron an important lesson.",
+  "catalogueBlurb": "A mysterious gold ring teaches a proud baron about kindness and fate.",
+  "cover": {
+    "path": "illustrations/generated/08-the-ring-in-the-fish.webp",
+    "alt": "The young woman recognises the Baron’s gold-and-green ring beside the fish dish."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/batten-letter-at-inn.webp",
+        "alt": "Batten’s original ink drawing of the young woman beside an inn table while the robbers replace the Baron’s letter."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "John D. Batten, English Fairy Tales, David Nutt London 1890",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+        "notes": "Original historic illustration p192 leaf225 by John D. Batten (d.1932), exact original source and WebP provenance verified. Classic-only, not Modern. UK/US public domain."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/08-the-ring-in-the-fish.webp",
+        "alt": "The young woman recognises the Baron’s gold-and-green ring beside the fish dish."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+        "notes": "Nine selected original illustrations visually reviewed for exact character, age, story and single-ring continuity. Exact source PNGs checked by SHA256 and MD5 in approved Drive; WIF materialisation gate separately documented."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Story House retelling based on Joseph Jacobs, English Fairy Tales, London David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Preserve original named North Country, York Minster, River Ouse, Scarborough, Baron Albert, Book of Fate, four-year-old boy grown up, impoverished family, fishing foster family, letter changed by travellers/robbers, grown adult union, symbolic ring demand, independent work at another castle, huge fish and ring recognition, final reconciliation. Modern explicitly agreed foster arrangement and non-dangerous child upbringing, adult protagonist and freely chosen adult marriage, unfair dismissive letter instead of fatal order, safe terrace and no violence, independent adult choice to leave and message husband, non-graphic whole-fish and ring reveal, apology instead of automatic aristocratic authority. Classic separately complete, contains infant abandonment, threatened violence and coercive marriage, with age/content note; historic Batten illustration exclusively Classic. Scene01 only conservative Classic modern reuse, subject to actual image review."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Nine selected original illustrations visually reviewed for exact character, age, story and single-ring continuity. Exact source PNGs checked by SHA256 and MD5 in approved Drive; WIF materialisation gate separately documented."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House Edition"
+        },
+        "originalPublicationYear": 1890,
+        "curatorNotes": "Preserve original named North Country, York Minster, River Ouse, Scarborough, Baron Albert, Book of Fate, four-year-old boy grown up, impoverished family, fishing foster family, letter changed by travellers/robbers, grown adult union, symbolic ring demand, independent work at another castle, huge fish and ring recognition, final reconciliation. Modern explicitly agreed foster arrangement and non-dangerous child upbringing, adult protagonist and freely chosen adult marriage, unfair dismissive letter instead of fatal order, safe terrace and no violence, independent adult choice to leave and message husband, non-graphic whole-fish and ring reveal, apology instead of automatic aristocratic authority. Classic separately complete, contains infant abandonment, threatened violence and coercive marriage, with age/content note; historic Batten illustration exclusively Classic. Scene01 only conservative Classic modern reuse, subject to actual image review."
+      },
+      "chapters": [
+        {
+          "id": "the-book-of-fate",
+          "title": "The Book of Fate",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "a-home-by-the-river",
+          "title": "A Home by the River",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-fishermans-daughter",
+          "title": "The Fisherman’s Daughter",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "a-different-letter",
+          "title": "A Different Letter",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "at-scarborough",
+          "title": "At Scarborough",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "the-ring-and-the-sea",
+          "title": "The Ring and the Sea",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "a-new-place-to-work",
+          "title": "A New Place to Work",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "the-ring-in-the-fish",
+          "title": "The Ring in the Fish",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "the-baron-learns",
+          "title": "The Baron Learns",
+          "path": "chapters/09.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "Nine selected original illustrations visually reviewed for exact character, age, story and single-ring continuity. Exact source PNGs checked by SHA256 and MD5 in approved Drive; WIF materialisation gate separately documented."
+          },
+          "chapters": [
+            {
+              "chapterId": "the-book-of-fate",
+              "illustrations": [
+                {
+                  "id": "generated-01-the-book-of-fate",
+                  "blockId": "a-strange-prediction",
+                  "path": "illustrations/generated/01-the-book-of-fate.webp",
+                  "alt": "Baron Albert reads the Book of Fate while his little son looks on.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-home-by-the-river",
+              "illustrations": [
+                {
+                  "id": "generated-02-a-home-by-the-river",
+                  "blockId": "an-agreed-new-home",
+                  "path": "illustrations/generated/02-a-home-by-the-river.webp",
+                  "alt": "The fisherman and his wife welcome the little baby into their home by the river.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-fishermans-daughter",
+              "illustrations": [
+                {
+                  "id": "generated-03-the-fishermans-daughter",
+                  "blockId": "the-barons-discovery",
+                  "path": "illustrations/generated/03-the-fishermans-daughter.webp",
+                  "alt": "The grown-up fisherman’s daughter receives a sealed letter from the Baron.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-different-letter",
+              "illustrations": [
+                {
+                  "id": "generated-04-a-different-letter",
+                  "blockId": "the-inn-letter",
+                  "path": "illustrations/generated/04-a-different-letter.webp",
+                  "alt": "At the inn the travellers decide to replace the Baron’s unfair letter.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "at-scarborough",
+              "illustrations": [
+                {
+                  "id": "generated-05-at-scarborough",
+                  "blockId": "a-choice-of-their-own",
+                  "path": "illustrations/generated/05-at-scarborough.webp",
+                  "alt": "The young woman and the Baron’s grown-up son meet at Scarborough.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-ring-and-the-sea",
+              "illustrations": [
+                {
+                  "id": "generated-06-the-ring-and-the-sea",
+                  "blockId": "the-impossible-demand",
+                  "path": "illustrations/generated/06-the-ring-and-the-sea.webp",
+                  "alt": "The Baron casts his gold-and-green ring into the distant sea from the castle terrace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-new-place-to-work",
+              "illustrations": [
+                {
+                  "id": "generated-07-a-new-place-to-work",
+                  "blockId": "the-castle-kitchen",
+                  "path": "illustrations/generated/07-a-new-place-to-work.webp",
+                  "alt": "The young woman finds a new place to work in a welcoming castle kitchen.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-ring-in-the-fish",
+              "illustrations": [
+                {
+                  "id": "generated-08-the-ring-in-the-fish",
+                  "blockId": "the-surprising-discovery",
+                  "path": "illustrations/generated/08-the-ring-in-the-fish.webp",
+                  "alt": "The young woman recognises the Baron’s gold-and-green ring beside the fish dish.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-baron-learns",
+              "illustrations": [
+                {
+                  "id": "generated-09-the-baron-learns",
+                  "blockId": "the-ring-returns",
+                  "path": "illustrations/generated/09-the-baron-learns.webp",
+                  "alt": "The young woman returns the ring, and the Baron welcomes her into his family.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Joseph Jacobs",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Complete attributed Joseph Jacobs, English Fairy Tales, London David Nutt 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Complete named source tale collated 100% lexical agreement with original physical 1890 print; exact recovered 21 source sections and both letters/signatures, not claim of first-print typography. UK and US public domain."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "John D. Batten, English Fairy Tales, David Nutt London 1890",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+          "notes": "Original historic illustration p192 leaf225 by John D. Batten (d.1932), exact original source and WebP provenance verified. Classic-only, not Modern. UK/US public domain."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn complete attributed classic text arrangement"
+        },
+        "originalPublicationYear": 1890,
+        "curatorNotes": "Historic source includes attempted infant abandonment, violent threats and coerced marriage. The child-friendly original Modern version is independently selectable and the default."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Fish and the Ring",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Historic",
+          "rights": {
+            "status": "public-domain",
+            "source": "John D. Batten, English Fairy Tales, David Nutt London 1890",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "Original historic illustration p192 leaf225 by John D. Batten (d.1932), exact original source and WebP provenance verified. Classic-only, not Modern. UK/US public domain."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "batten-letter-at-inn",
+                  "blockId": "p012",
+                  "path": "illustrations/historic/batten-letter-at-inn.webp",
+                  "alt": "Batten’s original ink drawing of the young woman beside an inn table while the robbers replace the Baron’s letter.",
+                  "placement": "full-width",
+                  "width": 769,
+                  "height": 515,
+                  "caption": "Original illustration by John D. Batten, 1890."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated illustrations created for Everhorn Story House",
+            "sourceUrl": "https://www.gutenberg.org/ebooks/7439",
+            "notes": "Nine selected original illustrations visually reviewed for exact character, age, story and single-ring continuity. Exact source PNGs checked by SHA256 and MD5 in approved Drive; WIF materialisation gate separately documented."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-the-book-of-fate",
+                  "blockId": "p001",
+                  "path": "illustrations/generated/01-the-book-of-fate.webp",
+                  "alt": "Baron Albert reads the Book of Fate while his little son looks on.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

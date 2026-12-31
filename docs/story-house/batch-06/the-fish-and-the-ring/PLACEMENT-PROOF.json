@@ -1,0 +1,106 @@
+{
+  "title": "the-fish-and-the-ring",
+  "classicCompleteSha256": "8562fe750882561ce9e3b59f23003bf11a1f7565959d61fe92f5e1770472e276",
+  "status": "offline decoded asset and exact block anchor proof; integrated reader gate separate",
+  "placements": [
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-book-of-fate",
+      "block": "a-strange-prediction",
+      "path": "illustrations/generated/01-the-book-of-fate.webp",
+      "sha256": "3fd6d09eaa68aee863f6819e8c1fa33ba1ac3eac2b852861336569ba6a0cc08f",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "a-home-by-the-river",
+      "block": "an-agreed-new-home",
+      "path": "illustrations/generated/02-a-home-by-the-river.webp",
+      "sha256": "5a876782dfd41c63589114b7680c205cbcddb3408221b132865b1d20cbd81a3b",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-fishermans-daughter",
+      "block": "the-barons-discovery",
+      "path": "illustrations/generated/03-the-fishermans-daughter.webp",
+      "sha256": "7f94a7cd42f2ab3eff83a6dfdac1c3ade1de35a83a9d6dbc85aab4f6d94b6f20",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "a-different-letter",
+      "block": "the-inn-letter",
+      "path": "illustrations/generated/04-a-different-letter.webp",
+      "sha256": "bf1fcf162ad6efc9550449608f16543bb6d153939950d572138441af0cf8280d",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "at-scarborough",
+      "block": "a-choice-of-their-own",
+      "path": "illustrations/generated/05-at-scarborough.webp",
+      "sha256": "5004065715bbd5341cc182abd13c7b9a8e84baaeb5f4bd9ff787a5e9b9e3f0be",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-ring-and-the-sea",
+      "block": "the-impossible-demand",
+      "path": "illustrations/generated/06-the-ring-and-the-sea.webp",
+      "sha256": "74b9c7123aa9742d03184f6113a330b451710c795398134719a4a2ed2e1373f9",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "a-new-place-to-work",
+      "block": "the-castle-kitchen",
+      "path": "illustrations/generated/07-a-new-place-to-work.webp",
+      "sha256": "ea2041ff1e8569e55fad0f7ec7e8453b672956095bfb8b1c4a012b2f25c9c7c3",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-ring-in-the-fish",
+      "block": "the-surprising-discovery",
+      "path": "illustrations/generated/08-the-ring-in-the-fish.webp",
+      "sha256": "1a6c4786ed8e0ca38d11ae00903aa64a872f1a5e091c5ae4330a0d54aabb959a",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "story-house",
+      "artSet": "modern",
+      "chapter": "the-baron-learns",
+      "block": "the-ring-returns",
+      "path": "illustrations/generated/09-the-baron-learns.webp",
+      "sha256": "d7d441df1c8998dc7c0b05cd1b11b58c21654f0e1e6e000db6ddd273715606d7",
+      "dimensions": [1536, 1024]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "classic",
+      "chapter": "page-03",
+      "block": "p012",
+      "path": "illustrations/historic/batten-letter-at-inn.webp",
+      "sha256": "18d60fcad9adf7a686172b1c0cc0fb0355f34dd81c029044542729f6edcd9da6",
+      "dimensions": [769, 515]
+    },
+    {
+      "edition": "full-classic",
+      "artSet": "modern",
+      "chapter": "page-01",
+      "block": "p001",
+      "path": "illustrations/generated/01-the-book-of-fate.webp",
+      "sha256": "3fd6d09eaa68aee863f6819e8c1fa33ba1ac3eac2b852861336569ba6a0cc08f",
+      "dimensions": [1536, 1024]
+    }
+  ]
+}

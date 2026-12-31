@@ -20,3 +20,5 @@ Prior local Modern prose and prompts disappeared in reset and cannot be recovere
 Local artifacts restored under /tmp/b06-jacobs. No generated art, upload, repository write, catalogue change or publication. Production requires root confirmation and approved original generation/WIF/continuity/reader gates. 
 
 Root independently reviewed restored source and Modern manuscript, verified exact prior source/art hashes and approved generation after explicit adult son clarity adjustment in scene04. No publication.
+
+Historic art transport: initial action result unconfirmed and exact blob read returned 404. Root independently verified the same source and authorized exact historical-only connector action, then succeeded exact blob f8a8ab2e11452c7024620b8a27408580f9d79485. Child performed read-only Git blob readback of 83912 bytes and exact local byte equality (SHA256 18d60fcad9adf7a686172b1c0cc0fb0355f34dd81c029044542729f6edcd9da6). Existing object reference only, no additional upload. Classic-only p012.

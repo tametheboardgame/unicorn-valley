@@ -1,0 +1,89 @@
+{
+  "status": "verified successful WIF and exact Git tree; original historic plate restored by verified existing blob",
+  "runId": 52908083417,
+  "manifestCommit": "adebf2cec387a4c9529ae33fdc0915255de3f030",
+  "botCommit": "2954e62831ccc42635038436a0408b9cf7ec85df",
+  "tree": "d14583a42bfc1cf93f5ee9cc87bc014875c31984",
+  "assets": [
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/01-the-book-of-fate.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 572656,
+      "sha256": "3fd6d09eaa68aee863f6819e8c1fa33ba1ac3eac2b852861336569ba6a0cc08f",
+      "gitBlobSha": "ef3648add84396afe2b009815f2d656dc5a4ca2a",
+      "status": "local decoded content and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/02-a-home-by-the-river.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 600358,
+      "sha256": "5a876782dfd41c63589114b7680c205cbcddb3408221b132865b1d20cbd81a3b",
+      "gitBlobSha": "7e8c1597fc02fa55677789184a7e12d3eeb05e9e",
+      "status": "local decoded content and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/03-the-fishermans-daughter.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 617668,
+      "sha256": "7f94a7cd42f2ab3eff83a6dfdac1c3ade1de35a83a9d6dbc85aab4f6d94b6f20",
+      "gitBlobSha": "66f694c4da7f208cca06ca84b5f87c07b043feea",
+      "status": "local decoded content and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/04-a-different-letter.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 625586,
+      "sha256": "bf1fcf162ad6efc9550449608f16543bb6d153939950d572138441af0cf8280d",
+      "gitBlobSha": "bb037b2b6aa98a933cf24ed95ce7cf1716d8779b",
+      "status": "local decoded content and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/05-at-scarborough.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 618796,
+      "sha256": "5004065715bbd5341cc182abd13c7b9a8e84baaeb5f4bd9ff787a5e9b9e3f0be",
+      "gitBlobSha": "0593d2309d44f2317b49b7071277f63a44e326e6",
+      "status": "local decoded content and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/06-the-ring-and-the-sea.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 602072,
+      "sha256": "74b9c7123aa9742d03184f6113a330b451710c795398134719a4a2ed2e1373f9",
+      "gitBlobSha": "0d9b833aa3c1215b6ea8c01698cf14ae95c4ded3",
+      "status": "local decoded content and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/07-a-new-place-to-work.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 652274,
+      "sha256": "ea2041ff1e8569e55fad0f7ec7e8453b672956095bfb8b1c4a012b2f25c9c7c3",
+      "gitBlobSha": "98ec7ae99a71436b25350674851963080c53bf4c",
+      "status": "local decoded content and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/08-the-ring-in-the-fish.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 520208,
+      "sha256": "1a6c4786ed8e0ca38d11ae00903aa64a872f1a5e091c5ae4330a0d54aabb959a",
+      "gitBlobSha": "55fea7d4b37ce4c0354b025f09fb6ab8d25901c5",
+      "status": "local decoded content and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/generated/09-the-baron-learns.webp",
+      "dimensions": [1536, 1024],
+      "bytes": 535554,
+      "sha256": "d7d441df1c8998dc7c0b05cd1b11b58c21654f0e1e6e000db6ddd273715606d7",
+      "gitBlobSha": "6a7b87c4bf42d6f4a607ef75e990ef43b23e5982",
+      "status": "local decoded content and remote Git object exact match"
+    },
+    {
+      "path": "public/stories/the-fish-and-the-ring/illustrations/historic/batten-letter-at-inn.webp",
+      "dimensions": [769, 515],
+      "bytes": 83912,
+      "sha256": "18d60fcad9adf7a686172b1c0cc0fb0355f34dd81c029044542729f6edcd9da6",
+      "gitBlobSha": "f8a8ab2e11452c7024620b8a27408580f9d79485",
+      "status": "historic original exact Git object, prior byte readback"
+    }
+  ]
+}

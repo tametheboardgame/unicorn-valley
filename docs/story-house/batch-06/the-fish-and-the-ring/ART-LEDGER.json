@@ -1,6 +1,6 @@
 {
   "title": "the-fish-and-the-ring",
-  "status": "selected originals, exact Drive readback and independent expected WebP; WIF pending",
+  "status": "complete hidden, WIF verified, root integrated review pending",
   "assets": [
     {
       "scene": "01-the-book-of-fate",
@@ -227,5 +227,7 @@
         "gitBlobSha": "6a7b87c4bf42d6f4a607ef75e990ef43b23e5982"
       }
     }
-  ]
+  ],
+  "wifRunId": 52908083417,
+  "wifBotCommit": "2954e62831ccc42635038436a0408b9cf7ec85df"
 }
