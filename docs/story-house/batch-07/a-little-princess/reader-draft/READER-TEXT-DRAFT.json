@@ -1,0 +1,1782 @@
+{
+  "schemaVersion": 1,
+  "state": "hidden-text-draft-awaiting-original-art",
+  "notReaderBookManifest": true,
+  "activationAllowed": false,
+  "id": "a-little-princess",
+  "title": "A Little Princess",
+  "description": "Sara Crewe meets hard times with imagination, friendship and kindness, and finds a family who will care for her.",
+  "originalPublicationYear": 1905,
+  "sourceEdition": "Frances Hodgson Burnett, New York Charles Scribner’s Sons 1917 BPL impression; signed author preface and all 19 chapters",
+  "sourceProof": "../SOURCE-PROVENANCE.json",
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Frances Hodgson Burnett, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "chapters": [
+        {
+          "id": "modern-01",
+          "title": "A London Arrival",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "modern-02",
+          "title": "Emily",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "modern-03",
+          "title": "An Unexpected French Lesson",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "modern-04",
+          "title": "A Friend Called Ermengarde",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "modern-05",
+          "title": "Little Lottie",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "modern-06",
+          "title": "A Story for Becky",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "modern-07",
+          "title": "The Princess Game",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "modern-08",
+          "title": "News from Papa",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "modern-09",
+          "title": "The Birthday Surprise",
+          "path": "chapters/09.md"
+        },
+        {
+          "id": "modern-10",
+          "title": "The Attic",
+          "path": "chapters/10.md"
+        },
+        {
+          "id": "modern-11",
+          "title": "A Different Kind of Brave",
+          "path": "chapters/11.md"
+        },
+        {
+          "id": "modern-12",
+          "title": "A Castle of the Imagination",
+          "path": "chapters/12.md"
+        },
+        {
+          "id": "modern-13",
+          "title": "The Family Across the Square",
+          "path": "chapters/13.md"
+        },
+        {
+          "id": "modern-14",
+          "title": "The Monkey on the Roof",
+          "path": "chapters/14.md"
+        },
+        {
+          "id": "modern-15",
+          "title": "The Neighbour's Secret",
+          "path": "chapters/15.md"
+        },
+        {
+          "id": "modern-16",
+          "title": "Six Buns",
+          "path": "chapters/16.md"
+        },
+        {
+          "id": "modern-17",
+          "title": "A Quiet Plan",
+          "path": "chapters/17.md"
+        },
+        {
+          "id": "modern-18",
+          "title": "A Pretend Feast",
+          "path": "chapters/18.md"
+        },
+        {
+          "id": "modern-19",
+          "title": "Real Magic",
+          "path": "chapters/19.md"
+        },
+        {
+          "id": "modern-20",
+          "title": "The Gifts Continue",
+          "path": "chapters/20.md"
+        },
+        {
+          "id": "modern-21",
+          "title": "A Little Visitor",
+          "path": "chapters/21.md"
+        },
+        {
+          "id": "modern-22",
+          "title": "Found at Last",
+          "path": "chapters/22.md"
+        },
+        {
+          "id": "modern-23",
+          "title": "No Longer Alone",
+          "path": "chapters/23.md"
+        },
+        {
+          "id": "modern-24",
+          "title": "A Home for Becky",
+          "path": "chapters/24.md"
+        },
+        {
+          "id": "modern-25",
+          "title": "A Princess Without a Crown",
+          "path": "chapters/25.md"
+        },
+        {
+          "id": "modern-26",
+          "title": "Anne",
+          "path": "chapters/26.md"
+        }
+      ],
+      "textRights": "original",
+      "artStatus": "not-generated"
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Frances Hodgson Burnett",
+      "readingMode": "paged-prose",
+      "chapters": [
+        {
+          "id": "preface-page-01",
+          "title": "The Whole of the Story",
+          "path": "editions/full-classic/pages/preface-page-01.md",
+          "sourceChapter": 0,
+          "blockCount": 2,
+          "normalizedTokens": 452
+        },
+        {
+          "id": "preface-page-02",
+          "title": "The Whole of the Story",
+          "path": "editions/full-classic/pages/preface-page-02.md",
+          "sourceChapter": 0,
+          "blockCount": 2,
+          "normalizedTokens": 107
+        },
+        {
+          "id": "chapter-01-page-01",
+          "title": "Chapter 1 — SARA",
+          "path": "editions/full-classic/pages/chapter-01-page-01.md",
+          "sourceChapter": 1,
+          "blockCount": 10,
+          "normalizedTokens": 394
+        },
+        {
+          "id": "chapter-01-page-02",
+          "title": "Chapter 1 — SARA",
+          "path": "editions/full-classic/pages/chapter-01-page-02.md",
+          "sourceChapter": 1,
+          "blockCount": 4,
+          "normalizedTokens": 404
+        },
+        {
+          "id": "chapter-01-page-03",
+          "title": "Chapter 1 — SARA",
+          "path": "editions/full-classic/pages/chapter-01-page-03.md",
+          "sourceChapter": 1,
+          "blockCount": 10,
+          "normalizedTokens": 519
+        },
+        {
+          "id": "chapter-01-page-04",
+          "title": "Chapter 1 — SARA",
+          "path": "editions/full-classic/pages/chapter-01-page-04.md",
+          "sourceChapter": 1,
+          "blockCount": 9,
+          "normalizedTokens": 503
+        },
+        {
+          "id": "chapter-01-page-05",
+          "title": "Chapter 1 — SARA",
+          "path": "editions/full-classic/pages/chapter-01-page-05.md",
+          "sourceChapter": 1,
+          "blockCount": 11,
+          "normalizedTokens": 428
+        },
+        {
+          "id": "chapter-01-page-06",
+          "title": "Chapter 1 — SARA",
+          "path": "editions/full-classic/pages/chapter-01-page-06.md",
+          "sourceChapter": 1,
+          "blockCount": 10,
+          "normalizedTokens": 518
+        },
+        {
+          "id": "chapter-01-page-07",
+          "title": "Chapter 1 — SARA",
+          "path": "editions/full-classic/pages/chapter-01-page-07.md",
+          "sourceChapter": 1,
+          "blockCount": 12,
+          "normalizedTokens": 480
+        },
+        {
+          "id": "chapter-01-page-08",
+          "title": "Chapter 1 — SARA",
+          "path": "editions/full-classic/pages/chapter-01-page-08.md",
+          "sourceChapter": 1,
+          "blockCount": 8,
+          "normalizedTokens": 343
+        },
+        {
+          "id": "chapter-02-page-01",
+          "title": "Chapter 2 — A FRENCH LESSON",
+          "path": "editions/full-classic/pages/chapter-02-page-01.md",
+          "sourceChapter": 2,
+          "blockCount": 8,
+          "normalizedTokens": 522
+        },
+        {
+          "id": "chapter-02-page-02",
+          "title": "Chapter 2 — A FRENCH LESSON",
+          "path": "editions/full-classic/pages/chapter-02-page-02.md",
+          "sourceChapter": 2,
+          "blockCount": 14,
+          "normalizedTokens": 522
+        },
+        {
+          "id": "chapter-02-page-03",
+          "title": "Chapter 2 — A FRENCH LESSON",
+          "path": "editions/full-classic/pages/chapter-02-page-03.md",
+          "sourceChapter": 2,
+          "blockCount": 15,
+          "normalizedTokens": 515
+        },
+        {
+          "id": "chapter-02-page-04",
+          "title": "Chapter 2 — A FRENCH LESSON",
+          "path": "editions/full-classic/pages/chapter-02-page-04.md",
+          "sourceChapter": 2,
+          "blockCount": 8,
+          "normalizedTokens": 387
+        },
+        {
+          "id": "chapter-03-page-01",
+          "title": "Chapter 3 — ERMENGARDE",
+          "path": "editions/full-classic/pages/chapter-03-page-01.md",
+          "sourceChapter": 3,
+          "blockCount": 5,
+          "normalizedTokens": 432
+        },
+        {
+          "id": "chapter-03-page-02",
+          "title": "Chapter 3 — ERMENGARDE",
+          "path": "editions/full-classic/pages/chapter-03-page-02.md",
+          "sourceChapter": 3,
+          "blockCount": 10,
+          "normalizedTokens": 495
+        },
+        {
+          "id": "chapter-03-page-03",
+          "title": "Chapter 3 — ERMENGARDE",
+          "path": "editions/full-classic/pages/chapter-03-page-03.md",
+          "sourceChapter": 3,
+          "blockCount": 26,
+          "normalizedTokens": 524
+        },
+        {
+          "id": "chapter-03-page-04",
+          "title": "Chapter 3 — ERMENGARDE",
+          "path": "editions/full-classic/pages/chapter-03-page-04.md",
+          "sourceChapter": 3,
+          "blockCount": 13,
+          "normalizedTokens": 453
+        },
+        {
+          "id": "chapter-03-page-05",
+          "title": "Chapter 3 — ERMENGARDE",
+          "path": "editions/full-classic/pages/chapter-03-page-05.md",
+          "sourceChapter": 3,
+          "blockCount": 15,
+          "normalizedTokens": 495
+        },
+        {
+          "id": "chapter-03-page-06",
+          "title": "Chapter 3 — ERMENGARDE",
+          "path": "editions/full-classic/pages/chapter-03-page-06.md",
+          "sourceChapter": 3,
+          "blockCount": 1,
+          "normalizedTokens": 40
+        },
+        {
+          "id": "chapter-04-page-01",
+          "title": "Chapter 4 — LOTTIE",
+          "path": "editions/full-classic/pages/chapter-04-page-01.md",
+          "sourceChapter": 4,
+          "blockCount": 6,
+          "normalizedTokens": 496
+        },
+        {
+          "id": "chapter-04-page-02",
+          "title": "Chapter 4 — LOTTIE",
+          "path": "editions/full-classic/pages/chapter-04-page-02.md",
+          "sourceChapter": 4,
+          "blockCount": 6,
+          "normalizedTokens": 511
+        },
+        {
+          "id": "chapter-04-page-03",
+          "title": "Chapter 4 — LOTTIE",
+          "path": "editions/full-classic/pages/chapter-04-page-03.md",
+          "sourceChapter": 4,
+          "blockCount": 11,
+          "normalizedTokens": 519
+        },
+        {
+          "id": "chapter-04-page-04",
+          "title": "Chapter 4 — LOTTIE",
+          "path": "editions/full-classic/pages/chapter-04-page-04.md",
+          "sourceChapter": 4,
+          "blockCount": 16,
+          "normalizedTokens": 493
+        },
+        {
+          "id": "chapter-04-page-05",
+          "title": "Chapter 4 — LOTTIE",
+          "path": "editions/full-classic/pages/chapter-04-page-05.md",
+          "sourceChapter": 4,
+          "blockCount": 10,
+          "normalizedTokens": 524
+        },
+        {
+          "id": "chapter-04-page-06",
+          "title": "Chapter 4 — LOTTIE",
+          "path": "editions/full-classic/pages/chapter-04-page-06.md",
+          "sourceChapter": 4,
+          "blockCount": 10,
+          "normalizedTokens": 379
+        },
+        {
+          "id": "chapter-05-page-01",
+          "title": "Chapter 5 — BECKY",
+          "path": "editions/full-classic/pages/chapter-05-page-01.md",
+          "sourceChapter": 5,
+          "blockCount": 4,
+          "normalizedTokens": 435
+        },
+        {
+          "id": "chapter-05-page-02",
+          "title": "Chapter 5 — BECKY",
+          "path": "editions/full-classic/pages/chapter-05-page-02.md",
+          "sourceChapter": 5,
+          "blockCount": 11,
+          "normalizedTokens": 502
+        },
+        {
+          "id": "chapter-05-page-03",
+          "title": "Chapter 5 — BECKY",
+          "path": "editions/full-classic/pages/chapter-05-page-03.md",
+          "sourceChapter": 5,
+          "blockCount": 13,
+          "normalizedTokens": 521
+        },
+        {
+          "id": "chapter-05-page-04",
+          "title": "Chapter 5 — BECKY",
+          "path": "editions/full-classic/pages/chapter-05-page-04.md",
+          "sourceChapter": 5,
+          "blockCount": 4,
+          "normalizedTokens": 519
+        },
+        {
+          "id": "chapter-05-page-05",
+          "title": "Chapter 5 — BECKY",
+          "path": "editions/full-classic/pages/chapter-05-page-05.md",
+          "sourceChapter": 5,
+          "blockCount": 16,
+          "normalizedTokens": 513
+        },
+        {
+          "id": "chapter-05-page-06",
+          "title": "Chapter 5 — BECKY",
+          "path": "editions/full-classic/pages/chapter-05-page-06.md",
+          "sourceChapter": 5,
+          "blockCount": 17,
+          "normalizedTokens": 458
+        },
+        {
+          "id": "chapter-05-page-07",
+          "title": "Chapter 5 — BECKY",
+          "path": "editions/full-classic/pages/chapter-05-page-07.md",
+          "sourceChapter": 5,
+          "blockCount": 14,
+          "normalizedTokens": 469
+        },
+        {
+          "id": "chapter-05-page-08",
+          "title": "Chapter 5 — BECKY",
+          "path": "editions/full-classic/pages/chapter-05-page-08.md",
+          "sourceChapter": 5,
+          "blockCount": 1,
+          "normalizedTokens": 64
+        },
+        {
+          "id": "chapter-06-page-01",
+          "title": "Chapter 6 — THE DIAMOND-MINES",
+          "path": "editions/full-classic/pages/chapter-06-page-01.md",
+          "sourceChapter": 6,
+          "blockCount": 13,
+          "normalizedTokens": 506
+        },
+        {
+          "id": "chapter-06-page-02",
+          "title": "Chapter 6 — THE DIAMOND-MINES",
+          "path": "editions/full-classic/pages/chapter-06-page-02.md",
+          "sourceChapter": 6,
+          "blockCount": 8,
+          "normalizedTokens": 522
+        },
+        {
+          "id": "chapter-06-page-03",
+          "title": "Chapter 6 — THE DIAMOND-MINES",
+          "path": "editions/full-classic/pages/chapter-06-page-03.md",
+          "sourceChapter": 6,
+          "blockCount": 21,
+          "normalizedTokens": 525
+        },
+        {
+          "id": "chapter-06-page-04",
+          "title": "Chapter 6 — THE DIAMOND-MINES",
+          "path": "editions/full-classic/pages/chapter-06-page-04.md",
+          "sourceChapter": 6,
+          "blockCount": 11,
+          "normalizedTokens": 515
+        },
+        {
+          "id": "chapter-06-page-05",
+          "title": "Chapter 6 — THE DIAMOND-MINES",
+          "path": "editions/full-classic/pages/chapter-06-page-05.md",
+          "sourceChapter": 6,
+          "blockCount": 7,
+          "normalizedTokens": 524
+        },
+        {
+          "id": "chapter-06-page-06",
+          "title": "Chapter 6 — THE DIAMOND-MINES",
+          "path": "editions/full-classic/pages/chapter-06-page-06.md",
+          "sourceChapter": 6,
+          "blockCount": 6,
+          "normalizedTokens": 420
+        },
+        {
+          "id": "chapter-06-page-07",
+          "title": "Chapter 6 — THE DIAMOND-MINES",
+          "path": "editions/full-classic/pages/chapter-06-page-07.md",
+          "sourceChapter": 6,
+          "blockCount": 14,
+          "normalizedTokens": 507
+        },
+        {
+          "id": "chapter-07-page-01",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-01.md",
+          "sourceChapter": 7,
+          "blockCount": 20,
+          "normalizedTokens": 500
+        },
+        {
+          "id": "chapter-07-page-02",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-02.md",
+          "sourceChapter": 7,
+          "blockCount": 14,
+          "normalizedTokens": 508
+        },
+        {
+          "id": "chapter-07-page-03",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-03.md",
+          "sourceChapter": 7,
+          "blockCount": 17,
+          "normalizedTokens": 521
+        },
+        {
+          "id": "chapter-07-page-04",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-04.md",
+          "sourceChapter": 7,
+          "blockCount": 19,
+          "normalizedTokens": 523
+        },
+        {
+          "id": "chapter-07-page-05",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-05.md",
+          "sourceChapter": 7,
+          "blockCount": 21,
+          "normalizedTokens": 509
+        },
+        {
+          "id": "chapter-07-page-06",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-06.md",
+          "sourceChapter": 7,
+          "blockCount": 17,
+          "normalizedTokens": 516
+        },
+        {
+          "id": "chapter-07-page-07",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-07.md",
+          "sourceChapter": 7,
+          "blockCount": 27,
+          "normalizedTokens": 514
+        },
+        {
+          "id": "chapter-07-page-08",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-08.md",
+          "sourceChapter": 7,
+          "blockCount": 14,
+          "normalizedTokens": 496
+        },
+        {
+          "id": "chapter-07-page-09",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-09.md",
+          "sourceChapter": 7,
+          "blockCount": 11,
+          "normalizedTokens": 409
+        },
+        {
+          "id": "chapter-07-page-10",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-10.md",
+          "sourceChapter": 7,
+          "blockCount": 12,
+          "normalizedTokens": 517
+        },
+        {
+          "id": "chapter-07-page-11",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-11.md",
+          "sourceChapter": 7,
+          "blockCount": 19,
+          "normalizedTokens": 485
+        },
+        {
+          "id": "chapter-07-page-12",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-12.md",
+          "sourceChapter": 7,
+          "blockCount": 19,
+          "normalizedTokens": 491
+        },
+        {
+          "id": "chapter-07-page-13",
+          "title": "Chapter 7 — THE DIAMOND-MINES AGAIN",
+          "path": "editions/full-classic/pages/chapter-07-page-13.md",
+          "sourceChapter": 7,
+          "blockCount": 7,
+          "normalizedTokens": 384
+        },
+        {
+          "id": "chapter-08-page-01",
+          "title": "Chapter 8 — IN THE ATTIC",
+          "path": "editions/full-classic/pages/chapter-08-page-01.md",
+          "sourceChapter": 8,
+          "blockCount": 8,
+          "normalizedTokens": 474
+        },
+        {
+          "id": "chapter-08-page-02",
+          "title": "Chapter 8 — IN THE ATTIC",
+          "path": "editions/full-classic/pages/chapter-08-page-02.md",
+          "sourceChapter": 8,
+          "blockCount": 5,
+          "normalizedTokens": 450
+        },
+        {
+          "id": "chapter-08-page-03",
+          "title": "Chapter 8 — IN THE ATTIC",
+          "path": "editions/full-classic/pages/chapter-08-page-03.md",
+          "sourceChapter": 8,
+          "blockCount": 9,
+          "normalizedTokens": 522
+        },
+        {
+          "id": "chapter-08-page-04",
+          "title": "Chapter 8 — IN THE ATTIC",
+          "path": "editions/full-classic/pages/chapter-08-page-04.md",
+          "sourceChapter": 8,
+          "blockCount": 7,
+          "normalizedTokens": 518
+        },
+        {
+          "id": "chapter-08-page-05",
+          "title": "Chapter 8 — IN THE ATTIC",
+          "path": "editions/full-classic/pages/chapter-08-page-05.md",
+          "sourceChapter": 8,
+          "blockCount": 17,
+          "normalizedTokens": 521
+        },
+        {
+          "id": "chapter-08-page-06",
+          "title": "Chapter 8 — IN THE ATTIC",
+          "path": "editions/full-classic/pages/chapter-08-page-06.md",
+          "sourceChapter": 8,
+          "blockCount": 15,
+          "normalizedTokens": 508
+        },
+        {
+          "id": "chapter-08-page-07",
+          "title": "Chapter 8 — IN THE ATTIC",
+          "path": "editions/full-classic/pages/chapter-08-page-07.md",
+          "sourceChapter": 8,
+          "blockCount": 19,
+          "normalizedTokens": 508
+        },
+        {
+          "id": "chapter-09-page-01",
+          "title": "Chapter 9 — MELCHISEDEC",
+          "path": "editions/full-classic/pages/chapter-09-page-01.md",
+          "sourceChapter": 9,
+          "blockCount": 12,
+          "normalizedTokens": 518
+        },
+        {
+          "id": "chapter-09-page-02",
+          "title": "Chapter 9 — MELCHISEDEC",
+          "path": "editions/full-classic/pages/chapter-09-page-02.md",
+          "sourceChapter": 9,
+          "blockCount": 13,
+          "normalizedTokens": 513
+        },
+        {
+          "id": "chapter-09-page-03",
+          "title": "Chapter 9 — MELCHISEDEC",
+          "path": "editions/full-classic/pages/chapter-09-page-03.md",
+          "sourceChapter": 9,
+          "blockCount": 7,
+          "normalizedTokens": 360
+        },
+        {
+          "id": "chapter-09-page-04",
+          "title": "Chapter 9 — MELCHISEDEC",
+          "path": "editions/full-classic/pages/chapter-09-page-04.md",
+          "sourceChapter": 9,
+          "blockCount": 4,
+          "normalizedTokens": 394
+        },
+        {
+          "id": "chapter-09-page-05",
+          "title": "Chapter 9 — MELCHISEDEC",
+          "path": "editions/full-classic/pages/chapter-09-page-05.md",
+          "sourceChapter": 9,
+          "blockCount": 8,
+          "normalizedTokens": 509
+        },
+        {
+          "id": "chapter-09-page-06",
+          "title": "Chapter 9 — MELCHISEDEC",
+          "path": "editions/full-classic/pages/chapter-09-page-06.md",
+          "sourceChapter": 9,
+          "blockCount": 7,
+          "normalizedTokens": 515
+        },
+        {
+          "id": "chapter-09-page-07",
+          "title": "Chapter 9 — MELCHISEDEC",
+          "path": "editions/full-classic/pages/chapter-09-page-07.md",
+          "sourceChapter": 9,
+          "blockCount": 18,
+          "normalizedTokens": 481
+        },
+        {
+          "id": "chapter-09-page-08",
+          "title": "Chapter 9 — MELCHISEDEC",
+          "path": "editions/full-classic/pages/chapter-09-page-08.md",
+          "sourceChapter": 9,
+          "blockCount": 23,
+          "normalizedTokens": 495
+        },
+        {
+          "id": "chapter-09-page-09",
+          "title": "Chapter 9 — MELCHISEDEC",
+          "path": "editions/full-classic/pages/chapter-09-page-09.md",
+          "sourceChapter": 9,
+          "blockCount": 1,
+          "normalizedTokens": 50
+        },
+        {
+          "id": "chapter-10-page-01",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-01.md",
+          "sourceChapter": 10,
+          "blockCount": 1,
+          "normalizedTokens": 346
+        },
+        {
+          "id": "chapter-10-page-02",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-02.md",
+          "sourceChapter": 10,
+          "blockCount": 3,
+          "normalizedTokens": 459
+        },
+        {
+          "id": "chapter-10-page-03",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-03.md",
+          "sourceChapter": 10,
+          "blockCount": 8,
+          "normalizedTokens": 504
+        },
+        {
+          "id": "chapter-10-page-04",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-04.md",
+          "sourceChapter": 10,
+          "blockCount": 13,
+          "normalizedTokens": 418
+        },
+        {
+          "id": "chapter-10-page-05",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-05.md",
+          "sourceChapter": 10,
+          "blockCount": 2,
+          "normalizedTokens": 401
+        },
+        {
+          "id": "chapter-10-page-06",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-06.md",
+          "sourceChapter": 10,
+          "blockCount": 7,
+          "normalizedTokens": 520
+        },
+        {
+          "id": "chapter-10-page-07",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-07.md",
+          "sourceChapter": 10,
+          "blockCount": 9,
+          "normalizedTokens": 459
+        },
+        {
+          "id": "chapter-10-page-08",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-08.md",
+          "sourceChapter": 10,
+          "blockCount": 6,
+          "normalizedTokens": 498
+        },
+        {
+          "id": "chapter-10-page-09",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-09.md",
+          "sourceChapter": 10,
+          "blockCount": 10,
+          "normalizedTokens": 500
+        },
+        {
+          "id": "chapter-10-page-10",
+          "title": "Chapter 10 — THE INDIAN GENTLEMAN",
+          "path": "editions/full-classic/pages/chapter-10-page-10.md",
+          "sourceChapter": 10,
+          "blockCount": 3,
+          "normalizedTokens": 71
+        },
+        {
+          "id": "chapter-11-page-01",
+          "title": "Chapter 11 — RAM DASS",
+          "path": "editions/full-classic/pages/chapter-11-page-01.md",
+          "sourceChapter": 11,
+          "blockCount": 1,
+          "normalizedTokens": 499
+        },
+        {
+          "id": "chapter-11-page-02",
+          "title": "Chapter 11 — RAM DASS",
+          "path": "editions/full-classic/pages/chapter-11-page-02.md",
+          "sourceChapter": 11,
+          "blockCount": 6,
+          "normalizedTokens": 419
+        },
+        {
+          "id": "chapter-11-page-03",
+          "title": "Chapter 11 — RAM DASS",
+          "path": "editions/full-classic/pages/chapter-11-page-03.md",
+          "sourceChapter": 11,
+          "blockCount": 8,
+          "normalizedTokens": 408
+        },
+        {
+          "id": "chapter-11-page-04",
+          "title": "Chapter 11 — RAM DASS",
+          "path": "editions/full-classic/pages/chapter-11-page-04.md",
+          "sourceChapter": 11,
+          "blockCount": 2,
+          "normalizedTokens": 272
+        },
+        {
+          "id": "chapter-11-page-05",
+          "title": "Chapter 11 — RAM DASS",
+          "path": "editions/full-classic/pages/chapter-11-page-05.md",
+          "sourceChapter": 11,
+          "blockCount": 2,
+          "normalizedTokens": 400
+        },
+        {
+          "id": "chapter-11-page-06",
+          "title": "Chapter 11 — RAM DASS",
+          "path": "editions/full-classic/pages/chapter-11-page-06.md",
+          "sourceChapter": 11,
+          "blockCount": 7,
+          "normalizedTokens": 515
+        },
+        {
+          "id": "chapter-11-page-07",
+          "title": "Chapter 11 — RAM DASS",
+          "path": "editions/full-classic/pages/chapter-11-page-07.md",
+          "sourceChapter": 11,
+          "blockCount": 15,
+          "normalizedTokens": 521
+        },
+        {
+          "id": "chapter-11-page-08",
+          "title": "Chapter 11 — RAM DASS",
+          "path": "editions/full-classic/pages/chapter-11-page-08.md",
+          "sourceChapter": 11,
+          "blockCount": 5,
+          "normalizedTokens": 108
+        },
+        {
+          "id": "chapter-12-page-01",
+          "title": "Chapter 12 — THE OTHER SIDE OF THE WALL",
+          "path": "editions/full-classic/pages/chapter-12-page-01.md",
+          "sourceChapter": 12,
+          "blockCount": 9,
+          "normalizedTokens": 473
+        },
+        {
+          "id": "chapter-12-page-02",
+          "title": "Chapter 12 — THE OTHER SIDE OF THE WALL",
+          "path": "editions/full-classic/pages/chapter-12-page-02.md",
+          "sourceChapter": 12,
+          "blockCount": 7,
+          "normalizedTokens": 502
+        },
+        {
+          "id": "chapter-12-page-03",
+          "title": "Chapter 12 — THE OTHER SIDE OF THE WALL",
+          "path": "editions/full-classic/pages/chapter-12-page-03.md",
+          "sourceChapter": 12,
+          "blockCount": 9,
+          "normalizedTokens": 497
+        },
+        {
+          "id": "chapter-12-page-04",
+          "title": "Chapter 12 — THE OTHER SIDE OF THE WALL",
+          "path": "editions/full-classic/pages/chapter-12-page-04.md",
+          "sourceChapter": 12,
+          "blockCount": 12,
+          "normalizedTokens": 480
+        },
+        {
+          "id": "chapter-12-page-05",
+          "title": "Chapter 12 — THE OTHER SIDE OF THE WALL",
+          "path": "editions/full-classic/pages/chapter-12-page-05.md",
+          "sourceChapter": 12,
+          "blockCount": 14,
+          "normalizedTokens": 478
+        },
+        {
+          "id": "chapter-12-page-06",
+          "title": "Chapter 12 — THE OTHER SIDE OF THE WALL",
+          "path": "editions/full-classic/pages/chapter-12-page-06.md",
+          "sourceChapter": 12,
+          "blockCount": 9,
+          "normalizedTokens": 312
+        },
+        {
+          "id": "chapter-13-page-01",
+          "title": "Chapter 13 — ONE OF THE POPULACE",
+          "path": "editions/full-classic/pages/chapter-13-page-01.md",
+          "sourceChapter": 13,
+          "blockCount": 5,
+          "normalizedTokens": 520
+        },
+        {
+          "id": "chapter-13-page-02",
+          "title": "Chapter 13 — ONE OF THE POPULACE",
+          "path": "editions/full-classic/pages/chapter-13-page-02.md",
+          "sourceChapter": 13,
+          "blockCount": 5,
+          "normalizedTokens": 460
+        },
+        {
+          "id": "chapter-13-page-03",
+          "title": "Chapter 13 — ONE OF THE POPULACE",
+          "path": "editions/full-classic/pages/chapter-13-page-03.md",
+          "sourceChapter": 13,
+          "blockCount": 12,
+          "normalizedTokens": 508
+        },
+        {
+          "id": "chapter-13-page-04",
+          "title": "Chapter 13 — ONE OF THE POPULACE",
+          "path": "editions/full-classic/pages/chapter-13-page-04.md",
+          "sourceChapter": 13,
+          "blockCount": 27,
+          "normalizedTokens": 489
+        },
+        {
+          "id": "chapter-13-page-05",
+          "title": "Chapter 13 — ONE OF THE POPULACE",
+          "path": "editions/full-classic/pages/chapter-13-page-05.md",
+          "sourceChapter": 13,
+          "blockCount": 17,
+          "normalizedTokens": 520
+        },
+        {
+          "id": "chapter-13-page-06",
+          "title": "Chapter 13 — ONE OF THE POPULACE",
+          "path": "editions/full-classic/pages/chapter-13-page-06.md",
+          "sourceChapter": 13,
+          "blockCount": 21,
+          "normalizedTokens": 520
+        },
+        {
+          "id": "chapter-13-page-07",
+          "title": "Chapter 13 — ONE OF THE POPULACE",
+          "path": "editions/full-classic/pages/chapter-13-page-07.md",
+          "sourceChapter": 13,
+          "blockCount": 12,
+          "normalizedTokens": 380
+        },
+        {
+          "id": "chapter-14-page-01",
+          "title": "Chapter 14 — WHAT MELCHISEDEC HEARD AND SAW",
+          "path": "editions/full-classic/pages/chapter-14-page-01.md",
+          "sourceChapter": 14,
+          "blockCount": 7,
+          "normalizedTokens": 520
+        },
+        {
+          "id": "chapter-14-page-02",
+          "title": "Chapter 14 — WHAT MELCHISEDEC HEARD AND SAW",
+          "path": "editions/full-classic/pages/chapter-14-page-02.md",
+          "sourceChapter": 14,
+          "blockCount": 11,
+          "normalizedTokens": 523
+        },
+        {
+          "id": "chapter-14-page-03",
+          "title": "Chapter 14 — WHAT MELCHISEDEC HEARD AND SAW",
+          "path": "editions/full-classic/pages/chapter-14-page-03.md",
+          "sourceChapter": 14,
+          "blockCount": 13,
+          "normalizedTokens": 521
+        },
+        {
+          "id": "chapter-14-page-04",
+          "title": "Chapter 14 — WHAT MELCHISEDEC HEARD AND SAW",
+          "path": "editions/full-classic/pages/chapter-14-page-04.md",
+          "sourceChapter": 14,
+          "blockCount": 4,
+          "normalizedTokens": 149
+        },
+        {
+          "id": "chapter-15-page-01",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-01.md",
+          "sourceChapter": 15,
+          "blockCount": 20,
+          "normalizedTokens": 374
+        },
+        {
+          "id": "chapter-15-page-02",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-02.md",
+          "sourceChapter": 15,
+          "blockCount": 12,
+          "normalizedTokens": 503
+        },
+        {
+          "id": "chapter-15-page-03",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-03.md",
+          "sourceChapter": 15,
+          "blockCount": 20,
+          "normalizedTokens": 518
+        },
+        {
+          "id": "chapter-15-page-04",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-04.md",
+          "sourceChapter": 15,
+          "blockCount": 16,
+          "normalizedTokens": 493
+        },
+        {
+          "id": "chapter-15-page-05",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-05.md",
+          "sourceChapter": 15,
+          "blockCount": 6,
+          "normalizedTokens": 524
+        },
+        {
+          "id": "chapter-15-page-06",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-06.md",
+          "sourceChapter": 15,
+          "blockCount": 22,
+          "normalizedTokens": 510
+        },
+        {
+          "id": "chapter-15-page-07",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-07.md",
+          "sourceChapter": 15,
+          "blockCount": 15,
+          "normalizedTokens": 523
+        },
+        {
+          "id": "chapter-15-page-08",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-08.md",
+          "sourceChapter": 15,
+          "blockCount": 23,
+          "normalizedTokens": 502
+        },
+        {
+          "id": "chapter-15-page-09",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-09.md",
+          "sourceChapter": 15,
+          "blockCount": 21,
+          "normalizedTokens": 521
+        },
+        {
+          "id": "chapter-15-page-10",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-10.md",
+          "sourceChapter": 15,
+          "blockCount": 18,
+          "normalizedTokens": 522
+        },
+        {
+          "id": "chapter-15-page-11",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-11.md",
+          "sourceChapter": 15,
+          "blockCount": 21,
+          "normalizedTokens": 510
+        },
+        {
+          "id": "chapter-15-page-12",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-12.md",
+          "sourceChapter": 15,
+          "blockCount": 18,
+          "normalizedTokens": 507
+        },
+        {
+          "id": "chapter-15-page-13",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-13.md",
+          "sourceChapter": 15,
+          "blockCount": 19,
+          "normalizedTokens": 490
+        },
+        {
+          "id": "chapter-15-page-14",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-14.md",
+          "sourceChapter": 15,
+          "blockCount": 10,
+          "normalizedTokens": 491
+        },
+        {
+          "id": "chapter-15-page-15",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-15.md",
+          "sourceChapter": 15,
+          "blockCount": 13,
+          "normalizedTokens": 525
+        },
+        {
+          "id": "chapter-15-page-16",
+          "title": "Chapter 15 — THE MAGIC",
+          "path": "editions/full-classic/pages/chapter-15-page-16.md",
+          "sourceChapter": 15,
+          "blockCount": 16,
+          "normalizedTokens": 377
+        },
+        {
+          "id": "chapter-16-page-01",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-01.md",
+          "sourceChapter": 16,
+          "blockCount": 8,
+          "normalizedTokens": 440
+        },
+        {
+          "id": "chapter-16-page-02",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-02.md",
+          "sourceChapter": 16,
+          "blockCount": 10,
+          "normalizedTokens": 509
+        },
+        {
+          "id": "chapter-16-page-03",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-03.md",
+          "sourceChapter": 16,
+          "blockCount": 9,
+          "normalizedTokens": 513
+        },
+        {
+          "id": "chapter-16-page-04",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-04.md",
+          "sourceChapter": 16,
+          "blockCount": 9,
+          "normalizedTokens": 391
+        },
+        {
+          "id": "chapter-16-page-05",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-05.md",
+          "sourceChapter": 16,
+          "blockCount": 7,
+          "normalizedTokens": 476
+        },
+        {
+          "id": "chapter-16-page-06",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-06.md",
+          "sourceChapter": 16,
+          "blockCount": 10,
+          "normalizedTokens": 522
+        },
+        {
+          "id": "chapter-16-page-07",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-07.md",
+          "sourceChapter": 16,
+          "blockCount": 13,
+          "normalizedTokens": 495
+        },
+        {
+          "id": "chapter-16-page-08",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-08.md",
+          "sourceChapter": 16,
+          "blockCount": 15,
+          "normalizedTokens": 518
+        },
+        {
+          "id": "chapter-16-page-09",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-09.md",
+          "sourceChapter": 16,
+          "blockCount": 17,
+          "normalizedTokens": 524
+        },
+        {
+          "id": "chapter-16-page-10",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-10.md",
+          "sourceChapter": 16,
+          "blockCount": 14,
+          "normalizedTokens": 498
+        },
+        {
+          "id": "chapter-16-page-11",
+          "title": "Chapter 16 — THE VISITOR",
+          "path": "editions/full-classic/pages/chapter-16-page-11.md",
+          "sourceChapter": 16,
+          "blockCount": 11,
+          "normalizedTokens": 331
+        },
+        {
+          "id": "chapter-17-page-01",
+          "title": "Chapter 17 — “IT IS THE CHILD!”",
+          "path": "editions/full-classic/pages/chapter-17-page-01.md",
+          "sourceChapter": 17,
+          "blockCount": 16,
+          "normalizedTokens": 480
+        },
+        {
+          "id": "chapter-17-page-02",
+          "title": "Chapter 17 — “IT IS THE CHILD!”",
+          "path": "editions/full-classic/pages/chapter-17-page-02.md",
+          "sourceChapter": 17,
+          "blockCount": 20,
+          "normalizedTokens": 436
+        },
+        {
+          "id": "chapter-17-page-03",
+          "title": "Chapter 17 — “IT IS THE CHILD!”",
+          "path": "editions/full-classic/pages/chapter-17-page-03.md",
+          "sourceChapter": 17,
+          "blockCount": 13,
+          "normalizedTokens": 406
+        },
+        {
+          "id": "chapter-17-page-04",
+          "title": "Chapter 17 — “IT IS THE CHILD!”",
+          "path": "editions/full-classic/pages/chapter-17-page-04.md",
+          "sourceChapter": 17,
+          "blockCount": 23,
+          "normalizedTokens": 508
+        },
+        {
+          "id": "chapter-17-page-05",
+          "title": "Chapter 17 — “IT IS THE CHILD!”",
+          "path": "editions/full-classic/pages/chapter-17-page-05.md",
+          "sourceChapter": 17,
+          "blockCount": 23,
+          "normalizedTokens": 446
+        },
+        {
+          "id": "chapter-18-page-01",
+          "title": "Chapter 18 — “I TRIED NOT TO BE”",
+          "path": "editions/full-classic/pages/chapter-18-page-01.md",
+          "sourceChapter": 18,
+          "blockCount": 17,
+          "normalizedTokens": 517
+        },
+        {
+          "id": "chapter-18-page-02",
+          "title": "Chapter 18 — “I TRIED NOT TO BE”",
+          "path": "editions/full-classic/pages/chapter-18-page-02.md",
+          "sourceChapter": 18,
+          "blockCount": 16,
+          "normalizedTokens": 491
+        },
+        {
+          "id": "chapter-18-page-03",
+          "title": "Chapter 18 — “I TRIED NOT TO BE”",
+          "path": "editions/full-classic/pages/chapter-18-page-03.md",
+          "sourceChapter": 18,
+          "blockCount": 22,
+          "normalizedTokens": 508
+        },
+        {
+          "id": "chapter-18-page-04",
+          "title": "Chapter 18 — “I TRIED NOT TO BE”",
+          "path": "editions/full-classic/pages/chapter-18-page-04.md",
+          "sourceChapter": 18,
+          "blockCount": 16,
+          "normalizedTokens": 520
+        },
+        {
+          "id": "chapter-18-page-05",
+          "title": "Chapter 18 — “I TRIED NOT TO BE”",
+          "path": "editions/full-classic/pages/chapter-18-page-05.md",
+          "sourceChapter": 18,
+          "blockCount": 13,
+          "normalizedTokens": 471
+        },
+        {
+          "id": "chapter-18-page-06",
+          "title": "Chapter 18 — “I TRIED NOT TO BE”",
+          "path": "editions/full-classic/pages/chapter-18-page-06.md",
+          "sourceChapter": 18,
+          "blockCount": 9,
+          "normalizedTokens": 496
+        },
+        {
+          "id": "chapter-18-page-07",
+          "title": "Chapter 18 — “I TRIED NOT TO BE”",
+          "path": "editions/full-classic/pages/chapter-18-page-07.md",
+          "sourceChapter": 18,
+          "blockCount": 16,
+          "normalizedTokens": 475
+        },
+        {
+          "id": "chapter-18-page-08",
+          "title": "Chapter 18 — “I TRIED NOT TO BE”",
+          "path": "editions/full-classic/pages/chapter-18-page-08.md",
+          "sourceChapter": 18,
+          "blockCount": 5,
+          "normalizedTokens": 269
+        },
+        {
+          "id": "chapter-19-page-01",
+          "title": "Chapter 19 — “ANNE”",
+          "path": "editions/full-classic/pages/chapter-19-page-01.md",
+          "sourceChapter": 19,
+          "blockCount": 5,
+          "normalizedTokens": 470
+        },
+        {
+          "id": "chapter-19-page-02",
+          "title": "Chapter 19 — “ANNE”",
+          "path": "editions/full-classic/pages/chapter-19-page-02.md",
+          "sourceChapter": 19,
+          "blockCount": 5,
+          "normalizedTokens": 522
+        },
+        {
+          "id": "chapter-19-page-03",
+          "title": "Chapter 19 — “ANNE”",
+          "path": "editions/full-classic/pages/chapter-19-page-03.md",
+          "sourceChapter": 19,
+          "blockCount": 14,
+          "normalizedTokens": 490
+        },
+        {
+          "id": "chapter-19-page-04",
+          "title": "Chapter 19 — “ANNE”",
+          "path": "editions/full-classic/pages/chapter-19-page-04.md",
+          "sourceChapter": 19,
+          "blockCount": 14,
+          "normalizedTokens": 469
+        },
+        {
+          "id": "chapter-19-page-05",
+          "title": "Chapter 19 — “ANNE”",
+          "path": "editions/full-classic/pages/chapter-19-page-05.md",
+          "sourceChapter": 19,
+          "blockCount": 7,
+          "normalizedTokens": 375
+        }
+      ],
+      "textRights": "public-domain",
+      "historicArtEligibility": 0,
+      "artStatus": "text-only until accepted original artworks are explicitly anchored; no Betts images"
+    }
+  ],
+  "illustrationPlan": [
+    {
+      "id": "scene-01",
+      "chapterId": "modern-01",
+      "blockId": "scene-01",
+      "sourceReference": "Chapter 1",
+      "scenePlan": "Sara and Captain Crewe in their horse-drawn carriage, winter London, warm lamp against grey fog.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-02",
+      "chapterId": "modern-02",
+      "blockId": "scene-02",
+      "sourceReference": "Chapter 1",
+      "scenePlan": "Sara seated in comfortable school bedroom with Emily, carriage departing outside.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-03",
+      "chapterId": "modern-03",
+      "blockId": "scene-03",
+      "sourceReference": "Chapter 2",
+      "scenePlan": "Sara conversing with kindly French teacher; stern Miss Minchin nearby in Victorian classroom.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-04",
+      "chapterId": "modern-04",
+      "blockId": "scene-04",
+      "sourceReference": "Chapter 3",
+      "scenePlan": "Two girls sharing French book on school desk.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-05",
+      "chapterId": "modern-05",
+      "blockId": "scene-05",
+      "sourceReference": "Chapter 4",
+      "scenePlan": "Sara crouches to comfort four-year-old Lottie by a low chair.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-06",
+      "chapterId": "modern-06",
+      "blockId": "scene-06",
+      "sourceReference": "Chapter 5",
+      "scenePlan": "Sara handing a plate to tired Becky seated in upholstered chair.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-07",
+      "chapterId": "modern-07",
+      "blockId": "scene-07",
+      "sourceReference": "Chapters 5–6",
+      "scenePlan": "Sara at desk with Emily; Becky smiling in doorway, no literal crown.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-08",
+      "chapterId": "modern-08",
+      "blockId": "scene-08",
+      "sourceReference": "Chapter 6",
+      "scenePlan": "Sara reading letter at bedroom desk, sunlight, no literal mine.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-09",
+      "chapterId": "modern-09",
+      "blockId": "scene-09",
+      "sourceReference": "Chapter 7",
+      "scenePlan": "holly-decorated classroom, gifts, party, adult visitor in distance; no death depiction.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-10",
+      "chapterId": "modern-10",
+      "blockId": "scene-10",
+      "sourceReference": "Chapter 7",
+      "scenePlan": "Sara holding Emily on narrow attic bed, Becky beside her.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-11",
+      "chapterId": "modern-11",
+      "blockId": "scene-11",
+      "sourceReference": "Chapter 8",
+      "scenePlan": "Sara carrying small basket through school corridor in plain worn clothes.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-12",
+      "chapterId": "modern-12",
+      "blockId": "scene-12",
+      "sourceReference": "Chapters 8–9",
+      "scenePlan": "three girls in attic, small rat near skirting boards; no fantasy transformation.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-13",
+      "chapterId": "modern-13",
+      "blockId": "scene-13",
+      "sourceReference": "Chapter 10",
+      "scenePlan": "boy kindly offering coin near family house; Sara and neighbour's moving carriage farther off.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-14",
+      "chapterId": "modern-14",
+      "blockId": "scene-14",
+      "sourceReference": "Chapter 11",
+      "scenePlan": "indoor safe view of Sara by skylight and monkey; Ram Dass on adjacent roof.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-15",
+      "chapterId": "modern-15",
+      "blockId": "scene-15",
+      "sourceReference": "Chapter 12",
+      "scenePlan": "worried Carrisford at desk, Ram Dass and Mr Carmichael discussing papers.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-16",
+      "chapterId": "modern-16",
+      "blockId": "scene-16",
+      "sourceReference": "Chapter 13",
+      "scenePlan": "warm bakery window, rainy pavement; Sara hands five buns to child, baker watches kindly.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-17",
+      "chapterId": "modern-17",
+      "blockId": "scene-17",
+      "sourceReference": "Chapter 14",
+      "scenePlan": "Ram Dass and companion quietly planning near attic skylight; rat peeps from safe nook.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-18",
+      "chapterId": "modern-18",
+      "blockId": "scene-18",
+      "sourceReference": "Chapter 15",
+      "scenePlan": "three girls around makeshift table, modest food and scarf as tablecloth, safely placed candle.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-19",
+      "chapterId": "modern-19",
+      "blockId": "scene-19",
+      "sourceReference": "Chapter 15",
+      "scenePlan": "same attic transformed by fire, rugs and tray; two astonished girls, Emily nearby.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-20",
+      "chapterId": "modern-20",
+      "blockId": "scene-20",
+      "sourceReference": "Chapter 16",
+      "scenePlan": "Sara writing thank-you note beside parcels as Becky sits nearby in warmed attic.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-21",
+      "chapterId": "modern-21",
+      "blockId": "scene-21",
+      "sourceReference": "Chapter 16",
+      "scenePlan": "Sara tending little monkey at foot of bed; no restraint.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-22",
+      "chapterId": "modern-22",
+      "blockId": "scene-22",
+      "sourceReference": "Chapter 17",
+      "scenePlan": "Carrisford relieved and surprised, Sara beside chair with monkey, Ram Dass and Carmichael witness joy.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-23",
+      "chapterId": "modern-23",
+      "blockId": "scene-23",
+      "sourceReference": "Chapter 18",
+      "scenePlan": "Mrs Carmichael reassuring Sara with embrace; Carrisford nearby, Miss Minchin at doorway.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-24",
+      "chapterId": "modern-24",
+      "blockId": "scene-24",
+      "sourceReference": "Chapter 18",
+      "scenePlan": "delighted Becky in warmed attic, Ram Dass delivering news by skylight.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-25",
+      "chapterId": "modern-25",
+      "blockId": "scene-25",
+      "sourceReference": "Chapter 19",
+      "scenePlan": "Sara with Ermengarde and Lottie visiting warm sitting room; Becky, Emily and books nearby.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    },
+    {
+      "id": "scene-26",
+      "chapterId": "modern-26",
+      "blockId": "scene-26",
+      "sourceReference": "Chapter 19",
+      "scenePlan": "bakery interior; Anne in tidy apron holding Sara's hand, baker smiling, Carrisford nearby.",
+      "assetStatus": "not-generated",
+      "actualAssetPath": null,
+      "alt": "To be authored against accepted actual image."
+    }
+  ],
+  "coverPlan": {
+    "description": "One original cover plan in ../art-continuity.md, select actual accepted artwork in accordance with final runbook and release owner review.",
+    "assetStatus": "not-generated"
+  },
+  "sourceReconciliation": [
+    {
+      "sourcePath": "classic/00-preface.md",
+      "count": 4,
+      "normalizedTokens": 559,
+      "readerPages": 2,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/01.md",
+      "count": 74,
+      "normalizedTokens": 3589,
+      "readerPages": 8,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/02.md",
+      "count": 45,
+      "normalizedTokens": 1946,
+      "readerPages": 4,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/03.md",
+      "count": 70,
+      "normalizedTokens": 2439,
+      "readerPages": 6,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/04.md",
+      "count": 59,
+      "normalizedTokens": 2922,
+      "readerPages": 6,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/05.md",
+      "count": 80,
+      "normalizedTokens": 3481,
+      "readerPages": 8,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/06.md",
+      "count": 80,
+      "normalizedTokens": 3519,
+      "readerPages": 7,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/07.md",
+      "count": 217,
+      "normalizedTokens": 6373,
+      "readerPages": 13,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/08.md",
+      "count": 80,
+      "normalizedTokens": 3501,
+      "readerPages": 7,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/09.md",
+      "count": 93,
+      "normalizedTokens": 3835,
+      "readerPages": 9,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/10.md",
+      "count": 62,
+      "normalizedTokens": 4176,
+      "readerPages": 10,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/11.md",
+      "count": 46,
+      "normalizedTokens": 3142,
+      "readerPages": 8,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/12.md",
+      "count": 60,
+      "normalizedTokens": 2742,
+      "readerPages": 6,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/13.md",
+      "count": 99,
+      "normalizedTokens": 3397,
+      "readerPages": 7,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/14.md",
+      "count": 35,
+      "normalizedTokens": 1713,
+      "readerPages": 4,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/15.md",
+      "count": 270,
+      "normalizedTokens": 7890,
+      "readerPages": 16,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/16.md",
+      "count": 123,
+      "normalizedTokens": 5217,
+      "readerPages": 11,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/17.md",
+      "count": 95,
+      "normalizedTokens": 2276,
+      "readerPages": 5,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/18.md",
+      "count": 114,
+      "normalizedTokens": 3747,
+      "readerPages": 8,
+      "exactParagraphsPreserved": true
+    },
+    {
+      "sourcePath": "classic/19.md",
+      "count": 45,
+      "normalizedTokens": 2326,
+      "readerPages": 5,
+      "exactParagraphsPreserved": true
+    }
+  ],
+  "counts": {
+    "modernPages": 26,
+    "classicPages": 150,
+    "classicBlocks": 1751,
+    "classicTokens": 68790,
+    "plannedOriginalIllustrations": 27,
+    "actualIllustrations": 0
+  }
+}

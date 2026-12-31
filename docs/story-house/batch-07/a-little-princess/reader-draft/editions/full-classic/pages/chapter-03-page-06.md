@@ -1,0 +1,2 @@
+<!-- block:ch03-b070 -->
+"I 'm glad of that," said Sara. "It makes you thankful when you are liked. Yes. We will be friends. And I 'll tell you what"—a sudden gleam lighting her face—"I can help you with your French lessons."
