@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B12",
+  "titleId": "silly-hans",
+  "title": "Silly Hans",
+  "status": "hidden editorial source preflight; not reader build, not released",
+  "source": {
+    "physicalWitness": {
+      "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "item": "https://archive.org/details/fairytalesstorie00ande",
+      "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+      "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "bytes": 32613438,
+      "pdfPages": 564,
+      "library": "New York Public Library",
+      "publisher": "New York: The Century Co.",
+      "published": 1900
+    },
+    "rights": {
+      "author": {
+        "name": "Hans Christian Andersen",
+        "life": "1805–1875",
+        "authority": "https://www.loc.gov/item/17024886/"
+      },
+      "translator": {
+        "name": "Hans Lien Brækstad",
+        "life": "1845–1915",
+        "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+      },
+      "illustrator": {
+        "name": "Hans Christian Harald Tegner",
+        "life": "1853–1932",
+        "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+        "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+      },
+      "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+    },
+    "namedEdition": "Hans Christian Andersen, Fairy Tales and Stories, translated by H. L. Brækstad, illustrated by Hans Tegner, New York: The Century Co., 1900",
+    "printedTitle": "Silly Hans",
+    "digitalWitness": {
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/Silly_Hans",
+      "htmlSha256": "1463ca2007e46cd6dafe45dc0fbf0659acf2b3ff69da993128476b5ca6c9792e",
+      "actualPageMarkers": [
+        [
+          "255",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/287"
+        ],
+        [
+          "256",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/288"
+        ],
+        [
+          "257",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/289"
+        ],
+        [
+          "258",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/290"
+        ],
+        [
+          "259",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/291"
+        ],
+        [
+          "261",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/293"
+        ],
+        [
+          "262",
+          "Page:Fairy_tales_and_stories_(Andersen,_Tegner).djvu/294"
+        ]
+      ],
+      "role": "Actual named chapter transclusion collated with actual physical chapter, embedded OCR and a selected line crop."
+    },
+    "collation": [
+      "Physical leaves 287–294 printed 255–262. Body 289,290,293,294. Title 287, plate 288 and 291, blank 292. Word-token LCS 1497/1523 against noisy source OCR; original prose order preserved, captions excluded. Actual cropped line supports ‘see the king’s’ (digital ‘che’).",
+      "No stanza, footnote marker, or genuine internal section headings identified."
+    ],
+    "footnotes": []
+  },
+  "classic": {
+    "title": "Silly Hans",
+    "edition": "Full Classic – Brækstad 1900",
+    "pages": [
+      {
+        "pageId": "classic-01",
+        "heading": "Silly Hans",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "kind": "paragraph",
+            "text": "OUT in the country there was an old mansion, and in it lived an old squire and his two sons, who were so witty that they were really too clever by half; they wanted to woo the king's daughter, which they were quite at liberty to do, for she had publicly announced that she would marry the person who could speak best for himself."
+          },
+          {
+            "id": "c-p002",
+            "kind": "paragraph",
+            "text": "The two brothers took eight days to prepare themselves—that was all the time they could give to it; but that was quite sufficient, for they possessed a good deal of elementary knowledge, and that comes in useful. One of them knew the whole of the Latin dictionary, and the contents of the newspaper of the city for the last three years, by heart; in fact, he could say it just as well backward as forward. The other one had studied the rules and regulations of all the guilds and everything that an alderman ought to know, so he thought he should be able to talk of the affairs of the state; and besides this he could also embroider braces, for he was of a gentle nature and very nimble with his fingers."
+          },
+          {
+            "id": "c-p003",
+            "kind": "paragraph",
+            "text": "\"I shall win the king's daughter,\" said both of them; and then their father gave each of them a beautiful horse: the one who knew the dictionary by heart got a coal-black horse, and he who knew all about the guilds and the aldermen and could embroider received a milk-white horse. And then they rubbed the corners of their mouths with cod-liver oil, so that they might be able to talk more glibly. All the servants were in the courtyard to see them mount their horses, and just then came the third brother,—for there were three,—but no one took him into account as one of the brothers, for he did not know as much as they, and he was only called \"Silly Hans.\""
+          },
+          {
+            "id": "c-p004",
+            "kind": "paragraph",
+            "text": "\"Where are you going to, since you have got your fine clothes on?\" he asked."
+          },
+          {
+            "id": "c-p005",
+            "kind": "paragraph",
+            "text": "\"To the palace to woo the king's daughter. Haven't you heard what the drummer is announcing all over the country?\" And then they told him."
+          },
+          {
+            "id": "c-p006",
+            "kind": "paragraph",
+            "text": "\"My word! then I'll go too,\" said Silly Hans; and the brothers laughed at him and rode away."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-02",
+        "heading": "Silly Hans",
+        "blocks": [
+          {
+            "id": "c-p007",
+            "kind": "paragraph",
+            "text": "\"Father, let me have a horse,\" said Silly Hans. \"I should like so much to get married. If she takes me, she takes me; and if she doesn't take me, I will take her for all that.\""
+          },
+          {
+            "id": "c-p008",
+            "kind": "paragraph",
+            "text": "\"What nonsense!\" said his father; \"I sha'n't give you a horse, Why, you can't talk properly. No; your brothers are fine specimens of what young fellows ought to be.\""
+          },
+          {
+            "id": "c-p009",
+            "kind": "paragraph",
+            "text": "\"If I can't have a horse,\" said Silly Hans, \"I'll take the billy-goat; he's mine, and he carries me very well.\" And so he jumped astride the billy-goat, stuck his heels into its side, and set off along the highroad. \"Heigh! what a pace! I am coming,\" said Silly Hans, and sang away till you heard him far and wide."
+          },
+          {
+            "id": "c-p010",
+            "kind": "paragraph",
+            "text": "But the brothers rode quietly on in front; they did not speak a word; they were thinking over all the clever sayings with which they would have to be prepared, for they intended to be so very smart, you know."
+          },
+          {
+            "id": "c-p011",
+            "kind": "paragraph",
+            "text": "\"Hullo!\" shouted Silly Hans, \"here I am. Just look what I have found in the highroad!\" and he showed them a dead crow which he had found."
+          },
+          {
+            "id": "c-p012",
+            "kind": "paragraph",
+            "text": "\"Blockhead!\" they said, \"what are you going to do with that?\""
+          },
+          {
+            "id": "c-p013",
+            "kind": "paragraph",
+            "text": "\"I'll make a present of it to the king's daughter.\""
+          },
+          {
+            "id": "c-p014",
+            "kind": "paragraph",
+            "text": "\"Yes, do so by all means,\" they said, as they laughed and rode on."
+          },
+          {
+            "id": "c-p015",
+            "kind": "paragraph",
+            "text": "\"Hullo! here I am! Just look what I have found now; you don't find that every day in the highroad.\""
+          },
+          {
+            "id": "c-p016",
+            "kind": "paragraph",
+            "text": "And the brothers turned round again to see what it was."
+          },
+          {
+            "id": "c-p017",
+            "kind": "paragraph",
+            "text": "\"Blockhead!\" they said, \"that's an old wooden clog, and the upper leather is gone. Is the king's daughter going to have that as well?\""
+          },
+          {
+            "id": "c-p018",
+            "kind": "paragraph",
+            "text": "\"That she shall,\" said Silly Hans; and the brothers laughed and rode on, and got a long way ahead."
+          },
+          {
+            "id": "c-p019",
+            "kind": "paragraph",
+            "text": "\"Hullo! here I am!\" shouted Silly Hans; \"I am really in luck's way. Heigh-ho! This is really wonderful!\""
+          },
+          {
+            "id": "c-p020",
+            "kind": "paragraph",
+            "text": "\"What have you found now?\" asked the brothers."
+          },
+          {
+            "id": "c-p021",
+            "kind": "paragraph",
+            "text": "\"Oh,\" said Silly Hans, \"it is hardly worth mentioning, but how pleased the king's daughter will be!\""
+          },
+          {
+            "id": "c-p022",
+            "kind": "paragraph",
+            "text": "\"Ugh!\" said the brothers; \"why; that's mud just thrown up from the ditch.\""
+          },
+          {
+            "id": "c-p023",
+            "kind": "paragraph",
+            "text": "\"Yes, that's what it is,\" said Silly Hans; \"and it is of the finest sort—so fine that you can't hold it between your fingers;\" and so he filled his pocket with it."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-03",
+        "heading": "Silly Hans",
+        "blocks": [
+          {
+            "id": "c-p024",
+            "kind": "paragraph",
+            "text": "But the brothers rode on as fast as their horses' legs could carry them, and thus they arrived at the city gate an hour earlier than Hans. Here the suitors received numbers in the order in which they arrived, and were then placed in rows of six each, and placed so closely that they could not even move their arms, which was a very good thing, for otherwise they would have cut each other's backs to pieces, for the one was standing in front of the other."
+          },
+          {
+            "id": "c-p025",
+            "kind": "paragraph",
+            "text": "All the other inhabitants of the country stood round about the palace, right up to the windows, to see the king's daughter receive the suitors. As they entered the room, one by one, the power of speech seemed to desert them."
+          },
+          {
+            "id": "c-p026",
+            "kind": "paragraph",
+            "text": "\"No good,\" said the king's daughter. \"Away with you!\""
+          },
+          {
+            "id": "c-p027",
+            "kind": "paragraph",
+            "text": "Now came the turn of the brother who knew the dictionary by heart, but he had forgotten it all while standing in the row; the floor creaked at each step he took, and the ceiling was of looking-glass, so that he could see himself standing on his head, and at every window there were three clerks and an alderman, who wrote down everything that was said, so that it could get into the papers at once, and be sold for a penny at the street corner. It was really terrible, and, moreover, they had put so much fire in the stove that the drum was red-hot."
+          },
+          {
+            "id": "c-p028",
+            "kind": "paragraph",
+            "text": "\"It's dreadfully hot in here,\" said the suitor."
+          },
+          {
+            "id": "c-p029",
+            "kind": "paragraph",
+            "text": "\"Yes, that's because my father is roasting chickens to-day,\" said the king's daughter."
+          },
+          {
+            "id": "c-p030",
+            "kind": "paragraph",
+            "text": "Bah! there he stood; he had not expected to be spoken to in that way; he did not know what to say, although he wanted to say something clever. Bah!"
+          },
+          {
+            "id": "c-p031",
+            "kind": "paragraph",
+            "text": "\"No good,\" said the king's daughter. \"Go away;\" and so he had to go."
+          },
+          {
+            "id": "c-p032",
+            "kind": "paragraph",
+            "text": "Next came his brother."
+          },
+          {
+            "id": "c-p033",
+            "kind": "paragraph",
+            "text": "\"There's a dreadful heat in here,\" he said."
+          },
+          {
+            "id": "c-p034",
+            "kind": "paragraph",
+            "text": "\"Yes, we are roasting chickens to-day,\" said the king's daughter."
+          },
+          {
+            "id": "c-p035",
+            "kind": "paragraph",
+            "text": "\"Beg your par—\" he said; and all the clerks wrote down \"Beg your par—.\""
+          },
+          {
+            "id": "c-p036",
+            "kind": "paragraph",
+            "text": "\"No good,\" said the king's daughter. \"Go away.\""
+          },
+          {
+            "id": "c-p037",
+            "kind": "paragraph",
+            "text": "Then came Silly Hans, riding his billy-goat right into the room. \"What a sweltering heat!\" he said."
+          },
+          {
+            "id": "c-p038",
+            "kind": "paragraph",
+            "text": "\"That's because I am roasting chickens,\" said the king's daughter."
+          },
+          {
+            "id": "c-p039",
+            "kind": "paragraph",
+            "text": "\"That's lucky,\" said Silly Hans. \"I suppose I can get a crow roasted here, then?\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-04",
+        "heading": "Silly Hans",
+        "blocks": [
+          {
+            "id": "c-p040",
+            "kind": "paragraph",
+            "text": "\"That you may,\" said the king's daughter; \"but have you got anything to roast it in, for I have neither pot nor pan.\""
+          },
+          {
+            "id": "c-p041",
+            "kind": "paragraph",
+            "text": "\"That I have,\" said Silly Hans. \"Here's a cooking apparatus with a tin handle;\" and so he pulled out the old wooden clog and placed the crow on it."
+          },
+          {
+            "id": "c-p042",
+            "kind": "paragraph",
+            "text": "\"That's enough for one meal,\" said the king's daughter; \"but where shall you get the dripping from?\""
+          },
+          {
+            "id": "c-p043",
+            "kind": "paragraph",
+            "text": "\"I have it in my pocket,\" said Silly Hans. \"I have got so much that I don't mind if I spill some of it; \"and so he took a little of the mud out of his pocket and basted the crow with it."
+          },
+          {
+            "id": "c-p044",
+            "kind": "paragraph",
+            "text": "\"That's what I like,\" said the king's daughter. \"You can give one an answer, at any rate, and you can speak; and so I will have you for my husband. But do you know that every word we say and have said is written down, and will appear in the paper to-morrow? At every window you will see three clerks and an old alderman, and the alderman is the worst of all, for he doesn't understand anything.\" She said this to frighten Hans, and all the clerks giggled and upset the ink on the floor."
+          },
+          {
+            "id": "c-p045",
+            "kind": "paragraph",
+            "text": "\"Oh, these are the gentlemen, are they?\" said Silly Hans; \"then I suppose I must give the alderman the best;\" and so he turned out his pocket and flung the mud right into his face."
+          },
+          {
+            "id": "c-p046",
+            "kind": "paragraph",
+            "text": "\"That was clever,\" said the king's daughter; \"I could not have done it. But I shall learn it right enough.\""
+          },
+          {
+            "id": "c-p047",
+            "kind": "paragraph",
+            "text": "And so Silly Hans was made king, and got a wife and a crown, and sat on a throne, all of which we have read about in the alderman's paper — and that's one you can't depend upon."
+          }
+        ]
+      }
+    ],
+    "readerNote": "Historical humour includes insulting names, a found dead crow, pretend cooking and mud thrown at an official; Modern preserves the absurd quick wit without animal remains or humiliation. Princess chooses her partner."
+  },
+  "modern": {
+    "age": "7+",
+    "language": "UK English",
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "Two clever brothers",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "An old squire lived in the country with three sons. Two of them were very clever at remembering things, and they wanted everybody to know it. The youngest was called Silly Hans because he did not learn things the way they did."
+          },
+          {
+            "id": "m-p002",
+            "text": "The king's daughter had announced that she would choose someone who could speak honestly and cleverly for himself. The two elder brothers decided they would each try to win her heart."
+          },
+          {
+            "id": "m-p003",
+            "text": "One brother learnt the dictionary and three years' worth of newspapers by heart. The other studied all the rules of the town and even learnt to embroider. They thought they were ready for anything."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "Hans and his billy-goat",
+        "blocks": [
+          {
+            "id": "m-p004",
+            "text": "Their father gave the brothers a splendid black horse and a splendid white one. As the servants gathered to watch them ride away, Hans asked where they were going."
+          },
+          {
+            "id": "m-p005",
+            "text": "‘To meet the princess!’ they replied. ‘You wouldn't stand a chance!’ Hans wanted to meet her too, but when his father refused him a horse, he said, ‘Very well! My billy-goat will take me.’ And off he rode, singing cheerfully."
+          },
+          {
+            "id": "m-p006",
+            "text": "His brothers rode ahead in silence, thinking about what they would say. Hans caught up with them with a beautiful black crow feather he had found in the road. ‘Look what I've found!’ he cried. They laughed at him."
+          },
+          {
+            "id": "m-p007",
+            "text": "Next he found an old wooden clog without its leather top, and finally some squelchy fine mud. His brothers could not imagine what he wanted with any of these things. Hans tucked them away and followed."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "At the palace",
+        "blocks": [
+          {
+            "id": "m-p008",
+            "text": "So many people wanted to meet the princess that they were all given numbers and told to stand in rows. Inside the palace, the floor creaked and the mirrored ceiling made everyone look as if they were standing on their heads."
+          },
+          {
+            "id": "m-p009",
+            "text": "The first clever brother went in. He had forgotten every clever word he had memorised. ‘It's hot in here,’ he managed to say. ‘Yes,’ said the princess, ‘we're cooking supper.’ The brother could think of no reply."
+          },
+          {
+            "id": "m-p010",
+            "text": "The second brother fared no better. He tried to begin a very grand sentence, but only managed ‘Beg your par—’. The princess politely invited him to go."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "An unexpected conversation",
+        "blocks": [
+          {
+            "id": "m-p011",
+            "text": "Then Hans arrived on his billy-goat and greeted the princess. ‘It's certainly warm in here!’ he said. ‘We're cooking supper,’ she replied."
+          },
+          {
+            "id": "m-p012",
+            "text": "‘How lucky!’ said Hans. ‘I'll make a pretend feast too.’ When she asked what he would use for a cooking pan, Hans pulled out the clog. He placed the feather on it. ‘A fine pretend roast!’ he said."
+          },
+          {
+            "id": "m-p013",
+            "text": "‘What about the sauce?’ asked the princess, amused. Hans took a little of the mud from his pocket and explained that it was his pretend sauce. The princess laughed. At last someone could keep a conversation going instead of just repeating clever words."
+          },
+          {
+            "id": "m-p014",
+            "text": "She pointed to the three clerks and the alderman by the window, who were writing everything down for the newspaper. Hans bowed to them and made a playful little muddy mark on a scrap of paper, declaring it his official signature. The clerks giggled."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "The cleverest person of all",
+        "blocks": [
+          {
+            "id": "m-p015",
+            "text": "The princess decided she enjoyed Hans's quick wit and straightforward manner. Hans liked her sense of humour too. They chose to get to know one another, and later they decided to marry."
+          },
+          {
+            "id": "m-p016",
+            "text": "So Hans, whom everybody had called silly, eventually became king. The alderman's newspaper printed the whole story. But as Hans might have said, you mustn't believe every single thing you read in the papers!"
+          }
+        ]
+      }
+    ],
+    "characterContinuity": "Adult Hans brown hair, modest teal coat, friendly white-brown billy-goat, black-feather prop, wooden clog and mud. Two adult elder brothers in elegant different coats with black and white horses. Princess adult with gown and circlet, warmly witty, makes own choice. Squire, three clerks and alderman consistent. No animal carcass, abuse, real mud cooking or mud splashed onto a person."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "original-01",
+      "anchor": "cover",
+      "prompt": "Hans smiling on friendly billy-goat en route to fairy-tale Danish palace, two older brothers on black and white horses distant, feather/clog/mud motif subtle, no text.",
+      "alt": "Hans rides a goat towards a royal palace.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-02",
+      "anchor": "m-p001",
+      "prompt": "Three adult brothers in old Danish manor, Hans free-spirited brown-haired in modest teal coat, older brothers in contrasting elegant coats, father elderly.",
+      "alt": "The old squire and his three sons.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-03",
+      "anchor": "m-p003",
+      "prompt": "Older brothers studying dictionary, newspapers and embroidery, comically serious faces.",
+      "alt": "Two brothers study hard before visiting the princess.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-04",
+      "anchor": "m-p004",
+      "prompt": "Black and white horses in manor courtyard, servants and father, Hans standing nearby with goat.",
+      "alt": "The brothers prepare their splendid horses.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-05",
+      "anchor": "m-p005",
+      "prompt": "Hans cheerfully rides friendly white-and-brown billy-goat on country road, no spurs or harm.",
+      "alt": "Hans goes to the palace on his billy-goat.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-06",
+      "anchor": "m-p006",
+      "prompt": "Hans finds loose black feather on roadside, brothers on horses amused, no animal remains.",
+      "alt": "Hans finds a black feather in the road.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-07",
+      "anchor": "m-p007",
+      "prompt": "Hans collects old wooden clog and small patch of mud, no dirt near food or mouth, playful expression.",
+      "alt": "Hans discovers a clog and a patch of mud.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-08",
+      "anchor": "m-p008",
+      "prompt": "Palace suitors standing in orderly queue, mirrored ceiling reflects figures, ornate Danish setting.",
+      "alt": "A long queue of visitors waits to meet the princess.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-09",
+      "anchor": "m-p009",
+      "prompt": "First brother cannot answer amused adult princess seated on throne, clerks at windows, no humiliation.",
+      "alt": "One brother struggles to find words.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-10",
+      "anchor": "m-p011",
+      "prompt": "Hans enters politely with goat at doorway, princess smiles, ornate hall.",
+      "alt": "The princess welcomes Hans and his goat.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-11",
+      "anchor": "m-p012",
+      "prompt": "Hans shows feather on wooden clog as pretend feast, tiny mud patch in separate paper, no real eating or cooking.",
+      "alt": "Hans makes a funny pretend feast.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-12",
+      "anchor": "m-p014",
+      "prompt": "Hans makes a muddy mark as mock signature on scrap of paper, clerks laugh, no throwing at people.",
+      "alt": "Hans gives the clerks a humorous signature.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-13",
+      "anchor": "m-p015",
+      "prompt": "Adult Hans and princess speaking happily in palace garden, respectful distance and warm friendship.",
+      "alt": "Hans and the princess enjoy talking together.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-14",
+      "anchor": "m-p016",
+      "prompt": "Adult Hans and princess as king and queen, newspaper in court, warm celebration.",
+      "alt": "Hans and the princess sit together as rulers.",
+      "status": "planned only; no generated asset"
+    }
+  ],
+  "historicArt": [
+    {
+      "pdfLeaf": 288,
+      "printedPage": 256,
+      "description": "Royal proclamation / herald frontispiece",
+      "classicAnchor": null,
+      "disposition": "qualified Classic cover candidate",
+      "assetStatus": "Physical source contact sheet inspected; final individual crop/dimensions and reader placement QA pending."
+    },
+    {
+      "pdfLeaf": 289,
+      "printedPage": 257,
+      "description": "Ornamental opening headpiece",
+      "classicAnchor": "c-p001",
+      "disposition": "held; small decorative details need close review",
+      "assetStatus": "Physical source contact sheet inspected; final individual crop/dimensions and reader placement QA pending."
+    },
+    {
+      "pdfLeaf": 290,
+      "printedPage": 258,
+      "description": "Hans riding goat and showing his find",
+      "classicAnchor": "c-p011",
+      "disposition": "held; dead crow",
+      "assetStatus": "Physical source contact sheet inspected; final individual crop/dimensions and reader placement QA pending."
+    },
+    {
+      "pdfLeaf": 291,
+      "printedPage": 259,
+      "description": "Hans's pretend cooking with clog and dead crow",
+      "classicAnchor": "c-p041",
+      "disposition": "held; depiction of animal remains",
+      "assetStatus": "Physical source contact sheet inspected; final individual crop/dimensions and reader placement QA pending."
+    },
+    {
+      "pdfLeaf": 294,
+      "printedPage": 262,
+      "description": "Court official closing vignette after mud thrown",
+      "classicAnchor": "c-p045",
+      "disposition": "held; exact action/child-suitability not sufficiently clear",
+      "assetStatus": "Physical source contact sheet inspected; final individual crop/dimensions and reader placement QA pending."
+    }
+  ],
+  "promotionGate": {
+    "publicationEnabled": false,
+    "activationEnabled": false,
+    "requires": "Actual original generated artwork, final historic crop/asset reviews, independent visual continuity and protected CI, root release approval."
+  }
+}
