@@ -1,0 +1,14 @@
+{
+	"status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+	"name": "sh2-b06-the-shepherdess-and-the-chimney-sweep-08-return-home-v02.png",
+	"driveFileId": "1DCBNdCrMUPSyrTABFxSrn2Gx-eOQ5kSx",
+	"driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+	"sourceSha256": "2c052c525488ebde2dd798ccc92819de05592c7a3107abff1df5526c6bfd90ed",
+	"sourceMd5": "1e600777498e4581edfe7f5cad4e4181",
+	"sourceBytes": 3271497,
+	"sourceDimensions": [
+		1536,
+		1024
+	],
+	"visualQA": "v1 rejected missing integral ceramic rose bases and extra jar; corrected v2 both separate visible matching ceramic bases, jar gone, same figurines and resting props, glowing home window and safe broad ledge, no climbing."
+}
