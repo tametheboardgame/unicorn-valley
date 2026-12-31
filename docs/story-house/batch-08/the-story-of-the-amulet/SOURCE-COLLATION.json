@@ -1,0 +1,155 @@
+{
+  "stage": "source-text-only",
+  "source": "Project Gutenberg #837, digital named transcription of E. Nesbit’s The Story of the Amulet (1906 original publication)",
+  "sourceUrl": "https://www.gutenberg.org/cache/epub/837/pg837-images.html",
+  "sha256": "18ac8fe6ac5d580f395bc99b8a8a4590e9e26228088ee08e64f8fd8c94d21a09",
+  "bytes": 456930,
+  "dedication": "TO Dr Wallis Budge of the British Museum as a small token of gratitude for his unfailing kindness and help in the making of it",
+  "chapters": [
+    {
+      "chapterId": "chapter-01",
+      "heading": "CHAPTER I. THE PSAMMEAD",
+      "paragraphs": 113,
+      "figures": 0,
+      "verseOrLineBreaks": 1,
+      "normalizedLexicalTokens": 4938
+    },
+    {
+      "chapterId": "chapter-02",
+      "heading": "CHAPTER II. THE HALF AMULET",
+      "paragraphs": 128,
+      "figures": 2,
+      "verseOrLineBreaks": 0,
+      "normalizedLexicalTokens": 3846
+    },
+    {
+      "chapterId": "chapter-03",
+      "heading": "CHAPTER III. THE PAST",
+      "paragraphs": 109,
+      "figures": 0,
+      "verseOrLineBreaks": 0,
+      "normalizedLexicalTokens": 3583
+    },
+    {
+      "chapterId": "chapter-04",
+      "heading": "CHAPTER IV. EIGHT THOUSAND YEARS AGO",
+      "paragraphs": 135,
+      "figures": 0,
+      "verseOrLineBreaks": 0,
+      "normalizedLexicalTokens": 4595
+    },
+    {
+      "chapterId": "chapter-05",
+      "heading": "CHAPTER V. THE FIGHT IN THE VILLAGE",
+      "paragraphs": 122,
+      "figures": 1,
+      "verseOrLineBreaks": 0,
+      "normalizedLexicalTokens": 3916
+    },
+    {
+      "chapterId": "chapter-06",
+      "heading": "CHAPTER VI. THE WAY TO BABYLON",
+      "paragraphs": 153,
+      "figures": 0,
+      "verseOrLineBreaks": 5,
+      "normalizedLexicalTokens": 4811
+    },
+    {
+      "chapterId": "chapter-07",
+      "heading": "CHAPTER VII. “THE DEEPEST DUNGEON BELOW THE CASTLE MOAT”",
+      "paragraphs": 185,
+      "figures": 0,
+      "verseOrLineBreaks": 2,
+      "normalizedLexicalTokens": 5430
+    },
+    {
+      "chapterId": "chapter-08",
+      "heading": "CHAPTER VIII. THE QUEEN IN LONDON",
+      "paragraphs": 238,
+      "figures": 1,
+      "verseOrLineBreaks": 1,
+      "normalizedLexicalTokens": 6012
+    },
+    {
+      "chapterId": "chapter-09",
+      "heading": "CHAPTER IX. ATLANTIS",
+      "paragraphs": 197,
+      "figures": 0,
+      "verseOrLineBreaks": 0,
+      "normalizedLexicalTokens": 5099
+    },
+    {
+      "chapterId": "chapter-10",
+      "heading": "CHAPTER X. THE LITTLE BLACK GIRL AND JULIUS CAESAR",
+      "paragraphs": 178,
+      "figures": 0,
+      "verseOrLineBreaks": 0,
+      "normalizedLexicalTokens": 4634
+    },
+    {
+      "chapterId": "chapter-11",
+      "heading": "CHAPTER XI. BEFORE PHARAOH",
+      "paragraphs": 211,
+      "figures": 0,
+      "verseOrLineBreaks": 0,
+      "normalizedLexicalTokens": 6105
+    },
+    {
+      "chapterId": "chapter-12",
+      "heading": "CHAPTER XII. THE SORRY-PRESENT AND THE EXPELLED LITTLE BOY",
+      "paragraphs": 222,
+      "figures": 0,
+      "verseOrLineBreaks": 3,
+      "normalizedLexicalTokens": 5690
+    },
+    {
+      "chapterId": "chapter-13",
+      "heading": "CHAPTER XIII. THE SHIPWRECK ON THE TIN ISLANDS",
+      "paragraphs": 185,
+      "figures": 0,
+      "verseOrLineBreaks": 0,
+      "normalizedLexicalTokens": 4841
+    },
+    {
+      "chapterId": "chapter-14",
+      "heading": "CHAPTER XIV. THE HEART’S DESIRE",
+      "paragraphs": 207,
+      "figures": 0,
+      "verseOrLineBreaks": 0,
+      "normalizedLexicalTokens": 5982
+    }
+  ],
+  "totals": {
+    "paragraphs": 2383,
+    "figures": 4,
+    "verseOrLineBreaks": 12,
+    "normalizedLexicalTokens": 69482
+  },
+  "comparator": {
+    "source": "The Story of the Amulet, New York E. P. Dutton & Company, 1907, IA storyofamulet00nesb_0 digital OCR of physical book",
+    "url": "https://archive.org/details/storyofamulet00nesb_0",
+    "ocrUrl": "https://archive.org/download/storyofamulet00nesb_0/storyofamulet00nesb_0_djvu.txt",
+    "sha256": "866c21f235d6df3301488d14ecf6babf07c9b2a1bb85fca5423ac960781a3753",
+    "bytes": 485587,
+    "method": "Normalize alphabetic words; compare PG chapter five-word shingles against complete OCR after contents, repair OCR end-line hyphens only; checks rough narrative corroboration, NOT direct page collation or identical edition",
+    "results": [
+      "1 5068 94.43 there were once four children who spent their summer holidays in a | t do anything else it can tell us about megatheriums and things",
+      "2 4015 93.82 long ago that is to say last summer the children finding themselves | and to bind him with the chains of honour and upright dealing",
+      "3 3661 95.0 the learned gentleman had let his dinner get quite cold it was | to stay in the past for ever and ever wouldn t it",
+      "4 4699 93.87 next morning anthea got old nurse to allow her to take up | it now we ve just got to stay and see it out",
+      "5 3986 94.17 here was a horrible position four english children whose proper date was | went for a mile walk before he went back to his work",
+      "6 4952 93.65 how many miles to babylon three score and ten can i get | her neck you silly cuckoo crikey robert repeated in heart broken undertones",
+      "7 5554 93.24 the queen threw three of the red and gold embroidered cushions off | enough mother always says you oughtn t to wear out your welcome",
+      "8 6201 93.42 now tell us what happened to you said cyril to jane when | too thankful that the psammead was not there to grant his wish",
+      "9 5210 94.14 you will understand that the adventure of the babylonian queen in london | right on both points the learned gentleman did and he never did",
+      "10 4766 92.92 a great city swept away by the sea a beautiful country devastated | again suddenly being left in the past everyone remembered this afterwards when",
+      "11 6280 93.85 it was the day after the adventure of julius caesar and the | by it jane meant the adventure of the priest and the soldier",
+      "12 5904 93.41 look here said cyril sitting on the dining table and swinging his | said old nurse if only you don t catch your deather cold",
+      "13 4959 93.4 blue and red said jane softly make purple not always they don | plainly exactly what it was that would happen on that memorable date",
+      "14 6122 90.09 if i only had time i could tell you lots of things | things i never saw before the dear children the dear dear children"
+    ],
+    "notes": "1907 physical OCR title credits Millar and lists all fourteen chapters, pp15–374; original dedication and final sentence corroborated. OCR noise, American punctuation and edition variation prevent exact first-edition assertion."
+  },
+  "blockedPhysical1906": "Indiana University 1906 London T Fisher Unwin 374-page digital witness identified from its catalogue but direct site human-verification gate; not bypassed. IA metadata candidate bwb_P9-AHD-371 dated 1906 actually modern Wildside Press reprint from OCR title page; excluded. Wikisource direct 403; not retried.",
+  "sourceTextPolicy": "All PG narrative paragraph text, 14 true chapter headings, dedication, 12 verse/line-break blocks and four actual integral source figure placeholders retained; italic typography flattened in this checkpoint; no modern front/closing boilerplate. Original wording and dated terms retained Classic only; no fake continuation headings."
+}
