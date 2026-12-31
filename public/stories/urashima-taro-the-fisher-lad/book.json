@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 2,
+  "id": "urashima-taro-the-fisher-lad",
+  "title": "Urashima Taro, the Fisher Lad",
+  "description": "A kind Japanese fisherman saves a turtle and discovers an enchanted palace beneath the sea, where time passes in a wondrous and sorrowful way.",
+  "catalogueBlurb": "A rescue, an underwater kingdom and a mysterious sealed box change the life of a young fisherman.",
+  "cover": {
+    "path": "illustrations/generated/urashima-taro-the-fisher-lad-03-underwater-journey.webp",
+    "alt": "The huge enchanted turtle carries Urashima through the blue water towards the palace."
+  },
+  "coverSets": [
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/urashima-taro-the-fisher-lad-03-underwater-journey.webp",
+        "alt": "The huge enchanted turtle carries Urashima through the blue water towards the palace."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Nine selected original illustrations, with exact source/Drive and materialised WebP hashes, individual visual continuity review and matching Modern and Classic placements. Historical artwork omitted because Kakuzo Fujiyama’s UK rights remain unresolved."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "kindness", "illustrated"],
+  "discovery": {
+    "format": "Picture Book",
+    "genres": ["Adventure", "Classics", "Fantasy"],
+    "audiences": ["Read Together", "Early Reader", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "draft"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Traditional Japanese tale, retold by Quill",
+      "readingMode": "paged-picture-book",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "Original Everhorn adaptation based on Yei Theodora Ozaki, The Japanese Fairy Book, E. P. Dutton & Co., New York, 1903, pp26–42. Actual Cornell University Library scan, complete tale.",
+          "sourceUrl": "https://archive.org/details/cu31924023423464",
+          "notes": "Original age-seven retelling retains kindness, magic, free adult marriage, time passage, parental loss and tragic ending; no graphic violence, no false reunion."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Nine selected original illustrations, with exact source/Drive and materialised WebP hashes, individual visual continuity review and matching Modern and Classic placements. Historical artwork omitted because Kakuzo Fujiyama’s UK rights remain unresolved."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House reading edition"
+        },
+        "originalPublicationYear": 1903,
+        "curatorNotes": "Original age-seven retelling; preserves sad ending without graphic depiction."
+      },
+      "chapters": [
+        {
+          "id": "kindness",
+          "title": "A Kind Fisherman",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "turtle-returns",
+          "title": "A Voice Across the Sea",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "underwater-journey",
+          "title": "Through the Water",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "palace",
+          "title": "The Palace of the Sea King",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "celebration",
+          "title": "A Joyful Celebration",
+          "path": "chapters/05.md"
+        },
+        {
+          "id": "four-seasons",
+          "title": "The Garden of Four Seasons",
+          "path": "chapters/06.md"
+        },
+        {
+          "id": "farewell",
+          "title": "The Precious Box",
+          "path": "chapters/07.md"
+        },
+        {
+          "id": "changed-village",
+          "title": "A Village Changed by Time",
+          "path": "chapters/08.md"
+        },
+        {
+          "id": "purple-mist",
+          "title": "The Secret of the Tamate-Bako",
+          "path": "chapters/09.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Nine selected original illustrations, with exact source/Drive and materialised WebP hashes, individual visual continuity review and matching Modern and Classic placements. Historical artwork omitted because Kakuzo Fujiyama’s UK rights remain unresolved."
+          },
+          "chapters": [
+            {
+              "chapterId": "kindness",
+              "illustrations": [
+                {
+                  "id": "generated-01-kindness",
+                  "blockId": "m01-p06",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-01-kindness.webp",
+                  "alt": "Urashima gently saves the little turtle on the shore.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "turtle-returns",
+              "illustrations": [
+                {
+                  "id": "generated-02-turtle-returns",
+                  "blockId": "m02-p03",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-02-turtle-returns.webp",
+                  "alt": "The grateful turtle surprises Urashima by speaking to him by his boat.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "underwater-journey",
+              "illustrations": [
+                {
+                  "id": "generated-03-underwater-journey",
+                  "blockId": "m03-p04",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-03-underwater-journey.webp",
+                  "alt": "The huge enchanted turtle carries Urashima through the blue water towards the palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "palace",
+              "illustrations": [
+                {
+                  "id": "generated-04-palace",
+                  "blockId": "m04-p07",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-04-palace.webp",
+                  "alt": "Princess Otohime welcomes Urashima in the enchanted sea palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "celebration",
+              "illustrations": [
+                {
+                  "id": "generated-05-celebration",
+                  "blockId": "m05-p05",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-05-celebration.webp",
+                  "alt": "Urashima and Otohime celebrate together at the Sea King’s palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "four-seasons",
+              "illustrations": [
+                {
+                  "id": "generated-06-four-seasons",
+                  "blockId": "m06-p03",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-06-four-seasons.webp",
+                  "alt": "Otohime shows Urashima a single garden with spring, summer, autumn and winter all together.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "farewell",
+              "illustrations": [
+                {
+                  "id": "generated-07-farewell",
+                  "blockId": "m07-p05",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-07-farewell.webp",
+                  "alt": "Otohime gives Urashima the sealed treasure box before he goes home.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "changed-village",
+              "illustrations": [
+                {
+                  "id": "generated-08-changed-village",
+                  "blockId": "m08-p05",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-08-changed-village.webp",
+                  "alt": "Urashima learns from a village resident that three hundred years have passed.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "purple-mist",
+              "illustrations": [
+                {
+                  "id": "generated-09-purple-mist",
+                  "blockId": "m09-p05",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-09-purple-mist.webp",
+                  "alt": "Three wisps of purple mist rise from the open box as Urashima grows old.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic Text",
+      "author": "Yei Theodora Ozaki",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Yei Theodora Ozaki, The Japanese Fairy Book, E. P. Dutton & Co., New York, 1903, pp26–42. Actual Cornell University Library scan, complete tale.",
+          "sourceUrl": "https://archive.org/details/cu31924023423464",
+          "notes": "Complete named 1903 physical text visually collated; source footnote and print typos retained. 4234 exact normalized narrative tokens. Ozaki died 1932; source author Sadanami Sanjin (Sazanami Iwaya) died 1933; UK/US public domain."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Nine selected original illustrations, with exact source/Drive and materialised WebP hashes, individual visual continuity review and matching Modern and Classic placements. Historical artwork omitted because Kakuzo Fujiyama’s UK rights remain unresolved."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House reading edition"
+        },
+        "originalPublicationYear": 1903,
+        "curatorNotes": "Original 1903 language and events retained, including tragic death and historical final moral. Original modern artwork is not historic."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Story of Urashima Taro, the Fisher Lad",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-08.md"
+        },
+        {
+          "id": "page-09",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-09.md"
+        },
+        {
+          "id": "page-10",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-10.md"
+        },
+        {
+          "id": "page-11",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-11.md"
+        },
+        {
+          "id": "page-12",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-12.md"
+        },
+        {
+          "id": "page-13",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-13.md"
+        },
+        {
+          "id": "page-14",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-14.md"
+        },
+        {
+          "id": "page-15",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-15.md"
+        },
+        {
+          "id": "page-16",
+          "title": "The Story of Urashima Taro, the Fisher Lad (continued)",
+          "path": "editions/full-classic/pages/page-16.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "modern",
+          "label": "Modern",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Nine selected original illustrations, with exact source/Drive and materialised WebP hashes, individual visual continuity review and matching Modern and Classic placements. Historical artwork omitted because Kakuzo Fujiyama’s UK rights remain unresolved."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-01-kindness",
+                  "blockId": "c-p013",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-01-kindness.webp",
+                  "alt": "Urashima gently saves the little turtle on the shore.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-02-turtle-returns",
+                  "blockId": "c-p022",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-02-turtle-returns.webp",
+                  "alt": "The grateful turtle surprises Urashima by speaking to him by his boat.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-03-underwater-journey",
+                  "blockId": "c-p042",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-03-underwater-journey.webp",
+                  "alt": "The huge enchanted turtle carries Urashima through the blue water towards the palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-04-palace",
+                  "blockId": "c-p053",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-04-palace.webp",
+                  "alt": "Princess Otohime welcomes Urashima in the enchanted sea palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-09",
+              "illustrations": [
+                {
+                  "id": "generated-05-celebration",
+                  "blockId": "c-p056",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-05-celebration.webp",
+                  "alt": "Urashima and Otohime celebrate together at the Sea King’s palace.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-10",
+              "illustrations": [
+                {
+                  "id": "generated-06-four-seasons",
+                  "blockId": "c-p062",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-06-four-seasons.webp",
+                  "alt": "Otohime shows Urashima a single garden with spring, summer, autumn and winter all together.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-12",
+              "illustrations": [
+                {
+                  "id": "generated-07-farewell",
+                  "blockId": "c-p077",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-07-farewell.webp",
+                  "alt": "Otohime gives Urashima the sealed treasure box before he goes home.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-14",
+              "illustrations": [
+                {
+                  "id": "generated-08-changed-village",
+                  "blockId": "c-p094",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-08-changed-village.webp",
+                  "alt": "Urashima learns from a village resident that three hundred years have passed.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-16",
+              "illustrations": [
+                {
+                  "id": "generated-09-purple-mist",
+                  "blockId": "c-p099",
+                  "path": "illustrations/generated/urashima-taro-the-fisher-lad-09-purple-mist.webp",
+                  "alt": "Three wisps of purple mist rise from the open box as Urashima grows old.",
+                  "placement": "full-width",
+                  "width": 1536,
+                  "height": 1024,
+                  "caption": "Original modern illustration for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

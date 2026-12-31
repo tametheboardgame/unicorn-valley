@@ -1,10 +1,10 @@
 {
   "titleId": "urashima-taro-the-fisher-lad",
-  "status": "blocked_imagegen_429",
+  "status": "title-assets-qualified-hidden",
   "imagegenResetEpoch": 1798678177,
   "imagegenResetUtc": "2026-12-31T00:49:37Z",
   "plannedModernImages": 9,
-  "committedModernImages": 0,
+  "committedModernImages": 9,
   "historicImages": 0,
   "coverScene": "03-underwater-journey",
   "referenceOrder": [

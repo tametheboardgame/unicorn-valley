@@ -1,8 +1,9 @@
 {
   "titleId": "urashima-taro-the-fisher-lad",
-  "status": "source-exact-awaiting-wif",
+  "status": "title-assets-qualified-hidden",
   "selectedCount": 9,
   "retiredCount": 2,
+  "allSelectedExact": true,
   "assets": [
     {
       "scene": "01-kindness",
@@ -26,7 +27,19 @@
       "revision": 1,
       "modernChapter": "kindness",
       "classicAnchor": "c-p013",
-      "visualReview": "Actual selected source PNG reviewed; final WIF output still pending."
+      "visualReview": "Actual selected PNG reviewed by producer; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+      "materialisedProof": {
+        "scene": "01-kindness",
+        "commit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+        "bytes": 487338,
+        "sha256": "a453798a3378ad27316fe3d07b9e32410a5eb3fc2950dfef2768c7c9a955f323",
+        "gitBlobSha": "737d1e0de42739651824379470147dc2343e8dae",
+        "width": 1536,
+        "height": 1024,
+        "file": "urashima-taro-the-fisher-lad-01-kindness.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "02-turtle-returns",
@@ -50,7 +63,19 @@
       "revision": 1,
       "modernChapter": "turtle-returns",
       "classicAnchor": "c-p022",
-      "visualReview": "Actual selected source PNG reviewed; final WIF output still pending."
+      "visualReview": "Actual selected PNG reviewed by producer; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+      "materialisedProof": {
+        "scene": "02-turtle-returns",
+        "commit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+        "bytes": 458646,
+        "sha256": "01154de19c8042a7b18623e5563f11225f080c343ddde7de8ab8151cbe52c670",
+        "gitBlobSha": "8d98fe503e11a9ed4523c2d7ad5992fae0c82a00",
+        "width": 1536,
+        "height": 1024,
+        "file": "urashima-taro-the-fisher-lad-02-turtle-returns.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "03-underwater-journey",
@@ -74,7 +99,19 @@
       "revision": 1,
       "modernChapter": "underwater-journey",
       "classicAnchor": "c-p042",
-      "visualReview": "Actual selected source PNG reviewed; final WIF output still pending."
+      "visualReview": "Actual selected PNG reviewed by producer; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+      "materialisedProof": {
+        "scene": "03-underwater-journey",
+        "commit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+        "bytes": 565590,
+        "sha256": "59155a467eff50fad5b9036d676b481ed9426fa349e2deac94d6566e82c860a3",
+        "gitBlobSha": "d9349707e402a4925bfdae0ceebf26bf688fcf33",
+        "width": 1536,
+        "height": 1024,
+        "file": "urashima-taro-the-fisher-lad-03-underwater-journey.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "04-palace",
@@ -98,7 +135,19 @@
       "revision": 1,
       "modernChapter": "palace",
       "classicAnchor": "c-p053",
-      "visualReview": "Actual selected source PNG reviewed; final WIF output still pending."
+      "visualReview": "Actual selected PNG reviewed by producer; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+      "materialisedProof": {
+        "scene": "04-palace",
+        "commit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+        "bytes": 580738,
+        "sha256": "41808c884a2176edec596b08918567a8b408df0b7522157be47bc5eb32e62e6a",
+        "gitBlobSha": "90855a839069657ef8fe4b15531dca1b32b9fe64",
+        "width": 1536,
+        "height": 1024,
+        "file": "urashima-taro-the-fisher-lad-04-palace.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "05-celebration",
@@ -122,7 +171,19 @@
       "revision": 2,
       "modernChapter": "celebration",
       "classicAnchor": "c-p056",
-      "visualReview": "Actual selected source PNG reviewed; final WIF output still pending."
+      "visualReview": "Actual selected PNG reviewed by producer; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+      "materialisedProof": {
+        "scene": "05-celebration",
+        "commit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+        "bytes": 531136,
+        "sha256": "7451847c5475b834b8e635d26ddd7cfa6c346baac0f432591943eb0a7b734d2a",
+        "gitBlobSha": "fba119c81a4ebfa2da04bae97bc80451812c7fab",
+        "width": 1536,
+        "height": 1024,
+        "file": "urashima-taro-the-fisher-lad-05-celebration.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "06-four-seasons",
@@ -146,7 +207,19 @@
       "revision": 1,
       "modernChapter": "four-seasons",
       "classicAnchor": "c-p062",
-      "visualReview": "Actual selected source PNG reviewed; final WIF output still pending."
+      "visualReview": "Actual selected PNG reviewed by producer; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+      "materialisedProof": {
+        "scene": "06-four-seasons",
+        "commit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+        "bytes": 720346,
+        "sha256": "be6fd5824211c7f1fbc8b9e67dd3e7d515ea1666e09f7c2f0a4290e9eaa4dc8f",
+        "gitBlobSha": "242e429e712a718030907ff81e0ef259a6de5115",
+        "width": 1536,
+        "height": 1024,
+        "file": "urashima-taro-the-fisher-lad-06-four-seasons.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "07-farewell",
@@ -170,7 +243,19 @@
       "revision": 1,
       "modernChapter": "farewell",
       "classicAnchor": "c-p077",
-      "visualReview": "Actual selected source PNG reviewed; final WIF output still pending."
+      "visualReview": "Actual selected PNG reviewed by producer; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+      "materialisedProof": {
+        "scene": "07-farewell",
+        "commit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+        "bytes": 566564,
+        "sha256": "6b0d29861d6ff3d98463d0a3bd25de59e11c2f55e79423c814fe098ef4a7358f",
+        "gitBlobSha": "74df7e64c4643f7a1ae1771a5cacbb27bf3da35a",
+        "width": 1536,
+        "height": 1024,
+        "file": "urashima-taro-the-fisher-lad-07-farewell.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "08-changed-village",
@@ -194,7 +279,19 @@
       "revision": 1,
       "modernChapter": "changed-village",
       "classicAnchor": "c-p094",
-      "visualReview": "Actual selected source PNG reviewed; final WIF output still pending."
+      "visualReview": "Actual selected PNG reviewed by producer; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+      "materialisedProof": {
+        "scene": "08-changed-village",
+        "commit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+        "bytes": 553654,
+        "sha256": "d1a2d5155bece5bad89a1468d47c755a4665f7bb339b6bc55099926960c9d4df",
+        "gitBlobSha": "ad5adc3169094b960e976ac5796021c1b8a0e0ae",
+        "width": 1536,
+        "height": 1024,
+        "file": "urashima-taro-the-fisher-lad-08-changed-village.webp",
+        "decoded": true
+      }
     },
     {
       "scene": "09-purple-mist",
@@ -218,19 +315,33 @@
       "revision": 2,
       "modernChapter": "purple-mist",
       "classicAnchor": "c-p099",
-      "visualReview": "Actual selected source PNG reviewed; final WIF output still pending."
+      "visualReview": "Actual selected PNG reviewed by producer; exact WIF WebP decoded and inspected.",
+      "materialisedCommit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+      "materialisedProof": {
+        "scene": "09-purple-mist",
+        "commit": "c21fb44882f23d7cfe7085deeb9bee54f3f0e464",
+        "bytes": 449574,
+        "sha256": "e0b45eade1c8eb629c91436096434a4065d64403ad6884e9ebb63b1153ad42cd",
+        "gitBlobSha": "cc2f39b67bba0fdc2002a7e7de0ee7c445bbf1c7",
+        "width": 1536,
+        "height": 1024,
+        "file": "urashima-taro-the-fisher-lad-09-purple-mist.webp",
+        "decoded": true
+      }
     }
   ],
   "retired": [
     {
       "scene": "05-celebration",
+      "sourceName": "sh2-b05-urashima-taro-the-fisher-lad-05-celebration-v01.png",
       "sourceSHA256": "134fd4bacef95e16018fd5fb82f1fdf48863b1e626919716560c1b56c22e3f1c",
-      "reason": "Meal depicted fish served by fish attendants; replaced with plant-based feast. Not uploaded."
+      "reason": "Meal depicted fish attendants serving cooked fish and crustaceans; replaced with celebratory plant foods. Not uploaded."
     },
     {
       "scene": "09-purple-mist",
+      "sourceName": "sh2-b05-urashima-taro-the-fisher-lad-09-purple-mist-v01.png",
       "sourceSHA256": "9a4c9a563e2c35d2efa925ab6f343d788719bd2afc0704f83fcbe4d2f345f54d",
-      "reason": "Final mortal-world shore erroneously contained magical palace; corrected. Not uploaded."
+      "reason": "Magic palace mistakenly in mortal-world scene; corrected coastal setting. Not uploaded."
     }
   ]
 }
