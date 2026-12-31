@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1aWTg2JQZcxNK4SiIkXZuTxxhUuwhgfQa"
+  },
+  "expectedSourceName": "everhorn-story-house-b06-the-queen-bee-07-small-acts-kindness.png",
+  "destination": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-07-small-acts-kindness.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

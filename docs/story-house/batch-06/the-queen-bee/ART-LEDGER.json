@@ -1,0 +1,181 @@
+{
+  "title": "the-queen-bee",
+  "status": "selected originals, exact Drive readback and independently expected WebP; WIF pending",
+  "assets": [
+    {
+      "scene": "01-ants-ducks-bees",
+      "chapterId": "ants-ducks-bees",
+      "blockId": "ants-ducks-bees",
+      "alt": "Finn asks his brothers to leave the little ants alone.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3900216,
+        "sha256": "a3607e15f3b0ad93f7465ac2d8b08d902eb15c2fa3791474f0228ef25d56d693",
+        "md5": "1574be25d497ca435c07db835b552864",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1M-63-gNFPpeFaCKf05bWnsuiVn5Gj_OT",
+      "driveName": "everhorn-story-house-b06-the-queen-bee-01-ants-ducks-bees.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact three brothers, brown hair/acorn green, short dark navy, golden russet; intact anthill, small ants and three distant ducks. Centre crop reveals Finn face, hand and mound.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-queen-bee-01-ants-ducks-bees.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-01-ants-ducks-bees.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 639682,
+        "sha256": "adf93cb61a1f2b21ceffe5ce6e7e34a784e015c4ec53b22271cb8ab29d56b5be",
+        "gitBlobSha": "972bd6bf82956857ebe182be659d158cc546e555"
+      }
+    },
+    {
+      "scene": "02-the-silent-castle",
+      "chapterId": "the-silent-castle",
+      "blockId": "the-silent-castle",
+      "alt": "The brothers meet the grey-haired caretaker by the castle door with three locks and stone horses.",
+      "selectedRevision": 2,
+      "sourcePng": {
+        "size": 3830994,
+        "sha256": "2ca83c99869e9d113d31a1597e7080cf664b45b4863429a41d1b33994bb1f5a5",
+        "md5": "836f7c3d051cbffb261cb054a0599392",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1bI7HH8qYipvJM9CX3pBcXI1Y3Fhy8Sp_",
+      "driveName": "everhorn-story-house-b06-the-queen-bee-02-the-silent-castle.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Revision 2 accepted: first output depicted female caretaker, rejected because source says he/man. Exact brothers and elderly grey-bearded man, three locks, two stone horses, safe moonlit courtyard.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-queen-bee-02-the-silent-castle.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-02-the-silent-castle.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 620282,
+        "sha256": "47767977f98b92021d517092b64c0d73fa5a7b527572460210a2ee69dfb4eefe",
+        "gitBlobSha": "95636316cf9c8be4938e1bdc219594a2a606a293"
+      }
+    },
+    {
+      "scene": "03-pearls-in-moss",
+      "chapterId": "pearls-in-moss",
+      "blockId": "pearls-in-moss",
+      "alt": "Finn watches the ants bring shining pearls together.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3811201,
+        "sha256": "76799308d0da7f14d8866501d878bef352653ac75758dcb45b4896ef5c9a1487",
+        "md5": "016d98dfd20ef1226f01ae3753199f63",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1wsBo_zAeO2kgWsSbT3a8cL8XYZQWTWCB",
+      "driveName": "everhorn-story-house-b06-the-queen-bee-03-pearls-in-moss.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact Finn green acorn clasp, basket, pearl pile, small-scale ants carry pearls, distant same ducks and woodland.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-queen-bee-03-pearls-in-moss.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-03-pearls-in-moss.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 619058,
+        "sha256": "db0cb393c49f8b024b218aa243f76413451a96d09c6de1158b77ca3b30367b58",
+        "gitBlobSha": "b7aa7404ef0ded205750ad631a82c8c4082cc576"
+      }
+    },
+    {
+      "scene": "04-lake-key",
+      "chapterId": "lake-key",
+      "blockId": "lake-key",
+      "alt": "The three ducks have brought the bronze key to a flat stone beside the lake.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3885061,
+        "sha256": "c36a135d971bc21ed2d6cde724fd1063e37da1874fdbe323e2ee04771bd074df",
+        "md5": "e3b36fa2a6905760e91adf52b54bc462",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1WU_z1-htMlI4H3Lx0rBsweDmm6wLvT21",
+      "driveName": "everhorn-story-house-b06-the-queen-bee-04-lake-key.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact Finn safely on dry bank, single bronze key, exact one mallard drake and two brown hens, natural proportions and safe distance.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-queen-bee-04-lake-key.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-04-lake-key.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 635936,
+        "sha256": "2b604aebfcd432ae64c9363753cebd7cf2bd841dc3b75968652a2de379e5fbda",
+        "gitBlobSha": "f911361bcaad8de02990f0af38bfbc70dcbc4356"
+      }
+    },
+    {
+      "scene": "05-three-sleepers",
+      "chapterId": "three-sleepers",
+      "blockId": "three-sleepers",
+      "alt": "Finn waits respectfully as the three princesses sleep and a bee flies in at the window.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3846955,
+        "sha256": "fb5ec8dcccca003fa521b4bf7d6687fd2e0097bb49527e37ade04f5d61a0650e",
+        "md5": "055a6d8d7c9ce46abc7b22628659b060",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1UmR1EFy3ct9Hpxx-jVM5o24JdNEet5K7",
+      "driveName": "everhorn-story-house-b06-the-queen-bee-05-three-sleepers.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Three matching adult blonde-braided sisters, three separate beds and dishes, Finn respectful at far side and one arriving bee. No distinctive ribbons before choice.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-queen-bee-05-three-sleepers.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-05-three-sleepers.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 604032,
+        "sha256": "e814921b036fd30c6ae930b6b24e8d1340958e1c51b22fc6430919aced03dda4",
+        "gitBlobSha": "71da403bf87368bd10638e72ed21e68375bc9a8e"
+      }
+    },
+    {
+      "scene": "06-castle-awakens",
+      "chapterId": "castle-awakens",
+      "blockId": "castle-awakens",
+      "alt": "The sisters awake as the queen bee finds the third dish of honey.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3703856,
+        "sha256": "0179aa9825b6e7f97fb7179afefab3ef0063dc9e04f4717fc1dbe0348ba3c2fc",
+        "md5": "c66ecc7148b0ca981579d96b15aec4ee",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1jd2agK888fKEhgZHHanXhNfC8cJU6PGm",
+      "driveName": "everhorn-story-house-b06-the-queen-bee-06-castle-awakens.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Same beds, curtains, tapestry, three sisters now awake, bee at third dish, exact Finn and grey-bearded caretaker safely apart.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-queen-bee-06-castle-awakens.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-06-castle-awakens.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 599724,
+        "sha256": "8cb509572005534046b3ed986b49739aa164d19177d249e05369860b01225c45",
+        "gitBlobSha": "be56c44eedc965745e5137a789d6827bc3b10805"
+      }
+    },
+    {
+      "scene": "07-small-acts-kindness",
+      "chapterId": "small-acts-kindness",
+      "blockId": "small-acts-kindness",
+      "alt": "Finn and the youngest princess enjoy the wildflower gardens while their brothers and sisters chat.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3836649,
+        "sha256": "b38bfe5d932667275ff902d268cc4113a50eb7691c97f4fbd2f600c8d59a7600",
+        "md5": "f85f3e289a2c46e5bad20912274ed20e",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1aWTg2JQZcxNK4SiIkXZuTxxhUuwhgfQa",
+      "driveName": "everhorn-story-house-b06-the-queen-bee-07-small-acts-kindness.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exactly six adults with exact brothers and three sisters, honey-gold ribbon only on youngest foreground, peaceful grown-up companionship, flowers and natural animals.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-queen-bee-07-small-acts-kindness.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-07-small-acts-kindness.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 643902,
+        "sha256": "79a979cf0b2493641e2437a5343e24f1ba70c2a9ed99ed4296ea900b9bf345af",
+        "gitBlobSha": "3a9f8443dc8cb19f125be82f830a4c88593e60c4"
+      }
+    }
+  ]
+}

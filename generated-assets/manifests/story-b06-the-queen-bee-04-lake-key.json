@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1WU_z1-htMlI4H3Lx0rBsweDmm6wLvT21"
+  },
+  "expectedSourceName": "everhorn-story-house-b06-the-queen-bee-04-lake-key.png",
+  "destination": "public/stories/the-queen-bee/illustrations/generated/the-queen-bee-04-lake-key.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
