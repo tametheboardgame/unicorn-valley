@@ -1,0 +1,137 @@
+[
+	{
+		"section": 0,
+		"title": "Preface",
+		"physicalOcrIndices": [17, 19],
+		"tokens": 329,
+		"witnessTokens": 333,
+		"ratio": 0.987915,
+		"differentSpans": []
+	},
+	{
+		"section": 1,
+		"title": "Mowgli's Brothers",
+		"physicalOcrIndices": [22, 64],
+		"tokens": 7603,
+		"witnessTokens": 7738,
+		"ratio": 0.985725,
+		"differentSpans": []
+	},
+	{
+		"section": 2,
+		"title": "Hunting-Song of the Seeonee Pack",
+		"physicalOcrIndices": [64, 66],
+		"tokens": 130,
+		"witnessTokens": 139,
+		"ratio": 0.966543,
+		"differentSpans": []
+	},
+	{
+		"section": 3,
+		"title": "Kaa's Hunting",
+		"physicalOcrIndices": [67, 110],
+		"tokens": 9224,
+		"witnessTokens": 9379,
+		"ratio": 0.98468,
+		"differentSpans": []
+	},
+	{
+		"section": 4,
+		"title": "Road-Song of the Bandar-log",
+		"physicalOcrIndices": [111, 112],
+		"tokens": 217,
+		"witnessTokens": 232,
+		"ratio": 0.957684,
+		"differentSpans": []
+	},
+	{
+		"section": 5,
+		"title": "\"Tiger! Tiger!\"",
+		"physicalOcrIndices": [113, 153],
+		"tokens": 6481,
+		"witnessTokens": 6638,
+		"ratio": 0.982239,
+		"differentSpans": []
+	},
+	{
+		"section": 6,
+		"title": "Mowgli's Song",
+		"physicalOcrIndices": [153, 156],
+		"tokens": 608,
+		"witnessTokens": 618,
+		"ratio": 0.990212,
+		"differentSpans": []
+	},
+	{
+		"section": 7,
+		"title": "The White Seal",
+		"physicalOcrIndices": [157, 192],
+		"tokens": 7284,
+		"witnessTokens": 7440,
+		"ratio": 0.979761,
+		"differentSpans": []
+	},
+	{
+		"section": 8,
+		"title": "Lukannon",
+		"physicalOcrIndices": [192, 194],
+		"tokens": 287,
+		"witnessTokens": 293,
+		"ratio": 0.972414,
+		"differentSpans": []
+	},
+	{
+		"section": 9,
+		"title": "\"Rikki-Tikki-Tavi\"",
+		"physicalOcrIndices": [195, 234],
+		"tokens": 6065,
+		"witnessTokens": 6284,
+		"ratio": 0.968499,
+		"differentSpans": []
+	},
+	{
+		"section": 10,
+		"title": "Darzee's Chaunt",
+		"physicalOcrIndices": [234, 235],
+		"tokens": 172,
+		"witnessTokens": 178,
+		"ratio": 0.971429,
+		"differentSpans": []
+	},
+	{
+		"section": 11,
+		"title": "Toomai of the Elephants",
+		"physicalOcrIndices": [236, 283],
+		"tokens": 7421,
+		"witnessTokens": 7575,
+		"ratio": 0.982795,
+		"differentSpans": []
+	},
+	{
+		"section": 12,
+		"title": "Shiv and the Grasshopper",
+		"physicalOcrIndices": [283, 285],
+		"tokens": 300,
+		"witnessTokens": 316,
+		"ratio": 0.954545,
+		"differentSpans": []
+	},
+	{
+		"section": 13,
+		"title": "Her Majesty's Servants",
+		"physicalOcrIndices": [286, 322],
+		"tokens": 6104,
+		"witnessTokens": 6275,
+		"ratio": 0.974877,
+		"differentSpans": []
+	},
+	{
+		"section": 14,
+		"title": "Parade-Song of the Camp Animals",
+		"physicalOcrIndices": [322, 325],
+		"tokens": 454,
+		"witnessTokens": 474,
+		"ratio": 0.969828,
+		"differentSpans": []
+	}
+]

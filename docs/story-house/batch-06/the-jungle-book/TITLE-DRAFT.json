@@ -1,0 +1,283 @@
+{
+	"id": "the-jungle-book",
+	"state": "hidden text, qualified historic art and exact scene inventory; original images pending",
+	"base": "71d6fd4dfaff7855e8c84b817e401d6ee31322fd",
+	"modernChapters": 14,
+	"modernNarrativeScenes": 26,
+	"plannedOriginalAssets": 27,
+	"modernGenerationPending": 27,
+	"classicOriginalSections": 15,
+	"classicPages": 159,
+	"classicBlocks": 1031,
+	"historicArtAssets": 6,
+	"historicClassicPlacements": 6,
+	"modernSceneInventory": [
+		{
+			"id": "01-a-little-brother",
+			"sceneNumber": 1,
+			"chapterId": "modern-01",
+			"heading": "A little brother",
+			"textSha256": "ad14345a396696c500c3d08607aaf3961a2095db44bc69a026cd7059312d13ab",
+			"plan": "Mother Wolf with four pups, Father Wolf and clothed toddler Mowgli inside warm rocky den, tiger distant outside only if framing naturally. Establish wolf family.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-01-a-little-brother.webp",
+			"state": "pending"
+		},
+		{
+			"id": "02-council-rock",
+			"sceneNumber": 2,
+			"chapterId": "modern-01",
+			"heading": "The Council Rock",
+			"textSha256": "9398f9573fdc6ed6b0ac0209aa2fbd65a75fd89dc457cc29a542e2845eab0141",
+			"plan": "Age10 Mowgli modest green/rust clothes learning from Baloo and Bagheera near Council Rock, peaceful wolves; use wolf anchor 01, establish aged Mowgli, Baloo, Bagheera, Akela.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-02-council-rock.webp",
+			"state": "pending"
+		},
+		{
+			"id": "03-red-flower",
+			"sceneNumber": 3,
+			"chapterId": "modern-01",
+			"heading": "The Red Flower",
+			"textSha256": "fc48f240cdcf58318d8445af377ff6c9e3b162ef7c9cdf0346bcd480453d7d7e",
+			"plan": "Mowgli beside Akela and wolves at dusk, Shere Khan retreating in distant background, no visible handling/live flame. Scene02 character anchors.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-03-red-flower.webp",
+			"state": "pending"
+		},
+		{
+			"id": "04-pack-sings",
+			"sceneNumber": 4,
+			"chapterId": "modern-02",
+			"heading": "The pack sings",
+			"textSha256": "0a02a53c8e3526aa1f24604a490ece5e2c85363f85e81608aac1c12719c32e63",
+			"plan": "Moon/sunrise silver mist, four siblings moving calmly across ridge, foreground wolf anchor 01/02; no hunt.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-04-pack-sings.webp",
+			"state": "pending"
+		},
+		{
+			"id": "05-lesson",
+			"sceneNumber": 5,
+			"chapterId": "modern-03",
+			"heading": "The lesson Mowgli forgot",
+			"textSha256": "171f0188989b94bb170c6904a824cbbfaaab51c57fc08e9a1d49de1e58028d16",
+			"plan": "Mowgli and Baloo forest lesson, langurs in upper branches. Same clothes/forest 02; establish monkey identities.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-05-lesson.webp",
+			"state": "pending"
+		},
+		{
+			"id": "06-cold-lairs",
+			"sceneNumber": 6,
+			"chapterId": "modern-03",
+			"heading": "The Cold Lairs",
+			"textSha256": "073dfe7445c99aa996019b43559a53a5c1b811eff9d8d0e8f70df7a498fa7d55",
+			"plan": "Old banyan-rooted stone ruins; Mowgli upright sheltered on broad stone platform, langurs farther back, no peril, establish Cold Lairs; 02/05.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-06-cold-lairs.webp",
+			"state": "pending"
+		},
+		{
+			"id": "07-older-friend",
+			"sceneNumber": 7,
+			"chapterId": "modern-03",
+			"heading": "The older friend",
+			"textSha256": "db5c9bcafcb0bc23267324e131e9fb5332594a37f0079dac38cfc20271c773f4",
+			"plan": "Calm Kaa beside Baloo, Bagheera, Mowgli after rescue at ruin opening; python never touches boy; 02/06.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-07-older-friend.webp",
+			"state": "pending"
+		},
+		{
+			"id": "08-noisy-troop",
+			"sceneNumber": 8,
+			"chapterId": "modern-04",
+			"heading": "The noisy troop",
+			"textSha256": "abb1e73c888fa1fab1efe2531053f91dcd431814ed444d709f0bea9322b7bf56",
+			"plan": "Playful natural grey langurs perched in tree canopy and temple stones, cheerful varied poses, same monkey anatomy as 05/06; no child.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-08-noisy-troop.webp",
+			"state": "pending"
+		},
+		{
+			"id": "09-human-home",
+			"sceneNumber": 9,
+			"chapterId": "modern-05",
+			"heading": "A human home",
+			"textSha256": "4207245125c670a9e75b4cf98e21004b44e5fe8054d98fd0040a552c211141b4",
+			"plan": "Messua gives clothed boy a warm welcome at clay home doorway, village trees; establish cream/teal outfit; exact aged Mowgli 02.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-09-human-home.webp",
+			"state": "pending"
+		},
+		{
+			"id": "10-grey-brother",
+			"sceneNumber": 10,
+			"chapterId": "modern-05",
+			"heading": "A warning from Grey Brother",
+			"textSha256": "08ec68fae80c9a1b52faffbeefbc1ac954116f9a05bf628dff7dd1544b635aa6",
+			"plan": "Mowgli, distinct charcoal Grey Brother and aged Akela quietly meeting alongside grazing buffalo in grassy hillside; no tiger hunt or violent collision. 02/09.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-10-grey-brother.webp",
+			"state": "pending"
+		},
+		{
+			"id": "11-two-homes",
+			"sceneNumber": 11,
+			"chapterId": "modern-05",
+			"heading": "Between two homes",
+			"textSha256": "43ae2b42bf8dc963af012a89ce6e8d6601d47ef5a5437a6cb3f69efbacdd5bd5",
+			"plan": "Peaceful reunion at same Council Rock; Mowgli cream/teal, returning to wolves, Bagheera; no skin/hide or death. 02/03/09.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-11-two-homes.webp",
+			"state": "pending"
+		},
+		{
+			"id": "12-mowglis-song",
+			"sceneNumber": 12,
+			"chapterId": "modern-06",
+			"heading": "Two homes",
+			"textSha256": "deac8eed60bbaf4048682888e8aaa86043f775aa5adb1259a0afa0a015be2d39",
+			"plan": "Mowgli seated on rock at twilight with four wolves, distant warm village light below, two homes poem. 09/11.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-12-mowglis-song.webp",
+			"state": "pending"
+		},
+		{
+			"id": "13-little-seal",
+			"sceneNumber": 13,
+			"chapterId": "modern-07",
+			"heading": "The unusual little seal",
+			"textSha256": "839b8ac076d1d0dbc7cb6340c1f43f229116161d9044ef6b77c5c90422801ae0",
+			"plan": "Pup white Kotick beside warm grey Matkah, older Sea Catch nearby on northern rocky shore. Establish pure natural fur seal anatomy and white identity.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-13-little-seal.webp",
+			"state": "pending"
+		},
+		{
+			"id": "14-wide-ocean",
+			"sceneNumber": 14,
+			"chapterId": "modern-07",
+			"heading": "Searching the wide ocean",
+			"textSha256": "4280dbbc561274b7f569e9a86403992743abd107ab695a28e919944a32c1a47f",
+			"plan": "Older white Kotick swimming in clear blue-green water near gentle Steller's sea cows; rock passage farther back, no peril. Reference 13 maturation.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-14-wide-ocean.webp",
+			"state": "pending"
+		},
+		{
+			"id": "15-seals-beach",
+			"sceneNumber": 15,
+			"chapterId": "modern-07",
+			"heading": "A beach of their own",
+			"textSha256": "17cfc79935d6cd57b792cb532451b9bf9bfd7cfd5b19da3e6b82b4fac4e49816",
+			"plan": "Adult white Kotick with seal family landing on safe calm sheltered beach. Reference 13/14.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-15-seals-beach.webp",
+			"state": "pending"
+		},
+		{
+			"id": "16-lukannon",
+			"sceneNumber": 16,
+			"chapterId": "modern-08",
+			"heading": "The seals remember",
+			"textSha256": "f2b7d78511b55849a8d15bf32a9a918b13a184a446dd013f1532f4f1a28d2249",
+			"plan": "Older Kotick with seals singing/resting on calm coast, melancholy tenderness and soft dawn, young seals playing, same safe inlet 15.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-16-lukannon.webp",
+			"state": "pending"
+		},
+		{
+			"id": "17-mongoose-door",
+			"sceneNumber": 17,
+			"chapterId": "modern-09",
+			"heading": "A mongoose at the door",
+			"textSha256": "c89bd6a12702ddc5eb0380816f077aecec93d62974018caf08a4807398691d67",
+			"plan": "Tiny damp golden-grey Rikki sheltered by adult parents and Teddy watching from safe distance, bungalow veranda after rain; establish identities.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-17-mongoose-door.webp",
+			"state": "pending"
+		},
+		{
+			"id": "18-garden",
+			"sceneNumber": 18,
+			"chapterId": "modern-09",
+			"heading": "Trouble in the garden",
+			"textSha256": "761e6637bf52682f8ec12720e236ed68655cc30e18fa2002b2a94eadae319ec7",
+			"plan": "Rikki listens to tailorbirds beside a hanging stitched leaf nest and Chuchundra near foliage, cobras omitted or far distant, garden exact 17. Establish birds and muskrat.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-18-garden.webp",
+			"state": "pending"
+		},
+		{
+			"id": "19-brave-friend",
+			"sceneNumber": 19,
+			"chapterId": "modern-09",
+			"heading": "A brave little friend",
+			"textSha256": "5868492cf9854dd9473a76955146756ff23ccf41c65740a1777869e8580d138f",
+			"plan": "After danger adult parents and Teddy relieved on veranda, Rikki on ground and garden birds nearby. No snakes, weapon, combat or injury; 17/18.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-19-brave-friend.webp",
+			"state": "pending"
+		},
+		{
+			"id": "20-tailorbird-sings",
+			"sceneNumber": 20,
+			"chapterId": "modern-10",
+			"heading": "A tailorbird sings",
+			"textSha256": "b0cbf519a0a2eca1f4022e27989b3828d8dfa93ee1d674388ed4a39934f1672e",
+			"plan": "Both tailorbirds sing in lush foliage above leaf nest, Rikki peaceful below, same 18.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-20-tailorbird-sings.webp",
+			"state": "pending"
+		},
+		{
+			"id": "21-little-keeper",
+			"sceneNumber": 21,
+			"chapterId": "modern-11",
+			"heading": "Kala Nag and the little keeper",
+			"textSha256": "856639c33620d756fb9c6d4f2b9c4735bb8ee97b5938ba33d6f410b586ad4e1b",
+			"plan": "Little Toomai and adult father with stationary elderly Kala Nag in elephant camp, Petersen kindly nearby; establish identities.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-21-little-keeper.webp",
+			"state": "pending"
+		},
+		{
+			"id": "22-secret-dance",
+			"sceneNumber": 22,
+			"chapterId": "modern-11",
+			"heading": "The secret dance",
+			"textSha256": "7c97e50eba8280caeafa2e038f02e6c7c40cd426cf493e1d097748bc1140c4c6",
+			"plan": "Moonlit Garo hills grove, elephants in slow gentle dance; Little Toomai already stationary on Kala Nag's broad back away from danger, no real unsafe action. Exact 21.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-22-secret-dance.webp",
+			"state": "pending"
+		},
+		{
+			"id": "23-mothers-song",
+			"sceneNumber": 23,
+			"chapterId": "modern-12",
+			"heading": "A mother's song",
+			"textSha256": "0d2bfd72ed4e57dd772a242ffb9f651ec7a2dba0ed66522f9d683b896c916ce5",
+			"plan": "Toomai's mother softly watching wrapped baby, small grasshopper nibbling leaf beside cradle, evening soft lamp; gentle poetic metaphor.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-23-mothers-song.webp",
+			"state": "pending"
+		},
+		{
+			"id": "24-rain-camp",
+			"sceneNumber": 24,
+			"chapterId": "modern-13",
+			"heading": "The animals in the rain",
+			"textSha256": "a8103420a6695a614d1c5dcaf4c1e83b8ccec7d5fedf1f77395ac17101f4bdab",
+			"plan": "Rainy camp animals in sheltered tents, Vixen beside visitor, old Billy, young mule, camel, horse, Two Tails and bullocks visible in natural arrangements; no weapons. Establish all colors/anatomy.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-24-rain-camp.webp",
+			"state": "pending"
+		},
+		{
+			"id": "25-morning-camp",
+			"sceneNumber": 25,
+			"chapterId": "modern-13",
+			"heading": "Morning in the camp",
+			"textSha256": "e2eedc60521d75beed049036f19c79942851a1db36e01a495afc22c772b38aa6",
+			"plan": "Same animals and camp in fresh morning sun, visitor chief and officer respectfully converse beside a peaceful animal parade; no arms; 24.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-25-morning-camp.webp",
+			"state": "pending"
+		},
+		{
+			"id": "26-everyone-part",
+			"sceneNumber": 26,
+			"chapterId": "modern-14",
+			"heading": "Everyone has a part",
+			"textSha256": "811b3d3dacc871c960d1faa977024e98a41aec0f84599ba93170e4b0b1883760",
+			"plan": "Five animal species peacefully walking across green landscape, natural spacing, same 24/25 identities and species; no human weapons, no spectacle of military force.",
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-26-everyone-part.webp",
+			"state": "pending"
+		},
+		{
+			"id": "cover",
+			"chapterId": null,
+			"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-cover.webp",
+			"plan": "Separate portrait jungle cover with other distinct storyworld vignettes, exact approved anchors",
+			"state": "pending"
+		}
+	]
+}

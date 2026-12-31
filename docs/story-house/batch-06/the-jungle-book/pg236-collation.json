@@ -1,0 +1,114 @@
+[
+	{
+		"section": 1,
+		"title": "Mowgli's Brothers",
+		"tokens": 7603,
+		"witnessTokens": 7564,
+		"ratio": 0.990044,
+		"differentSpans": []
+	},
+	{
+		"section": 2,
+		"title": "Hunting-Song of the Seeonee Pack",
+		"tokens": 130,
+		"witnessTokens": 130,
+		"ratio": 1.0,
+		"differentSpans": []
+	},
+	{
+		"section": 3,
+		"title": "Kaa's Hunting",
+		"tokens": 9224,
+		"witnessTokens": 9218,
+		"ratio": 0.987095,
+		"differentSpans": []
+	},
+	{
+		"section": 4,
+		"title": "Road-Song of the Bandar-log",
+		"tokens": 217,
+		"witnessTokens": 216,
+		"ratio": 0.974596,
+		"differentSpans": []
+	},
+	{
+		"section": 5,
+		"title": "\"Tiger! Tiger!\"",
+		"tokens": 6481,
+		"witnessTokens": 6463,
+		"ratio": 0.993974,
+		"differentSpans": []
+	},
+	{
+		"section": 6,
+		"title": "Mowgli's Song",
+		"tokens": 608,
+		"witnessTokens": 601,
+		"ratio": 0.990902,
+		"differentSpans": []
+	},
+	{
+		"section": 7,
+		"title": "The White Seal",
+		"tokens": 7284,
+		"witnessTokens": 7288,
+		"ratio": 0.993961,
+		"differentSpans": []
+	},
+	{
+		"section": 8,
+		"title": "Lukannon",
+		"tokens": 287,
+		"witnessTokens": 288,
+		"ratio": 0.984348,
+		"differentSpans": []
+	},
+	{
+		"section": 9,
+		"title": "\"Rikki-Tikki-Tavi\"",
+		"tokens": 6065,
+		"witnessTokens": 6057,
+		"ratio": 0.99406,
+		"differentSpans": []
+	},
+	{
+		"section": 10,
+		"title": "Darzee's Chaunt",
+		"tokens": 172,
+		"witnessTokens": 171,
+		"ratio": 0.973761,
+		"differentSpans": []
+	},
+	{
+		"section": 11,
+		"title": "Toomai of the Elephants",
+		"tokens": 7421,
+		"witnessTokens": 7408,
+		"ratio": 0.993189,
+		"differentSpans": []
+	},
+	{
+		"section": 12,
+		"title": "Shiv and the Grasshopper",
+		"tokens": 300,
+		"witnessTokens": 300,
+		"ratio": 0.996667,
+		"differentSpans": []
+	},
+	{
+		"section": 13,
+		"title": "Her Majesty's Servants",
+		"tokens": 6104,
+		"witnessTokens": 6078,
+		"ratio": 0.99212,
+		"differentSpans": []
+	},
+	{
+		"section": 14,
+		"title": "Parade-Song of the Camp Animals",
+		"tokens": 454,
+		"witnessTokens": 453,
+		"ratio": 0.983462,
+		"differentSpans": []
+	}
+]
