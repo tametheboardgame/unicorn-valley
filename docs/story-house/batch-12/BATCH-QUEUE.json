@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B12",
+  "status": "source_editorial_only_while_generation_paused",
+  "approvedSlate": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
+  "titles": [
+    {
+      "order": 1,
+      "id": "the-fox-and-the-grapes",
+      "title": "The Fox and the Grapes",
+      "sourceKey": "F",
+      "sourceEdition": "Aesop, Joseph Jacobs, The Fables of Aesop, 1894",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/28",
+      "rightsCandidate": "Jacobs d.1916; verify actual early edition and any separate historic art source",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-aesop-pyle",
+      "sourceCheckpoint": "38b24513f43ee9d89c1c637b2e916dc9c16b23c6",
+      "plannedOriginals": 3,
+      "historicSourceQualified": 1,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 2,
+      "id": "the-boy-who-cried-wolf",
+      "title": "The Boy Who Cried Wolf",
+      "sourceKey": "F",
+      "sourceEdition": "Aesop, Joseph Jacobs, The Fables of Aesop, 1894",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/28",
+      "rightsCandidate": "Jacobs d.1916; verify actual early edition and any separate historic art source",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Shepherd's Boy",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-aesop-pyle",
+      "sourceCheckpoint": "38b24513f43ee9d89c1c637b2e916dc9c16b23c6",
+      "plannedOriginals": 4,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 3,
+      "id": "the-white-cat",
+      "title": "The White Cat",
+      "sourceKey": "PY",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle d.1938, author and illustrator",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-aesop-pyle",
+      "sourceCheckpoint": "38b24513f43ee9d89c1c637b2e916dc9c16b23c6",
+      "plannedOriginals": 8,
+      "historicSourceQualified": 1,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 4,
+      "id": "aladdin-or-the-magic-lamp",
+      "title": "Aladdin, or the Magic Lamp",
+      "sourceKey": "PY",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle d.1938, author and illustrator",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Original Pyle tale; no modern film design",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-aesop-pyle",
+      "sourceCheckpoint": "38b24513f43ee9d89c1c637b2e916dc9c16b23c6",
+      "plannedOriginals": 13,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 5,
+      "id": "the-seven-voyages-of-sindbad-the-sailor",
+      "title": "The Seven Voyages of Sindbad the Sailor",
+      "sourceKey": "L",
+      "sourceEdition": "Andrew Lang, The Arabian Nights Entertainments (1898)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/128",
+      "rightsCandidate": "Lang d.1912; historical art only from verified edition and named contributors; no modern adaptations",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Whole seven-voyage sequence, one publication",
+      "kind": "long-form/collection",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-sindbad",
+      "sourceCheckpoint": "39592da69a4209647b4332f0c51e4b79de1f647f",
+      "plannedOriginals": 24,
+      "historicSourceQualified": 0,
+      "historicProvisional": 3,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 6,
+      "id": "the-golden-touch",
+      "title": "The Golden Touch",
+      "sourceKey": "H",
+      "sourceEdition": "Nathaniel Hawthorne, A Wonder-Book for Girls and Boys (1851/1852); Walter Crane illustrated edition",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/32242",
+      "rightsCandidate": "Hawthorne d.1864; Walter Crane d.1915; preserve source frame where relevant",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-hawthorne",
+      "sourceCheckpoint": "4b6cc9cff4aebb017f86bd9ecb25ba6f973c4934",
+      "plannedOriginals": 20,
+      "historicSourceQualified": 8,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 7,
+      "id": "the-miraculous-pitcher",
+      "title": "The Miraculous Pitcher",
+      "sourceKey": "H",
+      "sourceEdition": "Nathaniel Hawthorne, A Wonder-Book for Girls and Boys (1851/1852); Walter Crane illustrated edition",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/32242",
+      "rightsCandidate": "Hawthorne d.1864; Walter Crane d.1915; preserve source frame where relevant",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-hawthorne",
+      "sourceCheckpoint": "4b6cc9cff4aebb017f86bd9ecb25ba6f973c4934",
+      "plannedOriginals": 23,
+      "historicSourceQualified": 8,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 8,
+      "id": "silly-hans",
+      "title": "Silly Hans",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-andersen-ozaki",
+      "sourceCheckpoint": "043795afe478d7f3bf0f312ed209deb0fd8a602e",
+      "plannedOriginals": 14,
+      "historicSourceQualified": 1,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 9,
+      "id": "the-jellyfish-and-the-monkey",
+      "title": "The Jellyfish and the Monkey",
+      "sourceKey": "Z",
+      "sourceEdition": "Yei Theodora Ozaki, Japanese Fairy Tales, 1903",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/4018",
+      "rightsCandidate": "Ozaki d.1932; confirm early edition and illustrator before use; culturally specific original art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "The Jelly Fish and the Monkey",
+      "kind": "short-form/poetry",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-andersen-ozaki",
+      "sourceCheckpoint": "043795afe478d7f3bf0f312ed209deb0fd8a602e",
+      "plannedOriginals": 16,
+      "historicSourceQualified": 0,
+      "historicProvisional": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 10,
+      "id": "little-women",
+      "title": "Little Women",
+      "sourceKey": "LW",
+      "sourceEdition": "Louisa May Alcott, Little Women, 1868–1869 (both parts)",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/514",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/37106",
+      "rightsCandidate": "Alcott d.1888; complete two-part text, not just Part I; verify illustration credit and edition",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "long-form/collection",
+      "stage": "source_editorial_draft",
+      "branch": "agent/story-house-b12-little-women",
+      "sourceCheckpoint": "d5f0b1e4650f90e8b32a69098fe7424f0131513d",
+      "plannedOriginals": 47,
+      "historicSourceQualified": 0,
+      "historicProvisional": 19,
+      "actualHistoricAssetCount": 0
+    }
+  ],
+  "counts": {
+    "sourceEditorialDrafts": 10,
+    "plannedOriginalIllustrations": 172,
+    "generatedOriginals": 0,
+    "historicSourceQualified": 19,
+    "historicProvisional": 22,
+    "historicBinariesCheckpointed": 0
+  },
+  "holds": [
+    "Sindbad: three provisional Ford candidates need actual crop/anchor checks; six held suitability. All seven voyages and opening frame retained.",
+    "Hawthorne: actual 1893 Crane edition corroborated, 16 candidates; early engraver Baker's UK rights unresolved; sensitive village plate held. Both storytelling frames retained.",
+    "Fujiyama original art held pending UK rights; sensitive images held.",
+    "Little Women: 47 chapters including both parts, complete selected digital witness; early 1869 physical source not falsely labelled first impression. 19 provisional May Alcott/Merrill candidates; uncredited and unsuitable art held. Meg's wedding interior under green arch.",
+    "No artwork generated or uploaded while quota pause; reuse approved scene for cover rather than separate generation by default."
+  ],
+  "activationAllowed": false,
+  "imageGenPausedUntil": "2027-01-06T09:47:21Z",
+  "next": "Only after B07–B11 sequential qualification, produce and review actual art and integrate exact B12. No additional spend; stop programme after all 100 new distinct titles qualified."
+}
