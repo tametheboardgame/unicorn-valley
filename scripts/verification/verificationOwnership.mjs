@@ -42,6 +42,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6-wp6.18c-click-navigation-facing.spec.ts',
     'tests/play/r6-wp6.6-touch-accessibility.spec.ts',
     'tests/play/r6.5-wp19d-remediation.spec.ts',
+    'tests/play/story-house-search-keyboard.spec.ts',
   ],
   'world-navigation': [
     'tests/play/automated-playtest.spec.ts',

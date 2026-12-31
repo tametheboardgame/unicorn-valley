@@ -381,6 +381,93 @@ test.describe('R6.5-WP19H0.5 home screen polish', () => {
 test.describe('VALLEY-WP07C Story House reading contracts', () => {
   test.use({ viewport: { width: 800, height: 1280 }, hasTouch: true, reducedMotion: 'reduce' });
 
+  test('dark Classic long-page scrolling uses an isolated document surface', async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1204, height: 623 });
+    await openTitle(page);
+    await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+    const overlay = page.locator('.story-reader-overlay');
+    const theme = page.getByRole('button', { name: 'Dark mode', exact: true });
+    await theme.click();
+    await page
+      .locator('.story-library-book[data-story-id="the-phoenix-and-the-carpet"]')
+      .first()
+      .click();
+    await page
+      .locator('.story-reader-text-switch')
+      .getByRole('button', { name: 'Classic', exact: true })
+      .click();
+    const paper = page.locator('.story-reader-paper');
+    await expect(paper).toHaveAttribute('data-story-edition-id', 'full-classic');
+    await page.getByRole('button', { name: 'Next page' }).click();
+    await expect(paper).toHaveAttribute('data-chapter-id', 'chapter-01-page-01');
+    await page.getByRole('button', { name: 'Next page' }).click();
+    await expect(paper).toHaveAttribute('data-chapter-id', 'chapter-01-page-02');
+    const scroller = page.locator('.story-reader-scroller');
+    const blockCount = await paper.locator('.story-reader-block').count();
+    expect(blockCount).toBeGreaterThan(3);
+
+    for (const viewport of [
+      { width: 1204, height: 623 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await expect(overlay).toHaveCSS('position', 'relative');
+      await expect(page.locator('#game-shell')).toHaveCSS('visibility', 'hidden');
+      await expect(scroller).toHaveCSS('contain', 'none');
+      await expect(scroller).toHaveCSS('will-change', 'auto');
+      await expect(paper).toHaveCSS('background-color', 'rgb(41, 39, 45)');
+      await scroller.evaluate((element) => {
+        element.scrollTo({ top: 0, behavior: 'instant' });
+      });
+      const bounds = await scroller.boundingBox();
+      if (!bounds) throw new Error('Missing reader scrollport');
+      await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+      await page.mouse.wheel(0, 400);
+      await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+      await expect(paper).toHaveAttribute('data-chapter-id', 'chapter-01-page-02');
+      await expect(paper.locator('.story-reader-block')).toHaveCount(blockCount);
+      // Text and paper remain synchronously installed; scrolling doesn't request a new chapter.
+      await expect(overlay).toHaveAttribute('data-reader-theme', 'dark');
+    }
+    await theme.click();
+    await expect(overlay).toHaveAttribute('data-reader-theme', 'light');
+    await expect(overlay).toHaveCSS('position', 'fixed');
+    await expect(page.locator('#game-shell')).toHaveCSS('visibility', 'visible');
+    await expect(scroller).toHaveCSS('contain', 'none');
+    await expect(scroller).toHaveCSS('will-change', 'auto');
+    await expect(paper.locator('.story-reader-block')).toHaveCount(blockCount);
+    await theme.click();
+    await expect(page.locator('#game-shell')).toHaveCSS('visibility', 'hidden');
+    await page.getByRole('button', { name: /Close/ }).click();
+    await expect(overlay).toHaveCount(0);
+    await expect(page.locator('#game-shell')).toHaveCSS('visibility', 'visible');
+    await expect.poll(async () => (await snapshot(page)).activeScenes).toContain('TitleScene');
+
+    // The persisted night theme must isolate loading and error states too.
+    let releaseFailure = () => {};
+    const heldResponse = new Promise<void>((resolve) => {
+      releaseFailure = resolve;
+    });
+    await page.route('**/stories/catalogue.json', async (route) => {
+      await heldResponse;
+      await route.fulfill({ status: 503, body: 'Unavailable for this test' });
+    });
+    await openTitle(page);
+    await clickNamedObject(page, 'TitleScene', 'title-menu-story-house');
+    try {
+      await expect(overlay.getByRole('status')).toBeVisible();
+      await expect(page.locator('#game-shell')).toHaveCSS('visibility', 'hidden');
+    } finally {
+      releaseFailure();
+    }
+    await expect(overlay.getByRole('alert')).toBeVisible();
+    await expect(page.locator('#game-shell')).toHaveCSS('visibility', 'hidden');
+    await page.keyboard.press('Escape');
+    await expect(overlay).toHaveCount(0);
+    await expect(page.locator('#game-shell')).toHaveCSS('visibility', 'visible');
+  });
+
   test('bedtime reader theme persists independently and keeps portrait controls and pages usable', async ({
     page,
   }) => {
