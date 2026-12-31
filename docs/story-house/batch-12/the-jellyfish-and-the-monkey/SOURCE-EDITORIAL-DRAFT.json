@@ -1,0 +1,796 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B12",
+  "titleId": "the-jellyfish-and-the-monkey",
+  "title": "The Jellyfish and the Monkey",
+  "status": "hidden editorial source preflight; not reader build, not released",
+  "source": {
+    "namedEdition": "Yei Theodora Ozaki, The Japanese Fairy Book, 1903, actual Cornell University Library copy, New York: E. P. Dutton & Co. Compiled/adapted from Japanese modern versions by Sadanami Sanjin (Iwaya Sazanami).",
+    "printedTitle": "The Jelly Fish and the Monkey",
+    "physicalWitness": {
+      "url": "https://archive.org/download/cu31924023423464/cu31924023423464.pdf",
+      "item": "https://archive.org/details/cu31924023423464",
+      "catalogue": "https://archive.org/metadata/cu31924023423464",
+      "library": "Cornell University Library, Charles William Wason Collection",
+      "publisher": "New York: E. P. Dutton & Co.",
+      "published": 1903,
+      "bytes": 11138869,
+      "pdfPages": 326,
+      "sha256": "d25293315448e4df8f6fbc9afefeb8db520ebccc90424197f6e3787cfadc1158"
+    },
+    "digitalWitness": {
+      "url": "https://www.kellscraft.com/JapaneseFairyBook/JapaneseFairyBookCh15.html",
+      "htmlSha256": "6e9fb4fc8682b26dc313ce533e25a981cfc4be34fa5abb046d284bd32868c917",
+      "role": "Actual named 1903 Westminster printing transcription paired with actual Cornell 1903 physical impression. Full original tale text collated against physical PDF/embedded OCR and selected visual source pages. Case and spacing layout normalised only; preserve British spellings and 1903 wording."
+    },
+    "secondaryDigitalWitness": {
+      "url": "https://www.gutenberg.org/cache/epub/4018/pg4018-images.html",
+      "record": "https://www.gutenberg.org/ebooks/4018",
+      "htmlSha256": "19f7aa69703ee03fc37faaf9917b6dbd7eb842c135b46157285a6df1c85a9498",
+      "role": "Actual PG4018 later Americanised/reset text (preface Tokio 1908); used as independent comparator, not represented as exact 1903 source. Named 1903 Kells text matches physical more closely."
+    },
+    "rights": {
+      "compilerTranslator": {
+        "name": "Yei Theodora Ozaki",
+        "life": "1871–1932",
+        "authority": "https://ndlsearch.ndl.go.jp/books/R100000002-I000006489472"
+      },
+      "underlyingSourceAuthor": {
+        "name": "Iwaya Sazanami (Sadanami Sanjin)",
+        "life": "1870–1933",
+        "authority": "https://www.ndl.go.jp/portrait/e/datas/6257/",
+        "nameAuthority": "https://id.ndl.go.jp/auth/ndlna/00024235"
+      },
+      "illustrator": {
+        "name": "Kakuzo Fujiyama (藤山覚三)",
+        "attribution": "Physical preface explicitly credits Kakuzo Fujiyama, a Tokyo artist; physical illustrations list and signatures consistent.",
+        "sourceAuthority": "https://commons.wikimedia.org/wiki/Category%3AKakuzo_Fujiyama",
+        "deathDate": "Unverified",
+        "assessment": "1903 original publication qualifies US public-domain term, but illustrator death date remains unverified for UK life-plus-70. Do not release historical artwork without reliable rights evidence."
+      },
+      "assessment": "1903 named English text and underlying literary author passed historical publication and author-death criteria for UK/US public domain. Illustrator attribution is observed but mortality unknown, so all historic art held. No reliance on later protected editions."
+    },
+    "collation": [
+      "Complete named physical text on PDF leaves 211–224, printed pp189–202; title and running headers/captions excluded. Next leaf225 illustration belongs to another tale and is excluded. No true internal headings, verse stanza or footnote identified.",
+      "Actual 1903 text transclusion 3233/3239 word-token LCS with noisy physical OCR (99.81%), six discrepancies consistent with OCR errors. Later PG4018 3224/3237 (99.60%), differing in splendour/splendor, honour/honor, those/these monkeys, entrusted/intrusted, pretences/pretenses, and two added ‘to’ words; physical 1903 readings retained.",
+      "Split Kells merged dialogue into two true source speech paragraphs (doctor and King). Correct doubled full stop ‘difficulty about that..’ to printed one full stop. Convert discretionary hyphen in wide-spreading to literal hyphen matching page-end print. All chapter body retained in order."
+    ],
+    "footnotes": []
+  },
+  "classic": {
+    "title": "The Jelly Fish and the Monkey",
+    "edition": "Full Classic – Ozaki 1903",
+    "pages": [
+      {
+        "pageId": "classic-01",
+        "heading": "The Jelly Fish and the Monkey",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "kind": "paragraph",
+            "text": "LONG, long ago, in old Japan, the Kingdom of the Sea was governed by a wonderful King. He was called Rin Jin, or the Dragon King of the Sea. His power was immense, for he was the ruler of all sea creatures both great and small, and in his keeping were the Jewels of the Ebb and Flow of the Tide. The Jewel of the Ebbing Tide when thrown into the ocean caused the sea to recede from the land, and the Jewel of the Flowing Tide made the waves to rise mountains high and to flow in upon the shore like a tidal wave."
+          },
+          {
+            "id": "c-p002",
+            "kind": "paragraph",
+            "text": "The Palace of Rin Jin was at the bottom of the sea, and was so beautiful that no one has ever seen anything like it even in dreams. The walls were of coral, the roof of jadestone and chrysoprase, and the floors were of the finest mother-of-pearl. But the Dragon King, in spite of his wide-spreading Kingdom, his beautiful Palace and all its wonders, and his power, which none disputed throughout the whole sea, was not at all happy, for he reigned alone. At last he thought that if he married he would not only be happier, but also more powerful. So he decided to take a wife. Calling all his fish retainers together, he chose several of them as ambassadors to go through the sea and seek for a young Dragon Princess who would be his bride."
+          },
+          {
+            "id": "c-p003",
+            "kind": "paragraph",
+            "text": "At last they returned to the Palace bringing with them a lovely young dragon. Her scales were of a glittering green like the wings of summer beetles, her eyes threw out glances of fire, and she was dressed in gorgeous robes. All the jewels of the sea worked in with embroidery adorned them."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-02",
+        "heading": "The Jelly Fish and the Monkey",
+        "blocks": [
+          {
+            "id": "c-p004",
+            "kind": "paragraph",
+            "text": "The King fell in love with her at once, and the wedding ceremony was celebrated with great splendour. Every living thing in the sea, from the great whales down to the little shrimps, came in shoals to offer their congratulations to the bride and bridegroom and to wish them a long and prosperous life. Never had there been such an assemblage or such gay festivities in the Fish-World before. The train of bearers who carried the bride's possessions to her new home seemed to reach across the waves from one end of the sea to the other. Each fish carried a phosphorescent lantern and was dressed in ceremonial robes, gleaming blue and pink and silver; and the waves as they rose and fell and broke that night seemed to be rolling masses of white and green fire, for the phosphorus shone with double brilliancy in honour of the event."
+          },
+          {
+            "id": "c-p005",
+            "kind": "paragraph",
+            "text": "Now for a time the Dragon King and his bride lived very happily. They loved each other dearly, and the bridegroom day after day took delight in showing his bride all the wonders and treasures of his coral Palace, and she was never tired of wandering with him through its vast halls and gardens. Life seemed to them both like a long summer's day."
+          },
+          {
+            "id": "c-p006",
+            "kind": "paragraph",
+            "text": "Two months passed in this happy way, and then the Dragon Queen fell ill and was obliged to stay in bed. The King was sorely troubled when he saw his precious bride so ill, and at once sent for the fish doctor to come and give her some medicine. He gave special orders to the servants to nurse her carefully and to wait upon her with diligence, but in spite of all the nurses' assiduous care and the medicine that the doctor prescribed, the young Queen showed no signs of recovery, but grew daily worse."
+          },
+          {
+            "id": "c-p007",
+            "kind": "paragraph",
+            "text": "Then the Dragon King interviewed the doctor and blamed him for not curing the Queen. The doctor was alarmed at Rin Jin's evident displeasure, and excused his want of skill by saying that although he knew the right kind of medicine to give the invalid, it was impossible to find it in the sea."
+          },
+          {
+            "id": "c-p008",
+            "kind": "paragraph",
+            "text": "\"Do you mean to tell me that you can't get the medicine here?\" asked the Dragon King."
+          },
+          {
+            "id": "c-p009",
+            "kind": "paragraph",
+            "text": "\"It is just as you say!\" said the doctor."
+          },
+          {
+            "id": "c-p010",
+            "kind": "paragraph",
+            "text": "\"Tell me what it is you want for the Queen?\" demanded Rin Jin."
+          },
+          {
+            "id": "c-p011",
+            "kind": "paragraph",
+            "text": "\"I want the liver of a live monkey!\" answered the doctor."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-03",
+        "heading": "The Jelly Fish and the Monkey",
+        "blocks": [
+          {
+            "id": "c-p012",
+            "kind": "paragraph",
+            "text": "\"The liver of a live monkey! Of course that will be most difficult to get,\" said the King."
+          },
+          {
+            "id": "c-p013",
+            "kind": "paragraph",
+            "text": "\"If we could only get that for the Queen, Her Majesty would soon recover,\" said the doctor."
+          },
+          {
+            "id": "c-p014",
+            "kind": "paragraph",
+            "text": "\"Very well, that decides it; we must get it somehow or other. But where are we most likely to find a monkey?\" asked the King."
+          },
+          {
+            "id": "c-p015",
+            "kind": "paragraph",
+            "text": "Then the doctor told the Dragon King that some distance to the south there was a Monkey Island where a great many monkeys lived."
+          },
+          {
+            "id": "c-p016",
+            "kind": "paragraph",
+            "text": "\"If only you could capture one of those monkeys?\" said the doctor."
+          },
+          {
+            "id": "c-p017",
+            "kind": "paragraph",
+            "text": "\"How can any of my people capture a monkey?\" said the Dragon King, greatly puzzled. \"The monkeys live on dry land, while we live in the water; and out of our element we are quite powerless! I don't see what we can do!\""
+          },
+          {
+            "id": "c-p018",
+            "kind": "paragraph",
+            "text": "\"That has been my difficulty too,\" said the doctor. \"But amongst your innumerable servants, you surely can find one who can go on shore for that express purpose!\""
+          },
+          {
+            "id": "c-p019",
+            "kind": "paragraph",
+            "text": "\"Something must be done,\" said the King, and calling his chief steward he consulted him on the matter."
+          },
+          {
+            "id": "c-p020",
+            "kind": "paragraph",
+            "text": "The chief steward thought for some time, and then, as if struck by a sudden thought, said joyfully:"
+          },
+          {
+            "id": "c-p021",
+            "kind": "paragraph",
+            "text": "\"I know what we must do! There is the kurage (jelly fish). He is certainly ugly to look at, but he is proud of being able to walk on land with his four legs like a tortoise. Let us send him to the Island of Monkeys to catch one.\""
+          },
+          {
+            "id": "c-p022",
+            "kind": "paragraph",
+            "text": "The jelly fish was then summoned to the King's presence, and was told by His Majesty what was required of him."
+          },
+          {
+            "id": "c-p023",
+            "kind": "paragraph",
+            "text": "The jelly fish, on being told of the unexpected mission which was to be entrusted to him, looked very troubled, and said that he had never been to the island in question, and as he had never had any experience in catching monkeys he was afraid that he would not be able to get one."
+          },
+          {
+            "id": "c-p024",
+            "kind": "paragraph",
+            "text": "\"Well,\" said the chief steward, \"if you depend on your strength or dexterity you will never catch a monkey. The only way is to play a trick on one!\""
+          },
+          {
+            "id": "c-p025",
+            "kind": "paragraph",
+            "text": "\"How can I play a trick on a monkey? I don't know how to do it,\" said the perplexed jelly fish."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-04",
+        "heading": "The Jelly Fish and the Monkey",
+        "blocks": [
+          {
+            "id": "c-p026",
+            "kind": "paragraph",
+            "text": "\"This is what you must do,\" said the wily chief steward. \"When you approach the Island of Monkeys and meet some of them, you must try to get very friendly with one. Tell him that you are a servant of the Dragon King, and invite him to come and visit you and see the Dragon King's Palace. Try and describe to him as vividly as you can the grandeur of the Palace and the wonders of the sea so as to arouse his curiosity and make him long to see it all!\""
+          },
+          {
+            "id": "c-p027",
+            "kind": "paragraph",
+            "text": "\"But how am I to get the monkey here? You know monkeys don't swim!\" said the reluctant jelly fish."
+          },
+          {
+            "id": "c-p028",
+            "kind": "paragraph",
+            "text": "\"You must carry him on your back. What is the use of your shell if you can't do that!\" said the chief steward."
+          },
+          {
+            "id": "c-p029",
+            "kind": "paragraph",
+            "text": "\"Won't he be very heavy?\" queried kurage again."
+          },
+          {
+            "id": "c-p030",
+            "kind": "paragraph",
+            "text": "\"You mustn't mind that, for you are working for the Dragon King!\" replied the chief steward."
+          },
+          {
+            "id": "c-p031",
+            "kind": "paragraph",
+            "text": "\"I will do my best then,\" said the jelly fish, and he swam away from the Palace and started off towards the Monkey Island. Swimming swiftly he reached his destination in a few hours, and was landed by a convenient wave upon the shore. On looking round he saw not far away a big pine-tree with drooping branches and on one of those branches was just what he was looking for — a live monkey."
+          },
+          {
+            "id": "c-p032",
+            "kind": "paragraph",
+            "text": "\"I'm in luck!\" thought the jelly fish. \"Now I must flatter the creature and try to entice him to come back with me to the Palace, and my part will be done!\""
+          },
+          {
+            "id": "c-p033",
+            "kind": "paragraph",
+            "text": "So the jelly fish slowly walked towards the pine-tree. In those ancient days the jelly fish had four legs and a hard shell like a tortoise. When he got to the pine-tree he raised his voice and said:"
+          },
+          {
+            "id": "c-p034",
+            "kind": "paragraph",
+            "text": "\"How do you do, Mr. Monkey? Isn't it a lovely day?\""
+          },
+          {
+            "id": "c-p035",
+            "kind": "paragraph",
+            "text": "\"A very fine day,\" answered the monkey from the tree. \"I have never seen you in this part of the world before. Where have you come from and what is your name?\""
+          },
+          {
+            "id": "c-p036",
+            "kind": "paragraph",
+            "text": "\"My name is kurage or jelly fish. I am one of the servants of the Dragon King. I have heard so much of your beautiful island that I have come on purpose to see it,\" answered the jelly fish."
+          },
+          {
+            "id": "c-p037",
+            "kind": "paragraph",
+            "text": "\"I am very glad to see you,\" said the monkey."
+          },
+          {
+            "id": "c-p038",
+            "kind": "paragraph",
+            "text": "\"By-the-bye,\" said the jelly fish, \"have you ever seen the Palace of the Dragon King of the Sea where I live?\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-05",
+        "heading": "The Jelly Fish and the Monkey",
+        "blocks": [
+          {
+            "id": "c-p039",
+            "kind": "paragraph",
+            "text": "\"I have often heard of it, but I have never seen it!\" answered the monkey."
+          },
+          {
+            "id": "c-p040",
+            "kind": "paragraph",
+            "text": "\"Then you ought most surely to come. It is a great pity for you to go through life without seeing it. The beauty of the Palace is beyond all description — it is certainly to my mind the most lovely place in the world,\" said the jelly fish."
+          },
+          {
+            "id": "c-p041",
+            "kind": "paragraph",
+            "text": "\"Is it so beautiful as all that?\" asked the monkey in astonishment."
+          },
+          {
+            "id": "c-p042",
+            "kind": "paragraph",
+            "text": "Then the jelly fish saw his chance, and went on describing to the best of his ability the beauty and grandeur of the Sea King's Palace, and the wonders of the garden with its curious trees of white, pink and red coral, and the still more curious fruits like great jewels hanging on the branches. The monkey grew more and more interested, and as he listened he came down the tree step by step so as not to lose a word of the wonderful story."
+          },
+          {
+            "id": "c-p043",
+            "kind": "paragraph",
+            "text": "\"I have got him at last!\" thought the jelly fish, but aloud he said:"
+          },
+          {
+            "id": "c-p044",
+            "kind": "paragraph",
+            "text": "\"Mr. Monkey, I must now go back. As you have never seen the Palace of the Dragon King, won't you avail yourself of this splendid opportunity by coming with me? I shall then be able to act as guide and show you all the sights of the sea, which will be even more wonderful to you — a land-lubber.\""
+          },
+          {
+            "id": "c-p045",
+            "kind": "paragraph",
+            "text": "\"I should love to go,\" said the monkey, \"but how am I to cross the water? I can't swim, as you surely know!\""
+          },
+          {
+            "id": "c-p046",
+            "kind": "paragraph",
+            "text": "\"There is no difficulty about that. I can carry you on my back.\""
+          },
+          {
+            "id": "c-p047",
+            "kind": "paragraph",
+            "text": "\"That will be troubling you too much,\" said the monkey."
+          },
+          {
+            "id": "c-p048",
+            "kind": "paragraph",
+            "text": "\"I can do it quite easily. I am stronger than I look, so you needn't hesitate,\" said the jelly fish, and taking the monkey on his back he stepped into the sea."
+          },
+          {
+            "id": "c-p049",
+            "kind": "paragraph",
+            "text": "\"Keep very still, Mr. Monkey,\" said the jelly fish. \"You mustn't fall into the sea; I am responsible for your safe arrival at the King's Palace.\""
+          },
+          {
+            "id": "c-p050",
+            "kind": "paragraph",
+            "text": "\"Please don't go so fast, or I am sure I shall fall off,\" said the monkey."
+          },
+          {
+            "id": "c-p051",
+            "kind": "paragraph",
+            "text": "Thus they went along, the jelly fish skimming through the waves with the monkey sitting on his back. When they were about half-way, the jelly fish, who knew very little of anatomy, began to wonder if the monkey had his liver with him or not!"
+          },
+          {
+            "id": "c-p052",
+            "kind": "paragraph",
+            "text": "\"Mr. Monkey, tell me, have you such a thing as a liver with you?\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-06",
+        "heading": "The Jelly Fish and the Monkey",
+        "blocks": [
+          {
+            "id": "c-p053",
+            "kind": "paragraph",
+            "text": "The monkey was very much surprised at this queer question, and asked what the jelly fish wanted with a liver."
+          },
+          {
+            "id": "c-p054",
+            "kind": "paragraph",
+            "text": "\"That is the most important thing of all,\" said the stupid jelly fish, \"so as soon as I recollected it, I asked you if you had yours with you?\""
+          },
+          {
+            "id": "c-p055",
+            "kind": "paragraph",
+            "text": "\"Why is my liver so important to you?\" asked the monkey."
+          },
+          {
+            "id": "c-p056",
+            "kind": "paragraph",
+            "text": "\"Oh! you will learn the reason later,\" said the jelly fish."
+          },
+          {
+            "id": "c-p057",
+            "kind": "paragraph",
+            "text": "The monkey grew more and more curious and suspicious, and urged the jelly fish to tell him for what his liver was wanted, and ended up by appealing to his hearer's feelings by saying that he was very troubled at what he had been told."
+          },
+          {
+            "id": "c-p058",
+            "kind": "paragraph",
+            "text": "Then the jelly fish, seeing how anxious the monkey looked, was sorry for him, and told him everything. How the Dragon Queen had fallen ill, and how the doctor had said that only the liver of a live monkey would cure her, and how the Dragon King had sent him to find one."
+          },
+          {
+            "id": "c-p059",
+            "kind": "paragraph",
+            "text": "\"Now I have done as I was told, and as soon as we arrive at the Palace the doctor will want your liver, so I feel sorry for you! \" said the silly jelly fish."
+          },
+          {
+            "id": "c-p060",
+            "kind": "paragraph",
+            "text": "The poor monkey was horrified when he learnt all this, and very angry at the trick played upon him. He trembled with fear at the thought of what was in store for him."
+          },
+          {
+            "id": "c-p061",
+            "kind": "paragraph",
+            "text": "But the monkey was a clever animal, and he thought it the wisest plan not to show any sign of the fear he felt, so he tried to calm himself and to think of some way by which he might escape."
+          },
+          {
+            "id": "c-p062",
+            "kind": "paragraph",
+            "text": "\"The doctor means to cut me open and then take my liver out! Why I shall die!\" thought the monkey. At last a bright thought struck him, so he said quite cheerfully to the jelly fish:"
+          },
+          {
+            "id": "c-p063",
+            "kind": "paragraph",
+            "text": "\"What a pity it was, Mr. Jelly Fish, that you did not speak of this before we left the island!\""
+          },
+          {
+            "id": "c-p064",
+            "kind": "paragraph",
+            "text": "\"If I had told you why I wanted you to accompany me you would certainly have refused to come,\" answered the jelly fish."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-07",
+        "heading": "The Jelly Fish and the Monkey",
+        "blocks": [
+          {
+            "id": "c-p065",
+            "kind": "paragraph",
+            "text": "\"You are quite mistaken,\" said the monkey. \"Monkeys can very well spare a liver or two, especially when it is wanted for the Dragon Queen of the Sea. If I had only guessed of what you were in need, I should have presented you with one without waiting to be asked. I have several livers. But the greatest pity is, that as you did not speak in time, I have left all my livers hanging on the pine-tree.\""
+          },
+          {
+            "id": "c-p066",
+            "kind": "paragraph",
+            "text": "\"Have you left your liver behind you?\" asked the jelly fish."
+          },
+          {
+            "id": "c-p067",
+            "kind": "paragraph",
+            "text": "\"Yes,\" said the cunning monkey, \"during the daytime I usually leave my liver hanging up on the branch of a tree, as it is very much in the way when I am climbing about from tree to tree. To-day, listening to your interesting conversation, I quite forgot it, and left it behind when I came off with you. If only you had spoken in time I should have remembered it, and should have brought it along with me!\""
+          },
+          {
+            "id": "c-p068",
+            "kind": "paragraph",
+            "text": "The jelly fish was very disappointed when he heard this, for he believed every word the monkey said. The monkey was of no good without a liver. Finally the jelly fish stopped and told the monkey so."
+          },
+          {
+            "id": "c-p069",
+            "kind": "paragraph",
+            "text": "\"Well,\" said the monkey, \"that is soon remedied. I am really sorry to think of all your trouble; but if you will only take me back to the place where you found me, I shall soon be able to get my liver.\""
+          },
+          {
+            "id": "c-p070",
+            "kind": "paragraph",
+            "text": "The jelly fish did not at all like the idea of going all the way back to the island again; but the monkey assured him that if he would be so kind as to take him back he would get his very best liver, and bring it with him the next time. Thus persuaded, the jelly fish turned his course towards the Monkey Island once more."
+          },
+          {
+            "id": "c-p071",
+            "kind": "paragraph",
+            "text": "No sooner had the jelly fish reached the shore than the sly monkey landed, and getting up into the pine-tree where the jelly fish had first seen him, he cut several capers amongst the branches with joy at being safe home again, and then looking down at the jelly fish said:"
+          },
+          {
+            "id": "c-p072",
+            "kind": "paragraph",
+            "text": "\"So many thanks for all the trouble you have taken! Please present my compliments to the Dragon King on your return!\""
+          },
+          {
+            "id": "c-p073",
+            "kind": "paragraph",
+            "text": "The jelly fish wondered at this speech and the mocking tone in which it was uttered. Then he asked the monkey if it wasn't his intention to come with him at once after getting his liver."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-08",
+        "heading": "The Jelly Fish and the Monkey",
+        "blocks": [
+          {
+            "id": "c-p074",
+            "kind": "paragraph",
+            "text": "The monkey replied laughingly that he couldn't afford to lose his liver; it was too precious."
+          },
+          {
+            "id": "c-p075",
+            "kind": "paragraph",
+            "text": "\"But remember your promise!\" pleaded the jelly fish, now very discouraged."
+          },
+          {
+            "id": "c-p076",
+            "kind": "paragraph",
+            "text": "\"That promise was false, and anyhow it is now broken!\" answered the monkey. Then he began to jeer at the jelly fish and told him that he had been deceiving him the whole time; that he had no wish to lose his life, which he certainly would have done had he gone on to the Sea King's Palace to the old doctor waiting for him, instead of persuading the jelly fish to return under false pretences."
+          },
+          {
+            "id": "c-p077",
+            "kind": "paragraph",
+            "text": "\"Of course, I won't give you my liver, but come and get it if you can!\" added the monkey mockingly from the tree."
+          },
+          {
+            "id": "c-p078",
+            "kind": "paragraph",
+            "text": "There was nothing for the jelly fish to do now but to repent of his stupidity, and return to the Dragon King of the Sea and confess his failure, so he started sadly and slowly to swim back. The last thing he heard as he glided away, leaving the island behind him, was the monkey laughing at him."
+          },
+          {
+            "id": "c-p079",
+            "kind": "paragraph",
+            "text": "Meanwhile the Dragon King, the doctor, the chief steward, and all the servants were waiting impatiently for the return of the jelly fish. When they caught sight of him approaching the Palace, they hailed him with delight. They began to thank him profusely for all the trouble he had taken in going to Monkey Island, and then they asked him where the monkey was."
+          },
+          {
+            "id": "c-p080",
+            "kind": "paragraph",
+            "text": "Now the day of reckoning had come for the jelly fish. He quaked all over as he told his story. How he had brought the monkey half-way over the sea, and then had stupidly let out the secret of his commission; how the monkey had deceived him by making him believe that he had left his liver behind him."
+          },
+          {
+            "id": "c-p081",
+            "kind": "paragraph",
+            "text": "The Dragon King's wrath was great, and he at once gave orders that the jelly fish was to be severely punished. The punishment was a horrible one. All the bones were to be drawn out from his living body, and he was to be beaten with sticks."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-09",
+        "heading": "The Jelly Fish and the Monkey",
+        "blocks": [
+          {
+            "id": "c-p082",
+            "kind": "paragraph",
+            "text": "The poor jelly fish, humiliated and horrified beyond all words, cried out for pardon. But the Dragon King's order had to be obeyed. The servants of the Palace forthwith each brought out a stick and surrounded the jelly fish, and after pulling out his bones they beat him to a flat pulp, and then took him out beyond the Palace gates and threw him into the water. Here he was left to suffer and repent his foolish chattering, and to grow accustomed to his new state of bonelessness."
+          },
+          {
+            "id": "c-p083",
+            "kind": "paragraph",
+            "text": "From this story it is evident that in former times the jelly fish once had a shell and bones something like a tortoise, but, ever since the Dragon King's sentence was carried out on the ancestor of the jelly fishes, his descendants have all been soft and boneless just as you see them to-day thrown up by the waves high upon the shores of Japan."
+          }
+        ]
+      }
+    ],
+    "readerNote": "Historical animal fable contains threat to a monkey's life and cruel physical punishment of the jellyfish. Adult co-reading recommended. This is fantasy, not real medicinal advice or biology. Modern version preserves the deception and clever escape, changes punishment to nonviolent magic and acknowledges the myth."
+  },
+  "modern": {
+    "age": "7+",
+    "language": "UK English",
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "The palace beneath the sea",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "Long ago, in a Japanese fairy tale, Rin Jin the Dragon King ruled the kingdom under the sea. In his wonderful palace, coral trees grew in the garden and the fish hurried about like busy courtiers."
+          },
+          {
+            "id": "m-p002",
+            "text": "Rin Jin married a beautiful dragon queen, whose shining scales sparkled in the underwater light. The King and Queen were very happy together, and the whole sea kingdom celebrated."
+          },
+          {
+            "id": "m-p003",
+            "text": "But after a little while the Queen became very ill. The royal doctor tried to help her and then told the worried King about a strange medicine he believed would work. It would require something from a living monkey, and could badly hurt the animal."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "The jellyfish's secret task",
+        "blocks": [
+          {
+            "id": "m-p004",
+            "text": "The King knew there were monkeys living on an island far away, but none of his sea creatures could easily catch one in the trees. His chief steward suggested asking the jellyfish, called Kurage in Japanese."
+          },
+          {
+            "id": "m-p005",
+            "text": "In this old fairy tale, jellyfish were once imagined to have shells and four little legs. The steward told Kurage to invite a monkey to visit the palace, without explaining the real reason."
+          },
+          {
+            "id": "m-p006",
+            "text": "Kurage was not at all sure about this plan, but he wanted to do what the King had asked. He swam across the sea towards the island."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "A visitor from the sea",
+        "blocks": [
+          {
+            "id": "m-p007",
+            "text": "A monkey was sitting comfortably in a pine tree by the shore when Kurage arrived. ‘Have you ever seen the Dragon King's palace?’ the jellyfish asked politely."
+          },
+          {
+            "id": "m-p008",
+            "text": "The monkey had heard wonderful stories about it, but had never seen it. Kurage described its shining towers, gardens and beautiful sea creatures. He offered to carry the monkey there on his shell."
+          },
+          {
+            "id": "m-p009",
+            "text": "The monkey was pleased at the idea of visiting. In this make-believe world of talking animals, he climbed onto Kurage's back and they set off across the water."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "The truth comes out",
+        "blocks": [
+          {
+            "id": "m-p010",
+            "text": "As they travelled, Kurage began to think about his secret task. ‘Have you got your liver with you?’ he asked at last. The monkey was very puzzled, for a liver is a part of the body, not something you can carry in a bag."
+          },
+          {
+            "id": "m-p011",
+            "text": "Kurage felt sorry for his passenger, and finally explained what the doctor wanted. The monkey was frightened because handing over a part of his body would hurt him very badly. He needed to get home safely."
+          },
+          {
+            "id": "m-p012",
+            "text": "The monkey thought of a clever trick. ‘Oh dear!’ he said calmly. ‘If only you'd told me before. I left my special liver hanging in the pine tree on the island. We must go back and fetch it.’ Kurage, who did not understand how a monkey's body worked, believed him."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "Back in the pine tree",
+        "blocks": [
+          {
+            "id": "m-p013",
+            "text": "Kurage changed direction and swam all the way back to the shore. As soon as they arrived, the monkey leapt safely into his pine tree."
+          },
+          {
+            "id": "m-p014",
+            "text": "‘Thank you for bringing me home!’ he called down. When Kurage asked for the liver, the monkey explained that he could never leave part of his body hanging on a tree. He had only said it because he was afraid."
+          },
+          {
+            "id": "m-p015",
+            "text": "‘You shouldn't have tried to trick me,’ the monkey told him. ‘Now I am staying here where I am safe.’ Kurage felt ashamed, and there was nothing he could do but swim back to the sea palace alone."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-06",
+        "heading": "Why jellyfish are soft",
+        "blocks": [
+          {
+            "id": "m-p016",
+            "text": "The Dragon King and his servants were disappointed to see Kurage return without the monkey. The King was angry, but he eventually understood that it had been wrong to harm an innocent creature to help someone else."
+          },
+          {
+            "id": "m-p017",
+            "text": "In this retelling, the King sent Kurage away from the palace and a wave of sea magic took away his hard shell and legs. Kurage floated off into the sea, soft and wobbly, with trailing tentacles."
+          },
+          {
+            "id": "m-p018",
+            "text": "That is the old story's playful explanation for why jellyfish have soft bodies today. Real jellyfish, of course, are naturally soft and don't have shells or bones. And in our tale the Queen received kinder care, while the clever monkey lived safely on his island."
+          }
+        ]
+      }
+    ],
+    "characterContinuity": "Culturally respectful underwater Japanese fairy-tale court, serpentine East Asian Dragon King Rin Jin (azure), queen glittering green scales (as in actual eponymous source), flowing ceremonial robes, kind fish servants. Kurage is explicitly a make-believe shelled, four-legged jellyfish until final magical transformation to anatomically normal translucent soft jellyfish; Japanese macaque brown fur and red face, familiar pine tree. No organs, surgery, illness detail, hurting animals or punishment implements. No false claim about actual medicine; ending explicitly distinguishes myth and biology."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "original-01",
+      "anchor": "cover",
+      "prompt": "Whimsical Japanese folktale illustration: intelligent Japanese macaque in seaside pine, fanciful shelled Kurage with four little legs at shore, magnificent underwater dragon palace seen beneath glittering sea, no text.",
+      "alt": "A monkey and a magical jellyfish meet beside the sea.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-02",
+      "anchor": "m-p001",
+      "prompt": "Underwater Japanese dragon palace with curved tiled roofs, coral and gemstone accents, sea creatures, benevolent yet regal East Asian dragon King Rin Jin in long flowing serpentine form, culturally respectful.",
+      "alt": "The Dragon King's palace glows beneath the sea.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-03",
+      "anchor": "m-p002",
+      "prompt": "King Rin Jin and adult dragon queen, consistent elongated dragon forms with contrasting azure/green scales, joyous underwater court celebration.",
+      "alt": "The Dragon King and Queen celebrate their wedding.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-04",
+      "anchor": "m-p003",
+      "prompt": "Unwell queen resting comfortably on silk cushion, king worried, fictional sea creature doctor at respectful distance, no medical equipment or treatments.",
+      "alt": "The worried Dragon King visits the resting Queen.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-05",
+      "anchor": "m-p004",
+      "prompt": "King discusses a map of monkey island with chief steward in ornate sea palace, no harm or captivity depicted.",
+      "alt": "The King and steward discuss the distant island.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-06",
+      "anchor": "m-p005",
+      "prompt": "Fanciful shelled Kurage with four tiny legs and kind eyes listens to steward, clearly mythic creature not zoological jellyfish.",
+      "alt": "Kurage receives a task from the sea court.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-07",
+      "anchor": "m-p006",
+      "prompt": "Kurage swimming through bright waves and colourful fish toward island, no threatening imagery.",
+      "alt": "Kurage swims towards Monkey Island.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-08",
+      "anchor": "m-p007",
+      "prompt": "Japanese macaque with brown fur/red face high in pine beside glistening shore, Kurage greeting politely at water edge.",
+      "alt": "The monkey meets Kurage at the pine tree.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-09",
+      "anchor": "m-p008",
+      "prompt": "Kurage describes magical sea palace, soft imagined palace vignette in water, monkey curious.",
+      "alt": "Kurage describes the Dragon King's wonderful palace.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-10",
+      "anchor": "m-p009",
+      "prompt": "Monkey safely seated on magical shell, crossing calm blue-green sea between island and palace, fictional scale.",
+      "alt": "The monkey rides Kurage across the sea.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-11",
+      "anchor": "m-p011",
+      "prompt": "Monkey surprised by Kurage's confession, both facial expressions visible, no violence or organ depiction.",
+      "alt": "Kurage tells the monkey the real reason for the journey.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-12",
+      "anchor": "m-p012",
+      "prompt": "Monkey points back toward island and Kurage turns around, waves gentle, no distress detail.",
+      "alt": "The monkey asks Kurage to return to the island.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-13",
+      "anchor": "m-p013",
+      "prompt": "Monkey leaps safely from beach into familiar seaside pine, Kurage at shoreline.",
+      "alt": "The monkey escapes into his pine tree.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-14",
+      "anchor": "m-p016",
+      "prompt": "Kurage returns to King, queen resting elsewhere, king listening thoughtfully, no punishment implements or threats.",
+      "alt": "Kurage explains what happened to the Dragon King.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-15",
+      "anchor": "m-p017",
+      "prompt": "Gentle sea magic surrounds Kurage, transitions from fanciful shell to soft translucent jellyfish drifting calmly, no injury or distress.",
+      "alt": "Soft sea magic changes Kurage into a floating jellyfish.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-16",
+      "anchor": "m-p018",
+      "prompt": "Peaceful underwater scene with real translucent jellyfish and distant monkey island, queen resting under kindly care in small story vignette optional, no medical claims.",
+      "alt": "Jellyfish drift peacefully through the sea.",
+      "status": "planned only; no generated asset"
+    }
+  ],
+  "historicArt": [
+    {
+      "pdfLeaf": 213,
+      "printedPage": 191,
+      "description": "The Dragon King blames doctor for not curing Queen",
+      "classicAnchor": "c-p007",
+      "disposition": "held; illustrator UK rights unverified",
+      "assetStatus": "Actual 1903 source contact sheet and physical illustrations list inspected. Not licensed or cleared for production."
+    },
+    {
+      "pdfLeaf": 218,
+      "printedPage": 196,
+      "description": "Monkey seated on jellyfish's back at sea",
+      "classicAnchor": "c-p050",
+      "disposition": "held; illustrator UK rights unverified",
+      "assetStatus": "Actual 1903 source contact sheet and physical illustrations list inspected. Not licensed or cleared for production."
+    },
+    {
+      "pdfLeaf": 223,
+      "printedPage": 201,
+      "description": "They beat the jellyfish to a flat pulp",
+      "classicAnchor": "c-p082",
+      "disposition": "held independently for graphic violence and unverified illustrator UK rights; do not reuse",
+      "assetStatus": "Actual 1903 source contact sheet and physical illustrations list inspected. Not licensed or cleared for production."
+    }
+  ],
+  "promotionGate": {
+    "publicationEnabled": false,
+    "activationEnabled": false,
+    "requires": "Complete original art generation after quota reset, independent continuity, reader integration and protected CI. Historic art entirely held absent rights resolution. Root promotion and release authority."
+  }
+}
