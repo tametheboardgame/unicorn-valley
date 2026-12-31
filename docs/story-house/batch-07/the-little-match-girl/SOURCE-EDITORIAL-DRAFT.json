@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B07",
+  "titleId": "the-little-match-girl",
+  "title": "The Little Match Girl",
+  "status": "source_editorial_draft_not_activated",
+  "source": {
+    "physicalWitness": {
+      "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "item": "https://archive.org/details/fairytalesstorie00ande",
+      "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+      "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "bytes": 32613438,
+      "pdfPages": 564,
+      "library": "New York Public Library",
+      "publisher": "New York: The Century Co.",
+      "published": 1900
+    },
+    "transcription": {
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Little_Match_Girl",
+      "htmlSha256": "9a0db777b7183dfe6221141749ee965aa66bfb53d3c7997b77df333962b6e948",
+      "wikisourcePageMarkers": [
+        {
+          "index": "435",
+          "number": "403",
+          "quality": "4"
+        },
+        {
+          "index": "436",
+          "number": "404",
+          "quality": "4"
+        },
+        {
+          "index": "437",
+          "number": "405",
+          "quality": "3"
+        },
+        {
+          "index": "438",
+          "number": "406",
+          "quality": "3"
+        },
+        {
+          "index": "439",
+          "number": "-",
+          "quality": "4"
+        },
+        {
+          "index": "441",
+          "number": "407",
+          "quality": "3"
+        }
+      ],
+      "transclusionBodyLeaves": [
+        437,
+        438,
+        441
+      ]
+    },
+    "rights": {
+      "author": {
+        "name": "Hans Christian Andersen",
+        "life": "1805–1875",
+        "authority": "https://www.loc.gov/item/17024886/"
+      },
+      "translator": {
+        "name": "Hans Lien Brækstad",
+        "life": "1845–1915",
+        "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+      },
+      "illustrator": {
+        "name": "Hans Christian Harald Tegner",
+        "life": "1853–1932",
+        "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+        "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+      },
+      "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+    }
+  },
+  "classic": {
+    "editionLabel": "Full Classic · H. L. Brækstad translation (The Century Co., 1900)",
+    "pages": [
+      {
+        "pageId": "page-01",
+        "heading": "The Little Match Girl",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "text": "IT was terribly cold; the snow was falling, and the dark evening was setting in; it was the last evening of the year—New Year's Eve. In this cold and uncomfortable darkness a poor little girl, bareheaded and barefooted, was walking through the streets. She had certainly had some sort of slippers on when she left her home, but they were not of much use to her, as they were very large slippers. Her mother had used them last, so you can guess they were large ones. As the little girl ran across the street just as two carriages were passing at a terrible rate, she lost the slippers. One of the slippers could not be found, and the other a boy ran away with. He said he would use it for a cradle when he got children of his own."
+          },
+          {
+            "id": "c-p002",
+            "text": "There was the little girl walking about on her naked little feet; they were red and blue with cold. In an old pinafore she had some bundles of matches, and in her hand she carried one of them. No one had bought anything of her the whole day, and no one had given her a penny. Hungry and shivering, she passed on, poor little girl, looking the very picture of misery. The snowflakes fell on her long yellow hair, which curled itself so beautifully about her neck; but of course she had no thoughts for such vanities. Lights were shining in all the windows, and there was such a delicious smell of roast goose in the street. \"Ah! it is New Year's Eve,\" she thought."
+          },
+          {
+            "id": "c-p003",
+            "text": "Over in a corner between two houses—the one projected a little beyond the other—she crouched down, with her little feet drawn up under her; but she felt colder and colder, and she dared not go home, for she had not sold any matches or got a single penny; her father would beat her, and, besides, it was just as cold at home. They certainly had a roof over their heads, but through this the wind whistled, although they had stopped the largest cracks with rags and straw. Her little hands were quite benumbed with cold."
+          }
+        ]
+      },
+      {
+        "pageId": "page-02",
+        "heading": "The Little Match Girl",
+        "blocks": [
+          {
+            "id": "c-p004",
+            "text": "Ah! a match might do some good. If she only dared to take one out of the bundle and rub it against the wall, and warm her fingers over the flame! She took one out—ratch!—how it spurted, how it burned! It was a warm, clear flame, just like a little candle, when she held her hand round it. It was a wonderful light; the little girl thought she was sitting right before a great iron stove with bright brass feet and brass mountings. How beautiful the fire burned! How it warmed her! But what was that? The little girl stretched her feet out to warm them also, and the flame went out—the stove vanished—she had only the small stump of the burned match in her hand."
+          },
+          {
+            "id": "c-p005",
+            "text": "A new match was rubbed against the wall; it burned, it gave a beautiful light, and where the light fell on the wall it became transparent like a veil. She could see right into the room, where the table was covered with a bright white cloth, and on it a fine china dinner service; the roast goose, stuffed with prunes and apples, was steaming beautifully. But, what was still more delightful, the goose jumped from the dish and waddled along the floor, with knife and fork in its back, straight toward the poor girl, when the match went out, and there was only the thick, cold wall to be seen."
+          },
+          {
+            "id": "c-p006",
+            "text": "She lighted a new match. Then she was sitting under a beautiful Christmas-tree; it was still larger and more decorated than that she had seen through the glass door at the rich merchant's last Christmas. Thousands of candles burned upon the green branches, and colored pictures, like those that you see in the shop windows, were looking down upon her."
+          }
+        ]
+      },
+      {
+        "pageId": "page-03",
+        "heading": "The Little Match Girl",
+        "blocks": [
+          {
+            "id": "c-p007",
+            "text": "The little girl stretched both her hands toward them—and the match went out. The light seemed to go farther and farther away from her. She saw now that they were the bright stars. One of them fell down, leaving a long train of fire after it."
+          },
+          {
+            "id": "c-p008",
+            "text": "\"Now some one is dying,\" said the little one. Her old grandmother, who was the only one who had been good to her, but was now dead, had told her when a star falls a soul goes to God."
+          },
+          {
+            "id": "c-p009",
+            "text": "She rubbed a match again on the wall. It gave such a light, and in its luster stood the old grandmother—so clear, so bright, so mild, so blessed!"
+          }
+        ]
+      },
+      {
+        "pageId": "page-04",
+        "heading": "The Little Match Girl",
+        "blocks": [
+          {
+            "id": "c-p010",
+            "text": "\"Grandmother,\" cried the little one, \"oh, take me with you! I know you will be gone when the match goes out—gone, just like the warm stove, the beautiful roast goose, and the great, beautiful Christmas tree.\" And she rubbed quickly all the remaining matches in the bundle,—she would not lose her grandmother,—and the matches burned with such a splendor that it was brighter than in the middle of the day. Grandmother had never before been so beautiful, so grand. She took the little girl in her arms, and they flew away in brightness and joy, so high—high, where there was no cold, no hunger, no fear—they were with God!"
+          },
+          {
+            "id": "c-p011",
+            "text": "But, next morning, in the corner by the house sat the little girl with red cheeks and a smile about her mouth, dead—frozen to death on the last evening of the old year. The sun of New Year's morning rose up on the little corpse, with the matches in the pinafore, and one bundle nearly burned. \"She wanted to warm herself,\" said the people. No one knew what beautiful visions she had had, and in what splendor she had gone into the New Year's joy and happiness with her old grandmother."
+          }
+        ]
+      }
+    ],
+    "sourceParagraphs": 7,
+    "notes": [
+      "Named 1900 translation text is unabridged, including the original death and Christian ending. Modern explicitly states the death compassionately, avoids match lighting details and does not depict the body or present death as a beautiful goal; adult-help/kindness coda is original editorial framing, not part of Classic."
+    ],
+    "bodyWhitespaceWords": 969,
+    "sourceCollation": {
+      "method": "Whole-story verified Wikisource named edition transcription; independent exact scanned physical witness, PDF embedded OCR aligned and source leaf contact sheets visually examined. OCR has scanner errors, page numbers, image captions, footnote and first-page layout order differences; use reading text witness for clean prose. No body text omitted; normalized whitespace only, story-title/header and separate illustration-caption exclusion, paragraph rejoins across scans and split reader blocks along existing sentence boundaries. No invented chapter headings.",
+      "alignment": {
+        "sourceTokens": 985,
+        "ocrTokens": 1003,
+        "matched": 980,
+        "gaps": [
+          {
+            "classic": [],
+            "ocr": [
+              "105",
+              "406",
+              "the",
+              "little",
+              "match",
+              "girl"
+            ],
+            "start": 76
+          }
+        ],
+        "allGaps": 9
+      },
+      "bodyLeafs": [
+        437,
+        438,
+        441
+      ]
+    }
+  },
+  "modern": {
+    "editionLabel": "Story House · original child-friendly retelling",
+    "ageTarget": 7,
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "A Cold New Year's Eve",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "Snow drifted over the rooftops on the last evening of the year. Families were closing their doors against the cold, and light glowed through the windows."
+          },
+          {
+            "id": "m-p002",
+            "text": "A little girl was walking through the town with bundles of matches in her apron. The slippers she had borrowed were too big, and she had lost them while crossing the busy street. Now her feet were bare."
+          },
+          {
+            "id": "m-p003",
+            "text": "She had not sold a single match all day. She was hungry, and she was afraid to go home without any money. Her home was cold too, with gaps in the roof that let the wind whistle inside."
+          },
+          {
+            "id": "m-p004",
+            "text": "The little girl found a sheltered corner between two houses. She tucked her feet beneath her and tried to keep warm."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "A Little Light",
+        "blocks": [
+          {
+            "id": "m-p005",
+            "text": "For a moment a tiny flame shone in the little girl's hands. It seemed to light up more than the snow and the wall."
+          },
+          {
+            "id": "m-p006",
+            "text": "She imagined a great iron stove with shining brass feet. A friendly fire flickered behind its door, and she almost felt its warmth spreading through her toes. Then the light disappeared, and the stove was gone."
+          },
+          {
+            "id": "m-p007",
+            "text": "Another little light seemed to turn the wall into a window. Beyond it was a table covered with a white cloth. There was a delicious dinner, and in her surprising dream the roast goose even waddled across the floor towards her!"
+          },
+          {
+            "id": "m-p008",
+            "text": "Then the dream faded, and once again she saw only the wall."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "The Christmas Tree",
+        "blocks": [
+          {
+            "id": "m-p009",
+            "text": "The next vision was a Christmas tree, even taller than the beautiful one she had once seen in a merchant's window. Wonderful pictures and thousands of sparkling lights hung among the branches."
+          },
+          {
+            "id": "m-p010",
+            "text": "The little girl reached towards the bright tree. But its lights seemed to rise into the sky, becoming stars above the snowy town."
+          },
+          {
+            "id": "m-p011",
+            "text": "One star streaked across the darkness. She remembered her grandmother, who had told her a story about falling stars. Her grandmother had always been kind to her, but had died some time before."
+          },
+          {
+            "id": "m-p012",
+            "text": "How she wished she could see her again."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "A Beloved Grandmother",
+        "blocks": [
+          {
+            "id": "m-p013",
+            "text": "In her next vision, there was Grandmother herself, with the gentle face the little girl remembered so well."
+          },
+          {
+            "id": "m-p014",
+            "text": "'Grandmother!' cried the child. She wished the beautiful vision would stay."
+          },
+          {
+            "id": "m-p015",
+            "text": "The light seemed brighter than ever, and she dreamed of being held in Grandmother's loving arms. She imagined a place beyond the winter where she was no longer hungry, afraid or cold."
+          },
+          {
+            "id": "m-p016",
+            "text": "In the story, this is the little girl's final dream."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "The First Morning of the Year",
+        "blocks": [
+          {
+            "id": "m-p017",
+            "text": "When the morning came, the town's windows shone in the daylight. People found the little girl in the sheltered corner. She had died during the freezing night."
+          },
+          {
+            "id": "m-p018",
+            "text": "They saw the matches and realised she had been trying to warm herself. They did not know about the stove, the dinner, the Christmas tree, or her dream of Grandmother."
+          },
+          {
+            "id": "m-p019",
+            "text": "It is a very sad ending. The girl deserved food, warmth and a safe place to live. Andersen's story asks us to notice people who need help, and not to pass them by."
+          },
+          {
+            "id": "m-p020",
+            "text": "If someone is cold, hungry or frightened, a trusted grown-up can help find them a safe place. Kindness matters most when someone needs it."
+          }
+        ]
+      }
+    ],
+    "whitespaceWords": 517,
+    "characterBible": "Girl: about seven, pale golden shoulder-length loose curls, same worn grey wool coat, oatmeal apron with match bundles, initially oversized brown slippers then barefoot; no wounds or frostbite close-up. Grandmother: older, grey hair in bun, muted violet shawl and gentle face; ordinary loving-memory depiction. Northern European 19th-century town, same stone sheltered corner with blue-grey winter and warm amber window lights. Use soft diffuse memories, not spiritual idealisation. No image of the child's death."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "cover",
+      "modernAnchor": "m-p001",
+      "classicAnchor": null,
+      "artBrief": "Snowy town and the girl, warm lights behind windows; no textual letters, no visual death; calm compassionate portrait.",
+      "alt": "A little girl with a bundle of matches stands in a snowy town beneath warm window lights.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "01-snowy-street",
+      "modernAnchor": "m-p002",
+      "classicAnchor": "c-p001",
+      "artBrief": "The same girl in early evening crossing a quieter winter street, bundled matches in apron, worn grey coat, pale gold hair; carriage safely in distance, slippers too large on her feet, no peril close-up.",
+      "alt": "A girl walks through snow carrying bundles of matches in her worn apron.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "02-lost-slippers",
+      "modernAnchor": "m-p002",
+      "classicAnchor": "c-p001",
+      "artBrief": "Lost oversized brown slipper beside the curb; girl now barefoot steps to safe pavement after two distant carriages; no injury or blue skin.",
+      "alt": "The girl looks back at a lost oversized slipper on the snowy pavement.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "03-sheltered-corner",
+      "modernAnchor": "m-p004",
+      "classicAnchor": "c-p003",
+      "artBrief": "Same stone-wall corner between two houses; girl sits tucked knees with apron, match bundles visible; compassionate framing with room for prose.",
+      "alt": "The little girl shelters by a stone wall with her feet tucked beneath her.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "04-stove-vision",
+      "modernAnchor": "m-p006",
+      "classicAnchor": "c-p004",
+      "artBrief": "Soft imagined inset with large iron stove and brass feet glowing safely behind closed grate, same girl sits nearby; dream dissolves at edges, not an instruction to use flames.",
+      "alt": "The girl imagines a warmly glowing iron stove with brass feet.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "05-feast-vision",
+      "modernAnchor": "m-p007",
+      "classicAnchor": "c-p005",
+      "artBrief": "Dream of white-tablecloth dinner; roast goose is a harmless whimsical cooked dinner shape walking, no knives or forks piercing it, no gore; muted warm palette.",
+      "alt": "A splendid dinner appears in the girl's dream, with a comically waddling roast goose.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "06-tree-vision",
+      "modernAnchor": "m-p009",
+      "classicAnchor": "c-p006",
+      "artBrief": "Tall Christmas tree decorated with pictures and tiny golden magical lights; no open candle flame or unsafe action; same girl below reaching with wonder.",
+      "alt": "A tall Christmas tree sparkles above the little girl.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "07-falling-star",
+      "modernAnchor": "m-p011",
+      "classicAnchor": "c-p007",
+      "artBrief": "Girl safe in corner looks up at one falling star; distant night roofs, continuity of weather and clothing; no supernatural death symbolism beyond a star.",
+      "alt": "A single falling star shines above the snowy rooftops.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "08-grandmother-memory",
+      "modernAnchor": "m-p015",
+      "classicAnchor": "c-p010",
+      "artBrief": "Grandmother in remembered gentle embrace with same girl, warm dreamy diffuse edges, ordinary seated family cuddle, no ascending, angels or afterlife glamour; clearly a loving memory.",
+      "alt": "The girl dreams of her grandmother's familiar and comforting embrace.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "09-first-morning",
+      "modernAnchor": "m-p017",
+      "classicAnchor": null,
+      "artBrief": "Daybreak in snowy town, viewed from a respectful distance; adults looking concerned near doorway, wall corner off frame, no girl's body, no sensational close-up.",
+      "alt": "Morning sunlight reaches the houses as concerned neighbours gather.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    }
+  ],
+  "historicArt": {
+    "status": "source leaves visually reverified, no crops/output generated or uploaded in preflight; normalized rectangles are conservative preliminary guides only and must be independently pixel-reviewed before final inclusion",
+    "source": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+    "sourcePdfSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+    "artist": "Hans Tegner",
+    "assets": [
+      {
+        "leaf": 437,
+        "printedPage": "405",
+        "type": "original head illustration",
+        "caption": "The little girl in the snow near passing carriages.",
+        "classicAnchor": "c-p001",
+        "modernAnchor": "m-p002",
+        "defaultClassicCover": true,
+        "eligibility": "eligible",
+        "cropNormalized": [
+          0.12,
+          0.08,
+          0.87,
+          0.63
+        ]
+      },
+      {
+        "leaf": 436,
+        "printedPage": "404",
+        "type": "full plate",
+        "caption": "THE GOOSE JUMPED FROM THE DISH WITH KNIFE AND FORK IN ITS BACK.",
+        "classicAnchor": "c-p005",
+        "modernAnchor": null,
+        "eligibility": "eligible Classic-only; differs from Modern cooked-goose image without utensils piercing it",
+        "cropNormalized": [
+          0.08,
+          0.17,
+          0.92,
+          0.78
+        ]
+      },
+      {
+        "leaf": 439,
+        "printedPage": "unnumbered plate between 406 and 407",
+        "type": "full plate",
+        "caption": "SHE LIGHTED A NEW MATCH. THEN SHE WAS SITTING UNDER A BEAUTIFUL CHRISTMAS TREE, WITH THOUSANDS OF CANDLES BURNING UPON THE GREEN BRANCHES.",
+        "classicAnchor": "c-p006",
+        "modernAnchor": null,
+        "eligibility": "eligible Classic-only; do not depict match lighting or copy period plate into Modern",
+        "cropNormalized": [
+          0.06,
+          0.05,
+          0.92,
+          0.82
+        ]
+      },
+      {
+        "leaf": 441,
+        "printedPage": "407",
+        "type": "tail illustration",
+        "caption": "Adults discover the little girl's body the next morning.",
+        "classicAnchor": "c-p011",
+        "modernAnchor": null,
+        "eligibility": "hold; not to be used in either child-reader art set because it depicts body discovery"
+      }
+    ]
+  },
+  "promotionGate": "After B06 engineering closeout and root authorization, render and inspect exact historic crops from verified PDF, generate new original art, complete canonical manifests and checks; no current catalogue or public/stories edits, image upload, PR, merge or publication."
+}
