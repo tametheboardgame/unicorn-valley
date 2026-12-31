@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B09",
+  "titleId": "the-snowman",
+  "title": "The Snowman",
+  "status": "hidden editorial source preflight; not reader build, not released",
+  "source": {
+    "physicalWitness": {
+      "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "item": "https://archive.org/details/fairytalesstorie00ande",
+      "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+      "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "bytes": 32613438,
+      "pdfPages": 564,
+      "library": "New York Public Library",
+      "publisher": "New York: The Century Co.",
+      "published": 1900
+    },
+    "rights": {
+      "author": {
+        "name": "Hans Christian Andersen",
+        "life": "1805–1875",
+        "authority": "https://www.loc.gov/item/17024886/"
+      },
+      "translator": {
+        "name": "Hans Lien Brækstad",
+        "life": "1845–1915",
+        "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+      },
+      "illustrator": {
+        "name": "Hans Christian Harald Tegner",
+        "life": "1853–1932",
+        "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+        "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+      },
+      "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+    },
+    "namedEdition": "Hans Christian Andersen, Fairy Tales and Stories, translated by H. L. Brækstad, illustrated by Hans Tegner, New York: The Century Co., 1900",
+    "printedTitle": "The Snow Man",
+    "digitalWitness": {
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/The_Snow_Man",
+      "htmlSha256": "7c4731a8529fb09dc35b0616fa4dd78bdf4e47da19d05e0ecee7629882f9f56c",
+      "actualPageMarkers": [
+        {
+          "printedPage": "479",
+          "leaf": 513
+        },
+        {
+          "printedPage": "480",
+          "leaf": 514
+        },
+        {
+          "printedPage": "481",
+          "leaf": 515
+        },
+        {
+          "printedPage": "482",
+          "leaf": 516
+        },
+        {
+          "printedPage": "483",
+          "leaf": 517
+        },
+        {
+          "printedPage": "485",
+          "leaf": 519
+        },
+        {
+          "printedPage": "486",
+          "leaf": 520
+        }
+      ],
+      "role": "Actual named chapter transclusion; physical scan and embedded OCR independently compared. Chapter text, artwork and passages visually examined with full-page contacts and selected high-resolution line crops."
+    },
+    "collation": [
+      "PDF leaves 513–520; printed 479–486. Blank 518; body 515,516,519,520. Transclusion captions and headers not prose; join continued paragraph after full-page art.",
+      "Six-line spring verse retained as separate verse with line breaks. No footnotes found."
+    ],
+    "footnotes": "No footnotes visible in named digital chapter markup or physical scan of corresponding leaves."
+  },
+  "classic": {
+    "title": "The Snow Man",
+    "edition": "Full Classic – Brækstad 1900",
+    "pages": [
+      {
+        "pageId": "classic-01",
+        "heading": "The Snow Man",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "kind": "paragraph",
+            "text": "\"I AM creaking all over, it's so delightfully cold,\" said the snow man."
+          },
+          {
+            "id": "c-p002",
+            "kind": "paragraph",
+            "text": "\"This wind does blow life into one, and no mistake. How that glowing thing up there is staring at me!\" It was the sun he meant; it was just about setting. \"He shall not get me to wink; I can keep the bits right enough.\""
+          },
+          {
+            "id": "c-p003",
+            "kind": "paragraph",
+            "text": "He had two large three-cornered bits of tile stuck in his head for eyes, and for mouth he had a piece of an old rake, which was his teeth."
+          },
+          {
+            "id": "c-p004",
+            "kind": "paragraph",
+            "text": "He came into the world amidst the cheering of the boys, and was greeted with the tinkling of bells and cracking of whips from the passing sledges."
+          },
+          {
+            "id": "c-p005",
+            "kind": "paragraph",
+            "text": "The sun went down and the full moon rose round and large, bright and beautiful, in the blue sky."
+          },
+          {
+            "id": "c-p006",
+            "kind": "paragraph",
+            "text": "\"There he is again from another quarter,\" said the snow man. He thought it was the sun that showed himself again."
+          },
+          {
+            "id": "c-p007",
+            "kind": "paragraph",
+            "text": "\"I have cured him of staring. Now he can hang there and give me light so that I can see myself. If I only knew how I could manage to move about! I should like so much to move about. If I could, I should now be sliding on the ice down yonder, as I have seen the boys doing; but I don't know how to run.\""
+          },
+          {
+            "id": "c-p008",
+            "kind": "paragraph",
+            "text": "\"Go! go!\" barked the old yard-dog. He was somewhat hoarse; he had been so ever since he was a house-dog and lay under the stove. \"The sun will soon teach you to run. I noticed that with your predecessor last year, and with his predecessors as well. Go! go! They are all gone.\""
+          },
+          {
+            "id": "c-p009",
+            "kind": "paragraph",
+            "text": "\"I do not understand you, comrade,\" said the snow man. \"Will that thing up there teach me to run?\" (He meant the moon.) \"Well, I noticed he ran just now when I stared hard at him. Now he steals on us from another quarter.\""
+          },
+          {
+            "id": "c-p010",
+            "kind": "paragraph",
+            "text": "\"You don't know much,\" said the yard-dog; \"but then you have only just been put together. What you now see is called the moon, and the one that you saw before was the sun. He will come back again to-morrow. He will soon teach you to run down into the ditch near the ramparts. We shall soon have a change in the weather. I can feel it in my left hind leg; there is a shooting pain in it. We shall have a change.\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-02",
+        "heading": "The Snow Man",
+        "blocks": [
+          {
+            "id": "c-p011",
+            "kind": "paragraph",
+            "text": "\"I do not understand you,\" said the snow man; \"but I have a presentiment that it is something unpleasant you mean. He that glowed and went down, whom you call sun, is not my friend, either; my instinct tells me that.\""
+          },
+          {
+            "id": "c-p012",
+            "kind": "paragraph",
+            "text": "\"Go! go!\" barked the yard-dog, and walked round three times, and then went into his kennel and lay down to sleep."
+          },
+          {
+            "id": "c-p013",
+            "kind": "paragraph",
+            "text": "There really came a change in the weather. In the early morning a thick clammy fog lay over the whole district. At dawn it began to clear up; but the wind was icy cold, and a regular frost seemed to have set in. What a sight it was when the sun rose! All the trees and bushes were covered with hoar-frost. They looked like a whole forest of white corals, as if all the branches were overloaded with sparkling white flowers. The innumerable delicate little shoots which we do not see in the summer time on account of the luxuriant foliage were now every one of them visible, and looked like sparkling white lace-work, and as if a bright luster streamed out from every branch. The weeping birch waved in the wind. There was life in it, as in the trees in summer time. It was wonderfully beautiful in the sunshine."
+          },
+          {
+            "id": "c-p014",
+            "kind": "paragraph",
+            "text": "How everything sparkled! It seemed as if everything was powdered with diamond dust, and as if large diamonds were sparkling all over the snow that covered the ground; or one might imagine that innumerable little candles were burning with a light still whiter than the white snow."
+          },
+          {
+            "id": "c-p015",
+            "kind": "paragraph",
+            "text": "\"How wonderfully beautiful it is!\" said a young girl, who stepped out into the garden in company with a young man, and stopped close to the snow man, where they stood looking at the glittering trees. \"There is no finer sight to be seen in the summer,\" she said, and her eyes sparkled."
+          },
+          {
+            "id": "c-p016",
+            "kind": "paragraph",
+            "text": "\"And such a fellow as this one is not to be seen at all,\" said the young man, pointing to the snow man. \"He is splendid!\""
+          },
+          {
+            "id": "c-p017",
+            "kind": "paragraph",
+            "text": "The young girl laughed, nodded to the snow man, and then danced away over the snow with her friend. The snow creaked under their feet, as if they walked on starch."
+          },
+          {
+            "id": "c-p018",
+            "kind": "paragraph",
+            "text": "\"Who were those two?\" asked the snow man of the yard-dog. \"You have been longer here than I have. Do you know them?\""
+          },
+          {
+            "id": "c-p019",
+            "kind": "paragraph",
+            "text": "\"Of course I do,\" said the yard-dog. \"She strokes me, and he gives me bones. I should not think of biting either of them.\""
+          },
+          {
+            "id": "c-p020",
+            "kind": "paragraph",
+            "text": "\"But what are they?\" asked the snow man."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-03",
+        "heading": "The Snow Man",
+        "blocks": [
+          {
+            "id": "c-p021",
+            "kind": "paragraph",
+            "text": "\"Lover-r-rs,\" said the yard-dog. \"They are going to move into the same kennel and gnaw bones together. Go! go!\""
+          },
+          {
+            "id": "c-p022",
+            "kind": "paragraph",
+            "text": "\"Are those two as important as you or I?\" asked the snow man."
+          },
+          {
+            "id": "c-p023",
+            "kind": "paragraph",
+            "text": "\"They belong to the family,\" said the yard-dog. \"One does n't know much, of course, when one was born only yesterday. I can see that by you. I am old and experienced. I know everybody in this house, and I remember the time when I did not stand here in the cold, chained up. Go! go!\""
+          },
+          {
+            "id": "c-p024",
+            "kind": "paragraph",
+            "text": "\"The cold is delightful,\" said the snow man. \"Go on with your story; go on! But you must not rattle so with your chain, for it makes me feel shaky.\""
+          },
+          {
+            "id": "c-p025",
+            "kind": "paragraph",
+            "text": "\"Go! go!\" barked the yard-dog. \"They tell me I was once a pretty little puppy. I lay on a velvet cushion, or in the ladies' laps. They kissed me on the nose, and wiped my paws with embroidered handkerchiefs. They called me 'Beauty' and 'Popsy Wopsy,' but then I grew too big for them, and they gave me to the housekeeper. I had to go to the basement. You can see right down there from where you are standing; you can look down into the room where I was the master; for that 's what I was at the housekeeper's. It was not, of course, such a grand place as upstairs, but it was much more comfortable down there; I was not mauled and dragged about by the children as upstairs. I had just as good food as before, and more of it. I had my own cushion, and then there was a stove, the finest thing in the world at this time of the year. I crept right under it and got out of the way. Ah, that stove—I still dream about it! Go! go!\""
+          },
+          {
+            "id": "c-p026",
+            "kind": "paragraph",
+            "text": "\"Does a stove look so beautiful, then?\" asked the snow man. \"Is it at all like me?\""
+          },
+          {
+            "id": "c-p027",
+            "kind": "paragraph",
+            "text": "\"No, it is just the reverse of you. It is black as coal, and has a long neck with a brass drum to it. It eats firewood till the flames reach right out of its mouth. Whether you are beside it, close to it, or under it, it gives no end of comfort. You can see it through the window from where you are standing.\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-04",
+        "heading": "The Snow Man",
+        "blocks": [
+          {
+            "id": "c-p028",
+            "kind": "paragraph",
+            "text": "And the snow man looked and saw a black polished object with a brass drum and the light shining out through an opening. The snow man felt a strange emotion within him; it was a feeling he could not account for, but which all people know who are not snow men."
+          },
+          {
+            "id": "c-p029",
+            "kind": "paragraph",
+            "text": "\"And why did you leave her?\" said the snow man. He felt that the stove must belong to the female sex. \"How could you leave such a place?\""
+          },
+          {
+            "id": "c-p030",
+            "kind": "paragraph",
+            "text": "\"I was obliged,\" said the yard-dog; \"they turned me out of doors and chained me up here. I had bitten the youngest boy in the leg, because he kicked away the bone I was gnawing. Bone for bone, thought I; but they took it in bad part, and from that time I have been standing here chained up, and have lost my voice. Just listen—how hoarse I am! Go! go! That was the end of it all.\""
+          },
+          {
+            "id": "c-p031",
+            "kind": "paragraph",
+            "text": "The snow man did not listen any longer; he was continually looking down into the basement, into the housekeeper's room, where the stove was standing on its four iron legs. It was of the same size as the snow man."
+          },
+          {
+            "id": "c-p032",
+            "kind": "paragraph",
+            "text": "\"I feel such a strange crackling within me,\" he said. \"Shall I never be able to get down there? It is an innocent wish, and our innocent wishes ought surely to be fulfilled. It is my highest wish, my only wish, and it would almost be unjust if it were not granted. I must get there, I must lean against her, even if I have to break the window.\""
+          },
+          {
+            "id": "c-p033",
+            "kind": "paragraph",
+            "text": "\"You'll never get there,\" said the yard-dog; \"and if you did get near the stove, you would be gone—gone!\""
+          },
+          {
+            "id": "c-p034",
+            "kind": "paragraph",
+            "text": "\"I am as good as gone,\" said the snow man. \"I am breaking up, I think.\""
+          },
+          {
+            "id": "c-p035",
+            "kind": "paragraph",
+            "text": "The snow man stood the whole day looking in through the window. When the twilight had set in the room looked still more inviting; the stove threw out such a pleasant light—more pleasant than the moon, or even the sun, could throw out; such as only a stove can do when there is anything in it. When the door of the room was opened, the flame would dart out through the opening, as was its custom; the snow man's white face blushed crimson, while a red glare shone out from his bosom."
+          },
+          {
+            "id": "c-p036",
+            "kind": "paragraph",
+            "text": "\"I cannot stand it!\" he said. \"How it does suit her to stretch out her tongue!\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-05",
+        "heading": "The Snow Man",
+        "blocks": [
+          {
+            "id": "c-p037",
+            "kind": "paragraph",
+            "text": "The night was long, but it did not appear so to the snow man; he stood buried in his own pleasant thoughts, and they froze till they crackled."
+          },
+          {
+            "id": "c-p038",
+            "kind": "paragraph",
+            "text": "In the morning the window-panes in the basement were frozen over with the most beautiful ice flowers that any snow man could desire, but they shut out the stove from his sight. The ice on the panes would not thaw, and he could not see her. It creaked and it crackled; it was just the kind of frosty weather that would please a snow man, but he was not pleased; he could and ought to have felt happy, but he was not happy—he was stove-sick."
+          },
+          {
+            "id": "c-p039",
+            "kind": "paragraph",
+            "text": "\"That's a dangerous complaint for a snow man,\" said the yard-dog. \"I have suffered from it myself, but I have got over it. Go! go! Now we are going to have a change of weather.\""
+          },
+          {
+            "id": "c-p040",
+            "kind": "paragraph",
+            "text": "And the weather changed; a thaw had set in. The thaw increased, the snow man decreased. He did not say anything, he did not complain, and that is a certain sign. One morning he fell to pieces. Something like a broomstick stuck out of the ground where he had stood. It was the one round which the boys had built him up."
+          },
+          {
+            "id": "c-p041",
+            "kind": "paragraph",
+            "text": "\"Now I can understand about his great longing!\" said the yard-dog. \"The snow man has had a stove-rake inside him; it was that which moved in him; now he has got over it. Go! go!\""
+          },
+          {
+            "id": "c-p042",
+            "kind": "paragraph",
+            "text": "And soon the winter was over too."
+          },
+          {
+            "id": "c-p043",
+            "kind": "paragraph",
+            "text": "\"Go! go!\" barked the yard-dog; but the little girls in the house sang:"
+          },
+          {
+            "id": "c-p044",
+            "kind": "verse",
+            "text": "\"Shoot forth, sweet woodruff, so stately and fresh:\nHang out, willow-tree, your long woolen locks;\nCome, cuckoo and lark, come hither and sing—\nEre February's close we already have spring;\nI, too, will sing, 'Cuckoo! Quivit!'\nShine, dear sun, come often and shine!\""
+          },
+          {
+            "id": "c-p045",
+            "kind": "paragraph",
+            "text": "And then nobody thought any more about the snow man."
+          }
+        ]
+      }
+    ],
+    "readerNote": "Historical fable includes a dog's memory of being chained after biting a child and the snowman's disappearance as winter ends."
+  },
+  "modern": {
+    "age": "7+",
+    "language": "UK English",
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "A wonderfully cold day",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "‘Oh, how lovely and cold it is!’ said the snowman. The children had made him that very morning. His eyes were two pieces of tile, his smile was made from an old rake, and he stood proudly in the garden."
+          },
+          {
+            "id": "m-p002",
+            "text": "He was puzzled by the glowing sun overhead. Later, when it set and the moon appeared, he thought the same bright thing had come back from another direction."
+          },
+          {
+            "id": "m-p003",
+            "text": "‘I wish I knew how to move,’ he said. ‘I could slide over the ice like the children!’ An old dog in the yard gave a hoarse bark. ‘The sun will teach you to run soon enough,’ he said."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "The beautiful garden",
+        "blocks": [
+          {
+            "id": "m-p004",
+            "text": "The dog explained that the moon and the sun were two different things. He had seen many winters and knew more about snow than the snowman did. The snowman loved the cold too much to believe that warmth could do him any harm."
+          },
+          {
+            "id": "m-p005",
+            "text": "The next morning the fog cleared, and the garden glittered as if it had been sprinkled with diamonds. Two young people came outside to enjoy it. They smiled at the snowman, then went hand in hand across the snow."
+          },
+          {
+            "id": "m-p006",
+            "text": "‘Who are they?’ he asked. ‘They belong to the family,’ the old dog replied. ‘They're very fond of each other. She strokes my head and he brings me bones.’"
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "A story about a stove",
+        "blocks": [
+          {
+            "id": "m-p007",
+            "text": "The old dog remembered his days as a small puppy, sleeping on soft cushions. Later he lived with the housekeeper in a cosy basement. His favourite place had been by the warm stove."
+          },
+          {
+            "id": "m-p008",
+            "text": "‘What is a stove?’ asked the snowman. The dog described a black iron stove with a long brass-covered pipe, which made the house warm. ‘Look there, through that window. You can see it yourself.’"
+          },
+          {
+            "id": "m-p009",
+            "text": "The snowman looked down at the window and saw a wonderfully golden glow. He had never felt quite like this before. He imagined how splendid it would be to stand beside the stove."
+          },
+          {
+            "id": "m-p010",
+            "text": "The dog had been moved outside after he snapped at a child who had taken his bone. ‘I should have left the child alone,’ he said sadly. ‘And children should leave a dog alone when he's eating.’"
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "A longing for warmth",
+        "blocks": [
+          {
+            "id": "m-p011",
+            "text": "All through the day the snowman watched the stove. At twilight its glow shone across his white face, making it look pink. ‘If only I could visit that little room!’ he sighed."
+          },
+          {
+            "id": "m-p012",
+            "text": "‘But you are made of snow,’ warned the dog. ‘Heat would melt you. Some beautiful things are best admired from where you are.’"
+          },
+          {
+            "id": "m-p013",
+            "text": "The next morning the window was covered in delicate patterns of ice, as pretty as flowers. The snowman could no longer see the stove, and he was disappointed. The dog knew the winter weather would soon change."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "The secret inside",
+        "blocks": [
+          {
+            "id": "m-p014",
+            "text": "Soon the air grew warmer. The snowman's shoulders became smaller and his snowy smile slipped. The children watched as winter gave way to spring."
+          },
+          {
+            "id": "m-p015",
+            "text": "One morning the snowman had melted, and an old iron stove rake stood where he had been. The children had built him round it to help him stand upright."
+          },
+          {
+            "id": "m-p016",
+            "text": "‘Ah!’ said the dog. ‘Perhaps that is why he felt such a longing for the stove. There was a stove rake at his very heart!’ He wagged his tail as the sunshine warmed the garden."
+          },
+          {
+            "id": "m-p017",
+            "text": "The girls sang to welcome spring. New leaves appeared on the trees, the birds sang, and water from the melted snow helped the flowers grow. They did not need to build another snowman just yet, but perhaps next winter they would."
+          }
+        ]
+      }
+    ],
+    "characterContinuity": "One tall slightly uneven snowman, white three-section body, two triangular tile eyes and old rake smile, no carrot. One scruffy elderly dark-coated yard dog. Same historic Danish garden and stone basement window, iron stove with brass pipe. Preserve seasonal progression. No child/dog bite depicted, no unsafe heating or fire contact."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "original-01",
+      "anchor": "cover",
+      "prompt": "Single snowman with tile eyes and rake tooth-smile, friendly old scruffy dog, sparkling Danish garden and basement window, no text.",
+      "alt": "A snowman and an old yard dog stand in a snowy garden.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-02",
+      "anchor": "m-p001",
+      "prompt": "Children finish the snowman, consistent tall slightly lopsided snow construction, tile triangular eyes, dark rake smile, no carrot.",
+      "alt": "Children build a snowman in the garden.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-03",
+      "anchor": "m-p002",
+      "prompt": "Snowman looks at moon rising beyond snowy trees, stars and blue dusk.",
+      "alt": "The snowman watches the moon rise.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-04",
+      "anchor": "m-p003",
+      "prompt": "Old dog beside kennel and snowman, warm humorous mood.",
+      "alt": "The snowman talks with the old yard dog.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-05",
+      "anchor": "m-p005",
+      "prompt": "Sparkling frost and two warmly dressed young adults walking in the snow.",
+      "alt": "A pair of visitors enjoy the sparkling winter garden.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-06",
+      "anchor": "m-p007",
+      "prompt": "Dog's memory as small puppy on velvet cushion beside old iron stove; safe distance.",
+      "alt": "The dog remembers his warm home as a puppy.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-07",
+      "anchor": "m-p008",
+      "prompt": "Black iron stove visible through basement window, brass pipe and soft glow; closed fire door.",
+      "alt": "A warm stove glows behind the basement window.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-08",
+      "anchor": "m-p011",
+      "prompt": "Dusk reflected crimson on snowy face, dog nearby and stove visible, no dangerous contact.",
+      "alt": "The snowman admires the stove's light from outside.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-09",
+      "anchor": "m-p013",
+      "prompt": "Frost flowers across window, snowman outside, dog near kennel.",
+      "alt": "Ice flowers cover the basement window.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-10",
+      "anchor": "m-p014",
+      "prompt": "Spring thaw, snowman shrinking, snow gently melting in garden, no distress.",
+      "alt": "The snowman grows smaller as the weather warms.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-11",
+      "anchor": "m-p015",
+      "prompt": "Iron stove rake stands upright among slush where snowman stood; dog curious.",
+      "alt": "An old stove rake is revealed as the snow melts.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-12",
+      "anchor": "m-p017",
+      "prompt": "Girls sing as spring flowers appear in garden, dog rests in sun.",
+      "alt": "Children welcome spring in the garden.",
+      "status": "planned only; no generated asset"
+    }
+  ],
+  "historicArt": [
+    {
+      "pdfLeaf": 514,
+      "printedPage": 480,
+      "description": "Snowman in garden with playing children",
+      "classicAnchor": null,
+      "disposition": "qualified original plate; Classic cover candidate",
+      "assetStatus": "Source contact sheet visually inspected; final crop/dimensions, exact scene and child-suitability review remain pending."
+    },
+    {
+      "pdfLeaf": 515,
+      "printedPage": 481,
+      "description": "Decorative opening headpiece",
+      "classicAnchor": null,
+      "disposition": "held; ornamental details need close verification",
+      "assetStatus": "Source contact sheet visually inspected; final crop/dimensions, exact scene and child-suitability review remain pending."
+    },
+    {
+      "pdfLeaf": 517,
+      "printedPage": 483,
+      "description": "Snowman, old yard dog and observers in snowy garden",
+      "classicAnchor": "c-p008",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "Source contact sheet visually inspected; final crop/dimensions, exact scene and child-suitability review remain pending."
+    }
+  ],
+  "promotionGate": {
+    "publicationEnabled": false,
+    "activationEnabled": false,
+    "requires": "Original illustrations (not available while quota hold), final historic crop/asset review, independent continuity and reader validation, protected CI and root release approval."
+  }
+}
