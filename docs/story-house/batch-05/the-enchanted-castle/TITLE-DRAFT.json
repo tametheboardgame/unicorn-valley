@@ -1,6 +1,6 @@
 {
   "id": "the-enchanted-castle",
-  "state": "26 actual selected sources exact Drive verified, Modern art placed, hidden waiting exact WIF audit",
+  "state": "Hidden title complete: all 26 actual original illustrations exact and visually reviewed after WIF; awaiting grouped parent integration/qualification",
   "base": "88ef7df3c32e7f15e5e4aaaa88d9f25857c26331",
   "modernChapters": 12,
   "modernNarrativeScenes": 25,
@@ -24,10 +24,11 @@
         "continuityQA": "Establish all sibling faces, ages, sizes, clothing, Mademoiselle bun; no Mabel yet."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-01-a-holiday-that-went-wrong.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1fVqFda0qNSuDO43yy0YeSs9v4cB_Ubj_",
       "sourceSha256": "53cc6a70383ace29cf391608702449504fd644fafa0c0a9bac37e1d74cefe0c9",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "9ca957876c5e7585247147a9aa09c9ed1abb4e696d9d4642e614b8e80c2591f2"
     },
     {
       "id": "02-the-sleeping-princess",
@@ -41,10 +42,11 @@
         "continuityQA": "Exactly 4 children; same siblings; Mabel dark eyes/hair/skin, pink dress, no literal crown or giant ring; no kiss."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-02-the-sleeping-princess.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1i1exXO9rW6M9PeIxE4iuSa1XhBuM5bO4",
       "sourceSha256": "e052ea53b56aafbaf87901e17969f5c51eed750782c28df77167a18e4021825f",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "45030d6dcb8a1f8a760d4054bd9ada748f204b68fb6e0cf0261a4dea8749ee45"
     },
     {
       "id": "03-the-secret-treasure-room",
@@ -58,10 +60,11 @@
         "continuityQA": "Same castle and Mabel dress; distinguish ornament from precious jewels."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-03-the-secret-treasure-room.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1RB4cRraoM4OMNNtWG42psClzUcZsdhB0",
       "sourceSha256": "2ee671c820639053d44d092f3ca1ba6ac53a0112b9ad8dc572251e38eb04f933",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "0e86db71ac42e807e5988bd8e1457307bb35af4f2e828d544c9b79807d5e4479"
     },
     {
       "id": "04-a-princess-is-really-mabel",
@@ -75,10 +78,11 @@
         "continuityQA": "Mabel genuinely invisible; no second girl or transparent realistic ghost; natural reflections."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-04-a-princess-is-really-mabel.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1MuOPCR5DeXm5yfY5V_fWhgwyfVlzOno_",
       "sourceSha256": "b14a3b6fa94d1eb529ed2bed6a3557c0ed42510c4eaeda77ef331f077d7d9df8",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "df42544840c1d36049b03c62c474c6d5a820183450c6dce5184ab1506cadafc9"
     },
     {
       "id": "05-breakfast-with-no-fourth-guest",
@@ -92,10 +96,11 @@
         "continuityQA": "Mabel absent; cheerful, no duplicate bodies or excessive hovering objects, consistent breakfast location."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-05-breakfast-with-no-fourth-guest.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1ZTgzcjsaLVybFDTeh11bptoVJ0ZrCSxg",
       "sourceSha256": "fc9d43a683065df0c50b1a23fe60325dba543b32e2729c844dd92aeb20e66138",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "d60dc21654cbc23d6f2db24c9379b629006591260ec73a1c9d066307a4268469"
     },
     {
       "id": "06-a-vanishing-magician",
@@ -109,10 +114,11 @@
         "continuityQA": "Gerald absent/invisible; Mabel ordinary plum dress; Edwardian fair, not modern amusement park."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-06-a-vanishing-magician.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1GIBKTFCbzCAibzEUpKgtKJeJ5BHB8QjJ",
       "sourceSha256": "2bb3b3fccfd7cb294bea9398a70fcc4650e38b11880791a46c6ce347cd091d7c",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "259d6f2524978e9b201ab00bb56e894e6567d67bceee172ea5df217c3b27dac8"
     },
     {
       "id": "07-marble-footsteps",
@@ -126,10 +132,11 @@
         "continuityQA": "No literal Gerald body, no gore; repeated estate motifs."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-07-marble-footsteps.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1c1JKy_vYLcS8QbhNmz1r9H9HhdTM7_cd",
       "sourceSha256": "d7558c33366fc593c05d17d9f6d00a54f6e34df8559f8ccb92e8eb96b38bcc59",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "e9cd35bd4031b139304f9e6595e510a1a16b8ee443fd6aaab51355832d0271d8"
     },
     {
       "id": "08-a-useful-secret",
@@ -143,10 +150,11 @@
         "continuityQA": "Gerald restored, Mabel ordinary; adult helper friendly, no reenactment of crime or weapons."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-08-a-useful-secret.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1c0N3UVyZ7GiVn0NTzn7fHaiNA-6SKEAp",
       "sourceSha256": "cc6b377c21d0febd73e6ed3ccdb92cee4ecd6be6715354c44d967ef3f7504e31",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "35b66d04437024d68ce6aa6c3b0b47acf11acc9e48f9202133165771a3aa1dd2"
     },
     {
       "id": "09-seven-hours",
@@ -160,10 +168,11 @@
         "continuityQA": "Adult teacher same face, modest clothes; no ring on her; all children ordinary."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-09-seven-hours.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1kwGHSDJ-MhtgGoUNsD7TrHQAI-BO9opb",
       "sourceSha256": "92c6dcfc61739fd2ba2b2e71ee7e61309bef648982d312e28cec35dcb4d372a2",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "ac7d86354df1b312280039c5751f4dc8fa64ae7353e3aea25d1ebe31ce5e7069"
     },
     {
       "id": "10-a-play-that-became-too-real",
@@ -177,10 +186,11 @@
         "continuityQA": "Seven-ish humorous paper/clothes figures, no actual human body under coat; Mabel in simple Beauty costume."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-10-a-play-that-became-too-real.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "11PYAkn0aAGb0BTEBs4ab7z_FlP1Hr9IB",
       "sourceSha256": "4ed3b3c92e77cb8ccc48b856e84a3e405170c4e52c21b5604335842d490dc09b",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "59007a2e0a11d3b691944062f3fb7baca84c33603c69eaf041fd7e959313d95e"
     },
     {
       "id": "11-a-strange-procession",
@@ -194,10 +204,11 @@
         "continuityQA": "Gerald/Mabel visible ordinary, no violent spectacle or invented adults. Creature clothing remains exactly scene10; establish Lord Yalding’s consistent face as bailiff."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-11-a-strange-procession.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1jdosmgPwNWpf3TNlodhZpUVtycsYvPVF",
       "sourceSha256": "6af91e153ca8a72dc75493d36b538962689982daecc342e23f9f08f1d66a0ec0",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "911ee930b26dc57710873b51bbcd9e155690c5bf98aa45737ade031c6b0d86b5"
     },
     {
       "id": "12-a-man-made-from-a-wish",
@@ -211,10 +222,11 @@
         "continuityQA": "Distinct two men; no child Jimmy visible; real Ugli retains same top hat coat."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-12-a-man-made-from-a-wish.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1LXOyVtx-A-KTwe3vjMTj_1MkBGPjJZMc",
       "sourceSha256": "3c0ab3d71e62aa86a13ba1de4bc8a3a8ef235debc66330fe6e834733ebba5f9a",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "504356c776519962e10041d294c1dded3f4be5efb9948ca2f283e4f3e95f28e9"
     },
     {
       "id": "13-a-wish-in-a-crowded-restaurant",
@@ -228,10 +240,11 @@
         "continuityQA": "Correct adult Jimmy, no ordinary Jimmy yet, ring scale, Gerald's familiar outfit."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-13-a-wish-in-a-crowded-restaurant.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1UrdVYHBwy_wjBWv5eYsy51M6Z8Q0yeDq",
       "sourceSha256": "d672a924db3e8876fd54e093c74365f7a66ab34f2185372b6e557f7489fa72b2",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "e16ae387eee0ade222e612a9c9a0538f4b6a2475d6a359746b283ddf675b669a"
     },
     {
       "id": "14-together-again",
@@ -245,10 +258,11 @@
         "continuityQA": "Jimmy restored, no adult double; ring Gerald, repeat Flora pedestal."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-14-together-again.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1P0MKHi0u6pXP80hQbkVfTC7IvcMQZcKk",
       "sourceSha256": "f9df72c33a3e3b62049df240242067d9ca8c115be8178226b1401734c801c93f",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "b5eae28e5bc0bb9b49febeb2cc32675c76a79f50f670f8cbfe998609d202c3db"
     },
     {
       "id": "15-twelve-feet-of-trouble",
@@ -262,10 +276,11 @@
         "continuityQA": "Mabel same face and outfit scaled naturally, no child duplicate; all others ordinary."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-15-twelve-feet-of-trouble.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "178-H54PLqkC5F5umjtFSn7nXYotjbwU-",
       "sourceSha256": "ee19a2b06fa75843d82ff24d5c67b8391fede20508170b8b16e6631cd33c3932",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "a838042bc1b7ea0e5fa62acb3316c9e6a6f87c018a7f99ad936340096fa78285"
     },
     {
       "id": "16-a-marble-girl",
@@ -279,10 +294,11 @@
         "continuityQA": "Kathleen white marble clothing/hair, Mabel normal size as spell ends; no two Mabels; respectful coverage."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-16-a-marble-girl.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1jjOudbpdkg7ivZXW_zr8l7ZlA0MjuhtR",
       "sourceSha256": "01956753613481fc40b8db63a9e28c9d288eeb0c20fea279b28db3145db41f24",
-      "revision": 2
+      "revision": 2,
+      "actualWebpSha256": "ab29ca6a0e46a34574cc43939d16fdd7f710dc836511b06de1915ae79adf0e10"
     },
     {
       "id": "17-a-more-careful-wish",
@@ -296,10 +312,11 @@
         "continuityQA": "Both girls retain distinct identical silhouettes/faces; all child/modest clothes; only two girls in scene, not boys until next scene."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-17-a-more-careful-wish.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1lIahzoe2swzhWhgT0aZG1MqCZvbawbcq",
       "sourceSha256": "8e61aa8a4e5ff42fc1cbeb110cdd878552d63845b4e816b8f9d062f59e4d59ec",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "3da2815d27de6c4c35d7e360de478aaa79e8a48c8090058718cfc98bb62668d8"
     },
     {
       "id": "18-four-friends-at-the-feast",
@@ -313,10 +330,11 @@
         "continuityQA": "All four distinctly identifiable, same costumes pale veined marble; no exposed anatomy or realistic dangerous swimming."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-18-four-friends-at-the-feast.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "11gPURlwF_sZ-9RrWzwx8sDL7dLdkwc6a",
       "sourceSha256": "3f0036248693ff678379c33b0ebd9ebd21784253117652a06bcf30167f09b716",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "1630161b044c64435a5fcb36819ba68797062633014861bdc35ecc46a53ca20b"
     },
     {
       "id": "19-a-room-beneath-the-island",
@@ -330,10 +348,11 @@
         "continuityQA": "All four now normal colour, hall architectural consistency; no false depiction of ring already on Gerald before taking it."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-19-a-room-beneath-the-island.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1APD4m9Lsz68X1HGu9t0tKtBlV5wDf--o",
       "sourceSha256": "24428b08b66c6ce9fd549507060c5616980c7fd93f1c5391c9cde8bce368f4b4",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "30ffd86fc712a04997d50e630ce99a0d2ef1f90cacbd916ca25d81b9f20e6dbf"
     },
     {
       "id": "20-a-friend-for-the-bailiff",
@@ -347,10 +366,11 @@
         "continuityQA": "Teacher same adult face and hair, Lord same kind estate officer from Ch6; romance gentle, no extra adults."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-20-a-friend-for-the-bailiff.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1uLMNNa6RiZ5a3Fsh8B91YpX4VnkTTyuu",
       "sourceSha256": "ef4cdb299c60b61936e2e6b5134fd948a2b9a3d0a8902d7635fe207030c49b72",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "d22659d0308b1fcb139b360c2bb0dbde669bd8c125edd68b4fba0aadcf399059"
     },
     {
       "id": "21-the-ghost-that-was-too-good",
@@ -364,10 +384,11 @@
         "continuityQA": "Ghost soft translucent clothed, no head injury/gore/firearms; Edwardian bed, no changes to character count."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-21-the-ghost-that-was-too-good.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1-P9HALcR7o6cbwg1JTEx_nKGONxSPHFh",
       "sourceSha256": "48a5fdee8ac628b00b550fb568f178812084b4f02c0ada9d1d022e8c260b4e28",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "769e299c9295c1b6ee066d56bee79af0ff9fb2cba10ca9e99ceea01499966846"
     },
     {
       "id": "22-the-jewels-return",
@@ -381,10 +402,11 @@
         "continuityQA": "Exactly four children and two adult leads; no changed architecture; ring dark."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-22-the-jewels-return.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1_hcOas0gYNuWBBPMjP38BgZDgB6xIljh",
       "sourceSha256": "69cead79419af4491bf7e318fdd52e0141d6f2f6adc71bcb825b9d75fb371fbc",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "4d4c9983936b1cc837a856ce2d0e64e73035a9f10bcabbafbc95b494ab6770d0"
     },
     {
       "id": "23-the-moon-through-the-stone",
@@ -398,10 +420,11 @@
         "continuityQA": "All four child faces/ages, two adults; calm wide establishing scene, no scary figures."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-23-the-moon-through-the-stone.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1FTDExfMigkN5ppXPFILbh5W5UKPfK4FX",
       "sourceSha256": "f0a90fab3154ef7fc00b766d2779d7b596034365ad8fa99767c7ef0355dc82d6",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "6e53fd04f5477d74204d67135f972fe1e6c18b7669ff13dd47d4c8f78c15428f"
     },
     {
       "id": "24-the-rings-new-magic",
@@ -415,10 +438,11 @@
         "continuityQA": "Ring still dark at moment of wish, or transitional light only; original hall architecture; no duplicate Psyche."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-24-the-rings-new-magic.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1uaIdIRfcKK0K9xKBc2sBN9aZ-lQgF1B0",
       "sourceSha256": "dd3a7c5b3336081d04b5273779a5a13e4e3a006c75aa0cb3899e9d6c8fd87ded",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "eee158518b535ab66bf43b733f22ec32d49bfe2c07f7782c07b82f38fcb57ef2"
     },
     {
       "id": "25-a-real-happily-ever-after",
@@ -432,10 +456,11 @@
         "continuityQA": "Plain gold ring only now; faces ages/wardrobe coherent; still statues, ordinary lake, calm closure."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-25-a-real-happily-ever-after.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "1OIDIPKE0VLdWFmngMdDiUBY2wQDLj1_x",
       "sourceSha256": "86e9b71e89686f19199d687a0f3d30728b34635747493e6dc84e1200424ecfb2",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "c197e12e41310af1ffe2ea293837aa595e7f7dc8474a08cf73d2f3664a4a0c57"
     },
     {
       "id": "cover",
@@ -448,10 +473,11 @@
         "continuityQA": "Cover has exactly four children, correct distinct faces/ages/colours; no misleading princess crown, no text baked in; legible at small size."
       },
       "destination": "public/stories/the-enchanted-castle/illustrations/generated/the-enchanted-castle-cover.webp",
-      "state": "selected_and_exact_Drive_verified",
+      "state": "verified_exact_WIF_output",
       "sourceFileId": "17Q6wUZ-B5cz_peTpJ8two7JudkpdfZNm",
       "sourceSha256": "97f3b9fd01205487e614153f87948db580b6f1e7956b58c35bdfe68a2225979d",
-      "revision": 1
+      "revision": 1,
+      "actualWebpSha256": "6c09cf71c2933ecf38515b5fb7d62f6ccef7e02b37fa234e99f66d9df4df21a4"
     }
   ]
 }

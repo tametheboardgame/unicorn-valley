@@ -83,9 +83,12 @@
   "historicTransport": "Normal source-art Git binary transport only; all 48 returned blob SHAs equal exact local Git object hashes; no generation path used.",
   "modernVisualSelected": 26,
   "modernDriveMetadataVerified": 26,
-  "modernWifPending": 26,
+  "modernWifPending": 0,
   "modernPlacementCount": 25,
   "modernCoverCount": 1,
   "noClassicTextMutationAfterArt": true,
-  "modernManuscriptPlacementProof": "12 exact immutable title chapter files, all 25 scene blocks compared byte-for-byte trimmed markdown against accepted TITLE-DRAFT inventory. No chapter changes made."
+  "modernManuscriptPlacementProof": "12 exact immutable title chapter files, all 25 scene blocks compared byte-for-byte trimmed markdown against accepted TITLE-DRAFT inventory. No chapter changes made.",
+  "modernWifVerified": 26,
+  "modernWifVisualVerified": 26,
+  "exactWifCommit": "4a517535258418eceb8ca2f736b4d79be73e5644"
 }

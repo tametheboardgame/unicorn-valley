@@ -1,6 +1,6 @@
 {
   "title": "the-enchanted-castle",
-  "state": "all exact PNGs selected and Drive-verified; expected local WebP transform confirmed; waiting WIF actual output audit",
+  "state": "all 26 original selected sources and actual WIF WebPs exact and visual reviewed; hidden title complete awaiting grouped parent integration",
   "planned": 26,
   "staged": 26,
   "remaining": 0,
@@ -22,7 +22,13 @@
       "expectedWebpBytes": 523720,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "9ca957876c5e7585247147a9aa09c9ed1abb4e696d9d4642e614b8e80c2591f2",
+      "actualWebpBytes": 523720,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "aa8ec8eefabee0b837e3b0816d4b057f59edb2a8",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "02-the-sleeping-princess",
@@ -41,7 +47,13 @@
       "expectedWebpBytes": 554320,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "45030d6dcb8a1f8a760d4054bd9ada748f204b68fb6e0cf0261a4dea8749ee45",
+      "actualWebpBytes": 554320,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "2023c103bde78b0c3f2a094baed5432541b9af15",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "03-the-secret-treasure-room",
@@ -60,7 +72,13 @@
       "expectedWebpBytes": 533062,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "0e86db71ac42e807e5988bd8e1457307bb35af4f2e828d544c9b79807d5e4479",
+      "actualWebpBytes": 533062,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "92634e508f85357b282f3932a81e21a890dc46b5",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "04-a-princess-is-really-mabel",
@@ -79,7 +97,13 @@
       "expectedWebpBytes": 491654,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "df42544840c1d36049b03c62c474c6d5a820183450c6dce5184ab1506cadafc9",
+      "actualWebpBytes": 491654,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "4d078c4cd853c00192d48cb896d0a03bccbf4d84",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "05-breakfast-with-no-fourth-guest",
@@ -98,7 +122,13 @@
       "expectedWebpBytes": 423368,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "d60dc21654cbc23d6f2db24c9379b629006591260ec73a1c9d066307a4268469",
+      "actualWebpBytes": 423368,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "eabfe0cc7a8a7b20bc723925881dd0c9c955af9a",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "06-a-vanishing-magician",
@@ -117,7 +147,13 @@
       "expectedWebpBytes": 547044,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "259d6f2524978e9b201ab00bb56e894e6567d67bceee172ea5df217c3b27dac8",
+      "actualWebpBytes": 547044,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "8c27c56b592a33979b46976526d1035d01f7e79e",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "07-marble-footsteps",
@@ -136,7 +172,13 @@
       "expectedWebpBytes": 624332,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "e9cd35bd4031b139304f9e6595e510a1a16b8ee443fd6aaab51355832d0271d8",
+      "actualWebpBytes": 624332,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "7cbd63529dcbb0c5ce5dfbc4637a3bad6e72cfbe",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "08-a-useful-secret",
@@ -155,7 +197,13 @@
       "expectedWebpBytes": 588894,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "35b66d04437024d68ce6aa6c3b0b47acf11acc9e48f9202133165771a3aa1dd2",
+      "actualWebpBytes": 588894,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "b6e370b4942a51dff002a8777fcad51f7e16e4ea",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "09-seven-hours",
@@ -174,7 +222,13 @@
       "expectedWebpBytes": 477820,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "ac7d86354df1b312280039c5751f4dc8fa64ae7353e3aea25d1ebe31ce5e7069",
+      "actualWebpBytes": 477820,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "59bdb81059fb5e8c409377ad07c814048d9eaa50",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "10-a-play-that-became-too-real",
@@ -193,7 +247,13 @@
       "expectedWebpBytes": 614896,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "59007a2e0a11d3b691944062f3fb7baca84c33603c69eaf041fd7e959313d95e",
+      "actualWebpBytes": 614896,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "e7965b39d697628bb2aba7990bde7f92faac96a6",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "11-a-strange-procession",
@@ -212,7 +272,13 @@
       "expectedWebpBytes": 618656,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "911ee930b26dc57710873b51bbcd9e155690c5bf98aa45737ade031c6b0d86b5",
+      "actualWebpBytes": 618656,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "aabf12d4bb1c7cfb798456d963683a4557bf514f",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "12-a-man-made-from-a-wish",
@@ -231,7 +297,13 @@
       "expectedWebpBytes": 581352,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "504356c776519962e10041d294c1dded3f4be5efb9948ca2f283e4f3e95f28e9",
+      "actualWebpBytes": 581352,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "f094115932cea65c9fee0da798a28c4d44c41d3c",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "13-a-wish-in-a-crowded-restaurant",
@@ -250,7 +322,13 @@
       "expectedWebpBytes": 547024,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "e16ae387eee0ade222e612a9c9a0538f4b6a2475d6a359746b283ddf675b669a",
+      "actualWebpBytes": 547024,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "39c803e2b7f413bb8fdf7cb1b39f9da27aed4a60",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "14-together-again",
@@ -269,7 +347,13 @@
       "expectedWebpBytes": 544268,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "b5eae28e5bc0bb9b49febeb2cc32675c76a79f50f670f8cbfe998609d202c3db",
+      "actualWebpBytes": 544268,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "e7b2ae6965d5d007a89b73ed0bce687cf7606788",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "15-twelve-feet-of-trouble",
@@ -288,7 +372,13 @@
       "expectedWebpBytes": 629562,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "a838042bc1b7ea0e5fa62acb3316c9e6a6f87c018a7f99ad936340096fa78285",
+      "actualWebpBytes": 629562,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "3659f73d6df476e8a9f9c04782029cdd8f072411",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "16-a-marble-girl",
@@ -307,7 +397,13 @@
       "expectedWebpBytes": 431782,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "ab29ca6a0e46a34574cc43939d16fdd7f710dc836511b06de1915ae79adf0e10",
+      "actualWebpBytes": 431782,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "f308393a279bc0729083a62b5c7aa611a9ce6d47",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "17-a-more-careful-wish",
@@ -326,7 +422,13 @@
       "expectedWebpBytes": 458434,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "3da2815d27de6c4c35d7e360de478aaa79e8a48c8090058718cfc98bb62668d8",
+      "actualWebpBytes": 458434,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "f1408ec3583be40411506d78a96546ab3c7d70c3",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "18-four-friends-at-the-feast",
@@ -345,7 +447,13 @@
       "expectedWebpBytes": 484066,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "1630161b044c64435a5fcb36819ba68797062633014861bdc35ecc46a53ca20b",
+      "actualWebpBytes": 484066,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "4a7b1bc3bac3667520d9c9d119e98b76952c36b0",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "19-a-room-beneath-the-island",
@@ -364,7 +472,13 @@
       "expectedWebpBytes": 421548,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "30ffd86fc712a04997d50e630ce99a0d2ef1f90cacbd916ca25d81b9f20e6dbf",
+      "actualWebpBytes": 421548,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "a1d449348667cc9e81f99a40e3353b07624ec7d4",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "20-a-friend-for-the-bailiff",
@@ -383,7 +497,13 @@
       "expectedWebpBytes": 586720,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "d22659d0308b1fcb139b360c2bb0dbde669bd8c125edd68b4fba0aadcf399059",
+      "actualWebpBytes": 586720,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "c7de8adb26c20b60d7e22d85c66bdb34770abbc1",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "21-the-ghost-that-was-too-good",
@@ -402,7 +522,13 @@
       "expectedWebpBytes": 441818,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "769e299c9295c1b6ee066d56bee79af0ff9fb2cba10ca9e99ceea01499966846",
+      "actualWebpBytes": 441818,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "debfa4fd9991c94513cff44c9516964e218042b3",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "22-the-jewels-return",
@@ -421,7 +547,13 @@
       "expectedWebpBytes": 526870,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "4d4c9983936b1cc837a856ce2d0e64e73035a9f10bcabbafbc95b494ab6770d0",
+      "actualWebpBytes": 526870,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "be2e67711378f0a2042dc85b28d90fe4f4634656",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "23-the-moon-through-the-stone",
@@ -440,7 +572,13 @@
       "expectedWebpBytes": 592488,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "6e53fd04f5477d74204d67135f972fe1e6c18b7669ff13dd47d4c8f78c15428f",
+      "actualWebpBytes": 592488,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "5c9e47c4596930ebcfe0f5f94a77e9a2b9e741ff",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "24-the-rings-new-magic",
@@ -459,7 +597,13 @@
       "expectedWebpBytes": 441832,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "eee158518b535ab66bf43b733f22ec32d49bfe2c07f7782c07b82f38fcb57ef2",
+      "actualWebpBytes": 441832,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "259540fcfc1a6e89aef663026b9218806fb11c13",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "25-a-real-happily-ever-after",
@@ -478,7 +622,13 @@
       "expectedWebpBytes": 629024,
       "expectedWidth": 1536,
       "expectedHeight": 1024,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "c197e12e41310af1ffe2ea293837aa595e7f7dc8474a08cf73d2f3664a4a0c57",
+      "actualWebpBytes": 629024,
+      "actualWebpDimensions": [1536, 1024],
+      "actualWebpGitBlob": "46afd42e5c9485ec7e4931123f6becd45a755d24",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     },
     {
       "id": "cover",
@@ -497,12 +647,22 @@
       "expectedWebpBytes": 588534,
       "expectedWidth": 1024,
       "expectedHeight": 1536,
-      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic."
+      "classicMappingReason": "Separate exact first-edition Millar historic art retained exclusively for complete Classic; generated modern-retelling art not imposed on Classic.",
+      "actualWebpSha256": "6c09cf71c2933ecf38515b5fb7d62f6ccef7e02b37fa234e99f66d9df4df21a4",
+      "actualWebpBytes": 588534,
+      "actualWebpDimensions": [1024, 1536],
+      "actualWebpGitBlob": "01d87a882919a949343d24959db5524bafee1cf4",
+      "exactWifMatch": true,
+      "actualWifVisualReview": "PASS exact actual committed WebP contact-sheet/scene reviewed after WIF; matches accepted source identity and placement."
     }
   ],
   "modernPlacementCount": 25,
   "modernCoverCount": 1,
   "historicClassicPlacements": 47,
   "historicCoverCount": 1,
-  "executorResetRecovery": "Every staged source byte-verified, no duplicate Drive uploads. Exact source raw SHA independently computed and ordered parts verified before local atomic write."
+  "executorResetRecovery": "Every staged source byte-verified, no duplicate Drive uploads. Exact source raw SHA independently computed and ordered parts verified before local atomic write.",
+  "wifCommit": "4a517535258418eceb8ca2f736b4d79be73e5644",
+  "wifVerified": 26,
+  "allDecoded": true,
+  "actualWifVisualPass": 26
 }
