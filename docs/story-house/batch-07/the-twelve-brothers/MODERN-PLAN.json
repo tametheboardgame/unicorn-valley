@@ -154,18 +154,30 @@
           215
         ]
       },
-      "physicalLeafCandidate": 78,
-      "physicalMatchStatus": "pending fresh physical verification",
+      "physicalMatchStatus": "verified by direct visual comparison of actual 1882 PDF leaf and matching PG artwork; exact current PDF SHA matches prior physical source",
       "alt": "A princess stoops towards tall stylised lilies surrounded by twelve birds in a dark ornamental headpiece.",
       "classicAnchor": {
         "chapterId": "page-01",
         "blockId": "p001"
       },
       "modernAnchor": null,
-      "modernEligibleCandidate": false,
-      "classicCoverCandidate": false,
       "review": "Classic opening decoration as in source; avoid early Modern spoiler.",
-      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+      "status": "qualified_historic_source_and_exact_output; pending independent root final placement/continuity review",
+      "physicalLeaf": 78,
+      "physicalSourcePDFSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "outputPath": "illustrations/historic/crane-lilies-headpiece.webp",
+      "dimensions": [
+        640,
+        215
+      ],
+      "outputProof": {
+        "sha256": "10a84536e80d4c8eb7d81fa6e39d63e4b372f6afdc0c6dc03a9892bbf8af120f",
+        "sizeBytes": 87740,
+        "gitBlobSha": "d5a8f897555aa7128d1778cff2c1d6ff86973e24",
+        "transform": "lossless WebP from actual source JPEG RGB decode; decoded dimensions and every pixel independently equality checked, no crop or newly generated art"
+      },
+      "modernEligible": false,
+      "classicCover": false
     },
     {
       "id": "crane-ornamental-o",
@@ -178,18 +190,30 @@
           120
         ]
       },
-      "physicalLeafCandidate": 78,
-      "physicalMatchStatus": "pending fresh physical verification",
+      "physicalMatchStatus": "verified by direct visual comparison of actual 1882 PDF leaf and matching PG artwork; exact current PDF SHA matches prior physical source",
       "alt": "A crowned woman appears inside the ornately illustrated first letter O.",
       "classicAnchor": {
         "chapterId": "page-01",
         "blockId": "p001"
       },
       "modernAnchor": null,
-      "modernEligibleCandidate": false,
-      "classicCoverCandidate": false,
       "review": "Classic initial only.",
-      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+      "status": "qualified_historic_source_and_exact_output; pending independent root final placement/continuity review",
+      "physicalLeaf": 78,
+      "physicalSourcePDFSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "outputPath": "illustrations/historic/crane-ornamental-o.webp",
+      "dimensions": [
+        119,
+        120
+      ],
+      "outputProof": {
+        "sha256": "c2cb7cd6c571544b19ef5346ff332c01449000d275932f2f4fb1d2c571dc35e2",
+        "sizeBytes": 12682,
+        "gitBlobSha": "2e2cf1f6ac82089095ee6679958c3862cdd1a6d5",
+        "transform": "lossless WebP from actual source JPEG RGB decode; decoded dimensions and every pixel independently equality checked, no crop or newly generated art"
+      },
+      "modernEligible": false,
+      "classicCover": false
     },
     {
       "id": "crane-ravens-tailpiece",
@@ -202,8 +226,7 @@
           480
         ]
       },
-      "physicalLeafCandidate": 83,
-      "physicalMatchStatus": "pending fresh physical verification",
+      "physicalMatchStatus": "verified by direct visual comparison of actual 1882 PDF leaf and matching PG artwork; exact current PDF SHA matches prior physical source",
       "alt": "Twelve ravens in flight form a triangular ornamental flock.",
       "classicAnchor": {
         "chapterId": "page-08",
@@ -213,10 +236,23 @@
         "chapterId": "the-last-bell",
         "blockId": "the-last-bell"
       },
-      "modernEligibleCandidate": true,
-      "classicCoverCandidate": true,
       "review": "Original interior art at Classic ending; Modern ravens scene compatible, potential Classic cover uses artwork not title facsimile.",
-      "status": "digitised art visually inspected; hold from production until fresh physical scan match and exact output bytes"
+      "status": "qualified_historic_source_and_exact_output; pending independent root final placement/continuity review",
+      "physicalLeaf": 83,
+      "physicalSourcePDFSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+      "outputPath": "illustrations/historic/crane-ravens-tailpiece.webp",
+      "dimensions": [
+        610,
+        480
+      ],
+      "outputProof": {
+        "sha256": "db430a7a8470c5a96985da4128985efc504e121aad71012e4b9629d402843b96",
+        "sizeBytes": 102104,
+        "gitBlobSha": "1542f15d4b43919aacde238b80c7722dcb8b5e7a",
+        "transform": "lossless WebP from actual source JPEG RGB decode; decoded dimensions and every pixel independently equality checked, no crop or newly generated art"
+      },
+      "modernEligible": true,
+      "classicCover": true
     }
   ]
 }

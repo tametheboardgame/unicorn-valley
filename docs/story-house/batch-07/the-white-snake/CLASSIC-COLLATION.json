@@ -1,0 +1,135 @@
+{
+  "title": "The White Snake",
+  "digitalSource": {
+    "url": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+    "sha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "sizeBytes": 578064,
+    "edition": "Named PG19068 2006 transcription of the 1963 Dover unabridged republication of the Macmillan 1886 text, no later added material."
+  },
+  "physicalSource": {
+    "source": "https://archive.org/details/householdstories00grimrich",
+    "pdfUrl": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "pdfSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "pdfSizeBytes": 19244175,
+    "physicalLeaves": 322,
+    "metadata": {
+      "identifier": "householdstories00grimrich",
+      "title": "Household stories",
+      "date": "1882",
+      "publisher": "London : Macmillan",
+      "creator": [
+        "Grimm, Wilhelm, 1786-1859",
+        "Crane, Walter, 1845-1915",
+        "Grimm, Jacob, 1785-1863"
+      ],
+      "contributor": "University of California Libraries",
+      "possibleCopyrightStatus": "NOT_IN_COPYRIGHT"
+    },
+    "storyBodyLeaves": [
+      119,
+      120,
+      121,
+      122,
+      123
+    ]
+  },
+  "method": "Current exact HTML prose paragraph extraction; independent physical PDF from named University of California Libraries scan; strip running heads/printed folios, restore initial letter represented as decorated dropcap, tokenise words/hyphenation for alignment; lexical comparison between actual named digital witness and physical OCR. OCR column breaks, spacing and character recognition artefacts documented; previous independent visual verification of the same exact physical PDF identified listened/together at locally obscured type. No genuine lexical source omissions identified. Retain digital witness wording exactly, not reconstructed OCR.",
+  "sourceParagraphCount": 30,
+  "sourceLexicalTokens": 1585,
+  "physicalOCRLexicalTokens": 1595,
+  "exactMatchedLexicalTokens": 1572,
+  "differences": [
+    {
+      "sourceStart": 64,
+      "physicalStart": 64,
+      "source": "servant",
+      "physical": "ser vant",
+      "context": "one gone away a trusty servant had to bring in one"
+    },
+    {
+      "sourceStart": 126,
+      "physicalStart": 127,
+      "source": "curiosity",
+      "physical": "curi osity",
+      "context": "the servant could restrain his curiosity no longer but as he"
+    },
+    {
+      "sourceStart": 203,
+      "physicalStart": 205,
+      "source": "outside",
+      "physical": "out side",
+      "context": "touched his tongue he heard outside his window a strange chorus"
+    },
+    {
+      "sourceStart": 215,
+      "physicalStart": 218,
+      "source": "listened",
+      "physical": "likened",
+      "context": "delicate voices he went and listened and found that it was"
+    },
+    {
+      "sourceStart": 224,
+      "physicalStart": 227,
+      "source": "together",
+      "physical": "toj ther",
+      "context": "it was the sparrows talking together and telling each other all"
+    },
+    {
+      "sourceStart": 371,
+      "physicalStart": 375,
+      "source": "themselves",
+      "physical": "them selves",
+      "context": "and rested themselves and plumed themselves with their flat bills and"
+    },
+    {
+      "sourceStart": 732,
+      "physicalStart": 737,
+      "source": "awkward",
+      "physical": "awk ward",
+      "context": "keep off with their great awkward beasts here comes this stupid"
+    },
+    {
+      "sourceStart": 847,
+      "physicalStart": 853,
+      "source": "ourselves",
+      "physical": "our selves",
+      "context": "things we cannot fend for ourselves we cannot even fly we"
+    },
+    {
+      "sourceStart": 875,
+      "physicalStart": 882,
+      "source": "young",
+      "physical": "ypung",
+      "context": "and left it to the young ravens for food they came"
+    },
+    {
+      "sourceStart": 1106,
+      "physicalStart": 1113,
+      "source": "swimming",
+      "physical": "swim ming",
+      "context": "do there came three fishes swimming by none other than those"
+    },
+    {
+      "sourceStart": 1310,
+      "physicalStart": 1318,
+      "source": "thousands",
+      "physical": "thou sands",
+      "context": "in the night with his thousands of ants and the grateful"
+    },
+    {
+      "sourceStart": 1476,
+      "physicalStart": 1485,
+      "source": "towards",
+      "physical": "to wards",
+      "context": "hand immediately three ravens flew towards him perched on his knee"
+    },
+    {
+      "sourceStart": 1573,
+      "physicalStart": 1583,
+      "source": "filled",
+      "physical": "rilled",
+      "context": "together and their hearts were filled with love and they lived"
+    }
+  ],
+  "review": "All differences are OCR split-word/letter recognitions; exact digital and physical SHA hashes match earlier verified recovery. Prior actual physical page reading resolved obscured listened/together for identical PDF. Current rendered illustration leaves directly paired with independent named digital illustrations."
+}

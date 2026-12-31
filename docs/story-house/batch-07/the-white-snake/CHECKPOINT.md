@@ -1,0 +1,3 @@
+# The White Snake · durable B07 source/editorial checkpoint
+
+Source and editorial draft: complete named Classic (1585 lexical tokens; 30 paragraphs, 7 pages), original Modern (9 chapters), actual physically verified historic art (4 exact lossless WebP output blobs) and 9 original image plans. No manuscript text activation, no final book.json, no catalogue modification or release. Historical asset eligibility achieved; independent root continuity review and the exact group release checks remain mandatory. All new art generation remains blocked until release owner authorisation. Files scoped to this title only.

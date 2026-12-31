@@ -1,0 +1,3 @@
+# The Twelve Brothers · durable B07 source/editorial checkpoint
+
+Source and editorial draft: complete named Classic (1893 lexical tokens; 48 paragraphs, 8 pages), original Modern (10 chapters), actual physically verified historic art (3 exact lossless WebP output blobs) and 10 original image plans. No manuscript text activation, no final book.json, no catalogue modification or release. Historical asset eligibility achieved; independent root continuity review and the exact group release checks remain mandatory. All new art generation remains blocked until release owner authorisation. Files scoped to this title only.

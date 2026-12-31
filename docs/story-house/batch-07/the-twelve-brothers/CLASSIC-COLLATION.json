@@ -1,0 +1,59 @@
+{
+  "title": "The Twelve Brothers",
+  "digitalSource": {
+    "url": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+    "sha256": "6768e4454f1f811584c14c95eb9b610fa659d26b4a554ff71b5f0c9e9fb82cb3",
+    "sizeBytes": 578064,
+    "edition": "Named PG19068 2006 transcription of the 1963 Dover unabridged republication of the Macmillan 1886 text, no later added material."
+  },
+  "physicalSource": {
+    "source": "https://archive.org/details/householdstories00grimrich",
+    "pdfUrl": "https://archive.org/download/householdstories00grimrich/householdstories00grimrich.pdf",
+    "pdfSha256": "e1abcc73da0cfe3299fcffabb861e9f3b00c29e384e028e4c8e994a7cfc25874",
+    "pdfSizeBytes": 19244175,
+    "physicalLeaves": 322,
+    "metadata": {
+      "identifier": "householdstories00grimrich",
+      "title": "Household stories",
+      "date": "1882",
+      "publisher": "London : Macmillan",
+      "creator": [
+        "Grimm, Wilhelm, 1786-1859",
+        "Crane, Walter, 1845-1915",
+        "Grimm, Jacob, 1785-1863"
+      ],
+      "contributor": "University of California Libraries",
+      "possibleCopyrightStatus": "NOT_IN_COPYRIGHT"
+    },
+    "storyBodyLeaves": [
+      78,
+      79,
+      80,
+      81,
+      82,
+      83
+    ]
+  },
+  "method": "Current exact HTML prose paragraph extraction; independent physical PDF from named University of California Libraries scan; strip running heads/printed folios, restore initial letter represented as decorated dropcap, tokenise words/hyphenation for alignment; lexical comparison between actual named digital witness and physical OCR. OCR column breaks, spacing and character recognition artefacts documented; previous independent visual verification of the same exact physical PDF identified listened/together at locally obscured type. No genuine lexical source omissions identified. Retain digital witness wording exactly, not reconstructed OCR.",
+  "sourceParagraphCount": 48,
+  "sourceLexicalTokens": 1893,
+  "physicalOCRLexicalTokens": 1894,
+  "exactMatchedLexicalTokens": 1891,
+  "differences": [
+    {
+      "sourceStart": 399,
+      "physicalStart": 399,
+      "source": "highest",
+      "physical": "fyighest",
+      "context": "kept watch sitting on the highest oak tree looking towards the"
+    },
+    {
+      "sourceStart": 1212,
+      "physicalStart": 1212,
+      "source": "contented",
+      "physical": "con tented",
+      "context": "clean and the brothers were contented and lived in unity one"
+    }
+  ],
+  "review": "All differences are OCR split-word/letter recognitions; exact digital and physical SHA hashes match earlier verified recovery. Prior actual physical page reading resolved obscured listened/together for identical PDF. Current rendered illustration leaves directly paired with independent named digital illustrations."
+}
