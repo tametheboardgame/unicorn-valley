@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1VG6gxR0aQGHDCIMPOvnncofac19rizcU"
+  },
+  "expectedSourceName": "everhorn-story-house-b06-the-fish-and-the-ring-01-the-book-of-fate.png",
+  "destination": "public/stories/the-fish-and-the-ring/illustrations/generated/01-the-book-of-fate.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

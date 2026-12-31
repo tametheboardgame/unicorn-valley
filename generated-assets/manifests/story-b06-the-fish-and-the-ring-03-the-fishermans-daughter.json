@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "11zIs_P3NQYERWDlPx5znQgqVvKMclp72"
+  },
+  "expectedSourceName": "everhorn-story-house-b06-the-fish-and-the-ring-03-the-fishermans-daughter.png",
+  "destination": "public/stories/the-fish-and-the-ring/illustrations/generated/03-the-fishermans-daughter.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

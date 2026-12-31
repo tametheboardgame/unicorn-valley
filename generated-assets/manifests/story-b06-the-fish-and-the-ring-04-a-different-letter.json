@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1O-YlxwPnMudGiBaF6NM3ZvnnqCwGuS3k"
+  },
+  "expectedSourceName": "everhorn-story-house-b06-the-fish-and-the-ring-04-a-different-letter.png",
+  "destination": "public/stories/the-fish-and-the-ring/illustrations/generated/04-a-different-letter.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

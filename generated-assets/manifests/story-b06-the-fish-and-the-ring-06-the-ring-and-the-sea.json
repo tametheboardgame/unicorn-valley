@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1bC2rNg6Rx8yEyEX_o-ssQLaE1NzanxOM"
+  },
+  "expectedSourceName": "everhorn-story-house-b06-the-fish-and-the-ring-06-the-ring-and-the-sea.png",
+  "destination": "public/stories/the-fish-and-the-ring/illustrations/generated/06-the-ring-and-the-sea.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

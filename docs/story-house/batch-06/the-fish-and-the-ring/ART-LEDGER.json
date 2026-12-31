@@ -1,0 +1,231 @@
+{
+  "title": "the-fish-and-the-ring",
+  "status": "selected originals, exact Drive readback and independent expected WebP; WIF pending",
+  "assets": [
+    {
+      "scene": "01-the-book-of-fate",
+      "chapterId": "the-book-of-fate",
+      "blockId": "a-strange-prediction",
+      "alt": "Baron Albert reads the Book of Fate while his little son looks on.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3652930,
+        "sha256": "859e7918d65859cc8d99be8e3d918892b3c1bf770fe9fe0d51b1acf62f84f4fd",
+        "md5": "227bf702246fb8301bf5e2b875fc2695",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1VG6gxR0aQGHDCIMPOvnncofac19rizcU",
+      "driveName": "everhorn-story-house-b06-the-fish-and-the-ring-01-the-book-of-fate.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact Baron anchor with burgundy cloak, dark grey-streaked hair/short beard, large red Book of Fate, four-year-old son indigo tunic and one oval green signet on right hand. No injury, compatible source Classic scene01.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-fish-and-the-ring-01-the-book-of-fate.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-fish-and-the-ring/illustrations/generated/01-the-book-of-fate.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 572656,
+        "sha256": "3fd6d09eaa68aee863f6819e8c1fa33ba1ac3eac2b852861336569ba6a0cc08f",
+        "gitBlobSha": "ef3648add84396afe2b009815f2d656dc5a4ca2a"
+      }
+    },
+    {
+      "scene": "02-a-home-by-the-river",
+      "chapterId": "a-home-by-the-river",
+      "blockId": "an-agreed-new-home",
+      "alt": "The fisherman and his wife welcome the little baby into their home by the river.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3744040,
+        "sha256": "4830581784169199131d0d5b2ffe09cb22a0768e50f7cefde63c6311af57b434",
+        "md5": "1f1d47d7fc521cc660d2d3a5cc2b12b4",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1t7RLKbYsCqKr2KDb2AvAOXL87mmV0a6f",
+      "driveName": "everhorn-story-house-b06-the-fish-and-the-ring-02-a-home-by-the-river.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact Baron and single green signet; four distinct grown adults, infant fully swaddled safely in foster mother’s arms, sheltered dry cottage path distant river beyond fence; no boy or peril.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-fish-and-the-ring-02-a-home-by-the-river.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-fish-and-the-ring/illustrations/generated/02-a-home-by-the-river.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 600358,
+        "sha256": "5a876782dfd41c63589114b7680c205cbcddb3408221b132865b1d20cbd81a3b",
+        "gitBlobSha": "7e8c1597fc02fa55677789184a7e12d3eeb05e9e"
+      }
+    },
+    {
+      "scene": "03-the-fishermans-daughter",
+      "chapterId": "the-fishermans-daughter",
+      "blockId": "the-barons-discovery",
+      "alt": "The grown-up fisherman’s daughter receives a sealed letter from the Baron.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3749046,
+        "sha256": "6b04426af9270489cf918d9c9d7f4ae65dae099e4bcbca633e76a4132c6c2f1e",
+        "md5": "f697ba792626d05e7c052019cbb4f308",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "11zIs_P3NQYERWDlPx5znQgqVvKMclp72",
+      "driveName": "everhorn-story-house-b06-the-fish-and-the-ring-03-the-fishermans-daughter.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Baron visibly aged, one exact green signet ring; adult woman same warm brown skin/teal dress, cream apron, chestnut long side braid and teal ribbon, sealed letter and matching cottage.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-fish-and-the-ring-03-the-fishermans-daughter.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-fish-and-the-ring/illustrations/generated/03-the-fishermans-daughter.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 617668,
+        "sha256": "7f94a7cd42f2ab3eff83a6dfdac1c3ade1de35a83a9d6dbc85aab4f6d94b6f20",
+        "gitBlobSha": "66f694c4da7f208cca06ca84b5f87c07b043feea"
+      }
+    },
+    {
+      "scene": "04-a-different-letter",
+      "chapterId": "a-different-letter",
+      "blockId": "the-inn-letter",
+      "alt": "At the inn the travellers decide to replace the Baron’s unfair letter.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3663877,
+        "sha256": "39f3234190b8d67eb25f293809c7c123cd8d74eeef979ecc116fb4b6af8cb1e2",
+        "md5": "066daebee076661b7cddcbb1bbe77f95",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1O-YlxwPnMudGiBaF6NM3ZvnnqCwGuS3k",
+      "driveName": "everhorn-story-house-b06-the-fish-and-the-ring-04-a-different-letter.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact grown woman apart from three adult travellers at inn, leader writing at separate table, none threatening her, no Baron or green ring; incidental sleeping dog, safe warm composition.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-fish-and-the-ring-04-a-different-letter.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-fish-and-the-ring/illustrations/generated/04-a-different-letter.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 625586,
+        "sha256": "bf1fcf162ad6efc9550449608f16543bb6d153939950d572138441af0cf8280d",
+        "gitBlobSha": "bb037b2b6aa98a933cf24ed95ce7cf1716d8779b"
+      }
+    },
+    {
+      "scene": "05-at-scarborough",
+      "chapterId": "at-scarborough",
+      "blockId": "a-choice-of-their-own",
+      "alt": "The young woman and the Baron’s grown-up son meet at Scarborough.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3760737,
+        "sha256": "abce95b715f275daadc6091f4ed1ddbb1a9bbd6ae1fc10e7f077e01ffa756824",
+        "md5": "193641af99271eeb59980268c54822bb",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1MgxZAvXdsmaH2F5XFQWsaTC90OMGVUZ5",
+      "driveName": "everhorn-story-house-b06-the-fish-and-the-ring-05-at-scarborough.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact adult woman and grown son matching childhood features, indigo coat, Uncle navy ochre sash distinguishable brother, decorative sheathed sword no use/violence, coastal castle courtyard; no signet present.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-fish-and-the-ring-05-at-scarborough.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-fish-and-the-ring/illustrations/generated/05-at-scarborough.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 618796,
+        "sha256": "5004065715bbd5341cc182abd13c7b9a8e84baaeb5f4bd9ff787a5e9b9e3f0be",
+        "gitBlobSha": "0593d2309d44f2317b49b7071277f63a44e326e6"
+      }
+    },
+    {
+      "scene": "06-the-ring-and-the-sea",
+      "chapterId": "the-ring-and-the-sea",
+      "blockId": "the-impossible-demand",
+      "alt": "The Baron casts his gold-and-green ring into the distant sea from the castle terrace.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3682612,
+        "sha256": "4f4b8ee474963c764060fba7be43549a77f0a6836fc8c1b00bde4fe3f45667f5",
+        "md5": "f145bd2cdf889019944863386bc72a24",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1bC2rNg6Rx8yEyEX_o-ssQLaE1NzanxOM",
+      "driveName": "everhorn-story-house-b06-the-fish-and-the-ring-06-the-ring-and-the-sea.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Same older Baron and adult woman safely on broad flat terrace enclosed by substantial parapet, one gold-green signet in flight, no duplicate rings on hands and no peril.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-fish-and-the-ring-06-the-ring-and-the-sea.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-fish-and-the-ring/illustrations/generated/06-the-ring-and-the-sea.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 602072,
+        "sha256": "74b9c7123aa9742d03184f6113a330b451710c795398134719a4a2ed2e1373f9",
+        "gitBlobSha": "0d9b833aa3c1215b6ea8c01698cf14ae95c4ded3"
+      }
+    },
+    {
+      "scene": "07-a-new-place-to-work",
+      "chapterId": "a-new-place-to-work",
+      "blockId": "the-castle-kitchen",
+      "alt": "The young woman finds a new place to work in a welcoming castle kitchen.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3822918,
+        "sha256": "6ee3ad568f4e4204e1c1886becaf56d0628549ad83c8de25bed495173c686ca7",
+        "md5": "70e9cf8b82d809ea795e84fa40702c59",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1kf20G4X8n29q_SrJ95NerQ7I9XVqGkhX",
+      "driveName": "everhorn-story-house-b06-the-fish-and-the-ring-07-a-new-place-to-work.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact woman and friendly new head cook, plum apron and silver curls, bread/vegetables and matching warm kitchen, distant carriage, no ring yet.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-fish-and-the-ring-07-a-new-place-to-work.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-fish-and-the-ring/illustrations/generated/07-a-new-place-to-work.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 652274,
+        "sha256": "ea2041ff1e8569e55fad0f7ec7e8453b672956095bfb8b1c4a012b2f25c9c7c3",
+        "gitBlobSha": "98ec7ae99a71436b25350674851963080c53bf4c"
+      }
+    },
+    {
+      "scene": "08-the-ring-in-the-fish",
+      "chapterId": "the-ring-in-the-fish",
+      "blockId": "the-surprising-discovery",
+      "alt": "The young woman recognises the Baron’s gold-and-green ring beside the fish dish.",
+      "selectedRevision": 1,
+      "sourcePng": {
+        "size": 3440760,
+        "sha256": "63a28186f111bd7efc40b54542ab360eea08ec04b615ea9c73418724826fbf3b",
+        "md5": "4e5232974a043d6fe6255ae237428f4e",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1kxmQyFLVbfPGStBO1F0R72_xJaKE4d_I",
+      "driveName": "everhorn-story-house-b06-the-fish-and-the-ring-08-the-ring-in-the-fish.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Exact woman in warm kitchen, holds ONE oval green gold signet above ceramic dish, whole cooked fish alongside (no cutting/gore), both face/ring and fish visible in center portrait cover crop.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-fish-and-the-ring-08-the-ring-in-the-fish.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-fish-and-the-ring/illustrations/generated/08-the-ring-in-the-fish.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 520208,
+        "sha256": "1a6c4786ed8e0ca38d11ae00903aa64a872f1a5e091c5ae4330a0d54aabb959a",
+        "gitBlobSha": "55fea7d4b37ce4c0354b025f09fb6ab8d25901c5"
+      }
+    },
+    {
+      "scene": "09-the-baron-learns",
+      "chapterId": "the-baron-learns",
+      "blockId": "the-ring-returns",
+      "alt": "The young woman returns the ring, and the Baron welcomes her into his family.",
+      "selectedRevision": 2,
+      "sourcePng": {
+        "size": 3475440,
+        "sha256": "6dd9460bef3315bacebd33b8e0008dfa381ff5e2aedb8c8f0838b44475c323d4",
+        "md5": "a7fa97c8e18f1ed2edd9bd23814c2dce",
+        "dimensions": [1536, 1024]
+      },
+      "driveFileId": "1on949F6iTB5qduIh7nmx-z04oyweYOtc",
+      "driveName": "everhorn-story-house-b06-the-fish-and-the-ring-09-the-baron-learns.png",
+      "driveParent": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+      "visualReview": "Revision 2 selected after rejecting initial stray additional hand below Baron’s arms. Exact four adult principals, now only two anatomically coherent hands each, one ring in bowl, no ring worn, peaceful apology/reunion.",
+      "sourceManifest": "generated-assets/manifests/story-b06-the-fish-and-the-ring-09-the-baron-learns.json",
+      "locallyExpectedOutput": {
+        "path": "public/stories/the-fish-and-the-ring/illustrations/generated/09-the-baron-learns.webp",
+        "dimensions": [1536, 1024],
+        "bytes": 535554,
+        "sha256": "d7d441df1c8998dc7c0b05cd1b11b58c21654f0e1e6e000db6ddd273715606d7",
+        "gitBlobSha": "6a7b87c4bf42d6f4a607ef75e990ef43b23e5982"
+      }
+    }
+  ]
+}

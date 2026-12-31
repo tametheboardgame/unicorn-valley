@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1t7RLKbYsCqKr2KDb2AvAOXL87mmV0a6f"
+  },
+  "expectedSourceName": "everhorn-story-house-b06-the-fish-and-the-ring-02-a-home-by-the-river.png",
+  "destination": "public/stories/the-fish-and-the-ring/illustrations/generated/02-a-home-by-the-river.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
