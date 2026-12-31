@@ -145,21 +145,6 @@
               ]
             },
             {
-              "chapterId": "scene-04",
-              "illustrations": [
-                {
-                  "id": "tegner-leaf-149",
-                  "path": "illustrations/historic/tegner-leaf-149.webp",
-                  "alt": "The flowers dance in a moonlit room, with leafy figures holding one another and the piano in the background.",
-                  "width": 864,
-                  "height": 1159,
-                  "placement": "full-width",
-                  "caption": "Illustration by Hans Tegner, 1900.",
-                  "blockId": "m-p016"
-                }
-              ]
-            },
-            {
               "chapterId": "scene-05",
               "illustrations": [
                 {
@@ -171,6 +156,16 @@
                   "placement": "full-width",
                   "caption": "Illustration by Hans Tegner, 1900.",
                   "blockId": "m-p021"
+                },
+                {
+                  "id": "tegner-leaf-149",
+                  "path": "illustrations/historic/tegner-leaf-149.webp",
+                  "alt": "Personified flowers dance in a room before a crowned flower king and queen.",
+                  "width": 864,
+                  "height": 1159,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "m-p023"
                 }
               ]
             }
@@ -299,21 +294,6 @@
               ]
             },
             {
-              "chapterId": "page-06",
-              "illustrations": [
-                {
-                  "id": "tegner-leaf-149",
-                  "path": "illustrations/historic/tegner-leaf-149.webp",
-                  "alt": "The flowers dance in a moonlit room, with leafy figures holding one another and the piano in the background.",
-                  "width": 864,
-                  "height": 1159,
-                  "placement": "full-width",
-                  "caption": "Illustration by Hans Tegner, 1900.",
-                  "blockId": "c-p032"
-                }
-              ]
-            },
-            {
               "chapterId": "page-09",
               "illustrations": [
                 {
@@ -325,6 +305,16 @@
                   "placement": "full-width",
                   "caption": "Illustration by Hans Tegner, 1900.",
                   "blockId": "c-p042"
+                },
+                {
+                  "id": "tegner-leaf-149",
+                  "path": "illustrations/historic/tegner-leaf-149.webp",
+                  "alt": "Personified flowers dance in a room before a crowned flower king and queen.",
+                  "width": 864,
+                  "height": 1159,
+                  "placement": "full-width",
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "c-p045"
                 }
               ]
             },

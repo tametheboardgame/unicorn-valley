@@ -93,10 +93,10 @@
       "sha256": "1be0bd2ee3eafa021a34f24f3705218f465fb299d4a3d83c02284750f70e0911",
       "blob": "d7ebd04c553559ee7ee9a90752336b7279a1f80f",
       "path": "public/stories/little-idas-flowers/illustrations/historic/tegner-leaf-149.webp",
-      "classicAnchor": "c-p032",
-      "modernAnchor": "m-p016",
-      "alt": "The flowers dance in a moonlit room, with leafy figures holding one another and the piano in the background.",
-      "eligibility": "eligible",
+      "classicAnchor": "c-p045",
+      "modernAnchor": "m-p023",
+      "alt": "Personified flowers dance in a room before a crowned flower king and queen.",
+      "eligibility": "eligible; parent visual review moved the royal flower gathering to the actual crowned king and queen arrival in both manuscripts",
       "visualReview": "passed source and actual decoded output crop; final independent root review required"
     },
     {
