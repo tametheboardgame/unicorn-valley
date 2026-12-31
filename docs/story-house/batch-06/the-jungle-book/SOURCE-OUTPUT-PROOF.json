@@ -9,7 +9,7 @@
 	"modernScenes": 26,
 	"historicClassicPlacements": 6,
 	"historicCoverCount": 0,
-	"modernPending": 27,
+	"modernPending": 0,
 	"physicalPdfSha256": "7804410b5695cf789edc7babd8325bc03520f89dc24e49fbd30b13d2972ad388",
 	"classicOutputTextSha256": "58e0ceb62de67cb33eebb785b627408bfefdd8c0c539ddd440c2b3bfaafdeed2",
 	"sourcePhysicalReceipts": [
@@ -118,5 +118,12 @@
 			"sourceHtmlSha256": "28f63b943527224e60909308e3ca8eb3e3e02582a4b0198d0e61983b966e7fbb",
 			"physicalOcrIndices": [322, 325]
 		}
-	]
+	],
+	"modernVisualSelected": 27,
+	"modernDriveMetadataVerified": 27,
+	"modernWifPending": 27,
+	"modernPlacementCount": 26,
+	"modernCoverCount": 1,
+	"noClassicTextMutationAfterArt": true,
+	"modernManuscriptPlacementProof": "14 exact immutable section files, all 26 scene blocks compared byte-for-byte trimmed markdown against the accepted revised Modern manuscript. No chapter changes made."
 }

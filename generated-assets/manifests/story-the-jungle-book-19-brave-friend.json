@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1SCl8VxWHI3_WtyRv-gDo4Bg5YfcSDAmZ"
+	},
+	"expectedSourceName": "everhorn-story-house-b06-the-jungle-book-19-brave-friend.png",
+	"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-19-brave-friend.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}

@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1vFC13mupYbMSG2uRFmr3gD_y35GhLIqB"
+	},
+	"expectedSourceName": "everhorn-story-house-b06-the-jungle-book-16-lukannon.png",
+	"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-16-lukannon.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}

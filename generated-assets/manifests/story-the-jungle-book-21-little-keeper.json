@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1TfmX7U886VRCY6gkeTC-GlJRvYeudfbU"
+	},
+	"expectedSourceName": "everhorn-story-house-b06-the-jungle-book-21-little-keeper.png",
+	"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-21-little-keeper.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}

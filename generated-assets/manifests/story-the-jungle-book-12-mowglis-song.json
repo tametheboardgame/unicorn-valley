@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "14CmvUJrBI0_EqoHKBER-2c2JPT2oU0-A"
+	},
+	"expectedSourceName": "everhorn-story-house-b06-the-jungle-book-12-mowglis-song.png",
+	"destination": "public/stories/the-jungle-book/illustrations/generated/the-jungle-book-12-mowglis-song.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}
