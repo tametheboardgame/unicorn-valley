@@ -1,0 +1,56 @@
+{
+  "titleId": "the-three-spinners",
+  "status": "editorial_preflight",
+  "bible": "Original warm hand-painted traditional European fairy tale. Adult protagonist Mara (young grown woman; auburn hair in long thick braid, teal skirt, cream blouse, russet vest), older mother (brown hair greying, ochre apron), Queen (middle-aged, blue and gold royal gown, silver-streaked black hair), adult Prince (dark hair, indigo coat, gold embroidery). Exactly three elderly craftswomen with distinct consistent identities: wheel-treader Ada, broad practical shoes and plum scarf; flax-moistener Bess, dark green shawl and water bowl; thread-twister Cora, ochre scarf and wooden spindle. Kind faces; individual natural bodies and hands, no caricature, no mockery. Tower grows in size, piles of pale flax change to orderly golden thread; traditional treadle wheel, no impossible mechanisms. Wedding scene all adults, same three guests, celebration of skill and honest promise. No violence, coercion, body shaming, text, lettering or symbols resembling text. One scene per illustration, safe central shelf crop.",
+  "scenes": [
+    {
+      "id": "sunny-window",
+      "title": "Other Talents",
+      "text": "Once upon a time, a young woman named Mara lived with her mother in a little house beside a busy market street. Mara was good at drawing flowers and making up wonderful stories, but spinning thread was not her favourite task. One morning her mother looked at a huge basket of flax and sighed. ‘I wish you would practise,’ she said. Mara tried to make the thread even, but it kept slipping and breaking. Soon she was so frustrated that tears ran down her cheeks. Her mother wished she could help. Just then a grand royal coach came rolling past their open window.",
+      "art": "Mara sits beside a small spinning wheel and basket, looking frustrated but safe, her concerned mother beside her, royal coach through open window."
+    },
+    {
+      "id": "queens-invitation",
+      "title": "An Unexpected Invitation",
+      "text": "The Queen heard the commotion and stopped to see whether everything was all right. Mara's mother felt embarrassed about the tangled flax. ‘My daughter loves spinning so much that we can hardly afford all the flax she needs,’ she said. The Queen loved beautiful cloth and was delighted. ‘Come to the palace, where we have plenty of flax and experienced spinners,’ she invited. Mara knew that her mother's words were not quite true, but she was too shy to correct her. The next day they went to the palace, where Mara met the Queen's grown-up son, a friendly prince who loved books and gardens.",
+      "art": "Queen respectfully greets adult Mara and her mother outside the cottage; carriage waiting behind, afternoon light."
+    },
+    {
+      "id": "tower-of-flax",
+      "title": "Three Great Rooms",
+      "text": "The Queen led Mara to a tower. There were three enormous rooms, each filled with pale golden flax. The Queen promised that Mara could stay and learn to spin, and would have every opportunity to practise. Mara looked from the heaps of flax to the wheel. ‘How will I ever finish even one room?’ she wondered. She was afraid the Queen might be disappointed if she admitted she had not mastered spinning. The next morning the Queen found that the roomful of flax was still untouched, and Mara explained how homesick she felt. After the Queen left, Mara sat by the window and cried.",
+      "art": "Adult Mara seated in lofty tower room with enormous pile of pale flax, spinning wheel nearby, sunlit high window, no confinement imagery."
+    },
+    {
+      "id": "three-kind-strangers",
+      "title": "Three Kind Strangers",
+      "text": "Suddenly three elderly women appeared at the door. ‘We are spinners,’ said the first. ‘My name is Ada, and I can turn a wheel faster than a dancing hare.’ ‘I'm Bess,’ said the second, holding a little bowl of water. ‘I know how to keep the thread smooth.’ ‘And I'm Cora,’ said the third. ‘I can twist the softest flax into strong thread.’ They understood exactly why Mara was worried. ‘We'll help you,’ they said, ‘if you promise never to forget the three people who helped. Invite us as your aunts to your wedding feast, if ever you have one.’ Mara happily promised.",
+      "art": "Exactly three kindly craftswomen enter tower, Ada plum scarf, Bess green with water bowl, Cora ochre and wooden spindle, Mara turns towards them."
+    },
+    {
+      "id": "working-together",
+      "title": "Room by Room",
+      "text": "Ada set the wheel spinning. Bess kept the thread smooth, while Cora twisted and wound it. Mara fetched supplies and watched carefully as the three friends worked together. By evening the roomful of flax had become beautiful bundles of thread. The Queen was delighted. The next day the three women returned to the second room, which was even larger. Again they reminded Mara of her promise, and again she remembered it. In the third and largest room, the friends made thread so smooth that it glowed in the sunlight. Mara realised that skilled work took patience, practice and teamwork, not magic alone.",
+      "art": "Three women collaborate at same treadle wheel, water bowl and wooden spindle, Mara brings basket, ordered golden skeins and pale flax in larger room."
+    },
+    {
+      "id": "promise-kept",
+      "title": "A True Friend",
+      "text": "Meanwhile, Mara and the prince had discovered they enjoyed the same books and liked walking in the palace gardens. They became friends, and after a little while the prince asked whether Mara would like to marry him. ‘Only if you know me just as I am,’ she said. She explained that she was not an expert spinner at all. ‘My mother made a mistake, and three wonderful women helped me. I love drawing and telling stories, and I'm still learning to spin.’ The prince smiled. ‘I'm glad you told me,’ he replied. ‘I would marry you for your kindness, not for a roomful of thread.’",
+      "art": "Adult Mara and adult prince talk in palace garden, open honest expressions, flower beds and book on bench, no wedding clothing yet."
+    },
+    {
+      "id": "wedding-guests",
+      "title": "The Wedding Feast",
+      "text": "On their wedding day, a table was laid with flowers, bread, fruit and delicious cakes. There were three special places beside Mara. When Ada, Bess and Cora arrived, she rose to welcome them. ‘Here are my three aunts,’ she told the guests. ‘They have been wonderfully kind to me, and I promised they would sit beside us.’ The prince welcomed them warmly and thanked them for teaching Mara. He asked the women how they had become such skilled spinners. They told him about all the days of turning wheels, smoothing thread and twisting flax, and explained that long hours of work could make anyone tired.",
+      "art": "Wedding table, adult Mara in cream gown beside indigo prince, exactly three elderly spinners with plum/green/ochre scarves in honoured seats, kind joyful guests."
+    },
+    {
+      "id": "happily-ever-after",
+      "title": "Everyone's Own Gift",
+      "text": "The Queen listened to the three women and smiled. ‘Perhaps I expected everyone to enjoy spinning because I enjoy it myself,’ she said. She thanked the women for their skill and invited them to teach anyone who wanted to learn. Mara was free to choose what she loved doing. She drew bright pictures for the palace library, told wonderful stories and sometimes practised spinning with her three friends. The prince loved listening to her tales, and everyone at the palace remembered the lesson of the three spinners: each person has their own particular talent, and nobody should be valued only for how much work they can do.",
+      "art": "Mara drawing illustrations in warm palace library, prince listening with book, queen and three craftswomen visiting; peaceful scene, no duplicate persons."
+    }
+  ],
+  "words": 833
+}
