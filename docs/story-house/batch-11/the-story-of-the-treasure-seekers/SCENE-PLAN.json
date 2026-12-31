@@ -1,0 +1,294 @@
+{
+  "status": "planned-not-generated",
+  "modernSource": "MODERN-DRAFT.json",
+  "scenes": [
+    {
+      "chapter": 1,
+      "blockId": "m01-p01",
+      "id": "the-bastables",
+      "description": "Six clearly distinct siblings and Pincher gather in modest late-Victorian Lewisham nursery, Dora eldest, Oswald twelve, Dicky eleven, Alice and Noel twin ten, H.O. eight.",
+      "alt": "Six clearly distinct siblings and Pincher gather in modest late-Victorian Lewisham nursery, Dora eldest, Oswald twelve, Dicky eleven, Alice and Noel twin ten, H.O. eight.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 1,
+      "blockId": "m01-p04",
+      "id": "treasure-council",
+      "description": "Dora presides from worn armchair, children imagine treasure over a nearly empty money-box, books and knitting, friendly collaboration.",
+      "alt": "Dora presides from worn armchair, children imagine treasure over a nearly empty money-box, books and knitting, friendly collaboration.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 2,
+      "blockId": "m02-p01",
+      "id": "garden-treasure",
+      "description": "The children search a shallow flowerbed with small garden tools and dog Pincher sniffs ground; no tunnel or unsafe digging.",
+      "alt": "The children search a shallow flowerbed with small garden tools and dog Pincher sniffs ground; no tunnel or unsafe digging.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 2,
+      "blockId": "m02-p04",
+      "id": "two-half-crowns",
+      "description": "Albert's uncle, Albert and six Bastables admire two small old silver coins in adult's open hand, restored tidy garden.",
+      "alt": "Albert's uncle, Albert and six Bastables admire two small old silver coins in adult's open hand, restored tidy garden.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 3,
+      "blockId": "m03-p01",
+      "id": "detective-headquarters",
+      "description": "Six siblings in a garden blanket den discuss imaginative clues, sunny September, no night spying instructions.",
+      "alt": "Six siblings in a garden blanket den discuss imaginative clues, sunny September, no night spying instructions.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 3,
+      "blockId": "m03-p04",
+      "id": "mystery-explained",
+      "description": "Oswald with concerned kindly lady at garden gate, polite conversation, adult nearby, no visible injury.",
+      "alt": "Oswald with concerned kindly lady at garden gate, polite conversation, adult nearby, no visible injury.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 4,
+      "blockId": "m04-p02",
+      "id": "noels-poems",
+      "description": "Noel shows Oswald a treasured handwritten poetry notebook; Alice indicates a newspaper with a smile, warm nursery.",
+      "alt": "Noel shows Oswald a treasured handwritten poetry notebook; Alice indicates a newspaper with a smile, warm nursery.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 4,
+      "blockId": "m04-p03",
+      "id": "poet-on-the-train",
+      "description": "Noel and Oswald sit across from friendly female poet in late-Victorian railway compartment, gracious conversation, no money handoff.",
+      "alt": "Noel and Oswald sit across from friendly female poet in late-Victorian railway compartment, gracious conversation, no money handoff.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 5,
+      "blockId": "m05-p02",
+      "id": "newspaper-editor",
+      "description": "Kind middle-aged editor at desk listens to brothers over tea, stacks of newspapers, clean period office.",
+      "alt": "Kind middle-aged editor at desk listens to brothers over tea, stacks of newspapers, clean period office.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 5,
+      "blockId": "m05-p04",
+      "id": "new-poem",
+      "description": "Noel proudly holds up a page of poetry to editor, Oswald beside him, sunlight and inkstand.",
+      "alt": "Noel proudly holds up a page of poetry to editor, Oswald beside him, sunlight and inkstand.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 6,
+      "blockId": "m06-p01",
+      "id": "greenwich-picnic",
+      "description": "All six children walk under Greenwich Park trees with picnic basket and Pincher, autumn sunshine.",
+      "alt": "All six children walk under Greenwich Park trees with picnic basket and Pincher, autumn sunshine.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 6,
+      "blockId": "m06-p03",
+      "id": "noels-princess",
+      "description": "Noel and a little girl in formal Victorian dress sitting with a cat, siblings nearby in open courtyard, friendly play, no romance.",
+      "alt": "Noel and a little girl in formal Victorian dress sitting with a cat, siblings nearby in open courtyard, friendly play, no romance.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 7,
+      "blockId": "m07-p04",
+      "id": "kindness-to-albert",
+      "description": "Albert's uncle listens gently while Alice and her siblings apologise to Albert, safe cosy nursery, no prisoner imagery.",
+      "alt": "Albert's uncle listens gently while Alice and her siblings apologise to Albert, safe cosy nursery, no prisoner imagery.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 7,
+      "blockId": "m07-p05",
+      "id": "bonfire-night",
+      "description": "Father and all six kids seated or standing at safe viewing distance indoors near window; fireworks distant outside, chestnuts in bowl, no fireworks in children's hands.",
+      "alt": "Father and all six kids seated or standing at safe viewing distance indoors near window; fireworks distant outside, chestnuts in bowl, no fireworks in children's hands.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 8,
+      "blockId": "m08-p01",
+      "id": "our-newspaper",
+      "description": "Dora and Oswald organise paper, pencils and drawings on nursery table as siblings offer ideas.",
+      "alt": "Dora and Oswald organise paper, pencils and drawings on nursery table as siblings offer ideas.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 8,
+      "blockId": "m08-p04",
+      "id": "lewisham-recorder",
+      "description": "Six delighted siblings hold handmade newspaper copies, no legible text or violent serial illustration.",
+      "alt": "Six delighted siblings hold handmade newspaper copies, no legible text or violent serial illustration.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 9,
+      "blockId": "m09-p02",
+      "id": "generous-benefactor",
+      "description": "Dicky, Oswald, Alice and H.O. talk to kind middle-aged Mr Rosenbaum in comfortable office, respectful ordinary Victorian merchant, no ethnic stereotypes.",
+      "alt": "Dicky, Oswald, Alice and H.O. talk to kind middle-aged Mr Rosenbaum in comfortable office, respectful ordinary Victorian merchant, no ethnic stereotypes.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 9,
+      "blockId": "m09-p04",
+      "id": "father-at-home",
+      "description": "Father listens in worn nursery chair, Alice sitting beside him and other children gathered, tender expressions.",
+      "alt": "Father listens in worn nursery chair, Alice sitting beside him and other children gathered, tender expressions.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 10,
+      "blockId": "m10-p03",
+      "id": "apology-to-lord-tottenham",
+      "description": "Children apologise to elderly gentleman seated on Blackheath bench, dog Pincher relaxed at their side.",
+      "alt": "Children apologise to elderly gentleman seated on Blackheath bench, dog Pincher relaxed at their side.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 10,
+      "blockId": "m10-p04",
+      "id": "noels-apology-poem",
+      "description": "Noel offers his poem with small gift to smiling Lord Tottenham; no physical coercion or dog chasing.",
+      "alt": "Noel offers his poem with small gift to smiling Lord Tottenham; no physical coercion or dog chasing.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 11,
+      "blockId": "m11-p02",
+      "id": "mysterious-parcel",
+      "description": "Children look at closed sample parcel on table, adult Eliza nearby, no alcohol tasting or selling.",
+      "alt": "Children look at closed sample parcel on table, adult Eliza nearby, no alcohol tasting or selling.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 11,
+      "blockId": "m11-p04",
+      "id": "father-laughs",
+      "description": "Father smiles and laughs gently with six children at home, unopened parcel set aside, lesson learned.",
+      "alt": "Father smiles and laughs gently with six children at home, unopened parcel set aside, lesson learned.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 12,
+      "blockId": "m12-p02",
+      "id": "help-for-noel",
+      "description": "Noel rests in bed, Alice and Dora read to him and trusted grown-up sits nearby, cosy blanket, no medicine props.",
+      "alt": "Noel rests in bed, Alice and Dora read to him and trusted grown-up sits nearby, cosy blanket, no medicine props.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 12,
+      "blockId": "m12-p04",
+      "id": "oswald-puts-it-right",
+      "description": "Oswald holds bunch of yellow chrysanthemums and gives coin back to grown-up attendant in public bright station or shop counter, responsible adult support visual.",
+      "alt": "Oswald holds bunch of yellow chrysanthemums and gives coin back to grown-up attendant in public bright station or shop counter, responsible adult support visual.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 13,
+      "blockId": "m13-p02",
+      "id": "pretend-robber",
+      "description": "Kind Mr Foulkes in study telling amusing stories to intrigued children, warm lamp, no weapons or criminal how-to.",
+      "alt": "Kind Mr Foulkes in study telling amusing stories to intrigued children, warm lamp, no weapons or criminal how-to.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 13,
+      "blockId": "m13-p04",
+      "id": "father-reunited",
+      "description": "Father returns safely, Mr Foulkes shakes hands with him; children relieved, no actual burglary imagery.",
+      "alt": "Father returns safely, Mr Foulkes shakes hands with him; children relieved, no actual burglary imagery.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 14,
+      "blockId": "m14-p01",
+      "id": "imaginary-treasure-hunt",
+      "description": "Alice in ordinary green play cloak holds closed umbrella as imaginary magic wand, siblings laughing in nursery, no religious parody or tools.",
+      "alt": "Alice in ordinary green play cloak holds closed umbrella as imaginary magic wand, siblings laughing in nursery, no religious parody or tools.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 14,
+      "blockId": "m14-p04",
+      "id": "gold-coin",
+      "description": "Children show Father and Albert's uncle a shining small old gold half-sovereign on table, no open floorboards.",
+      "alt": "Children show Father and Albert's uncle a shining small old gold half-sovereign on table, no open floorboards.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 15,
+      "blockId": "m15-p02",
+      "id": "invitation-at-the-gate",
+      "description": "Oswald politely invites Mother's uncle to dinner at entrance gate, dignified older British gentleman wearing plain Victorian coat and hat.",
+      "alt": "Oswald politely invites Mother's uncle to dinner at entrance gate, dignified older British gentleman wearing plain Victorian coat and hat.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 15,
+      "blockId": "m15-p03",
+      "id": "playful-feast",
+      "description": "Six siblings and Uncle share a cheerful meal around nursery table, imaginative conversation, ordinary table settings; no play weapons or colonial imagery.",
+      "alt": "Six siblings and Uncle share a cheerful meal around nursery table, imaginative conversation, ordinary table settings; no play weapons or colonial imagery.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 16,
+      "blockId": "m16-p01",
+      "id": "unexpected-parcels",
+      "description": "Uncle brings parcels to rainy Lewisham home, Father and children astonished; gifts books and toys.",
+      "alt": "Uncle brings parcels to rainy Lewisham home, Father and children astonished; gifts books and toys.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 16,
+      "blockId": "m16-p04",
+      "id": "the-little-coin",
+      "description": "Uncle holds the small threepenny coin before children in Christmas drawing room of large Heath house, Father smiles warmly, six siblings present. Strong candidate modern cover after visual review.",
+      "alt": "Uncle holds the small threepenny coin before children in Christmas drawing room of large Heath house, Father smiles warmly, six siblings present. Strong candidate modern cover after visual review.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    }
+  ]
+}

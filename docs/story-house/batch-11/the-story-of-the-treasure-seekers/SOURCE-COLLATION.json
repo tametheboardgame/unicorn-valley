@@ -1,0 +1,141 @@
+{
+  "ocrSha256": "e6c6f39452e3be056577c3515d04f5cb3eeae9a7299d149175830f3f644bfa05",
+  "ocrBytes": 374042,
+  "chapters": [
+    {
+      "title": "CHAPTER 1. THE COUNCIL OF WAYS AND MEANS",
+      "uniqueFiveWordShingles": 2480,
+      "foundAnywhereInPhysicalOCR": 2322,
+      "coveragePercent": 93.63
+    },
+    {
+      "title": "CHAPTER 2. DIGGING FOR TREASURE",
+      "uniqueFiveWordShingles": 2429,
+      "foundAnywhereInPhysicalOCR": 2342,
+      "coveragePercent": 96.42
+    },
+    {
+      "title": "CHAPTER 3. BEING DETECTIVES",
+      "uniqueFiveWordShingles": 3803,
+      "foundAnywhereInPhysicalOCR": 3550,
+      "coveragePercent": 93.35
+    },
+    {
+      "title": "CHAPTER 4. GOOD HUNTING",
+      "uniqueFiveWordShingles": 2288,
+      "foundAnywhereInPhysicalOCR": 2109,
+      "coveragePercent": 92.18
+    },
+    {
+      "title": "CHAPTER 5. THE POET AND THE EDITOR",
+      "uniqueFiveWordShingles": 2190,
+      "foundAnywhereInPhysicalOCR": 1997,
+      "coveragePercent": 91.19
+    },
+    {
+      "title": "CHAPTER 6. NOEL’S PRINCESS",
+      "uniqueFiveWordShingles": 2777,
+      "foundAnywhereInPhysicalOCR": 2581,
+      "coveragePercent": 92.94
+    },
+    {
+      "title": "CHAPTER 7. BEING BANDITS",
+      "uniqueFiveWordShingles": 3034,
+      "foundAnywhereInPhysicalOCR": 2783,
+      "coveragePercent": 91.73
+    },
+    {
+      "title": "CHAPTER 8. BEING EDITORS",
+      "uniqueFiveWordShingles": 3495,
+      "foundAnywhereInPhysicalOCR": 3141,
+      "coveragePercent": 89.87
+    },
+    {
+      "title": "CHAPTER 9. THE G. B.",
+      "uniqueFiveWordShingles": 3660,
+      "foundAnywhereInPhysicalOCR": 3283,
+      "coveragePercent": 89.7
+    },
+    {
+      "title": "CHAPTER 10. LORD TOTTENHAM",
+      "uniqueFiveWordShingles": 2752,
+      "foundAnywhereInPhysicalOCR": 2471,
+      "coveragePercent": 89.79
+    },
+    {
+      "title": "CHAPTER 11. CASTILIAN AMOROSO",
+      "uniqueFiveWordShingles": 5010,
+      "foundAnywhereInPhysicalOCR": 4632,
+      "coveragePercent": 92.46
+    },
+    {
+      "title": "CHAPTER 12. THE NOBLENESS OF OSWALD",
+      "uniqueFiveWordShingles": 4642,
+      "foundAnywhereInPhysicalOCR": 4384,
+      "coveragePercent": 94.44
+    },
+    {
+      "title": "CHAPTER 13. THE ROBBER AND THE BURGLAR",
+      "uniqueFiveWordShingles": 5843,
+      "foundAnywhereInPhysicalOCR": 5365,
+      "coveragePercent": 91.82
+    },
+    {
+      "title": "CHAPTER 14. THE DIVINING-ROD",
+      "uniqueFiveWordShingles": 2987,
+      "foundAnywhereInPhysicalOCR": 2726,
+      "coveragePercent": 91.26
+    },
+    {
+      "title": "CHAPTER 15. ‘LO, THE POOR INDIAN!’",
+      "uniqueFiveWordShingles": 3146,
+      "foundAnywhereInPhysicalOCR": 2959,
+      "coveragePercent": 94.06
+    },
+    {
+      "title": "CHAPTER 16. THE END OF THE TREASURE-SEEKING",
+      "uniqueFiveWordShingles": 3646,
+      "foundAnywhereInPhysicalOCR": 3415,
+      "coveragePercent": 93.66
+    }
+  ],
+  "footnoteMarkerCounts": {
+    "footnote": 0,
+    "\\[\\d+\\]": 0,
+    "\\bnote\\s*\\d+": 0
+  },
+  "method": "Distinct lowercase ASCII 5-token shingles from selected PG chapter compared against complete noisy physical OCR, not exact line-by-line collation.",
+  "chapterStartsPrinted": [
+    3,
+    17,
+    31,
+    51,
+    65,
+    79,
+    95,
+    111,
+    133,
+    153,
+    169,
+    195,
+    219,
+    249,
+    265,
+    281
+  ],
+  "source": "https://archive.org/download/storyoftreasures00nesbrich/storyoftreasures00nesbrich_djvu.txt",
+  "namedVariants": [
+    {
+      "location": "Chapter XVI heading",
+      "printed1899": "THE END OF THE TREASURE SEEKING",
+      "pg770": "THE END OF THE TREASURE-SEEKING",
+      "policy": "PG text retained; physical variant noted."
+    },
+    {
+      "location": "Front matter",
+      "printed1899": "Original artist-specific illustration list printed xi–xii",
+      "pg770": "No illustrations or listing",
+      "policy": "Separate source ledger; no merging of metadata into narrative."
+    }
+  ]
+}
