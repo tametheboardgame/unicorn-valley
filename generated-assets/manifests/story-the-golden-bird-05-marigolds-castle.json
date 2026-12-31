@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1C2zRVEpPDUqGn_wp9k7Y4lnsTZXY7Izb"
+	},
+	"expectedSourceName": "sh2-b06-the-golden-bird-05-marigolds-castle-v01.png",
+	"destination": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-05-marigolds-castle.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}

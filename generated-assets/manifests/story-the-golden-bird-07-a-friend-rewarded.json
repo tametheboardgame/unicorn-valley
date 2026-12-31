@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "16akkCvXWdzhx4nsTAjYcScG-xuBFebg9"
+	},
+	"expectedSourceName": "sh2-b06-the-golden-bird-07-a-friend-rewarded-v01.png",
+	"destination": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-07-a-friend-rewarded.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}

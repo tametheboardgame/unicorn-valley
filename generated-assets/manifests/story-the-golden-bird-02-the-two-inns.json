@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1WfoK39zzqpNARhxbeXZ1eIlQQt2h3Bif"
+	},
+	"expectedSourceName": "sh2-b06-the-golden-bird-02-the-two-inns-v01.png",
+	"destination": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-02-the-two-inns.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}

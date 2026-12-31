@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1T4BuVZQdST-0NXpASU7VnN0fGizbWSki"
+	},
+	"expectedSourceName": "sh2-b06-the-golden-bird-03-the-wooden-cage-v01.png",
+	"destination": "public/stories/the-golden-bird/illustrations/generated/the-golden-bird-03-the-wooden-cage.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}
