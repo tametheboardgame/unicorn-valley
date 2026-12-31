@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1gfM5LhHGOAN4O7Yf1Wzi_1t3TqhGbTBc"
+	},
+	"expectedSourceName": "sh2-b06-mother-holle-05-shower-of-gold-v01.png",
+	"destination": "public/stories/mother-holle/illustrations/generated/mother-holle-05-shower-of-gold.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}

@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"provider": "google-drive",
+		"fileId": "1wNvIpcYt4NwASD1FrgT-Cf2_lQtZ9DV0"
+	},
+	"expectedSourceName": "sh2-b06-mother-holle-02-bread-and-apples-v01.png",
+	"destination": "public/stories/mother-holle/illustrations/generated/mother-holle-02-bread-and-apples.webp",
+	"transform": {
+		"maxWidth": 1600,
+		"maxHeight": 1600,
+		"quality": 88
+	},
+	"revision": 1
+}
