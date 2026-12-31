@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1lXN3fIudcralWp85CVcI19DPvu__VMwU"
+  },
+  "expectedSourceName": "sh2-b06-the-swineherd-09-prince-revealed-v01.png",
+  "destination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-09-prince-revealed.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

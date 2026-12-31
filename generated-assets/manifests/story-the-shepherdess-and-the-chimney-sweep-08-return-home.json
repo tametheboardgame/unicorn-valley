@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1DCBNdCrMUPSyrTABFxSrn2Gx-eOQ5kSx"
+  },
+  "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-08-return-home-v02.png",
+  "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-08-return-home.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

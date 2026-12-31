@@ -1,6 +1,6 @@
 {
   "titleId": "the-shepherdess-and-the-chimney-sweep",
-  "status": "local_preflight_only",
+  "status": "all selected and exact Drive sources verified; WIF pending",
   "coverSceneId": "02-porcelain-pair",
   "continuityPrinciples": "Original Everhorn soft textured painterly gouache/watercolor; continuity anchors; no lettering or later adaptation; preserve precise visual/edition restrictions; actual source visual QA and approved source manifest WIF only.",
   "scenes": [
@@ -19,7 +19,33 @@
       "continuityPrompt": "Anchor setting a warm 19th-century parlor: dark carved mahogany cupboard with roses/tulips, a few small stag heads, exactly one carved wooden bearded man with goat legs, two small horns, long beard fixed in central panel, definitely wood, not a demon or living creature. Table and oval mirror opposite. No weapon detail.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-01-carved-cupboard-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-01-carved-cupboard.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "01-carved-cupboard",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-01-carved-cupboard-v01.png",
+        "sourceSizeBytes": 3412917,
+        "sha256": "c0af93e6a49513d33bee2bc29cf5418184558631f2fe889966555aede2e87859",
+        "md5": "8b4503a1df9c04c89c53d3b874cd9c87",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1HktqWnDJlPrWPN4qVF1vgyRXZVVq_UtM",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Exact carved wood goat-legged bearded commander fixed in cupboard, decorative three stag heads, roses/tulips, distant tiny figurine pair and oval mirror matching cover. No living monster.",
+        "modern": {
+          "chapterId": "the-porcelain-pair",
+          "blockId": "cupboard"
+        },
+        "classic": {
+          "chapterId": "page-01",
+          "blockId": "original-p001",
+          "sourceParagraph": 1
+        },
+        "alt": "An ornate old cupboard has carved deer, flowers and a bearded goat-legged commander.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-01-carved-cupboard.json"
+      }
     },
     {
       "id": "02-porcelain-pair",
@@ -36,7 +62,33 @@
       "continuityPrompt": "Cover anchor: adult female shepherdess figurine ivory-pink dress, gilt shoes and hat, rose on bodice, thin gold crook, painted rosy cheeks, chestnut curled hair, glazed reflective porcelain and integral small circular pedestal. Adult male miniature sweep dark charcoal coat and trousers (not darkened face), warm brown eyes, short brown curls, tiny dark ladder, porcelain glaze, matching pedestal. Both on table before oval mirror, each one separate, central faces and silhouette within portrait crop. Magical antique gouache.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-02-porcelain-pair-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "02-porcelain-pair",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-02-porcelain-pair-v01.png",
+        "sourceSizeBytes": 3126074,
+        "sha256": "774398f766e26d4a13c1c6900b7167735453d8a61fefad2562909515a9800295",
+        "md5": "3377269c83a77ad413198f34fb2faaf2",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1m_zHrIT0Z56T61sJ94gLm4pf9USMGMg4",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Both distinctly glazed porcelain figurines with circular pedestals, specific gold crook and rose dress, black top hat, red cravat and ladder. Reflection clearly in oval mirror, central faces portrait-safe.",
+        "modern": {
+          "chapterId": "the-porcelain-pair",
+          "blockId": "porcelain-pair"
+        },
+        "classic": {
+          "chapterId": "page-01",
+          "blockId": "original-p002",
+          "sourceParagraph": 2
+        },
+        "alt": "Two tiny glazed porcelain figurines stand side by side beneath an oval mirror.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-02-porcelain-pair.json"
+      }
     },
     {
       "id": "03-grandfather-nods",
@@ -53,7 +105,33 @@
       "continuityPrompt": "Exact pair; grandfather larger (around 3x), dignified Chinese elderly man represented as Qing-inspired glazed celadon-and-blue porcelain figurine, realistic gentle Asian facial features, subtle white moustache, white hair, blue robe with neutral motifs, no exaggerated eyes, caricature or stereotype. Carved commander in distant cupboard. Respectful scale and expressions; no threat or contact.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-03-grandfather-nods-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-03-grandfather-nods.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "03-grandfather-nods",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-03-grandfather-nods-v01.png",
+        "sourceSizeBytes": 3071441,
+        "sha256": "09b411a11cb588c5d4a465d8d4cb9648ff8e4cf2d6c70e0b16ce78f63f462802",
+        "md5": "0cff3c9ebaf82cd9fea82213f0ad465d",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1a0pdItuOGOnqV8dlbAW8YH9AvHRcxNHb",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Exact two glazed figurines and matching pedestals, elder as larger dignified Chinese porcelain statue in celadon-blue robe, natural face/white hair and moustache, no caricature or physical threat. Decorative case behind.",
+        "modern": {
+          "chapterId": "a-choice-of-their-own",
+          "blockId": "grandfather"
+        },
+        "classic": {
+          "chapterId": "page-02",
+          "blockId": "original-p004",
+          "sourceParagraph": 4
+        },
+        "alt": "A larger dignified Chinese porcelain grandfather stands beside the two small figurines.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-03-grandfather-nods.json"
+      }
     },
     {
       "id": "04-away-from-table",
@@ -70,7 +148,33 @@
       "continuityPrompt": "Same figures glaze and outfits. Low angle on carpet at base of carved table, commander carved panel in distance, only figures moving magically, no step-by-step climbing. Tiny ladder held passively, crook consistent. No rough falling.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-04-away-from-table-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-04-away-from-table.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "04-away-from-table",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-04-away-from-table-v01.png",
+        "sourceSizeBytes": 3086053,
+        "sha256": "531aa1cd32e84646e03327e2ecee3a10f84b630c9c15bb166abdd44291296cbf",
+        "md5": "a8b56a146d35c9777870295fb22ad76f",
+        "dimensions": [1536, 1024],
+        "driveFileId": "16Y6_qik98jJJnCKXFZ7bGWn6ukLsIJDr",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Same two glazed ornaments fully visible on carpet in exact room; size compared to table; fixed carved commander, stags, flower vases and oval mirror. Magic non-instructional.",
+        "modern": {
+          "chapterId": "a-choice-of-their-own",
+          "blockId": "escape"
+        },
+        "classic": {
+          "chapterId": "page-03",
+          "blockId": "original-p011",
+          "sourceParagraph": 11
+        },
+        "alt": "The little porcelain couple moves away from the table as the old cupboard creaks.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-04-away-from-table.json"
+      }
     },
     {
       "id": "05-card-theatre",
@@ -87,7 +191,33 @@
       "continuityPrompt": "Same couple, small wooden toy theatre, paper card court queen fanning tulip, cards recognisably decorative, no legible type or numbers, no duplicate main characters. Warm dim lamplight, theatre actors two small shadow puppets. Figures not real children.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-05-card-theatre-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-05-card-theatre.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "05-card-theatre",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-05-card-theatre-v01.png",
+        "sourceSizeBytes": 3371278,
+        "sha256": "0e30aab79146b936e87cfaddd3d0f499e4eb12f6951917a97fd9d532e6287b75",
+        "md5": "bf74aa547fdcfbd14d079c7fb33a16a6",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1H0IAYx99mKcIIHQXKfb7Cc6PeAfP1pN-",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Two porcelain figures, four flat card queens with exact four suits, paper flower fans and distinct shadow puppet actors. Warm drawer and tiny stage, no duplicate main characters or lettering.",
+        "modern": {
+          "chapterId": "the-toy-theatre",
+          "blockId": "card-theatre"
+        },
+        "classic": {
+          "chapterId": "page-03",
+          "blockId": "original-p013",
+          "sourceParagraph": 13
+        },
+        "alt": "Playing-card queens watch a tiny theatre in a drawer beside the two porcelain figures.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-05-card-theatre.json"
+      }
     },
     {
       "id": "06-distant-star",
@@ -104,7 +234,33 @@
       "continuityPrompt": "Fantasy symbolic view looking up from deep dark cold empty opening toward one star; same adult ornaments close together, no visible fire or climbing method, no spatial step-by-step. Glazed surface, warm reassuring reflected starlight, ladder resting beside them, no perilous real human action.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-06-distant-star-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-06-distant-star.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "06-distant-star",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-06-distant-star-v01.png",
+        "sourceSizeBytes": 2581072,
+        "sha256": "bac1ba06fc1c1351d7eafab483feb15f5bc7a1a3982766a8041a6fde40d0102e",
+        "md5": "5addb39b86d9159500b23f5bacfff604",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1puJ5lwlDYhfT7P6ltJsF_mTtPQ40u8bD",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Exactly two glazed figurines, one star, dark fantastical alcove, tiny ladder held passively, no stove mechanics/fire/climbing instructions. Clear symbolic magical setting.",
+        "modern": {
+          "chapterId": "the-toy-theatre",
+          "blockId": "cold-stove"
+        },
+        "classic": {
+          "chapterId": "page-04",
+          "blockId": "original-p022",
+          "sourceParagraph": 22
+        },
+        "alt": "Two porcelain figurines gaze up at one bright star through a dark magical opening.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-06-distant-star.json"
+      }
     },
     {
       "id": "07-starry-rooftops",
@@ -121,7 +277,33 @@
       "continuityPrompt": "Same adult ornaments, miniatures sitting on broad stable chimney ledge, ladder folded beside; subtle glazed porcelain and bases, shepherdess head resting gently near sweep, city rooftops beyond, quiet stars. No realistic humans on roofs, no climbing instructions; centred together.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-07-starry-rooftops-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-07-starry-rooftops.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "07-starry-rooftops",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-07-starry-rooftops-v01.png",
+        "sourceSizeBytes": 3169493,
+        "sha256": "91f59f067cefdf3a13c8a4c1a5bf411292655eb2715de5262a707090dbb81ebd",
+        "md5": "d99f66b02c02b8570c11af14f2dba47f",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1VVMMxAIfZ2MhNCT07dYjWQ_Q5gyw5tLQ",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Exactly two glossy porcelain companions seated on their own painted bases on broad stable rooftop. Gold crook and miniature ladder rest as props, starry city and no climbing. Consistent clothing and faces.",
+        "modern": {
+          "chapterId": "the-wide-world",
+          "blockId": "rooftops"
+        },
+        "classic": {
+          "chapterId": "page-05",
+          "blockId": "original-p024",
+          "sourceParagraph": 24
+        },
+        "alt": "The two porcelain figures sit together beneath a huge starry sky above city rooftops.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-07-starry-rooftops.json"
+      }
     },
     {
       "id": "08-return-home",
@@ -138,7 +320,33 @@
       "continuityPrompt": "Same starry roof, same miniature pair, shepherdess wistful, sweep listening thoughtfully, mutually respectful and no distress exaggeration. Broader moonlight composition than previous; no climbing action.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-08-return-home-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-08-return-home.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "08-return-home",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-08-return-home-v02.png",
+        "sourceSizeBytes": 3271497,
+        "sha256": "2c052c525488ebde2dd798ccc92819de05592c7a3107abff1df5526c6bfd90ed",
+        "md5": "1e600777498e4581edfe7f5cad4e4181",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1DCBNdCrMUPSyrTABFxSrn2Gx-eOQ5kSx",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 2,
+        "review": "pass",
+        "reviewEvidence": "v1 rejected missing integral ceramic rose bases and extra jar; corrected v2 both separate visible matching ceramic bases, jar gone, same figurines and resting props, glowing home window and safe broad ledge, no climbing.",
+        "modern": {
+          "chapterId": "the-wide-world",
+          "blockId": "choose-return"
+        },
+        "classic": {
+          "chapterId": "page-05",
+          "blockId": "original-p025",
+          "sourceParagraph": 25
+        },
+        "alt": "The tiny shepherdess and sweep pause together and decide to return home.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-08-return-home.json"
+      }
     },
     {
       "id": "09-broken-figure",
@@ -155,7 +363,33 @@
       "continuityPrompt": "Clearly broken hollow glazed decorative porcelain, not living human injury, detachable ceramic base, back and head lying separately on carpet, no blood, no realistic wounds; exact dignified blue-celadon grandfather glazed features, pair concerned, no practical repair instructions.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-09-broken-figure-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-09-broken-figure.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "09-broken-figure",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-09-broken-figure-v01.png",
+        "sourceSizeBytes": 3096373,
+        "sha256": "cee3fe134fd8664ac9bdcc063c2866c4662b585d8e26b51754abc890aaa8a33e",
+        "md5": "199261957b3622c0e6cfe9372dda50d2",
+        "dimensions": [1536, 1024],
+        "driveFileId": "17cukJGAPumA-EmAinsT8wQ7AEHnQcCNo",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Exactly three hollow glazed porcelain components, clean white fracture edges visible, separate base, head and robe/body, recognizably inanimate and not graphic, no blood. Same respectful grandfather features, pair worried on their ceramic bases. No practical repair instructions.",
+        "modern": {
+          "chapterId": "the-mended-grandfather",
+          "blockId": "broken-porcelain"
+        },
+        "classic": {
+          "chapterId": "page-06",
+          "blockId": "original-p027",
+          "sourceParagraph": 27
+        },
+        "alt": "Three pieces of the old porcelain ornament lie on the carpet near the little couple.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-09-broken-figure.json"
+      }
     },
     {
       "id": "10-grandfather-mended",
@@ -172,7 +406,33 @@
       "continuityPrompt": "Same grandfather whole, discreet repaired ceramic seam at neck, no hardware details, accurate blue porcelain dignified Chinese elderly man. Same couple in familiar mirrored table setting and wooden commander background. No physical threat. Warm daylight.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-10-grandfather-mended-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "10-grandfather-mended",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-10-grandfather-mended-v02.png",
+        "sourceSizeBytes": 3198474,
+        "sha256": "ec0ecc1e330cbc98b2368bb4c734f9676bed11243e3fbfe4f5b1aaa21d7f5390",
+        "md5": "4018a67648c104abe6ba3f5961c51aad",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1LfuS9hSXvy9M3chSymCrgg87YZ4kPg62",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 2,
+        "review": "pass",
+        "reviewEvidence": "v1 rejected duplicated tiny couple in mirror/table background; v2 removes duplicates, exactly three foreground porcelain statuettes on bases, respectful restored elder with subtle seam and carved commander fixed in cupboard. No exposed hardware/repair technique.",
+        "modern": {
+          "chapterId": "the-mended-grandfather",
+          "blockId": "mended-grandfather"
+        },
+        "classic": {
+          "chapterId": "page-06",
+          "blockId": "original-p033",
+          "sourceParagraph": 33
+        },
+        "alt": "The restored porcelain grandfather stands quietly while the two little figures look up at him.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.json"
+      }
     },
     {
       "id": "11-together",
@@ -189,7 +449,33 @@
       "continuityPrompt": "Exact pair from cover, golden shoes/crook, rose, charcoal coat/ladder, matching circular bases, absolutely two main miniatures, peaceful warm sunset, subtle stars reflected in oval mirror, same room and carved cupboard. No broken bodies, quiet lifelong companionship.",
       "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-11-together-v01.png",
       "expectedDestination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-11-together.webp",
-      "status": "local_plan_only"
+      "status": "selected_visual_pass",
+      "selected": {
+        "id": "the-shepherdess-and-the-chimney-sweep",
+        "scene": "11-together",
+        "sourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-11-together-v01.png",
+        "sourceSizeBytes": 3220582,
+        "sha256": "ebe02688581a6e06b01c520f010eb5144ac991ed4d334b31779c3456fc43c9b4",
+        "md5": "11e42441dc069b270ef7f05aada169b8",
+        "dimensions": [1536, 1024],
+        "driveFileId": "15fQ5PGjHgoGGk9c9eJsz58NlQFK8elXB",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Exactly two matching glazed porcelain adult companion statuettes with gold crook, ladder, floral bases and matching original clothes. Familiar table, oval mirror and furnishings, sunset glow; no duplicates or broken objects. Gentle closure.",
+        "modern": {
+          "chapterId": "the-mended-grandfather",
+          "blockId": "together"
+        },
+        "classic": {
+          "chapterId": "page-07",
+          "blockId": "original-p035",
+          "sourceParagraph": 35
+        },
+        "alt": "The two little porcelain figures stand together again on their familiar table beneath the mirror.",
+        "manifest": "generated-assets/manifests/story-the-shepherdess-and-the-chimney-sweep-11-together.json"
+      }
     }
   ]
 }

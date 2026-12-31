@@ -1,0 +1,11 @@
+{
+  "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+  "name": "sh2-b06-the-shepherdess-and-the-chimney-sweep-10-grandfather-mended-v02.png",
+  "driveFileId": "1LfuS9hSXvy9M3chSymCrgg87YZ4kPg62",
+  "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+  "sourceSha256": "ec0ecc1e330cbc98b2368bb4c734f9676bed11243e3fbfe4f5b1aaa21d7f5390",
+  "sourceMd5": "4018a67648c104abe6ba3f5961c51aad",
+  "sourceBytes": 3198474,
+  "sourceDimensions": [1536, 1024],
+  "visualQA": "v1 rejected duplicated tiny couple in mirror/table background; v2 removes duplicates, exactly three foreground porcelain statuettes on bases, respectful restored elder with subtle seam and carved commander fixed in cupboard. No exposed hardware/repair technique."
+}

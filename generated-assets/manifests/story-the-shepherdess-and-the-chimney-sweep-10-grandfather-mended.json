@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1LfuS9hSXvy9M3chSymCrgg87YZ4kPg62"
+  },
+  "expectedSourceName": "sh2-b06-the-shepherdess-and-the-chimney-sweep-10-grandfather-mended-v02.png",
+  "destination": "public/stories/the-shepherdess-and-the-chimney-sweep/illustrations/generated/the-shepherdess-and-the-chimney-sweep-10-grandfather-mended.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 2
+}

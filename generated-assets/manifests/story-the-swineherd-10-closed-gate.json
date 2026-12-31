@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "17u6rtMZLCcxD9kutSLTXgcUJV5rnNniO"
+  },
+  "expectedSourceName": "sh2-b06-the-swineherd-10-closed-gate-v01.png",
+  "destination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-10-closed-gate.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}

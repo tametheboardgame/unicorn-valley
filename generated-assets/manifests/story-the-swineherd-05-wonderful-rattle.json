@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "google-drive",
+    "fileId": "1fu5msPfkvtkqMH5lLl-pIeL3_NfTEK8n"
+  },
+  "expectedSourceName": "sh2-b06-the-swineherd-05-wonderful-rattle-v01.png",
+  "destination": "public/stories/the-swineherd/illustrations/generated/the-swineherd-05-wonderful-rattle.webp",
+  "transform": {
+    "maxWidth": 1600,
+    "maxHeight": 1600,
+    "quality": 88
+  },
+  "revision": 1
+}
