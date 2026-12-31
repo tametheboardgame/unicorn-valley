@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "batchId": "SH2-B07",
+  "status": "ten_source_editorial_checkpoints_waiting_predecessor_closeout",
+  "reviewBatchSize": 10,
+  "baseline": {
+    "productLastReleased": "7884c130f1574b82944a6c210ee5ea7c7edff433",
+    "readerFollowup": "9a86a99975d06bc3d0d145eea5bf0182accef201",
+    "publicationCount": 77,
+    "editions": 145,
+    "pages": 2733,
+    "predecessorCloseoutPR": 473
+  },
+  "approvedSlate": "bf7b4a6d5561cde286f5b11064137dd4aa6baef6",
+  "approval": "Standing exact 100 title approval 30 December 13:48 GMT",
+  "titles": [
+    {
+      "order": 1,
+      "id": "ginger-and-pickles",
+      "title": "Ginger and Pickles",
+      "sourceKey": "P",
+      "sourceEdition": "Beatrix Potter, original Frederick Warne editions (1903–1913); PG572 text treasury as finding aid",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/572",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; match original Warne edition and artwork to named title; no later publisher design",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "1909",
+      "kind": "short-form/poetry",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-potter",
+      "sourceCheckpoint": "463e24e0cdd8a83f164b19af1864d7a42c68a18c",
+      "plannedOriginals": 7,
+      "historicEligible": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 2,
+      "id": "the-tale-of-johnny-town-mouse",
+      "title": "The Tale of Johnny Town-Mouse",
+      "sourceKey": "J",
+      "sourceEdition": "Beatrix Potter, The Tale of Johnny Town-Mouse, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/15284",
+      "historicalArtCandidate": "https://wwws.loc.gov/rr/rarebook/digitalcoll/digitalcoll-children.html",
+      "rightsCandidate": "Potter d.1943; original 1918 edition, not a substitute for Aesop",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Distinct Potter story; acknowledge relation to Aesop fable already live",
+      "kind": "short-form/poetry",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-potter",
+      "sourceCheckpoint": "463e24e0cdd8a83f164b19af1864d7a42c68a18c",
+      "plannedOriginals": 8,
+      "historicEligible": 0,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 3,
+      "id": "the-white-snake",
+      "title": "The White Snake",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-grimm",
+      "sourceCheckpoint": "2d666bda853f30baf5975ac3ce3161e614f631cc",
+      "plannedOriginals": 9,
+      "historicEligible": 4,
+      "actualHistoricAssetCount": 4
+    },
+    {
+      "order": 4,
+      "id": "the-twelve-brothers",
+      "title": "The Twelve Brothers",
+      "sourceKey": "G",
+      "sourceEdition": "Brothers Grimm, Lucy Crane translation, Household Stories, 1886",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/19068",
+      "historicalArtCandidate": "https://www.gutenberg.org/files/19068/19068-h/19068-h.htm",
+      "rightsCandidate": "Lucy Crane d.1882; Walter Crane d.1915; collate original 1886 print, exclude later reproduction matter",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-grimm",
+      "sourceCheckpoint": "2d666bda853f30baf5975ac3ce3161e614f631cc",
+      "plannedOriginals": 10,
+      "historicEligible": 3,
+      "actualHistoricAssetCount": 3
+    },
+    {
+      "order": 5,
+      "id": "the-magic-porridge-pot",
+      "title": "The Magic Porridge Pot",
+      "sourceKey": "PY",
+      "sourceEdition": "Katharine Pyle, Mother's Nursery Tales, 1918",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/49001",
+      "historicalArtCandidate": "https://archive.org/details/mothersnurseryta00pyle_1",
+      "rightsCandidate": "Pyle d.1938, author and illustrator",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Sweet Porridge",
+      "kind": "short-form/poetry",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-pyle-jacobs",
+      "sourceCheckpoint": "75f0dd13a5cf3549246f09f1c4a44f3231634c05",
+      "plannedOriginals": 6,
+      "historicEligible": 2,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 6,
+      "id": "the-little-match-girl",
+      "title": "The Little Match Girl",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Sensitive grief, no graphic depictions",
+      "kind": "short-form/poetry",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-andersen",
+      "sourceCheckpoint": "bd62ac2abe78ebead2de7c203ba015127fe7d69d",
+      "plannedOriginals": 10,
+      "historicEligible": 3,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 7,
+      "id": "little-idas-flowers",
+      "title": "Little Ida’s Flowers",
+      "sourceKey": "A",
+      "sourceEdition": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, 1900",
+      "sourceCandidate": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_(Andersen,_Tegner)",
+      "historicalArtCandidate": "https://archive.org/details/fairytalesstorie00ande",
+      "rightsCandidate": "Brækstad d.1915; Tegner d.1932; collate full text from physical source even if transcription incomplete",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-andersen",
+      "sourceCheckpoint": "bd62ac2abe78ebead2de7c203ba015127fe7d69d",
+      "plannedOriginals": 14,
+      "historicEligible": 5,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 8,
+      "id": "tom-thumb",
+      "title": "Tom Thumb",
+      "sourceKey": "E",
+      "sourceEdition": "Joseph Jacobs, English Fairy Tales, 1890",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/7439",
+      "rightsCandidate": "Jacobs d.1916; J. D. Batten d.1932; confirm original edition and illustrations",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Distinct from Potter mouse character",
+      "kind": "short-form/poetry",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-pyle-jacobs",
+      "sourceCheckpoint": "75f0dd13a5cf3549246f09f1c4a44f3231634c05",
+      "plannedOriginals": 10,
+      "historicEligible": 1,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 9,
+      "id": "the-princess-on-the-glass-hill",
+      "title": "The Princess on the Glass Hill",
+      "sourceKey": "N",
+      "sourceEdition": "Asbjørnsen and Moe, G. W. Dasent translation, Popular Tales from the Norse, 1859",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/8933",
+      "historicalArtCandidate": "https://www.gutenberg.org/ebooks/64189",
+      "rightsCandidate": "Dasent d.1896; early edition art only if contributor and publication proven; not later Kay Nielsen art",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "short-form/poetry",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-princess-glass-hill",
+      "sourceCheckpoint": "37a7ab8c895efef5795702066748711e7d6ebf85",
+      "plannedOriginals": 11,
+      "historicEligible": 2,
+      "actualHistoricAssetCount": 0
+    },
+    {
+      "order": 10,
+      "id": "a-little-princess",
+      "title": "A Little Princess",
+      "sourceKey": "AL",
+      "sourceEdition": "Frances Hodgson Burnett, A Little Princess, 1905",
+      "sourceCandidate": "https://www.gutenberg.org/ebooks/37332",
+      "rightsCandidate": "Burnett d.1924; do not assume Ethel Franklin Betts art cleared for UK; alternate qualified early art or modern-only illustration choice",
+      "editionPolicy": {
+        "modern": true,
+        "classic": true
+      },
+      "editorialNote": "Preserve the selected source story, maintain child-friendly modern retelling and independently selectable complete Classic.",
+      "kind": "long-form/collection",
+      "stage": "verified_source_editorial_draft",
+      "branch": "agent/story-house-b07-a-little-princess",
+      "sourceCheckpoint": "d306db05b4eb5aa7e148ba7275477ed4e3ab4bd5",
+      "plannedOriginals": 27,
+      "historicEligible": 0,
+      "actualHistoricAssetCount": 0
+    }
+  ],
+  "counts": {
+    "sourceEditorialDrafts": 10,
+    "plannedOriginalIllustrations": 112,
+    "actualGeneratedIllustrations": 0,
+    "historicEligible": 20,
+    "actualHistoricAlreadyCheckpointed": 7
+  },
+  "holds": [
+    "Ginger and Pickles: named public-domain text witness only, no historical art clearance.",
+    "Johnny Town-Mouse: previous physical scan lost; new ordinary LoC PDF access HTTP 403, historical assets held and no access workaround.",
+    "A Little Princess: all twelve Betts illustrations withheld on conservative UK rights assessment; no historic illustration claimed.",
+    "Other compatible historic sources qualified as recorded; actual asset and placement proof required before release."
+  ],
+  "rootReview": "All ten actual Modern manuscripts independently read; no plot or safety blocker identified. Source/Classic and historical checks at title level; final actual source and WebP comparison, visual continuity and anchors mandatory.",
+  "next": "After predecessor closeout passes normal gates, proceed with title production and retain publication disabled until full batch independently qualified."
+}
