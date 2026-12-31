@@ -1,0 +1,108 @@
+{
+	"chapters": [
+		{
+			"chapterId": "lost-spindle",
+			"path": "chapters/01.md",
+			"sha256": "91e4d1e62087c61268e3c810796e0d65df2459bdd50dd385f10eef07139362f7",
+			"gitBlobSha": "1289deeae0bed210cf54618fbaa0205b9b43d32f",
+			"sizeBytes": 672,
+			"blockCount": 1
+		},
+		{
+			"chapterId": "bread-and-apples",
+			"path": "chapters/02.md",
+			"sha256": "413bb5c1b5b92c33f5eaa589319880d3a3d0a85cff2c18c243ccc98a710ed3e9",
+			"gitBlobSha": "01e9faeac47ee95cfc0a26df1181c08900186590",
+			"sizeBytes": 645,
+			"blockCount": 1
+		},
+		{
+			"chapterId": "mother-hulda-house",
+			"path": "chapters/03.md",
+			"sha256": "de2cbe93b7c773fb6cd32058116e57833d85a33f6da52fe901d3438e32974988",
+			"gitBlobSha": "5d52a83534a383eaec59a2337bce253ef22e272d",
+			"sizeBytes": 640,
+			"blockCount": 1
+		},
+		{
+			"chapterId": "snow-feathers",
+			"path": "chapters/04.md",
+			"sha256": "acb311e6af1b2dadff35668de95db0c3f9104d320e0760879b368486c2cb274e",
+			"gitBlobSha": "4bb8bdd2d25f92c6b79eef377e36cf60d4f089bb",
+			"sizeBytes": 623,
+			"blockCount": 1
+		},
+		{
+			"chapterId": "shower-of-gold",
+			"path": "chapters/05.md",
+			"sha256": "612129ebb021bb2826e280dd1608a339336887d7a2ca0fed65d68f0139aa633e",
+			"gitBlobSha": "00ed844be62fd8b422f4a0aa56d69e66211780b1",
+			"sizeBytes": 614,
+			"blockCount": 1
+		},
+		{
+			"chapterId": "miras-turn",
+			"path": "chapters/06.md",
+			"sha256": "cb88a23a5e13936b61f92207a7dfaf5f4a99e76a6ef54043f73ba56f0dfb00a5",
+			"gitBlobSha": "58eab9151ce5adec0a3d5045428ae12b34013c86",
+			"sizeBytes": 682,
+			"blockCount": 1
+		},
+		{
+			"chapterId": "home-again",
+			"path": "chapters/07.md",
+			"sha256": "11e2063d2275f9ab0b2eca8325edbbdb842994ea9c76bdb5cd32d40146e2d50a",
+			"gitBlobSha": "e077241a65f34665e62b70a65d14641294084599",
+			"sizeBytes": 730,
+			"blockCount": 1
+		},
+		{
+			"chapterId": "page-01",
+			"path": "editions/full-classic/pages/page-01.md",
+			"sha256": "cf279f8cb234fa509e03bee5b7b18ff4e7b97c1552da4d89af54e163ff7c012f",
+			"gitBlobSha": "6ded718d10a5ce12221b08f851c5f956e493048f",
+			"sizeBytes": 1297,
+			"blockCount": 4
+		},
+		{
+			"chapterId": "page-02",
+			"path": "editions/full-classic/pages/page-02.md",
+			"sha256": "a339b60c04ddc2119986cc04a46977640a496b99037df0d6d81252664105a43a",
+			"gitBlobSha": "e9ef0575cc9864513891ee5e3b7a685783534597",
+			"sizeBytes": 1010,
+			"blockCount": 4
+		},
+		{
+			"chapterId": "page-03",
+			"path": "editions/full-classic/pages/page-03.md",
+			"sha256": "85cc1c3de1be3c0dce435862a5afccb62d0260c0e648d1fab54e5ae6c5516878",
+			"gitBlobSha": "c1685520d70f473ebdb373fa33efceacb808ceb7",
+			"sizeBytes": 1204,
+			"blockCount": 5
+		},
+		{
+			"chapterId": "page-04",
+			"path": "editions/full-classic/pages/page-04.md",
+			"sha256": "2d3df80d149809857e75748e1b29405d12831172e46a821f6b86f85752cad643",
+			"gitBlobSha": "71f4d01bb4f043f39b9ee7b0819672d61892d2aa",
+			"sizeBytes": 1561,
+			"blockCount": 9
+		},
+		{
+			"chapterId": "page-05",
+			"path": "editions/full-classic/pages/page-05.md",
+			"sha256": "770d7267bcb7b1e4b02b68580b6a2d8214d432b5cb14b456779b4337858bfa91",
+			"gitBlobSha": "956c38e9172720aa7e40df5eb48ff36a48cf7440",
+			"sizeBytes": 1453,
+			"blockCount": 5
+		}
+	],
+	"placements": 21,
+	"covers": 2,
+	"generated": 7,
+	"historic": 4,
+	"oneTitleCatalogue": "PASS generator + --check",
+	"status": "Hidden title, grouped actual runtime and CI pending",
+	"classicCover": "rooster tailpiece",
+	"wellPlate": "Classic only"
+}

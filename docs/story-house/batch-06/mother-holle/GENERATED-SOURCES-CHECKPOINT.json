@@ -1,6 +1,5 @@
 {
-	"status": "7 selected original sources Drive exact; pending WIF",
-	"selection": "All 7 exact final sources individually visually inspected by title worker and independent root. First 02 and 03 candidates superseded to correct magical cottage/oven continuity. Runtime replaced during transfer: 05 original partial data, 07 absent; authorized Library search returned no generated files; only missing 05 and 07 regenerated using retained exact references, individually reviewed and verified. 01–04 and 06 original exact selected source retained. No prior upload of superseded/lost sources. Safe covered well, same red rooster, distinct Lotte/Mira clothing, Holle and golden-door cottage consistent.",
+	"status": "hidden title complete all 7 exact source/WIF",
 	"generated": [
 		{
 			"title": "mother-holle",
@@ -40,7 +39,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "7629a0328a7f96375d7b7a935ac00121",
 				"sha256_checksum": "5f74e2e541e9baa0e897b0f2140f9fe938113731d3f9c3dd558781fa6e336ede"
-			}
+			},
+			"actualGitBlobSha": "24eb42267e0dded996839ad88d6d63038bb2d16d",
+			"actualGitBytes": 617092
 		},
 		{
 			"title": "mother-holle",
@@ -80,7 +81,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "8c179499bdab25123e575beb616ee468",
 				"sha256_checksum": "871d7b15544500d1e549aa3584571e428b9617e7975afd3c414152fdfee516ea"
-			}
+			},
+			"actualGitBlobSha": "f59a9353b4f2cb2bd279a4583f3e25b414b2d212",
+			"actualGitBytes": 583020
 		},
 		{
 			"title": "mother-holle",
@@ -120,7 +123,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "dd02403fd36eac40ca32ce5af0ea0529",
 				"sha256_checksum": "964f6a3a4dfdad1ef13a8e29ddda261a25f15289892f1b2146b37e86d450e2a8"
-			}
+			},
+			"actualGitBlobSha": "6ea856d2a5b6ca2864060fa0251f80b538dff184",
+			"actualGitBytes": 560426
 		},
 		{
 			"title": "mother-holle",
@@ -160,7 +165,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "8877d7078e42e25b59b0c366f3e02d98",
 				"sha256_checksum": "5af35984e832532f7680a714b3441ff4b20221315f888690d5cbcbc91b881b36"
-			}
+			},
+			"actualGitBlobSha": "d23f64aaaf0affe7e2a25c0cbda5e481a44e7593",
+			"actualGitBytes": 572702
 		},
 		{
 			"title": "mother-holle",
@@ -200,7 +207,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "b3c59bc177ab17282fd68c3adaf9ed2b",
 				"sha256_checksum": "ef11d798de355fdb3b57b9d7c8e9cfee7853dd881d4d9f8a7b6f5fba1f8c7264"
-			}
+			},
+			"actualGitBlobSha": "732b25d36c570e090457fc0ca91e79ef79ab9ee6",
+			"actualGitBytes": 561188
 		},
 		{
 			"title": "mother-holle",
@@ -240,7 +249,9 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "f015b900f062aee481933c744a658a5c",
 				"sha256_checksum": "b531cd20f82b7b5555893cb4898e02d0f511b3703b81359144f19d901f4eb7bd"
-			}
+			},
+			"actualGitBlobSha": "e5ed11b70d5e654003136601062ad575740230d4",
+			"actualGitBytes": 614954
 		},
 		{
 			"title": "mother-holle",
@@ -280,7 +291,10 @@
 				"source_visibility_status": "access_not_verified",
 				"md5_checksum": "4d92d621b92f98e93872ff9c0cdbd069",
 				"sha256_checksum": "94bfe83d69a9c7d333e4b1819c6346d2831ff33d0bc13f23fca12bb6d5ac9e5c"
-			}
+			},
+			"actualGitBlobSha": "62288a481fe427d66966b5931457787b3ded0d6e",
+			"actualGitBytes": 650626
 		}
-	]
+	],
+	"selection": "Actual seven final originals independently reviewed by title worker and root. First 02/03 candidates superseded for location continuity. Exec runtime replaced during transfer: original scene05 incomplete 8 chunks, 07 absent, authorized Library search zero files; only those two unavailable scenes regenerated using retained matching anchors and independently reviewed, distinct final SHA. Exact retained originals 01–04 and 06 unchanged. No previously uploaded superseded assets. Closed covered well in Modern 01/07, original historical well illustration Classic-only, rooster tailpiece Classic cover."
 }

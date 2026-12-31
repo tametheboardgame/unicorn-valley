@@ -14,7 +14,12 @@
 				"blockId": "p001"
 			},
 			"prompt": "Safe farmhouse garden, young Lotte on dry safe path beside stone well and rooster, spindle not visible, sees luminous root arch several feet away; no child climbing or looking down into well.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "5f74e2e541e9baa0e897b0f2140f9fe938113731d3f9c3dd558781fa6e336ede",
+			"driveFileId": "1LiHjixNKqI4VVwOYvnBym93FCqxA_ZGH",
+			"gitBlobSha": "24eb42267e0dded996839ad88d6d63038bb2d16d",
+			"dimensions": [1536, 1024],
+			"outputBytes": 617092
 		},
 		{
 			"id": "generated-02-bread-and-apples",
@@ -28,7 +33,12 @@
 				"blockId": "p005"
 			},
 			"prompt": "Magical meadow, Lotte beside oven using wooden peel to place safe bread on outside table (no reach into hot oven), red apple tree and baskets nearby, cozy distant house.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "871d7b15544500d1e549aa3584571e428b9617e7975afd3c414152fdfee516ea",
+			"driveFileId": "1wNvIpcYt4NwASD1FrgT-Cf2_lQtZ9DV0",
+			"gitBlobSha": "f59a9353b4f2cb2bd279a4583f3e25b414b2d212",
+			"dimensions": [1536, 1024],
+			"outputBytes": 583020
 		},
 		{
 			"id": "generated-03-mother-hulda-house",
@@ -42,7 +52,12 @@
 				"blockId": "p008"
 			},
 			"prompt": "Mother Holle warmly welcomes Lotte at her wooden cottage doorway; Lotte has blue-grey dress and ivory apron, silver-haired Holle plum shawl, friendly face.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "964f6a3a4dfdad1ef13a8e29ddda261a25f15289892f1b2146b37e86d450e2a8",
+			"driveFileId": "1m5kcSeISmgKtV93QBUKiu4c47OgeVS88",
+			"gitBlobSha": "6ea856d2a5b6ca2864060fa0251f80b538dff184",
+			"dimensions": [1536, 1024],
+			"outputBytes": 560426
 		},
 		{
 			"id": "generated-04-snow-feathers",
@@ -56,7 +71,12 @@
 				"blockId": "p009"
 			},
 			"prompt": "Warm cozy bedroom, Lotte and Holle together shaking large white feather quilt; feather snowflakes swirl through window into blue sky, both happy, no duplication.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "5af35984e832532f7680a714b3441ff4b20221315f888690d5cbcbc91b881b36",
+			"driveFileId": "1AVVtkJo9UDVFpdUa4oWNYW1MUboDC3--",
+			"gitBlobSha": "d23f64aaaf0affe7e2a25c0cbda5e481a44e7593",
+			"dimensions": [1536, 1024],
+			"outputBytes": 572702
 		},
 		{
 			"id": "generated-05-shower-of-gold",
@@ -70,7 +90,12 @@
 				"blockId": "p013"
 			},
 			"prompt": "Lotte passing luminous golden wood gateway hand in hand with Holle; gentle floating golden lights becoming coins in apron pocket, spindle safely returned. No falling objects or heat.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "ef11d798de355fdb3b57b9d7c8e9cfee7853dd881d4d9f8a7b6f5fba1f8c7264",
+			"driveFileId": "1gfM5LhHGOAN4O7Yf1Wzi_1t3TqhGbTBc",
+			"gitBlobSha": "732b25d36c570e090457fc0ca91e79ef79ab9ee6",
+			"dimensions": [1536, 1024],
+			"outputBytes": 561188
 		},
 		{
 			"id": "generated-06-miras-turn",
@@ -84,7 +109,12 @@
 				"blockId": "p017"
 			},
 			"prompt": "Mira in sage dress and russet scarf, walking past ripe apple tree and untouched bread, hands behind back; no beauty comparison, sympathetic expression.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "b531cd20f82b7b5555893cb4898e02d0f511b3703b81359144f19d901f4eb7bd",
+			"driveFileId": "1lNKdAhU2Ots2cx7fPdRXwg7tqyFRJoiE",
+			"gitBlobSha": "e5ed11b70d5e654003136601062ad575740230d4",
+			"dimensions": [1536, 1024],
+			"outputBytes": 614954
 		},
 		{
 			"id": "generated-07-home-again",
@@ -98,7 +128,12 @@
 				"blockId": "p025"
 			},
 			"prompt": "Farmhouse garden, same Lotte helping Mira wipe harmless soot from apron, both smile beside apple basket, rooster perched on safe well rim, soft snow in distant magical sky. No tar or injury.",
-			"status": "planned_only_no_generation"
+			"status": "selected_exact_drive_wif",
+			"sourceSha256": "94bfe83d69a9c7d333e4b1819c6346d2831ff33d0bc13f23fca12bb6d5ac9e5c",
+			"driveFileId": "15fk2xMiMdTAK_ev1zhbDtEYenZmKO8kG",
+			"gitBlobSha": "62288a481fe427d66966b5931457787b3ded0d6e",
+			"dimensions": [1536, 1024],
+			"outputBytes": 650626
 		}
 	],
 	"historicAssets": [
@@ -244,5 +279,5 @@
 			"classicCover": true
 		}
 	],
-	"status": "local_source_preflight_only"
+	"status": "hidden_title_complete"
 }
