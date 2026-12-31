@@ -1,6 +1,6 @@
-# The Flying Trunk: local B05 source preflight
+# The Flying Trunk: B05 source and illustration record
 
-**Local source preparation only.** No new image generation, Drive stage, branch, shared catalogue or production change.
+**Initially qualified at local source preflight.** Title-only production has now completed with original generated assets materialised through approved Drive/WIF; catalogue and live release remain subject to batch qualification.
 
 Historical edition title: **The Flying Trunk**. Hans Christian Andersen (1805–1875), original Danish tale dated 1839. Exact selected English translation by **Hans Lien Brækstad (1845–1915)**, *Fairy Tales and Stories*, New York: The Century Co., copyright 1900, pp. 235–244; text pp. 237–238 and 241–244, plate p. 239 and blank p. 240. Artist Hans Christian Harald Tegner (1853–1932). Exact NYPL physical scan: https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf, 32,613,438 bytes, SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48, PDF leaves 267–276; actual printed/page title boundary checked. The same scan title, copyright and contributors were independently qualified in B03/B04.
 
@@ -16,4 +16,5 @@ Original modern draft: 5 chapters, 767 words. Modern preserves the wasteful fort
 
 ## Historical illustrations
 
-5 actual exact separately sourced WebPs, all individually viewed and decoded, SHA256, byte lengths and Git blob SHA1 calculated: see HISTORIC-ART-LEDGER.json. Five narrative artworks; ornamental coin header excluded; tea-court and roof tailpiece Classic only, because original art is European- rather than Turkish-dressed. Symbolic burning trunk ornament aligned near burnt trunk, not earlier. Selected Classic cover reuses a story plate. New scene plan includes 12 original illustrations with exact anchors, but none generated. Actual reader, source upload and generated asset qualification pending future B05 production after B04.
+5 actual exact separately sourced WebPs, all individually viewed and decoded, SHA256, byte lengths and Git blob SHA1 calculated: see HISTORIC-ART-LEDGER.json. Five narrative artworks; ornamental coin header excluded; tea-court and roof tailpiece Classic only, because original art is European- rather than Turkish-dressed. Symbolic burning trunk ornament aligned near burnt trunk, not earlier. Selected Classic cover reuses a story plate. All 12 planned original illustrations were selected after actual visual inspection, exact Drive source staging and WIF materialisation. See ART-LEDGER.json and WIF-RECEIPT.json. Both illustration sets and covers are independently selectable; full integrated reader acceptance remains a separate batch gate.
+

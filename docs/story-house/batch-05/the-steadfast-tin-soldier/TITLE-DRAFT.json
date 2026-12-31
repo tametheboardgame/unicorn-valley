@@ -2,7 +2,7 @@
   "id": "the-steadfast-tin-soldier",
   "title": "The Steadfast Tin Soldier",
   "historicalTitle": "The Gallant Tin Soldier",
-  "status": "local_preflight_only",
+  "status": "title_ready_for_batch_integration",
   "modern": {
     "chapters": [
       {
@@ -95,7 +95,7 @@
   "art": {
     "historic": 4,
     "planned": 10,
-    "selectedNew": 0,
+    "selectedNew": 10,
     "coverSceneId": "02-paper-dancer",
     "historicCoverLeaf": 491
   },

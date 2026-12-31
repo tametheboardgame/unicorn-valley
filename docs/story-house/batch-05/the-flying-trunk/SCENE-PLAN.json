@@ -1,6 +1,6 @@
 {
   "titleId": "the-flying-trunk",
-  "status": "all_actual_selected_images_Drive_exact_WIF_pending",
+  "status": "all selected and WIF materialised; hidden pending batch gate",
   "coverSceneId": "03-flight",
   "continuityPrinciples": "Original Everhorn softly textured painterly gouache/watercolor, age-appropriate scene content, exact anchor identities, no lettering or later screen adaptation. Inspect every actual image and correct visual issues before staging. Keep actual generated PNGs on approved Drive/WIF route.",
   "scenes": [
@@ -19,8 +19,47 @@
       "continuityPrompt": "Anchor adult young man, wavy chestnut hair, brown eyes, slender warm face, faded forest-green travelling robe, cream shirt and brown slippers. Four copper pennies on small wooden table, once-lavish room now empty with closed curtains and a few old books. Reflective not caricatured. No other money visible.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-01-four-pennies-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-01-four-pennies.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Exactly four distinct pennies on table, consistent green-robed adult and humble remaining possessions."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "01-four-pennies",
+        "sourceName": "sh2-b05-the-flying-trunk-01-four-pennies-v01.png",
+        "sourceSizeBytes": 2879702,
+        "sha256": "fa10c1950555c6d35e6533b41002ea9e43b0db8a793c0377dd4d37e1b1db911f",
+        "md5": "4b7fe86a7a543e7ef7793b01efd4e4b9",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1B2yZfK0hYQGuflhgDBi8Buf7qzWHC1sl",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Exactly four distinct pennies on table, consistent green-robed adult and humble remaining possessions.",
+        "modern": {
+          "chapterId": "the-four-pennies",
+          "blockId": "wasteful-son"
+        },
+        "classic": {
+          "chapterId": "page-01",
+          "blockId": "original-p002a",
+          "sourceParagraph": 2
+        },
+        "alt": "The merchant's son looks at his four remaining pennies in an empty room.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-01-four-pennies.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "01-four-pennies",
+          "sourceName": "sh2-b05-the-flying-trunk-01-four-pennies-v01.png",
+          "sourceSha256": "fa10c1950555c6d35e6533b41002ea9e43b0db8a793c0377dd4d37e1b1db911f",
+          "sourceBytes": 2879702,
+          "driveFileId": "1B2yZfK0hYQGuflhgDBi8Buf7qzWHC1sl",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-01-four-pennies.webp",
+          "outputBytes": 329646,
+          "outputSha256": "ac1019490b2f75e469db83d94beb15beba2cbdc31cf8281bb943ae542bc4b79c",
+          "gitBlobSha": "422e8f78b7ca4663bc4120ef35feaca452d1aa4e",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "02-old-trunk",
@@ -37,8 +76,47 @@
       "continuityPrompt": "Same young man and robe, older kind friend bringing weathered dark oak rectangular trunk with rounded hinged lid, brass corner plates and simple lock, no text, same modest European doorway. Keep exact trunk silhouette for all later scenes, both figures visible, warm afternoon.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-02-old-trunk-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-02-old-trunk.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Kind older friend delivers same rounded oak brass-corner trunk, adult character exact."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "02-old-trunk",
+        "sourceName": "sh2-b05-the-flying-trunk-02-old-trunk-v01.png",
+        "sourceSizeBytes": 2901091,
+        "sha256": "d43912b9f025f04197c760b2b2461280e4f58ab98988fd04fd043cb9be979c7e",
+        "md5": "6d1ee148e02fafef1416c795a3e8128b",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1Ox2hAsDIrTrUpGEOhlFCqZOqiyXxhqoq",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Kind older friend delivers same rounded oak brass-corner trunk, adult character exact.",
+        "modern": {
+          "chapterId": "the-four-pennies",
+          "blockId": "old-trunk"
+        },
+        "classic": {
+          "chapterId": "page-01",
+          "blockId": "original-p002b",
+          "sourceParagraph": 2
+        },
+        "alt": "A kindly friend delivers an old wooden travelling trunk to the merchant's son.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-02-old-trunk.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "02-old-trunk",
+          "sourceName": "sh2-b05-the-flying-trunk-02-old-trunk-v01.png",
+          "sourceSha256": "d43912b9f025f04197c760b2b2461280e4f58ab98988fd04fd043cb9be979c7e",
+          "sourceBytes": 2901091,
+          "driveFileId": "1Ox2hAsDIrTrUpGEOhlFCqZOqiyXxhqoq",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-02-old-trunk.webp",
+          "outputBytes": 337452,
+          "outputSha256": "21cd6c6fb51c03bb17ba16f490f3317a7177469fafa1a2d04779b04c07e25b44",
+          "gitBlobSha": "82ab1b86eaf89ebd1aa6d928e9736070062bcc24",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "03-flight",
@@ -55,8 +133,47 @@
       "continuityPrompt": "Modern cover anchor, centre-safe portrait or landscape with man seated in same dark oak chest with brass corners and rounded open lid; wind lifts robe, blue-gold clouds, rooftops far below. Wonder and delight, clearly fairy-tale magical flight, not a realistic stunt. Keep chest centred and all limbs plausible, no duplicate lid or figures.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-03-flight-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-03-flight.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Centre-safe cover adult green robe in same single-lid trunk, fantastical flight above town."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "03-flight",
+        "sourceName": "sh2-b05-the-flying-trunk-03-flight-v01.png",
+        "sourceSizeBytes": 2765594,
+        "sha256": "66e7d1cefb65dc777ad3d5bc34b56f376715273c2c636259ba4caf7751db630d",
+        "md5": "cc09bc828b01421b3d4ab39e2ab17989",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1UC2fBU0_uHGfpzElXPWeinrDnK_ynnA3",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Centre-safe cover adult green robe in same single-lid trunk, fantastical flight above town.",
+        "modern": {
+          "chapterId": "the-four-pennies",
+          "blockId": "first-flight"
+        },
+        "classic": {
+          "chapterId": "page-01",
+          "blockId": "original-p003",
+          "sourceParagraph": 3
+        },
+        "alt": "The merchant's son soars through the clouds in his magical wooden trunk.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-03-flight.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "03-flight",
+          "sourceName": "sh2-b05-the-flying-trunk-03-flight-v01.png",
+          "sourceSha256": "66e7d1cefb65dc777ad3d5bc34b56f376715273c2c636259ba4caf7751db630d",
+          "sourceBytes": 2765594,
+          "driveFileId": "1UC2fBU0_uHGfpzElXPWeinrDnK_ynnA3",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-03-flight.webp",
+          "outputBytes": 290542,
+          "outputSha256": "0b821b3abea13e10cd0ac3deb1ee9c7fe8bd3cbe16e2d6659d7ef73cb1a9d00d",
+          "gitBlobSha": "4c78c6a5542794a5e2c4fede91e0a0e96ac0545d",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "04-turkish-town",
@@ -73,8 +190,47 @@
       "continuityPrompt": "Same adult young man forest-green robe and brown slippers in historically inspired, respectfully imagined Turkish city: natural human variation, İznik-inspired muted turquoise tiles, warm stucco and wooden lattice, domed roofs and shaded gardens. Adult woman carrying her child wearing modest woven blue dress and light patterned scarf, no exaggerated costumes or features. Natural interactions, distant palace. No false historical claim.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-04-turkish-town-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-04-turkish-town.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Respectful dignified conversation with mother and child in Turkish-inspired courtyard-town; no caricature."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "04-turkish-town",
+        "sourceName": "sh2-b05-the-flying-trunk-04-turkish-town-v01.png",
+        "sourceSizeBytes": 3420163,
+        "sha256": "ca83ca67f2c59145872f5dac8459ff6e4696d3f6a0d5be12b3feb26d565c83ef",
+        "md5": "d5cd43e257ff57b60fbe3ad5b7c55f4c",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1OhUX-P_Ejuukhyg8Dzwpo0TJJLI3ubOE",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Respectful dignified conversation with mother and child in Turkish-inspired courtyard-town; no caricature.",
+        "modern": {
+          "chapterId": "the-city-of-towers",
+          "blockId": "turkish-town"
+        },
+        "classic": {
+          "chapterId": "page-01",
+          "blockId": "original-p004",
+          "sourceParagraph": 4
+        },
+        "alt": "The traveller arrives in a beautiful Turkish city and asks a woman about the palace.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-04-turkish-town.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "04-turkish-town",
+          "sourceName": "sh2-b05-the-flying-trunk-04-turkish-town-v01.png",
+          "sourceSha256": "ca83ca67f2c59145872f5dac8459ff6e4696d3f6a0d5be12b3feb26d565c83ef",
+          "sourceBytes": 3420163,
+          "driveFileId": "1OhUX-P_Ejuukhyg8Dzwpo0TJJLI3ubOE",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-04-turkish-town.webp",
+          "outputBytes": 531688,
+          "outputSha256": "0c638066e26a19f283b99e2b659e68892853429fa859fa7a1580ca2e993e0353",
+          "gitBlobSha": "5c6c70608537bd118b5fbb74cfe78ef15b586ebe",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "05-palace-window",
@@ -91,8 +247,47 @@
       "continuityPrompt": "Adult young princess with dark brown eyes and black braid, modest elegant sage gown, cream embroidered shawl, delicate jewellery. Same young man respectfully seated on separate cushions at conversational distance; open window, tiled Ottoman-inspired courtyard and trunk visible safely at side. Both awake, smiling politely, no kissing, secrecy glamour, or coercion. Same trunk and man; preserve princess look for later scenes.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-05-palace-window-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-05-palace-window.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Both adults awake and seated separately, exact princess black braid sage gown cream shawl, trunk safely closed behind."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "05-palace-window",
+        "sourceName": "sh2-b05-the-flying-trunk-05-palace-window-v01.png",
+        "sourceSizeBytes": 3408216,
+        "sha256": "dbcb0e43a7624637a63ecfc64db9b72c3ad2fa52c9578c6ddf89f0406b2c3562",
+        "md5": "ed5b2131d4fb7f9f5fcca3b510da8ff8",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1K5DUjvOXOS8FzBMnWwa5Gvf_eWh6XRUx",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Both adults awake and seated separately, exact princess black braid sage gown cream shawl, trunk safely closed behind.",
+        "modern": {
+          "chapterId": "the-city-of-towers",
+          "blockId": "palace-window"
+        },
+        "classic": {
+          "chapterId": "page-02",
+          "blockId": "original-p009",
+          "sourceParagraph": 9
+        },
+        "alt": "The traveller tells the princess stories in a high palace room, with his magical trunk nearby.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-05-palace-window.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "05-palace-window",
+          "sourceName": "sh2-b05-the-flying-trunk-05-palace-window-v01.png",
+          "sourceSha256": "dbcb0e43a7624637a63ecfc64db9b72c3ad2fa52c9578c6ddf89f0406b2c3562",
+          "sourceBytes": 3408216,
+          "driveFileId": "1K5DUjvOXOS8FzBMnWwa5Gvf_eWh6XRUx",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-05-palace-window.webp",
+          "outputBytes": 532172,
+          "outputSha256": "d9c3f3759edd4468a3a531b753d416b97864a0ae7146450713183ae98552b43f",
+          "gitBlobSha": "8551d97e3774d8da446d0b8f051fc503b864b06e",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "06-forest-story",
@@ -109,8 +304,47 @@
       "continuityPrompt": "Same adult man, now finer midnight teal robe with cream woven edge acquired after first visit, brass-corner dark oak trunk beside him under leaves, open notebook with no legible writing, autumn green-gold woodland, thinking and working. Same hairstyle and eyes, no extra props or arms.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-06-forest-story-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-06-forest-story.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Same adult now midnight teal and cream trim, book in forest clearing, trunk identical."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "06-forest-story",
+        "sourceName": "sh2-b05-the-flying-trunk-06-forest-story-v01.png",
+        "sourceSizeBytes": 3136288,
+        "sha256": "65dbd1f9805bee6f73cff922afc40f253cf835f03bce9c7d8afa526f1b3e730e",
+        "md5": "5853fe0d78b1635b78605495902df405",
+        "dimensions": [1536, 1024],
+        "driveFileId": "14wkOJI2zQnkTDOpOPCxNfa74fNWlsjJ7",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Same adult now midnight teal and cream trim, book in forest clearing, trunk identical.",
+        "modern": {
+          "chapterId": "a-story-for-saturday",
+          "blockId": "forest-story"
+        },
+        "classic": {
+          "chapterId": "page-03",
+          "blockId": "original-p013",
+          "sourceParagraph": 13
+        },
+        "alt": "The traveller sits in the forest writing a fairy tale beside his trunk.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-06-forest-story.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "06-forest-story",
+          "sourceName": "sh2-b05-the-flying-trunk-06-forest-story-v01.png",
+          "sourceSha256": "65dbd1f9805bee6f73cff922afc40f253cf835f03bce9c7d8afa526f1b3e730e",
+          "sourceBytes": 3136288,
+          "driveFileId": "14wkOJI2zQnkTDOpOPCxNfa74fNWlsjJ7",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-06-forest-story.webp",
+          "outputBytes": 405704,
+          "outputSha256": "2a0c8aa9f035dd9c0cb660039bfc51dfb1f648124fd498b7ddb7cc9699f05cb6",
+          "gitBlobSha": "e35f6444ac6e8ccad9d616b777f2a5a2c44b5140",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "07-royal-tea",
@@ -127,8 +361,47 @@
       "continuityPrompt": "Same princess sage gown and cream shawl, adult man midnight teal robe, older mother in deep plum dignified modest dress, father silver beard and dark indigo coat, realistic ages and faces. Turkish-inspired palace reception with blue patterned tiles, cushions, low table with cups and pastries, welcoming light. All grown adults, family attentive, respectful no caricature, no anthropomorphising religion.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-07-royal-tea-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-07-royal-tea.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Exactly four adults including same princess and traveller now teal, mother plum father indigo, respectful Turkish-inspired tea."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "07-royal-tea",
+        "sourceName": "sh2-b05-the-flying-trunk-07-royal-tea-v01.png",
+        "sourceSizeBytes": 3408951,
+        "sha256": "c4cb83e3ea752acaeca813978d271cf9679f39cc1986e45d62f65b59f18b31ae",
+        "md5": "a6732612bfc3dcb7581d59d37a3b11c3",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1DErJIKnRrZHmEFom_xwR1Pnvs8MB1pwo",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Exactly four adults including same princess and traveller now teal, mother plum father indigo, respectful Turkish-inspired tea.",
+        "modern": {
+          "chapterId": "a-story-for-saturday",
+          "blockId": "royal-tea"
+        },
+        "classic": {
+          "chapterId": "page-03",
+          "blockId": "original-p015",
+          "sourceParagraph": 15
+        },
+        "alt": "The traveller tells a fairy tale to the princess and her parents over tea.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-07-royal-tea.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "07-royal-tea",
+          "sourceName": "sh2-b05-the-flying-trunk-07-royal-tea-v01.png",
+          "sourceSha256": "c4cb83e3ea752acaeca813978d271cf9679f39cc1986e45d62f65b59f18b31ae",
+          "sourceBytes": 3408951,
+          "driveFileId": "1DErJIKnRrZHmEFom_xwR1Pnvs8MB1pwo",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-07-royal-tea.webp",
+          "outputBytes": 527356,
+          "outputSha256": "5a7f951c75ab6b83a2b58f0185221ff281cd2760b1648636ed208fa6ee75d228",
+          "gitBlobSha": "06f8b2779312ece257bd6ddd427d8d9155dded15",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "08-proud-matches",
@@ -145,8 +418,47 @@
       "continuityPrompt": "Inset story distinct palette, quaint Danish kitchen shelves; tiny anthropomorphised red-tipped match bundle with expressive harmless faces beside a round iron pot and closed simple brass tinderbox, green fir tree reflected in imagined thought vignette, playfully proud posture. No lighting, no ignition, no fire instructions. Object faces subtle and friendly, no human scale.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-08-proud-matches-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-08-proud-matches.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Comical unlit match bundle, plain closed brass tinderbox and iron pot, no ignition."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "08-proud-matches",
+        "sourceName": "sh2-b05-the-flying-trunk-08-proud-matches-v01.png",
+        "sourceSizeBytes": 3101127,
+        "sha256": "ffd872960b978b1726c98baacde0bb612d2ab68fc7e04b8d6510c0c6b2d944de",
+        "md5": "612e05effc062ea446995adf11eae6fe",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1qyUGwOZZdw2gLH6zGIX3-ugUPGE6Qojw",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Comical unlit match bundle, plain closed brass tinderbox and iron pot, no ignition.",
+        "modern": {
+          "chapterId": "the-talking-kitchen",
+          "blockId": "proud-matches"
+        },
+        "classic": {
+          "chapterId": "page-04",
+          "blockId": "original-p019",
+          "sourceParagraph": 19
+        },
+        "alt": "A bundle of matches boasts about its family tree beside an iron pot and a little tinderbox.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-08-proud-matches.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "08-proud-matches",
+          "sourceName": "sh2-b05-the-flying-trunk-08-proud-matches-v01.png",
+          "sourceSha256": "ffd872960b978b1726c98baacde0bb612d2ab68fc7e04b8d6510c0c6b2d944de",
+          "sourceBytes": 3101127,
+          "driveFileId": "1qyUGwOZZdw2gLH6zGIX3-ugUPGE6Qojw",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-08-proud-matches.webp",
+          "outputBytes": 390758,
+          "outputSha256": "8f0bf4606de3f94d892e0fb85b6a37b2c2d68dcb61d33fa8f233c2329965d8ce",
+          "gitBlobSha": "b02299ad59f1a850076802e5beb07a20ad6182a0",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "09-kitchen-argument",
@@ -163,8 +475,47 @@
       "continuityPrompt": "Same illustrated kitchen and match bundle, round iron pot topped with small parsley sprig crown, broom, water pail, plates, rounded tongs in playful dancing pose, blue ceramic tea-urn and quill. Natural object count, avoid strange humanoid appendages; no text, no flames, no dangerous handling. Comedic painterly warm palette.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-09-kitchen-argument-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-09-kitchen-argument.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Same kitchen objects, pot parsley crown, celebration with broom, pail, plates, rounded tongs, teaurn/quill; no flame."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "09-kitchen-argument",
+        "sourceName": "sh2-b05-the-flying-trunk-09-kitchen-argument-v01.png",
+        "sourceSizeBytes": 3233129,
+        "sha256": "ffe90a4b0e7f63e8dca6ef821db6c69641982a687f3e26938e4260a23e59abaf",
+        "md5": "337615e8f509b63cd6d33d59e24a43b2",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1LSEjJ_Ps_IMoiiBENh8meNb-OrLtk2yG",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Same kitchen objects, pot parsley crown, celebration with broom, pail, plates, rounded tongs, teaurn/quill; no flame.",
+        "modern": {
+          "chapterId": "the-talking-kitchen",
+          "blockId": "kitchen-argument"
+        },
+        "classic": {
+          "chapterId": "page-06",
+          "blockId": "original-p029",
+          "sourceParagraph": 29
+        },
+        "alt": "The kitchen pot wears a crown of parsley while plates, broom and tongs join the noisy celebration.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-09-kitchen-argument.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "09-kitchen-argument",
+          "sourceName": "sh2-b05-the-flying-trunk-09-kitchen-argument-v01.png",
+          "sourceSha256": "ffe90a4b0e7f63e8dca6ef821db6c69641982a687f3e26938e4260a23e59abaf",
+          "sourceBytes": 3233129,
+          "driveFileId": "1LSEjJ_Ps_IMoiiBENh8meNb-OrLtk2yG",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-09-kitchen-argument.webp",
+          "outputBytes": 452668,
+          "outputSha256": "2fb7f6e7fd0a760854fe074ce2ddee4052cc2e39d21e7aadc1dcbac6f8bd7c23",
+          "gitBlobSha": "5fdd249fcce3f99b3262090678ec86fb3fa72a14",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "10-fireworks-sky",
@@ -181,8 +532,47 @@
       "continuityPrompt": "Same dark oak chest safely floating among abstract distant gold and pastel fireworks, man in midnight teal robe; city domes and turquoise tiles below, wide atmospheric fantasy view. No attached fireworks apparatus, no depiction of launching or operational mechanisms, not a real-world encouragement of dangerous trick. Focus on spectacle at distance and subtle uneasy expression.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-10-fireworks-sky-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-10-fireworks-sky.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Teal-robed traveller in same flying trunk, distant abstract fireworks with no apparatus or operational details, dignified town."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "10-fireworks-sky",
+        "sourceName": "sh2-b05-the-flying-trunk-10-fireworks-sky-v01.png",
+        "sourceSizeBytes": 2790148,
+        "sha256": "7d35114a773363e1a3ee12e9cb51c75436cc590c729d916d6d06dc606b42025e",
+        "md5": "96b8804c0c32ecf1dceb94ab11e26ef0",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1ty0lVF57GvNXU-Cc_oZthOMb7fQe1s7i",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Teal-robed traveller in same flying trunk, distant abstract fireworks with no apparatus or operational details, dignified town.",
+        "modern": {
+          "chapterId": "the-show-in-the-sky",
+          "blockId": "fireworks-sky"
+        },
+        "classic": {
+          "chapterId": "page-08",
+          "blockId": "original-p043",
+          "sourceParagraph": 43
+        },
+        "alt": "The magical trunk flies above an illuminated city while distant fireworks sparkle in the night sky.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-10-fireworks-sky.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "10-fireworks-sky",
+          "sourceName": "sh2-b05-the-flying-trunk-10-fireworks-sky-v01.png",
+          "sourceSha256": "7d35114a773363e1a3ee12e9cb51c75436cc590c729d916d6d06dc606b42025e",
+          "sourceBytes": 2790148,
+          "driveFileId": "1ty0lVF57GvNXU-Cc_oZthOMb7fQe1s7i",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-10-fireworks-sky.webp",
+          "outputBytes": 313462,
+          "outputSha256": "263be05a32972a303f9e4f39f8d89ed51c1e5807c7d96615d5837fdcb54b052d",
+          "gitBlobSha": "2eb1634b1502670b7b87450bc3826a8c0b2812e7",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "11-burned-trunk",
@@ -199,8 +589,47 @@
       "continuityPrompt": "Same exact forest clearing as 06, morning light, adult man in midnight teal robe kneeling sadly at safe distance from fully cold ash and a few charred recognizable brass-corner trunk fragments. No active flames, no smoke suffocation, no physical injury. Calm and sorrowful moral consequence.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-11-burned-trunk-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-11-burned-trunk.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Same woodland clearing and robe, fully cold ash and recognisable fragmented brass trunk corners, no fire/smoke."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "11-burned-trunk",
+        "sourceName": "sh2-b05-the-flying-trunk-11-burned-trunk-v01.png",
+        "sourceSizeBytes": 3204434,
+        "sha256": "6c9b9291ba8b0c0dc09d71047d5035ab952fdf529c6a362fbeb32cd6b700f4e9",
+        "md5": "04a74c615eb3e1e4fb3d5023d2ea16bb",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1IftzerydNe1sO4ud4OeY2ZzVqBkoV1du",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Same woodland clearing and robe, fully cold ash and recognisable fragmented brass trunk corners, no fire/smoke.",
+        "modern": {
+          "chapterId": "the-show-in-the-sky",
+          "blockId": "burned-trunk"
+        },
+        "classic": {
+          "chapterId": "page-08",
+          "blockId": "original-p048",
+          "sourceParagraph": 48
+        },
+        "alt": "The disappointed young man discovers the blackened remains of his magical trunk in the woodland.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-11-burned-trunk.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "11-burned-trunk",
+          "sourceName": "sh2-b05-the-flying-trunk-11-burned-trunk-v01.png",
+          "sourceSha256": "6c9b9291ba8b0c0dc09d71047d5035ab952fdf529c6a362fbeb32cd6b700f4e9",
+          "sourceBytes": 3204434,
+          "driveFileId": "1IftzerydNe1sO4ud4OeY2ZzVqBkoV1du",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-11-burned-trunk.webp",
+          "outputBytes": 440640,
+          "outputSha256": "ee641f745f022e695cde8bec2226a43e29f08901f67ceca22d31431832ce3c30",
+          "gitBlobSha": "31716db30342dcd06c7dbb12cf82b27a5f25d68f",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     },
     {
       "id": "12-waiting-princess",
@@ -217,8 +646,47 @@
       "continuityPrompt": "Same adult princess sage gown cream embroidered shawl and dark braid, dignified thoughtful expression, modest silhouette at stone balustrade in historically inspired Turkish palace roof garden, sunset and empty sky, turquoise tiled domes and distant wooded horizon. No male figure, no enforced distress, bittersweet contemplative lighting.",
       "expectedSourceName": "sh2-b05-the-flying-trunk-12-waiting-princess-v01.png",
       "expectedDestination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-12-waiting-princess.webp",
-      "status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
-      "reviewEvidence": "Princess same clothing and braid sits thoughtfully alone on protected palace roof garden, empty sky and no trunk."
+      "status": "accepted_materialised",
+      "selected": {
+        "id": "the-flying-trunk",
+        "scene": "12-waiting-princess",
+        "sourceName": "sh2-b05-the-flying-trunk-12-waiting-princess-v01.png",
+        "sourceSizeBytes": 2940978,
+        "sha256": "e5ac400b908632d9ed3377e0d36b52e1e2b46792bfd1eb7d9fd66b0de22d92cd",
+        "md5": "f801bf8e71e342908fb42e912b4062fb",
+        "dimensions": [1536, 1024],
+        "driveFileId": "1qP_VWrXyPBFAMO1sJu2Qqf-KO6olyaXw",
+        "driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+        "stagingVerified": true,
+        "revision": 1,
+        "review": "pass",
+        "reviewEvidence": "Princess same clothing and braid sits thoughtfully alone on protected palace roof garden, empty sky and no trunk.",
+        "modern": {
+          "chapterId": "the-show-in-the-sky",
+          "blockId": "waiting-princess"
+        },
+        "classic": {
+          "chapterId": "page-08",
+          "blockId": "original-p049",
+          "sourceParagraph": 49
+        },
+        "alt": "The princess looks out over the quiet city from her palace roof and waits for the traveller.",
+        "manifest": "generated-assets/manifests/story-the-flying-trunk-12-waiting-princess.json",
+        "output": {
+          "id": "the-flying-trunk",
+          "scene": "12-waiting-princess",
+          "sourceName": "sh2-b05-the-flying-trunk-12-waiting-princess-v01.png",
+          "sourceSha256": "e5ac400b908632d9ed3377e0d36b52e1e2b46792bfd1eb7d9fd66b0de22d92cd",
+          "sourceBytes": 2940978,
+          "driveFileId": "1qP_VWrXyPBFAMO1sJu2Qqf-KO6olyaXw",
+          "destination": "public/stories/the-flying-trunk/illustrations/generated/the-flying-trunk-12-waiting-princess.webp",
+          "outputBytes": 405618,
+          "outputSha256": "9a7dad9252245da676537c0e500e725c3cd8364f50925a760a5c3a9d802d31c1",
+          "gitBlobSha": "fbfd851923c34a0d739e5238a979275de53bd1c3",
+          "dimensions": [1536, 1024],
+          "outputGitVerified": true
+        }
+      }
     }
   ]
 }

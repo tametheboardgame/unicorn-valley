@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 2,
+  "id": "the-steadfast-tin-soldier",
+  "title": "The Steadfast Tin Soldier",
+  "description": "A brave little tin soldier goes on an unexpected journey, longing to return to a paper dancer.",
+  "catalogueBlurb": "A tiny toy shows courage and devotion through an extraordinary journey.",
+  "cover": {
+    "path": "illustrations/generated/the-steadfast-tin-soldier-02-paper-dancer.webp",
+    "alt": "The one-legged tin soldier notices a graceful paper dancer beside a cardboard castle and a mirror lake."
+  },
+  "coverSets": [
+    {
+      "id": "classic",
+      "label": "Classic Covers",
+      "cover": {
+        "path": "illustrations/historic/tegner-leaf-491.webp",
+        "alt": "A toy goblin springs out of its box while a paper dancer stands by a cardboard castle."
+      },
+      "rights": {
+        "status": "public-domain",
+        "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+        "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+        "notes": "Actual selected historical crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historical and original illustration sets."
+      }
+    },
+    {
+      "id": "modern",
+      "label": "Modern Covers",
+      "cover": {
+        "path": "illustrations/generated/the-steadfast-tin-soldier-02-paper-dancer.webp",
+        "alt": "The one-legged tin soldier notices a graceful paper dancer beside a cardboard castle and a mirror lake."
+      },
+      "rights": {
+        "status": "original",
+        "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+        "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+      }
+    }
+  ],
+  "series": null,
+  "tags": ["classic-retelling", "fairy-tale", "magic", "illustrated", "courage"],
+  "discovery": {
+    "format": "Chapter Book",
+    "genres": ["Fantasy", "Classics"],
+    "audiences": ["Read Together", "Independent Reader"],
+    "length": "Quick Read"
+  },
+  "publication": {
+    "status": "published"
+  },
+  "defaultEditionId": "story-house",
+  "editions": [
+    {
+      "id": "story-house",
+      "label": "Story House Edition",
+      "author": "Hans Christian Andersen, retold by Quill",
+      "readingMode": "flowing",
+      "rights": {
+        "text": {
+          "status": "original",
+          "source": "New Story House retelling based on Hans Christian Andersen’s 1838 tale, as translated by H. L. Brækstad in 1900",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Modern preserves the one-legged tin toy’s courage, dancer, goblin, paper boat, rat, fish, return, tragic loss, heart and blackened spangle; no disability stigma or injury imagery, no graphic fire/fish preparation, child-appropriate empathy and fires are never play. Classic includes historical gender language, soldier’s shame about crying/calling help, a brief death rhyme and bittersweet toy loss; recommend adult co-reading if needed."
+        },
+        "illustrations": {
+          "status": "original",
+          "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+          "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House modern edition"
+        },
+        "originalPublicationYear": 1838,
+        "curatorNotes": "Modern preserves the one-legged tin toy’s courage, dancer, goblin, paper boat, rat, fish, return, tragic loss, heart and blackened spangle; no disability stigma or injury imagery, no graphic fire/fish preparation, child-appropriate empathy and fires are never play. Classic includes historical gender language, soldier’s shame about crying/calling help, a brief death rhyme and bittersweet toy loss; recommend adult co-reading if needed."
+      },
+      "chapters": [
+        {
+          "id": "birthday-box",
+          "title": "The Birthday Box",
+          "path": "chapters/01.md"
+        },
+        {
+          "id": "midnight-toys",
+          "title": "The Toys at Midnight",
+          "path": "chapters/02.md"
+        },
+        {
+          "id": "the-paper-boat",
+          "title": "The Paper Boat",
+          "path": "chapters/03.md"
+        },
+        {
+          "id": "the-drain-and-the-fish",
+          "title": "The Drain and the Fish",
+          "path": "chapters/04.md"
+        },
+        {
+          "id": "a-little-tin-heart",
+          "title": "A Little Tin Heart",
+          "path": "chapters/05.md"
+        }
+      ],
+      "defaultIllustrationSetId": "modern",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual selected historical crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historical and original illustration sets."
+          },
+          "chapters": [
+            {
+              "chapterId": "birthday-box",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-488",
+                  "path": "illustrations/historic/tegner-leaf-488.webp",
+                  "alt": "A tin soldier casting mould and old spoon.",
+                  "placement": "full-width",
+                  "width": 545,
+                  "height": 394,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "tin-brothers"
+                },
+                {
+                  "id": "tegner-leaf-489",
+                  "path": "illustrations/historic/tegner-leaf-489.webp",
+                  "alt": "Rows of little tin soldiers, one standing on one leg.",
+                  "placement": "full-width",
+                  "width": 697,
+                  "height": 299,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "tin-brothers"
+                }
+              ]
+            },
+            {
+              "chapterId": "midnight-toys",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-491",
+                  "path": "illustrations/historic/tegner-leaf-491.webp",
+                  "alt": "A toy goblin springs out of its box while a paper dancer stands by a cardboard castle.",
+                  "placement": "full-width",
+                  "width": 755,
+                  "height": 1126,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "jack-in-box"
+                }
+              ]
+            },
+            {
+              "chapterId": "the-drain-and-the-fish",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-493",
+                  "path": "illustrations/historic/tegner-leaf-493.webp",
+                  "alt": "A clothed water-rat calls after the tiny soldier’s paper boat in the drain.",
+                  "placement": "full-width",
+                  "width": 749,
+                  "height": 563,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "water-rat"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "birthday-box",
+              "illustrations": [
+                {
+                  "id": "generated-01-tin-brothers",
+                  "blockId": "tin-brothers",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-01-tin-brothers.webp",
+                  "alt": "A toy tin soldier with one leg stands proudly beside his red-and-blue-coated brothers.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-02-paper-dancer",
+                  "blockId": "paper-dancer",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-02-paper-dancer.webp",
+                  "alt": "The one-legged tin soldier notices a graceful paper dancer beside a cardboard castle and a mirror lake.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "midnight-toys",
+              "illustrations": [
+                {
+                  "id": "generated-03-midnight",
+                  "blockId": "midnight",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-03-midnight.webp",
+                  "alt": "At midnight the nutcracker, slate pencil and other toys come alive around the quiet tin soldier and dancer.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-jack-in-box",
+                  "blockId": "jack-in-box",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-04-jack-in-box.webp",
+                  "alt": "A grumpy toy goblin pops out of its box near the tin soldier.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-paper-boat",
+              "illustrations": [
+                {
+                  "id": "generated-05-window",
+                  "blockId": "window",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-05-window.webp",
+                  "alt": "The tiny soldier is lost between paving stones below a high open window.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-06-gutter-boat",
+                  "blockId": "gutter-boat",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-06-gutter-boat.webp",
+                  "alt": "The little tin soldier rides a paper boat along a rainwater stream in the gutter.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "the-drain-and-the-fish",
+              "illustrations": [
+                {
+                  "id": "generated-07-water-rat",
+                  "blockId": "water-rat",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-07-water-rat.webp",
+                  "alt": "A little paper boat carries the tin soldier past a surprised water-rat in the dark drain.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-08-fish-and-return",
+                  "blockId": "return-kitchen",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-08-fish-and-return.webp",
+                  "alt": "A cook holds the returned little tin soldier in her palm, amazed to find him.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "a-little-tin-heart",
+              "illustrations": [
+                {
+                  "id": "generated-09-reunion",
+                  "blockId": "reunion",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-09-reunion.webp",
+                  "alt": "The scuffed tin soldier sees the same paper dancer and cardboard castle again.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-10-tin-heart",
+                  "blockId": "tin-heart",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-10-tin-heart.webp",
+                  "alt": "A little silver tin heart and a darkened round spangle rest on a wooden mantelpiece.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-classic",
+      "label": "Full Classic",
+      "author": "Hans Christian Andersen, translated by H. L. Brækstad",
+      "readingMode": "paged-prose",
+      "rights": {
+        "text": {
+          "status": "public-domain",
+          "source": "Hans Christian Andersen, H. L. Brækstad translation, Fairy Tales and Stories, New York: The Century Co., copyright 1900, The Gallant Tin Soldier, pp. 453–460; text pp. 455–456 and 459–460, plate p. 457 and blank p. 458",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Complete named historical English story, collated against physical 1900 scan and raw OCR. No intentional abridgment or substitution. Reflow and verified typographical corrections only. UK/US rights verified."
+        },
+        "illustrations": {
+          "status": "public-domain",
+          "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+          "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+          "notes": "Actual selected historical crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historical and original illustration sets."
+        },
+        "edition": {
+          "status": "original",
+          "source": "Everhorn Story House complete historical-text arrangement"
+        },
+        "originalPublicationYear": 1838,
+        "curatorNotes": "Modern preserves the one-legged tin toy’s courage, dancer, goblin, paper boat, rat, fish, return, tragic loss, heart and blackened spangle; no disability stigma or injury imagery, no graphic fire/fish preparation, child-appropriate empathy and fires are never play. Classic includes historical gender language, soldier’s shame about crying/calling help, a brief death rhyme and bittersweet toy loss; recommend adult co-reading if needed."
+      },
+      "chapters": [
+        {
+          "id": "page-01",
+          "title": "The Gallant Tin Soldier",
+          "path": "editions/full-classic/pages/page-01.md"
+        },
+        {
+          "id": "page-02",
+          "title": "Continued (2)",
+          "path": "editions/full-classic/pages/page-02.md"
+        },
+        {
+          "id": "page-03",
+          "title": "Continued (3)",
+          "path": "editions/full-classic/pages/page-03.md"
+        },
+        {
+          "id": "page-04",
+          "title": "Continued (4)",
+          "path": "editions/full-classic/pages/page-04.md"
+        },
+        {
+          "id": "page-05",
+          "title": "Continued (5)",
+          "path": "editions/full-classic/pages/page-05.md"
+        },
+        {
+          "id": "page-06",
+          "title": "Continued (6)",
+          "path": "editions/full-classic/pages/page-06.md"
+        },
+        {
+          "id": "page-07",
+          "title": "Continued (7)",
+          "path": "editions/full-classic/pages/page-07.md"
+        },
+        {
+          "id": "page-08",
+          "title": "Continued (8)",
+          "path": "editions/full-classic/pages/page-08.md"
+        }
+      ],
+      "defaultIllustrationSetId": "classic",
+      "illustrationSets": [
+        {
+          "id": "classic",
+          "label": "Classic Illustrations",
+          "rights": {
+            "status": "public-domain",
+            "source": "Hans Tegner, illustrations from H. L. Brækstad’s 1900 New York Century edition of Fairy Tales and Stories",
+            "sourceUrl": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+            "notes": "Actual selected historical crops from verified 1900 NYPL scan SHA256 a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48. UK/US public domain. Independent historical and original illustration sets."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-488",
+                  "path": "illustrations/historic/tegner-leaf-488.webp",
+                  "alt": "A tin soldier casting mould and old spoon.",
+                  "placement": "full-width",
+                  "width": 545,
+                  "height": 394,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p001"
+                },
+                {
+                  "id": "tegner-leaf-489",
+                  "path": "illustrations/historic/tegner-leaf-489.webp",
+                  "alt": "Rows of little tin soldiers, one standing on one leg.",
+                  "placement": "full-width",
+                  "width": 697,
+                  "height": 299,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p001"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-491",
+                  "path": "illustrations/historic/tegner-leaf-491.webp",
+                  "alt": "A toy goblin springs out of its box while a paper dancer stands by a cardboard castle.",
+                  "placement": "full-width",
+                  "width": 755,
+                  "height": 1126,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p003"
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "tegner-leaf-493",
+                  "path": "illustrations/historic/tegner-leaf-493.webp",
+                  "alt": "A clothed water-rat calls after the tiny soldier’s paper boat in the drain.",
+                  "placement": "full-width",
+                  "width": 749,
+                  "height": 563,
+                  "caption": "Illustration by Hans Tegner, 1900.",
+                  "blockId": "original-p006"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "modern",
+          "label": "Modern Illustrations",
+          "rights": {
+            "status": "original",
+            "source": "Original ChatGPT-generated artwork created for Everhorn Story House",
+            "notes": "Each actual selected original illustration visually reviewed against chapter and character bible; independently selectable from historical credited artwork. Verified Drive staging and WIF materialisation recorded in ART-LEDGER.json and WIF-RECEIPT.json; no later commercial adaptation."
+          },
+          "chapters": [
+            {
+              "chapterId": "page-01",
+              "illustrations": [
+                {
+                  "id": "generated-01-tin-brothers",
+                  "blockId": "original-p001",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-01-tin-brothers.webp",
+                  "alt": "A toy tin soldier with one leg stands proudly beside his red-and-blue-coated brothers.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-02",
+              "illustrations": [
+                {
+                  "id": "generated-02-paper-dancer",
+                  "blockId": "original-p002",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-02-paper-dancer.webp",
+                  "alt": "The one-legged tin soldier notices a graceful paper dancer beside a cardboard castle and a mirror lake.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-03",
+              "illustrations": [
+                {
+                  "id": "generated-03-midnight",
+                  "blockId": "original-p003",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-03-midnight.webp",
+                  "alt": "At midnight the nutcracker, slate pencil and other toys come alive around the quiet tin soldier and dancer.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-04-jack-in-box",
+                  "blockId": "original-p004",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-04-jack-in-box.webp",
+                  "alt": "A grumpy toy goblin pops out of its box near the tin soldier.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-04",
+              "illustrations": [
+                {
+                  "id": "generated-05-window",
+                  "blockId": "original-p005a",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-05-window.webp",
+                  "alt": "The tiny soldier is lost between paving stones below a high open window.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-05",
+              "illustrations": [
+                {
+                  "id": "generated-06-gutter-boat",
+                  "blockId": "original-p005b",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-06-gutter-boat.webp",
+                  "alt": "The little tin soldier rides a paper boat along a rainwater stream in the gutter.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-06",
+              "illustrations": [
+                {
+                  "id": "generated-07-water-rat",
+                  "blockId": "original-p006",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-07-water-rat.webp",
+                  "alt": "A little paper boat carries the tin soldier past a surprised water-rat in the dark drain.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-07",
+              "illustrations": [
+                {
+                  "id": "generated-08-fish-and-return",
+                  "blockId": "original-p008a",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-08-fish-and-return.webp",
+                  "alt": "A cook holds the returned little tin soldier in her palm, amazed to find him.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                },
+                {
+                  "id": "generated-09-reunion",
+                  "blockId": "original-p008b",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-09-reunion.webp",
+                  "alt": "The scuffed tin soldier sees the same paper dancer and cardboard castle again.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            },
+            {
+              "chapterId": "page-08",
+              "illustrations": [
+                {
+                  "id": "generated-10-tin-heart",
+                  "blockId": "original-p009",
+                  "path": "illustrations/generated/the-steadfast-tin-soldier-10-tin-heart.webp",
+                  "alt": "A little silver tin heart and a darkened round spangle rest on a wooden mantelpiece.",
+                  "width": 1536,
+                  "height": 1024,
+                  "placement": "full-width",
+                  "caption": "Generated for Everhorn Story House."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
