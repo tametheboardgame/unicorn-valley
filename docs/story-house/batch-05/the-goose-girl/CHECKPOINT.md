@@ -1,3 +1,3 @@
 # Goose Girl B05 helper checkpoint
 
-Disjoint helper branch from immutable combined Grimm preflight. Five-title source? No: Goose Girl only. Existing Classic and Modern texts and 3 historic exact images unchanged. Cover scene 05 actual source visually accepted and exact approved Drive receipt saved; remaining scenes reference anchor. No book.json, generated manifests, catalogue or release changes.
+Disjoint Goose Girl helper branch from approved Grimm preflight. Seven selected original source PNGs actual visually accepted and exact approved Drive SHA256, MD5, bytes, folder and expected WebP/Git blob digests verified. Remaining scenes 08 and 09 in-flight. Preserve existing Modern, Classic and three exact historic WebPs. No generated manifests, book/catalogue or release changes. No duplicate source uploads.
