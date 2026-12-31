@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "source": {
     "provider": "google-drive",
-    "sha256": "fc893771782042d86e4ed7260a45b19777f39ba9a37338f32cfc69471b71cc1a",
-    "bytes": 381
+    "sha256": "9f10a0b1175c032ba9e6e866d64f13043d87dc3e8a7289b2bc095b6e71e6488b",
+    "bytes": 376
   },
   "destination": "public/assets/generated/pipeline-v2-smoke/fixture.webp",
   "transform": {
@@ -11,5 +11,5 @@
     "maxHeight": 48,
     "quality": 88
   },
-  "revision": 1
+  "revision": 2
 }
