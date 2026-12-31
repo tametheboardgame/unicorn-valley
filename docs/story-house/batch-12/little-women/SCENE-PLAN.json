@@ -1,0 +1,475 @@
+{
+  "status": "planned-not-generated",
+  "scenes": [
+    {
+      "chapter": 1,
+      "part": 1,
+      "blockId": "m01-p02",
+      "id": "firelight-and-fathers-letter",
+      "description": "Four sisters and Marmee gathered around simple hearth reading Father's letter; Meg and Amy perch beside mother's large chair, Beth seated near her, Jo leaning over chair back.",
+      "alt": "Four sisters and Marmee gathered around simple hearth reading Father's letter; Meg and Amy perch beside mother's large chair, Beth seated near her, Jo leaning over chair back.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 2,
+      "part": 1,
+      "blockId": "m02-p01",
+      "id": "christmas-giving",
+      "description": "Sisters and Marmee share breakfast baskets with the Hummel family in modest room, respectful depiction of poverty, no shaming.",
+      "alt": "Sisters and Marmee share breakfast baskets with the Hummel family in modest room, respectful depiction of poverty, no shaming.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 3,
+      "part": 1,
+      "blockId": "m03-p02",
+      "id": "jo-meets-laurie",
+      "description": "Teenage Jo and Laurie talking beside a curtain at modest nineteenth-century gathering; Meg across room, no romantic pose.",
+      "alt": "Teenage Jo and Laurie talking beside a curtain at modest nineteenth-century gathering; Meg across room, no romantic pose.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 4,
+      "part": 1,
+      "blockId": "m04-p02",
+      "id": "shared-burdens",
+      "description": "Marmee listens to girls in quiet parlour, sewing, book and piano props showing different responsibilities.",
+      "alt": "Marmee listens to girls in quiet parlour, sewing, book and piano props showing different responsibilities.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 5,
+      "part": 1,
+      "blockId": "m05-p01",
+      "id": "neighborly-visit",
+      "description": "Jo visits Laurie indoors in the grand Laurence library, friendly companionable conversation, snow outside.",
+      "alt": "Jo visits Laurie indoors in the grand Laurence library, friendly companionable conversation, snow outside.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 6,
+      "part": 1,
+      "blockId": "m06-p02",
+      "id": "beths-piano",
+      "description": "Beth plays her gifted little piano in March house, delighted sisters around her, old Mr Laurence smiles kindly.",
+      "alt": "Beth plays her gifted little piano in March house, delighted sisters around her, old Mr Laurence smiles kindly.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 7,
+      "part": 1,
+      "blockId": "m07-p02",
+      "id": "amy-comforted",
+      "description": "Marmee comforts upset young Amy beside sketchbook and school books at home; no depiction of punishment or humiliation.",
+      "alt": "Marmee comforts upset young Amy beside sketchbook and school books at home; no depiction of punishment or humiliation.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 8,
+      "part": 1,
+      "blockId": "m08-p02",
+      "id": "sisters-reconcile",
+      "description": "Jo and Amy hug safely indoors wrapped in quilts after accident, Marmee nearby; no skating hazard or rescue mechanics.",
+      "alt": "Jo and Amy hug safely indoors wrapped in quilts after accident, Marmee nearby; no skating hazard or rescue mechanics.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 9,
+      "part": 1,
+      "blockId": "m09-p02",
+      "id": "meg-returns-to-mother",
+      "description": "Meg talks openly with Marmee about party, modest home and natural clothes, no body-shaming.",
+      "alt": "Meg talks openly with Marmee about party, modest home and natural clothes, no body-shaming.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 10,
+      "part": 1,
+      "blockId": "m10-p02",
+      "id": "pickwick-post-office",
+      "description": "Beth and sisters place letters and small gifts in wooden garden postbox, Laurie nearby, no legible text.",
+      "alt": "Beth and sisters place letters and small gifts in wooden garden postbox, Laurie nearby, no legible text.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 11,
+      "part": 1,
+      "blockId": "m11-p02",
+      "id": "summer-work-and-play",
+      "description": "Sisters share household work cheerfully, arranging flowers and tidying room, books waiting for leisure.",
+      "alt": "Sisters share household work cheerfully, arranging flowers and tidying room, books waiting for leisure.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 12,
+      "part": 1,
+      "blockId": "m12-p01",
+      "id": "camp-laurence-picnic",
+      "description": "Friendly summer party of young people picnic by calm river under trees, no unsafe boating or rough games.",
+      "alt": "Friendly summer party of young people picnic by calm river under trees, no unsafe boating or rough games.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 13,
+      "part": 1,
+      "blockId": "m13-p01",
+      "id": "castles-in-the-air",
+      "description": "Four sisters and Laurie sit on grassy hillside imagining future, symbolic book/art/music objects, no literal fantasy castle needed.",
+      "alt": "Four sisters and Laurie sit on grassy hillside imagining future, symbolic book/art/music objects, no literal fantasy castle needed.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 14,
+      "part": 1,
+      "blockId": "m14-p02",
+      "id": "printed-story",
+      "description": "Jo proudly shows newspaper to family in warm parlour, paper text indistinct.",
+      "alt": "Jo proudly shows newspaper to family in warm parlour, paper text indistinct.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 15,
+      "part": 1,
+      "blockId": "m15-p02",
+      "id": "jos-haircut-farewell",
+      "description": "Jo with newly short chestnut hair comforts Marmee before Washington trip, father’s letter, luggage; no haircut implement.",
+      "alt": "Jo with newly short chestnut hair comforts Marmee before Washington trip, father’s letter, luggage; no haircut implement.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 16,
+      "part": 1,
+      "blockId": "m16-p01",
+      "id": "letters-to-mother",
+      "description": "Sisters write by lamplight, letters folded, Hannah sets tea, warm despite concern.",
+      "alt": "Sisters write by lamplight, letters folded, Hannah sets tea, warm despite concern.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 17,
+      "part": 1,
+      "blockId": "m17-p02",
+      "id": "beth-rests",
+      "description": "Beth resting with doctor and Hannah nearby, Jo and Meg sit at bedside, compassionate non-graphic illness.",
+      "alt": "Beth resting with doctor and Hannah nearby, Jo and Meg sit at bedside, compassionate non-graphic illness.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 18,
+      "part": 1,
+      "blockId": "m18-p02",
+      "id": "marmee-comes-home",
+      "description": "Marmee returns through front door, embraces Jo and Meg; Beth peacefully resting in adjoining room only if composition allows.",
+      "alt": "Marmee returns through front door, embraces Jo and Meg; Beth peacefully resting in adjoining room only if composition allows.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 19,
+      "part": 1,
+      "blockId": "m19-p01",
+      "id": "amy-at-aunt-marchs",
+      "description": "Amy quietly draws or reads in grand Aunt March house, Esther sits nearby with sympathetic expression.",
+      "alt": "Amy quietly draws or reads in grand Aunt March house, Esther sits nearby with sympathetic expression.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 20,
+      "part": 1,
+      "blockId": "m20-p02",
+      "id": "marmee-and-jo",
+      "description": "Marmee and Jo sit together talking quietly near fire; short hair still evident but growing.",
+      "alt": "Marmee and Jo sit together talking quietly near fire; short hair still evident but growing.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 21,
+      "part": 1,
+      "blockId": "m21-p02",
+      "id": "making-peace",
+      "description": "Laurie and Jo apologise in familiar garden near Mr Laurence's house, Meg nearby if appropriate; no misleading letters shown.",
+      "alt": "Laurie and Jo apologise in familiar garden near Mr Laurence's house, Meg nearby if appropriate; no misleading letters shown.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 22,
+      "part": 1,
+      "blockId": "m22-p02",
+      "id": "father-home",
+      "description": "Father embraced by Beth in warm March study, all sisters and Marmee gathering; no medical equipment.",
+      "alt": "Father embraced by Beth in warm March study, all sisters and Marmee gathering; no medical equipment.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 23,
+      "part": 1,
+      "blockId": "m23-p02",
+      "id": "meg-chooses",
+      "description": "Meg and John speaking with Marmee and Aunt March in parlour, adult or older teen Meg choosing thoughtfully, no forced marriage imagery.",
+      "alt": "Meg and John speaking with Marmee and Aunt March in parlour, adult or older teen Meg choosing thoughtfully, no forced marriage imagery.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 24,
+      "part": 2,
+      "blockId": "m24-p01",
+      "id": "three-years-later",
+      "description": "Older March family preparing Dove-cote, Meg adult, Jo and Amy maturing, Beth frail but active, father home.",
+      "alt": "Older March family preparing Dove-cote, Meg adult, Jo and Amy maturing, Beth frail but active, father home.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 25,
+      "part": 2,
+      "blockId": "m25-p01",
+      "id": "meg-and-john-wedding-interior",
+      "description": "EXACT canonical: INSIDE March home parlour, no lawn, garden or outdoor ceremony. Meg in simple self-sewn wedding dress (no silk/lace/orange flowers), lilies of the valley in braided brown hair; John Brooke in plain best suit, Father March officiates beneath green leafy arch, Marmee, Jo, Beth, Amy stand close. No bridal procession, warm daylight from parlour windows. Everyone adult age for ceremony participants.",
+      "alt": "EXACT canonical: INSIDE March home parlour, no lawn, garden or outdoor ceremony. Meg in simple self-sewn wedding dress (no silk/lace/orange flowers), lilies of the valley in braided brown hair; John Brooke in plain best suit, Father March officiates beneath green leafy arch, Marmee, Jo, Beth, Amy stand close. No bridal procession, warm daylight from parlour windows. Everyone adult age for ceremony participants.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 26,
+      "part": 2,
+      "blockId": "m26-p02",
+      "id": "amys-artistic-attempts",
+      "description": "Amy in artists' apron with sketches and small coral lobster charm in hand; funny imperfect craft pieces on table, no dangerous plaster procedure.",
+      "alt": "Amy in artists' apron with sketches and small coral lobster charm in hand; funny imperfect craft pieces on table, no dangerous plaster procedure.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 27,
+      "part": 2,
+      "blockId": "m27-p01",
+      "id": "jo-earns-her-story",
+      "description": "Adult Jo in writing attic with paper and ink, delighted at letter from publisher, no legible text.",
+      "alt": "Adult Jo in writing attic with paper and ink, delighted at letter from publisher, no legible text.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 28,
+      "part": 2,
+      "blockId": "m28-p02",
+      "id": "daisy-and-demi-arrive",
+      "description": "Adult Meg and John with newborn twins bundled securely by hearth; adult Laurie carefully supported holding baby with parent nearby.",
+      "alt": "Adult Meg and John with newborn twins bundled securely by hearth; adult Laurie carefully supported holding baby with parent nearby.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 29,
+      "part": 2,
+      "blockId": "m29-p01",
+      "id": "jo-and-amys-calls",
+      "description": "Adult Jo and Amy in neat nineteenth-century walking dresses visit a well-appointed parlour, contrasting natural personalities, no ridicule.",
+      "alt": "Adult Jo and Amy in neat nineteenth-century walking dresses visit a well-appointed parlour, contrasting natural personalities, no ridicule.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 30,
+      "part": 2,
+      "blockId": "m30-p02",
+      "id": "amy-departs",
+      "description": "Adult Amy with sketchbook waves farewell beside dock with Aunt Carrol, Father and Laurie on shore, safe gangway, no maritime danger.",
+      "alt": "Adult Amy with sketchbook waves farewell beside dock with Aunt Carrol, Father and Laurie on shore, safe gangway, no maritime danger.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 31,
+      "part": 2,
+      "blockId": "m31-p01",
+      "id": "amys-foreign-letters",
+      "description": "Adult Amy writing at European hotel window, muted historic street outside and sketchbook, no modern buildings.",
+      "alt": "Adult Amy writing at European hotel window, muted historic street outside and sketchbook, no modern buildings.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 32,
+      "part": 2,
+      "blockId": "m32-p02",
+      "id": "jo-leaves-for-new-york",
+      "description": "Adult Jo with valise says goodbye to March family, Beth nearby, period train platform with safe distance.",
+      "alt": "Adult Jo with valise says goodbye to March family, Beth nearby, period train platform with safe distance.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 33,
+      "part": 2,
+      "blockId": "m33-p02",
+      "id": "professor-bhaer-library",
+      "description": "Adult Jo and kindly older adult Professor Bhaer share books in Mrs Kirke boarding house, children playing nearby, not romantic yet.",
+      "alt": "Adult Jo and kindly older adult Professor Bhaer share books in Mrs Kirke boarding house, children playing nearby, not romantic yet.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 34,
+      "part": 2,
+      "blockId": "m34-p02",
+      "id": "violets-at-the-station",
+      "description": "Professor Bhaer gives adult Jo violets at safe station farewell; warm friendship not proposal.",
+      "alt": "Professor Bhaer gives adult Jo violets at safe station farewell; warm friendship not proposal.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 35,
+      "part": 2,
+      "blockId": "m35-p02",
+      "id": "honest-friendship",
+      "description": "Adult Jo and Laurie talk quietly in familiar garden, Laurie sad, Jo compassionate but firm, no kisses or pressure.",
+      "alt": "Adult Jo and Laurie talk quietly in familiar garden, Laurie sad, Jo compassionate but firm, no kisses or pressure.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 36,
+      "part": 2,
+      "blockId": "m36-p01",
+      "id": "jo-and-beth-at-sea",
+      "description": "Adult Jo and frail young adult Beth sit safely on dry shoreline, Beth's head gently on Jo’s lap, blue-grey peaceful sea. No medical dramatization.",
+      "alt": "Adult Jo and frail young adult Beth sit safely on dry shoreline, Beth's head gently on Jo’s lap, blue-grey peaceful sea. No medical dramatization.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 37,
+      "part": 2,
+      "blockId": "m37-p01",
+      "id": "amy-and-laurie-in-nice",
+      "description": "Adult Amy and Laurie greet pleasantly on sunny Nice promenade, neat period clothing, still friendship.",
+      "alt": "Adult Amy and Laurie greet pleasantly on sunny Nice promenade, neat period clothing, still friendship.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 38,
+      "part": 2,
+      "blockId": "m38-p02",
+      "id": "meg-and-john-share-parenting",
+      "description": "Adult John helps toddler twins with toys while Meg rests and smiles, warm Dove-cote.",
+      "alt": "Adult John helps toddler twins with toys while Meg rests and smiles, warm Dove-cote.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 39,
+      "part": 2,
+      "blockId": "m39-p02",
+      "id": "amy-encourages-laurie",
+      "description": "Adult Amy and Laurie in European garden, thoughtful conversation, sketchbook and sheet music as symbols.",
+      "alt": "Adult Amy and Laurie in European garden, thoughtful conversation, sketchbook and sheet music as symbols.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 40,
+      "part": 2,
+      "blockId": "m40-p02",
+      "id": "remembering-beth",
+      "description": "Empty sunlit chair, piano and snowdrops at March house, Jo and family gently remembering Beth, no depiction of body, illness or funeral.",
+      "alt": "Empty sunlit chair, piano and snowdrops at March house, Jo and family gently remembering Beth, no depiction of body, illness or funeral.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 41,
+      "part": 2,
+      "blockId": "m41-p02",
+      "id": "love-by-the-lake",
+      "description": "Adult Amy and Laurie seated together by calm Swiss lake, tasteful affectionate glance or gentle handhold, mature relationship.",
+      "alt": "Adult Amy and Laurie seated together by calm Swiss lake, tasteful affectionate glance or gentle handhold, mature relationship.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 42,
+      "part": 2,
+      "blockId": "m42-p02",
+      "id": "jo-writes-from-the-heart",
+      "description": "Adult Jo in warm attic writing from memories, framed simple flower and old book evoke Beth, comforting atmosphere.",
+      "alt": "Adult Jo in warm attic writing from memories, framed simple flower and old book evoke Beth, comforting atmosphere.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 43,
+      "part": 2,
+      "blockId": "m43-p02",
+      "id": "professor-returns",
+      "description": "Adult Friedrich greets adult Jo in March parlour, Amy and Laurie newly returned together nearby; pleasant surprise, family gathering.",
+      "alt": "Adult Friedrich greets adult Jo in March parlour, Amy and Laurie newly returned together nearby; pleasant surprise, family gathering.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 44,
+      "part": 2,
+      "blockId": "m44-p02",
+      "id": "amy-and-laurie-make-plans",
+      "description": "Adult Amy and Laurie at home with art materials and paper discussing helping students; no financial transactions.",
+      "alt": "Adult Amy and Laurie at home with art materials and paper discussing helping students; no financial transactions.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 45,
+      "part": 2,
+      "blockId": "m45-p01",
+      "id": "daisy-and-demi-play",
+      "description": "Daisy and Demi as toddlers play with toys and grandfather reads nearby, no unsafe play.",
+      "alt": "Daisy and Demi as toddlers play with toys and grandfather reads nearby, no unsafe play.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 46,
+      "part": 2,
+      "blockId": "m46-p02",
+      "id": "under-the-umbrella",
+      "description": "Adult Jo and Friedrich under umbrella together on rain-wet footpath in nineteenth-century town, gentle handholding, both grown, no traffic danger.",
+      "alt": "Adult Jo and Friedrich under umbrella together on rain-wet footpath in nineteenth-century town, gentle handholding, both grown, no traffic danger.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    },
+    {
+      "chapter": 47,
+      "part": 2,
+      "blockId": "m47-p02",
+      "id": "marmees-harvest-time",
+      "description": "Marmee at sixtieth birthday seated beneath outdoor orchard festival tree at Plumfield, adult sisters Meg, Jo, Amy with husbands and children; Beth lovingly remembered, ABSENT in person. Distinct children and family groups, no duplicate Beth. Strong candidate for end scene, not spoiler cover.",
+      "alt": "Marmee at sixtieth birthday seated beneath outdoor orchard festival tree at Plumfield, adult sisters Meg, Jo, Amy with husbands and children; Beth lovingly remembered, ABSENT in person. Distinct children and family groups, no duplicate Beth. Strong candidate for end scene, not spoiler cover.",
+      "aspectRatio": "3:2",
+      "status": "planned"
+    }
+  ]
+}

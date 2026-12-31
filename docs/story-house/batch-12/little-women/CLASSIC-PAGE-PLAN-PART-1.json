@@ -1,0 +1,4789 @@
+{
+  "status": "docs-only deterministic reader pagination proposal, no public reader files",
+  "policy": "Target 340 normalized lexical words; preserve paragraph and verse blocks, never split a text block; source physical page/leaf anchors are chapter starts only, not exact paragraph-level mapping. No artificial Continued headings.",
+  "frontMatter": {
+    "part1": "CLASSIC-FRONT-MATTER.json; original separate 1869 Bunyan preface in EARLY-PREFACE.md",
+    "part2": "PG514 Part 2 opening in CLASSIC-FRONT-MATTER.json"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "part": 1,
+      "title": "CHAPTER ONE PLAYING PILGRIMS",
+      "sourcePath": "classic/chapter-01.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 7,
+        "pdfLeaf": 15
+      },
+      "pages": [
+        {
+          "pageId": "c01-page-01",
+          "firstBlockId": "c01-b001",
+          "lastBlockId": "c01-b009",
+          "blockIds": [
+            "c01-b001",
+            "c01-b002",
+            "c01-b003",
+            "c01-b004",
+            "c01-b005",
+            "c01-b006",
+            "c01-b007",
+            "c01-b008",
+            "c01-b009"
+          ],
+          "words": 318
+        },
+        {
+          "pageId": "c01-page-02",
+          "firstBlockId": "c01-b010",
+          "lastBlockId": "c01-b017",
+          "blockIds": [
+            "c01-b010",
+            "c01-b011",
+            "c01-b012",
+            "c01-b013",
+            "c01-b014",
+            "c01-b015",
+            "c01-b016",
+            "c01-b017"
+          ],
+          "words": 318
+        },
+        {
+          "pageId": "c01-page-03",
+          "firstBlockId": "c01-b018",
+          "lastBlockId": "c01-b029",
+          "blockIds": [
+            "c01-b018",
+            "c01-b019",
+            "c01-b020",
+            "c01-b021",
+            "c01-b022",
+            "c01-b023",
+            "c01-b024",
+            "c01-b025",
+            "c01-b026",
+            "c01-b027",
+            "c01-b028",
+            "c01-b029"
+          ],
+          "words": 340
+        },
+        {
+          "pageId": "c01-page-04",
+          "firstBlockId": "c01-b030",
+          "lastBlockId": "c01-b034",
+          "blockIds": [
+            "c01-b030",
+            "c01-b031",
+            "c01-b032",
+            "c01-b033",
+            "c01-b034"
+          ],
+          "words": 245
+        },
+        {
+          "pageId": "c01-page-05",
+          "firstBlockId": "c01-b035",
+          "lastBlockId": "c01-b035",
+          "blockIds": [
+            "c01-b035"
+          ],
+          "words": 275
+        },
+        {
+          "pageId": "c01-page-06",
+          "firstBlockId": "c01-b036",
+          "lastBlockId": "c01-b048",
+          "blockIds": [
+            "c01-b036",
+            "c01-b037",
+            "c01-b038",
+            "c01-b039",
+            "c01-b040",
+            "c01-b041",
+            "c01-b042",
+            "c01-b043",
+            "c01-b044",
+            "c01-b045",
+            "c01-b046",
+            "c01-b047",
+            "c01-b048"
+          ],
+          "words": 287
+        },
+        {
+          "pageId": "c01-page-07",
+          "firstBlockId": "c01-b049",
+          "lastBlockId": "c01-b054",
+          "blockIds": [
+            "c01-b049",
+            "c01-b050",
+            "c01-b051",
+            "c01-b052",
+            "c01-b053",
+            "c01-b054"
+          ],
+          "words": 338
+        },
+        {
+          "pageId": "c01-page-08",
+          "firstBlockId": "c01-b055",
+          "lastBlockId": "c01-b060",
+          "blockIds": [
+            "c01-b055",
+            "c01-b056",
+            "c01-b057",
+            "c01-b058",
+            "c01-b059",
+            "c01-b060"
+          ],
+          "words": 286
+        },
+        {
+          "pageId": "c01-page-09",
+          "firstBlockId": "c01-b061",
+          "lastBlockId": "c01-b066",
+          "blockIds": [
+            "c01-b061",
+            "c01-b062",
+            "c01-b063",
+            "c01-b064",
+            "c01-b065",
+            "c01-b066"
+          ],
+          "words": 317
+        },
+        {
+          "pageId": "c01-page-10",
+          "firstBlockId": "c01-b067",
+          "lastBlockId": "c01-b074",
+          "blockIds": [
+            "c01-b067",
+            "c01-b068",
+            "c01-b069",
+            "c01-b070",
+            "c01-b071",
+            "c01-b072",
+            "c01-b073",
+            "c01-b074"
+          ],
+          "words": 334
+        },
+        {
+          "pageId": "c01-page-11",
+          "firstBlockId": "c01-b075",
+          "lastBlockId": "c01-b078",
+          "blockIds": [
+            "c01-b075",
+            "c01-b076",
+            "c01-b077",
+            "c01-b078"
+          ],
+          "words": 317
+        },
+        {
+          "pageId": "c01-page-12",
+          "firstBlockId": "c01-b079",
+          "lastBlockId": "c01-b086",
+          "blockIds": [
+            "c01-b079",
+            "c01-b080",
+            "c01-b081",
+            "c01-b082",
+            "c01-b083",
+            "c01-b084",
+            "c01-b085",
+            "c01-b086"
+          ],
+          "words": 334
+        },
+        {
+          "pageId": "c01-page-13",
+          "firstBlockId": "c01-b087",
+          "lastBlockId": "c01-b093",
+          "blockIds": [
+            "c01-b087",
+            "c01-b088",
+            "c01-b089",
+            "c01-b090",
+            "c01-b091",
+            "c01-b092",
+            "c01-b093"
+          ],
+          "words": 337
+        },
+        {
+          "pageId": "c01-page-14",
+          "firstBlockId": "c01-b094",
+          "lastBlockId": "c01-b094",
+          "blockIds": [
+            "c01-b094"
+          ],
+          "words": 55
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "part": 1,
+      "title": "CHAPTER TWO A MERRY CHRISTMAS",
+      "sourcePath": "classic/chapter-02.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 23,
+        "pdfLeaf": 31
+      },
+      "pages": [
+        {
+          "pageId": "c02-page-01",
+          "firstBlockId": "c02-b001",
+          "lastBlockId": "c02-b003",
+          "blockIds": [
+            "c02-b001",
+            "c02-b002",
+            "c02-b003"
+          ],
+          "words": 318
+        },
+        {
+          "pageId": "c02-page-02",
+          "firstBlockId": "c02-b004",
+          "lastBlockId": "c02-b011",
+          "blockIds": [
+            "c02-b004",
+            "c02-b005",
+            "c02-b006",
+            "c02-b007",
+            "c02-b008",
+            "c02-b009",
+            "c02-b010",
+            "c02-b011"
+          ],
+          "words": 320
+        },
+        {
+          "pageId": "c02-page-03",
+          "firstBlockId": "c02-b012",
+          "lastBlockId": "c02-b021",
+          "blockIds": [
+            "c02-b012",
+            "c02-b013",
+            "c02-b014",
+            "c02-b015",
+            "c02-b016",
+            "c02-b017",
+            "c02-b018",
+            "c02-b019",
+            "c02-b020",
+            "c02-b021"
+          ],
+          "words": 319
+        },
+        {
+          "pageId": "c02-page-04",
+          "firstBlockId": "c02-b022",
+          "lastBlockId": "c02-b032",
+          "blockIds": [
+            "c02-b022",
+            "c02-b023",
+            "c02-b024",
+            "c02-b025",
+            "c02-b026",
+            "c02-b027",
+            "c02-b028",
+            "c02-b029",
+            "c02-b030",
+            "c02-b031",
+            "c02-b032"
+          ],
+          "words": 331
+        },
+        {
+          "pageId": "c02-page-05",
+          "firstBlockId": "c02-b033",
+          "lastBlockId": "c02-b038",
+          "blockIds": [
+            "c02-b033",
+            "c02-b034",
+            "c02-b035",
+            "c02-b036",
+            "c02-b037",
+            "c02-b038"
+          ],
+          "words": 315
+        },
+        {
+          "pageId": "c02-page-06",
+          "firstBlockId": "c02-b039",
+          "lastBlockId": "c02-b041",
+          "blockIds": [
+            "c02-b039",
+            "c02-b040",
+            "c02-b041"
+          ],
+          "words": 244
+        },
+        {
+          "pageId": "c02-page-07",
+          "firstBlockId": "c02-b042",
+          "lastBlockId": "c02-b043",
+          "blockIds": [
+            "c02-b042",
+            "c02-b043"
+          ],
+          "words": 218
+        },
+        {
+          "pageId": "c02-page-08",
+          "firstBlockId": "c02-b044",
+          "lastBlockId": "c02-b046",
+          "blockIds": [
+            "c02-b044",
+            "c02-b045",
+            "c02-b046"
+          ],
+          "words": 330
+        },
+        {
+          "pageId": "c02-page-09",
+          "firstBlockId": "c02-b047",
+          "lastBlockId": "c02-b049",
+          "blockIds": [
+            "c02-b047",
+            "c02-b048",
+            "c02-b049"
+          ],
+          "words": 179
+        },
+        {
+          "pageId": "c02-page-10",
+          "firstBlockId": "c02-b050",
+          "lastBlockId": "c02-b052",
+          "blockIds": [
+            "c02-b050",
+            "c02-b051",
+            "c02-b052"
+          ],
+          "words": 328
+        },
+        {
+          "pageId": "c02-page-11",
+          "firstBlockId": "c02-b053",
+          "lastBlockId": "c02-b055",
+          "blockIds": [
+            "c02-b053",
+            "c02-b054",
+            "c02-b055"
+          ],
+          "words": 281
+        },
+        {
+          "pageId": "c02-page-12",
+          "firstBlockId": "c02-b056",
+          "lastBlockId": "c02-b058",
+          "blockIds": [
+            "c02-b056",
+            "c02-b057",
+            "c02-b058"
+          ],
+          "words": 323
+        },
+        {
+          "pageId": "c02-page-13",
+          "firstBlockId": "c02-b059",
+          "lastBlockId": "c02-b068",
+          "blockIds": [
+            "c02-b059",
+            "c02-b060",
+            "c02-b061",
+            "c02-b062",
+            "c02-b063",
+            "c02-b064",
+            "c02-b065",
+            "c02-b066",
+            "c02-b067",
+            "c02-b068"
+          ],
+          "words": 332
+        },
+        {
+          "pageId": "c02-page-14",
+          "firstBlockId": "c02-b069",
+          "lastBlockId": "c02-b074",
+          "blockIds": [
+            "c02-b069",
+            "c02-b070",
+            "c02-b071",
+            "c02-b072",
+            "c02-b073",
+            "c02-b074"
+          ],
+          "words": 216
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "part": 1,
+      "title": "CHAPTER THREE THE LAURENCE BOY",
+      "sourcePath": "classic/chapter-03.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 39,
+        "pdfLeaf": 47
+      },
+      "pages": [
+        {
+          "pageId": "c03-page-01",
+          "firstBlockId": "c03-b001",
+          "lastBlockId": "c03-b008",
+          "blockIds": [
+            "c03-b001",
+            "c03-b002",
+            "c03-b003",
+            "c03-b004",
+            "c03-b005",
+            "c03-b006",
+            "c03-b007",
+            "c03-b008"
+          ],
+          "words": 325
+        },
+        {
+          "pageId": "c03-page-02",
+          "firstBlockId": "c03-b009",
+          "lastBlockId": "c03-b018",
+          "blockIds": [
+            "c03-b009",
+            "c03-b010",
+            "c03-b011",
+            "c03-b012",
+            "c03-b013",
+            "c03-b014",
+            "c03-b015",
+            "c03-b016",
+            "c03-b017",
+            "c03-b018"
+          ],
+          "words": 309
+        },
+        {
+          "pageId": "c03-page-03",
+          "firstBlockId": "c03-b019",
+          "lastBlockId": "c03-b029",
+          "blockIds": [
+            "c03-b019",
+            "c03-b020",
+            "c03-b021",
+            "c03-b022",
+            "c03-b023",
+            "c03-b024",
+            "c03-b025",
+            "c03-b026",
+            "c03-b027",
+            "c03-b028",
+            "c03-b029"
+          ],
+          "words": 333
+        },
+        {
+          "pageId": "c03-page-04",
+          "firstBlockId": "c03-b030",
+          "lastBlockId": "c03-b036",
+          "blockIds": [
+            "c03-b030",
+            "c03-b031",
+            "c03-b032",
+            "c03-b033",
+            "c03-b034",
+            "c03-b035",
+            "c03-b036"
+          ],
+          "words": 328
+        },
+        {
+          "pageId": "c03-page-05",
+          "firstBlockId": "c03-b037",
+          "lastBlockId": "c03-b039",
+          "blockIds": [
+            "c03-b037",
+            "c03-b038",
+            "c03-b039"
+          ],
+          "words": 325
+        },
+        {
+          "pageId": "c03-page-06",
+          "firstBlockId": "c03-b040",
+          "lastBlockId": "c03-b058",
+          "blockIds": [
+            "c03-b040",
+            "c03-b041",
+            "c03-b042",
+            "c03-b043",
+            "c03-b044",
+            "c03-b045",
+            "c03-b046",
+            "c03-b047",
+            "c03-b048",
+            "c03-b049",
+            "c03-b050",
+            "c03-b051",
+            "c03-b052",
+            "c03-b053",
+            "c03-b054",
+            "c03-b055",
+            "c03-b056",
+            "c03-b057",
+            "c03-b058"
+          ],
+          "words": 327
+        },
+        {
+          "pageId": "c03-page-07",
+          "firstBlockId": "c03-b059",
+          "lastBlockId": "c03-b072",
+          "blockIds": [
+            "c03-b059",
+            "c03-b060",
+            "c03-b061",
+            "c03-b062",
+            "c03-b063",
+            "c03-b064",
+            "c03-b065",
+            "c03-b066",
+            "c03-b067",
+            "c03-b068",
+            "c03-b069",
+            "c03-b070",
+            "c03-b071",
+            "c03-b072"
+          ],
+          "words": 254
+        },
+        {
+          "pageId": "c03-page-08",
+          "firstBlockId": "c03-b073",
+          "lastBlockId": "c03-b083",
+          "blockIds": [
+            "c03-b073",
+            "c03-b074",
+            "c03-b075",
+            "c03-b076",
+            "c03-b077",
+            "c03-b078",
+            "c03-b079",
+            "c03-b080",
+            "c03-b081",
+            "c03-b082",
+            "c03-b083"
+          ],
+          "words": 296
+        },
+        {
+          "pageId": "c03-page-09",
+          "firstBlockId": "c03-b084",
+          "lastBlockId": "c03-b092",
+          "blockIds": [
+            "c03-b084",
+            "c03-b085",
+            "c03-b086",
+            "c03-b087",
+            "c03-b088",
+            "c03-b089",
+            "c03-b090",
+            "c03-b091",
+            "c03-b092"
+          ],
+          "words": 302
+        },
+        {
+          "pageId": "c03-page-10",
+          "firstBlockId": "c03-b093",
+          "lastBlockId": "c03-b103",
+          "blockIds": [
+            "c03-b093",
+            "c03-b094",
+            "c03-b095",
+            "c03-b096",
+            "c03-b097",
+            "c03-b098",
+            "c03-b099",
+            "c03-b100",
+            "c03-b101",
+            "c03-b102",
+            "c03-b103"
+          ],
+          "words": 328
+        },
+        {
+          "pageId": "c03-page-11",
+          "firstBlockId": "c03-b104",
+          "lastBlockId": "c03-b111",
+          "blockIds": [
+            "c03-b104",
+            "c03-b105",
+            "c03-b106",
+            "c03-b107",
+            "c03-b108",
+            "c03-b109",
+            "c03-b110",
+            "c03-b111"
+          ],
+          "words": 332
+        },
+        {
+          "pageId": "c03-page-12",
+          "firstBlockId": "c03-b112",
+          "lastBlockId": "c03-b122",
+          "blockIds": [
+            "c03-b112",
+            "c03-b113",
+            "c03-b114",
+            "c03-b115",
+            "c03-b116",
+            "c03-b117",
+            "c03-b118",
+            "c03-b119",
+            "c03-b120",
+            "c03-b121",
+            "c03-b122"
+          ],
+          "words": 336
+        },
+        {
+          "pageId": "c03-page-13",
+          "firstBlockId": "c03-b123",
+          "lastBlockId": "c03-b124",
+          "blockIds": [
+            "c03-b123",
+            "c03-b124"
+          ],
+          "words": 94
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "part": 1,
+      "title": "CHAPTER FOUR BURDENS",
+      "sourcePath": "classic/chapter-04.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 54,
+        "pdfLeaf": 62
+      },
+      "pages": [
+        {
+          "pageId": "c04-page-01",
+          "firstBlockId": "c04-b001",
+          "lastBlockId": "c04-b006",
+          "blockIds": [
+            "c04-b001",
+            "c04-b002",
+            "c04-b003",
+            "c04-b004",
+            "c04-b005",
+            "c04-b006"
+          ],
+          "words": 324
+        },
+        {
+          "pageId": "c04-page-02",
+          "firstBlockId": "c04-b007",
+          "lastBlockId": "c04-b016",
+          "blockIds": [
+            "c04-b007",
+            "c04-b008",
+            "c04-b009",
+            "c04-b010",
+            "c04-b011",
+            "c04-b012",
+            "c04-b013",
+            "c04-b014",
+            "c04-b015",
+            "c04-b016"
+          ],
+          "words": 332
+        },
+        {
+          "pageId": "c04-page-03",
+          "firstBlockId": "c04-b017",
+          "lastBlockId": "c04-b025",
+          "blockIds": [
+            "c04-b017",
+            "c04-b018",
+            "c04-b019",
+            "c04-b020",
+            "c04-b021",
+            "c04-b022",
+            "c04-b023",
+            "c04-b024",
+            "c04-b025"
+          ],
+          "words": 337
+        },
+        {
+          "pageId": "c04-page-04",
+          "firstBlockId": "c04-b026",
+          "lastBlockId": "c04-b028",
+          "blockIds": [
+            "c04-b026",
+            "c04-b027",
+            "c04-b028"
+          ],
+          "words": 296
+        },
+        {
+          "pageId": "c04-page-05",
+          "firstBlockId": "c04-b029",
+          "lastBlockId": "c04-b032",
+          "blockIds": [
+            "c04-b029",
+            "c04-b030",
+            "c04-b031",
+            "c04-b032"
+          ],
+          "words": 320
+        },
+        {
+          "pageId": "c04-page-06",
+          "firstBlockId": "c04-b033",
+          "lastBlockId": "c04-b034",
+          "blockIds": [
+            "c04-b033",
+            "c04-b034"
+          ],
+          "words": 209
+        },
+        {
+          "pageId": "c04-page-07",
+          "firstBlockId": "c04-b035",
+          "lastBlockId": "c04-b035",
+          "blockIds": [
+            "c04-b035"
+          ],
+          "words": 386
+        },
+        {
+          "pageId": "c04-page-08",
+          "firstBlockId": "c04-b036",
+          "lastBlockId": "c04-b038",
+          "blockIds": [
+            "c04-b036",
+            "c04-b037",
+            "c04-b038"
+          ],
+          "words": 292
+        },
+        {
+          "pageId": "c04-page-09",
+          "firstBlockId": "c04-b039",
+          "lastBlockId": "c04-b040",
+          "blockIds": [
+            "c04-b039",
+            "c04-b040"
+          ],
+          "words": 278
+        },
+        {
+          "pageId": "c04-page-10",
+          "firstBlockId": "c04-b041",
+          "lastBlockId": "c04-b045",
+          "blockIds": [
+            "c04-b041",
+            "c04-b042",
+            "c04-b043",
+            "c04-b044",
+            "c04-b045"
+          ],
+          "words": 315
+        },
+        {
+          "pageId": "c04-page-11",
+          "firstBlockId": "c04-b046",
+          "lastBlockId": "c04-b051",
+          "blockIds": [
+            "c04-b046",
+            "c04-b047",
+            "c04-b048",
+            "c04-b049",
+            "c04-b050",
+            "c04-b051"
+          ],
+          "words": 305
+        },
+        {
+          "pageId": "c04-page-12",
+          "firstBlockId": "c04-b052",
+          "lastBlockId": "c04-b054",
+          "blockIds": [
+            "c04-b052",
+            "c04-b053",
+            "c04-b054"
+          ],
+          "words": 303
+        },
+        {
+          "pageId": "c04-page-13",
+          "firstBlockId": "c04-b055",
+          "lastBlockId": "c04-b056",
+          "blockIds": [
+            "c04-b055",
+            "c04-b056"
+          ],
+          "words": 282
+        },
+        {
+          "pageId": "c04-page-14",
+          "firstBlockId": "c04-b057",
+          "lastBlockId": "c04-b063",
+          "blockIds": [
+            "c04-b057",
+            "c04-b058",
+            "c04-b059",
+            "c04-b060",
+            "c04-b061",
+            "c04-b062",
+            "c04-b063"
+          ],
+          "words": 316
+        },
+        {
+          "pageId": "c04-page-15",
+          "firstBlockId": "c04-b064",
+          "lastBlockId": "c04-b066",
+          "blockIds": [
+            "c04-b064",
+            "c04-b065",
+            "c04-b066"
+          ],
+          "words": 320
+        },
+        {
+          "pageId": "c04-page-16",
+          "firstBlockId": "c04-b067",
+          "lastBlockId": "c04-b070",
+          "blockIds": [
+            "c04-b067",
+            "c04-b068",
+            "c04-b069",
+            "c04-b070"
+          ],
+          "words": 146
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "part": 1,
+      "title": "CHAPTER FIVE BEING NEIGHBORLY",
+      "sourcePath": "classic/chapter-05.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 71,
+        "pdfLeaf": 79
+      },
+      "pages": [
+        {
+          "pageId": "c05-page-01",
+          "firstBlockId": "c05-b001",
+          "lastBlockId": "c05-b006",
+          "blockIds": [
+            "c05-b001",
+            "c05-b002",
+            "c05-b003",
+            "c05-b004",
+            "c05-b005",
+            "c05-b006"
+          ],
+          "words": 323
+        },
+        {
+          "pageId": "c05-page-02",
+          "firstBlockId": "c05-b007",
+          "lastBlockId": "c05-b010",
+          "blockIds": [
+            "c05-b007",
+            "c05-b008",
+            "c05-b009",
+            "c05-b010"
+          ],
+          "words": 303
+        },
+        {
+          "pageId": "c05-page-03",
+          "firstBlockId": "c05-b011",
+          "lastBlockId": "c05-b028",
+          "blockIds": [
+            "c05-b011",
+            "c05-b012",
+            "c05-b013",
+            "c05-b014",
+            "c05-b015",
+            "c05-b016",
+            "c05-b017",
+            "c05-b018",
+            "c05-b019",
+            "c05-b020",
+            "c05-b021",
+            "c05-b022",
+            "c05-b023",
+            "c05-b024",
+            "c05-b025",
+            "c05-b026",
+            "c05-b027",
+            "c05-b028"
+          ],
+          "words": 329
+        },
+        {
+          "pageId": "c05-page-04",
+          "firstBlockId": "c05-b029",
+          "lastBlockId": "c05-b035",
+          "blockIds": [
+            "c05-b029",
+            "c05-b030",
+            "c05-b031",
+            "c05-b032",
+            "c05-b033",
+            "c05-b034",
+            "c05-b035"
+          ],
+          "words": 296
+        },
+        {
+          "pageId": "c05-page-05",
+          "firstBlockId": "c05-b036",
+          "lastBlockId": "c05-b045",
+          "blockIds": [
+            "c05-b036",
+            "c05-b037",
+            "c05-b038",
+            "c05-b039",
+            "c05-b040",
+            "c05-b041",
+            "c05-b042",
+            "c05-b043",
+            "c05-b044",
+            "c05-b045"
+          ],
+          "words": 318
+        },
+        {
+          "pageId": "c05-page-06",
+          "firstBlockId": "c05-b046",
+          "lastBlockId": "c05-b051",
+          "blockIds": [
+            "c05-b046",
+            "c05-b047",
+            "c05-b048",
+            "c05-b049",
+            "c05-b050",
+            "c05-b051"
+          ],
+          "words": 334
+        },
+        {
+          "pageId": "c05-page-07",
+          "firstBlockId": "c05-b052",
+          "lastBlockId": "c05-b059",
+          "blockIds": [
+            "c05-b052",
+            "c05-b053",
+            "c05-b054",
+            "c05-b055",
+            "c05-b056",
+            "c05-b057",
+            "c05-b058",
+            "c05-b059"
+          ],
+          "words": 320
+        },
+        {
+          "pageId": "c05-page-08",
+          "firstBlockId": "c05-b060",
+          "lastBlockId": "c05-b068",
+          "blockIds": [
+            "c05-b060",
+            "c05-b061",
+            "c05-b062",
+            "c05-b063",
+            "c05-b064",
+            "c05-b065",
+            "c05-b066",
+            "c05-b067",
+            "c05-b068"
+          ],
+          "words": 306
+        },
+        {
+          "pageId": "c05-page-09",
+          "firstBlockId": "c05-b069",
+          "lastBlockId": "c05-b082",
+          "blockIds": [
+            "c05-b069",
+            "c05-b070",
+            "c05-b071",
+            "c05-b072",
+            "c05-b073",
+            "c05-b074",
+            "c05-b075",
+            "c05-b076",
+            "c05-b077",
+            "c05-b078",
+            "c05-b079",
+            "c05-b080",
+            "c05-b081",
+            "c05-b082"
+          ],
+          "words": 335
+        },
+        {
+          "pageId": "c05-page-10",
+          "firstBlockId": "c05-b083",
+          "lastBlockId": "c05-b094",
+          "blockIds": [
+            "c05-b083",
+            "c05-b084",
+            "c05-b085",
+            "c05-b086",
+            "c05-b087",
+            "c05-b088",
+            "c05-b089",
+            "c05-b090",
+            "c05-b091",
+            "c05-b092",
+            "c05-b093",
+            "c05-b094"
+          ],
+          "words": 304
+        },
+        {
+          "pageId": "c05-page-11",
+          "firstBlockId": "c05-b095",
+          "lastBlockId": "c05-b099",
+          "blockIds": [
+            "c05-b095",
+            "c05-b096",
+            "c05-b097",
+            "c05-b098",
+            "c05-b099"
+          ],
+          "words": 220
+        },
+        {
+          "pageId": "c05-page-12",
+          "firstBlockId": "c05-b100",
+          "lastBlockId": "c05-b107",
+          "blockIds": [
+            "c05-b100",
+            "c05-b101",
+            "c05-b102",
+            "c05-b103",
+            "c05-b104",
+            "c05-b105",
+            "c05-b106",
+            "c05-b107"
+          ],
+          "words": 292
+        },
+        {
+          "pageId": "c05-page-13",
+          "firstBlockId": "c05-b108",
+          "lastBlockId": "c05-b120",
+          "blockIds": [
+            "c05-b108",
+            "c05-b109",
+            "c05-b110",
+            "c05-b111",
+            "c05-b112",
+            "c05-b113",
+            "c05-b114",
+            "c05-b115",
+            "c05-b116",
+            "c05-b117",
+            "c05-b118",
+            "c05-b119",
+            "c05-b120"
+          ],
+          "words": 258
+        },
+        {
+          "pageId": "c05-page-14",
+          "firstBlockId": "c05-b121",
+          "lastBlockId": "c05-b130",
+          "blockIds": [
+            "c05-b121",
+            "c05-b122",
+            "c05-b123",
+            "c05-b124",
+            "c05-b125",
+            "c05-b126",
+            "c05-b127",
+            "c05-b128",
+            "c05-b129",
+            "c05-b130"
+          ],
+          "words": 316
+        },
+        {
+          "pageId": "c05-page-15",
+          "firstBlockId": "c05-b131",
+          "lastBlockId": "c05-b135",
+          "blockIds": [
+            "c05-b131",
+            "c05-b132",
+            "c05-b133",
+            "c05-b134",
+            "c05-b135"
+          ],
+          "words": 180
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "part": 1,
+      "title": "CHAPTER SIX BETH FINDS THE PALACE BEAUTIFUL",
+      "sourcePath": "classic/chapter-06.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 88,
+        "pdfLeaf": 96
+      },
+      "pages": [
+        {
+          "pageId": "c06-page-01",
+          "firstBlockId": "c06-b001",
+          "lastBlockId": "c06-b002",
+          "blockIds": [
+            "c06-b001",
+            "c06-b002"
+          ],
+          "words": 285
+        },
+        {
+          "pageId": "c06-page-02",
+          "firstBlockId": "c06-b003",
+          "lastBlockId": "c06-b004",
+          "blockIds": [
+            "c06-b003",
+            "c06-b004"
+          ],
+          "words": 173
+        },
+        {
+          "pageId": "c06-page-03",
+          "firstBlockId": "c06-b005",
+          "lastBlockId": "c06-b007",
+          "blockIds": [
+            "c06-b005",
+            "c06-b006",
+            "c06-b007"
+          ],
+          "words": 337
+        },
+        {
+          "pageId": "c06-page-04",
+          "firstBlockId": "c06-b008",
+          "lastBlockId": "c06-b016",
+          "blockIds": [
+            "c06-b008",
+            "c06-b009",
+            "c06-b010",
+            "c06-b011",
+            "c06-b012",
+            "c06-b013",
+            "c06-b014",
+            "c06-b015",
+            "c06-b016"
+          ],
+          "words": 301
+        },
+        {
+          "pageId": "c06-page-05",
+          "firstBlockId": "c06-b017",
+          "lastBlockId": "c06-b018",
+          "blockIds": [
+            "c06-b017",
+            "c06-b018"
+          ],
+          "words": 191
+        },
+        {
+          "pageId": "c06-page-06",
+          "firstBlockId": "c06-b019",
+          "lastBlockId": "c06-b022",
+          "blockIds": [
+            "c06-b019",
+            "c06-b020",
+            "c06-b021",
+            "c06-b022"
+          ],
+          "words": 337
+        },
+        {
+          "pageId": "c06-page-07",
+          "firstBlockId": "c06-b023",
+          "lastBlockId": "c06-b031",
+          "blockIds": [
+            "c06-b023",
+            "c06-b024",
+            "c06-b025",
+            "c06-b026",
+            "c06-b027",
+            "c06-b028",
+            "c06-b029",
+            "c06-b030",
+            "c06-b031"
+          ],
+          "words": 323
+        },
+        {
+          "pageId": "c06-page-08",
+          "firstBlockId": "c06-b032",
+          "lastBlockId": "c06-b038",
+          "blockIds": [
+            "c06-b032",
+            "c06-b033",
+            "c06-b034",
+            "c06-b035",
+            "c06-b036",
+            "c06-b037",
+            "c06-b038"
+          ],
+          "words": 327
+        },
+        {
+          "pageId": "c06-page-09",
+          "firstBlockId": "c06-b039",
+          "lastBlockId": "c06-b042",
+          "blockIds": [
+            "c06-b039",
+            "c06-b040",
+            "c06-b041",
+            "c06-b042"
+          ],
+          "words": 225
+        },
+        {
+          "pageId": "c06-page-10",
+          "firstBlockId": "c06-b043",
+          "lastBlockId": "c06-b044",
+          "blockIds": [
+            "c06-b043",
+            "c06-b044"
+          ],
+          "words": 192
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "part": 1,
+      "title": "CHAPTER SEVEN AMY’S VALLEY OF HUMILIATION",
+      "sourcePath": "classic/chapter-07.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 98,
+        "pdfLeaf": 106
+      },
+      "pages": [
+        {
+          "pageId": "c07-page-01",
+          "firstBlockId": "c07-b001",
+          "lastBlockId": "c07-b010",
+          "blockIds": [
+            "c07-b001",
+            "c07-b002",
+            "c07-b003",
+            "c07-b004",
+            "c07-b005",
+            "c07-b006",
+            "c07-b007",
+            "c07-b008",
+            "c07-b009",
+            "c07-b010"
+          ],
+          "words": 261
+        },
+        {
+          "pageId": "c07-page-02",
+          "firstBlockId": "c07-b011",
+          "lastBlockId": "c07-b015",
+          "blockIds": [
+            "c07-b011",
+            "c07-b012",
+            "c07-b013",
+            "c07-b014",
+            "c07-b015"
+          ],
+          "words": 209
+        },
+        {
+          "pageId": "c07-page-03",
+          "firstBlockId": "c07-b016",
+          "lastBlockId": "c07-b017",
+          "blockIds": [
+            "c07-b016",
+            "c07-b017"
+          ],
+          "words": 281
+        },
+        {
+          "pageId": "c07-page-04",
+          "firstBlockId": "c07-b018",
+          "lastBlockId": "c07-b023",
+          "blockIds": [
+            "c07-b018",
+            "c07-b019",
+            "c07-b020",
+            "c07-b021",
+            "c07-b022",
+            "c07-b023"
+          ],
+          "words": 330
+        },
+        {
+          "pageId": "c07-page-05",
+          "firstBlockId": "c07-b024",
+          "lastBlockId": "c07-b035",
+          "blockIds": [
+            "c07-b024",
+            "c07-b025",
+            "c07-b026",
+            "c07-b027",
+            "c07-b028",
+            "c07-b029",
+            "c07-b030",
+            "c07-b031",
+            "c07-b032",
+            "c07-b033",
+            "c07-b034",
+            "c07-b035"
+          ],
+          "words": 280
+        },
+        {
+          "pageId": "c07-page-06",
+          "firstBlockId": "c07-b036",
+          "lastBlockId": "c07-b039",
+          "blockIds": [
+            "c07-b036",
+            "c07-b037",
+            "c07-b038",
+            "c07-b039"
+          ],
+          "words": 307
+        },
+        {
+          "pageId": "c07-page-07",
+          "firstBlockId": "c07-b040",
+          "lastBlockId": "c07-b043",
+          "blockIds": [
+            "c07-b040",
+            "c07-b041",
+            "c07-b042",
+            "c07-b043"
+          ],
+          "words": 276
+        },
+        {
+          "pageId": "c07-page-08",
+          "firstBlockId": "c07-b044",
+          "lastBlockId": "c07-b049",
+          "blockIds": [
+            "c07-b044",
+            "c07-b045",
+            "c07-b046",
+            "c07-b047",
+            "c07-b048",
+            "c07-b049"
+          ],
+          "words": 336
+        },
+        {
+          "pageId": "c07-page-09",
+          "firstBlockId": "c07-b050",
+          "lastBlockId": "c07-b059",
+          "blockIds": [
+            "c07-b050",
+            "c07-b051",
+            "c07-b052",
+            "c07-b053",
+            "c07-b054",
+            "c07-b055",
+            "c07-b056",
+            "c07-b057",
+            "c07-b058",
+            "c07-b059"
+          ],
+          "words": 337
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "part": 1,
+      "title": "CHAPTER EIGHT JO MEETS APOLLYON",
+      "sourcePath": "classic/chapter-08.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 108,
+        "pdfLeaf": 116
+      },
+      "pages": [
+        {
+          "pageId": "c08-page-01",
+          "firstBlockId": "c08-b001",
+          "lastBlockId": "c08-b009",
+          "blockIds": [
+            "c08-b001",
+            "c08-b002",
+            "c08-b003",
+            "c08-b004",
+            "c08-b005",
+            "c08-b006",
+            "c08-b007",
+            "c08-b008",
+            "c08-b009"
+          ],
+          "words": 330
+        },
+        {
+          "pageId": "c08-page-02",
+          "firstBlockId": "c08-b010",
+          "lastBlockId": "c08-b016",
+          "blockIds": [
+            "c08-b010",
+            "c08-b011",
+            "c08-b012",
+            "c08-b013",
+            "c08-b014",
+            "c08-b015",
+            "c08-b016"
+          ],
+          "words": 315
+        },
+        {
+          "pageId": "c08-page-03",
+          "firstBlockId": "c08-b017",
+          "lastBlockId": "c08-b018",
+          "blockIds": [
+            "c08-b017",
+            "c08-b018"
+          ],
+          "words": 336
+        },
+        {
+          "pageId": "c08-page-04",
+          "firstBlockId": "c08-b019",
+          "lastBlockId": "c08-b035",
+          "blockIds": [
+            "c08-b019",
+            "c08-b020",
+            "c08-b021",
+            "c08-b022",
+            "c08-b023",
+            "c08-b024",
+            "c08-b025",
+            "c08-b026",
+            "c08-b027",
+            "c08-b028",
+            "c08-b029",
+            "c08-b030",
+            "c08-b031",
+            "c08-b032",
+            "c08-b033",
+            "c08-b034",
+            "c08-b035"
+          ],
+          "words": 326
+        },
+        {
+          "pageId": "c08-page-05",
+          "firstBlockId": "c08-b036",
+          "lastBlockId": "c08-b039",
+          "blockIds": [
+            "c08-b036",
+            "c08-b037",
+            "c08-b038",
+            "c08-b039"
+          ],
+          "words": 226
+        },
+        {
+          "pageId": "c08-page-06",
+          "firstBlockId": "c08-b040",
+          "lastBlockId": "c08-b043",
+          "blockIds": [
+            "c08-b040",
+            "c08-b041",
+            "c08-b042",
+            "c08-b043"
+          ],
+          "words": 253
+        },
+        {
+          "pageId": "c08-page-07",
+          "firstBlockId": "c08-b044",
+          "lastBlockId": "c08-b049",
+          "blockIds": [
+            "c08-b044",
+            "c08-b045",
+            "c08-b046",
+            "c08-b047",
+            "c08-b048",
+            "c08-b049"
+          ],
+          "words": 301
+        },
+        {
+          "pageId": "c08-page-08",
+          "firstBlockId": "c08-b050",
+          "lastBlockId": "c08-b054",
+          "blockIds": [
+            "c08-b050",
+            "c08-b051",
+            "c08-b052",
+            "c08-b053",
+            "c08-b054"
+          ],
+          "words": 217
+        },
+        {
+          "pageId": "c08-page-09",
+          "firstBlockId": "c08-b055",
+          "lastBlockId": "c08-b059",
+          "blockIds": [
+            "c08-b055",
+            "c08-b056",
+            "c08-b057",
+            "c08-b058",
+            "c08-b059"
+          ],
+          "words": 339
+        },
+        {
+          "pageId": "c08-page-10",
+          "firstBlockId": "c08-b060",
+          "lastBlockId": "c08-b067",
+          "blockIds": [
+            "c08-b060",
+            "c08-b061",
+            "c08-b062",
+            "c08-b063",
+            "c08-b064",
+            "c08-b065",
+            "c08-b066",
+            "c08-b067"
+          ],
+          "words": 338
+        },
+        {
+          "pageId": "c08-page-11",
+          "firstBlockId": "c08-b068",
+          "lastBlockId": "c08-b074",
+          "blockIds": [
+            "c08-b068",
+            "c08-b069",
+            "c08-b070",
+            "c08-b071",
+            "c08-b072",
+            "c08-b073",
+            "c08-b074"
+          ],
+          "words": 308
+        },
+        {
+          "pageId": "c08-page-12",
+          "firstBlockId": "c08-b075",
+          "lastBlockId": "c08-b079",
+          "blockIds": [
+            "c08-b075",
+            "c08-b076",
+            "c08-b077",
+            "c08-b078",
+            "c08-b079"
+          ],
+          "words": 324
+        },
+        {
+          "pageId": "c08-page-13",
+          "firstBlockId": "c08-b080",
+          "lastBlockId": "c08-b086",
+          "blockIds": [
+            "c08-b080",
+            "c08-b081",
+            "c08-b082",
+            "c08-b083",
+            "c08-b084",
+            "c08-b085",
+            "c08-b086"
+          ],
+          "words": 250
+        },
+        {
+          "pageId": "c08-page-14",
+          "firstBlockId": "c08-b087",
+          "lastBlockId": "c08-b089",
+          "blockIds": [
+            "c08-b087",
+            "c08-b088",
+            "c08-b089"
+          ],
+          "words": 304
+        },
+        {
+          "pageId": "c08-page-15",
+          "firstBlockId": "c08-b090",
+          "lastBlockId": "c08-b091",
+          "blockIds": [
+            "c08-b090",
+            "c08-b091"
+          ],
+          "words": 99
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "part": 1,
+      "title": "CHAPTER NINE MEG GOES TO VANITY FAIR",
+      "sourcePath": "classic/chapter-09.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 124,
+        "pdfLeaf": 134
+      },
+      "pages": [
+        {
+          "pageId": "c09-page-01",
+          "firstBlockId": "c09-b001",
+          "lastBlockId": "c09-b008",
+          "blockIds": [
+            "c09-b001",
+            "c09-b002",
+            "c09-b003",
+            "c09-b004",
+            "c09-b005",
+            "c09-b006",
+            "c09-b007",
+            "c09-b008"
+          ],
+          "words": 327
+        },
+        {
+          "pageId": "c09-page-02",
+          "firstBlockId": "c09-b009",
+          "lastBlockId": "c09-b013",
+          "blockIds": [
+            "c09-b009",
+            "c09-b010",
+            "c09-b011",
+            "c09-b012",
+            "c09-b013"
+          ],
+          "words": 320
+        },
+        {
+          "pageId": "c09-page-03",
+          "firstBlockId": "c09-b014",
+          "lastBlockId": "c09-b019",
+          "blockIds": [
+            "c09-b014",
+            "c09-b015",
+            "c09-b016",
+            "c09-b017",
+            "c09-b018",
+            "c09-b019"
+          ],
+          "words": 262
+        },
+        {
+          "pageId": "c09-page-04",
+          "firstBlockId": "c09-b020",
+          "lastBlockId": "c09-b021",
+          "blockIds": [
+            "c09-b020",
+            "c09-b021"
+          ],
+          "words": 327
+        },
+        {
+          "pageId": "c09-page-05",
+          "firstBlockId": "c09-b022",
+          "lastBlockId": "c09-b027",
+          "blockIds": [
+            "c09-b022",
+            "c09-b023",
+            "c09-b024",
+            "c09-b025",
+            "c09-b026",
+            "c09-b027"
+          ],
+          "words": 310
+        },
+        {
+          "pageId": "c09-page-06",
+          "firstBlockId": "c09-b028",
+          "lastBlockId": "c09-b033",
+          "blockIds": [
+            "c09-b028",
+            "c09-b029",
+            "c09-b030",
+            "c09-b031",
+            "c09-b032",
+            "c09-b033"
+          ],
+          "words": 307
+        },
+        {
+          "pageId": "c09-page-07",
+          "firstBlockId": "c09-b034",
+          "lastBlockId": "c09-b035",
+          "blockIds": [
+            "c09-b034",
+            "c09-b035"
+          ],
+          "words": 88
+        },
+        {
+          "pageId": "c09-page-08",
+          "firstBlockId": "c09-b036",
+          "lastBlockId": "c09-b036",
+          "blockIds": [
+            "c09-b036"
+          ],
+          "words": 277
+        },
+        {
+          "pageId": "c09-page-09",
+          "firstBlockId": "c09-b037",
+          "lastBlockId": "c09-b049",
+          "blockIds": [
+            "c09-b037",
+            "c09-b038",
+            "c09-b039",
+            "c09-b040",
+            "c09-b041",
+            "c09-b042",
+            "c09-b043",
+            "c09-b044",
+            "c09-b045",
+            "c09-b046",
+            "c09-b047",
+            "c09-b048",
+            "c09-b049"
+          ],
+          "words": 334
+        },
+        {
+          "pageId": "c09-page-10",
+          "firstBlockId": "c09-b050",
+          "lastBlockId": "c09-b061",
+          "blockIds": [
+            "c09-b050",
+            "c09-b051",
+            "c09-b052",
+            "c09-b053",
+            "c09-b054",
+            "c09-b055",
+            "c09-b056",
+            "c09-b057",
+            "c09-b058",
+            "c09-b059",
+            "c09-b060",
+            "c09-b061"
+          ],
+          "words": 340
+        },
+        {
+          "pageId": "c09-page-11",
+          "firstBlockId": "c09-b062",
+          "lastBlockId": "c09-b066",
+          "blockIds": [
+            "c09-b062",
+            "c09-b063",
+            "c09-b064",
+            "c09-b065",
+            "c09-b066"
+          ],
+          "words": 335
+        },
+        {
+          "pageId": "c09-page-12",
+          "firstBlockId": "c09-b067",
+          "lastBlockId": "c09-b070",
+          "blockIds": [
+            "c09-b067",
+            "c09-b068",
+            "c09-b069",
+            "c09-b070"
+          ],
+          "words": 294
+        },
+        {
+          "pageId": "c09-page-13",
+          "firstBlockId": "c09-b071",
+          "lastBlockId": "c09-b076",
+          "blockIds": [
+            "c09-b071",
+            "c09-b072",
+            "c09-b073",
+            "c09-b074",
+            "c09-b075",
+            "c09-b076"
+          ],
+          "words": 320
+        },
+        {
+          "pageId": "c09-page-14",
+          "firstBlockId": "c09-b077",
+          "lastBlockId": "c09-b090",
+          "blockIds": [
+            "c09-b077",
+            "c09-b078",
+            "c09-b079",
+            "c09-b080",
+            "c09-b081",
+            "c09-b082",
+            "c09-b083",
+            "c09-b084",
+            "c09-b085",
+            "c09-b086",
+            "c09-b087",
+            "c09-b088",
+            "c09-b089",
+            "c09-b090"
+          ],
+          "words": 306
+        },
+        {
+          "pageId": "c09-page-15",
+          "firstBlockId": "c09-b091",
+          "lastBlockId": "c09-b102",
+          "blockIds": [
+            "c09-b091",
+            "c09-b092",
+            "c09-b093",
+            "c09-b094",
+            "c09-b095",
+            "c09-b096",
+            "c09-b097",
+            "c09-b098",
+            "c09-b099",
+            "c09-b100",
+            "c09-b101",
+            "c09-b102"
+          ],
+          "words": 315
+        },
+        {
+          "pageId": "c09-page-16",
+          "firstBlockId": "c09-b103",
+          "lastBlockId": "c09-b112",
+          "blockIds": [
+            "c09-b103",
+            "c09-b104",
+            "c09-b105",
+            "c09-b106",
+            "c09-b107",
+            "c09-b108",
+            "c09-b109",
+            "c09-b110",
+            "c09-b111",
+            "c09-b112"
+          ],
+          "words": 332
+        },
+        {
+          "pageId": "c09-page-17",
+          "firstBlockId": "c09-b113",
+          "lastBlockId": "c09-b121",
+          "blockIds": [
+            "c09-b113",
+            "c09-b114",
+            "c09-b115",
+            "c09-b116",
+            "c09-b117",
+            "c09-b118",
+            "c09-b119",
+            "c09-b120",
+            "c09-b121"
+          ],
+          "words": 304
+        },
+        {
+          "pageId": "c09-page-18",
+          "firstBlockId": "c09-b122",
+          "lastBlockId": "c09-b130",
+          "blockIds": [
+            "c09-b122",
+            "c09-b123",
+            "c09-b124",
+            "c09-b125",
+            "c09-b126",
+            "c09-b127",
+            "c09-b128",
+            "c09-b129",
+            "c09-b130"
+          ],
+          "words": 332
+        },
+        {
+          "pageId": "c09-page-19",
+          "firstBlockId": "c09-b131",
+          "lastBlockId": "c09-b136",
+          "blockIds": [
+            "c09-b131",
+            "c09-b132",
+            "c09-b133",
+            "c09-b134",
+            "c09-b135",
+            "c09-b136"
+          ],
+          "words": 303
+        },
+        {
+          "pageId": "c09-page-20",
+          "firstBlockId": "c09-b137",
+          "lastBlockId": "c09-b138",
+          "blockIds": [
+            "c09-b137",
+            "c09-b138"
+          ],
+          "words": 146
+        },
+        {
+          "pageId": "c09-page-21",
+          "firstBlockId": "c09-b139",
+          "lastBlockId": "c09-b141",
+          "blockIds": [
+            "c09-b139",
+            "c09-b140",
+            "c09-b141"
+          ],
+          "words": 234
+        },
+        {
+          "pageId": "c09-page-22",
+          "firstBlockId": "c09-b142",
+          "lastBlockId": "c09-b143",
+          "blockIds": [
+            "c09-b142",
+            "c09-b143"
+          ],
+          "words": 147
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "part": 1,
+      "title": "CHAPTER TEN THE P.C. AND P.O.",
+      "sourcePath": "classic/chapter-10.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 147,
+        "pdfLeaf": 159
+      },
+      "pages": [
+        {
+          "pageId": "c10-page-01",
+          "firstBlockId": "c10-b001",
+          "lastBlockId": "c10-b001",
+          "blockIds": [
+            "c10-b001"
+          ],
+          "words": 214
+        },
+        {
+          "pageId": "c10-page-02",
+          "firstBlockId": "c10-b002",
+          "lastBlockId": "c10-b006",
+          "blockIds": [
+            "c10-b002",
+            "c10-b003",
+            "c10-b004",
+            "c10-b005",
+            "c10-b006"
+          ],
+          "words": 291
+        },
+        {
+          "pageId": "c10-page-03",
+          "firstBlockId": "c10-b007",
+          "lastBlockId": "c10-b012",
+          "blockIds": [
+            "c10-b007",
+            "c10-b008",
+            "c10-b009",
+            "c10-b010",
+            "c10-b011",
+            "c10-b012"
+          ],
+          "words": 337
+        },
+        {
+          "pageId": "c10-page-04",
+          "firstBlockId": "c10-b013",
+          "lastBlockId": "c10-b017",
+          "blockIds": [
+            "c10-b013",
+            "c10-b014",
+            "c10-b015",
+            "c10-b016",
+            "c10-b017"
+          ],
+          "words": 305
+        },
+        {
+          "pageId": "c10-page-05",
+          "firstBlockId": "c10-b018",
+          "lastBlockId": "c10-b027",
+          "blockIds": [
+            "c10-b018",
+            "c10-b019",
+            "c10-b020",
+            "c10-b021",
+            "c10-b022",
+            "c10-b023",
+            "c10-b024",
+            "c10-b025",
+            "c10-b026",
+            "c10-b027"
+          ],
+          "words": 296
+        },
+        {
+          "pageId": "c10-page-06",
+          "firstBlockId": "c10-b028",
+          "lastBlockId": "c10-b036",
+          "blockIds": [
+            "c10-b028",
+            "c10-b029",
+            "c10-b030",
+            "c10-b031",
+            "c10-b032",
+            "c10-b033",
+            "c10-b034",
+            "c10-b035",
+            "c10-b036"
+          ],
+          "words": 253
+        },
+        {
+          "pageId": "c10-page-07",
+          "firstBlockId": "c10-b037",
+          "lastBlockId": "c10-b045",
+          "blockIds": [
+            "c10-b037",
+            "c10-b038",
+            "c10-b039",
+            "c10-b040",
+            "c10-b041",
+            "c10-b042",
+            "c10-b043",
+            "c10-b044",
+            "c10-b045"
+          ],
+          "words": 332
+        },
+        {
+          "pageId": "c10-page-08",
+          "firstBlockId": "c10-b046",
+          "lastBlockId": "c10-b059",
+          "blockIds": [
+            "c10-b046",
+            "c10-b047",
+            "c10-b048",
+            "c10-b049",
+            "c10-b050",
+            "c10-b051",
+            "c10-b052",
+            "c10-b053",
+            "c10-b054",
+            "c10-b055",
+            "c10-b056",
+            "c10-b057",
+            "c10-b058",
+            "c10-b059"
+          ],
+          "words": 325
+        },
+        {
+          "pageId": "c10-page-09",
+          "firstBlockId": "c10-b060",
+          "lastBlockId": "c10-b070",
+          "blockIds": [
+            "c10-b060",
+            "c10-b061",
+            "c10-b062",
+            "c10-b063",
+            "c10-b064",
+            "c10-b065",
+            "c10-b066",
+            "c10-b067",
+            "c10-b068",
+            "c10-b069",
+            "c10-b070"
+          ],
+          "words": 325
+        },
+        {
+          "pageId": "c10-page-10",
+          "firstBlockId": "c10-b071",
+          "lastBlockId": "c10-b078",
+          "blockIds": [
+            "c10-b071",
+            "c10-b072",
+            "c10-b073",
+            "c10-b074",
+            "c10-b075",
+            "c10-b076",
+            "c10-b077",
+            "c10-b078"
+          ],
+          "words": 259
+        },
+        {
+          "pageId": "c10-page-11",
+          "firstBlockId": "c10-b079",
+          "lastBlockId": "c10-b081",
+          "blockIds": [
+            "c10-b079",
+            "c10-b080",
+            "c10-b081"
+          ],
+          "words": 288
+        },
+        {
+          "pageId": "c10-page-12",
+          "firstBlockId": "c10-b082",
+          "lastBlockId": "c10-b082",
+          "blockIds": [
+            "c10-b082"
+          ],
+          "words": 105
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "part": 1,
+      "title": "CHAPTER ELEVEN EXPERIMENTS",
+      "sourcePath": "classic/chapter-11.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 158,
+        "pdfLeaf": 170
+      },
+      "pages": [
+        {
+          "pageId": "c11-page-01",
+          "firstBlockId": "c11-b001",
+          "lastBlockId": "c11-b007",
+          "blockIds": [
+            "c11-b001",
+            "c11-b002",
+            "c11-b003",
+            "c11-b004",
+            "c11-b005",
+            "c11-b006",
+            "c11-b007"
+          ],
+          "words": 334
+        },
+        {
+          "pageId": "c11-page-02",
+          "firstBlockId": "c11-b008",
+          "lastBlockId": "c11-b016",
+          "blockIds": [
+            "c11-b008",
+            "c11-b009",
+            "c11-b010",
+            "c11-b011",
+            "c11-b012",
+            "c11-b013",
+            "c11-b014",
+            "c11-b015",
+            "c11-b016"
+          ],
+          "words": 219
+        },
+        {
+          "pageId": "c11-page-03",
+          "firstBlockId": "c11-b017",
+          "lastBlockId": "c11-b017",
+          "blockIds": [
+            "c11-b017"
+          ],
+          "words": 215
+        },
+        {
+          "pageId": "c11-page-04",
+          "firstBlockId": "c11-b018",
+          "lastBlockId": "c11-b018",
+          "blockIds": [
+            "c11-b018"
+          ],
+          "words": 462
+        },
+        {
+          "pageId": "c11-page-05",
+          "firstBlockId": "c11-b019",
+          "lastBlockId": "c11-b026",
+          "blockIds": [
+            "c11-b019",
+            "c11-b020",
+            "c11-b021",
+            "c11-b022",
+            "c11-b023",
+            "c11-b024",
+            "c11-b025",
+            "c11-b026"
+          ],
+          "words": 317
+        },
+        {
+          "pageId": "c11-page-06",
+          "firstBlockId": "c11-b027",
+          "lastBlockId": "c11-b033",
+          "blockIds": [
+            "c11-b027",
+            "c11-b028",
+            "c11-b029",
+            "c11-b030",
+            "c11-b031",
+            "c11-b032",
+            "c11-b033"
+          ],
+          "words": 338
+        },
+        {
+          "pageId": "c11-page-07",
+          "firstBlockId": "c11-b034",
+          "lastBlockId": "c11-b043",
+          "blockIds": [
+            "c11-b034",
+            "c11-b035",
+            "c11-b036",
+            "c11-b037",
+            "c11-b038",
+            "c11-b039",
+            "c11-b040",
+            "c11-b041",
+            "c11-b042",
+            "c11-b043"
+          ],
+          "words": 330
+        },
+        {
+          "pageId": "c11-page-08",
+          "firstBlockId": "c11-b044",
+          "lastBlockId": "c11-b049",
+          "blockIds": [
+            "c11-b044",
+            "c11-b045",
+            "c11-b046",
+            "c11-b047",
+            "c11-b048",
+            "c11-b049"
+          ],
+          "words": 310
+        },
+        {
+          "pageId": "c11-page-09",
+          "firstBlockId": "c11-b050",
+          "lastBlockId": "c11-b051",
+          "blockIds": [
+            "c11-b050",
+            "c11-b051"
+          ],
+          "words": 339
+        },
+        {
+          "pageId": "c11-page-10",
+          "firstBlockId": "c11-b052",
+          "lastBlockId": "c11-b055",
+          "blockIds": [
+            "c11-b052",
+            "c11-b053",
+            "c11-b054",
+            "c11-b055"
+          ],
+          "words": 275
+        },
+        {
+          "pageId": "c11-page-11",
+          "firstBlockId": "c11-b056",
+          "lastBlockId": "c11-b060",
+          "blockIds": [
+            "c11-b056",
+            "c11-b057",
+            "c11-b058",
+            "c11-b059",
+            "c11-b060"
+          ],
+          "words": 309
+        },
+        {
+          "pageId": "c11-page-12",
+          "firstBlockId": "c11-b061",
+          "lastBlockId": "c11-b073",
+          "blockIds": [
+            "c11-b061",
+            "c11-b062",
+            "c11-b063",
+            "c11-b064",
+            "c11-b065",
+            "c11-b066",
+            "c11-b067",
+            "c11-b068",
+            "c11-b069",
+            "c11-b070",
+            "c11-b071",
+            "c11-b072",
+            "c11-b073"
+          ],
+          "words": 321
+        },
+        {
+          "pageId": "c11-page-13",
+          "firstBlockId": "c11-b074",
+          "lastBlockId": "c11-b080",
+          "blockIds": [
+            "c11-b074",
+            "c11-b075",
+            "c11-b076",
+            "c11-b077",
+            "c11-b078",
+            "c11-b079",
+            "c11-b080"
+          ],
+          "words": 313
+        },
+        {
+          "pageId": "c11-page-14",
+          "firstBlockId": "c11-b081",
+          "lastBlockId": "c11-b083",
+          "blockIds": [
+            "c11-b081",
+            "c11-b082",
+            "c11-b083"
+          ],
+          "words": 138
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "part": 1,
+      "title": "CHAPTER TWELVE CAMP LAURENCE",
+      "sourcePath": "classic/chapter-12.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 174,
+        "pdfLeaf": 186
+      },
+      "pages": [
+        {
+          "pageId": "c12-page-01",
+          "firstBlockId": "c12-b001",
+          "lastBlockId": "c12-b008",
+          "blockIds": [
+            "c12-b001",
+            "c12-b002",
+            "c12-b003",
+            "c12-b004",
+            "c12-b005",
+            "c12-b006",
+            "c12-b007",
+            "c12-b008"
+          ],
+          "words": 298
+        },
+        {
+          "pageId": "c12-page-02",
+          "firstBlockId": "c12-b009",
+          "lastBlockId": "c12-b016",
+          "blockIds": [
+            "c12-b009",
+            "c12-b010",
+            "c12-b011",
+            "c12-b012",
+            "c12-b013",
+            "c12-b014",
+            "c12-b015",
+            "c12-b016"
+          ],
+          "words": 335
+        },
+        {
+          "pageId": "c12-page-03",
+          "firstBlockId": "c12-b017",
+          "lastBlockId": "c12-b026",
+          "blockIds": [
+            "c12-b017",
+            "c12-b018",
+            "c12-b019",
+            "c12-b020",
+            "c12-b021",
+            "c12-b022",
+            "c12-b023",
+            "c12-b024",
+            "c12-b025",
+            "c12-b026"
+          ],
+          "words": 301
+        },
+        {
+          "pageId": "c12-page-04",
+          "firstBlockId": "c12-b027",
+          "lastBlockId": "c12-b032",
+          "blockIds": [
+            "c12-b027",
+            "c12-b028",
+            "c12-b029",
+            "c12-b030",
+            "c12-b031",
+            "c12-b032"
+          ],
+          "words": 338
+        },
+        {
+          "pageId": "c12-page-05",
+          "firstBlockId": "c12-b033",
+          "lastBlockId": "c12-b038",
+          "blockIds": [
+            "c12-b033",
+            "c12-b034",
+            "c12-b035",
+            "c12-b036",
+            "c12-b037",
+            "c12-b038"
+          ],
+          "words": 317
+        },
+        {
+          "pageId": "c12-page-06",
+          "firstBlockId": "c12-b039",
+          "lastBlockId": "c12-b040",
+          "blockIds": [
+            "c12-b039",
+            "c12-b040"
+          ],
+          "words": 296
+        },
+        {
+          "pageId": "c12-page-07",
+          "firstBlockId": "c12-b041",
+          "lastBlockId": "c12-b044",
+          "blockIds": [
+            "c12-b041",
+            "c12-b042",
+            "c12-b043",
+            "c12-b044"
+          ],
+          "words": 262
+        },
+        {
+          "pageId": "c12-page-08",
+          "firstBlockId": "c12-b045",
+          "lastBlockId": "c12-b050",
+          "blockIds": [
+            "c12-b045",
+            "c12-b046",
+            "c12-b047",
+            "c12-b048",
+            "c12-b049",
+            "c12-b050"
+          ],
+          "words": 239
+        },
+        {
+          "pageId": "c12-page-09",
+          "firstBlockId": "c12-b051",
+          "lastBlockId": "c12-b056",
+          "blockIds": [
+            "c12-b051",
+            "c12-b052",
+            "c12-b053",
+            "c12-b054",
+            "c12-b055",
+            "c12-b056"
+          ],
+          "words": 328
+        },
+        {
+          "pageId": "c12-page-10",
+          "firstBlockId": "c12-b057",
+          "lastBlockId": "c12-b061",
+          "blockIds": [
+            "c12-b057",
+            "c12-b058",
+            "c12-b059",
+            "c12-b060",
+            "c12-b061"
+          ],
+          "words": 318
+        },
+        {
+          "pageId": "c12-page-11",
+          "firstBlockId": "c12-b062",
+          "lastBlockId": "c12-b067",
+          "blockIds": [
+            "c12-b062",
+            "c12-b063",
+            "c12-b064",
+            "c12-b065",
+            "c12-b066",
+            "c12-b067"
+          ],
+          "words": 282
+        },
+        {
+          "pageId": "c12-page-12",
+          "firstBlockId": "c12-b068",
+          "lastBlockId": "c12-b068",
+          "blockIds": [
+            "c12-b068"
+          ],
+          "words": 269
+        },
+        {
+          "pageId": "c12-page-13",
+          "firstBlockId": "c12-b069",
+          "lastBlockId": "c12-b070",
+          "blockIds": [
+            "c12-b069",
+            "c12-b070"
+          ],
+          "words": 299
+        },
+        {
+          "pageId": "c12-page-14",
+          "firstBlockId": "c12-b071",
+          "lastBlockId": "c12-b074",
+          "blockIds": [
+            "c12-b071",
+            "c12-b072",
+            "c12-b073",
+            "c12-b074"
+          ],
+          "words": 277
+        },
+        {
+          "pageId": "c12-page-15",
+          "firstBlockId": "c12-b075",
+          "lastBlockId": "c12-b077",
+          "blockIds": [
+            "c12-b075",
+            "c12-b076",
+            "c12-b077"
+          ],
+          "words": 326
+        },
+        {
+          "pageId": "c12-page-16",
+          "firstBlockId": "c12-b078",
+          "lastBlockId": "c12-b080",
+          "blockIds": [
+            "c12-b078",
+            "c12-b079",
+            "c12-b080"
+          ],
+          "words": 318
+        },
+        {
+          "pageId": "c12-page-17",
+          "firstBlockId": "c12-b081",
+          "lastBlockId": "c12-b111",
+          "blockIds": [
+            "c12-b081",
+            "c12-b082",
+            "c12-b083",
+            "c12-b084",
+            "c12-b085",
+            "c12-b086",
+            "c12-b087",
+            "c12-b088",
+            "c12-b089",
+            "c12-b090",
+            "c12-b091",
+            "c12-b092",
+            "c12-b093",
+            "c12-b094",
+            "c12-b095",
+            "c12-b096",
+            "c12-b097",
+            "c12-b098",
+            "c12-b099",
+            "c12-b100",
+            "c12-b101",
+            "c12-b102",
+            "c12-b103",
+            "c12-b104",
+            "c12-b105",
+            "c12-b106",
+            "c12-b107",
+            "c12-b108",
+            "c12-b109",
+            "c12-b110",
+            "c12-b111"
+          ],
+          "words": 340
+        },
+        {
+          "pageId": "c12-page-18",
+          "firstBlockId": "c12-b112",
+          "lastBlockId": "c12-b129",
+          "blockIds": [
+            "c12-b112",
+            "c12-b113",
+            "c12-b114",
+            "c12-b115",
+            "c12-b116",
+            "c12-b117",
+            "c12-b118",
+            "c12-b119",
+            "c12-b120",
+            "c12-b121",
+            "c12-b122",
+            "c12-b123",
+            "c12-b124",
+            "c12-b125",
+            "c12-b126",
+            "c12-b127",
+            "c12-b128",
+            "c12-b129"
+          ],
+          "words": 339
+        },
+        {
+          "pageId": "c12-page-19",
+          "firstBlockId": "c12-b130",
+          "lastBlockId": "c12-b141",
+          "blockIds": [
+            "c12-b130",
+            "c12-b131",
+            "c12-b132",
+            "c12-b133",
+            "c12-b134",
+            "c12-b135",
+            "c12-b136",
+            "c12-b137",
+            "c12-b138",
+            "c12-b139",
+            "c12-b140",
+            "c12-b141"
+          ],
+          "words": 292
+        },
+        {
+          "pageId": "c12-page-20",
+          "firstBlockId": "c12-b142",
+          "lastBlockId": "c12-b147",
+          "blockIds": [
+            "c12-b142",
+            "c12-b143",
+            "c12-b144",
+            "c12-b145",
+            "c12-b146",
+            "c12-b147"
+          ],
+          "words": 327
+        },
+        {
+          "pageId": "c12-page-21",
+          "firstBlockId": "c12-b148",
+          "lastBlockId": "c12-b157",
+          "blockIds": [
+            "c12-b148",
+            "c12-b149",
+            "c12-b150",
+            "c12-b151",
+            "c12-b152",
+            "c12-b153",
+            "c12-b154",
+            "c12-b155",
+            "c12-b156",
+            "c12-b157"
+          ],
+          "words": 280
+        },
+        {
+          "pageId": "c12-page-22",
+          "firstBlockId": "c12-b158",
+          "lastBlockId": "c12-b165",
+          "blockIds": [
+            "c12-b158",
+            "c12-b159",
+            "c12-b160",
+            "c12-b161",
+            "c12-b162",
+            "c12-b163",
+            "c12-b164",
+            "c12-b165"
+          ],
+          "words": 326
+        },
+        {
+          "pageId": "c12-page-23",
+          "firstBlockId": "c12-b166",
+          "lastBlockId": "c12-b176",
+          "blockIds": [
+            "c12-b166",
+            "c12-b167",
+            "c12-b168",
+            "c12-b169",
+            "c12-b170",
+            "c12-b171",
+            "c12-b172",
+            "c12-b173",
+            "c12-b174",
+            "c12-b175",
+            "c12-b176"
+          ],
+          "words": 336
+        },
+        {
+          "pageId": "c12-page-24",
+          "firstBlockId": "c12-b177",
+          "lastBlockId": "c12-b185",
+          "blockIds": [
+            "c12-b177",
+            "c12-b178",
+            "c12-b179",
+            "c12-b180",
+            "c12-b181",
+            "c12-b182",
+            "c12-b183",
+            "c12-b184",
+            "c12-b185"
+          ],
+          "words": 240
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "part": 1,
+      "title": "CHAPTER THIRTEEN CASTLES IN THE AIR",
+      "sourcePath": "classic/chapter-13.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 202,
+        "pdfLeaf": 214
+      },
+      "pages": [
+        {
+          "pageId": "c13-page-01",
+          "firstBlockId": "c13-b001",
+          "lastBlockId": "c13-b003",
+          "blockIds": [
+            "c13-b001",
+            "c13-b002",
+            "c13-b003"
+          ],
+          "words": 339
+        },
+        {
+          "pageId": "c13-page-02",
+          "firstBlockId": "c13-b004",
+          "lastBlockId": "c13-b006",
+          "blockIds": [
+            "c13-b004",
+            "c13-b005",
+            "c13-b006"
+          ],
+          "words": 326
+        },
+        {
+          "pageId": "c13-page-03",
+          "firstBlockId": "c13-b007",
+          "lastBlockId": "c13-b025",
+          "blockIds": [
+            "c13-b007",
+            "c13-b008",
+            "c13-b009",
+            "c13-b010",
+            "c13-b011",
+            "c13-b012",
+            "c13-b013",
+            "c13-b014",
+            "c13-b015",
+            "c13-b016",
+            "c13-b017",
+            "c13-b018",
+            "c13-b019",
+            "c13-b020",
+            "c13-b021",
+            "c13-b022",
+            "c13-b023",
+            "c13-b024",
+            "c13-b025"
+          ],
+          "words": 334
+        },
+        {
+          "pageId": "c13-page-04",
+          "firstBlockId": "c13-b026",
+          "lastBlockId": "c13-b033",
+          "blockIds": [
+            "c13-b026",
+            "c13-b027",
+            "c13-b028",
+            "c13-b029",
+            "c13-b030",
+            "c13-b031",
+            "c13-b032",
+            "c13-b033"
+          ],
+          "words": 305
+        },
+        {
+          "pageId": "c13-page-05",
+          "firstBlockId": "c13-b034",
+          "lastBlockId": "c13-b043",
+          "blockIds": [
+            "c13-b034",
+            "c13-b035",
+            "c13-b036",
+            "c13-b037",
+            "c13-b038",
+            "c13-b039",
+            "c13-b040",
+            "c13-b041",
+            "c13-b042",
+            "c13-b043"
+          ],
+          "words": 335
+        },
+        {
+          "pageId": "c13-page-06",
+          "firstBlockId": "c13-b044",
+          "lastBlockId": "c13-b051",
+          "blockIds": [
+            "c13-b044",
+            "c13-b045",
+            "c13-b046",
+            "c13-b047",
+            "c13-b048",
+            "c13-b049",
+            "c13-b050",
+            "c13-b051"
+          ],
+          "words": 266
+        },
+        {
+          "pageId": "c13-page-07",
+          "firstBlockId": "c13-b052",
+          "lastBlockId": "c13-b066",
+          "blockIds": [
+            "c13-b052",
+            "c13-b053",
+            "c13-b054",
+            "c13-b055",
+            "c13-b056",
+            "c13-b057",
+            "c13-b058",
+            "c13-b059",
+            "c13-b060",
+            "c13-b061",
+            "c13-b062",
+            "c13-b063",
+            "c13-b064",
+            "c13-b065",
+            "c13-b066"
+          ],
+          "words": 332
+        },
+        {
+          "pageId": "c13-page-08",
+          "firstBlockId": "c13-b067",
+          "lastBlockId": "c13-b073",
+          "blockIds": [
+            "c13-b067",
+            "c13-b068",
+            "c13-b069",
+            "c13-b070",
+            "c13-b071",
+            "c13-b072",
+            "c13-b073"
+          ],
+          "words": 298
+        },
+        {
+          "pageId": "c13-page-09",
+          "firstBlockId": "c13-b074",
+          "lastBlockId": "c13-b078",
+          "blockIds": [
+            "c13-b074",
+            "c13-b075",
+            "c13-b076",
+            "c13-b077",
+            "c13-b078"
+          ],
+          "words": 303
+        },
+        {
+          "pageId": "c13-page-10",
+          "firstBlockId": "c13-b079",
+          "lastBlockId": "c13-b085",
+          "blockIds": [
+            "c13-b079",
+            "c13-b080",
+            "c13-b081",
+            "c13-b082",
+            "c13-b083",
+            "c13-b084",
+            "c13-b085"
+          ],
+          "words": 305
+        },
+        {
+          "pageId": "c13-page-11",
+          "firstBlockId": "c13-b086",
+          "lastBlockId": "c13-b092",
+          "blockIds": [
+            "c13-b086",
+            "c13-b087",
+            "c13-b088",
+            "c13-b089",
+            "c13-b090",
+            "c13-b091",
+            "c13-b092"
+          ],
+          "words": 290
+        },
+        {
+          "pageId": "c13-page-12",
+          "firstBlockId": "c13-b093",
+          "lastBlockId": "c13-b093",
+          "blockIds": [
+            "c13-b093"
+          ],
+          "words": 99
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "part": 1,
+      "title": "CHAPTER FOURTEEN SECRETS",
+      "sourcePath": "classic/chapter-14.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 216,
+        "pdfLeaf": 228
+      },
+      "pages": [
+        {
+          "pageId": "c14-page-01",
+          "firstBlockId": "c14-b001",
+          "lastBlockId": "c14-b004",
+          "blockIds": [
+            "c14-b001",
+            "c14-b002",
+            "c14-b003",
+            "c14-b004"
+          ],
+          "words": 329
+        },
+        {
+          "pageId": "c14-page-02",
+          "firstBlockId": "c14-b005",
+          "lastBlockId": "c14-b014",
+          "blockIds": [
+            "c14-b005",
+            "c14-b006",
+            "c14-b007",
+            "c14-b008",
+            "c14-b009",
+            "c14-b010",
+            "c14-b011",
+            "c14-b012",
+            "c14-b013",
+            "c14-b014"
+          ],
+          "words": 328
+        },
+        {
+          "pageId": "c14-page-03",
+          "firstBlockId": "c14-b015",
+          "lastBlockId": "c14-b030",
+          "blockIds": [
+            "c14-b015",
+            "c14-b016",
+            "c14-b017",
+            "c14-b018",
+            "c14-b019",
+            "c14-b020",
+            "c14-b021",
+            "c14-b022",
+            "c14-b023",
+            "c14-b024",
+            "c14-b025",
+            "c14-b026",
+            "c14-b027",
+            "c14-b028",
+            "c14-b029",
+            "c14-b030"
+          ],
+          "words": 336
+        },
+        {
+          "pageId": "c14-page-04",
+          "firstBlockId": "c14-b031",
+          "lastBlockId": "c14-b047",
+          "blockIds": [
+            "c14-b031",
+            "c14-b032",
+            "c14-b033",
+            "c14-b034",
+            "c14-b035",
+            "c14-b036",
+            "c14-b037",
+            "c14-b038",
+            "c14-b039",
+            "c14-b040",
+            "c14-b041",
+            "c14-b042",
+            "c14-b043",
+            "c14-b044",
+            "c14-b045",
+            "c14-b046",
+            "c14-b047"
+          ],
+          "words": 340
+        },
+        {
+          "pageId": "c14-page-05",
+          "firstBlockId": "c14-b048",
+          "lastBlockId": "c14-b063",
+          "blockIds": [
+            "c14-b048",
+            "c14-b049",
+            "c14-b050",
+            "c14-b051",
+            "c14-b052",
+            "c14-b053",
+            "c14-b054",
+            "c14-b055",
+            "c14-b056",
+            "c14-b057",
+            "c14-b058",
+            "c14-b059",
+            "c14-b060",
+            "c14-b061",
+            "c14-b062",
+            "c14-b063"
+          ],
+          "words": 333
+        },
+        {
+          "pageId": "c14-page-06",
+          "firstBlockId": "c14-b064",
+          "lastBlockId": "c14-b087",
+          "blockIds": [
+            "c14-b064",
+            "c14-b065",
+            "c14-b066",
+            "c14-b067",
+            "c14-b068",
+            "c14-b069",
+            "c14-b070",
+            "c14-b071",
+            "c14-b072",
+            "c14-b073",
+            "c14-b074",
+            "c14-b075",
+            "c14-b076",
+            "c14-b077",
+            "c14-b078",
+            "c14-b079",
+            "c14-b080",
+            "c14-b081",
+            "c14-b082",
+            "c14-b083",
+            "c14-b084",
+            "c14-b085",
+            "c14-b086",
+            "c14-b087"
+          ],
+          "words": 296
+        },
+        {
+          "pageId": "c14-page-07",
+          "firstBlockId": "c14-b088",
+          "lastBlockId": "c14-b095",
+          "blockIds": [
+            "c14-b088",
+            "c14-b089",
+            "c14-b090",
+            "c14-b091",
+            "c14-b092",
+            "c14-b093",
+            "c14-b094",
+            "c14-b095"
+          ],
+          "words": 316
+        },
+        {
+          "pageId": "c14-page-08",
+          "firstBlockId": "c14-b096",
+          "lastBlockId": "c14-b104",
+          "blockIds": [
+            "c14-b096",
+            "c14-b097",
+            "c14-b098",
+            "c14-b099",
+            "c14-b100",
+            "c14-b101",
+            "c14-b102",
+            "c14-b103",
+            "c14-b104"
+          ],
+          "words": 315
+        },
+        {
+          "pageId": "c14-page-09",
+          "firstBlockId": "c14-b105",
+          "lastBlockId": "c14-b120",
+          "blockIds": [
+            "c14-b105",
+            "c14-b106",
+            "c14-b107",
+            "c14-b108",
+            "c14-b109",
+            "c14-b110",
+            "c14-b111",
+            "c14-b112",
+            "c14-b113",
+            "c14-b114",
+            "c14-b115",
+            "c14-b116",
+            "c14-b117",
+            "c14-b118",
+            "c14-b119",
+            "c14-b120"
+          ],
+          "words": 327
+        },
+        {
+          "pageId": "c14-page-10",
+          "firstBlockId": "c14-b121",
+          "lastBlockId": "c14-b123",
+          "blockIds": [
+            "c14-b121",
+            "c14-b122",
+            "c14-b123"
+          ],
+          "words": 339
+        },
+        {
+          "pageId": "c14-page-11",
+          "firstBlockId": "c14-b124",
+          "lastBlockId": "c14-b124",
+          "blockIds": [
+            "c14-b124"
+          ],
+          "words": 53
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "part": 1,
+      "title": "CHAPTER FIFTEEN A TELEGRAM",
+      "sourcePath": "classic/chapter-15.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 230,
+        "pdfLeaf": 242
+      },
+      "pages": [
+        {
+          "pageId": "c15-page-01",
+          "firstBlockId": "c15-b001",
+          "lastBlockId": "c15-b008",
+          "blockIds": [
+            "c15-b001",
+            "c15-b002",
+            "c15-b003",
+            "c15-b004",
+            "c15-b005",
+            "c15-b006",
+            "c15-b007",
+            "c15-b008"
+          ],
+          "words": 294
+        },
+        {
+          "pageId": "c15-page-02",
+          "firstBlockId": "c15-b009",
+          "lastBlockId": "c15-b017",
+          "blockIds": [
+            "c15-b009",
+            "c15-b010",
+            "c15-b011",
+            "c15-b012",
+            "c15-b013",
+            "c15-b014",
+            "c15-b015",
+            "c15-b016",
+            "c15-b017"
+          ],
+          "words": 316
+        },
+        {
+          "pageId": "c15-page-03",
+          "firstBlockId": "c15-b018",
+          "lastBlockId": "c15-b026",
+          "blockIds": [
+            "c15-b018",
+            "c15-b019",
+            "c15-b020",
+            "c15-b021",
+            "c15-b022",
+            "c15-b023",
+            "c15-b024",
+            "c15-b025",
+            "c15-b026"
+          ],
+          "words": 338
+        },
+        {
+          "pageId": "c15-page-04",
+          "firstBlockId": "c15-b027",
+          "lastBlockId": "c15-b035",
+          "blockIds": [
+            "c15-b027",
+            "c15-b028",
+            "c15-b029",
+            "c15-b030",
+            "c15-b031",
+            "c15-b032",
+            "c15-b033",
+            "c15-b034",
+            "c15-b035"
+          ],
+          "words": 334
+        },
+        {
+          "pageId": "c15-page-05",
+          "firstBlockId": "c15-b036",
+          "lastBlockId": "c15-b040",
+          "blockIds": [
+            "c15-b036",
+            "c15-b037",
+            "c15-b038",
+            "c15-b039",
+            "c15-b040"
+          ],
+          "words": 322
+        },
+        {
+          "pageId": "c15-page-06",
+          "firstBlockId": "c15-b041",
+          "lastBlockId": "c15-b045",
+          "blockIds": [
+            "c15-b041",
+            "c15-b042",
+            "c15-b043",
+            "c15-b044",
+            "c15-b045"
+          ],
+          "words": 305
+        },
+        {
+          "pageId": "c15-page-07",
+          "firstBlockId": "c15-b046",
+          "lastBlockId": "c15-b051",
+          "blockIds": [
+            "c15-b046",
+            "c15-b047",
+            "c15-b048",
+            "c15-b049",
+            "c15-b050",
+            "c15-b051"
+          ],
+          "words": 338
+        },
+        {
+          "pageId": "c15-page-08",
+          "firstBlockId": "c15-b052",
+          "lastBlockId": "c15-b055",
+          "blockIds": [
+            "c15-b052",
+            "c15-b053",
+            "c15-b054",
+            "c15-b055"
+          ],
+          "words": 337
+        },
+        {
+          "pageId": "c15-page-09",
+          "firstBlockId": "c15-b056",
+          "lastBlockId": "c15-b061",
+          "blockIds": [
+            "c15-b056",
+            "c15-b057",
+            "c15-b058",
+            "c15-b059",
+            "c15-b060",
+            "c15-b061"
+          ],
+          "words": 304
+        },
+        {
+          "pageId": "c15-page-10",
+          "firstBlockId": "c15-b062",
+          "lastBlockId": "c15-b077",
+          "blockIds": [
+            "c15-b062",
+            "c15-b063",
+            "c15-b064",
+            "c15-b065",
+            "c15-b066",
+            "c15-b067",
+            "c15-b068",
+            "c15-b069",
+            "c15-b070",
+            "c15-b071",
+            "c15-b072",
+            "c15-b073",
+            "c15-b074",
+            "c15-b075",
+            "c15-b076",
+            "c15-b077"
+          ],
+          "words": 311
+        },
+        {
+          "pageId": "c15-page-11",
+          "firstBlockId": "c15-b078",
+          "lastBlockId": "c15-b078",
+          "blockIds": [
+            "c15-b078"
+          ],
+          "words": 104
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "part": 1,
+      "title": "CHAPTER SIXTEEN LETTERS",
+      "sourcePath": "classic/chapter-16.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 242,
+        "pdfLeaf": 254
+      },
+      "pages": [
+        {
+          "pageId": "c16-page-01",
+          "firstBlockId": "c16-b001",
+          "lastBlockId": "c16-b002",
+          "blockIds": [
+            "c16-b001",
+            "c16-b002"
+          ],
+          "words": 249
+        },
+        {
+          "pageId": "c16-page-02",
+          "firstBlockId": "c16-b003",
+          "lastBlockId": "c16-b009",
+          "blockIds": [
+            "c16-b003",
+            "c16-b004",
+            "c16-b005",
+            "c16-b006",
+            "c16-b007",
+            "c16-b008",
+            "c16-b009"
+          ],
+          "words": 313
+        },
+        {
+          "pageId": "c16-page-03",
+          "firstBlockId": "c16-b010",
+          "lastBlockId": "c16-b018",
+          "blockIds": [
+            "c16-b010",
+            "c16-b011",
+            "c16-b012",
+            "c16-b013",
+            "c16-b014",
+            "c16-b015",
+            "c16-b016",
+            "c16-b017",
+            "c16-b018"
+          ],
+          "words": 339
+        },
+        {
+          "pageId": "c16-page-04",
+          "firstBlockId": "c16-b019",
+          "lastBlockId": "c16-b028",
+          "blockIds": [
+            "c16-b019",
+            "c16-b020",
+            "c16-b021",
+            "c16-b022",
+            "c16-b023",
+            "c16-b024",
+            "c16-b025",
+            "c16-b026",
+            "c16-b027",
+            "c16-b028"
+          ],
+          "words": 301
+        },
+        {
+          "pageId": "c16-page-05",
+          "firstBlockId": "c16-b029",
+          "lastBlockId": "c16-b030",
+          "blockIds": [
+            "c16-b029",
+            "c16-b030"
+          ],
+          "words": 110
+        },
+        {
+          "pageId": "c16-page-06",
+          "firstBlockId": "c16-b031",
+          "lastBlockId": "c16-b034",
+          "blockIds": [
+            "c16-b031",
+            "c16-b032",
+            "c16-b033",
+            "c16-b034"
+          ],
+          "words": 309
+        },
+        {
+          "pageId": "c16-page-07",
+          "firstBlockId": "c16-b035",
+          "lastBlockId": "c16-b036",
+          "blockIds": [
+            "c16-b035",
+            "c16-b036"
+          ],
+          "words": 340
+        },
+        {
+          "pageId": "c16-page-08",
+          "firstBlockId": "c16-b037",
+          "lastBlockId": "c16-b047",
+          "blockIds": [
+            "c16-b037",
+            "c16-b038",
+            "c16-b039",
+            "c16-b040",
+            "c16-b041",
+            "c16-b042",
+            "c16-b043",
+            "c16-b044",
+            "c16-b045",
+            "c16-b046",
+            "c16-b047"
+          ],
+          "words": 296
+        },
+        {
+          "pageId": "c16-page-09",
+          "firstBlockId": "c16-b048",
+          "lastBlockId": "c16-b050",
+          "blockIds": [
+            "c16-b048",
+            "c16-b049",
+            "c16-b050"
+          ],
+          "words": 213
+        },
+        {
+          "pageId": "c16-page-10",
+          "firstBlockId": "c16-b051",
+          "lastBlockId": "c16-b052",
+          "blockIds": [
+            "c16-b051",
+            "c16-b052"
+          ],
+          "words": 264
+        },
+        {
+          "pageId": "c16-page-11",
+          "firstBlockId": "c16-b053",
+          "lastBlockId": "c16-b056",
+          "blockIds": [
+            "c16-b053",
+            "c16-b054",
+            "c16-b055",
+            "c16-b056"
+          ],
+          "words": 152
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "part": 1,
+      "title": "CHAPTER SEVENTEEN LITTLE FAITHFUL",
+      "sourcePath": "classic/chapter-17.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 254,
+        "pdfLeaf": 266
+      },
+      "pages": [
+        {
+          "pageId": "c17-page-01",
+          "firstBlockId": "c17-b001",
+          "lastBlockId": "c17-b003",
+          "blockIds": [
+            "c17-b001",
+            "c17-b002",
+            "c17-b003"
+          ],
+          "words": 328
+        },
+        {
+          "pageId": "c17-page-02",
+          "firstBlockId": "c17-b004",
+          "lastBlockId": "c17-b016",
+          "blockIds": [
+            "c17-b004",
+            "c17-b005",
+            "c17-b006",
+            "c17-b007",
+            "c17-b008",
+            "c17-b009",
+            "c17-b010",
+            "c17-b011",
+            "c17-b012",
+            "c17-b013",
+            "c17-b014",
+            "c17-b015",
+            "c17-b016"
+          ],
+          "words": 262
+        },
+        {
+          "pageId": "c17-page-03",
+          "firstBlockId": "c17-b017",
+          "lastBlockId": "c17-b026",
+          "blockIds": [
+            "c17-b017",
+            "c17-b018",
+            "c17-b019",
+            "c17-b020",
+            "c17-b021",
+            "c17-b022",
+            "c17-b023",
+            "c17-b024",
+            "c17-b025",
+            "c17-b026"
+          ],
+          "words": 320
+        },
+        {
+          "pageId": "c17-page-04",
+          "firstBlockId": "c17-b027",
+          "lastBlockId": "c17-b032",
+          "blockIds": [
+            "c17-b027",
+            "c17-b028",
+            "c17-b029",
+            "c17-b030",
+            "c17-b031",
+            "c17-b032"
+          ],
+          "words": 336
+        },
+        {
+          "pageId": "c17-page-05",
+          "firstBlockId": "c17-b033",
+          "lastBlockId": "c17-b039",
+          "blockIds": [
+            "c17-b033",
+            "c17-b034",
+            "c17-b035",
+            "c17-b036",
+            "c17-b037",
+            "c17-b038",
+            "c17-b039"
+          ],
+          "words": 214
+        },
+        {
+          "pageId": "c17-page-06",
+          "firstBlockId": "c17-b040",
+          "lastBlockId": "c17-b046",
+          "blockIds": [
+            "c17-b040",
+            "c17-b041",
+            "c17-b042",
+            "c17-b043",
+            "c17-b044",
+            "c17-b045",
+            "c17-b046"
+          ],
+          "words": 339
+        },
+        {
+          "pageId": "c17-page-07",
+          "firstBlockId": "c17-b047",
+          "lastBlockId": "c17-b062",
+          "blockIds": [
+            "c17-b047",
+            "c17-b048",
+            "c17-b049",
+            "c17-b050",
+            "c17-b051",
+            "c17-b052",
+            "c17-b053",
+            "c17-b054",
+            "c17-b055",
+            "c17-b056",
+            "c17-b057",
+            "c17-b058",
+            "c17-b059",
+            "c17-b060",
+            "c17-b061",
+            "c17-b062"
+          ],
+          "words": 339
+        },
+        {
+          "pageId": "c17-page-08",
+          "firstBlockId": "c17-b063",
+          "lastBlockId": "c17-b080",
+          "blockIds": [
+            "c17-b063",
+            "c17-b064",
+            "c17-b065",
+            "c17-b066",
+            "c17-b067",
+            "c17-b068",
+            "c17-b069",
+            "c17-b070",
+            "c17-b071",
+            "c17-b072",
+            "c17-b073",
+            "c17-b074",
+            "c17-b075",
+            "c17-b076",
+            "c17-b077",
+            "c17-b078",
+            "c17-b079",
+            "c17-b080"
+          ],
+          "words": 338
+        },
+        {
+          "pageId": "c17-page-09",
+          "firstBlockId": "c17-b081",
+          "lastBlockId": "c17-b086",
+          "blockIds": [
+            "c17-b081",
+            "c17-b082",
+            "c17-b083",
+            "c17-b084",
+            "c17-b085",
+            "c17-b086"
+          ],
+          "words": 148
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "part": 1,
+      "title": "CHAPTER EIGHTEEN DARK DAYS",
+      "sourcePath": "classic/chapter-18.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 265,
+        "pdfLeaf": 277
+      },
+      "pages": [
+        {
+          "pageId": "c18-page-01",
+          "firstBlockId": "c18-b001",
+          "lastBlockId": "c18-b002",
+          "blockIds": [
+            "c18-b001",
+            "c18-b002"
+          ],
+          "words": 275
+        },
+        {
+          "pageId": "c18-page-02",
+          "firstBlockId": "c18-b003",
+          "lastBlockId": "c18-b003",
+          "blockIds": [
+            "c18-b003"
+          ],
+          "words": 308
+        },
+        {
+          "pageId": "c18-page-03",
+          "firstBlockId": "c18-b004",
+          "lastBlockId": "c18-b005",
+          "blockIds": [
+            "c18-b004",
+            "c18-b005"
+          ],
+          "words": 232
+        },
+        {
+          "pageId": "c18-page-04",
+          "firstBlockId": "c18-b006",
+          "lastBlockId": "c18-b013",
+          "blockIds": [
+            "c18-b006",
+            "c18-b007",
+            "c18-b008",
+            "c18-b009",
+            "c18-b010",
+            "c18-b011",
+            "c18-b012",
+            "c18-b013"
+          ],
+          "words": 331
+        },
+        {
+          "pageId": "c18-page-05",
+          "firstBlockId": "c18-b014",
+          "lastBlockId": "c18-b020",
+          "blockIds": [
+            "c18-b014",
+            "c18-b015",
+            "c18-b016",
+            "c18-b017",
+            "c18-b018",
+            "c18-b019",
+            "c18-b020"
+          ],
+          "words": 315
+        },
+        {
+          "pageId": "c18-page-06",
+          "firstBlockId": "c18-b021",
+          "lastBlockId": "c18-b026",
+          "blockIds": [
+            "c18-b021",
+            "c18-b022",
+            "c18-b023",
+            "c18-b024",
+            "c18-b025",
+            "c18-b026"
+          ],
+          "words": 245
+        },
+        {
+          "pageId": "c18-page-07",
+          "firstBlockId": "c18-b027",
+          "lastBlockId": "c18-b029",
+          "blockIds": [
+            "c18-b027",
+            "c18-b028",
+            "c18-b029"
+          ],
+          "words": 334
+        },
+        {
+          "pageId": "c18-page-08",
+          "firstBlockId": "c18-b030",
+          "lastBlockId": "c18-b034",
+          "blockIds": [
+            "c18-b030",
+            "c18-b031",
+            "c18-b032",
+            "c18-b033",
+            "c18-b034"
+          ],
+          "words": 146
+        },
+        {
+          "pageId": "c18-page-09",
+          "firstBlockId": "c18-b035",
+          "lastBlockId": "c18-b035",
+          "blockIds": [
+            "c18-b035"
+          ],
+          "words": 284
+        },
+        {
+          "pageId": "c18-page-10",
+          "firstBlockId": "c18-b036",
+          "lastBlockId": "c18-b043",
+          "blockIds": [
+            "c18-b036",
+            "c18-b037",
+            "c18-b038",
+            "c18-b039",
+            "c18-b040",
+            "c18-b041",
+            "c18-b042",
+            "c18-b043"
+          ],
+          "words": 337
+        },
+        {
+          "pageId": "c18-page-11",
+          "firstBlockId": "c18-b044",
+          "lastBlockId": "c18-b048",
+          "blockIds": [
+            "c18-b044",
+            "c18-b045",
+            "c18-b046",
+            "c18-b047",
+            "c18-b048"
+          ],
+          "words": 295
+        },
+        {
+          "pageId": "c18-page-12",
+          "firstBlockId": "c18-b049",
+          "lastBlockId": "c18-b053",
+          "blockIds": [
+            "c18-b049",
+            "c18-b050",
+            "c18-b051",
+            "c18-b052",
+            "c18-b053"
+          ],
+          "words": 164
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "part": 1,
+      "title": "CHAPTER NINETEEN AMY’S WILL",
+      "sourcePath": "classic/chapter-19.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 277,
+        "pdfLeaf": 289
+      },
+      "pages": [
+        {
+          "pageId": "c19-page-01",
+          "firstBlockId": "c19-b001",
+          "lastBlockId": "c19-b001",
+          "blockIds": [
+            "c19-b001"
+          ],
+          "words": 248
+        },
+        {
+          "pageId": "c19-page-02",
+          "firstBlockId": "c19-b002",
+          "lastBlockId": "c19-b003",
+          "blockIds": [
+            "c19-b002",
+            "c19-b003"
+          ],
+          "words": 269
+        },
+        {
+          "pageId": "c19-page-03",
+          "firstBlockId": "c19-b004",
+          "lastBlockId": "c19-b004",
+          "blockIds": [
+            "c19-b004"
+          ],
+          "words": 180
+        },
+        {
+          "pageId": "c19-page-04",
+          "firstBlockId": "c19-b005",
+          "lastBlockId": "c19-b006",
+          "blockIds": [
+            "c19-b005",
+            "c19-b006"
+          ],
+          "words": 312
+        },
+        {
+          "pageId": "c19-page-05",
+          "firstBlockId": "c19-b007",
+          "lastBlockId": "c19-b014",
+          "blockIds": [
+            "c19-b007",
+            "c19-b008",
+            "c19-b009",
+            "c19-b010",
+            "c19-b011",
+            "c19-b012",
+            "c19-b013",
+            "c19-b014"
+          ],
+          "words": 308
+        },
+        {
+          "pageId": "c19-page-06",
+          "firstBlockId": "c19-b015",
+          "lastBlockId": "c19-b020",
+          "blockIds": [
+            "c19-b015",
+            "c19-b016",
+            "c19-b017",
+            "c19-b018",
+            "c19-b019",
+            "c19-b020"
+          ],
+          "words": 232
+        },
+        {
+          "pageId": "c19-page-07",
+          "firstBlockId": "c19-b021",
+          "lastBlockId": "c19-b021",
+          "blockIds": [
+            "c19-b021"
+          ],
+          "words": 192
+        },
+        {
+          "pageId": "c19-page-08",
+          "firstBlockId": "c19-b022",
+          "lastBlockId": "c19-b022",
+          "blockIds": [
+            "c19-b022"
+          ],
+          "words": 180
+        },
+        {
+          "pageId": "c19-page-09",
+          "firstBlockId": "c19-b023",
+          "lastBlockId": "c19-b025",
+          "blockIds": [
+            "c19-b023",
+            "c19-b024",
+            "c19-b025"
+          ],
+          "words": 336
+        },
+        {
+          "pageId": "c19-page-10",
+          "firstBlockId": "c19-b026",
+          "lastBlockId": "c19-b036",
+          "blockIds": [
+            "c19-b026",
+            "c19-b027",
+            "c19-b028",
+            "c19-b029",
+            "c19-b030",
+            "c19-b031",
+            "c19-b032",
+            "c19-b033",
+            "c19-b034",
+            "c19-b035",
+            "c19-b036"
+          ],
+          "words": 330
+        },
+        {
+          "pageId": "c19-page-11",
+          "firstBlockId": "c19-b037",
+          "lastBlockId": "c19-b048",
+          "blockIds": [
+            "c19-b037",
+            "c19-b038",
+            "c19-b039",
+            "c19-b040",
+            "c19-b041",
+            "c19-b042",
+            "c19-b043",
+            "c19-b044",
+            "c19-b045",
+            "c19-b046",
+            "c19-b047",
+            "c19-b048"
+          ],
+          "words": 331
+        },
+        {
+          "pageId": "c19-page-12",
+          "firstBlockId": "c19-b049",
+          "lastBlockId": "c19-b057",
+          "blockIds": [
+            "c19-b049",
+            "c19-b050",
+            "c19-b051",
+            "c19-b052",
+            "c19-b053",
+            "c19-b054",
+            "c19-b055",
+            "c19-b056",
+            "c19-b057"
+          ],
+          "words": 305
+        },
+        {
+          "pageId": "c19-page-13",
+          "firstBlockId": "c19-b058",
+          "lastBlockId": "c19-b058",
+          "blockIds": [
+            "c19-b058"
+          ],
+          "words": 43
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "part": 1,
+      "title": "CHAPTER TWENTY CONFIDENTIAL",
+      "sourcePath": "classic/chapter-20.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 289,
+        "pdfLeaf": 301
+      },
+      "pages": [
+        {
+          "pageId": "c20-page-01",
+          "firstBlockId": "c20-b001",
+          "lastBlockId": "c20-b003",
+          "blockIds": [
+            "c20-b001",
+            "c20-b002",
+            "c20-b003"
+          ],
+          "words": 325
+        },
+        {
+          "pageId": "c20-page-02",
+          "firstBlockId": "c20-b004",
+          "lastBlockId": "c20-b005",
+          "blockIds": [
+            "c20-b004",
+            "c20-b005"
+          ],
+          "words": 316
+        },
+        {
+          "pageId": "c20-page-03",
+          "firstBlockId": "c20-b006",
+          "lastBlockId": "c20-b009",
+          "blockIds": [
+            "c20-b006",
+            "c20-b007",
+            "c20-b008",
+            "c20-b009"
+          ],
+          "words": 317
+        },
+        {
+          "pageId": "c20-page-04",
+          "firstBlockId": "c20-b010",
+          "lastBlockId": "c20-b018",
+          "blockIds": [
+            "c20-b010",
+            "c20-b011",
+            "c20-b012",
+            "c20-b013",
+            "c20-b014",
+            "c20-b015",
+            "c20-b016",
+            "c20-b017",
+            "c20-b018"
+          ],
+          "words": 329
+        },
+        {
+          "pageId": "c20-page-05",
+          "firstBlockId": "c20-b019",
+          "lastBlockId": "c20-b027",
+          "blockIds": [
+            "c20-b019",
+            "c20-b020",
+            "c20-b021",
+            "c20-b022",
+            "c20-b023",
+            "c20-b024",
+            "c20-b025",
+            "c20-b026",
+            "c20-b027"
+          ],
+          "words": 317
+        },
+        {
+          "pageId": "c20-page-06",
+          "firstBlockId": "c20-b028",
+          "lastBlockId": "c20-b030",
+          "blockIds": [
+            "c20-b028",
+            "c20-b029",
+            "c20-b030"
+          ],
+          "words": 198
+        },
+        {
+          "pageId": "c20-page-07",
+          "firstBlockId": "c20-b031",
+          "lastBlockId": "c20-b033",
+          "blockIds": [
+            "c20-b031",
+            "c20-b032",
+            "c20-b033"
+          ],
+          "words": 223
+        },
+        {
+          "pageId": "c20-page-08",
+          "firstBlockId": "c20-b034",
+          "lastBlockId": "c20-b036",
+          "blockIds": [
+            "c20-b034",
+            "c20-b035",
+            "c20-b036"
+          ],
+          "words": 308
+        },
+        {
+          "pageId": "c20-page-09",
+          "firstBlockId": "c20-b037",
+          "lastBlockId": "c20-b046",
+          "blockIds": [
+            "c20-b037",
+            "c20-b038",
+            "c20-b039",
+            "c20-b040",
+            "c20-b041",
+            "c20-b042",
+            "c20-b043",
+            "c20-b044",
+            "c20-b045",
+            "c20-b046"
+          ],
+          "words": 324
+        },
+        {
+          "pageId": "c20-page-10",
+          "firstBlockId": "c20-b047",
+          "lastBlockId": "c20-b048",
+          "blockIds": [
+            "c20-b047",
+            "c20-b048"
+          ],
+          "words": 61
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "part": 1,
+      "title": "CHAPTER TWENTY-ONE LAURIE MAKES MISCHIEF, AND JO MAKES PEACE",
+      "sourcePath": "classic/chapter-21.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 299,
+        "pdfLeaf": 311
+      },
+      "pages": [
+        {
+          "pageId": "c21-page-01",
+          "firstBlockId": "c21-b001",
+          "lastBlockId": "c21-b002",
+          "blockIds": [
+            "c21-b001",
+            "c21-b002"
+          ],
+          "words": 262
+        },
+        {
+          "pageId": "c21-page-02",
+          "firstBlockId": "c21-b003",
+          "lastBlockId": "c21-b010",
+          "blockIds": [
+            "c21-b003",
+            "c21-b004",
+            "c21-b005",
+            "c21-b006",
+            "c21-b007",
+            "c21-b008",
+            "c21-b009",
+            "c21-b010"
+          ],
+          "words": 298
+        },
+        {
+          "pageId": "c21-page-03",
+          "firstBlockId": "c21-b011",
+          "lastBlockId": "c21-b021",
+          "blockIds": [
+            "c21-b011",
+            "c21-b012",
+            "c21-b013",
+            "c21-b014",
+            "c21-b015",
+            "c21-b016",
+            "c21-b017",
+            "c21-b018",
+            "c21-b019",
+            "c21-b020",
+            "c21-b021"
+          ],
+          "words": 328
+        },
+        {
+          "pageId": "c21-page-04",
+          "firstBlockId": "c21-b022",
+          "lastBlockId": "c21-b028",
+          "blockIds": [
+            "c21-b022",
+            "c21-b023",
+            "c21-b024",
+            "c21-b025",
+            "c21-b026",
+            "c21-b027",
+            "c21-b028"
+          ],
+          "words": 311
+        },
+        {
+          "pageId": "c21-page-05",
+          "firstBlockId": "c21-b029",
+          "lastBlockId": "c21-b034",
+          "blockIds": [
+            "c21-b029",
+            "c21-b030",
+            "c21-b031",
+            "c21-b032",
+            "c21-b033",
+            "c21-b034"
+          ],
+          "words": 226
+        },
+        {
+          "pageId": "c21-page-06",
+          "firstBlockId": "c21-b035",
+          "lastBlockId": "c21-b039",
+          "blockIds": [
+            "c21-b035",
+            "c21-b036",
+            "c21-b037",
+            "c21-b038",
+            "c21-b039"
+          ],
+          "words": 316
+        },
+        {
+          "pageId": "c21-page-07",
+          "firstBlockId": "c21-b040",
+          "lastBlockId": "c21-b051",
+          "blockIds": [
+            "c21-b040",
+            "c21-b041",
+            "c21-b042",
+            "c21-b043",
+            "c21-b044",
+            "c21-b045",
+            "c21-b046",
+            "c21-b047",
+            "c21-b048",
+            "c21-b049",
+            "c21-b050",
+            "c21-b051"
+          ],
+          "words": 305
+        },
+        {
+          "pageId": "c21-page-08",
+          "firstBlockId": "c21-b052",
+          "lastBlockId": "c21-b064",
+          "blockIds": [
+            "c21-b052",
+            "c21-b053",
+            "c21-b054",
+            "c21-b055",
+            "c21-b056",
+            "c21-b057",
+            "c21-b058",
+            "c21-b059",
+            "c21-b060",
+            "c21-b061",
+            "c21-b062",
+            "c21-b063",
+            "c21-b064"
+          ],
+          "words": 304
+        },
+        {
+          "pageId": "c21-page-09",
+          "firstBlockId": "c21-b065",
+          "lastBlockId": "c21-b077",
+          "blockIds": [
+            "c21-b065",
+            "c21-b066",
+            "c21-b067",
+            "c21-b068",
+            "c21-b069",
+            "c21-b070",
+            "c21-b071",
+            "c21-b072",
+            "c21-b073",
+            "c21-b074",
+            "c21-b075",
+            "c21-b076",
+            "c21-b077"
+          ],
+          "words": 303
+        },
+        {
+          "pageId": "c21-page-10",
+          "firstBlockId": "c21-b078",
+          "lastBlockId": "c21-b088",
+          "blockIds": [
+            "c21-b078",
+            "c21-b079",
+            "c21-b080",
+            "c21-b081",
+            "c21-b082",
+            "c21-b083",
+            "c21-b084",
+            "c21-b085",
+            "c21-b086",
+            "c21-b087",
+            "c21-b088"
+          ],
+          "words": 338
+        },
+        {
+          "pageId": "c21-page-11",
+          "firstBlockId": "c21-b089",
+          "lastBlockId": "c21-b094",
+          "blockIds": [
+            "c21-b089",
+            "c21-b090",
+            "c21-b091",
+            "c21-b092",
+            "c21-b093",
+            "c21-b094"
+          ],
+          "words": 283
+        },
+        {
+          "pageId": "c21-page-12",
+          "firstBlockId": "c21-b095",
+          "lastBlockId": "c21-b101",
+          "blockIds": [
+            "c21-b095",
+            "c21-b096",
+            "c21-b097",
+            "c21-b098",
+            "c21-b099",
+            "c21-b100",
+            "c21-b101"
+          ],
+          "words": 291
+        },
+        {
+          "pageId": "c21-page-13",
+          "firstBlockId": "c21-b102",
+          "lastBlockId": "c21-b107",
+          "blockIds": [
+            "c21-b102",
+            "c21-b103",
+            "c21-b104",
+            "c21-b105",
+            "c21-b106",
+            "c21-b107"
+          ],
+          "words": 314
+        },
+        {
+          "pageId": "c21-page-14",
+          "firstBlockId": "c21-b108",
+          "lastBlockId": "c21-b114",
+          "blockIds": [
+            "c21-b108",
+            "c21-b109",
+            "c21-b110",
+            "c21-b111",
+            "c21-b112",
+            "c21-b113",
+            "c21-b114"
+          ],
+          "words": 315
+        },
+        {
+          "pageId": "c21-page-15",
+          "firstBlockId": "c21-b115",
+          "lastBlockId": "c21-b120",
+          "blockIds": [
+            "c21-b115",
+            "c21-b116",
+            "c21-b117",
+            "c21-b118",
+            "c21-b119",
+            "c21-b120"
+          ],
+          "words": 224
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "part": 1,
+      "title": "CHAPTER TWENTY-TWO PLEASANT MEADOWS",
+      "sourcePath": "classic/chapter-22.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 316,
+        "pdfLeaf": 328
+      },
+      "pages": [
+        {
+          "pageId": "c22-page-01",
+          "firstBlockId": "c22-b001",
+          "lastBlockId": "c22-b002",
+          "blockIds": [
+            "c22-b001",
+            "c22-b002"
+          ],
+          "words": 208
+        },
+        {
+          "pageId": "c22-page-02",
+          "firstBlockId": "c22-b003",
+          "lastBlockId": "c22-b010",
+          "blockIds": [
+            "c22-b003",
+            "c22-b004",
+            "c22-b005",
+            "c22-b006",
+            "c22-b007",
+            "c22-b008",
+            "c22-b009",
+            "c22-b010"
+          ],
+          "words": 313
+        },
+        {
+          "pageId": "c22-page-03",
+          "firstBlockId": "c22-b011",
+          "lastBlockId": "c22-b016",
+          "blockIds": [
+            "c22-b011",
+            "c22-b012",
+            "c22-b013",
+            "c22-b014",
+            "c22-b015",
+            "c22-b016"
+          ],
+          "words": 337
+        },
+        {
+          "pageId": "c22-page-04",
+          "firstBlockId": "c22-b017",
+          "lastBlockId": "c22-b019",
+          "blockIds": [
+            "c22-b017",
+            "c22-b018",
+            "c22-b019"
+          ],
+          "words": 244
+        },
+        {
+          "pageId": "c22-page-05",
+          "firstBlockId": "c22-b020",
+          "lastBlockId": "c22-b022",
+          "blockIds": [
+            "c22-b020",
+            "c22-b021",
+            "c22-b022"
+          ],
+          "words": 326
+        },
+        {
+          "pageId": "c22-page-06",
+          "firstBlockId": "c22-b023",
+          "lastBlockId": "c22-b030",
+          "blockIds": [
+            "c22-b023",
+            "c22-b024",
+            "c22-b025",
+            "c22-b026",
+            "c22-b027",
+            "c22-b028",
+            "c22-b029",
+            "c22-b030"
+          ],
+          "words": 183
+        },
+        {
+          "pageId": "c22-page-07",
+          "firstBlockId": "c22-b031",
+          "lastBlockId": "c22-b034",
+          "blockIds": [
+            "c22-b031",
+            "c22-b032",
+            "c22-b033",
+            "c22-b034"
+          ],
+          "words": 236
+        },
+        {
+          "pageId": "c22-page-08",
+          "firstBlockId": "c22-b035",
+          "lastBlockId": "c22-b039",
+          "blockIds": [
+            "c22-b035",
+            "c22-b036",
+            "c22-b037",
+            "c22-b038",
+            "c22-b039"
+          ],
+          "words": 296
+        },
+        {
+          "pageId": "c22-page-09",
+          "firstBlockId": "c22-b040",
+          "lastBlockId": "c22-b045",
+          "blockIds": [
+            "c22-b040",
+            "c22-b041",
+            "c22-b042",
+            "c22-b043",
+            "c22-b044",
+            "c22-b045"
+          ],
+          "words": 335
+        },
+        {
+          "pageId": "c22-page-10",
+          "firstBlockId": "c22-b046",
+          "lastBlockId": "c22-b046",
+          "blockIds": [
+            "c22-b046"
+          ],
+          "words": 21
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "part": 1,
+      "title": "CHAPTER TWENTY-THREE AUNT MARCH SETTLES THE QUESTION",
+      "sourcePath": "classic/chapter-23.json",
+      "sourcePhysicalChapterStart": {
+        "printedPage": 326,
+        "pdfLeaf": 340
+      },
+      "pages": [
+        {
+          "pageId": "c23-page-01",
+          "firstBlockId": "c23-b001",
+          "lastBlockId": "c23-b004",
+          "blockIds": [
+            "c23-b001",
+            "c23-b002",
+            "c23-b003",
+            "c23-b004"
+          ],
+          "words": 289
+        },
+        {
+          "pageId": "c23-page-02",
+          "firstBlockId": "c23-b005",
+          "lastBlockId": "c23-b012",
+          "blockIds": [
+            "c23-b005",
+            "c23-b006",
+            "c23-b007",
+            "c23-b008",
+            "c23-b009",
+            "c23-b010",
+            "c23-b011",
+            "c23-b012"
+          ],
+          "words": 317
+        },
+        {
+          "pageId": "c23-page-03",
+          "firstBlockId": "c23-b013",
+          "lastBlockId": "c23-b020",
+          "blockIds": [
+            "c23-b013",
+            "c23-b014",
+            "c23-b015",
+            "c23-b016",
+            "c23-b017",
+            "c23-b018",
+            "c23-b019",
+            "c23-b020"
+          ],
+          "words": 304
+        },
+        {
+          "pageId": "c23-page-04",
+          "firstBlockId": "c23-b021",
+          "lastBlockId": "c23-b028",
+          "blockIds": [
+            "c23-b021",
+            "c23-b022",
+            "c23-b023",
+            "c23-b024",
+            "c23-b025",
+            "c23-b026",
+            "c23-b027",
+            "c23-b028"
+          ],
+          "words": 313
+        },
+        {
+          "pageId": "c23-page-05",
+          "firstBlockId": "c23-b029",
+          "lastBlockId": "c23-b037",
+          "blockIds": [
+            "c23-b029",
+            "c23-b030",
+            "c23-b031",
+            "c23-b032",
+            "c23-b033",
+            "c23-b034",
+            "c23-b035",
+            "c23-b036",
+            "c23-b037"
+          ],
+          "words": 332
+        },
+        {
+          "pageId": "c23-page-06",
+          "firstBlockId": "c23-b038",
+          "lastBlockId": "c23-b045",
+          "blockIds": [
+            "c23-b038",
+            "c23-b039",
+            "c23-b040",
+            "c23-b041",
+            "c23-b042",
+            "c23-b043",
+            "c23-b044",
+            "c23-b045"
+          ],
+          "words": 316
+        },
+        {
+          "pageId": "c23-page-07",
+          "firstBlockId": "c23-b046",
+          "lastBlockId": "c23-b052",
+          "blockIds": [
+            "c23-b046",
+            "c23-b047",
+            "c23-b048",
+            "c23-b049",
+            "c23-b050",
+            "c23-b051",
+            "c23-b052"
+          ],
+          "words": 276
+        },
+        {
+          "pageId": "c23-page-08",
+          "firstBlockId": "c23-b053",
+          "lastBlockId": "c23-b061",
+          "blockIds": [
+            "c23-b053",
+            "c23-b054",
+            "c23-b055",
+            "c23-b056",
+            "c23-b057",
+            "c23-b058",
+            "c23-b059",
+            "c23-b060",
+            "c23-b061"
+          ],
+          "words": 277
+        },
+        {
+          "pageId": "c23-page-09",
+          "firstBlockId": "c23-b062",
+          "lastBlockId": "c23-b067",
+          "blockIds": [
+            "c23-b062",
+            "c23-b063",
+            "c23-b064",
+            "c23-b065",
+            "c23-b066",
+            "c23-b067"
+          ],
+          "words": 303
+        },
+        {
+          "pageId": "c23-page-10",
+          "firstBlockId": "c23-b068",
+          "lastBlockId": "c23-b072",
+          "blockIds": [
+            "c23-b068",
+            "c23-b069",
+            "c23-b070",
+            "c23-b071",
+            "c23-b072"
+          ],
+          "words": 208
+        },
+        {
+          "pageId": "c23-page-11",
+          "firstBlockId": "c23-b073",
+          "lastBlockId": "c23-b076",
+          "blockIds": [
+            "c23-b073",
+            "c23-b074",
+            "c23-b075",
+            "c23-b076"
+          ],
+          "words": 326
+        },
+        {
+          "pageId": "c23-page-12",
+          "firstBlockId": "c23-b077",
+          "lastBlockId": "c23-b083",
+          "blockIds": [
+            "c23-b077",
+            "c23-b078",
+            "c23-b079",
+            "c23-b080",
+            "c23-b081",
+            "c23-b082",
+            "c23-b083"
+          ],
+          "words": 325
+        },
+        {
+          "pageId": "c23-page-13",
+          "firstBlockId": "c23-b084",
+          "lastBlockId": "c23-b092",
+          "blockIds": [
+            "c23-b084",
+            "c23-b085",
+            "c23-b086",
+            "c23-b087",
+            "c23-b088",
+            "c23-b089",
+            "c23-b090",
+            "c23-b091",
+            "c23-b092"
+          ],
+          "words": 331
+        },
+        {
+          "pageId": "c23-page-14",
+          "firstBlockId": "c23-b093",
+          "lastBlockId": "c23-b098",
+          "blockIds": [
+            "c23-b093",
+            "c23-b094",
+            "c23-b095",
+            "c23-b096",
+            "c23-b097",
+            "c23-b098"
+          ],
+          "words": 216
+        },
+        {
+          "pageId": "c23-page-15",
+          "firstBlockId": "c23-b099",
+          "lastBlockId": "c23-b100",
+          "blockIds": [
+            "c23-b099",
+            "c23-b100"
+          ],
+          "words": 167
+        }
+      ]
+    }
+  ],
+  "part": 1
+}

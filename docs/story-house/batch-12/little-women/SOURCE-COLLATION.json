@@ -1,0 +1,713 @@
+{
+  "witnesses": [
+    {
+      "url": "https://www.gutenberg.org/cache/epub/514/pg514-images.html",
+      "bytes": 1103642,
+      "sha256": "66a9592f4f279d84b1f144e390d8e0f955fed5bef87fea60e95829834b2e7a03"
+    },
+    {
+      "url": "https://archive.org/download/littlewomenormeg01alco/littlewomenormeg01alco_djvu.txt",
+      "bytes": 620924,
+      "sha256": "1d299c7077d0282614945622f62800347ffb0c26b828f608a3388d4e48851386"
+    },
+    {
+      "url": "https://archive.org/download/littlewomenormeg02alco/littlewomenormeg02alco_djvu.txt",
+      "bytes": 682483,
+      "sha256": "e4e107d7561aaec28c3b76d2754a43c95593bf1e17121a0f225e428085dd09e0"
+    },
+    {
+      "url": "https://www.gutenberg.org/cache/epub/37106/pg37106-images.html",
+      "bytes": 1204647,
+      "sha256": "54952b81ac79d9b08d7abdb61dc9f5a084de7dfd8f7a8c83524e000bad9c0590"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter": 1,
+      "uniqueFiveWordShingles": 4220,
+      "foundInPhysicalOCR": 3501,
+      "physicalCoveragePercent": 82.96,
+      "foundInPG37106Chapter": 4000,
+      "pg37106CoveragePercent": 94.79
+    },
+    {
+      "chapter": 2,
+      "uniqueFiveWordShingles": 4116,
+      "foundInPhysicalOCR": 3472,
+      "physicalCoveragePercent": 84.35,
+      "foundInPG37106Chapter": 3947,
+      "pg37106CoveragePercent": 95.89
+    },
+    {
+      "chapter": 3,
+      "uniqueFiveWordShingles": 4020,
+      "foundInPhysicalOCR": 3413,
+      "physicalCoveragePercent": 84.9,
+      "foundInPG37106Chapter": 3833,
+      "pg37106CoveragePercent": 95.35
+    },
+    {
+      "chapter": 4,
+      "uniqueFiveWordShingles": 4880,
+      "foundInPhysicalOCR": 4074,
+      "physicalCoveragePercent": 83.48,
+      "foundInPG37106Chapter": 4589,
+      "pg37106CoveragePercent": 94.04
+    },
+    {
+      "chapter": 5,
+      "uniqueFiveWordShingles": 4574,
+      "foundInPhysicalOCR": 3993,
+      "physicalCoveragePercent": 87.3,
+      "foundInPG37106Chapter": 4431,
+      "pg37106CoveragePercent": 96.87
+    },
+    {
+      "chapter": 6,
+      "uniqueFiveWordShingles": 2738,
+      "foundInPhysicalOCR": 2435,
+      "physicalCoveragePercent": 88.93,
+      "foundInPG37106Chapter": 2603,
+      "pg37106CoveragePercent": 95.07
+    },
+    {
+      "chapter": 7,
+      "uniqueFiveWordShingles": 2666,
+      "foundInPhysicalOCR": 2370,
+      "physicalCoveragePercent": 88.9,
+      "foundInPG37106Chapter": 2594,
+      "pg37106CoveragePercent": 97.3
+    },
+    {
+      "chapter": 8,
+      "uniqueFiveWordShingles": 4368,
+      "foundInPhysicalOCR": 3994,
+      "physicalCoveragePercent": 91.44,
+      "foundInPG37106Chapter": 4169,
+      "pg37106CoveragePercent": 95.44
+    },
+    {
+      "chapter": 9,
+      "uniqueFiveWordShingles": 6430,
+      "foundInPhysicalOCR": 5634,
+      "physicalCoveragePercent": 87.62,
+      "foundInPG37106Chapter": 6168,
+      "pg37106CoveragePercent": 95.93
+    },
+    {
+      "chapter": 10,
+      "uniqueFiveWordShingles": 3370,
+      "foundInPhysicalOCR": 2867,
+      "physicalCoveragePercent": 85.07,
+      "foundInPG37106Chapter": 3257,
+      "pg37106CoveragePercent": 96.65
+    },
+    {
+      "chapter": 11,
+      "uniqueFiveWordShingles": 4326,
+      "foundInPhysicalOCR": 3699,
+      "physicalCoveragePercent": 85.51,
+      "foundInPG37106Chapter": 4096,
+      "pg37106CoveragePercent": 94.68
+    },
+    {
+      "chapter": 12,
+      "uniqueFiveWordShingles": 7464,
+      "foundInPhysicalOCR": 6535,
+      "physicalCoveragePercent": 87.55,
+      "foundInPG37106Chapter": 7123,
+      "pg37106CoveragePercent": 95.43
+    },
+    {
+      "chapter": 13,
+      "uniqueFiveWordShingles": 3653,
+      "foundInPhysicalOCR": 3294,
+      "physicalCoveragePercent": 90.17,
+      "foundInPG37106Chapter": 3552,
+      "pg37106CoveragePercent": 97.24
+    },
+    {
+      "chapter": 14,
+      "uniqueFiveWordShingles": 3440,
+      "foundInPhysicalOCR": 3045,
+      "physicalCoveragePercent": 88.52,
+      "foundInPG37106Chapter": 3278,
+      "pg37106CoveragePercent": 95.29
+    },
+    {
+      "chapter": 15,
+      "uniqueFiveWordShingles": 3392,
+      "foundInPhysicalOCR": 3009,
+      "physicalCoveragePercent": 88.71,
+      "foundInPG37106Chapter": 3233,
+      "pg37106CoveragePercent": 95.31
+    },
+    {
+      "chapter": 16,
+      "uniqueFiveWordShingles": 2944,
+      "foundInPhysicalOCR": 2587,
+      "physicalCoveragePercent": 87.87,
+      "foundInPG37106Chapter": 2809,
+      "pg37106CoveragePercent": 95.41
+    },
+    {
+      "chapter": 17,
+      "uniqueFiveWordShingles": 2713,
+      "foundInPhysicalOCR": 2324,
+      "physicalCoveragePercent": 85.66,
+      "foundInPG37106Chapter": 2605,
+      "pg37106CoveragePercent": 96.02
+    },
+    {
+      "chapter": 18,
+      "uniqueFiveWordShingles": 3339,
+      "foundInPhysicalOCR": 2985,
+      "physicalCoveragePercent": 89.4,
+      "foundInPG37106Chapter": 3218,
+      "pg37106CoveragePercent": 96.38
+    },
+    {
+      "chapter": 19,
+      "uniqueFiveWordShingles": 3311,
+      "foundInPhysicalOCR": 2915,
+      "physicalCoveragePercent": 88.04,
+      "foundInPG37106Chapter": 3191,
+      "pg37106CoveragePercent": 96.38
+    },
+    {
+      "chapter": 20,
+      "uniqueFiveWordShingles": 2801,
+      "foundInPhysicalOCR": 2473,
+      "physicalCoveragePercent": 88.29,
+      "foundInPG37106Chapter": 2696,
+      "pg37106CoveragePercent": 96.25
+    },
+    {
+      "chapter": 21,
+      "uniqueFiveWordShingles": 4597,
+      "foundInPhysicalOCR": 4036,
+      "physicalCoveragePercent": 87.8,
+      "foundInPG37106Chapter": 4442,
+      "pg37106CoveragePercent": 96.63
+    },
+    {
+      "chapter": 22,
+      "uniqueFiveWordShingles": 2545,
+      "foundInPhysicalOCR": 2208,
+      "physicalCoveragePercent": 86.76,
+      "foundInPG37106Chapter": 2395,
+      "pg37106CoveragePercent": 94.11
+    },
+    {
+      "chapter": 23,
+      "uniqueFiveWordShingles": 4458,
+      "foundInPhysicalOCR": 3891,
+      "physicalCoveragePercent": 87.28,
+      "foundInPG37106Chapter": 4268,
+      "pg37106CoveragePercent": 95.74
+    },
+    {
+      "chapter": 24,
+      "uniqueFiveWordShingles": 4491,
+      "foundInPhysicalOCR": 3927,
+      "physicalCoveragePercent": 87.44,
+      "foundInPG37106Chapter": 4294,
+      "pg37106CoveragePercent": 95.61
+    },
+    {
+      "chapter": 25,
+      "uniqueFiveWordShingles": 2525,
+      "foundInPhysicalOCR": 2278,
+      "physicalCoveragePercent": 90.22,
+      "foundInPG37106Chapter": 2426,
+      "pg37106CoveragePercent": 96.08
+    },
+    {
+      "chapter": 26,
+      "uniqueFiveWordShingles": 3980,
+      "foundInPhysicalOCR": 3484,
+      "physicalCoveragePercent": 87.54,
+      "foundInPG37106Chapter": 3739,
+      "pg37106CoveragePercent": 93.94
+    },
+    {
+      "chapter": 27,
+      "uniqueFiveWordShingles": 2919,
+      "foundInPhysicalOCR": 2597,
+      "physicalCoveragePercent": 88.97,
+      "foundInPG37106Chapter": 2763,
+      "pg37106CoveragePercent": 94.66
+    },
+    {
+      "chapter": 28,
+      "uniqueFiveWordShingles": 5873,
+      "foundInPhysicalOCR": 5265,
+      "physicalCoveragePercent": 89.65,
+      "foundInPG37106Chapter": 5634,
+      "pg37106CoveragePercent": 95.93
+    },
+    {
+      "chapter": 29,
+      "uniqueFiveWordShingles": 5010,
+      "foundInPhysicalOCR": 4502,
+      "physicalCoveragePercent": 89.86,
+      "foundInPG37106Chapter": 4850,
+      "pg37106CoveragePercent": 96.81
+    },
+    {
+      "chapter": 30,
+      "uniqueFiveWordShingles": 4536,
+      "foundInPhysicalOCR": 4097,
+      "physicalCoveragePercent": 90.32,
+      "foundInPG37106Chapter": 4406,
+      "pg37106CoveragePercent": 97.13
+    },
+    {
+      "chapter": 31,
+      "uniqueFiveWordShingles": 4049,
+      "foundInPhysicalOCR": 3520,
+      "physicalCoveragePercent": 86.94,
+      "foundInPG37106Chapter": 3854,
+      "pg37106CoveragePercent": 95.18
+    },
+    {
+      "chapter": 32,
+      "uniqueFiveWordShingles": 4442,
+      "foundInPhysicalOCR": 4001,
+      "physicalCoveragePercent": 90.07,
+      "foundInPG37106Chapter": 4294,
+      "pg37106CoveragePercent": 96.67
+    },
+    {
+      "chapter": 33,
+      "uniqueFiveWordShingles": 5137,
+      "foundInPhysicalOCR": 4497,
+      "physicalCoveragePercent": 87.54,
+      "foundInPG37106Chapter": 4923,
+      "pg37106CoveragePercent": 95.83
+    },
+    {
+      "chapter": 34,
+      "uniqueFiveWordShingles": 5999,
+      "foundInPhysicalOCR": 5331,
+      "physicalCoveragePercent": 88.86,
+      "foundInPG37106Chapter": 5783,
+      "pg37106CoveragePercent": 96.4
+    },
+    {
+      "chapter": 35,
+      "uniqueFiveWordShingles": 4173,
+      "foundInPhysicalOCR": 3802,
+      "physicalCoveragePercent": 91.11,
+      "foundInPG37106Chapter": 3987,
+      "pg37106CoveragePercent": 95.54
+    },
+    {
+      "chapter": 36,
+      "uniqueFiveWordShingles": 2275,
+      "foundInPhysicalOCR": 2088,
+      "physicalCoveragePercent": 91.78,
+      "foundInPG37106Chapter": 2182,
+      "pg37106CoveragePercent": 95.91
+    },
+    {
+      "chapter": 37,
+      "uniqueFiveWordShingles": 4288,
+      "foundInPhysicalOCR": 3818,
+      "physicalCoveragePercent": 89.04,
+      "foundInPG37106Chapter": 4108,
+      "pg37106CoveragePercent": 95.8
+    },
+    {
+      "chapter": 38,
+      "uniqueFiveWordShingles": 4934,
+      "foundInPhysicalOCR": 4381,
+      "physicalCoveragePercent": 88.79,
+      "foundInPG37106Chapter": 4763,
+      "pg37106CoveragePercent": 96.53
+    },
+    {
+      "chapter": 39,
+      "uniqueFiveWordShingles": 5242,
+      "foundInPhysicalOCR": 4752,
+      "physicalCoveragePercent": 90.65,
+      "foundInPG37106Chapter": 5106,
+      "pg37106CoveragePercent": 97.41
+    },
+    {
+      "chapter": 40,
+      "uniqueFiveWordShingles": 2108,
+      "foundInPhysicalOCR": 1917,
+      "physicalCoveragePercent": 90.94,
+      "foundInPG37106Chapter": 2042,
+      "pg37106CoveragePercent": 96.87
+    },
+    {
+      "chapter": 41,
+      "uniqueFiveWordShingles": 4974,
+      "foundInPhysicalOCR": 4561,
+      "physicalCoveragePercent": 91.7,
+      "foundInPG37106Chapter": 4861,
+      "pg37106CoveragePercent": 97.73
+    },
+    {
+      "chapter": 42,
+      "uniqueFiveWordShingles": 3208,
+      "foundInPhysicalOCR": 2920,
+      "physicalCoveragePercent": 91.02,
+      "foundInPG37106Chapter": 3048,
+      "pg37106CoveragePercent": 95.01
+    },
+    {
+      "chapter": 43,
+      "uniqueFiveWordShingles": 6326,
+      "foundInPhysicalOCR": 5761,
+      "physicalCoveragePercent": 91.07,
+      "foundInPG37106Chapter": 6123,
+      "pg37106CoveragePercent": 96.79
+    },
+    {
+      "chapter": 44,
+      "uniqueFiveWordShingles": 1985,
+      "foundInPhysicalOCR": 1804,
+      "physicalCoveragePercent": 90.88,
+      "foundInPG37106Chapter": 1916,
+      "pg37106CoveragePercent": 96.52
+    },
+    {
+      "chapter": 45,
+      "uniqueFiveWordShingles": 2235,
+      "foundInPhysicalOCR": 1946,
+      "physicalCoveragePercent": 87.07,
+      "foundInPG37106Chapter": 2101,
+      "pg37106CoveragePercent": 94
+    },
+    {
+      "chapter": 46,
+      "uniqueFiveWordShingles": 5116,
+      "foundInPhysicalOCR": 4662,
+      "physicalCoveragePercent": 91.13,
+      "foundInPG37106Chapter": 4971,
+      "pg37106CoveragePercent": 97.17
+    },
+    {
+      "chapter": 47,
+      "uniqueFiveWordShingles": 4234,
+      "foundInPhysicalOCR": 3828,
+      "physicalCoveragePercent": 90.41,
+      "foundInPG37106Chapter": 4083,
+      "pg37106CoveragePercent": 96.43
+    }
+  ],
+  "method": "Distinct normalized ASCII lowercase five-token shingles per PG514 chapter. Match against same-part complete noisy early 1869 OCR (not exact collation) and same numbered PG37106 chapter (illustration captions and typography may differ). Both witnesses actual HTML/OCR acquired and checksummed.",
+  "physicalChapterStarts": [
+    {
+      "chapter": 1,
+      "part": 1,
+      "printedPage": 7,
+      "pdfLeaf": 15
+    },
+    {
+      "chapter": 2,
+      "part": 1,
+      "printedPage": 23,
+      "pdfLeaf": 31
+    },
+    {
+      "chapter": 3,
+      "part": 1,
+      "printedPage": 39,
+      "pdfLeaf": 47
+    },
+    {
+      "chapter": 4,
+      "part": 1,
+      "printedPage": 54,
+      "pdfLeaf": 62
+    },
+    {
+      "chapter": 5,
+      "part": 1,
+      "printedPage": 71,
+      "pdfLeaf": 79
+    },
+    {
+      "chapter": 6,
+      "part": 1,
+      "printedPage": 88,
+      "pdfLeaf": 96
+    },
+    {
+      "chapter": 7,
+      "part": 1,
+      "printedPage": 98,
+      "pdfLeaf": 106
+    },
+    {
+      "chapter": 8,
+      "part": 1,
+      "printedPage": 108,
+      "pdfLeaf": 116
+    },
+    {
+      "chapter": 9,
+      "part": 1,
+      "printedPage": 124,
+      "pdfLeaf": 134
+    },
+    {
+      "chapter": 10,
+      "part": 1,
+      "printedPage": 147,
+      "pdfLeaf": 159
+    },
+    {
+      "chapter": 11,
+      "part": 1,
+      "printedPage": 158,
+      "pdfLeaf": 170
+    },
+    {
+      "chapter": 12,
+      "part": 1,
+      "printedPage": 174,
+      "pdfLeaf": 186
+    },
+    {
+      "chapter": 13,
+      "part": 1,
+      "printedPage": 202,
+      "pdfLeaf": 214
+    },
+    {
+      "chapter": 14,
+      "part": 1,
+      "printedPage": 216,
+      "pdfLeaf": 228
+    },
+    {
+      "chapter": 15,
+      "part": 1,
+      "printedPage": 230,
+      "pdfLeaf": 242
+    },
+    {
+      "chapter": 16,
+      "part": 1,
+      "printedPage": 242,
+      "pdfLeaf": 254
+    },
+    {
+      "chapter": 17,
+      "part": 1,
+      "printedPage": 254,
+      "pdfLeaf": 266
+    },
+    {
+      "chapter": 18,
+      "part": 1,
+      "printedPage": 265,
+      "pdfLeaf": 277
+    },
+    {
+      "chapter": 19,
+      "part": 1,
+      "printedPage": 277,
+      "pdfLeaf": 289
+    },
+    {
+      "chapter": 20,
+      "part": 1,
+      "printedPage": 289,
+      "pdfLeaf": 301
+    },
+    {
+      "chapter": 21,
+      "part": 1,
+      "printedPage": 299,
+      "pdfLeaf": 311
+    },
+    {
+      "chapter": 22,
+      "part": 1,
+      "printedPage": 316,
+      "pdfLeaf": 328
+    },
+    {
+      "chapter": 23,
+      "part": 1,
+      "printedPage": 326,
+      "pdfLeaf": 340
+    },
+    {
+      "chapter": 24,
+      "part": 2,
+      "printedPage": 5,
+      "pdfLeaf": 13
+    },
+    {
+      "chapter": 25,
+      "part": 2,
+      "printedPage": 21,
+      "pdfLeaf": 29
+    },
+    {
+      "chapter": 26,
+      "part": 2,
+      "printedPage": 30,
+      "pdfLeaf": 38
+    },
+    {
+      "chapter": 27,
+      "part": 2,
+      "printedPage": 44,
+      "pdfLeaf": 52
+    },
+    {
+      "chapter": 28,
+      "part": 2,
+      "printedPage": 55,
+      "pdfLeaf": 65
+    },
+    {
+      "chapter": 29,
+      "part": 2,
+      "printedPage": 75,
+      "pdfLeaf": 85
+    },
+    {
+      "chapter": 30,
+      "part": 2,
+      "printedPage": 93,
+      "pdfLeaf": 103
+    },
+    {
+      "chapter": 31,
+      "part": 2,
+      "printedPage": 109,
+      "pdfLeaf": 119
+    },
+    {
+      "chapter": 32,
+      "part": 2,
+      "printedPage": 123,
+      "pdfLeaf": 133
+    },
+    {
+      "chapter": 33,
+      "part": 2,
+      "printedPage": 139,
+      "pdfLeaf": 149
+    },
+    {
+      "chapter": 34,
+      "part": 2,
+      "printedPage": 156,
+      "pdfLeaf": 168
+    },
+    {
+      "chapter": 35,
+      "part": 2,
+      "printedPage": 177,
+      "pdfLeaf": 189
+    },
+    {
+      "chapter": 36,
+      "part": 2,
+      "printedPage": 192,
+      "pdfLeaf": 204
+    },
+    {
+      "chapter": 37,
+      "part": 2,
+      "printedPage": 200,
+      "pdfLeaf": 214
+    },
+    {
+      "chapter": 38,
+      "part": 2,
+      "printedPage": 216,
+      "pdfLeaf": 230
+    },
+    {
+      "chapter": 39,
+      "part": 2,
+      "printedPage": 233,
+      "pdfLeaf": 247
+    },
+    {
+      "chapter": 40,
+      "part": 2,
+      "printedPage": 252,
+      "pdfLeaf": 266
+    },
+    {
+      "chapter": 41,
+      "part": 2,
+      "printedPage": 260,
+      "pdfLeaf": 274
+    },
+    {
+      "chapter": 42,
+      "part": 2,
+      "printedPage": 277,
+      "pdfLeaf": 291
+    },
+    {
+      "chapter": 43,
+      "part": 2,
+      "printedPage": 288,
+      "pdfLeaf": 302
+    },
+    {
+      "chapter": 44,
+      "part": 2,
+      "printedPage": 310,
+      "pdfLeaf": 324
+    },
+    {
+      "chapter": 45,
+      "part": 2,
+      "printedPage": 317,
+      "pdfLeaf": 331
+    },
+    {
+      "chapter": 46,
+      "part": 2,
+      "printedPage": 326,
+      "pdfLeaf": 340
+    },
+    {
+      "chapter": 47,
+      "part": 2,
+      "printedPage": 345,
+      "pdfLeaf": 359
+    }
+  ],
+  "variants": [
+    {
+      "location": "Opening Part I",
+      "pg514": "Christmas won’t be Christmas without any presents…",
+      "physical1869": "CHRISTMAS won't be Christmas without any presents…",
+      "policy": "Retain selected digital prose, original physical opening corroborated."
+    },
+    {
+      "location": "Part I preface",
+      "pg514": "No epigraph before contents",
+      "physical1869": "Preface, twelve lines adapted from John Bunyan, PDF13",
+      "policy": "Separately labelled early preface added, not claim PG514 original."
+    },
+    {
+      "location": "Part II chapter numbering",
+      "pg514": "CHAPTER TWENTY-FOUR to FORTY-SEVEN",
+      "physical1869": "Part Second CHAPTER I to XXIV",
+      "policy": "Keep complete selected combined sequence, map printed Part II starts separately."
+    },
+    {
+      "location": "The First Wedding",
+      "pg514": "c25-b019 under the green arch in a room; garden gathering after lunch c25-b034",
+      "physical1869": "Part Second Chapter II, printed p21 start/PDF29, indoor ceremony confirmed source narrative",
+      "policy": "Modern scene exact interior, never garden ceremony."
+    }
+  ]
+}
