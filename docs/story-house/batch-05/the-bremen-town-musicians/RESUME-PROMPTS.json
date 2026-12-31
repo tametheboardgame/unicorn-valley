@@ -1,6 +1,6 @@
 {
   "titleId": "the-bremen-town-musicians",
-  "status": "pending_imagegen_quota_reset",
+  "status": "actual_sources_drive_verified_wif_pending",
   "imagegenResetEpoch": 1798678177,
   "imagegenResetUtc": "2026-12-31T00:49:37Z",
   "plannedModernImages": 8,
@@ -30,8 +30,10 @@
         "chapterId": "page-01",
         "blockId": "p001"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "949acd5c1f94435c3981afb4225278f7a177f8083b94576e52fb2acf9d2fc1d5",
+      "driveFileId": "1p7QjqqZdHZPK8-4NhOmoCnUPn92al3Ib"
     },
     {
       "scene": "02-friend-on-road",
@@ -46,8 +48,10 @@
         "chapterId": "page-01",
         "blockId": "p004"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "58f6f2b14f9f11fb7a9f77ca70706bd9cfc547e3e4715a3f14ccc4c5e89bb9f5",
+      "driveFileId": "1-YNuHWbBwZUz6DFMPR3x1YarAIs2gm7E"
     },
     {
       "scene": "03-cat-and-cockerel",
@@ -62,8 +66,10 @@
         "chapterId": "page-02",
         "blockId": "p013"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "5ffedf162564828e4d591bb52c6bf10ed388252b8c1db99e342feb2b9970e08a",
+      "driveFileId": "1vHmWewIy_lp1Ze_StpU5NM8N91Q_WwkZ"
     },
     {
       "scene": "04-light-in-woods",
@@ -78,8 +84,10 @@
         "chapterId": "page-03",
         "blockId": "p015"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "619a3ce59800706159e1cf13e1b20487737ab64c1fe69acfe00e724c1d465602",
+      "driveFileId": "1EGVvm7vMzf7LwqsyyNX2L7QKEgcdFLKK"
     },
     {
       "scene": "05-greatest-noise",
@@ -94,8 +102,10 @@
         "chapterId": "page-04",
         "blockId": "p019"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": true
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": true,
+      "selectedSourceSHA256": "98f3b741ef29fbd431d99a48131d551d7eb7b98d6ddcde01fe40fecfa82a7aea",
+      "driveFileId": "1wVpZrW0iJNhlAYX5EHmlYGBC2zIS_Luj"
     },
     {
       "scene": "06-warm-supper",
@@ -110,8 +120,10 @@
         "chapterId": "page-04",
         "blockId": "p019"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "daec4a204c3abbc566ca3f26f87febc39a13c04162a45e3583cc06b2752c963d",
+      "driveFileId": "1CmP9Nst7SovHT0Ruk0gZ9sw9i277BHrl"
     },
     {
       "scene": "07-footsteps-in-dark",
@@ -123,8 +135,10 @@
       "sourceName": "sh2-b05-the-bremen-town-musicians-07-footsteps-in-dark-v01.png",
       "destination": "public/stories/the-bremen-town-musicians/illustrations/generated/the-bremen-town-musicians-07-footsteps-in-dark.webp",
       "classicPlacement": null,
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "54f6517a5d980f28b9be5a426f4f48d1e5808fb82502a0c78a6443dd31dc9798",
+      "driveFileId": "16oizraVFH5fp-YCBawmVuRXVme6Tczyx"
     },
     {
       "scene": "08-own-home",
@@ -139,9 +153,12 @@
         "chapterId": "page-06",
         "blockId": "p022"
       },
-      "stage": "pending_imagegen_quota_reset",
-      "coverCandidate": false
+      "stage": "actual_selected_source_drive_verified",
+      "coverCandidate": false,
+      "selectedSourceSHA256": "d677b0b850b7fec599f9e8feba32e31bb61435d1c090db4c137d9e1db84c2661",
+      "driveFileId": "16qwYCg4ot4j6CsVm6E95ux9qbRao9-zs"
     }
   ],
-  "notes": "All original scenes generated only after quota reset, visually inspect and independently verify actual originals; planned dimensions provisional. No dummy image. Full Classic Modern mapping only compatible scenes. Goose Girl incompatible living Falada, embroidered hearts and safe cold stove scenes never mapped to Classic; historic wind plate Classic only."
+  "notes": "Selected eight exact actual sources visually reviewed, original PNG Drive checks all pass. Two first variants corrected before upload. Actual WIF and root independent review remain pending.",
+  "actualModernImages": 8
 }
