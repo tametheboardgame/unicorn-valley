@@ -1,0 +1,14 @@
+{
+	"status": "selected_actual_image_visual_pass_Drive_exact_WIF_pending",
+	"name": "sh2-b06-the-swineherd-06-counting-coins-v01.png",
+	"driveFileId": "1c4w2-V4xcj4ZwSShKEUNVQzxNlOlf29W",
+	"driveParentId": "1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA",
+	"sourceSha256": "7849650398789d3b3c96cdca35697ca4e35c34d7b0fceef6cc44ed7f2361a5a5",
+	"sourceMd5": "1bbafcef658836ca6c9df7fa3b6b1bab",
+	"sourceBytes": 3455018,
+	"sourceDimensions": [
+		1536,
+		1024
+	],
+	"visualQA": "Distinct broader composition; princess counts visible silver coins from own purse, maids stand/sit apart, prince waits without touching. Exact clothing and faces; Modern-only due to noncoercive rewrite."
+}
