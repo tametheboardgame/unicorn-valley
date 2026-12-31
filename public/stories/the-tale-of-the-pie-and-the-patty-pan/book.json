@@ -1,0 +1,1227 @@
+{
+	"schemaVersion": 2,
+	"id": "the-tale-of-the-pie-and-the-patty-pan",
+	"title": "The Tale of the Pie and the Patty-Pan",
+	"description": "Ribby invites Duchess to tea, but two identical pies, two ovens and one missing little patty-pan cause a very confusing afternoon.",
+	"catalogueBlurb": "Two friends, two pies and a little misunderstanding with a very funny ending.",
+	"cover": {
+		"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+		"alt": "Ribby writes a friendly invitation beside her cottage window and a pink-rimmed pie dish."
+	},
+	"coverSets": [
+		{
+			"id": "classic",
+			"label": "Classic Covers",
+			"cover": {
+				"path": "illustrations/full-classic/potter-cover.webp",
+				"alt": "Butter and milk from the farm: Ribby the striped cat walks across a green field with a dish and jug."
+			},
+			"rights": {
+				"status": "public-domain",
+				"source": "Original 1905 illustrations by Beatrix Potter, The Pie and the Patty-Pan",
+				"sourceUrl": "https://catalog.hathitrust.org/Record/006578051",
+				"notes": "Eight original colour/monochrome plate reproductions (including frontispiece) and 22 original line/vignette crops from named 1905 New York Warne U.C. Berkeley physical copy, digitized by Google/Wikisource; UK/US public domain (Potter died 1943). Two original plates pp13 and 17 are absent in this scan; no reconstruction or unsupported later art. Doctor Maggotty's ink-mixture plate Classic-only."
+			}
+		},
+		{
+			"id": "modern",
+			"label": "Modern Covers",
+			"cover": {
+				"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+				"alt": "Ribby writes a friendly invitation beside her cottage window and a pink-rimmed pie dish."
+			},
+			"rights": {
+				"status": "original",
+				"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+				"notes": "Thirteen original narrative paintings. Actual selected originals reviewed for consistent Ribby and Duchess, matching pink-rim dishes, two stacked oven doors, pastry aperture, patty-pan, one magpie and three jackdaws, and the final yard. Exact staged PNGs and independently recomputed WIF WebPs verified."
+			}
+		}
+	],
+	"series": null,
+	"tags": ["classic-retelling", "cats", "dogs", "friendship", "illustrated"],
+	"discovery": {
+		"format": "Picture Book",
+		"genres": ["Classics", "Animals"],
+		"audiences": ["Read Together", "Early Reader", "Independent Reader"],
+		"length": "Quick Read"
+	},
+	"publication": {
+		"status": "draft"
+	},
+	"defaultEditionId": "story-house",
+	"editions": [
+		{
+			"id": "story-house",
+			"label": "Story House Edition",
+			"readingMode": "flowing",
+			"chapters": [
+				{
+					"id": "tea-invitation",
+					"title": "An Invitation to Tea",
+					"path": "chapters/01.md"
+				},
+				{
+					"id": "two-ovens",
+					"title": "Two Ovens",
+					"path": "chapters/02.md"
+				},
+				{
+					"id": "the-party",
+					"title": "The Tea Party",
+					"path": "chapters/03.md"
+				},
+				{
+					"id": "doctor-called",
+					"title": "A Very Worried Duchess",
+					"path": "chapters/04.md"
+				},
+				{
+					"id": "the-other-pie",
+					"title": "The Other Pie",
+					"path": "chapters/05.md"
+				},
+				{
+					"id": "the-final-surprise",
+					"title": "The Final Surprise",
+					"path": "chapters/06.md"
+				}
+			],
+			"author": "Beatrix Potter, retold by Quill",
+			"rights": {
+				"text": {
+					"status": "original",
+					"source": "Independent age-seven Everhorn retelling of Beatrix Potter’s 1905 public-domain work",
+					"sourceUrl": "https://catalog.hathitrust.org/Record/006578051",
+					"notes": "New UK English wording; gentle fictional reassurance instead of original ink mixture, no food or medical instructions. Complete named source original text separately available."
+				},
+				"illustrations": {
+					"status": "original",
+					"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+					"notes": "Thirteen original narrative paintings. Actual selected originals reviewed for consistent Ribby and Duchess, matching pink-rim dishes, two stacked oven doors, pastry aperture, patty-pan, one magpie and three jackdaws, and the final yard. Exact staged PNGs and independently recomputed WIF WebPs verified."
+				},
+				"edition": {
+					"status": "original",
+					"source": "Everhorn Story House modern edition"
+				},
+				"originalPublicationYear": 1905,
+				"curatorNotes": "Independent retelling with separately selectable historical and modern illustrations; the original ink-mixture plate remains Classic-only."
+			},
+			"defaultIllustrationSetId": "modern",
+			"illustrationSets": [
+				{
+					"id": "modern",
+					"label": "Modern Illustrations",
+					"rights": {
+						"status": "original",
+						"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+						"notes": "Thirteen original narrative paintings. Actual selected originals reviewed for consistent Ribby and Duchess, matching pink-rim dishes, two stacked oven doors, pastry aperture, patty-pan, one magpie and three jackdaws, and the final yard. Exact staged PNGs and independently recomputed WIF WebPs verified."
+					},
+					"chapters": [
+						{
+							"chapterId": "tea-invitation",
+							"illustrations": [
+								{
+									"id": "generated-01-ribby-invitation",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+									"alt": "Ribby writes a friendly invitation beside her cottage window and a pink-rimmed pie dish.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "ribby-invitation"
+								},
+								{
+									"id": "generated-02-duchess-plan",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-02-duchess-plan.webp",
+									"alt": "Duchess considers her own pie with the little scalloped patty-pan and its matching pink-rimmed dish.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "duchess-plan"
+								}
+							]
+						},
+						{
+							"chapterId": "two-ovens",
+							"illustrations": [
+								{
+									"id": "generated-03-bottom-oven",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-03-bottom-oven.webp",
+									"alt": "Ribby checks her pale pastry pie in the lower oven of a two-door cast-iron kitchen range.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "bottom-oven"
+								},
+								{
+									"id": "generated-04-secret-top-oven",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-04-secret-top-oven.webp",
+									"alt": "Duchess has placed her own pie in the upper oven without seeing Ribby’s pie below.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "secret-top-oven"
+								}
+							]
+						},
+						{
+							"chapterId": "the-party",
+							"illustrations": [
+								{
+									"id": "generated-05-flowers-at-door",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-05-flowers-at-door.webp",
+									"alt": "Duchess arrives with flowers and Ribby greets her in her lilac dress and white embroidered apron.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "flowers-at-door"
+								},
+								{
+									"id": "generated-06-pie-from-bottom",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-06-pie-from-bottom.webp",
+									"alt": "Duchess searches beneath the tea table while Ribby brings the pie from the lower oven.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "pie-from-bottom"
+								},
+								{
+									"id": "generated-07-missing-pan",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-07-missing-pan.webp",
+									"alt": "Duchess looks worried into the now nearly empty pink-rimmed pie dish while Ribby holds a muffin.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "missing-pan"
+								}
+							]
+						},
+						{
+							"chapterId": "doctor-called",
+							"illustrations": [
+								{
+									"id": "generated-08-worried-duchess",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-08-worried-duchess.webp",
+									"alt": "Ribby comforts a worried Duchess in the armchair and prepares to find the doctor.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "worried-duchess"
+								},
+								{
+									"id": "generated-09-doctor-maggotty",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-09-doctor-maggotty.webp",
+									"alt": "Ribby meets Doctor Maggotty, a black-and-white magpie, outside the village smithy.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "doctor-maggotty"
+								}
+							]
+						},
+						{
+							"chapterId": "the-other-pie",
+							"illustrations": [
+								{
+									"id": "generated-10-top-oven-reveal",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-10-top-oven-reveal.webp",
+									"alt": "Duchess discovers her own baked pie still in the upper oven, with a small round opening in its golden crust.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "top-oven-reveal"
+								},
+								{
+									"id": "generated-11-doctor-visits",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-11-doctor-visits.webp",
+									"alt": "Ribby reassures Duchess while the noisy magpie is nearby in the warm cottage.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "doctor-visits"
+								}
+							]
+						},
+						{
+							"chapterId": "the-final-surprise",
+							"illustrations": [
+								{
+									"id": "generated-12-birds-find-pie",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-12-birds-find-pie.webp",
+									"alt": "Doctor Maggotty and exactly three jackdaws enjoy the pastry in the yard; Duchess peers round the corner.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "birds-find-pie"
+								},
+								{
+									"id": "generated-13-ribby-surprise",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-13-ribby-surprise.webp",
+									"alt": "Ribby discovers the broken pink-rimmed pie dish and the little patty-pan beside the pump.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "ribby-surprise"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "classic",
+					"label": "Classic Illustrations",
+					"rights": {
+						"status": "public-domain",
+						"source": "Original 1905 illustrations by Beatrix Potter, The Pie and the Patty-Pan",
+						"sourceUrl": "https://catalog.hathitrust.org/Record/006578051",
+						"notes": "Eight original colour/monochrome plate reproductions (including frontispiece) and 22 original line/vignette crops from named 1905 New York Warne U.C. Berkeley physical copy, digitized by Google/Wikisource; UK/US public domain (Potter died 1943). Two original plates pp13 and 17 are absent in this scan; no reconstruction or unsupported later art. Doctor Maggotty's ink-mixture plate Classic-only."
+					},
+					"chapters": [
+						{
+							"chapterId": "tea-invitation",
+							"illustrations": [
+								{
+									"id": "potter-copyright-vignette",
+									"path": "illustrations/full-classic/potter-copyright-vignette.webp",
+									"alt": "A little tea service, pie and cups.",
+									"width": 690,
+									"height": 235,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "ribby-invitation"
+								},
+								{
+									"id": "potter-07",
+									"path": "illustrations/full-classic/potter-07.webp",
+									"alt": "Ribby writes the invitation at her table beside flowering plants.",
+									"width": 1000,
+									"height": 463,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "ribby-invitation"
+								},
+								{
+									"id": "potter-09",
+									"path": "illustrations/full-classic/potter-09.webp",
+									"alt": "The invitation: Duchess, a little black dog, reads her letter at the garden gate.",
+									"width": 770,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "duchess-plan"
+								},
+								{
+									"id": "potter-11",
+									"path": "illustrations/full-classic/potter-11.webp",
+									"alt": "Duchess searches for her pie in the larder.",
+									"width": 1000,
+									"height": 687,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "duchess-plan"
+								},
+								{
+									"id": "potter-12",
+									"path": "illustrations/full-classic/potter-12.webp",
+									"alt": "Duchess stands holding her pie.",
+									"width": 561,
+									"height": 724,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "duchess-plan"
+								}
+							]
+						},
+						{
+							"chapterId": "two-ovens",
+							"illustrations": [
+								{
+									"id": "potter-16",
+									"path": "illustrations/full-classic/potter-16.webp",
+									"alt": "Ribby shakes out the hearthrug at her cottage door.",
+									"width": 1000,
+									"height": 691,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "bottom-oven"
+								},
+								{
+									"id": "potter-18",
+									"path": "illustrations/full-classic/potter-18.webp",
+									"alt": "The veal and ham pie: Duchess carries a covered pie in her basket through her garden.",
+									"width": 758,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "secret-top-oven"
+								},
+								{
+									"id": "potter-20",
+									"path": "illustrations/full-classic/potter-20.webp",
+									"alt": "Ribby and Duchess meet in the street carrying baskets.",
+									"width": 1000,
+									"height": 804,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "secret-top-oven"
+								},
+								{
+									"id": "potter-21",
+									"path": "illustrations/full-classic/potter-21.webp",
+									"alt": "Ribby visits Tabitha Twitchit’s village shop.",
+									"width": 1000,
+									"height": 748,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "secret-top-oven"
+								},
+								{
+									"id": "potter-23",
+									"path": "illustrations/full-classic/potter-23.webp",
+									"alt": "Where is the pie made of mouse? Duchess searches an open cupboard from a red chair.",
+									"width": 764,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "secret-top-oven"
+								}
+							]
+						},
+						{
+							"chapterId": "the-party",
+							"illustrations": [
+								{
+									"id": "potter-25",
+									"path": "illustrations/full-classic/potter-25.webp",
+									"alt": "Duchess brushes her coat in front of her looking glass.",
+									"width": 1000,
+									"height": 791,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "flowers-at-door"
+								},
+								{
+									"id": "potter-27",
+									"path": "illustrations/full-classic/potter-27.webp",
+									"alt": "Ready for the party: Ribby sits in her lilac dress before the glowing fire.",
+									"width": 753,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "flowers-at-door"
+								},
+								{
+									"id": "potter-29",
+									"path": "illustrations/full-classic/potter-29.webp",
+									"alt": "Duchess bounds hurriedly along the leafy lane.",
+									"width": 1000,
+									"height": 602,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "flowers-at-door"
+								},
+								{
+									"id": "potter-31",
+									"path": "illustrations/full-classic/potter-31.webp",
+									"alt": "Duchess in the porch, holding a colourful bunch of flowers.",
+									"width": 759,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "flowers-at-door"
+								},
+								{
+									"id": "potter-33",
+									"path": "illustrations/full-classic/potter-33.webp",
+									"alt": "Duchess begs for a lump of sugar on her nose while Ribby serves tea.",
+									"width": 1000,
+									"height": 614,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "pie-from-bottom"
+								},
+								{
+									"id": "potter-34",
+									"path": "illustrations/full-classic/potter-34.webp",
+									"alt": "Duchess looks under the table while Ribby turns towards the oven.",
+									"width": 1000,
+									"height": 630,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "pie-from-bottom"
+								},
+								{
+									"id": "potter-35",
+									"path": "illustrations/full-classic/potter-35.webp",
+									"alt": "Ribby and Duchess sit at the laid tea table.",
+									"width": 1000,
+									"height": 638,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "pie-from-bottom"
+								},
+								{
+									"id": "potter-36a",
+									"path": "illustrations/full-classic/potter-36a.webp",
+									"alt": "Duchess leans over a plate of pie and hopes it is her own.",
+									"width": 494,
+									"height": 476,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "missing-pan"
+								},
+								{
+									"id": "potter-36b",
+									"path": "illustrations/full-classic/potter-36b.webp",
+									"alt": "Ribby butters a muffin while Duchess eats.",
+									"width": 501,
+									"height": 445,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "missing-pan"
+								},
+								{
+									"id": "potter-38",
+									"path": "illustrations/full-classic/potter-38.webp",
+									"alt": "Where is the patty-pan? Ribby and Duchess sit at the tea table, Duchess looking in the pie.",
+									"width": 760,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "missing-pan"
+								}
+							]
+						},
+						{
+							"chapterId": "doctor-called",
+							"illustrations": [
+								{
+									"id": "potter-40",
+									"path": "illustrations/full-classic/potter-40.webp",
+									"alt": "Ribby looks down at her tea service while Duchess worries about the missing patty-pan.",
+									"width": 528,
+									"height": 387,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "worried-duchess"
+								},
+								{
+									"id": "potter-41",
+									"path": "illustrations/full-classic/potter-41.webp",
+									"alt": "Duchess looks worried about the missing patty-pan.",
+									"width": 437,
+									"height": 469,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "worried-duchess"
+								},
+								{
+									"id": "potter-45",
+									"path": "illustrations/full-classic/potter-45.webp",
+									"alt": "Cousin Tabitha watches from the village shop as Ribby hurries after the magpie along the lane.",
+									"width": 1000,
+									"height": 708,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "doctor-maggotty"
+								}
+							]
+						},
+						{
+							"chapterId": "the-other-pie",
+							"illustrations": [
+								{
+									"id": "potter-46",
+									"path": "illustrations/full-classic/potter-46.webp",
+									"alt": "Duchess sits by the fireplace and notices the other pie.",
+									"width": 482,
+									"height": 536,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "top-oven-reveal"
+								},
+								{
+									"id": "potter-47",
+									"path": "illustrations/full-classic/potter-47.webp",
+									"alt": "Duchess puts the pie outside the back door.",
+									"width": 512,
+									"height": 595,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "doctor-visits"
+								},
+								{
+									"id": "potter-48",
+									"path": "illustrations/full-classic/potter-48.webp",
+									"alt": "Doctor Maggotty the magpie stands near Ribby and Duchess.",
+									"width": 580,
+									"height": 491,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "doctor-visits"
+								}
+							]
+						},
+						{
+							"chapterId": "the-final-surprise",
+							"illustrations": [
+								{
+									"id": "potter-50",
+									"path": "illustrations/full-classic/potter-50.webp",
+									"alt": "So there really was a patty-pan: Ribby discovers broken pie-dish pieces in her yard beside the pump.",
+									"width": 763,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "ribby-surprise"
+								},
+								{
+									"id": "potter-52",
+									"path": "illustrations/full-classic/potter-52.webp",
+									"alt": "A little empty scalloped patty-pan, the final original vignette.",
+									"width": 298,
+									"height": 143,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "ribby-surprise"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "full-classic",
+			"label": "Full Classic",
+			"readingMode": "paged-prose",
+			"chapters": [
+				{
+					"id": "page-01",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-01.md"
+				},
+				{
+					"id": "page-02",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-02.md"
+				},
+				{
+					"id": "page-03",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-03.md"
+				},
+				{
+					"id": "page-04",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-04.md"
+				},
+				{
+					"id": "page-05",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-05.md"
+				},
+				{
+					"id": "page-06",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-06.md"
+				},
+				{
+					"id": "page-07",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-07.md"
+				},
+				{
+					"id": "page-08",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-08.md"
+				},
+				{
+					"id": "page-09",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-09.md"
+				},
+				{
+					"id": "page-10",
+					"title": "The Tale of the Pie and the Patty-Pan",
+					"path": "editions/full-classic/pages/page-10.md"
+				}
+			],
+			"author": "Beatrix Potter",
+			"rights": {
+				"text": {
+					"status": "public-domain",
+					"source": "Beatrix Potter, The Pie and the Patty-Pan. Frederick Warne & Co., New York, 36 East 22d Street, copyright 1905. U.C. Berkeley Education Psychology Library physical copy (digitized by Google), HathiTrust record 006578051 via validated Wikisource 58-leaf DjVu.",
+					"sourceUrl": "https://catalog.hathitrust.org/Record/006578051",
+					"notes": "Complete narrative, 28 original text-bearing leaves (2,867 normalized narrative tokens). One damaged word at printed p51 is transparently supplied as [slept] from two later text witnesses; Wikisource transcription of the same damaged scan reads kept. No claim of an exact first impression. No missing story paragraph."
+				},
+				"illustrations": {
+					"status": "public-domain",
+					"source": "Original 1905 illustrations by Beatrix Potter, The Pie and the Patty-Pan",
+					"sourceUrl": "https://catalog.hathitrust.org/Record/006578051",
+					"notes": "Eight original colour/monochrome plate reproductions (including frontispiece) and 22 original line/vignette crops from named 1905 New York Warne U.C. Berkeley physical copy, digitized by Google/Wikisource; UK/US public domain (Potter died 1943). Two original plates pp13 and 17 are absent in this scan; no reconstruction or unsupported later art. Doctor Maggotty's ink-mixture plate Classic-only."
+				},
+				"edition": {
+					"status": "original",
+					"source": "Everhorn Story House reading presentation of the named 1905 original edition",
+					"notes": "Ten reader pages preserve the full narrative sequence; original source-art set has 29 placements and frontispiece cover, with two original plates missing from named scan."
+				},
+				"originalPublicationYear": 1905,
+				"curatorNotes": "The printed source is damaged at p51; [slept] is an editorially supplied reading, while kept is another witness’s reading. The two missing original plates are not reconstructed. Modern artwork separately available."
+			},
+			"defaultIllustrationSetId": "classic",
+			"illustrationSets": [
+				{
+					"id": "modern",
+					"label": "Modern Illustrations",
+					"rights": {
+						"status": "original",
+						"source": "New ChatGPT-generated artwork created for Everhorn Story House",
+						"notes": "Thirteen original narrative paintings. Actual selected originals reviewed for consistent Ribby and Duchess, matching pink-rim dishes, two stacked oven doors, pastry aperture, patty-pan, one magpie and three jackdaws, and the final yard. Exact staged PNGs and independently recomputed WIF WebPs verified."
+					},
+					"chapters": [
+						{
+							"chapterId": "page-01",
+							"illustrations": [
+								{
+									"id": "generated-01-ribby-invitation",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+									"alt": "Ribby writes a friendly invitation beside her cottage window and a pink-rimmed pie dish.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p07-b02"
+								},
+								{
+									"id": "generated-02-duchess-plan",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-02-duchess-plan.webp",
+									"alt": "Duchess considers her own pie with the little scalloped patty-pan and its matching pink-rimmed dish.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p11-b03"
+								}
+							]
+						},
+						{
+							"chapterId": "page-02",
+							"illustrations": [
+								{
+									"id": "generated-03-bottom-oven",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-03-bottom-oven.webp",
+									"alt": "Ribby checks her pale pastry pie in the lower oven of a two-door cast-iron kitchen range.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p15-b01"
+								}
+							]
+						},
+						{
+							"chapterId": "page-04",
+							"illustrations": [
+								{
+									"id": "generated-04-secret-top-oven",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-04-secret-top-oven.webp",
+									"alt": "Duchess has placed her own pie in the upper oven without seeing Ribby’s pie below.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p22-b06"
+								}
+							]
+						},
+						{
+							"chapterId": "page-05",
+							"illustrations": [
+								{
+									"id": "generated-05-flowers-at-door",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-05-flowers-at-door.webp",
+									"alt": "Duchess arrives with flowers and Ribby greets her in her lilac dress and white embroidered apron.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p30-b04"
+								}
+							]
+						},
+						{
+							"chapterId": "page-06",
+							"illustrations": [
+								{
+									"id": "generated-06-pie-from-bottom",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-06-pie-from-bottom.webp",
+									"alt": "Duchess searches beneath the tea table while Ribby brings the pie from the lower oven.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p34-b01"
+								}
+							]
+						},
+						{
+							"chapterId": "page-07",
+							"illustrations": [
+								{
+									"id": "generated-07-missing-pan",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-07-missing-pan.webp",
+									"alt": "Duchess looks worried into the now nearly empty pink-rimmed pie dish while Ribby holds a muffin.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p39-b02"
+								},
+								{
+									"id": "generated-08-worried-duchess",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-08-worried-duchess.webp",
+									"alt": "Ribby comforts a worried Duchess in the armchair and prepares to find the doctor.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p41-b05"
+								}
+							]
+						},
+						{
+							"chapterId": "page-08",
+							"illustrations": [
+								{
+									"id": "generated-09-doctor-maggotty",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-09-doctor-maggotty.webp",
+									"alt": "Ribby meets Doctor Maggotty, a black-and-white magpie, outside the village smithy.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p42-b02"
+								},
+								{
+									"id": "generated-10-top-oven-reveal",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-10-top-oven-reveal.webp",
+									"alt": "Duchess discovers her own baked pie still in the upper oven, with a small round opening in its golden crust.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p46-b02"
+								}
+							]
+						},
+						{
+							"chapterId": "page-09",
+							"illustrations": [
+								{
+									"id": "generated-11-doctor-visits",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-11-doctor-visits.webp",
+									"alt": "Ribby reassures Duchess while the noisy magpie is nearby in the warm cottage.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p48-b06"
+								},
+								{
+									"id": "generated-12-birds-find-pie",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-12-birds-find-pie.webp",
+									"alt": "Doctor Maggotty and exactly three jackdaws enjoy the pastry in the yard; Duchess peers round the corner.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p51-b04"
+								}
+							]
+						},
+						{
+							"chapterId": "page-10",
+							"illustrations": [
+								{
+									"id": "generated-13-ribby-surprise",
+									"path": "illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-13-ribby-surprise.webp",
+									"alt": "Ribby discovers the broken pink-rimmed pie dish and the little patty-pan beside the pump.",
+									"width": 1536,
+									"height": 1024,
+									"placement": "full-width",
+									"caption": "Generated for Everhorn Story House.",
+									"blockId": "p52-b02"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "classic",
+					"label": "Classic Illustrations",
+					"rights": {
+						"status": "public-domain",
+						"source": "Original 1905 illustrations by Beatrix Potter, The Pie and the Patty-Pan",
+						"sourceUrl": "https://catalog.hathitrust.org/Record/006578051",
+						"notes": "Eight original colour/monochrome plate reproductions (including frontispiece) and 22 original line/vignette crops from named 1905 New York Warne U.C. Berkeley physical copy, digitized by Google/Wikisource; UK/US public domain (Potter died 1943). Two original plates pp13 and 17 are absent in this scan; no reconstruction or unsupported later art. Doctor Maggotty's ink-mixture plate Classic-only."
+					},
+					"chapters": [
+						{
+							"chapterId": "page-01",
+							"illustrations": [
+								{
+									"id": "potter-copyright-vignette",
+									"path": "illustrations/full-classic/potter-copyright-vignette.webp",
+									"alt": "A little tea service, pie and cups.",
+									"width": 690,
+									"height": 235,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p07-b01"
+								},
+								{
+									"id": "potter-07",
+									"path": "illustrations/full-classic/potter-07.webp",
+									"alt": "Ribby writes the invitation at her table beside flowering plants.",
+									"width": 1000,
+									"height": 463,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p07-b01"
+								},
+								{
+									"id": "potter-09",
+									"path": "illustrations/full-classic/potter-09.webp",
+									"alt": "The invitation: Duchess, a little black dog, reads her letter at the garden gate.",
+									"width": 770,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p08-b03"
+								},
+								{
+									"id": "potter-11",
+									"path": "illustrations/full-classic/potter-11.webp",
+									"alt": "Duchess searches for her pie in the larder.",
+									"width": 1000,
+									"height": 687,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p11-b02"
+								}
+							]
+						},
+						{
+							"chapterId": "page-02",
+							"illustrations": [
+								{
+									"id": "potter-12",
+									"path": "illustrations/full-classic/potter-12.webp",
+									"alt": "Duchess stands holding her pie.",
+									"width": 561,
+									"height": 724,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p12-b03"
+								},
+								{
+									"id": "potter-16",
+									"path": "illustrations/full-classic/potter-16.webp",
+									"alt": "Ribby shakes out the hearthrug at her cottage door.",
+									"width": 1000,
+									"height": 691,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p16-b01"
+								}
+							]
+						},
+						{
+							"chapterId": "page-03",
+							"illustrations": [
+								{
+									"id": "potter-18",
+									"path": "illustrations/full-classic/potter-18.webp",
+									"alt": "The veal and ham pie: Duchess carries a covered pie in her basket through her garden.",
+									"width": 758,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p19-b05"
+								},
+								{
+									"id": "potter-20",
+									"path": "illustrations/full-classic/potter-20.webp",
+									"alt": "Ribby and Duchess meet in the street carrying baskets.",
+									"width": 1000,
+									"height": 804,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p20-b01"
+								},
+								{
+									"id": "potter-21",
+									"path": "illustrations/full-classic/potter-21.webp",
+									"alt": "Ribby visits Tabitha Twitchit’s village shop.",
+									"width": 1000,
+									"height": 748,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p21-b01"
+								}
+							]
+						},
+						{
+							"chapterId": "page-04",
+							"illustrations": [
+								{
+									"id": "potter-23",
+									"path": "illustrations/full-classic/potter-23.webp",
+									"alt": "Where is the pie made of mouse? Duchess searches an open cupboard from a red chair.",
+									"width": 764,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p22-b06"
+								},
+								{
+									"id": "potter-25",
+									"path": "illustrations/full-classic/potter-25.webp",
+									"alt": "Duchess brushes her coat in front of her looking glass.",
+									"width": 1000,
+									"height": 791,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p25-b02"
+								},
+								{
+									"id": "potter-27",
+									"path": "illustrations/full-classic/potter-27.webp",
+									"alt": "Ready for the party: Ribby sits in her lilac dress before the glowing fire.",
+									"width": 753,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p26-b02"
+								}
+							]
+						},
+						{
+							"chapterId": "page-05",
+							"illustrations": [
+								{
+									"id": "potter-29",
+									"path": "illustrations/full-classic/potter-29.webp",
+									"alt": "Duchess bounds hurriedly along the leafy lane.",
+									"width": 1000,
+									"height": 602,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p29-b01"
+								},
+								{
+									"id": "potter-31",
+									"path": "illustrations/full-classic/potter-31.webp",
+									"alt": "Duchess in the porch, holding a colourful bunch of flowers.",
+									"width": 759,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p30-b04"
+								},
+								{
+									"id": "potter-33",
+									"path": "illustrations/full-classic/potter-33.webp",
+									"alt": "Duchess begs for a lump of sugar on her nose while Ribby serves tea.",
+									"width": 1000,
+									"height": 614,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p33-b01"
+								}
+							]
+						},
+						{
+							"chapterId": "page-06",
+							"illustrations": [
+								{
+									"id": "potter-34",
+									"path": "illustrations/full-classic/potter-34.webp",
+									"alt": "Duchess looks under the table while Ribby turns towards the oven.",
+									"width": 1000,
+									"height": 630,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p34-b01"
+								},
+								{
+									"id": "potter-35",
+									"path": "illustrations/full-classic/potter-35.webp",
+									"alt": "Ribby and Duchess sit at the laid tea table.",
+									"width": 1000,
+									"height": 638,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p35-b01"
+								},
+								{
+									"id": "potter-36a",
+									"path": "illustrations/full-classic/potter-36a.webp",
+									"alt": "Duchess leans over a plate of pie and hopes it is her own.",
+									"width": 494,
+									"height": 476,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p36-b01"
+								},
+								{
+									"id": "potter-36b",
+									"path": "illustrations/full-classic/potter-36b.webp",
+									"alt": "Ribby butters a muffin while Duchess eats.",
+									"width": 501,
+									"height": 445,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p36-b02"
+								}
+							]
+						},
+						{
+							"chapterId": "page-07",
+							"illustrations": [
+								{
+									"id": "potter-38",
+									"path": "illustrations/full-classic/potter-38.webp",
+									"alt": "Where is the patty-pan? Ribby and Duchess sit at the tea table, Duchess looking in the pie.",
+									"width": 760,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p39-b02"
+								},
+								{
+									"id": "potter-40",
+									"path": "illustrations/full-classic/potter-40.webp",
+									"alt": "Ribby looks down at her tea service while Duchess worries about the missing patty-pan.",
+									"width": 528,
+									"height": 387,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p40-b02"
+								},
+								{
+									"id": "potter-41",
+									"path": "illustrations/full-classic/potter-41.webp",
+									"alt": "Duchess looks worried about the missing patty-pan.",
+									"width": 437,
+									"height": 469,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p41-b02"
+								}
+							]
+						},
+						{
+							"chapterId": "page-08",
+							"illustrations": [
+								{
+									"id": "potter-43",
+									"path": "illustrations/full-classic/potter-43.webp",
+									"alt": "Dr. Maggotty’s mixture: a magpie with an ink bottle near a stone doorway, monochrome plate as scanned.",
+									"width": 761,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p42-b03"
+								},
+								{
+									"id": "potter-45",
+									"path": "illustrations/full-classic/potter-45.webp",
+									"alt": "Cousin Tabitha watches from the village shop as Ribby hurries after the magpie along the lane.",
+									"width": 1000,
+									"height": 708,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p42-b06"
+								},
+								{
+									"id": "potter-46",
+									"path": "illustrations/full-classic/potter-46.webp",
+									"alt": "Duchess sits by the fireplace and notices the other pie.",
+									"width": 482,
+									"height": 536,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p46-b01"
+								}
+							]
+						},
+						{
+							"chapterId": "page-09",
+							"illustrations": [
+								{
+									"id": "potter-47",
+									"path": "illustrations/full-classic/potter-47.webp",
+									"alt": "Duchess puts the pie outside the back door.",
+									"width": 512,
+									"height": 595,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p47-b01"
+								},
+								{
+									"id": "potter-48",
+									"path": "illustrations/full-classic/potter-48.webp",
+									"alt": "Doctor Maggotty the magpie stands near Ribby and Duchess.",
+									"width": 580,
+									"height": 491,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p48-b06"
+								}
+							]
+						},
+						{
+							"chapterId": "page-10",
+							"illustrations": [
+								{
+									"id": "potter-50",
+									"path": "illustrations/full-classic/potter-50.webp",
+									"alt": "So there really was a patty-pan: Ribby discovers broken pie-dish pieces in her yard beside the pump.",
+									"width": 763,
+									"height": 1000,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p52-b02"
+								},
+								{
+									"id": "potter-52",
+									"path": "illustrations/full-classic/potter-52.webp",
+									"alt": "A little empty scalloped patty-pan, the final original vignette.",
+									"width": 298,
+									"height": 143,
+									"placement": "full-width",
+									"caption": "Illustration by Beatrix Potter, 1905.",
+									"blockId": "p52-b03"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

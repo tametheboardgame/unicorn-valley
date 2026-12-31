@@ -1,0 +1,836 @@
+{
+	"schemaVersion": 1,
+	"titleId": "the-tale-of-the-pie-and-the-patty-pan",
+	"manifestCommit": "966c30f9ebb98619e2a15d29b28f15a2fb95766c",
+	"materializedCommit": "d043945f9a577d028f28ff411da81af1e4ef2b33",
+	"wifRun": 52909667395,
+	"scope": "Thirteen visually selected originals; 30 separately verified historical source crops, all exact remote Git SHA/bytes matched. Named 1905 scan missing pp13/17 plates, not reconstructed.",
+	"visualNotes": [
+		"01 corrected raw pale three-slit pastry, same pink-rim fluted dish; 02 Duchess's raw one-hole pie and small silver scalloped patty-pan.",
+		"03 lower oven open, upper closed; 04 upper open, lower closed, raw one-hole pastry. 05 floral bouquet and changed lilac party outfit.",
+		"06 baked golden lower three-slit pie, upper closed, Duchess beneath table. 07 corrected extra oven doors to plain outer panel and right-hand stack partly occluded by Duchess; empty pink-rim dish. 08 reassuring cushion in the armchair.",
+		"09 one natural black-and-white magpie at village blacksmith; no medication. 10 exact upper oven design, same dish and now golden one-hole crust, metallic glint inside aperture; lower closed. 11 gentle shawl, bread/jam and one magpie, no ingestion.",
+		"12 exact one magpie and three smaller jackdaws; broken pink-rim rose dish and scalloped silver patty-pan. 13 same yard, dish pieces and patty-pan with Ribby alone, dusk; no sharp contact/injury."
+	],
+	"assets": [
+		{
+			"id": "generated-01-ribby-invitation",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+			"modernAnchor": {
+				"chapterId": "tea-invitation",
+				"blockId": "ribby-invitation"
+			},
+			"classicAnchor": {
+				"chapterId": "page-01",
+				"blockId": "p07-b02",
+				"sourcePrintedPage": 7,
+				"sourceLeaf": 11
+			},
+			"alt": "Ribby writes a friendly invitation beside her cottage window and a pink-rimmed pie dish.",
+			"source": {
+				"id": "1uNc0blnE8rMV0HdrkgByDJUHIQTkhVAc",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.png",
+				"mime_type": "image/png",
+				"size": "3734133",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "b5719855a3b6d9b9270a05ee367db2f0",
+				"sha256_checksum": "5bda10d1e21ded75023581396b9229e728e399fd5ab532cbc75c4d0e0613f605"
+			},
+			"output": {
+				"n": "01",
+				"sourcePath": "/tmp/b06-potter/b06-pie-01.png",
+				"sourceBytes": 3734133,
+				"sourceSha256": "5bda10d1e21ded75023581396b9229e728e399fd5ab532cbc75c4d0e0613f605",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-01-ribby-invitation.webp",
+				"size": 582194,
+				"sha256": "319aa38161356a2293bf74e0f3cf744b69ea9df81d18e2f7156821fad10efe94",
+				"blob": "a47274be26362c7abc20881004751203fef8b7fe",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "a47274be26362c7abc20881004751203fef8b7fe",
+				"remoteBytes": 582194,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-02-duchess-plan",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-02-duchess-plan.webp",
+			"modernAnchor": {
+				"chapterId": "tea-invitation",
+				"blockId": "duchess-plan"
+			},
+			"classicAnchor": {
+				"chapterId": "page-01",
+				"blockId": "p11-b03",
+				"sourcePrintedPage": 11,
+				"sourceLeaf": 15
+			},
+			"alt": "Duchess considers her own pie with the little scalloped patty-pan and its matching pink-rimmed dish.",
+			"source": {
+				"id": "18TRTEBgfjY2lubUZAMfqIclVgPffdqqa",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-02-duchess-plan.png",
+				"mime_type": "image/png",
+				"size": "3610729",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "d6313bcccbd12ae4aa858bd221ce0384",
+				"sha256_checksum": "adf7d6a868f20b9078cf377350eaf23d8a9d221151364a1a30f6bcd94aef3920"
+			},
+			"output": {
+				"n": "02",
+				"sourcePath": "/tmp/b06-potter/b06-pie-02.png",
+				"sourceBytes": 3610729,
+				"sourceSha256": "adf7d6a868f20b9078cf377350eaf23d8a9d221151364a1a30f6bcd94aef3920",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-02-duchess-plan.webp",
+				"size": 578250,
+				"sha256": "68778270885d262d9d97675b30d16acaee3c4fb3f85d4de91df5763d6e69c526",
+				"blob": "34578a88948f07ee0d8a53aebb1aaea481b848e8",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "34578a88948f07ee0d8a53aebb1aaea481b848e8",
+				"remoteBytes": 578250,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-03-bottom-oven",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-03-bottom-oven.webp",
+			"modernAnchor": {
+				"chapterId": "two-ovens",
+				"blockId": "bottom-oven"
+			},
+			"classicAnchor": {
+				"chapterId": "page-02",
+				"blockId": "p15-b01",
+				"sourcePrintedPage": 15,
+				"sourceLeaf": 17
+			},
+			"alt": "Ribby checks her pale pastry pie in the lower oven of a two-door cast-iron kitchen range.",
+			"source": {
+				"id": "1-xkI1s2GNdMp_fwWCTGmHBW71wIKOpI0",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-03-bottom-oven.png",
+				"mime_type": "image/png",
+				"size": "3734461",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "5d4281acf3c7676ab0e7ae7731c3a885",
+				"sha256_checksum": "75c5a4fe5b210705158f5f889613c72fac0b164de4f5207bc578d6c26cf1a67f"
+			},
+			"output": {
+				"n": "03",
+				"sourcePath": "/tmp/b06-potter/b06-pie-03.png",
+				"sourceBytes": 3734461,
+				"sourceSha256": "75c5a4fe5b210705158f5f889613c72fac0b164de4f5207bc578d6c26cf1a67f",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-03-bottom-oven.webp",
+				"size": 596828,
+				"sha256": "905806bda919ad257dfe26f112597b295352237d7d277705c7eefea9b0aa463a",
+				"blob": "6cdf8f1935d7d9df877f58af6a0385c7b55888f8",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "6cdf8f1935d7d9df877f58af6a0385c7b55888f8",
+				"remoteBytes": 596828,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-04-secret-top-oven",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-04-secret-top-oven.webp",
+			"modernAnchor": {
+				"chapterId": "two-ovens",
+				"blockId": "secret-top-oven"
+			},
+			"classicAnchor": {
+				"chapterId": "page-04",
+				"blockId": "p22-b06",
+				"sourcePrintedPage": 22,
+				"sourceLeaf": 24
+			},
+			"alt": "Duchess has placed her own pie in the upper oven without seeing Ribby’s pie below.",
+			"source": {
+				"id": "1D-Ftey59POlQGd1GPysiL9gf_LryIWpo",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-04-secret-top-oven.png",
+				"mime_type": "image/png",
+				"size": "3557248",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "7d4c98bad26ca789b3d1cfb1e497dd04",
+				"sha256_checksum": "5c51cefc19707385827c590873f0906bd5a6d6530118aa330707ad1de95d8688"
+			},
+			"output": {
+				"n": "04",
+				"sourcePath": "/tmp/b06-potter/b06-pie-04.png",
+				"sourceBytes": 3557248,
+				"sourceSha256": "5c51cefc19707385827c590873f0906bd5a6d6530118aa330707ad1de95d8688",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-04-secret-top-oven.webp",
+				"size": 565514,
+				"sha256": "fbb2b27d347cd044046550f838dc21bb5aef7324ca3ad2f3b9f7d17ffe30fe8d",
+				"blob": "657972f971c4587a24495a816bfa01632cd9a81a",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "657972f971c4587a24495a816bfa01632cd9a81a",
+				"remoteBytes": 565514,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-05-flowers-at-door",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-05-flowers-at-door.webp",
+			"modernAnchor": {
+				"chapterId": "the-party",
+				"blockId": "flowers-at-door"
+			},
+			"classicAnchor": {
+				"chapterId": "page-05",
+				"blockId": "p30-b04",
+				"sourcePrintedPage": 30,
+				"sourceLeaf": 32
+			},
+			"alt": "Duchess arrives with flowers and Ribby greets her in her lilac dress and white embroidered apron.",
+			"source": {
+				"id": "1N64p2xFNRegapOjasa9BNKSLbD3MeswH",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-05-flowers-at-door.png",
+				"mime_type": "image/png",
+				"size": "3909795",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "bae9fa914339323e92a48586d581452f",
+				"sha256_checksum": "f635960df16a2fb66db4f2cf1f61988ebaf7bcb2306e28f12878bcce8ec9a7fe"
+			},
+			"output": {
+				"n": "05",
+				"sourcePath": "/tmp/b06-potter/b06-pie-05.png",
+				"sourceBytes": 3909795,
+				"sourceSha256": "f635960df16a2fb66db4f2cf1f61988ebaf7bcb2306e28f12878bcce8ec9a7fe",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-05-flowers-at-door.webp",
+				"size": 646912,
+				"sha256": "dc70cb1b2fae28f8b06d398e93df02ad29b559f8186c29d78e0b5f5b329d0315",
+				"blob": "1635ea5fa00ac0d8308db7eaefabcff9d3b95a7c",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "1635ea5fa00ac0d8308db7eaefabcff9d3b95a7c",
+				"remoteBytes": 646912,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-06-pie-from-bottom",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-06-pie-from-bottom.webp",
+			"modernAnchor": {
+				"chapterId": "the-party",
+				"blockId": "pie-from-bottom"
+			},
+			"classicAnchor": {
+				"chapterId": "page-06",
+				"blockId": "p34-b01",
+				"sourcePrintedPage": 34,
+				"sourceLeaf": 36
+			},
+			"alt": "Duchess searches beneath the tea table while Ribby brings the pie from the lower oven.",
+			"source": {
+				"id": "1zOeIkVNdsWEJxI2ag8Uek4dnvfum-pui",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-06-pie-from-bottom.png",
+				"mime_type": "image/png",
+				"size": "3490408",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "aa0471fcf22a23933b2e0388e97d668b",
+				"sha256_checksum": "242346877b36e579eee1947736f805290b4aa29cb8b7afe0d1b00c39ba3c216d"
+			},
+			"output": {
+				"n": "06",
+				"sourcePath": "/tmp/b06-potter/b06-pie-06.png",
+				"sourceBytes": 3490408,
+				"sourceSha256": "242346877b36e579eee1947736f805290b4aa29cb8b7afe0d1b00c39ba3c216d",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-06-pie-from-bottom.webp",
+				"size": 550142,
+				"sha256": "b2002305229e5d49a49f250a0a0f583684b567dcaedb6f76f1dd236b61fd1cf9",
+				"blob": "b25641ca88d8a2cbc2cd04aebc531954c560fbce",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "b25641ca88d8a2cbc2cd04aebc531954c560fbce",
+				"remoteBytes": 550142,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-07-missing-pan",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-07-missing-pan.webp",
+			"modernAnchor": {
+				"chapterId": "the-party",
+				"blockId": "missing-pan"
+			},
+			"classicAnchor": {
+				"chapterId": "page-07",
+				"blockId": "p39-b02",
+				"sourcePrintedPage": 39,
+				"sourceLeaf": 41
+			},
+			"alt": "Duchess looks worried into the now nearly empty pink-rimmed pie dish while Ribby holds a muffin.",
+			"source": {
+				"id": "1kOREyGvOP1csvVmdmMnCX75eYvzgoo94",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-07-missing-pan.png",
+				"mime_type": "image/png",
+				"size": "3591522",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "5059c871049ef7bcdedfcf344f6b5736",
+				"sha256_checksum": "cf980aef4dc2685849a476ecf1e6e3e2305a4829dfa0bc86230203ed888d88ef"
+			},
+			"output": {
+				"n": "07",
+				"sourcePath": "/tmp/b06-potter/b06-pie-07.png",
+				"sourceBytes": 3591522,
+				"sourceSha256": "cf980aef4dc2685849a476ecf1e6e3e2305a4829dfa0bc86230203ed888d88ef",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-07-missing-pan.webp",
+				"size": 563132,
+				"sha256": "d81c6440844336f0181fe6bea710fb84b2aadb9aaa3bb2d0b7ef107911aebe1a",
+				"blob": "4b9c1ff4321cdaba03ebe8a3d963b266d4b60d67",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "4b9c1ff4321cdaba03ebe8a3d963b266d4b60d67",
+				"remoteBytes": 563132,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-08-worried-duchess",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-08-worried-duchess.webp",
+			"modernAnchor": {
+				"chapterId": "doctor-called",
+				"blockId": "worried-duchess"
+			},
+			"classicAnchor": {
+				"chapterId": "page-07",
+				"blockId": "p41-b05",
+				"sourcePrintedPage": 41,
+				"sourceLeaf": 43
+			},
+			"alt": "Ribby comforts a worried Duchess in the armchair and prepares to find the doctor.",
+			"source": {
+				"id": "1Dc9CnpysFJmXiQV4ibwQD0T2qcvmkaMN",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-08-worried-duchess.png",
+				"mime_type": "image/png",
+				"size": "3593712",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "d1ea5fff2220eecfaa3220ad154be13a",
+				"sha256_checksum": "91b263ff8948f4a8e6880c767118a5ff7259d113fcc92d225a6f4cfe8e16d9c2"
+			},
+			"output": {
+				"n": "08",
+				"sourcePath": "/tmp/b06-potter/b06-pie-08.png",
+				"sourceBytes": 3593712,
+				"sourceSha256": "91b263ff8948f4a8e6880c767118a5ff7259d113fcc92d225a6f4cfe8e16d9c2",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-08-worried-duchess.webp",
+				"size": 571372,
+				"sha256": "6b5729f3437eabae422a366d9cc4786bf120b8d28ef6727b60817cbb1bb20987",
+				"blob": "5c20959f19afd0837f0c54da747e7c31bf060fa2",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "5c20959f19afd0837f0c54da747e7c31bf060fa2",
+				"remoteBytes": 571372,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-09-doctor-maggotty",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-09-doctor-maggotty.webp",
+			"modernAnchor": {
+				"chapterId": "doctor-called",
+				"blockId": "doctor-maggotty"
+			},
+			"classicAnchor": {
+				"chapterId": "page-08",
+				"blockId": "p42-b02",
+				"sourcePrintedPage": 42,
+				"sourceLeaf": 44
+			},
+			"alt": "Ribby meets Doctor Maggotty, a black-and-white magpie, outside the village smithy.",
+			"source": {
+				"id": "1LfaKNQ-CZFy6euX47nYPm1k-wVPlZQIA",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-09-doctor-maggotty.png",
+				"mime_type": "image/png",
+				"size": "3852157",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "45d890d3f2960d872898f00201fd7d95",
+				"sha256_checksum": "2f604b418b853c56a48dcc36d8d196ee97e8a522f7c318e3f92f6133fe6f180c"
+			},
+			"output": {
+				"n": "09",
+				"sourcePath": "/tmp/b06-potter/b06-pie-09.png",
+				"sourceBytes": 3852157,
+				"sourceSha256": "2f604b418b853c56a48dcc36d8d196ee97e8a522f7c318e3f92f6133fe6f180c",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-09-doctor-maggotty.webp",
+				"size": 639420,
+				"sha256": "c3a1c8292c4d744425774ca8f85b3eada514990f8b6a482712187776069854d5",
+				"blob": "c4a12cb037fa681b9c2582de2203c7f55b483ae2",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "c4a12cb037fa681b9c2582de2203c7f55b483ae2",
+				"remoteBytes": 639420,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-10-top-oven-reveal",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-10-top-oven-reveal.webp",
+			"modernAnchor": {
+				"chapterId": "the-other-pie",
+				"blockId": "top-oven-reveal"
+			},
+			"classicAnchor": {
+				"chapterId": "page-08",
+				"blockId": "p46-b02",
+				"sourcePrintedPage": 46,
+				"sourceLeaf": 48
+			},
+			"alt": "Duchess discovers her own baked pie still in the upper oven, with a small round opening in its golden crust.",
+			"source": {
+				"id": "1VW9jXCD_kWpeSFODDMf-EVFDBlIUY3JD",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-10-top-oven-reveal.png",
+				"mime_type": "image/png",
+				"size": "3463294",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "99483567119559e6bba51c270c8dd479",
+				"sha256_checksum": "040083500e9f779818493326a6ac44db889fc1d85da7da32b43e9cf3a8b867d5"
+			},
+			"output": {
+				"n": "10",
+				"sourcePath": "/tmp/b06-potter/b06-pie-10.png",
+				"sourceBytes": 3463294,
+				"sourceSha256": "040083500e9f779818493326a6ac44db889fc1d85da7da32b43e9cf3a8b867d5",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-10-top-oven-reveal.webp",
+				"size": 545132,
+				"sha256": "38e9fdeda494906a2c74eb1b1c546e93e91e6a288fe0d2550d3ec20d55f12030",
+				"blob": "e45ba4c8068127addb5fb592d76ad94db5891e3d",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "e45ba4c8068127addb5fb592d76ad94db5891e3d",
+				"remoteBytes": 545132,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-11-doctor-visits",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-11-doctor-visits.webp",
+			"modernAnchor": {
+				"chapterId": "the-other-pie",
+				"blockId": "doctor-visits"
+			},
+			"classicAnchor": {
+				"chapterId": "page-09",
+				"blockId": "p48-b06",
+				"sourcePrintedPage": 48,
+				"sourceLeaf": 50
+			},
+			"alt": "Ribby reassures Duchess while the noisy magpie is nearby in the warm cottage.",
+			"source": {
+				"id": "1Z8rTfJJbQDA0C6Dw3A1lSOAIVtNmBweh",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-11-doctor-visits.png",
+				"mime_type": "image/png",
+				"size": "3617058",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "035cf59b276b6689ab9f9e35effc0201",
+				"sha256_checksum": "26eae0bc2b8dc9ec75b6aedd54824795e63426051a64c207ef0e2db10939bd9d"
+			},
+			"output": {
+				"n": "11",
+				"sourcePath": "/tmp/b06-potter/b06-pie-11.png",
+				"sourceBytes": 3617058,
+				"sourceSha256": "26eae0bc2b8dc9ec75b6aedd54824795e63426051a64c207ef0e2db10939bd9d",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-11-doctor-visits.webp",
+				"size": 567526,
+				"sha256": "8c952ff60429628f245de6eafa2567f50d64efffe8b1c8b1417281413bae063d",
+				"blob": "1078429a1b3677d17abc64cb7ff90247b3381a34",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "1078429a1b3677d17abc64cb7ff90247b3381a34",
+				"remoteBytes": 567526,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-12-birds-find-pie",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-12-birds-find-pie.webp",
+			"modernAnchor": {
+				"chapterId": "the-final-surprise",
+				"blockId": "birds-find-pie"
+			},
+			"classicAnchor": {
+				"chapterId": "page-09",
+				"blockId": "p51-b04",
+				"sourcePrintedPage": 51,
+				"sourceLeaf": 53
+			},
+			"alt": "Doctor Maggotty and exactly three jackdaws enjoy the pastry in the yard; Duchess peers round the corner.",
+			"source": {
+				"id": "1lmAGgn8g4hCokBLcmbkGs2GQgLHWkqG4",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-12-birds-find-pie.png",
+				"mime_type": "image/png",
+				"size": "3815461",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "aa49a054f4ef8cd0f32fd7a9e7dfc552",
+				"sha256_checksum": "11e752a3ec9b697f69c1ef8247a8401ec8dad19d9dd12c11139bc892c7e8db78"
+			},
+			"output": {
+				"n": "12",
+				"sourcePath": "/tmp/b06-potter/b06-pie-12.png",
+				"sourceBytes": 3815461,
+				"sourceSha256": "11e752a3ec9b697f69c1ef8247a8401ec8dad19d9dd12c11139bc892c7e8db78",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-12-birds-find-pie.webp",
+				"size": 629710,
+				"sha256": "17b13600acaea5f0edc53c9ea0baa4819238b4bf7732c8a258131327af604b83",
+				"blob": "7e7da013848a3385b9fa7199ab8506a023b0aa20",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "7e7da013848a3385b9fa7199ab8506a023b0aa20",
+				"remoteBytes": 629710,
+				"pass": true
+			}
+		},
+		{
+			"id": "generated-13-ribby-surprise",
+			"filename": "the-tale-of-the-pie-and-the-patty-pan-13-ribby-surprise.webp",
+			"modernAnchor": {
+				"chapterId": "the-final-surprise",
+				"blockId": "ribby-surprise"
+			},
+			"classicAnchor": {
+				"chapterId": "page-10",
+				"blockId": "p52-b02",
+				"sourcePrintedPage": 52,
+				"sourceLeaf": 54
+			},
+			"alt": "Ribby discovers the broken pink-rimmed pie dish and the little patty-pan beside the pump.",
+			"source": {
+				"id": "13T2mOZ6hkLD4Rrxq80NpYHij44lDDUET",
+				"title": "everhorn-story-house-b06-the-tale-of-the-pie-and-the-patty-pan-13-ribby-surprise.png",
+				"mime_type": "image/png",
+				"size": "3492585",
+				"url": null,
+				"file_or_folder": "file",
+				"created_time": null,
+				"modified_time": null,
+				"parent_ids": ["1tAy3sb661zrfVnbQ1VkGFZ_Of3rM6ikA"],
+				"drive_id": null,
+				"current_user_can_share": null,
+				"has_augmented_permissions": null,
+				"shared": null,
+				"permissions": null,
+				"source_visibility_status": "access_not_verified",
+				"md5_checksum": "dd9a4ea54337bef5bd6d7797221d3e01",
+				"sha256_checksum": "1213089dcdd0bc7dee9a3614c98e42c0958dab5560427be27f9f97c93d7a1b54"
+			},
+			"output": {
+				"n": "13",
+				"sourcePath": "/tmp/b06-potter/b06-pie-13.png",
+				"sourceBytes": 3492585,
+				"sourceSha256": "1213089dcdd0bc7dee9a3614c98e42c0958dab5560427be27f9f97c93d7a1b54",
+				"path": "public/stories/the-tale-of-the-pie-and-the-patty-pan/illustrations/generated/the-tale-of-the-pie-and-the-patty-pan-13-ribby-surprise.webp",
+				"size": 545802,
+				"sha256": "1a19229a83aff677ef38cd2df0d729e5d692971a83f9b2bd3ad47decf3607365",
+				"blob": "f90c682d860d603fc9a85b0620a33046b7a3b0e7",
+				"width": 1536,
+				"height": 1024,
+				"remoteBlob": "f90c682d860d603fc9a85b0620a33046b7a3b0e7",
+				"remoteBytes": 545802,
+				"pass": true
+			}
+		}
+	],
+	"historicRemoteVerification": [
+		{
+			"id": "potter-cover",
+			"sha": "6943c7d965a826ad2dc5f64ceaca6c7c043d67ed",
+			"bytes": 110498,
+			"pass": true
+		},
+		{
+			"id": "potter-copyright-vignette",
+			"sha": "fed81c8e1e7bbed3b316e5e998afca73aa906487",
+			"bytes": 16660,
+			"pass": true
+		},
+		{
+			"id": "potter-07",
+			"sha": "83462f705f0eefad781c8b83d477629f850e71d0",
+			"bytes": 78784,
+			"pass": true
+		},
+		{
+			"id": "potter-09",
+			"sha": "b65380bc10af8a8160682ceb99e4e0a2da89e7ca",
+			"bytes": 163790,
+			"pass": true
+		},
+		{
+			"id": "potter-11",
+			"sha": "306a2839f5391d0f228789eddc81742ad665a095",
+			"bytes": 72082,
+			"pass": true
+		},
+		{
+			"id": "potter-12",
+			"sha": "e1bdbfc78fbdd93c503fd8dd5d7f08dd27cd8a53",
+			"bytes": 59476,
+			"pass": true
+		},
+		{
+			"id": "potter-16",
+			"sha": "6c21e94dd7a6ee26bfdd6931d3d8d1bca07b2579",
+			"bytes": 50356,
+			"pass": true
+		},
+		{
+			"id": "potter-18",
+			"sha": "cab80fb17c0c5226b2ff9848c3b328859df4e9f8",
+			"bytes": 118050,
+			"pass": true
+		},
+		{
+			"id": "potter-20",
+			"sha": "56f42a0c8d613a39e082d115060a52feada1d9b3",
+			"bytes": 152572,
+			"pass": true
+		},
+		{
+			"id": "potter-21",
+			"sha": "8db84b6dfdd799ad3e6ebf1e4ea1d3a2e6be890d",
+			"bytes": 120980,
+			"pass": true
+		},
+		{
+			"id": "potter-23",
+			"sha": "df4a0a59268e38f6a25f8aff34b8f8327129bda2",
+			"bytes": 106134,
+			"pass": true
+		},
+		{
+			"id": "potter-25",
+			"sha": "7755a64ffaa75e6d4739725584b4bc260d4b7011",
+			"bytes": 110902,
+			"pass": true
+		},
+		{
+			"id": "potter-27",
+			"sha": "4515737c0ed4a14ae4a6a15d4bea1fcb6022b42c",
+			"bytes": 94128,
+			"pass": true
+		},
+		{
+			"id": "potter-29",
+			"sha": "aa11f47033a9a7c44d57cdf63bf5ddfde17d9c66",
+			"bytes": 61610,
+			"pass": true
+		},
+		{
+			"id": "potter-31",
+			"sha": "68e5e17e44bcca543d667bfa1d3e1cdfc5481524",
+			"bytes": 101500,
+			"pass": true
+		},
+		{
+			"id": "potter-33",
+			"sha": "2f8e2885e0cd91c92eca341292b01b5800d37d81",
+			"bytes": 98466,
+			"pass": true
+		},
+		{
+			"id": "potter-34",
+			"sha": "fb6ba396cfcb68e81097b53e1f6b3e7cd0656abe",
+			"bytes": 60954,
+			"pass": true
+		},
+		{
+			"id": "potter-35",
+			"sha": "06eeee9e2fcf14284274d045f6765fb9f890a903",
+			"bytes": 50304,
+			"pass": true
+		},
+		{
+			"id": "potter-36a",
+			"sha": "b83ea7b491fc1d2aaf81810781f557c7e2f8a64c",
+			"bytes": 29280,
+			"pass": true
+		},
+		{
+			"id": "potter-36b",
+			"sha": "711e1ea0452035334d3e722a3ed529d938941cbe",
+			"bytes": 32954,
+			"pass": true
+		},
+		{
+			"id": "potter-38",
+			"sha": "1981f501b95d613e8c2db3eea0aa3251e0e5b89c",
+			"bytes": 105772,
+			"pass": true
+		},
+		{
+			"id": "potter-40",
+			"sha": "2f9f353be1f6b7d82c48477966e2529bedd10ab5",
+			"bytes": 24348,
+			"pass": true
+		},
+		{
+			"id": "potter-41",
+			"sha": "4176d818eaf3b744fdd8f124bb55c2911ba30295",
+			"bytes": 32770,
+			"pass": true
+		},
+		{
+			"id": "potter-43",
+			"sha": "f5a93113916f04cda051be46e4b6112953848944",
+			"bytes": 61430,
+			"pass": true
+		},
+		{
+			"id": "potter-45",
+			"sha": "5867bda8d4d458459ad873f79a0e2efab094c153",
+			"bytes": 40810,
+			"pass": true
+		},
+		{
+			"id": "potter-46",
+			"sha": "2b2b923a786dc4c2d9b2730f94cb1674e0c1a662",
+			"bytes": 39718,
+			"pass": true
+		},
+		{
+			"id": "potter-47",
+			"sha": "3f6f672658a4ed4a93832f23c63cf1ce05cbea59",
+			"bytes": 36636,
+			"pass": true
+		},
+		{
+			"id": "potter-48",
+			"sha": "5ba7c8641716a989980bbbe7e65da038e65d6c7a",
+			"bytes": 48180,
+			"pass": true
+		},
+		{
+			"id": "potter-50",
+			"sha": "e32213b6f571359d8688197e47e3803954f51fbd",
+			"bytes": 139592,
+			"pass": true
+		},
+		{
+			"id": "potter-52",
+			"sha": "622555bdb7f8d7dd4a20e1f906d0634358b499e9",
+			"bytes": 7300,
+			"pass": true
+		}
+	]
+}
