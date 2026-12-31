@@ -200,3 +200,13 @@ R4 proved both required paths:
   deployed the replacement.
 
 This two-pass proof is the reference acceptance test for future changes to the pipeline.
+
+### Schema 2 actual two-pass verification (31 December 2026)
+
+The approved existing staging folder, service account, read-only Drive scope, WIF identity and materialisation destination constraints were unchanged. A non-sensitive synthetic 64 × 48 technical fixture was privately staged, then its bytes were replaced in place. The new manifest contained only the verified SHA-256, byte count, destination, transform and revision. No Story House image-generation allowance was consumed.
+
+- First materialisation: [run 53041362905](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53041362905), job 164241391386; the real workflow installed the normal Google SDK and passed all 21 offline tests, validated the unique staged source hash and bytes, and wrote a verified 494-byte WebP. Exact isolated output commit `7b72c1fd040881a30cb3b01453bdb5a46d797239`, blob `fe82227e43833b886328060a44981e7a4391c248`.
+- Replacement: [run 53041578715](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53041578715), job 164242057622; same private staged file and same public destination, revised checksum, byte count and revision. Actual workflow again passed 21/21 tests and produced a different verified 482-byte WebP at isolated commit `e9a3173a1eb4495efb8bcacde232971656551a69`, blob `e85764dc6961e9d6ee60d21fcc139e3a07f2f8e5`.
+- Independent actual Git output readback visually confirmed the first and replacement fixtures differed as intended; both public workflow logs were checked for the private source identity, source name and staging folder identity, none present. The original source identifiers remain private. The smoke branch and synthetic files are not production content and must not be merged into main.
+
+This qualifies the same WIF route for schema 2, including replacement without publishing a Drive locator. Protected repository CI remains required for engineering integration. The original-illustration quota remains separate; do not use a different provider or bypass its reset.
