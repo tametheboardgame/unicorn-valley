@@ -1,0 +1,832 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B08",
+  "titleId": "elder-tree-mother",
+  "title": "Elder-Tree Mother",
+  "status": "hidden editorial source preflight; not reader build, not released",
+  "source": {
+    "physicalWitness": {
+      "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "item": "https://archive.org/details/fairytalesstorie00ande",
+      "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+      "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "bytes": 32613438,
+      "pdfPages": 564,
+      "library": "New York Public Library",
+      "publisher": "New York: The Century Co.",
+      "published": 1900
+    },
+    "rights": {
+      "author": {
+        "name": "Hans Christian Andersen",
+        "life": "1805–1875",
+        "authority": "https://www.loc.gov/item/17024886/"
+      },
+      "translator": {
+        "name": "Hans Lien Brækstad",
+        "life": "1845–1915",
+        "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+      },
+      "illustrator": {
+        "name": "Hans Christian Harald Tegner",
+        "life": "1853–1932",
+        "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+        "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+      },
+      "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+    },
+    "namedEdition": "Hans Christian Andersen, Fairy Tales and Stories, translated by H. L. Brækstad, illustrated by Hans Tegner, New York: The Century Co., 1900",
+    "digitalWitness": {
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/Elder-Tree_Mother",
+      "htmlSha256": "15528cb81c24e97793bb61c9c69260f0408c095696f9b9d4411f93c4c25ee1dd",
+      "role": "actual chapter transcription collated against actual physical PDF and embedded OCR; independently inspected selected line snippets",
+      "pageMarkers": [
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        167
+      ],
+      "bodyLeaves": [
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        167
+      ],
+      "actualPageMarkers": [
+        {
+          "index": "155",
+          "number": "123",
+          "quality": "4"
+        },
+        {
+          "index": "156",
+          "number": "124",
+          "quality": "3"
+        },
+        {
+          "index": "157",
+          "number": "125",
+          "quality": "4"
+        },
+        {
+          "index": "158",
+          "number": "126",
+          "quality": "3"
+        },
+        {
+          "index": "159",
+          "number": "127",
+          "quality": "3"
+        },
+        {
+          "index": "160",
+          "number": "128",
+          "quality": "3"
+        },
+        {
+          "index": "161",
+          "number": "129",
+          "quality": "3"
+        },
+        {
+          "index": "162",
+          "number": "130",
+          "quality": "3"
+        },
+        {
+          "index": "163",
+          "number": "131",
+          "quality": "3"
+        },
+        {
+          "index": "164",
+          "number": "132",
+          "quality": "3"
+        },
+        {
+          "index": "165",
+          "number": "133",
+          "quality": "4"
+        },
+        {
+          "index": "167",
+          "number": "135",
+          "quality": "3"
+        }
+      ]
+    },
+    "collation": [
+      "Physical leaves 155–167; printed pages 123–135. Blank leaf 166. Full body order retained; non-body headers/captions excluded.",
+      "Actual scan line snippets verify real life (not real lite), Nyboder (not Nvboder), there lay (not there lav); his wreath is actually printed and preserved.",
+      "Long continuous paragraph divided at exact existing sentences for reader layout; words retained. No invented heading or footnote."
+    ],
+    "footnotes": "No footnote markers or footnote text identified in the actual chapter transclusion or corresponding scanned chapter leaves."
+  },
+  "classic": {
+    "title": "Elder-Tree Mother",
+    "edition": "Full Classic – Brækstad 1900",
+    "pages": [
+      {
+        "pageId": "classic-01",
+        "heading": "Elder-Tree Mother",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "kind": "paragraph",
+            "text": "THERE was once a little boy who had caught a cold through getting his feet wet. No one could make out how he had managed to get them wet, for the weather was quite fine. His mother undressed him and put him to bed, and had the tea-urn brought in to make a nice cup of elder-tea for him, for that warms the body so well! Just then the amusing old gentleman, who lived at the top of the house, came in through the door; he lived by himself, for he had neither wife nor children, but he was so very fond of children and could tell so many fairy tales and stories that it was a pleasure to listen to him."
+          },
+          {
+            "id": "c-p002",
+            "kind": "paragraph",
+            "text": "\"You must drink your tea, now,\" said the mother to the little boy, \"and then perhaps you shall hear a fairy tale!\""
+          },
+          {
+            "id": "c-p003",
+            "kind": "paragraph",
+            "text": "\"If one could only think of something new!\" said the old man with a friendly nod. \"But how did the little fellow get his feet wet?\" he asked."
+          },
+          {
+            "id": "c-p004",
+            "kind": "paragraph",
+            "text": "\"Yes, where did he get them wet?\" said the mother. \"No one can make it out.\""
+          },
+          {
+            "id": "c-p005",
+            "kind": "paragraph",
+            "text": "\"Will you tell me a story?\" asked the boy."
+          },
+          {
+            "id": "c-p006",
+            "kind": "paragraph",
+            "text": "\"Yes, if you can tell me exactly how deep the gutter is in the little street where your school is. I must know that first.\""
+          },
+          {
+            "id": "c-p007",
+            "kind": "paragraph",
+            "text": "\"Just half way up to my knee,\" said the boy, \"but then I have to stand in the deepest part!\""
+          },
+          {
+            "id": "c-p008",
+            "kind": "paragraph",
+            "text": "\"Ah, that's where we have got our wet feet!\" said the old man; \"I ought now to tell you a fairy tale, but I don't know any more!\""
+          },
+          {
+            "id": "c-p009",
+            "kind": "paragraph",
+            "text": "\"But you can make up one,\" said the little boy. \"Mother says that you can make a story out of everything you look at or touch!\""
+          },
+          {
+            "id": "c-p010",
+            "kind": "paragraph",
+            "text": "\"Yes, but those tales and stories are no good; no, the real ones come of themselves—they knock at my forehead and say, 'Here I am!'\""
+          },
+          {
+            "id": "c-p011",
+            "kind": "paragraph",
+            "text": "\"Will one knock there soon?\" asked the little boy, and his mother laughed, put the elder-tea into the urn and poured boiling water over it."
+          },
+          {
+            "id": "c-p012",
+            "kind": "paragraph",
+            "text": "\"Do tell me a fairy tale, do!\""
+          },
+          {
+            "id": "c-p013",
+            "kind": "paragraph",
+            "text": "\"Yes, if only it would come of itself, but the real fairy tale only comes when it is in the right humor and likes to come— But stop!\" he suddenly exclaimed. \"There's one! Mind! There's one now in the tea-urn!\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-02",
+        "heading": "Elder-Tree Mother",
+        "blocks": [
+          {
+            "id": "c-p014",
+            "kind": "paragraph",
+            "text": "The little boy looked at the tea-urn; the lid gradually lifted itself and large branches of the elder-tree with fresh white elder flowers shot forth from the urn, even through the spout, and spread themselves out on all sides, always growing larger and larger, till they formed the most beautiful elder-tree—in fact, a great tree, which extended right to the little boy's bed and pushed the curtains aside. How it blossomed, and how fragrant it was! In the middle of the tree sat a pleasant-looking old woman in a strange dress; it was quite green, just like the leaves of the elder-tree, and was trimmed with large white elder flowers; one could not see at once whether it was made of cloth or of living green plants and flowers."
+          },
+          {
+            "id": "c-p015",
+            "kind": "paragraph",
+            "text": "\"What is the name of the old lady?\" asked the little boy."
+          },
+          {
+            "id": "c-p016",
+            "kind": "paragraph",
+            "text": "\"Well, the Romans and the Greeks called her a dryad,\" said the old man, \"but we do not understand the meaning of that name. In Nyboder they have a better name for her; there she is called 'Elder-Tree Mother,' and it is to her you must now give all your attention. Listen, and look at the beautiful elder-tree!"
+          },
+          {
+            "id": "c-p017",
+            "kind": "paragraph",
+            "text": "\"Just such a large tree stands in full bloom out at Nyboder! It grew there in the corner of the yard of a poor little cottage; under this tree one afternoon, in the most delightful sunshine, sat two old people. They were an old, old sailor and his old, old wife; they were great-grandparents and were soon to celebrate their golden wedding, but they could not quite remember the date. Elder-tree mother sat in the tree and looked so pleased, just as she does now. 'I know when the golden wedding is!' she said, but they did not hear it; they were talking about the old days."
+          },
+          {
+            "id": "c-p018",
+            "kind": "paragraph",
+            "text": "\"'Yes, do you remember,' said the old sailor, 'when we were quite youngsters and used to run about and play together? It was in this very yard where we are now sitting! We put twigs into the ground and made a garden.'"
+          },
+          {
+            "id": "c-p019",
+            "kind": "paragraph",
+            "text": "\"'Yes,' said the old woman, 'I remember it well! We watered the twigs, and one of them was from an elder-tree, and it took root, shot forth green shoots, and has now become the great tree under which we old people are sitting.'"
+          }
+        ]
+      },
+      {
+        "pageId": "classic-03",
+        "heading": "Elder-Tree Mother",
+        "blocks": [
+          {
+            "id": "c-p020",
+            "kind": "paragraph",
+            "text": "\"'Yes, of course!' said he, 'and over in the corner stood the water-butt, in which I used to sail my ship, which I had made myself. How it did sail! But I soon came to sail in quite a different style!'"
+          },
+          {
+            "id": "c-p021",
+            "kind": "paragraph",
+            "text": "\"'Yes, but first we went to school and learned something!' she said. 'And then we were confirmed; we both cried, I remember. But in the afternoon we went hand and hand up the Round Tower, and looked out upon the world over Copenhagen and the Sound; then we went to Frederiksberg, where the king and queen sailed about in the canals in their beautiful boats.'"
+          },
+          {
+            "id": "c-p022",
+            "kind": "paragraph",
+            "text": "\"'But I soon came to sail about in quite a different style, and for many years, far away on long voyages!'"
+          },
+          {
+            "id": "c-p023",
+            "kind": "paragraph",
+            "text": "\"'Yes, I often wept for you!' she said; 'I thought you were dead and gone and lying rolling about at the bottom of the sea! Many a night have I got up to look at the weather-cock to see if the wind had shifted; it had shifted, of course, but you did not come. I remember so clearly how the rain was pouring down one day, when the dustman came outside the house where I was in service, and I came down with the dustbin, and was standing by the door. What terrible weather it was! Just as I was standing there, the postman came up and gave me a letter! It was from you. How it had traveled about! I snatched it and read it! I laughed and I cried! I was so happy! You wrote that you were in the hot countries, where the coffee grows! How delightful it must have been there! You told me so much and I could see it all before me, while the rain was pouring down and I was standing there with the dust-bin. Just then some one put his arm round my waist---'"
+          },
+          {
+            "id": "c-p024",
+            "kind": "paragraph",
+            "text": "\"'Yes, and you gave him such a box on the ear, that it sent him flying!'"
+          },
+          {
+            "id": "c-p025",
+            "kind": "paragraph",
+            "text": "\"'Well, I did n't know it was you! You had arrived as early as your letter; and you looked so handsome, — of course, you are so still, — you had a long, yellow-silk handkerchief in your breast-pocket and a black, glazed hat! You were so grand! But, gracious me, what terrible weather it was, and what a state the streets were in!'"
+          }
+        ]
+      },
+      {
+        "pageId": "classic-04",
+        "heading": "Elder-Tree Mother",
+        "blocks": [
+          {
+            "id": "c-p026",
+            "kind": "paragraph",
+            "text": "\"'Then we got married!' he said; 'do you remember? And then our first little boy came, and then Marie, and Nils, and Peter, and Hans Christian!'"
+          },
+          {
+            "id": "c-p027",
+            "kind": "paragraph",
+            "text": "\"'Yes, and all of them have now grown up and become respectable people, whom everybody likes!'"
+          },
+          {
+            "id": "c-p028",
+            "kind": "paragraph",
+            "text": "\"'And then their children again; and they have little ones too!' said the old sailor. 'Yes, they are great-grandchildren, and chips of the old block! But it seems to me it was about this time of the year we were married!'"
+          },
+          {
+            "id": "c-p029",
+            "kind": "paragraph",
+            "text": "\"'Yes, this is the day of your golden wedding!' said elder-tree mother, as she put her head straight in between the two old people, and they thought it was the neighbor's wife who nodded to them ; and they looked at one another and took each other by the hand. Soon after came their children and grandchildren, who all knew it was the golden-wedding day; they had already been there in the morning to offer their congratulations, but the old people had forgotten that, although they remembered so well everything that had happened many years ago. The elder-tree smelled so sweetly and the sun, which was setting, shone right into the faces of the old people, which were quite fresh and ruddy, and the youngest of the grandchildren danced around them and shouted gleefully that to-night there would be great doings — that they were going to have hot potatoes! And elder-tree mother in the tree nodded her head and shouted 'hurrah!' with all the others.\""
+          },
+          {
+            "id": "c-p030",
+            "kind": "paragraph",
+            "text": "\"But that is not a fairy tale!\" said the little boy, who had been listening to it."
+          },
+          {
+            "id": "c-p031",
+            "kind": "paragraph",
+            "text": "\"Well, you ought to know!\" said the old man, who had been telling the story; \"but let us ask elder-tree mother!\""
+          },
+          {
+            "id": "c-p032",
+            "kind": "paragraph",
+            "text": "\"That was not a fairy tale!\" said elder-tree mother, \"but now it is coming! Out of real life grow the most wonderful fairy tales; otherwise my beautiful elder-tree could not have sprung from the tea-urn.\" And then she took the little boy out of bed and held him to her bosom, and the elder-tree branches, which were full of blossoms, closed around them, till at last they seemed to sit in an arbor, thickly covered with leaves and flowers — and away it flew with them through the air. "
+          }
+        ]
+      },
+      {
+        "pageId": "classic-05",
+        "heading": "Elder-Tree Mother",
+        "blocks": [
+          {
+            "id": "c-p033",
+            "kind": "paragraph",
+            "text": "What a delightful trip! Elder-tree mother had suddenly become a beautiful young girl, but her frock was of the same green stuff and was trimmed with the same white flowers which elder-tree mother had worn; in her bosom she had a real elder flower and round her yellow, curly hair a whole wreath of elder flowers; her eyes were large and blue—it was a pleasure to look at her! She and the boy kissed each other; they were of the same age and felt the same happiness. They went hand in hand out of the arbor, and were now standing in the beautiful flower garden of their home. "
+          },
+          {
+            "id": "c-p034",
+            "kind": "paragraph",
+            "text": "On the fresh lawn the father's stick was tethered to a peg; to the little ones there was life in that stick; as soon as they set themselves astride it, the bright knob turned into a horse's head with a long, black, flowing mane and four strong legs shot out from the stick. The animal was powerful and high-spirited, and they flew at full gallop round the lawn—hurrah!—\"Now we'll ride many miles away,\" said the boy; \"we'll ride to the old manor-house, where we were last year!\" And they rode round and round the lawn, while the little girl, who, as we know, was no one else but elder-tree mother, kept crying out: \"Now we are in the country! Do you see the farmer's house with the big baking-oven sticking out like a giant egg in the wall facing the road? The elder-tree spreads its branches over it, and the cock struts about and scratches the ground for the hens; look how proudly he holds himself! Now we are near the church. It lies high up on the hill behind the great oak-trees, one of which is half dead! Now we are near the smithy where the fire burns in the forge and half-naked men strike the red-hot iron with their hammer, so that the sparks fly all over the place. Away, away to the old manor-house!\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-06",
+        "heading": "Elder-Tree Mother",
+        "blocks": [
+          {
+            "id": "c-p035",
+            "kind": "paragraph",
+            "text": "And everything which the little girl, who sat behind him on the stick, spoke of, flew rapidly past them, and the boy saw it all, although they were only galloping round the lawn. Then they played on a sidewalk and marked the outline of a little garden in the ground, and she took the elder flower out of her hair and planted it there; it grew up exactly like the one which the old couple had planted in Nyboder, when they were young, which has already been told. They went hand in hand just like the old people had done as children, but they did not go up the Round Tower or to Frederiksburg Garden; no, the little girl took the boy round the waist and flew with him all over Denmark. It was spring, and the summer came, and it was autumn, and the winter came, and thousands of pictures were reflected on the boy's eyes and heart, while the little girl sang to him: \"This you will never forget! \"And during their whole flight the elder-tree smelled sweet and delicious; he noticed, of course, the smell of the roses and the fresh beeches, but the fragrance from the elder-tree became still sweeter, for its flowers hung near the little girl's heart, and he often leaned his head on it during their flight."
+          },
+          {
+            "id": "c-p036",
+            "kind": "paragraph",
+            "text": "\"How beautiful it is here in the spring!\", said the little girl, as they stood in the beechwood where all the shoots were fresh and green, and where the fragrant green woodruff lay at their feet, and the pale-pink anemones looked so beautiful among the green. \"Oh, that there might always be spring in the fragrant Danish beechwoods!\""
+          },
+          {
+            "id": "c-p037",
+            "kind": "paragraph",
+            "text": "\"How beautiful it is here in the summer!\" she said, as they flew past the old manor house of the middle ages, the red walls and pointed gables of which were reflected in the moats where swans were swimming about and looking up the old shady avenue. In the fields the corn stood waving like a sea, the ditches were full of red and yellow flowers, and the hedges with wild hops and budding convolvuluses, and in the evening the moon rose, large and round, while the scent from the hayricks in the meadows filled the air with sweetness. \"It can never be forgotten!\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-07",
+        "heading": "Elder-Tree Mother",
+        "blocks": [
+          {
+            "id": "c-p038",
+            "kind": "paragraph",
+            "text": "\"How beautiful it is here in the autumn!\" said the little girl, as the heavens became loftier and of a darker blue; the forests glowed with the most beautiful colors in red, yellow, and green; the hounds rushed past while whole flocks of wild birds flew screeching over the burial mounds, where the blackberry bushes hung over the old stones. The sea was blue-black, dotted with white sails, and in the barn sat old women, girls, and children picking hops into a big tub; the young folks sang ditties and the old ones told fairy tales about brownies and trolls. \"It could not be better!\""
+          },
+          {
+            "id": "c-p039",
+            "kind": "paragraph",
+            "text": "\"How beautiful it is here in the winter!\" said the little girl as all the trees stood covered with hoar frost, looking like white corals. The snow creaked under foot as if all the people were wearing new boots, and from the sky fell one shooting star after another. In the parlor the Christmas tree was lighted; there were presents, and all were in good spirits. In the country the violin was heard in the peasant's parlor; and there were scrambles for slices of apples. Even the poorest child said: \"It is beautiful in winter-time!\""
+          },
+          {
+            "id": "c-p040",
+            "kind": "paragraph",
+            "text": "Yes, it was delightful! The little girl showed the boy everything, while the elder-tree filled the air with scent, and the red flag with the white cross was waving, the flag under which the old sailor in Nyboder had sailed! And the boy grew up and was going out into the wide world, far away to the hot countries where the coffee grows ; but when they parted the little girl took an elder flower from her breast and gave it to him to keep. It was placed in his hymn-book, and whenever he opened the book in foreign lands, it always opened at the place where the flower lay, and the more he looked at it the fresher it grew; he seemed to breathe the air of the Danish woods, and between the leaves of the flowers he could plainly see the little girl peeping out with her clear blue eyes, and then she whispered: \"How beautiful it is here in spring, in summer, in autumn, and in winter,\" while a hundred pictures passed before him."
+          }
+        ]
+      },
+      {
+        "pageId": "classic-08",
+        "heading": "Elder-Tree Mother",
+        "blocks": [
+          {
+            "id": "c-p041",
+            "kind": "paragraph",
+            "text": "Thus many years had passed and he was now an old man and sat with his wife under the blossoming tree; they held each other by the hand, just as great-grandfather and great-grandmother had done out at Nyboder, and like them, talked about the old days and of the golden wedding; the little girl with the blue eyes and the elder flowers in her hair was sitting up in the tree, nodding to them both, and saying: \"To-day it is the golden wedding-day!\" And then she took two flowers from his wreath and kissed them; they shone first like silver, and then like gold, and when she placed them on the heads of the old couple, each flower became a golden crown. There they both sat, like a king and queen, under the fragrant tree, which looked exactly like an elder-tree; and he told his old wife the story about elder-tree mother, just as it had been told him, when he was a little boy, and they both thought there was so much in it, which resembled their own and these parts they liked best."
+          },
+          {
+            "id": "c-p042",
+            "kind": "paragraph",
+            "text": "\"Yes, that's how it is!\" said the little girl in the tree. \"Some call me elder-tree mother, others call me a dryad, but my proper name is 'Memory'; it is I who sit in the tree which goes on growing and growing. I can remember; I can relate. Let me see if you still have your flower!\""
+          },
+          {
+            "id": "c-p043",
+            "kind": "paragraph",
+            "text": "And the old man opened his hymn-book and there lay the elder flower as fresh as if it had just been put there, and Memory nodded, and the two old people with their golden crowns sat in the red glow of the setting sun; they closed their eyes, and—and then the story came to an end!"
+          },
+          {
+            "id": "c-p044",
+            "kind": "paragraph",
+            "text": "The little boy lay in his bed; he did not know whether he had been dreaming, or whether he had been listening to the story. The tea-urn stood on the table, but no elder-tree was growing out of it, and the old man, who had been telling the story, was just on the point of going out at the door, which he did."
+          },
+          {
+            "id": "c-p045",
+            "kind": "paragraph",
+            "text": "\"How beautiful it was!\" said the little boy. \"Mother, I have been to the hot countries!\""
+          }
+        ]
+      },
+      {
+        "pageId": "classic-09",
+        "heading": "Elder-Tree Mother",
+        "blocks": [
+          {
+            "id": "c-p046",
+            "kind": "paragraph",
+            "text": "\"Yes, I can quite believe that!\" said the mother; \"when one has drunk two brimful cups of elder-tea, one may well think one has been to the hot countries!\" And she covered him up well, so that he should not take cold. \"You must have slept while I sat disputing with him whether it was a story or a fairy tale!\""
+          },
+          {
+            "id": "c-p047",
+            "kind": "paragraph",
+            "text": "\"And where is elder-tree mother?\" asked the boy."
+          },
+          {
+            "id": "c-p048",
+            "kind": "paragraph",
+            "text": "\"She is in the tea-urn,\" said the mother, \"and there she had better stay!\""
+          }
+        ]
+      }
+    ],
+    "readerNote": null
+  },
+  "modern": {
+    "age": "7+",
+    "language": "UK English",
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "A Story in the Tea-Urn",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "One sunny day, a little boy came home from school with soaking-wet feet. His mother helped him change into dry clothes, tucked him into bed and brought a warm drink made from elder flowers."
+          },
+          {
+            "id": "m-p002",
+            "text": "An old gentleman from upstairs came in to visit. He was very fond of children and had a gift for telling stories."
+          },
+          {
+            "id": "m-p003",
+            "text": "‘How deep is that gutter outside your school?’ he asked. The boy admitted that the water reached halfway to his knee if he stood in the deepest part. Now they knew why his feet were wet!"
+          },
+          {
+            "id": "m-p004",
+            "text": "The boy asked for a fairy tale. ‘The best stories come knocking all by themselves,’ said the old gentleman. ‘Wait! I think there's one inside the tea-urn.’"
+          },
+          {
+            "id": "m-p005",
+            "text": "And before the boy's astonished eyes, white elder blossoms seemed to push up through the lid. Green branches spread across the room, and an elderly woman dressed in leaves and flowers sat smiling among them."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "The Tree in Copenhagen",
+        "blocks": [
+          {
+            "id": "m-p006",
+            "text": "‘Who is she?’ asked the boy."
+          },
+          {
+            "id": "m-p007",
+            "text": "‘Elder-Tree Mother,’ replied the gentleman. ‘There is a tree just like this in a little yard in Nyboder, in Copenhagen.’"
+          },
+          {
+            "id": "m-p008",
+            "text": "The boy imagined that yard. Under a blossoming elder tree sat an old sailor and his wife, who had spent fifty years together. They were trying to remember which day was their golden wedding anniversary."
+          },
+          {
+            "id": "m-p009",
+            "text": "They laughed about the time they were children. They had planted little sticks to make a garden, and one of them had grown into this very tree. The sailor had sailed toy boats in an old water barrel. Later, they had gone to school and climbed Copenhagen's Round Tower, where they could see far across the city and the sea."
+          },
+          {
+            "id": "m-p010",
+            "text": "Elder-Tree Mother remembered everything, listening quietly from the branches."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "A Letter in the Rain",
+        "blocks": [
+          {
+            "id": "m-p011",
+            "text": "When the sailor grew up, he travelled over the seas to faraway lands. His sweetheart stayed at home, worrying whenever the weather turned stormy."
+          },
+          {
+            "id": "m-p012",
+            "text": "Once, as rain poured onto the street, a postman delivered a letter from him. He had written about the warm countries where coffee grew. She was so happy that she laughed and cried all at once."
+          },
+          {
+            "id": "m-p013",
+            "text": "Then a familiar figure stepped beside her. It was the sailor himself! He had arrived home as quickly as his letter, wearing a grand black hat and a yellow silk handkerchief in his pocket."
+          },
+          {
+            "id": "m-p014",
+            "text": "They were married and had five children: their first little boy, then Marie, Nils, Peter and Hans Christian. Their children had children of their own, and the yard filled with a new generation of little feet."
+          },
+          {
+            "id": "m-p015",
+            "text": "‘Today is your golden wedding!’ Elder-Tree Mother declared. In came the whole family to celebrate. The youngest children danced with delight because there would be lovely hot potatoes for their supper."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "A Garden That Could Fly",
+        "blocks": [
+          {
+            "id": "m-p016",
+            "text": "‘But that isn't a fairy tale,’ said the little boy in bed."
+          },
+          {
+            "id": "m-p017",
+            "text": "‘Not yet,’ said Elder-Tree Mother. ‘The most wonderful fairy tales grow from real life.’"
+          },
+          {
+            "id": "m-p018",
+            "text": "She seemed to become a girl of the boy's own age, wearing the same green dress and a wreath of white elder flowers in her yellow curls. The leafy branches formed a little flying bower around them."
+          },
+          {
+            "id": "m-p019",
+            "text": "They landed in a familiar garden and rode together on the boy's father's old stick, pretending it was a wonderful horse with a flowing black mane. In their imaginations they galloped past farmhouses, a church among old oaks, and a smithy with sparks shining safely inside the forge."
+          },
+          {
+            "id": "m-p020",
+            "text": "They planted a little elder flower in their pretend garden. Then the bower lifted them up again and carried them over Denmark."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "Four Beautiful Seasons",
+        "blocks": [
+          {
+            "id": "m-p021",
+            "text": "In spring they flew over fresh green beech woods and found tiny pale-pink anemones and sweet-scented woodruff."
+          },
+          {
+            "id": "m-p022",
+            "text": "In summer they saw a red manor house reflected in a moat with graceful swans. The cornfields waved like a golden sea, and a round moon rose over the sweet-smelling hay."
+          },
+          {
+            "id": "m-p023",
+            "text": "In autumn the forests changed to gold, red and green. White sails dotted the dark blue sea, and families gathered hops and told stories."
+          },
+          {
+            "id": "m-p024",
+            "text": "In winter the trees wore coats of white frost. Stars streaked through the sky, and Christmas lights glowed warmly in the houses."
+          },
+          {
+            "id": "m-p025",
+            "text": "‘How beautiful it all is!’ sang the girl. ‘You will remember it everywhere you go.’ The boy would never forget the fragrance of elder flowers."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-06",
+        "heading": "The Flower of Memory",
+        "blocks": [
+          {
+            "id": "m-p026",
+            "text": "In the fairy tale the boy grew up, became a sailor and travelled to warm countries, just as the old man in the first story had done. Before he left, the girl gave him an elder flower. He tucked it into his hymn-book."
+          },
+          {
+            "id": "m-p027",
+            "text": "Whenever he opened that book in a distant land, looking at the tiny flower brought home to mind. He remembered the Danish woods, the changing seasons and the friend who had shared them with him."
+          },
+          {
+            "id": "m-p028",
+            "text": "Years passed. Now he was an elderly man, sitting with his beloved wife beneath an elder tree. It was their golden wedding day, and once more the little girl with flowers in her hair looked down from the branches."
+          },
+          {
+            "id": "m-p029",
+            "text": "She placed two shining elder flowers on their heads, like tiny golden crowns. ‘My name is Memory,’ she said. ‘I am the one who lives in the tree. I can remember, and I can tell stories.’"
+          },
+          {
+            "id": "m-p030",
+            "text": "The old sailor opened his book. There was his treasured flower, as fresh in his memory as the day he put it there. The couple smiled together in the rosy evening light."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-07",
+        "heading": "Back in the Little Bedroom",
+        "blocks": [
+          {
+            "id": "m-p031",
+            "text": "The boy blinked. He was back in bed! The tea-urn stood quietly on the table, without a leaf or blossom growing from it. The old storyteller was saying goodbye."
+          },
+          {
+            "id": "m-p032",
+            "text": "‘Mother, I've been to the warm countries!’ he exclaimed."
+          },
+          {
+            "id": "m-p033",
+            "text": "His mother smiled. ‘You have been very busy dreaming while you rested.’ She pulled the blanket around him."
+          },
+          {
+            "id": "m-p034",
+            "text": "‘Where is Elder-Tree Mother?’"
+          },
+          {
+            "id": "m-p035",
+            "text": "‘Perhaps she's inside the tea-urn,’ said his mother."
+          },
+          {
+            "id": "m-p036",
+            "text": "The boy closed his eyes again. Somewhere in his imagination, a tree full of white flowers was still growing."
+          }
+        ]
+      }
+    ],
+    "characterContinuity": "Danish setting; same brown-haired seven-year-old in cream nightshirt, same green-clad pale-blonde blue-eyed flower girl/spirit with white elder flowers, old gentleman visitor and mother. Old sailor and wife age consistently in their memories; no child romance or slap in Modern."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "original-01",
+      "anchor": "cover",
+      "scene": "Cover",
+      "prompt": "Atmospheric Danish flowering elder tree framing a magical girl and little boy, luminous white blossoms, warm storybook oil-and-watercolour. No text.",
+      "alt": "A boy and a flower-crowned girl beneath a flowering elder tree.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-02",
+      "anchor": "m-p001",
+      "scene": "Bedroom",
+      "prompt": "Seven-year-old brown-haired boy in cream nightshirt in bed, mother nearby warm tea-urn, old visitor at doorway, Scandinavian interior.",
+      "alt": "A mother brings a warm drink to her son in bed.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-03",
+      "anchor": "m-p005",
+      "scene": "Magic",
+      "prompt": "Same bedroom, branches and white elderflowers emerge from tea-urn. Elderly green-dressed flower spirit smiles among branches.",
+      "alt": "A magical elder tree grows out of the tea-urn.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-04",
+      "anchor": "m-p008",
+      "scene": "Copenhagen",
+      "prompt": "Old sailor and wife under elder, red Danish flag and historic modest Copenhagen row houses.",
+      "alt": "An elderly couple sit beneath an elder tree in Copenhagen.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-05",
+      "anchor": "m-p009",
+      "scene": "Childhood memory",
+      "prompt": "Same couple as children placing twig and sailing toy boat, old yard.",
+      "alt": "Two children plant a little elder twig.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-06",
+      "anchor": "m-p012",
+      "scene": "Rainy letter",
+      "prompt": "Young woman sheltering in rain with letter, era-appropriate sailor approaching in yellow handkerchief and hat, friendly greeting.",
+      "alt": "A rainy street holds a long-awaited reunion.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-07",
+      "anchor": "m-p015",
+      "scene": "Celebration",
+      "prompt": "Elderly couple and their family with Danish flags and elder blossoms.",
+      "alt": "A family celebrates the couple's golden wedding.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-08",
+      "anchor": "m-p018",
+      "scene": "Flying garden",
+      "prompt": "Boy and same-age blonde blue-eyed flower girl in a leafy airborne arbor, same green garment and white flowers, friendship only.",
+      "alt": "Two children fly through the sky inside a flowering bower.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-09",
+      "anchor": "m-p019",
+      "scene": "Imaginary horse",
+      "prompt": "Children on a pretend stick horse, magical horse silhouette, garden.",
+      "alt": "A stick becomes an imaginary horse for two children.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-10",
+      "anchor": "m-p021",
+      "scene": "Spring",
+      "prompt": "Same children in green Danish beech woods and spring flowers.",
+      "alt": "The children visit a bright spring woodland.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-11",
+      "anchor": "m-p022",
+      "scene": "Summer",
+      "prompt": "Same children near summer manor garden, bright green foliage and sun.",
+      "alt": "The children see the summer garden in sunshine.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-12",
+      "anchor": "m-p023",
+      "scene": "Autumn",
+      "prompt": "Same children under red-gold leaves and bright autumn sky.",
+      "alt": "Autumn leaves drift over the children.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-13",
+      "anchor": "m-p024",
+      "scene": "Winter",
+      "prompt": "Same children by snow-covered countryside, warm safe coats.",
+      "alt": "The children see the countryside covered with snow.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-14",
+      "anchor": "m-p026",
+      "scene": "Memory flower",
+      "prompt": "Grown sailor opens hymn-book with single pressed elderflower on distant ship; dreamy memory beside him.",
+      "alt": "A sailor opens a book holding an elder flower.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-15",
+      "anchor": "m-p029",
+      "scene": "Golden crowns",
+      "prompt": "Elderly couple under flowering tree, flower spirit places luminous crowns; warm gentle dignity.",
+      "alt": "The elder-tree spirit gives the old couple golden crowns.",
+      "status": "planned only; no generated asset"
+    },
+    {
+      "id": "original-16",
+      "anchor": "m-p031",
+      "scene": "Home again",
+      "prompt": "Same boy wakes in original bedroom, mother and tea urn, elderly visitor nearby, evening glow.",
+      "alt": "The boy is back in bed with his mother and the tea-urn.",
+      "status": "planned only; no generated asset"
+    }
+  ],
+  "historicArt": [
+    {
+      "id": "elder-frontispiece",
+      "pdfLeaf": 156,
+      "printedPage": 124,
+      "description": "Decorative elder blossoms and foliage",
+      "classicAnchor": null,
+      "disposition": "qualified original 1900 frontispiece; Classic cover candidate",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "elder-bed",
+      "pdfLeaf": 157,
+      "printedPage": 125,
+      "description": "Boy in bed visited by mother and old storyteller",
+      "classicAnchor": "c-p001",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "elder-urn",
+      "pdfLeaf": 158,
+      "printedPage": 126,
+      "description": "Magical elder tree emerging from tea urn",
+      "classicAnchor": "c-p014",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "elder-couple",
+      "pdfLeaf": 159,
+      "printedPage": 127,
+      "description": "Elderly couple seated beneath the elder tree",
+      "classicAnchor": "c-p017",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "elder-sailor",
+      "pdfLeaf": 160,
+      "printedPage": 128,
+      "description": "Adult reunion in street; original scene has unwanted contact and slap",
+      "classicAnchor": "c-p023",
+      "disposition": "held; no reuse at this stage",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "elder-bower",
+      "pdfLeaf": 162,
+      "printedPage": 130,
+      "description": "Leafy bower with two children in close pose",
+      "classicAnchor": "c-p032",
+      "disposition": "qualified Classic-only; no Modern reuse",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    },
+    {
+      "id": "elder-crowns",
+      "pdfLeaf": 165,
+      "printedPage": 133,
+      "description": "Elderly couple beneath the flowering tree, golden crowns",
+      "classicAnchor": "c-p041",
+      "disposition": "qualified Classic-only",
+      "assetStatus": "source visually inspected; crop, exact dimensions and final continuity QA remain pending"
+    }
+  ],
+  "promotionGate": {
+    "publicationEnabled": false,
+    "activationEnabled": false,
+    "requires": "Original illustrated assets, historic crop/asset review, complete continuity and reader validation, protected CI and root release approval. Do not promote these editorial drafts alone."
+  }
+}
