@@ -1,0 +1,835 @@
+{
+  "schemaVersion": 1,
+  "batch": "SH2-B07",
+  "titleId": "little-idas-flowers",
+  "title": "Little Ida’s Flowers",
+  "status": "source_editorial_draft_not_activated",
+  "source": {
+    "physicalWitness": {
+      "url": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+      "item": "https://archive.org/details/fairytalesstorie00ande",
+      "catalogue": "https://archive.org/metadata/fairytalesstorie00ande",
+      "sha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+      "bytes": 32613438,
+      "pdfPages": 564,
+      "library": "New York Public Library",
+      "publisher": "New York: The Century Co.",
+      "published": 1900
+    },
+    "transcription": {
+      "url": "https://en.wikisource.org/wiki/Fairy_tales_and_stories_%28Andersen%2C_Tegner%29/Little_Ida%27s_Flowers",
+      "htmlSha256": "6588725089803c774e046dafe8823384445501ea1a1b84043c779c6ec12b3bd4",
+      "wikisourcePageMarkers": [
+        {
+          "index": "143",
+          "number": "111",
+          "quality": "4"
+        },
+        {
+          "index": "144",
+          "number": "112",
+          "quality": "4"
+        },
+        {
+          "index": "145",
+          "number": "113",
+          "quality": "4"
+        },
+        {
+          "index": "146",
+          "number": "114",
+          "quality": "4"
+        },
+        {
+          "index": "147",
+          "number": "115",
+          "quality": "4"
+        },
+        {
+          "index": "148",
+          "number": "116",
+          "quality": "4"
+        },
+        {
+          "index": "149",
+          "number": "117",
+          "quality": "4"
+        },
+        {
+          "index": "151",
+          "number": "119",
+          "quality": "3"
+        },
+        {
+          "index": "152",
+          "number": "120",
+          "quality": "3"
+        },
+        {
+          "index": "153",
+          "number": "121",
+          "quality": "3"
+        }
+      ],
+      "transclusionBodyLeaves": [
+        145,
+        146,
+        147,
+        148,
+        151,
+        152,
+        153
+      ]
+    },
+    "rights": {
+      "author": {
+        "name": "Hans Christian Andersen",
+        "life": "1805–1875",
+        "authority": "https://www.loc.gov/item/17024886/"
+      },
+      "translator": {
+        "name": "Hans Lien Brækstad",
+        "life": "1845–1915",
+        "authority": "https://nbl.snl.no/Hans_Br%C3%A6kstad"
+      },
+      "illustrator": {
+        "name": "Hans Christian Harald Tegner",
+        "life": "1853–1932",
+        "authority": "https://www.getty.edu/vow/ULANFullDisplay?find=500091792&nation=&page=1&role=&subjectid=500091792",
+        "secondaryAuthority": "https://kunstforeningen.ktdk.dk/en/people/hans-tegner"
+      },
+      "assessment": "Original 1900 publication plus attributable text/translation/illustrations; all creators died before 1956. Public-domain source text and original 1900 artwork qualify in UK and US as of 2026. Use this physical impression only; no modern reproduction design, later adaptation, editorial material, or unrelated contributor art. Wikisource navigation/editorial apparatus omitted; source title and author attribution retained. Source remains publicly available."
+    }
+  },
+  "classic": {
+    "editionLabel": "Full Classic · H. L. Brækstad translation (The Century Co., 1900)",
+    "pages": [
+      {
+        "pageId": "page-01",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p001",
+            "text": "\"MY poor flowers are quite dead!\" said little Ida. \"They were so beautiful last night, and now all the leaves are hanging down quite faded! Why are they doing that?\" she asked the student, who sat on the sofa. She was very fond of him; he could tell the most beautiful stories and cut out the funniest pictures, such as hearts with little damsels who danced, and flowers, and large castles with doors that could be opened; he was indeed a merry student!"
+          },
+          {
+            "id": "c-p002",
+            "text": "\"Why do the flowers, look so poorly to-day?\" she asked again, and showed him a whole bouquet which was entirely faded."
+          },
+          {
+            "id": "c-p003",
+            "text": "\"Don't you know what's the matter with them?\" said the student. \"The flowers were at a ball last night, and that's why they hang their heads!\""
+          },
+          {
+            "id": "c-p004",
+            "text": "\"But flowers cannot dance!\" said little Ida."
+          },
+          {
+            "id": "c-p005",
+            "text": "\"Oh, yes,\" said the student, \"when it is dark and we are asleep, they run about quite merrily; almost every night they hold a ball!\""
+          }
+        ]
+      },
+      {
+        "pageId": "page-02",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p006",
+            "text": "\"Can't children go to those balls?\""
+          },
+          {
+            "id": "c-p007",
+            "text": "\"Yes,\" said the student, \"as tiny daisies and lilies of the valley.\""
+          },
+          {
+            "id": "c-p008",
+            "text": "\"Where do the prettiest flowers dance?\" asked little Ida."
+          },
+          {
+            "id": "c-p009",
+            "text": "\"Haven't you often been outside the gate of the great palace, where the king lives in summer, and where there is a beautiful garden with many flowers? You have seen the swans, which swim toward you when you want to give them bread crumbs. They hold real balls out there, I can tell you!\""
+          },
+          {
+            "id": "c-p010",
+            "text": "\"I was there in the garden yesterday with my mother,\" said Ida; \"but all the leaves had fallen off the trees, and there were no flowers at all! Where are they? Last summer I saw so many!\""
+          },
+          {
+            "id": "c-p011",
+            "text": "\"They are in the palace,\" said the student. \"You must know that as soon as ever the king and all the court move into the town, the flowers at once run away from the garden up to the palace and make merry. You ought to see that! Two most beautiful roses take a seat on the throne, and then they are king and queen. All the red cockscombs range themselves by their side and stand bowing; they are the chamberlains. Then all sorts of lovely flowers arrive and then they have a great ball; the blue violets represent little midshipmen, and dance with hyacinths and crocuses whom they call young ladies. The tulips and the large tiger-lilies are the old ladies; they see that the dancing is done well and that everything is properly conducted!\""
+          }
+        ]
+      },
+      {
+        "pageId": "page-03",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p012",
+            "text": "\"But,\" asked little Ida, \"doesn't any one do anything to the flowers for dancing in the king's palace?\""
+          },
+          {
+            "id": "c-p013",
+            "text": "\"There is no one who really knows anything about that,\" said the student. \"Sometimes the old keeper who looks after the palace out there, comes round at night, but he has a large bunch of keys, and as soon as the flowers hear the keys rattle, they are quite quiet and hide themselves behind the long curtains and peep out."
+          },
+          {
+            "id": "c-p014",
+            "text": "\"'I can smell that there are some flowers in here!' says the old keeper, but he cannot see them.\""
+          },
+          {
+            "id": "c-p015",
+            "text": "\"That's great fun,\" said little Ida, clapping her hands. \"But shouldn't I be able to see the flowers either?\""
+          },
+          {
+            "id": "c-p016",
+            "text": "\"Yes,\" said the student, \"just remember when you go there again to peep in through the window, and you are sure to see them. I did so to-day, and there lay a long yellow daffodil on the sofa, stretching herself and imagining herself to be one of the ladies of the court!\""
+          },
+          {
+            "id": "c-p017",
+            "text": "\"Can the flowers in the Botanical Gardens also go there? Can they go such a long way?\""
+          }
+        ]
+      },
+      {
+        "pageId": "page-04",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p018",
+            "text": "\"Yes, of course!\" said the student, \"for they can fly if they like. Haven't you seen the beautiful butterflies, red, yellow, and white; they almost look like flowers, and that is what they once were. They have flown from the stalks right up into the air, flapping with their leaves as if they were little wings. And as they behaved well, they were allowed to fly about in the daytime also, and were not obliged to remain at home and sit still on the stalk, and so the leaves became real wings at last. You have seen that yourself! It may be, however, that the flowers in the Botanical Gardens have never been to the king's palace, and do not know that they have such a merry time at night out there. I will therefore tell you something which will greatly surprise the botanical professor, who lives next door—you know him, don't you? When you go into his garden, you must tell one of the flowers that there is going to be a great ball at the palace, and he again will tell it to all the others, and then they will all fly off. When the professor comes into the garden there will not be a single flower left, and he will not be able to make out what has become of them.\""
+          },
+          {
+            "id": "c-p019",
+            "text": "\"But how can the flower tell it to the others? The flowers cannot talk!\""
+          },
+          {
+            "id": "c-p020",
+            "text": "\"That's true!\" answered the student, \"but they make signs to one another. Haven't you seen when the wind blows a little that the flowers nod to one another and move all their green leaves? They understand it as plainly as if they spoke!\""
+          },
+          {
+            "id": "c-p021",
+            "text": "\"Can the professor understand their language?\" asked Ida."
+          },
+          {
+            "id": "c-p022",
+            "text": "\"Yes, of course! He came down into his garden one morning and saw a big nettle making signs with its leaves to a beautiful red carnation; it said, 'You are so lovely, and I am so fond of you.' The professor does not like such goings on, so he gave the nettle a slap across its leaves, for they are its fingers, you know; but he stung himself, and since then he never dares to touch a nettle.\""
+          },
+          {
+            "id": "c-p023",
+            "text": "\"How funny!\" said little Ida with a laugh."
+          }
+        ]
+      },
+      {
+        "pageId": "page-05",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p024",
+            "text": "\"What ideas to put into the child's head!\" remarked the tiresome counselor, who had come on a visit and was sitting on the sofa. He did not like the student and was always grumbling when he saw him cutting out the funny, comic pictures, sometimes a man hanging on a gallows and holding a heart in his hand, for he had been a destroyer of hearts, sometimes an old witch riding on a broom and carrying her husband on her nose. The counselor did not like that, and so he would say as he had done just now: \"What ideas to put into the child's head! It is pure imagination!\""
+          },
+          {
+            "id": "c-p025",
+            "text": "But it seemed to little Ida that what the student had told her about her flowers was very amusing, and she thought a great deal about it. The flowers hung their heads, because they were tired of dancing all the night; they must be poorly. So she carried them with her to a nice little table where she kept all her toys and the whole drawer was full of pretty things. In the doll's bed lay her doll Sophia, asleep, but little Ida said to her: \"You must really get up, Sophia, and be content with lying in the drawer to-night; the poor flowers are poorly and they must lie in your bed; perhaps they will then get well again!\" And so she took the doll, who looked very cross but did not say a single word, because she was angry at not being allowed to keep her bed."
+          },
+          {
+            "id": "c-p026",
+            "text": "Ida put the flowers in the doll's bed, pulled the little quilt over them, and said they must lie quiet and she would make tea for them, so that they might get well again and be able to get up in the morning. She then drew the curtains closely round the little bed, so that the sun should not shine in their eyes."
+          },
+          {
+            "id": "c-p027",
+            "text": "The whole evening she could not help thinking about what the student had told her, and when she had to go to bed herself, she felt she must first go behind the curtains which hung before the windows, where her mother's lovely flowers were standing, both hyacinths and tulips, and then she whispered quite softly, \"I know you are going to a ball to-night!\" but the flowers appeared as if they understood nothing and did not move a leaf, but little Ida knew—what she knew."
+          },
+          {
+            "id": "c-p028",
+            "text": "When she had got into bed she lay for a long time thinking how nice it would be to see the beautiful flowers dance at the king's palace."
+          }
+        ]
+      },
+      {
+        "pageId": "page-06",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p029",
+            "text": "\"I wonder if my flowers really have been there?\" And so she fell asleep. In the course of the night she awoke; she had been dreaming about the flowers and the student, whom the counselor used to scold for putting silly ideas into her head. It was quite quiet in the bedroom where Ida was lying; the night-lamp was burning on the table and her father and mother were asleep."
+          },
+          {
+            "id": "c-p030",
+            "text": "\"I wonder if my flowers are now lying in Sophia's bed,\" she said to herself, \"how I should like to know!\" She raised herself a little and looked toward the door, which was half open; in there lay the flowers and all her toys. She listened, and it appeared to her as if she heard some one playing the piano in the next room, very softly, and more beautifully than she had ever heard it before."
+          },
+          {
+            "id": "c-p031",
+            "text": "\"I expect all my flowers are now dancing in there!\" she said, \"how I should like to see them!\" But she dared not get up for fear of waking her father and mother. \"If they would only come in here,\" she said; but the flowers did not come, and the music continued to play so beautifully that she could not resist it any longer,—it was too entrancing,—so she crept out of her little bed and went quite softly to the door and looked into the room. Oh, what an amusing scene met her sight!"
+          },
+          {
+            "id": "c-p032",
+            "text": "There was no night-lamp in there, but still it was quite light; the moon was shining through the window right into the middle of the room! It was almost as light as day. All the hyacinths and tulips were standing in two long rows along the floor; there were none at all in the window, where only empty pots were to be seen. Down on the floor the flowers were dancing most gracefully round and round, doing the chain quite correctly and holding each other by their long green leaves as they swung round."
+          },
+          {
+            "id": "c-p033",
+            "text": "And over at the piano sat a large yellow lily whom little Ida was sure she had seen last summer, for she remembered so well that the student had said: \"How she is like Miss Lina!\" but they all laughed at him then. But now Ida really thought that the long yellow flower was like Miss Lina, and had just the same manners when playing, putting her large yellow head first on one side and then on the other, and nodding it to keep time with the music."
+          }
+        ]
+      },
+      {
+        "pageId": "page-07",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p034",
+            "text": "No one noticed little Ida. She then saw a large blue crocus jump right onto the middle of the table, where the toys were standing, and walk straight up to the doll's bed and pull aside the curtains; there lay the sick flowers, but they got up directly and nodded their heads to the others to show that they also wanted to join in the dance."
+          },
+          {
+            "id": "c-p035",
+            "text": "The old incense-burner with the broken under-lip stood up and bowed to the pretty flowers; they did not appear at all ill, they jumped down among the others and looked so pleased."
+          },
+          {
+            "id": "c-p036",
+            "text": "Just then it seemed as if something fell down from the table. Ida looked that way; it was the Shrove-tide rod, which had jumped down; it thought it also belonged to the flowers. It was really very pretty; at the top sat a little wax doll, which had just the same kind of broad hat on her head as the counselor wore; the Shrove-tide rod and its three red wooden legs jumped right into the midst of the flowers and stamped quite loudly; it was dancing the mazurka, and this the other flowers could not dance because they were too light and could not stamp."
+          },
+          {
+            "id": "c-p037",
+            "text": "All at once the wax doll on the rod began to grow bigger and bigger, whirled round above the paper flowers, and called out quite loudly: \"What ideas to put into the child's head! It is pure imagination!\" And then the wax doll looked exactly like the counselor with the broad hat, and was just as yellow and cross as he, but the paper flowers struck him across his thin legs; and he shrank and shrank till he became a little wee bit of a wax doll again. He looked so very funny, little Ida could not help laughing! The Shrove-tide rod went on dancing and the counselor had to dance as well; there was no help for it, he had to dance whether he made himself big and long, or became the little yellow wax doll with the big black hat. Then the other flowers interceded for him, especially those that had been in the doll's bed, and at last the Shrove-tide rod stopped dancing."
+          }
+        ]
+      },
+      {
+        "pageId": "page-08",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p038",
+            "text": "At that moment there was a loud knocking in the drawer where Ida's doll Sophia lay among the other toys; the incense-burner ran to the edge of the table, laid himself flat down upon his stomach and managed to get the drawer pulled out a little; whereupon Sophia sat up and looked quite surprised."
+          },
+          {
+            "id": "c-p039",
+            "text": "\"There's a ball here!\" she said; \"why has n't any one told me?\""
+          },
+          {
+            "id": "c-p040",
+            "text": "\"Will you dance with me?\" asked the incense-burner."
+          },
+          {
+            "id": "c-p041",
+            "text": "\"You are a nice one to dance with, I'm sure!\" she said, and turned her back upon him. So she sat down on the drawer and thought that one of the flowers would be sure to come and engage her, but no one came; then she coughed, hem! hem! hem! but no one came for all that. The incense-burner danced all by himself, and he did n't do it at all badly!"
+          }
+        ]
+      },
+      {
+        "pageId": "page-09",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p042",
+            "text": "As none of the flowers seemed to notice Sophia, she let herself fall with a thump from the drawer right down on the floor, and caused quite a commotion; all the flowers came running round her asking if she had hurt herself, and they were all so nice to her, especially the flowers that had been lying in her bed. But she had not hurt herself at all, and all Ida's flowers thanked her for her beautiful bed, and said they loved her very much; they led her into the middle of the floor, where the moon was shining, and danced with her, while the other flowers formed a circle round them. Sophia was now very pleased and said they might keep her bed; she did not at all mind lying in the drawer."
+          },
+          {
+            "id": "c-p043",
+            "text": "But the flowers said: \"We are very much obliged to you, but we cannot live very long! To-morrow we shall be quite dead, but tell little Ida she must bury us in the garden where the canary bird is lying; then we shall grow up again in the summer and be prettier than ever!\""
+          },
+          {
+            "id": "c-p044",
+            "text": "\"No, you must not die!\" said Sophia, and then she kissed the flowers."
+          },
+          {
+            "id": "c-p045",
+            "text": "Just then the door of the next room flew open, and a lot of beautiful flowers came dancing in. Ida could not make out where they came from; they must be all the flowers from the king's palace. First of all came two lovely roses, with their little golden crowns; they were the king and the queen. Then came the most beautiful stocks and carnations, bowing on all sides; they had brought music with them. Large poppies and peonies were blowing pea-shells till they were quite red in the face. The blue-bells and the little white snowdrops tinkled as if they had bells on. The music was very funny! Then there came many other flowers, and they all danced; the blue violets and the red hearts-eases, the daisies and the lilies of the valley. And all the flowers kissed one another; it was such a pretty sight!"
+          }
+        ]
+      },
+      {
+        "pageId": "page-10",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p046",
+            "text": "At last the flowers said good night to each other and little Ida stole back to her bed, where she dreamed of all that she had seen."
+          },
+          {
+            "id": "c-p047",
+            "text": "When she got up next morning, she went at once to the little table to see if the flowers were still there. She pulled aside the curtains of the little bed, and there they all lay, but they were quite faded, more so than they were the day before. Sophia lay in the drawer, where she had put her; she looked very sleepy. \"Can you remember what you were to tell me?\" said little Ida, but Sophia looked very stupid and did not say a single word."
+          },
+          {
+            "id": "c-p048",
+            "text": "\"You are not at all kind,\" said Ida, \"and yet they all danced with you.\" So she took a little cardboard box, on which were painted beautiful birds; she opened it and put the dead flowers into it."
+          }
+        ]
+      },
+      {
+        "pageId": "page-11",
+        "heading": "Little Ida’s Flowers",
+        "blocks": [
+          {
+            "id": "c-p049",
+            "text": "\"That will make a pretty coffin for you!\" she said, \"and when my Norwegian cousins come here, they shall help me to bury you in the garden, so that you can grow up next summer and be prettier than ever!\""
+          },
+          {
+            "id": "c-p050",
+            "text": "Her Norwegian cousins were two fine boys, whose names were Jonas and Adolph; their father had given them each a new cross-bow, and they had brought these with them to show Ida. She told them about the poor flowers that were dead, and they were allowed to bury them. Both the boys went first with their cross-bows on their shoulders, and little Ida followed behind with the dead flowers in the beautiful box. A little grave was dug in the garden. Ida first kissed the flowers and then laid them in the box in the grave, while Adolph and Jonas shot with their cross-bows over it, for they had neither guns nor cannons."
+          }
+        ]
+      }
+    ],
+    "sourceParagraphs": 47,
+    "notes": [
+      "Named 1900 translation text is unabridged, including original gallows reference and crossbow farewell. Modern replaces gallows reference and weapons with safe paper crafts and a gentle flower farewell; preserve character roles and fantasy dance. The source translation footnote is retained exactly below and must be presented with the Classic block as annotation."
+    ],
+    "bodyWhitespaceWords": 3001,
+    "sourceCollation": {
+      "method": "Whole-story verified Wikisource named edition transcription; independent exact scanned physical witness, PDF embedded OCR aligned and source leaf contact sheets visually examined. OCR has scanner errors, page numbers, image captions, footnote and first-page layout order differences; use reading text witness for clean prose. No body text omitted; normalized whitespace only, story-title/header and separate illustration-caption exclusion, paragraph rejoins across scans and split reader blocks along existing sentence boundaries. No invented chapter headings.",
+      "alignment": {
+        "sourceTokens": 3028,
+        "ocrTokens": 3104,
+        "matched": 2966,
+        "gaps": [
+          {
+            "classic": [],
+            "ocr": [
+              "little",
+              "idas",
+              "flowers",
+              "thev",
+              "were",
+              "so",
+              "are",
+              "hanging",
+              "down",
+              "asked",
+              "the",
+              "student",
+              "could",
+              "tell",
+              "the",
+              "most",
+              "ith",
+              "that"
+            ],
+            "start": 0
+          },
+          {
+            "classic": [],
+            "ocr": [
+              "j",
+              "the",
+              "shrove",
+              "tidc",
+              "rod",
+              "is",
+              "generally",
+              "a",
+              "three",
+              "branched",
+              "flower",
+              "decoration",
+              "made",
+              "of",
+              "paper",
+              "about",
+              "twelve",
+              "to",
+              "eighteen",
+              "inches",
+              "in",
+              "height",
+              "little",
+              "idas",
+              "flowers",
+              "119"
+            ],
+            "start": 2001
+          },
+          {
+            "classic": [],
+            "ocr": [
+              "the",
+              "flowers",
+              "led",
+              "sophi",
+              "some",
+              "f",
+              "them",
+              "kormin",
+              "the",
+              "floor",
+              "a",
+              "ircle",
+              "round",
+              "h"
+            ],
+            "start": 2119
+          }
+        ],
+        "allGaps": 53
+      },
+      "bodyLeafs": [
+        145,
+        146,
+        147,
+        148,
+        151,
+        152,
+        153
+      ]
+    },
+    "endnotes": [
+      {
+        "sourceFootnoteNumber": 1,
+        "anchor": "c-p036",
+        "sourceLeaf": 148,
+        "text": "The Shrove-tide rod is generally a three-branched flower-decoration, made of paper, about twelve to eighteen inches in height."
+      }
+    ]
+  },
+  "modern": {
+    "editionLabel": "Story House · original child-friendly retelling",
+    "ageTarget": 7,
+    "scenes": [
+      {
+        "sceneId": "scene-01",
+        "heading": "Ida's Faded Flowers",
+        "blocks": [
+          {
+            "id": "m-p001",
+            "text": "Little Ida had a beautiful bunch of flowers. Last night their petals had been bright and their stems had stood tall, but this morning the flowers were drooping."
+          },
+          {
+            "id": "m-p002",
+            "text": "'Why do they look so sad?' she asked a young student who often visited the family. He was wonderful company: he told stories and cut paper hearts and castles with tiny doors."
+          },
+          {
+            "id": "m-p003",
+            "text": "'They've been dancing all night,' he told Ida, with a twinkle in his eye. 'Of course they're tired!'"
+          },
+          {
+            "id": "m-p004",
+            "text": "Ida giggled. 'Flowers can't dance!'"
+          },
+          {
+            "id": "m-p005",
+            "text": "'Not in the daylight, perhaps,' he said. 'But when everyone is asleep, they have balls of their own.'"
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-02",
+        "heading": "The Flower Palace",
+        "blocks": [
+          {
+            "id": "m-p006",
+            "text": "The student told Ida about the king's summer palace, where she and her mother had fed the swans. When the royal family went away for winter, he said, the garden flowers held a marvellous party indoors."
+          },
+          {
+            "id": "m-p007",
+            "text": "Two roses became king and queen. Violets danced with hyacinths and crocuses, while tall tulips and tiger lilies made sure everyone kept time. If the palace keeper rattled his keys, all the flowers hid behind the curtains."
+          },
+          {
+            "id": "m-p008",
+            "text": "'Can the flowers from the botanical garden travel that far?' Ida asked."
+          },
+          {
+            "id": "m-p009",
+            "text": "'Oh yes! Perhaps butterflies were once flowers that learned to fly. And flowers can speak by moving their leaves.'"
+          },
+          {
+            "id": "m-p010",
+            "text": "The student told her a funny story about a professor who had tried to interrupt a nettle making friendly signs to a carnation, and had stung his own hand. A serious-looking visitor thought the stories were nonsense, but Ida loved imagining them."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-03",
+        "heading": "A Bed for the Flowers",
+        "blocks": [
+          {
+            "id": "m-p011",
+            "text": "Ida decided her tired flowers needed looking after. Her favourite doll, Sophia, had a small bed with a quilt and curtains. Ida gently moved Sophia into the toy drawer."
+          },
+          {
+            "id": "m-p012",
+            "text": "'You can sleep there tonight, Sophia,' Ida said. 'The poor flowers need your bed.'"
+          },
+          {
+            "id": "m-p013",
+            "text": "She tucked the faded stems under the quilt and drew the little curtains. Before going to her own bed, she whispered to her mother's potted hyacinths and tulips, 'I know you're going dancing tonight!'"
+          },
+          {
+            "id": "m-p014",
+            "text": "The plants did not move a single leaf. But Ida was sure she knew their secret. She fell asleep thinking about the wonderful palace."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-04",
+        "heading": "A Midnight Dance",
+        "blocks": [
+          {
+            "id": "m-p015",
+            "text": "Later, Ida woke to the sound of soft music. Her parents were asleep, and moonlight was shining into the next room. She crept to the doorway and peeped in."
+          },
+          {
+            "id": "m-p016",
+            "text": "The windowsill held only empty flowerpots! The tulips and hyacinths were dancing in long lines, holding one another by their leaves. A great yellow lily was playing the piano, nodding her head to the tune."
+          },
+          {
+            "id": "m-p017",
+            "text": "A blue crocus hopped up to Sophia's bed and drew the curtains aside. Ida's tired flowers sprang up and joined the dance."
+          },
+          {
+            "id": "m-p018",
+            "text": "Then a decorated festival stick with a tiny wax doll in a broad hat began to stamp about. The wax doll grew taller and grumbled exactly like the serious visitor! The paper flowers twirled round him until he shrank back to his tiny size. Ida could not help laughing."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-05",
+        "heading": "Sophia Joins the Party",
+        "blocks": [
+          {
+            "id": "m-p019",
+            "text": "A knock came from the toy drawer. Sophia was annoyed that she had not been invited! An old incense pot helped her out and asked her to dance, but she turned her back on him."
+          },
+          {
+            "id": "m-p020",
+            "text": "When nobody noticed her, Sophia slid down to the floor with a bump. The worried flowers hurried over, and once they saw that she was quite all right, they thanked her for lending them her bed."
+          },
+          {
+            "id": "m-p021",
+            "text": "Soon Sophia was dancing in the moonlight. She was so pleased that she offered the flowers her bed again."
+          },
+          {
+            "id": "m-p022",
+            "text": "'Thank you,' they told her. 'But we will not last much longer. Please ask Ida to bury us in the garden. Next summer new flowers will grow, even more beautiful than before.'"
+          },
+          {
+            "id": "m-p023",
+            "text": "Sophia kissed them. Then the flower king and queen arrived with a whole royal band of poppies, peonies, bluebells and snowdrops. Everyone danced together until it was time to say good night."
+          }
+        ]
+      },
+      {
+        "sceneId": "scene-06",
+        "heading": "Flowers for Next Summer",
+        "blocks": [
+          {
+            "id": "m-p024",
+            "text": "When Ida woke in the morning she hurried to Sophia's bed. The flowers were still lying beneath the little quilt, but they had dried and drooped even more than before."
+          },
+          {
+            "id": "m-p025",
+            "text": "Sophia was just a quiet doll again. She could not tell Ida anything about the dance. So Ida found a pretty cardboard box decorated with birds and laid the flowers inside."
+          },
+          {
+            "id": "m-p026",
+            "text": "Her cousins Jonas and Adolph came to visit. They helped her find a peaceful place in the garden to bury the flowers. Ida kissed the petals goodbye, and the boys gave the flowers a little farewell ceremony."
+          },
+          {
+            "id": "m-p027",
+            "text": "Ida felt sad to say goodbye, but she also thought of summer. In the warm months, with their sunshine and rain, the garden would fill with beautiful flowers again. Perhaps they would have another dance."
+          }
+        ]
+      }
+    ],
+    "whitespaceWords": 770,
+    "characterBible": "Ida: about seven, chestnut brown shoulder-length hair with coral ribbon, moss green dress with cream pinafore, cream nightgown for nighttime; Sophia: cream bonnet, blue dress, porcelain doll; student: kind young adult, brown hair, teal waistcoat; serious visitor: broad hat dark suit; mother: warm brown dress; cousins Jonas and Adolph: distinct blue and rust coats. Consistent parlor teal sofa, pale-pink patchwork doll quilt, lace curtains, wooden toy table, drawer, potted hyacinths and tulips, lace curtains and moonlit piano. Flower bodies retain identifiable blooms and green leafy hands; no uncanny humanoid anatomy. Same bouquet daisy, violet and pink carnation."
+  },
+  "originalIllustrationPlans": [
+    {
+      "id": "cover",
+      "modernAnchor": "m-p001",
+      "classicAnchor": null,
+      "artBrief": "Ida at parlor table with drooping flowers, hint of moonlit dance behind window; charming safe child-friendly fantasy, no title text.",
+      "alt": "Ida holds a small bunch of flowers in a warm room with moonlit floral shapes behind.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "01-faded-bouquet",
+      "modernAnchor": "m-p001",
+      "classicAnchor": "c-p001",
+      "artBrief": "Ida with same vase of drooping daisy, violet, small pink carnation; daylight tabletop; retain flower species thereafter.",
+      "alt": "Ida studies the drooping petals of her bouquet.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "02-student-paper",
+      "modernAnchor": "m-p002",
+      "classicAnchor": "c-p001",
+      "artBrief": "Young friendly adult student on teal sofa cutting paper hearts and tiny castle, Ida beside him; no gallows or disturbing silhouette.",
+      "alt": "A student shows Ida paper hearts and a tiny castle.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "03-palace-swans",
+      "modernAnchor": "m-p006",
+      "classicAnchor": "c-p009",
+      "artBrief": "Remembered summer palace behind iron gate, Ida and mother feed swans safely from path, elegant garden; not current season.",
+      "alt": "Ida and her mother visit the garden beside the summer palace and its swans.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "04-flower-royalty",
+      "modernAnchor": "m-p007",
+      "classicAnchor": "c-p011",
+      "artBrief": "Imagined magnificent flower ballroom; two pink/red roses wearing tiny crowns, blue violets, hyacinths,crocuses; tulips and tiger-lilies stand aside.",
+      "alt": "Crowned roses preside over a ballroom full of dancing flowers.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "05-keeper-curtains",
+      "modernAnchor": "m-p007",
+      "classicAnchor": "c-p013",
+      "artBrief": "Old palace keeper with large ring of keys, flowers hiding behind tall burgundy curtains, very gentle comic pose.",
+      "alt": "Flowers hide behind the curtains while the palace keeper carries his keys.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "06-butterfly-garden",
+      "modernAnchor": "m-p009",
+      "classicAnchor": "c-p018",
+      "artBrief": "Three fluttering butterflies red/yellow/white amongst garden flowers; petal wings resemblance not anatomy distortion; no nettle slap.",
+      "alt": "Butterflies flutter over flowering plants in a garden.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "07-dolls-bed",
+      "modernAnchor": "m-p011",
+      "classicAnchor": "c-p025",
+      "artBrief": "Ida gently lifts a porcelain doll Sophia (blue dress, cream bonnet) from tiny wood doll bed, patchwork pale pink quilt and lace curtains, toy drawer adjacent.",
+      "alt": "Ida makes space in Sophia’s little bed for the tired flowers.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "08-window-whisper",
+      "modernAnchor": "m-p013",
+      "classicAnchor": "c-p027",
+      "artBrief": "Ida in long cream nightgown beside tall window whispering to potted hyacinths and tulips; bedroom light warm, evening blue outside.",
+      "alt": "Ida whispers her secret to the flowers on the windowsill.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "09-midnight-flower-dance",
+      "modernAnchor": "m-p016",
+      "classicAnchor": "c-p032",
+      "artBrief": "Same parlour lit by moon only, empty pots, tulips/hyacinths dance in two lines holding leafy hands; yellow lily plays piano; Ida peeps through doorway.",
+      "alt": "Tulips and hyacinths dance beneath the moon while a yellow lily plays the piano.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "10-doll-bed-crocus",
+      "modernAnchor": "m-p017",
+      "classicAnchor": "c-p034",
+      "artBrief": "Blue crocus hopping up beside doll bed and pulling back lace curtains; same formerly faded daisy, violet, pink carnation stand cheerfully, no different flower species.",
+      "alt": "A blue crocus invites Ida’s rested flowers to join the dance.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "11-festival-stick",
+      "modernAnchor": "m-p018",
+      "classicAnchor": "c-p036",
+      "artBrief": "Decorated festival stick with three red wooden legs, cheerful comic small wax doll in broad black hat, paper flowers whirl; growth implied playfully, no striking or injury, not a human attacking.",
+      "alt": "A festive three-legged stick with a little wax figure joins the flower dance.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "12-sophia-moonlight",
+      "modernAnchor": "m-p021",
+      "classicAnchor": "c-p042",
+      "artBrief": "Same blue-dress bonnet doll dancing with flowers, softly anthropomorphic leaf hands; old brass incense pot nearby smiling shape; familiar moonlit floor.",
+      "alt": "Sophia dances with the flowers in a circle of moonlight.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    },
+    {
+      "id": "13-farewell-garden",
+      "modernAnchor": "m-p026",
+      "classicAnchor": "c-p050",
+      "artBrief": "Ida and two cousins (distinct wool coats, no weapons in Modern) place bird-patterned small cardboard box into a peaceful garden hollow with bare soil; gentle flower farewell, no human death imagery.",
+      "alt": "Ida and her cousins lay the flowers to rest in a small bird-decorated box.",
+      "composition": "Original illustrated storybook artwork; landscape 3:2, child-friendly painterly detail, no visible letterforms, no imitation of specific modern adaptation."
+    }
+  ],
+  "historicArt": {
+    "status": "source leaves visually reverified, no crops/output generated or uploaded in preflight; normalized rectangles are conservative preliminary guides only and must be independently pixel-reviewed before final inclusion",
+    "source": "https://archive.org/download/fairytalesstorie00ande/fairytalesstorie00ande.pdf",
+    "sourcePdfSha256": "a1116a91cccf13aeb4fd4572e8452c21bf2858fecff74969cf44c38abcea6c48",
+    "artist": "Hans Tegner",
+    "assets": [
+      {
+        "leaf": 144,
+        "printedPage": "112",
+        "type": "full plate",
+        "caption": "\"MY LITTLE FLOWERS ARE QUITE DEAD!\" SAID LITTLE IDA.",
+        "classicAnchor": "c-p001",
+        "modernAnchor": "m-p001",
+        "defaultClassicCover": true,
+        "eligibility": "eligible",
+        "cropNormalized": [
+          0.17,
+          0.22,
+          0.84,
+          0.67
+        ]
+      },
+      {
+        "leaf": 145,
+        "printedPage": "113",
+        "type": "original headpiece",
+        "caption": "A decorative floral headpiece.",
+        "classicAnchor": "c-p001",
+        "modernAnchor": "m-p001",
+        "eligibility": "eligible; ornamental not narrative",
+        "cropNormalized": [
+          0.05,
+          0.08,
+          0.86,
+          0.2
+        ]
+      },
+      {
+        "leaf": 149,
+        "printedPage": "117",
+        "type": "full plate",
+        "caption": "DOWN ON THE FLOOR THE FLOWERS WERE DANCING MOST GRACEFULLY ROUND AND ROUND, HOLDING EACH OTHER BY THEIR LONG, GREEN LEAVES.",
+        "classicAnchor": "c-p032",
+        "modernAnchor": "m-p016",
+        "eligibility": "eligible",
+        "cropNormalized": [
+          0.06,
+          0.055,
+          0.94,
+          0.825
+        ]
+      },
+      {
+        "leaf": 151,
+        "printedPage": "119",
+        "type": "original mid-page illustration",
+        "caption": "THE FLOWERS LED SOPHIA INTO THE MIDDLE OF THE FLOOR AND DANCED WITH HER, SOME OF THEM FORMING A CIRCLE ROUND HER.",
+        "classicAnchor": "c-p042",
+        "modernAnchor": "m-p021",
+        "eligibility": "eligible; placement moved to its actual narrative anchor, not literal source pagination",
+        "cropNormalized": [
+          0.06,
+          0.27,
+          0.95,
+          0.61
+        ]
+      },
+      {
+        "leaf": 153,
+        "printedPage": "121",
+        "type": "original tailpiece",
+        "caption": "A small decorative butterfly tailpiece.",
+        "classicAnchor": "c-p050",
+        "modernAnchor": null,
+        "eligibility": "eligible Classic-only ornament, not an illustration of the grave or crossbows",
+        "cropNormalized": [
+          0.28,
+          0.515,
+          0.65,
+          0.68
+        ]
+      }
+    ]
+  },
+  "promotionGate": "After B06 engineering closeout and root authorization, render and inspect exact historic crops from verified PDF, generate new original art, complete canonical manifests and checks; no current catalogue or public/stories edits, image upload, PR, merge or publication."
+}
