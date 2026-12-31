@@ -444,9 +444,15 @@ for (const profile of profiles) {
       const constrainedWalk = await measureMovement(page, cdp, profile.name, false);
       const constrainedGallop = await measureMovement(page, cdp, profile.name, true);
       const constrainedHealthAfter = await sceneHealthAtStart(page);
+      const movement = { normalWalk, normalGallop, constrainedWalk, constrainedGallop };
+      for (const [mode, { performance }] of Object.entries(movement)) {
+        console.info(
+          `[movement] ${profile.name} ${mode} ms: p95=${performance.p95FrameMs.toFixed(1)} worst=${performance.worstFrameMs.toFixed(1)}`,
+        );
+      }
       await test.info().attach(`movement-${profile.name}`, {
         contentType: 'application/json',
-        body: JSON.stringify({ normalWalk, normalGallop, constrainedWalk, constrainedGallop }),
+        body: JSON.stringify(movement),
       });
 
       expect(

@@ -84,6 +84,16 @@ The constrained tablet check also exposed slow Glade frames locally. Skip off-ca
 
 The updated production build used 502.0 of 520 KiB for the entry and 557.0 of 560 KiB gzip for startup. It retained 11 initial chunks, 111 JavaScript chunks overall and a largest lazy chunk of 31.4 KiB gzip. Static smoke passed. The smaller drawing workload does not establish that frame times meet the budgets. Confirm those in fresh CI before the Glade and Nook art pass.
 
+### Measuring the remaining hitches
+
+[Draft CI 52947935114](https://github.com/tametheboardgame/unicorn-valley/actions/runs/52947935114) passed on `2d6e1081`, including 229 selected unit and 32 browser checks, static checks, build and performance architecture. Its browser selection did not include the two frame timing specs. The [playable build](https://c980a38f.everhorn.pages.dev/?diagnostics=1&visit=brook) matched the local entry page and five checked assets. The hosted Ripple, splash, Fern and Woods gate checks passed. Two Continue visits with a synthetic older save returned to the Brook. Swift practice and portrait Maple passed locally.
+
+- Run the production transition and mobile movement specs together. The transition test now reports the Glade baseline, entry time, hitch and settled p95 for each completed sample, plus Sunbeam movement. The JSON attachment includes measurements up to a failure. The movement log identifies each device profile, pace and normal or constrained timing. All reporting runs after sampling in the test process.
+- A serial comparison in local software Chromium using Canvas gave two passes out of four on each build. Main `7884c130` missed Sunbeam entry (1388.2 ms) and the phone Gallop worst frame (320.2 ms). The draft missed a Sunbeam movement frame (596.4 ms) and a tablet Gallop frame (264.7 ms). Different repeated runs passed those same checks. These measurements do not establish device performance.
+- A separate trial baked 116 small Glade objects into a 480 × 368 texture. It lowered sampled WebGL buffer submissions by about 11% but added 176,640 uploaded pixels per entry and still missed two timings. Leave it out of the playable build. Preserve the two butterflies and the authored flower positions in the future art pass.
+
+Keep the Glade and Nook art review separate from this performance checkpoint. Physical play and full release qualification remain open.
+
 ## Ripple at the shallows
 
 On the #457 Everhorn preview open `?diagnostics=1&visit=brook` and choose **Ripple**. Tap her face or name across the stream. Walk around her to the other side, then try **Splash** downstream. The guest stays in memory. [Before and after](evidence/wp08b-ripple.jpg) compares the fork, bank, Woods entrance and Grotto approach, with the earlier build on the left.
