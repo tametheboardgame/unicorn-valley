@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "the-three-wishes",
+  "title": "The Three Wishes",
+  "classicSourceTitle": "The Three Wishes",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Katharine Pyle",
+    "blockCount": 19,
+    "verseCount": 0,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Three Wishes",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Three Wishes",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Three Wishes",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Three Wishes",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Three Wishes",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "the-hollow-tree",
+        "title": "The Hollow Tree",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "three-wishes",
+        "title": "Three Wishes",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "what-shall-we-choose",
+        "title": "What Shall We Choose?",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "the-first-wish",
+        "title": "The First Wish",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "the-second-wish",
+        "title": "The Second Wish",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "the-last-wish",
+        "title": "The Last Wish",
+        "targetPath": "chapters/06.md"
+      }
+    ],
+    "words": 479
+  },
+  "historicEligibleCandidateCount": 1,
+  "historicUploadedCount": 0,
+  "generatedPlannedCount": 6
+}

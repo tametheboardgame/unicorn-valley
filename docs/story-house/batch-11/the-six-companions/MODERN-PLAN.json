@@ -1,0 +1,203 @@
+{
+  "title": "The Six Companions",
+  "sourceTitle": "The Six Companions",
+  "bible": "Original lively hand-painted fantasy storybook, warm colours. Exactly six adult companions: leader John brown skin, short black curls, blue coat and red scarf; strongman Bruno stocky ginger beard, chestnut vest; keen-eyed Finn slender pale brown skin, ochre cap and teal coat, uses telescope and harmless bells, no weapon; blower Gale dark hair, violet cloak; runner Swift dark brown skin, yellow jacket, two legs with one distinctive lightweight sprung running shoe/leg brace, positive respectful mobility representation, no body detachment; frost-maker Jack pale skin and grey curls, silver-blue cap at jaunty angle. Adult Princess Ada raven braid crimson-and-gold running clothes, king elderly navy gold. Seven windmills; two runners with blue and red pitchers; no danger, warfare, coercion, violence, disabling injuries, firearm imagery, or written text.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-an-unfair-reward",
+      "filename": "the-six-companions-01-an-unfair-reward.webp",
+      "modernAnchor": {
+        "chapterId": "an-unfair-reward",
+        "blockId": "an-unfair-reward"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. John and strong Bruno carrying seven fallen logs, forest trail, no combat.",
+      "alt": "John and strong Bruno carrying seven fallen logs, forest trail, no combat.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-the-keen-eyes",
+      "filename": "the-six-companions-02-the-keen-eyes.webp",
+      "modernAnchor": {
+        "chapterId": "the-keen-eyes",
+        "blockId": "the-keen-eyes"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p009"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Three companions John, Bruno, Finn with telescope, seven distant windmills, sunny meadow.",
+      "alt": "Three companions John, Bruno, Finn with telescope, seven distant windmills, sunny meadow.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-wind-and-speed",
+      "filename": "the-six-companions-03-wind-and-speed.webp",
+      "modernAnchor": {
+        "chapterId": "wind-and-speed",
+        "blockId": "wind-and-speed"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p014"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Five companions including Gale and Swift's special shoe, seven mills in distant landscape.",
+      "alt": "Five companions including Gale and Swift's special shoe, seven mills in distant landscape.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-the-frosty-hat",
+      "filename": "the-six-companions-04-the-frosty-hat.webp",
+      "modernAnchor": {
+        "chapterId": "the-frosty-hat",
+        "blockId": "the-frosty-hat"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p025"
+      },
+      "classicAnchor": {
+        "chapterId": "page-06",
+        "blockId": "p025"
+      },
+      "classicCompatibility": "Candidate scene-compatible only after rendered art continuity and actual anchor check.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Exactly six distinctive adult companions; Jack demonstrates gentle frost on empty stone, palace distant.",
+      "alt": "Exactly six distinctive adult companions; Jack demonstrates gentle frost on empty stone, palace distant.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-the-great-race",
+      "filename": "the-six-companions-05-the-great-race.webp",
+      "modernAnchor": {
+        "chapterId": "the-great-race",
+        "blockId": "the-great-race"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-07",
+        "blockId": "p029"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held; Modern safety, character identity or action differs. No automatic reuse.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Two racers Ada red pitcher and Swift blue pitcher running side by side, five companions cheering.",
+      "alt": "Two racers Ada red pitcher and Swift blue pitcher running side by side, five companions cheering.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-the-nap",
+      "filename": "the-six-companions-06-the-nap.webp",
+      "modernAnchor": {
+        "chapterId": "the-nap",
+        "blockId": "the-nap"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-08",
+        "blockId": "p038"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Swift wakes under tree beside empty blue pitcher, Ada distant with red pitcher, magical bell motif; safe.",
+      "alt": "Swift wakes under tree beside empty blue pitcher, Ada distant with red pitcher, magical bell motif; safe.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-07-back-in-time",
+      "filename": "the-six-companions-07-back-in-time.webp",
+      "modernAnchor": {
+        "chapterId": "back-in-time",
+        "blockId": "back-in-time"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p044"
+      },
+      "classicAnchor": {
+        "chapterId": "page-09",
+        "blockId": "p044"
+      },
+      "classicCompatibility": "Candidate scene-compatible only after rendered art continuity and actual anchor check.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Swift crosses finish line with blue pitcher, Ada red pitcher at gate; six friends counted with Swift.",
+      "alt": "Swift crosses finish line with blue pitcher, Ada red pitcher at gate; six friends counted with Swift.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-08-too-hot-for-supper",
+      "filename": "the-six-companions-08-too-hot-for-supper.webp",
+      "modernAnchor": {
+        "chapterId": "too-hot-for-supper",
+        "blockId": "too-hot-for-supper"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-10",
+        "blockId": "p046"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Exactly six companions eating comfortably, gentle frost windowsill; no fire, dangerous heat or confinement imagery.",
+      "alt": "Exactly six companions eating comfortably, gentle frost windowsill; no fire, dangerous heat or confinement imagery.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-09-a-sack-of-gold",
+      "filename": "the-six-companions-09-a-sack-of-gold.webp",
+      "modernAnchor": {
+        "chapterId": "a-sack-of-gold",
+        "blockId": "a-sack-of-gold"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p054"
+      },
+      "classicAnchor": {
+        "chapterId": "page-11",
+        "blockId": "p054"
+      },
+      "classicCompatibility": "Candidate scene-compatible only after rendered art continuity and actual anchor check.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Bruno carries huge cloth sack of agreed gold, king surprised, John beside him; no wealth looting.",
+      "alt": "Bruno carries huge cloth sack of agreed gold, king surprised, John beside him; no wealth looting.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-10-a-little-wind",
+      "filename": "the-six-companions-10-a-little-wind.webp",
+      "modernAnchor": {
+        "chapterId": "a-little-wind",
+        "blockId": "a-little-wind"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-13",
+        "blockId": "p065"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Gale blows playful breeze moving banners and hats on ground, riders safely stationary, companions together.",
+      "alt": "Gale blows playful breeze moving banners and hats on ground, riders safely stationary, companions together.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-11-six-good-friends",
+      "filename": "the-six-companions-11-six-good-friends.webp",
+      "modernAnchor": {
+        "chapterId": "six-good-friends",
+        "blockId": "six-good-friends"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-14",
+        "blockId": "p072"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Exactly six central companions share coins around table, Ada visiting separately, cheerful village workshop.",
+      "alt": "Exactly six central companions share coins around table, Ada visiting separately, cheerful village workshop.",
+      "status": "planned_not_generated"
+    }
+  ]
+}

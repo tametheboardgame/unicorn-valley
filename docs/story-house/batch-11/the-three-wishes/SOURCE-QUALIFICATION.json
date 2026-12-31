@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only; not release ready",
+  "classicBlocks": 19,
+  "classicPages": 5,
+  "verseBlocks": 0,
+  "allClassicTextExactlyMatchesNamedDigitalSource": true,
+  "modernChapters": 6,
+  "modernWords": 479,
+  "modernPlans": 6,
+  "classicCompatibleModernPlans": 5,
+  "historicEligibleCandidateCount": 1,
+  "historicUploadedCount": 0,
+  "allAnchorsVerified": true,
+  "physicalCollation": "Exact named 1918 physical body agrees with digital source. 738/739 matching normalized lexical tokens, sole OCR 'ot' for 'of'; no verified substantive print variant.",
+  "publicationStatus": "source-only",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}

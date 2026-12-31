@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "the-six-companions",
+  "title": "The Six Companions",
+  "classicSourceTitle": "The Six Companions",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Katharine Pyle",
+    "blockCount": 72,
+    "verseCount": 0,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      },
+      {
+        "id": "page-06",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-06.md"
+      },
+      {
+        "id": "page-07",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-07.md"
+      },
+      {
+        "id": "page-08",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-08.md"
+      },
+      {
+        "id": "page-09",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-09.md"
+      },
+      {
+        "id": "page-10",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-10.md"
+      },
+      {
+        "id": "page-11",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-11.md"
+      },
+      {
+        "id": "page-12",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-12.md"
+      },
+      {
+        "id": "page-13",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-13.md"
+      },
+      {
+        "id": "page-14",
+        "title": "The Six Companions",
+        "targetPath": "editions/full-classic/pages/page-14.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "an-unfair-reward",
+        "title": "An Unfair Reward",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "the-keen-eyes",
+        "title": "The Keen Eyes",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "wind-and-speed",
+        "title": "Wind and Speed",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "the-frosty-hat",
+        "title": "The Frosty Hat",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "the-great-race",
+        "title": "The Great Race",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "the-nap",
+        "title": "The Nap",
+        "targetPath": "chapters/06.md"
+      },
+      {
+        "id": "back-in-time",
+        "title": "Back in Time",
+        "targetPath": "chapters/07.md"
+      },
+      {
+        "id": "too-hot-for-supper",
+        "title": "Too Hot for Supper",
+        "targetPath": "chapters/08.md"
+      },
+      {
+        "id": "a-sack-of-gold",
+        "title": "A Sack of Gold",
+        "targetPath": "chapters/09.md"
+      },
+      {
+        "id": "a-little-wind",
+        "title": "A Little Wind",
+        "targetPath": "chapters/10.md"
+      },
+      {
+        "id": "six-good-friends",
+        "title": "Six Good Friends",
+        "targetPath": "chapters/11.md"
+      }
+    ],
+    "words": 862
+  },
+  "historicEligibleCandidateCount": 1,
+  "historicUploadedCount": 0,
+  "generatedPlannedCount": 11
+}

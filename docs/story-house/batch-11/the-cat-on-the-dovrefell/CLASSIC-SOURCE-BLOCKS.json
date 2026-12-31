@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "the-cat-on-the-dovrefell",
+  "sourceTitle": "The Cat on the Dovrefell",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/8933/8933-h/8933-h.htm",
+    "digitalEdition": "Project Gutenberg 8933, George Webbe Dasent, Popular Tales from the Norse, first posted 2003 updated 2021, includes Notice to Second Edition and First Edition; named source text not claimed exact original print impression.",
+    "htmlBytes": 1065653,
+    "htmlSha256": "13acb9b8710333b54feece95cb4466b2a2b9a66898bce785d5ccb30f9dfaafd4",
+    "physicalUrl": "https://archive.org/details/populartalesfr00asbj",
+    "physicalPdf": "https://archive.org/download/populartalesfr00asbj/populartalesfr00asbj.pdf",
+    "physicalEdition": "New York D. Appleton & Co. 1859, actual title page viewed via scan OCR, 462 leaves; independent original-year US impression, not relabelled Edinburgh edition.",
+    "physicalBytes": 23048897,
+    "physicalSha256": "5880ee408005ebff1cce5f67a0e188eea7f5583b64c34870df45328e3bb3a378",
+    "physicalLeaves": 462,
+    "collector": "Peter Christen Asbjørnsen (d. 1885), Jørgen Moe (d. 1882)",
+    "translator": "George Webbe Dasent (d. 1896)",
+    "rights": "Original 1859 English translation and creators deceased over 70 years, public domain UK/US. No later artwork used."
+  },
+  "blocks": [
+    {
+      "id": "p001",
+      "type": "prose",
+      "text": "Once on a time there was a man up in Finnmark who had caught a great white bear, which he was going to take to the king of Denmark. Now, it so fell out, that he came to the Dovrefell just about Christmas Eve, and there he turned into a cottage where a man lived, whose name was Halvor, and asked the man if he could get house-room there, for his bear and himself."
+    },
+    {
+      "id": "p002",
+      "type": "prose",
+      "text": "“Heaven never help me, if what I say isn’t true!” said the man; “but we can’t give any one house-room just now, for every Christmas Eve such a pack of Trolls come down upon us, that we are forced to flit, and haven’t so much as a house over our own heads, to say nothing of lending one to any one else.”"
+    },
+    {
+      "id": "p003",
+      "type": "prose",
+      "text": "“Oh?” said the man, “if that’s all, you can very well lend me your house; my bear can lie under the stove yonder, and I can sleep in the side-room.”"
+    },
+    {
+      "id": "p004",
+      "type": "prose",
+      "text": "Well, he begged so hard, that at last he got leave to stay there; so the people of the house flitted out, and before they went, everything was got ready for the Trolls; the tables were laid, and there was rice porridge, and fish boiled in lye, and sausages, and all else that was good, just as for any other grand feast."
+    },
+    {
+      "id": "p005",
+      "type": "prose",
+      "text": "So, when everything was ready, down came the Trolls. Some were great, and some were small; some had long tails, and some had no tails at all; some, too, had long, long noses; and they ate and drank, and tasted everything. Just then one of the little Trolls caught sight of the white bear, who lay under the stove; so he took a piece of sausage and stuck it on a fork, and went and poked it up against the bear’s nose, screaming out:"
+    },
+    {
+      "id": "p006",
+      "type": "prose",
+      "text": "“Pussy, will you have some sausage?”"
+    },
+    {
+      "id": "p007",
+      "type": "prose",
+      "text": "Then the white bear rose up and growled, and hunted the whole pack of them out of doors, both great and small."
+    },
+    {
+      "id": "p008",
+      "type": "prose",
+      "text": "Next year Halvor was out in the wood, on the afternoon of Christmas Eve, cutting wood before the holidays, for he thought the Trolls would come again; and just as he was hard at work, he heard a voice in the wood calling out:"
+    },
+    {
+      "id": "p009",
+      "type": "prose",
+      "text": "“Halvor! Halvor!”"
+    },
+    {
+      "id": "p010",
+      "type": "prose",
+      "text": "“Well”, said Halvor, “here I am.”"
+    },
+    {
+      "id": "p011",
+      "type": "prose",
+      "text": "“Have you got your big cat with you still?”"
+    },
+    {
+      "id": "p012",
+      "type": "prose",
+      "text": "“Yes, that I have”, said Halvor; “she’s lying at home under the stove, and what’s more, she has now got seven kittens, far bigger and fiercer than she is herself.”"
+    },
+    {
+      "id": "p013",
+      "type": "prose",
+      "text": "“Oh, then, we’ll never come to see you again”, bawled out the Troll away in the wood, and he kept his word; for since that time the Trolls have never eaten their Christmas brose with Halvor on the Dovrefell."
+    }
+  ],
+  "sourceLayoutNote": "Named digital text; original physical 1859 independently corroborated. All 13 paragraphs retained; no verse."
+}

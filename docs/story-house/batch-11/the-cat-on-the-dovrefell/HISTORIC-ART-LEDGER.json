@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "the-cat-on-the-dovrefell",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/8933/8933-h/8933-h.htm",
+    "digitalEdition": "Project Gutenberg 8933, George Webbe Dasent, Popular Tales from the Norse, first posted 2003 updated 2021, includes Notice to Second Edition and First Edition; named source text not claimed exact original print impression.",
+    "htmlBytes": 1065653,
+    "htmlSha256": "13acb9b8710333b54feece95cb4466b2a2b9a66898bce785d5ccb30f9dfaafd4",
+    "physicalUrl": "https://archive.org/details/populartalesfr00asbj",
+    "physicalPdf": "https://archive.org/download/populartalesfr00asbj/populartalesfr00asbj.pdf",
+    "physicalEdition": "New York D. Appleton & Co. 1859, actual title page viewed via scan OCR, 462 leaves; independent original-year US impression, not relabelled Edinburgh edition.",
+    "physicalBytes": 23048897,
+    "physicalSha256": "5880ee408005ebff1cce5f67a0e188eea7f5583b64c34870df45328e3bb3a378",
+    "physicalLeaves": 462,
+    "collector": "Peter Christen Asbjørnsen (d. 1885), Jørgen Moe (d. 1882)",
+    "translator": "George Webbe Dasent (d. 1896)",
+    "rights": "Original 1859 English translation and creators deceased over 70 years, public domain UK/US. No later artwork used."
+  },
+  "eligibleCandidates": [],
+  "held": [],
+  "binaryState": "The actual two 1859 printed story pages are plain prose, no illustrated motif visible. No historic art qualified; no later or modern copyrighted illustrator assets used. No binary uploaded or staged."
+}

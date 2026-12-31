@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "the-cat-on-the-dovrefell",
+  "title": "The Cat on the Dovrefell",
+  "classicSourceTitle": "The Cat on the Dovrefell",
+  "publicationStatus": "source-only; no manifest or public files",
+  "classic": {
+    "id": "full-classic",
+    "label": "Full Classic Text",
+    "author": "Peter Christen Asbjørnsen and Jørgen Moe, translated by George Webbe Dasent",
+    "blockCount": 13,
+    "verseCount": 0,
+    "chapters": [
+      {
+        "id": "page-01",
+        "title": "The Cat on the Dovrefell",
+        "targetPath": "editions/full-classic/pages/page-01.md"
+      },
+      {
+        "id": "page-02",
+        "title": "The Cat on the Dovrefell",
+        "targetPath": "editions/full-classic/pages/page-02.md"
+      },
+      {
+        "id": "page-03",
+        "title": "The Cat on the Dovrefell",
+        "targetPath": "editions/full-classic/pages/page-03.md"
+      },
+      {
+        "id": "page-04",
+        "title": "The Cat on the Dovrefell",
+        "targetPath": "editions/full-classic/pages/page-04.md"
+      },
+      {
+        "id": "page-05",
+        "title": "The Cat on the Dovrefell",
+        "targetPath": "editions/full-classic/pages/page-05.md"
+      }
+    ]
+  },
+  "modern": {
+    "id": "story-house",
+    "label": "Story House Edition",
+    "author": "Traditional tale, retold by Quill",
+    "chapters": [
+      {
+        "id": "a-snowy-journey",
+        "title": "A Snowy Journey",
+        "targetPath": "chapters/01.md"
+      },
+      {
+        "id": "halvors-problem",
+        "title": "Halvor's Problem",
+        "targetPath": "chapters/02.md"
+      },
+      {
+        "id": "the-christmas-feast",
+        "title": "The Christmas Feast",
+        "targetPath": "chapters/03.md"
+      },
+      {
+        "id": "the-very-big-cat",
+        "title": "The Very Big Cat",
+        "targetPath": "chapters/04.md"
+      },
+      {
+        "id": "next-christmas",
+        "title": "Next Christmas",
+        "targetPath": "chapters/05.md"
+      },
+      {
+        "id": "a-peaceful-christmas",
+        "title": "A Peaceful Christmas",
+        "targetPath": "chapters/06.md"
+      }
+    ],
+    "words": 431
+  },
+  "historicEligibleCandidateCount": 0,
+  "historicUploadedCount": 0,
+  "generatedPlannedCount": 6
+}

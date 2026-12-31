@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only; not release ready",
+  "classicBlocks": 72,
+  "classicPages": 14,
+  "verseBlocks": 0,
+  "allClassicTextExactlyMatchesNamedDigitalSource": true,
+  "modernChapters": 11,
+  "modernWords": 862,
+  "modernPlans": 11,
+  "classicCompatibleModernPlans": 3,
+  "historicEligibleCandidateCount": 1,
+  "historicUploadedCount": 0,
+  "allAnchorsVerified": true,
+  "physicalCollation": "Exact named 1918 physical body agrees with digital source. 2475/2485 matching normalized lexical tokens; seven gaps are OCR 'yo u', runner's/runnels, was/faas, there/ther and compound typography top-most/topmost, half-way/halfway (twice). No verified substantive print variant.",
+  "publicationStatus": "source-only",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "the-six-companions",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+    "digitalEdition": "Project Gutenberg 49001 actual HTML of Mother's Nursery Tales, Told and Illustrated by Katharine Pyle, 1918 E. P. Dutton & Company, New York.",
+    "htmlBytes": 428622,
+    "htmlSha256": "35503075612996d0879daa33067b402b66116c1c330ac2fd6b288aae1a11510a",
+    "physicalUrl": "https://archive.org/details/mothersnurseryta00pyle_1",
+    "physicalPdf": "https://archive.org/download/mothersnurseryta00pyle_1/mothersnurseryta00pyle_1.pdf",
+    "physicalEdition": "1918 New York E. P. Dutton & Company, Library of Congress scan",
+    "physicalBytes": 20174761,
+    "physicalSha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+    "physicalLeaves": 402,
+    "authorIllustrator": "Katharine Pyle (d. 1938)",
+    "rights": "Author and illustrator died 1938, original source 1918 published; public domain UK and US. Modern text original."
+  },
+  "eligibleCandidates": [
+    {
+      "name": "i_b_241.jpg",
+      "width": 463,
+      "height": 600,
+      "bytes": 59322,
+      "sha256": "5f951910b6ded36bc19e7b0707e523d442777f0fc081e10cc9e4ecf1cf9a0aea",
+      "candidateBlob": "739c78bfd504c1eb42d89df8bc3ffce0d7322b9c",
+      "id": "pyle-six-companions-half-title",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_241.jpg",
+      "physicalLeaf": 261,
+      "printedPage": 241,
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "alt": "A thoughtful traveller in old-fashioned clothing stands on a winding road beside the original illustrated title.",
+      "eligibility": "Eligible original Classic half-title candidate, actual matching physical artwork and authored historical lettering; original title plate only, no automatic Modern reuse, no extra textual heading."
+    }
+  ],
+  "held": [],
+  "binaryState": "Actual source images and physical page verified visually; lossless WebP candidate transformed with exact pixel equality in memory. No binary uploaded or staged. Candidate hash is verification receipt, not present Git blob."
+}

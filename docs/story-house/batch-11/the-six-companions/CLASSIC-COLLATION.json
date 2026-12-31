@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "the-six-companions",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+    "digitalEdition": "Project Gutenberg 49001 actual HTML of Mother's Nursery Tales, Told and Illustrated by Katharine Pyle, 1918 E. P. Dutton & Company, New York.",
+    "htmlBytes": 428622,
+    "htmlSha256": "35503075612996d0879daa33067b402b66116c1c330ac2fd6b288aae1a11510a",
+    "physicalUrl": "https://archive.org/details/mothersnurseryta00pyle_1",
+    "physicalPdf": "https://archive.org/download/mothersnurseryta00pyle_1/mothersnurseryta00pyle_1.pdf",
+    "physicalEdition": "1918 New York E. P. Dutton & Company, Library of Congress scan",
+    "physicalBytes": 20174761,
+    "physicalSha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+    "physicalLeaves": 402,
+    "authorIllustrator": "Katharine Pyle (d. 1938)",
+    "rights": "Author and illustrator died 1938, original source 1918 published; public domain UK and US. Modern text original."
+  },
+  "physicalRange": "physical half-title leaf261 printed241, blank leaf262; story leaves263–275 printed243–255",
+  "digitalWhitespaceWords": 2478,
+  "digitalTokens": 2485,
+  "physicalTokens": 2483,
+  "matched": 2475,
+  "gaps": [
+    {
+      "digitalIndex": 140,
+      "physicalIndex": 140,
+      "digital": [
+        "you"
+      ],
+      "physical": [
+        "yo",
+        "u"
+      ]
+    },
+    {
+      "digitalIndex": 290,
+      "physicalIndex": 291,
+      "digital": [
+        "top",
+        "most"
+      ],
+      "physical": [
+        "topmost"
+      ]
+    },
+    {
+      "digitalIndex": 1132,
+      "physicalIndex": 1132,
+      "digital": [
+        "half",
+        "way"
+      ],
+      "physical": [
+        "halfway"
+      ]
+    },
+    {
+      "digitalIndex": 1226,
+      "physicalIndex": 1225,
+      "digital": [
+        "half",
+        "way"
+      ],
+      "physical": [
+        "halfway"
+      ]
+    },
+    {
+      "digitalIndex": 1258,
+      "physicalIndex": 1256,
+      "digital": [
+        "runner's"
+      ],
+      "physical": [
+        "runnels"
+      ]
+    },
+    {
+      "digitalIndex": 1479,
+      "physicalIndex": 1477,
+      "digital": [
+        "was"
+      ],
+      "physical": [
+        "faas"
+      ]
+    },
+    {
+      "digitalIndex": 1531,
+      "physicalIndex": 1529,
+      "digital": [
+        "there"
+      ],
+      "physical": [
+        "ther"
+      ]
+    }
+  ],
+  "interpretation": "Exact named 1918 physical body agrees with digital source. 2475/2485 matching normalized lexical tokens; seven gaps are OCR 'yo u', runner's/runnels, was/faas, there/ther and compound typography top-most/topmost, half-way/halfway (twice). No verified substantive print variant.",
+  "verseBlocks": []
+}

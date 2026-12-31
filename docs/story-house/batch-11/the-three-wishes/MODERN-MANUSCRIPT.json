@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "the-three-wishes",
+  "title": "The Three Wishes",
+  "author": "Traditional tale, retold by Quill",
+  "status": "source-only",
+  "chapters": [
+    {
+      "id": "the-hollow-tree",
+      "title": "The Hollow Tree",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:the-hollow-tree -->\nOliver was a woodcutter who liked finding the easiest jobs. One morning he went to the forest to collect fallen wood. He noticed an old hollow oak and thought it might be just the tree he needed. Before he touched it, the bark opened like a little door. Out stepped a tiny fairy with a silver beard. 'Please leave my home alone!' cried the fairy. Oliver immediately stepped back. 'Of course,' he said. 'I didn't know anyone lived here.'\n"
+    },
+    {
+      "id": "three-wishes",
+      "title": "Three Wishes",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:three-wishes -->\nThe fairy smiled. 'Thank you for being considerate. To reward you and your wife, the next three things you wish for shall come true.' Then he vanished into the oak, and the bark closed behind him. Oliver sat on a fallen log and wondered what he would choose. A wonderful house? A bag of gold? A beautiful garden? He decided to go home and talk it through with Bea. Surely two heads would be better than one!\n"
+    },
+    {
+      "id": "what-shall-we-choose",
+      "title": "What Shall We Choose?",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:what-shall-we-choose -->\nBea was delighted when Oliver told her about the gift. They sat on opposite sides of their cosy hearth and began to make a list. Perhaps they could wish for a bigger cottage, or beautiful clothes, or enough gold to help their neighbours for years. Every idea sounded good, but none seemed quite perfect. They talked for so long that the sun went down. Neither of them had made any dinner, and Oliver's stomach gave a loud rumble.\n"
+    },
+    {
+      "id": "the-first-wish",
+      "title": "The First Wish",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:the-first-wish -->\n'I wish we had one of your lovely mushroom puddings for supper,' Oliver sighed, without thinking. There came a soft thump from the chimney. A splendid round pudding floated down onto a clean plate beside the fire. Bea stared. Oliver stared. Then they both realised what had happened. The first wish was gone! At least the pudding smelled delicious, but Bea was rather annoyed. They had planned to choose something far more wonderful.\n"
+    },
+    {
+      "id": "the-second-wish",
+      "title": "The Second Wish",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:the-second-wish -->\n'Oh, Oliver!' Bea exclaimed. 'I wish that pudding would stick to the end of your nose!' At once the pudding rose into the air and settled on Oliver's nose like a ridiculous soft hat. He could breathe and speak perfectly well, but it would not come off. Bea tried gently, and Oliver wiggled his nose. Nothing worked! They looked at each other. Two wishes were used up, and now the pudding was in completely the wrong place.\n"
+    },
+    {
+      "id": "the-last-wish",
+      "title": "The Last Wish",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:the-last-wish -->\nThey could use their last wish to become rich, but Oliver did not fancy going about with a pudding on his nose forever. Bea sighed and agreed. 'I wish it were back on the plate,' he said. The pudding floated down, and everything was back to normal. Their three wishes had brought them an excellent supper, a very funny story and a useful lesson. Next time they would stop and think before wishing. They shared the pudding happily and laughed at themselves. Perhaps a full tummy and a good friend were rather wonderful after all.\n"
+    }
+  ]
+}

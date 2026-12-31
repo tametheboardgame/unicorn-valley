@@ -1,0 +1,121 @@
+{
+  "title": "The Cat on the Dovrefell",
+  "sourceTitle": "The Cat on the Dovrefell",
+  "bible": "Original cosy Nordic winter picture-book watercolour, snowy Dovrefell Norway at Christmas. Adult traveller Leif brown beard and rust winter cloak, white rescue polar bear Snow with black nose gentle, not cat; adult Halvor sandy hair and blue knit cap, cosy pine cottage with stone stove, festive rice porridge and vegetables; diverse whimsical trolls small and large, assorted tails/noses, green/grey/brown earthy skin, no evil stereotypes. One small troll offers sausage at safe distance, bear growls but never chases aggressively or attacks; no crushing, captivity, harm to animals, weapons, graphic art, or text. Seven 'kittens' only imagined tall shadow silhouettes in joke, not factual actual animals.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-a-snowy-journey",
+      "filename": "the-cat-on-the-dovrefell-01-a-snowy-journey.webp",
+      "modernAnchor": {
+        "chapterId": "a-snowy-journey",
+        "blockId": "a-snowy-journey"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicCompatibility": "Scene-compatible visual candidate only after review of actual rendering and source placement. The seven imagined kittens must never be interpreted as actual animals, no sanctuary detail on Classic image.",
+      "prompt": "Original gentle richly coloured Nordic winter watercolour picture-book age seven, follow character bible, no in-image lettering. Leif rust winter cloak and white polar bear approach cosy cottage under snowy stars.",
+      "alt": "Leif rust winter cloak and white polar bear approach cosy cottage under snowy stars.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-halvors-problem",
+      "filename": "the-cat-on-the-dovrefell-02-halvors-problem.webp",
+      "modernAnchor": {
+        "chapterId": "halvors-problem",
+        "blockId": "halvors-problem"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p002"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p002"
+      },
+      "classicCompatibility": "Scene-compatible visual candidate only after review of actual rendering and source placement. The seven imagined kittens must never be interpreted as actual animals, no sanctuary detail on Classic image.",
+      "prompt": "Original gentle richly coloured Nordic winter watercolour picture-book age seven, follow character bible, no in-image lettering. Halvor in blue hat talks kindly to Leif at open doorway; white bear beside traveller.",
+      "alt": "Halvor in blue hat talks kindly to Leif at open doorway; white bear beside traveller.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-the-christmas-feast",
+      "filename": "the-cat-on-the-dovrefell-03-the-christmas-feast.webp",
+      "modernAnchor": {
+        "chapterId": "the-christmas-feast",
+        "blockId": "the-christmas-feast"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p005"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p005"
+      },
+      "classicCompatibility": "Scene-compatible visual candidate only after review of actual rendering and source placement. The seven imagined kittens must never be interpreted as actual animals, no sanctuary detail on Classic image.",
+      "prompt": "Original gentle richly coloured Nordic winter watercolour picture-book age seven, follow character bible, no in-image lettering. Varied whimsical trolls at feast, white bear resting beside stone stove, no danger.",
+      "alt": "Varied whimsical trolls at feast, white bear resting beside stone stove, no danger.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-the-very-big-cat",
+      "filename": "the-cat-on-the-dovrefell-04-the-very-big-cat.webp",
+      "modernAnchor": {
+        "chapterId": "the-very-big-cat",
+        "blockId": "the-very-big-cat"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p007"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured Nordic winter watercolour picture-book age seven, follow character bible, no in-image lettering. White bear stretches and yawns near stove as startled trolls leave peacefully, safe distance.",
+      "alt": "White bear stretches and yawns near stove as startled trolls leave peacefully, safe distance.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-next-christmas",
+      "filename": "the-cat-on-the-dovrefell-05-next-christmas.webp",
+      "modernAnchor": {
+        "chapterId": "next-christmas",
+        "blockId": "next-christmas"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p008"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p008"
+      },
+      "classicCompatibility": "Scene-compatible visual candidate only after review of actual rendering and source placement. The seven imagined kittens must never be interpreted as actual animals, no sanctuary detail on Classic image.",
+      "prompt": "Original gentle richly coloured Nordic winter watercolour picture-book age seven, follow character bible, no in-image lettering. Halvor blue cap with basket of fallen twigs, little troll peeking from trees; imagined seven bear-like silhouettes separate thought vignette only.",
+      "alt": "Halvor blue cap with basket of fallen twigs, little troll peeking from trees; imagined seven bear-like silhouettes separate thought vignette only.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-a-peaceful-christmas",
+      "filename": "the-cat-on-the-dovrefell-06-a-peaceful-christmas.webp",
+      "modernAnchor": {
+        "chapterId": "a-peaceful-christmas",
+        "blockId": "a-peaceful-christmas"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p013"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured Nordic winter watercolour picture-book age seven, follow character bible, no in-image lettering. Warm Halvor family feast in cosy pine cottage; snowy outdoors; a tiny framed memory drawing of Snow, no actual kittens.",
+      "alt": "Warm Halvor family feast in cosy pine cottage; snowy outdoors; a tiny framed memory drawing of Snow, no actual kittens.",
+      "status": "planned_not_generated"
+    }
+  ]
+}

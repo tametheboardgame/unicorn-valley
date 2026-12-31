@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "the-six-companions",
+  "title": "The Six Companions",
+  "author": "Traditional tale, retold by Quill",
+  "status": "source-only",
+  "chapters": [
+    {
+      "id": "an-unfair-reward",
+      "title": "An Unfair Reward",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:an-unfair-reward -->\nJohn had worked faithfully for the king for many years, but when he was sent home he received only three silver coins. That did not seem fair to him. He decided to ask the king to keep his promise of a proper reward, and to find friends who might help him. As he walked along the woodland path he met Bruno, a man so strong he could carry seven fallen trees at once. Bruno happily joined him. 'Let's see what we can do together,' John said.\n"
+    },
+    {
+      "id": "the-keen-eyes",
+      "title": "The Keen Eyes",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:the-keen-eyes -->\nSoon they met Finn, who was looking through an enormous telescope. He could see a tiny red ladybird on the highest leaf of a distant oak tree. John could hardly believe it. Finn's wonderful eyesight could help them spot trouble from far away. Finn agreed to join their little company. Then they noticed seven windmills turning, although there was not a cloud or a breeze in the sky. 'Who could be doing that?' wondered Bruno.\n"
+    },
+    {
+      "id": "wind-and-speed",
+      "title": "Wind and Speed",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:wind-and-speed -->\nOn a hilltop they found Gale, whose gentle magical breath kept seven mill wheels turning. When the wind returned, he joined the three travellers. Farther along they met Swift, a runner whose special springy shoe let him race faster than anyone. He could make it less bouncy whenever he wanted to walk with his friends. He adjusted it and joined the company. Five friends now walked down the road, laughing as the windmills turned behind them.\n"
+    },
+    {
+      "id": "the-frosty-hat",
+      "title": "The Frosty Hat",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:the-frosty-hat -->\nThe last person they met wore a little silver-blue hat tilted over one ear. Jack explained that when he set it straight, frost formed all around him. John saw how useful the skill might be on a hot day. Jack agreed to come along. Now there were exactly six companions, each with a different talent. They promised to share any reward fairly, and set off together towards the palace, where the king's daughter was the fastest runner in the land.\n"
+    },
+    {
+      "id": "the-great-race",
+      "title": "The Great Race",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:the-great-race -->\nPrincess Ada loved running and had challenged anyone to a race. The king promised a handsome reward to whoever could beat her. John asked whether Swift could compete for the company, and the princess agreed. The runners would each race to a distant fountain, fill a pitcher and return to the palace. Ada took a red pitcher and Swift took blue. The king waved a flag, and the two runners sped off. Nobody had ever seen such a race!\n"
+    },
+    {
+      "id": "the-nap",
+      "title": "The Nap",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:the-nap -->\nSwift reached the fountain first, filled his pitcher and started back. Feeling sure he had plenty of time, he sat down in the shade of a tree. Before long he was asleep. Ada hurried past and, hoping to win, emptied Swift's pitcher. Finn watched the whole thing through his telescope from the palace window. He rang a great magical bell, and its distant chime woke Swift. Looking at his empty pitcher, Swift realised he had to run back to the fountain.\n"
+    },
+    {
+      "id": "back-in-time",
+      "title": "Back in Time",
+      "targetPath": "chapters/07.md",
+      "markdown": "<!-- block:back-in-time -->\nSwift sped back, refilled his blue pitcher and raced to the palace. Just before Ada reached the outer gate, he crossed the finish line and held up his full pitcher. The crowd cheered. Ada admitted she had made a mistake and congratulated him. John thanked Finn for keeping an eye on the race. The king, however, did not want to pay the promised reward. Instead, he invited the six companions into a special feast room.\n"
+    },
+    {
+      "id": "too-hot-for-supper",
+      "title": "Too Hot for Supper",
+      "targetPath": "chapters/08.md",
+      "markdown": "<!-- block:too-hot-for-supper -->\nThe feast room had been made unusually warm. The king thought the six friends would leave before asking him about their reward. John noticed everyone was uncomfortable. Jack straightened his silver-blue hat, and a little cool frost settled on the empty windowsills. Gale made a pleasant breeze, and the room became comfortable again. The six finished supper and walked out together. The king could see that his trick had not worked. He would have to make a fair agreement.\n"
+    },
+    {
+      "id": "a-sack-of-gold",
+      "title": "A Sack of Gold",
+      "targetPath": "chapters/09.md",
+      "markdown": "<!-- block:a-sack-of-gold -->\nThe king promised John as much gold as one of his friends could carry. John agreed and asked a group of tailors to make a huge sack. When Bruno returned to the palace, he lifted the king's entire pile of gold with one hand. The king stared in astonishment. John asked for a fair share instead of all the kingdom's money. Bruno filled the enormous sack with the agreed coins, and the six friends thanked the tailors for their hard work.\n"
+    },
+    {
+      "id": "a-little-wind",
+      "title": "A Little Wind",
+      "targetPath": "chapters/10.md",
+      "markdown": "<!-- block:a-little-wind -->\nThe king changed his mind and sent a group of riders to ask the companions to return. Gale blew a little breeze that set their banners fluttering and made a few hats dance on the grass. The riders laughed, collected their hats and stopped to talk. John explained that the reward was fairly agreed and the king had promised it. The captain returned to the palace, and the king finally decided to honour his word.\n"
+    },
+    {
+      "id": "six-good-friends",
+      "title": "Six Good Friends",
+      "targetPath": "chapters/11.md",
+      "markdown": "<!-- block:six-good-friends -->\nThe six companions divided their reward equally. They helped their families, paid the people who had helped them and opened a little workshop for anyone with an unusual skill. Princess Ada came to run with Swift again, this time just for fun. John smiled as his friends laughed together. Strength, keen eyes, wind, speed, frost and good judgement had made a wonderful team. Their greatest fortune was the friendship they had found along the way.\n"
+    }
+  ]
+}

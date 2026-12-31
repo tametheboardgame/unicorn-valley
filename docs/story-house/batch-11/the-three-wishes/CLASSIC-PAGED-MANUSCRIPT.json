@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "the-three-wishes",
+  "catalogueTitle": "The Three Wishes",
+  "sourceTitle": "The Three Wishes",
+  "status": "source-only; not activated",
+  "sourceBlockCount": 19,
+  "verseBlocks": [],
+  "pages": [
+    {
+      "id": "page-01",
+      "title": "The Three Wishes",
+      "targetPath": "editions/full-classic/pages/page-01.md",
+      "firstBlock": "p001",
+      "lastBlock": "p008",
+      "markdown": "<!-- block:p001 -->\nOnce upon a time a poor man took his ax and went out into the forest to cut wood. He was a lazy fellow, so as soon as he was in the forest he began to look about to see which tree would be the easiest to cut down. At last he found one that was hollow inside, as he could tell by knocking upon it with his ax. “It ought not to take long to cut this down,” said he to himself. He raised his ax and struck the tree such a blow that the splinters flew.\n\n<!-- block:p002 -->\nAt once the bark opened and a little old fairy with a long beard came running out of the tree.\n\n<!-- block:p003 -->\n“What do you mean by chopping into my house?” he cried; and his eyes shone like red hot sparks, he was so angry.\n\n<!-- block:p004 -->\n“I did not know it was your house,” said the man.\n\n<!-- block:p005 -->\n“Well, it is my house, and I’ll thank you to let it alone,” cried the fairy.\n\n<!-- block:p006 -->\n“Very well,” said the man. “I’d just as lieve cut down some other tree. I’ll chop down the one over yonder.”\n\n<!-- block:p007 -->\n“That is well,” said the fairy. “I see that you are an obliging fellow, after all. I have it in my mind to reward you for sparing my house, so the next three wishes you and your wife make shall come true, whatever they are; and that is your reward.”\n\n<!-- block:p008 -->\nThen the fairy went back into the tree again and pulled the bark together behind him.\n"
+    },
+    {
+      "id": "page-02",
+      "title": "The Three Wishes",
+      "targetPath": "editions/full-classic/pages/page-02.md",
+      "firstBlock": "p009",
+      "lastBlock": "p011",
+      "markdown": "<!-- block:p009 -->\nThe man stood looking at the tree and scratching his head. “Now that is a curious thing,” said he. Then he sat down and began to wonder what he should wish for. He thought and he thought, but he could decide on nothing. “I’ll just go home and talk it over with my wife,” said he; so he shouldered his ax, and set off for home. As soon as he came in at the door he began to bawl for his wife, and she came in a hurry, for she did not know what had happened to him.\n\n<!-- block:p010 -->\nHe told his story and his wife listened. “This is a fine thing to have happen to us,” said she. “Now we must be very careful what we wish for.”\n\n<!-- block:p011 -->\nThey sat down one on each side of the fire to talk it over. They thought of ever so many things they would like to have—a bag of gold, and a coach and four, and a fine house to live in, and fine clothes to wear, but nothing seemed just the right thing to choose.\n"
+    },
+    {
+      "id": "page-03",
+      "title": "The Three Wishes",
+      "targetPath": "editions/full-classic/pages/page-03.md",
+      "firstBlock": "p012",
+      "lastBlock": "p014",
+      "markdown": "<!-- block:p012 -->\nThey talked so long that they grew hungry. “Well, here we sit,” said the man, “and not a thing cooked for dinner. I wish we had one of those fine black puddings you used to make.”\n\n<!-- block:p013 -->\nNo sooner had he spoken than there was a great thumping and bumping in the chimney and a great black pudding fell down on the hearth before him.\n\n<!-- block:p014 -->\n“What is this?” cried the man staring.\n"
+    },
+    {
+      "id": "page-04",
+      "title": "The Three Wishes",
+      "targetPath": "editions/full-classic/pages/page-04.md",
+      "firstBlock": "p015",
+      "lastBlock": "p016",
+      "markdown": "<!-- block:p015 -->\n“Oh, you oaf! you stupid!” shrieked his wife. “It’s the pudding you wished for. There’s one of our wishes wasted. I wish the pudding were stuck on the end of your nose! It would serve you right!”\n\n<!-- block:p016 -->\nThe moment she said this the pudding flew up and stuck to the man’s nose, and there it was and he couldn’t get it off; the man pulled and tugged, and his wife pulled and tugged, but it was all of no use.\n"
+    },
+    {
+      "id": "page-05",
+      "title": "The Three Wishes",
+      "targetPath": "editions/full-classic/pages/page-05.md",
+      "firstBlock": "p017",
+      "lastBlock": "p019",
+      "markdown": "<!-- block:p017 -->\n“Well, there’s no help for it,” said the husband; “we’ll have to wish it off again.”\n\n<!-- block:p018 -->\nHis wife begun to cry and bawl. “No, no,” she cried. “We only have one wish left, and we can’t waste it that way. Let’s wish ourselves the richest people in the world.”\n\n<!-- block:p019 -->\nBut to this the man would not agree. He wanted the pudding off his nose whatever it cost. So at last the wife was obliged to let him have his own way. “I wish the pudding was off my nose again,” said the man, and that was the third of their wishes. So all the good they had of the fairy’s gift was a black pudding for dinner; but then it was the best black pudding they had ever eaten. “And after all,” said the man, “there’s nothing much better in the world to wish for than a full stomach.”\n"
+    }
+  ]
+}

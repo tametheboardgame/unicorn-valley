@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "the-cat-on-the-dovrefell",
+  "title": "The Cat on the Dovrefell",
+  "author": "Traditional tale, retold by Quill",
+  "status": "source-only",
+  "chapters": [
+    {
+      "id": "a-snowy-journey",
+      "title": "A Snowy Journey",
+      "targetPath": "chapters/01.md",
+      "markdown": "<!-- block:a-snowy-journey -->\nLeif was travelling from the far north of Norway with a great white bear named Snow. He was taking the bear to a safe sanctuary in Denmark. On Christmas Eve they crossed the snowy mountain called Dovrefell. The wind became rather cold, and Leif could see a little cottage glowing in the distance. He and Snow followed the path and knocked politely on the door.\n"
+    },
+    {
+      "id": "halvors-problem",
+      "title": "Halvor's Problem",
+      "targetPath": "chapters/02.md",
+      "markdown": "<!-- block:halvors-problem -->\nA man named Halvor answered. 'I would gladly welcome you,' he said, 'but every Christmas Eve a noisy crowd of trolls comes here. They eat our feast and make such a mess that we have to spend Christmas somewhere else.' Leif thought for a moment. 'Then perhaps Snow and I could stay and look after your house.' Halvor agreed. He left a delicious feast ready and joined his family at a neighbour's cottage.\n"
+    },
+    {
+      "id": "the-christmas-feast",
+      "title": "The Christmas Feast",
+      "targetPath": "chapters/03.md",
+      "markdown": "<!-- block:the-christmas-feast -->\nSnow curled up beside the big stone stove while Leif settled in the side room. Soon the trolls arrived. Some were tall, some tiny, some had long noses and others had curly tails. They crowded around the table, helping themselves to warm porridge, pies and little sausages. One tiny troll spotted the white bear beside the stove. 'Look!' he whispered. 'Halvor has a very large pussycat!'\n"
+    },
+    {
+      "id": "the-very-big-cat",
+      "title": "The Very Big Cat",
+      "targetPath": "chapters/04.md",
+      "markdown": "<!-- block:the-very-big-cat -->\nThe troll thought the enormous cat might enjoy a snack. He offered a piece of sausage from a respectful distance. Snow opened one eye, stretched and gave a very deep growl. All the trolls jumped in surprise. This was certainly not the sort of cat they had expected! They hurried out into the snowy night, leaving the cottage quiet once more. Snow went back to sleep. Leif tidied the table and saved some supper for Halvor's family.\n"
+    },
+    {
+      "id": "next-christmas",
+      "title": "Next Christmas",
+      "targetPath": "chapters/05.md",
+      "markdown": "<!-- block:next-christmas -->\nA year later Halvor was out collecting fallen branches before Christmas. From somewhere in the trees a familiar little voice called, 'Halvor! Have you still got that big cat?' Halvor smiled at the memory of Snow. 'Oh yes,' he joked. 'And she has seven kittens even bigger than she is!' The troll gasped at the thought of eight enormous cats in one tiny cottage. 'Then we won't be coming to supper!' he called.\n"
+    },
+    {
+      "id": "a-peaceful-christmas",
+      "title": "A Peaceful Christmas",
+      "targetPath": "chapters/06.md",
+      "markdown": "<!-- block:a-peaceful-christmas -->\nFrom that year on Halvor's family could enjoy Christmas in their own cottage. They decorated the windows with winter greenery and made a lovely feast together. Whenever they told the story of Snow, the great white bear who had been mistaken for a pussycat, everyone laughed. The trolls held their own celebrations farther up the mountain, and Leif sent a letter to say Snow was happy in his new home. It was a wonderful Christmas for everybody.\n"
+    }
+  ]
+}

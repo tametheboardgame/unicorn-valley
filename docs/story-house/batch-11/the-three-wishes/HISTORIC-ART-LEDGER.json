@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "the-three-wishes",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+    "digitalEdition": "Project Gutenberg 49001 actual HTML of Mother's Nursery Tales, Told and Illustrated by Katharine Pyle, 1918 E. P. Dutton & Company, New York.",
+    "htmlBytes": 428622,
+    "htmlSha256": "35503075612996d0879daa33067b402b66116c1c330ac2fd6b288aae1a11510a",
+    "physicalUrl": "https://archive.org/details/mothersnurseryta00pyle_1",
+    "physicalPdf": "https://archive.org/download/mothersnurseryta00pyle_1/mothersnurseryta00pyle_1.pdf",
+    "physicalEdition": "1918 New York E. P. Dutton & Company, Library of Congress scan",
+    "physicalBytes": 20174761,
+    "physicalSha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+    "physicalLeaves": 402,
+    "authorIllustrator": "Katharine Pyle (d. 1938)",
+    "rights": "Author and illustrator died 1938, original source 1918 published; public domain UK and US. Modern text original."
+  },
+  "eligibleCandidates": [
+    {
+      "name": "i_b_071.jpg",
+      "width": 479,
+      "height": 332,
+      "bytes": 85362,
+      "sha256": "d3e60d0726d362c758e3b94999b1da6d660ba47ab02a47442d8b1d228181bd21",
+      "candidateBlob": "d292d076b10c1b06c3edb32cf2cb2ab957c46bd1",
+      "id": "pyle-woodcutter-and-tree-fairy",
+      "sourceUrl": "https://www.gutenberg.org/files/49001/49001-h/images/i_b_071.jpg",
+      "physicalLeaf": 85,
+      "printedPage": 71,
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "modernAnchor": null,
+      "alt": "A startled woodcutter holding an axe sees a tiny bearded fairy beside an old tree.",
+      "eligibility": "Eligible Classic opening candidate, actual original headband matches physical page; visible period axe but no harm depicted. Modern opening differs and no axe use imagery."
+    }
+  ],
+  "held": [],
+  "binaryState": "Actual source images and physical page verified visually; lossless WebP candidate transformed with exact pixel equality in memory. No binary uploaded or staged. Candidate hash is verification receipt, not present Git blob."
+}

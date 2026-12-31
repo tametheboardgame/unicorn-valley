@@ -1,0 +1,124 @@
+{
+  "title": "The Three Wishes",
+  "sourceTitle": "The Three Wishes",
+  "bible": "Original gently humorous picture-book watercolour. Adult woodcutter Oliver, ginger curls and beard, moss-green coat and brown boots; wife Bea, warm brown skin, dark curly bun, plum dress and blue apron; tiny elderly tree fairy with silver beard, leaf-green clothing, friendly not scary. Same cozy half-timber cottage stone hearth, hollow oak and moss. Long dark savoury mushroom pudding in soft ring, gently floats to nose and off, never covers mouth or breathing; no dangerous chopping, weapons shown in use, cruelty or lettering.",
+  "generatedPlan": [
+    {
+      "id": "generated-01-the-hollow-tree",
+      "filename": "the-three-wishes-01-the-hollow-tree.webp",
+      "modernAnchor": {
+        "chapterId": "the-hollow-tree",
+        "blockId": "the-hollow-tree"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p001"
+      },
+      "classicAnchor": null,
+      "classicCompatibility": "Held pending art review; changed Modern action, object or final scene does not justify automatic reuse.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Oliver stands well back from hollow oak, little silver-bearded fairy in bark doorway.",
+      "alt": "Oliver stands well back from hollow oak, little silver-bearded fairy in bark doorway.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-02-three-wishes",
+      "filename": "the-three-wishes-02-three-wishes.webp",
+      "modernAnchor": {
+        "chapterId": "three-wishes",
+        "blockId": "three-wishes"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p007"
+      },
+      "classicAnchor": {
+        "chapterId": "page-01",
+        "blockId": "p007"
+      },
+      "classicCompatibility": "Candidate scene-compatible only after rendered art continuity and actual anchor check.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Oliver thoughtful on log, three gentle magical golden sparks around fairy's oak, no lettering.",
+      "alt": "Oliver thoughtful on log, three gentle magical golden sparks around fairy's oak, no lettering.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-03-what-shall-we-choose",
+      "filename": "the-three-wishes-03-what-shall-we-choose.webp",
+      "modernAnchor": {
+        "chapterId": "what-shall-we-choose",
+        "blockId": "what-shall-we-choose"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p009"
+      },
+      "classicAnchor": {
+        "chapterId": "page-02",
+        "blockId": "p009"
+      },
+      "classicCompatibility": "Candidate scene-compatible only after rendered art continuity and actual anchor check.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Oliver and Bea brainstorming beside warm hearth, sunset through window, no written list seen.",
+      "alt": "Oliver and Bea brainstorming beside warm hearth, sunset through window, no written list seen.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-04-the-first-wish",
+      "filename": "the-three-wishes-04-the-first-wish.webp",
+      "modernAnchor": {
+        "chapterId": "the-first-wish",
+        "blockId": "the-first-wish"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p012"
+      },
+      "classicAnchor": {
+        "chapterId": "page-03",
+        "blockId": "p012"
+      },
+      "classicCompatibility": "Candidate scene-compatible only after rendered art continuity and actual anchor check.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Round dark savoury pudding magically settles on plate by hearth, couple amazed.",
+      "alt": "Round dark savoury pudding magically settles on plate by hearth, couple amazed.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-05-the-second-wish",
+      "filename": "the-three-wishes-05-the-second-wish.webp",
+      "modernAnchor": {
+        "chapterId": "the-second-wish",
+        "blockId": "the-second-wish"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p015"
+      },
+      "classicAnchor": {
+        "chapterId": "page-04",
+        "blockId": "p015"
+      },
+      "classicCompatibility": "Candidate scene-compatible only after rendered art continuity and actual anchor check.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Comic magical pudding lightly attached to Oliver's nose only, Bea surprised, safe breathing and expression.",
+      "alt": "Comic magical pudding lightly attached to Oliver's nose only, Bea surprised, safe breathing and expression.",
+      "status": "planned_not_generated"
+    },
+    {
+      "id": "generated-06-the-last-wish",
+      "filename": "the-three-wishes-06-the-last-wish.webp",
+      "modernAnchor": {
+        "chapterId": "the-last-wish",
+        "blockId": "the-last-wish"
+      },
+      "relatedClassicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p019"
+      },
+      "classicAnchor": {
+        "chapterId": "page-05",
+        "blockId": "p019"
+      },
+      "classicCompatibility": "Candidate scene-compatible only after rendered art continuity and actual anchor check.",
+      "prompt": "Original gentle richly coloured watercolour picture-book illustration, age seven; follow character bible, no in-image lettering. Couple laugh together over warm supper at table; normal nose, pudding on plate, golden lamplight.",
+      "alt": "Couple laugh together over warm supper at table; normal nose, pudding on plate, golden lamplight.",
+      "status": "planned_not_generated"
+    }
+  ]
+}

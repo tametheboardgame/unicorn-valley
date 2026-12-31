@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "the-three-wishes",
+  "source": {
+    "digitalUrl": "https://www.gutenberg.org/files/49001/49001-h/49001-h.htm",
+    "digitalEdition": "Project Gutenberg 49001 actual HTML of Mother's Nursery Tales, Told and Illustrated by Katharine Pyle, 1918 E. P. Dutton & Company, New York.",
+    "htmlBytes": 428622,
+    "htmlSha256": "35503075612996d0879daa33067b402b66116c1c330ac2fd6b288aae1a11510a",
+    "physicalUrl": "https://archive.org/details/mothersnurseryta00pyle_1",
+    "physicalPdf": "https://archive.org/download/mothersnurseryta00pyle_1/mothersnurseryta00pyle_1.pdf",
+    "physicalEdition": "1918 New York E. P. Dutton & Company, Library of Congress scan",
+    "physicalBytes": 20174761,
+    "physicalSha256": "c370c99d212e43db6d7c8afd98c0f0802b2a70a51d5b24060316e07b73faaecb",
+    "physicalLeaves": 402,
+    "authorIllustrator": "Katharine Pyle (d. 1938)",
+    "rights": "Author and illustrator died 1938, original source 1918 published; public domain UK and US. Modern text original."
+  },
+  "physicalRange": "physical leaves85–88, printed71–74",
+  "digitalWhitespaceWords": 738,
+  "digitalTokens": 739,
+  "physicalTokens": 739,
+  "matched": 738,
+  "gaps": [
+    {
+      "digitalIndex": 587,
+      "physicalIndex": 587,
+      "digital": [
+        "of"
+      ],
+      "physical": [
+        "ot"
+      ]
+    }
+  ],
+  "interpretation": "Exact named 1918 physical body agrees with digital source. 738/739 matching normalized lexical tokens, sole OCR 'ot' for 'of'; no verified substantive print variant.",
+  "verseBlocks": []
+}

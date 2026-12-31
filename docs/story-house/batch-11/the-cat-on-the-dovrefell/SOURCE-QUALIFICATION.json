@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "source-only; not release ready",
+  "classicBlocks": 13,
+  "classicPages": 5,
+  "verseBlocks": 0,
+  "allClassicTextExactlyMatchesNamedDigitalSource": true,
+  "modernChapters": 6,
+  "modernWords": 431,
+  "modernPlans": 6,
+  "classicCompatibleModernPlans": 4,
+  "historicEligibleCandidateCount": 0,
+  "historicUploadedCount": 0,
+  "allAnchorsVerified": true,
+  "physicalCollation": "Actual 1859 New York Appleton impression printed76–77 physical leaves152–153, independently retrieved and both pages visually inspected. Named title The Cat on the Dovrefell confirmed visual heading (OCR DOVEEFELL). 465/473 lexical matching; eight mismatches primarily obvious scan OCR (everything/everytliing, just/jnst, under/nnder and imder, sausage/sansage, well/weu, Dovrefell/DovrefcU and holidays/hollidays). No verified substantive wording change. Exact named PG text retained; historical quotation punctuation may vary; no later edition label substituted.",
+  "publicationStatus": "source-only",
+  "generation": "not started; account hold reset 2027-01-06T09:47:21Z",
+  "activationAllowed": false
+}
