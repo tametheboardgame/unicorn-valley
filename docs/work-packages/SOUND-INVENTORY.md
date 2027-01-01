@@ -7,6 +7,8 @@ depends_on: []
 parallel_safe: true
 human_gate: Inventory only; subsequent asset and release decisions separately approved.
 mini_game_platform_impact: none
+test_impact_stage: reviewed
+test_impact_scope: Read-only baseline inventory for shared audio, world contexts, and dialogue candidate identities; measured against shipped assets.
 ---
 # SOUND-00 Audio inventory — 1 January 2027
 

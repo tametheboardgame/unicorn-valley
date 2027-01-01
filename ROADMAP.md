@@ -13,7 +13,7 @@
 
 ## Independent SOUND — Sound and voice programme
 
-[Sound programme](docs/work-packages/SOUND-PROGRAMME.md): parallel original music, ambience, sound effects and optional character voices using the existing audio foundation. Audit, safe provider access and a small audio-direction pilot first; batch production and final integrated qualification follow. Preserve the existing accepted soundtrack, avoid new spend without approval, and keep audio releases separate from World graphics and Story House preparation.
+[Sound programme](docs/work-packages/SOUND-PROGRAMME.md): parallel original music, ambience, sound effects and optional character voices using the existing audio foundation. Inventory and foundation pilot accepted; qualify the foundation for release, then world ambience, event effects, character voices, targeted original music and consolidated sound acceptance in that order. Preserve the existing accepted soundtrack, avoid new spend without approval, and keep audio releases separate from World graphics and Story House preparation.
 
 ## Future player-owned businesses
 

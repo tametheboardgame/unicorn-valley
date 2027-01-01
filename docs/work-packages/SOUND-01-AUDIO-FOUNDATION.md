@@ -7,7 +7,7 @@ depends_on: [SOUND-00]
 parallel_safe: true
 human_gate: Pilot voice and music choice; exact-head verification and user approval before production.
 mini_game_platform_impact: none
-test_impact_stage: provisional
+test_impact_stage: reviewed
 test_impact_scope: Shared contextual music, dialogue playback, independent ambience and effects, World, racing and arcade scene entry, sound settings, native media lifecycle, save isolation and performance.
 ---
 
@@ -34,7 +34,7 @@ Voice settings are backward-compatible with existing saves/settings. Captions re
 ## Bounded pilot asset and ambience checkpoint
 
 - ElevenLabs pilot used one guarded, single-attempt generation workflow, with included paid allowance verified before each request. Five original clips decoded: two Pip voice auditions (6.64 and 7.60 seconds), appearance effect (1.52s), collect (1.04s), looping Glade stream (5.04s). The voice audition files are held separately until a cast choice; no private provider or account data is included in repository assets.
-- Authored ambience now follows its own scene binding rather than a music context; looping stream stops when entering the cottage, changes with Ambience volume and mute, pauses when the page is hidden, and falls back on missing/failed files. The SFX uses existing collect semantics, and Pip's appearance effect is tied to the actual arrival (not resumed dialogue).
+- Authored ambience now follows its own scene binding rather than a music context; looping stream stops when entering the cottage, changes with Ambience volume and mute, pauses when the page is hidden, and remains quiet if the authored file fails to decode. The SFX uses existing collect semantics, and Pip's appearance effect is tied to the actual arrival (not resumed dialogue).
 - Game assets have provider metadata removed, stream level lifted by 6 dB with decoded headroom, and the generated catalogue checks both new ambience and effects. No production release. Beach's revised original surf-pop auditions are available for selection without yet consuming a download.
 - Separate voice-control native browser regression passed; the aggregate settings/browser test was split after its earlier 75-second timeout on a busy runner, without removing assertions or enlarging the timeout. Native playlist regression had passed before authored ambience; rerun after integration.
 
@@ -66,3 +66,7 @@ Local follow-up qualification: 45 focused unit tests, TypeScript, build, archite
 The owner approved the revised stream in the actual preview. The remaining request was panel spacing, particularly the chosen-track picker covering its caption, and catalogue track order. The Music tab now has dedicated taller track and volume rows, with shared logical placement that accounts for minimum native control size; the focus outline stays away from the caption at both regular and compact desktop sizes. Portrait touch settings use more generous spacing and a high-contrast native selector. Numbered soundtrack entries are generated in numerical filename order; asset IDs, scene context playlists, saved explicit selection and other audio are unchanged. The first track is the default for an unset manual choice.
 
 Local evidence: 46 focused audio/dialogue unit tests plus two shared layout geometry tests passed, typecheck, build, catalogue/project and architecture checks green, startup budget 541.8/560 KiB gzip and 112/112 chunks. Actual Chromium ordered-picker caption/focus clearance passed at 1280×720 and 800×450; portrait native 800×1280 selection/order passed. No new generation, downloads or changes to approved sound assets. Preview acceptance and full protected release qualification remain separate.
+
+## Owner acceptance and release qualification (1 January 2027, 13:05 GMT)
+
+David approved the exact preview of the polished Music panel (01–13 in catalogue order, spacious labels/selector/volume), in addition to the Boardwalk theme, Pip B welcome and distance-based gapless stream. The actual deployed Music settings were checked in a cloud Chromium session; selecting Boardwalk Dash and returning to Scene music both worked. David then explicitly authorised finishing the foundation release after code/documentation review and proceeding autonomously with the next audio passes for a consolidated preview. This is acceptance of the foundation, not approval to publish unseen later batches. Final merge requires protected CI on the exact reviewed candidate and verification of both production hosts; release completion is recorded only after the deployment checks pass.
