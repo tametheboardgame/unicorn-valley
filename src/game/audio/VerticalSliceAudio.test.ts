@@ -22,24 +22,33 @@ class FakeVisibilityDocument {
   }
 }
 
-class FakeAudioElement {
+class FakeAudioElement extends EventTarget {
   public static instances: FakeAudioElement[] = [];
 
   public loop = false;
   public volume = 1;
   public currentTime = 0;
   public paused = true;
+  public ended = false;
   public playCount = 0;
   public pauseCount = 0;
 
   public constructor(public readonly src: string) {
+    super();
     FakeAudioElement.instances.push(this);
   }
 
   public play(): Promise<void> {
     this.paused = false;
+    this.ended = false;
     this.playCount += 1;
     return Promise.resolve();
+  }
+
+  public finish(): void {
+    this.paused = true;
+    this.ended = true;
+    this.dispatchEvent(new Event('ended'));
   }
 
   public pause(): void {
@@ -48,9 +57,16 @@ class FakeAudioElement {
   }
 }
 
+function requiredAudio(index: number): FakeAudioElement {
+  const element = FakeAudioElement.instances[index];
+  if (!element) throw new Error('Expected audio element at index ' + index);
+  return element;
+}
+
 describe('VerticalSliceAudio visibility continuity', () => {
   afterEach(() => {
     FakeAudioElement.instances = [];
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
@@ -84,6 +100,67 @@ describe('VerticalSliceAudio visibility continuity', () => {
     expect(track.paused).toBe(false);
     expect(track.playCount).toBe(2);
     expect(track.currentTime).toBe(41.25);
+  });
+
+  it('rotates all authored Glade tracks and preserves an active secondary track on Cottage entry', async () => {
+    vi.stubGlobal('Audio', FakeAudioElement);
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    audio.enterScene('MoonflowerGladeScene');
+    const morning = requiredAudio(0);
+    expect(morning.src).toContain('Morning by the Stream');
+    expect(morning.loop).toBe(false);
+    morning.finish();
+    const night = requiredAudio(1);
+    expect(night.src).toContain('Moonlit Garden Whispers');
+    expect(night.loop).toBe(false);
+    night.currentTime = 15;
+    audio.enterScene('CottageInteriorScene');
+    expect(FakeAudioElement.instances).toHaveLength(2);
+    expect(night.currentTime).toBe(15);
+    night.finish();
+    expect(FakeAudioElement.instances[2]?.src).toContain('Morning by the Stream');
+    await Promise.resolve();
+  });
+
+  it('does not let old playlist events change the newer scene or a chosen track', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('window', { setTimeout, clearTimeout, setInterval, clearInterval });
+    vi.stubGlobal('Audio', FakeAudioElement);
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    audio.enterScene('MoonflowerGladeScene');
+    const morning = requiredAudio(0);
+    audio.enterScene('SunbeamVillageScene');
+    expect(FakeAudioElement.instances[1]?.src).toContain('Bustling Village Square');
+    morning.finish();
+    expect(FakeAudioElement.instances).toHaveLength(2);
+    audio.updateSettings({
+      musicEnabled: false,
+      selectedMusicTrackId: 'music:crystal-grotto/10-echoes-of-the-crystal-cave',
+    });
+    const chosen = requiredAudio(2);
+    expect(chosen.src).toContain('Echoes of the Crystal Cave');
+    expect(chosen.loop).toBe(true);
+    audio.enterScene('RainbowMeadowScene');
+    expect(FakeAudioElement.instances).toHaveLength(3);
+    await Promise.resolve();
+    await vi.runAllTimersAsync();
+  });
+
+  it('does not rotate when muted or on a hidden tab', async () => {
+    const document = new FakeVisibilityDocument();
+    vi.stubGlobal('document', document);
+    vi.stubGlobal('Audio', FakeAudioElement);
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    audio.enterScene('MoonflowerGladeScene');
+    const morning = requiredAudio(0);
+    document.setHidden(true);
+    morning.finish();
+    expect(FakeAudioElement.instances).toHaveLength(1);
+    document.setHidden(false);
+    audio.updateSettings({ muted: true });
+    morning.finish();
+    expect(FakeAudioElement.instances).toHaveLength(1);
+    await Promise.resolve();
   });
 
   it('keeps global mute across world, hub and race music contexts until explicitly unmuted', () => {

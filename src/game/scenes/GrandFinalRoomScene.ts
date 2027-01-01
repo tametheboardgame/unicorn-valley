@@ -8,19 +8,19 @@ import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
 import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { EXPLORATION_LOCATION_TITLE_DATA } from '../ui/ExplorationShellConfig';
 import { ChampionshipVillageShopPanel } from '../ui/ChampionshipVillageShopPanel';
+import { EXPLORATION_LOCATION_TITLE_DATA } from '../ui/ExplorationShellConfig';
 import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
 import { createGrandFinalRoomArt, drawDisplayKart } from '../world/GrandFinalRoomArt';
 import {
-  getGrandFinalRoomContent,
   GRAND_FINAL_ROOM_EXHIBIT,
   GRAND_FINAL_ROOM_EXIT,
   GRAND_FINAL_ROOM_MAP,
   GRAND_FINAL_ROOM_RESIDENT,
   GRAND_FINAL_ROOMS,
-  isGrandFinalRoomId,
   type GrandFinalRoomId,
+  getGrandFinalRoomContent,
+  isGrandFinalRoomId,
 } from '../world/GrandFinalRooms';
 import { defineSceneContract } from './SceneCompositionContract';
 import { bindSceneLifecycle } from './SceneLifecycleScope';
@@ -42,7 +42,6 @@ export const GRAND_FINAL_ROOM_CONTRACT = defineSceneContract({
 });
 
 const OWNER = 'grand-final-room';
-const AUDIO_KEY = 'CrystalBrookScene';
 
 export class GrandFinalRoomScene extends Phaser.Scene {
   private runtime: WalkableInteriorRuntime | null = null;
@@ -101,13 +100,13 @@ export class GrandFinalRoomScene extends Phaser.Scene {
       onBack: leave,
     });
     this.runtime.create();
-    audio.enterScene(AUDIO_KEY);
+    audio.enterScene(this.scene.key);
     scope.own(() => {
       registry.clearOwner(OWNER);
       shop?.close();
       this.runtime?.destroy();
       this.runtime = null;
-      audio.leaveScene(AUDIO_KEY);
+      audio.leaveScene(this.scene.key);
     });
 
     registry.replaceOwnerTargets(OWNER, [

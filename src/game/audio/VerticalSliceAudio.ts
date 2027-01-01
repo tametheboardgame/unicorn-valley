@@ -1,7 +1,7 @@
 import {
   getAudioAsset,
-  MUSIC_BINDINGS,
   type MusicContextId,
+  resolveContextPlaylist,
   resolveMusicContext,
   resolveSfxAsset,
 } from '../../content/audioBindings';
@@ -56,6 +56,9 @@ const PROFILE_BY_CONTEXT: Readonly<Record<MusicContextId, AudioSceneProfile>> = 
   'village-interiors': 'village',
   meadow: 'meadow',
   'brook-grotto': 'brook',
+  grotto: 'brook',
+  arcade: 'village',
+  championship: 'meadow',
   'woods-nook-grove': 'woods',
   beach: 'meadow',
   race: 'race',
@@ -81,6 +84,7 @@ export class VerticalSliceAudio {
   private raceActive = true;
   private musicElement: HTMLAudioElement | null = null;
   private musicTrackId: string | null = null;
+  private musicPlaylistKey: string | null = null;
   private readonly fadingTracks = new Set<HTMLAudioElement>();
   private readonly activeEffects = new Set<HTMLAudioElement>();
   private readonly settingsListeners = new Set<(settings: AudioSettings) => void>();
@@ -180,12 +184,18 @@ export class VerticalSliceAudio {
     }
 
     const selected = getAudioAsset(this.settings.selectedMusicTrackId);
-    const track = this.settings.musicEnabled
-      ? getAudioAsset(MUSIC_BINDINGS[context].themeTrackId)
-      : selected?.id[0] === 'm'
-        ? selected
-        : MUSIC_CATALOGUE[0];
-    if (track) this.playTrack(track);
+    const chosen = selected?.id[0] === 'm' ? selected : MUSIC_CATALOGUE[0];
+    const tracks = this.settings.musicEnabled
+      ? resolveContextPlaylist(context)
+      : chosen
+        ? [chosen]
+        : [];
+    const key = this.settings.musicEnabled ? context : 'chosen-track';
+    const track =
+      this.musicPlaylistKey === key
+        ? (tracks.find(({ id }) => id === this.musicTrackId) ?? tracks[0])
+        : tracks[0];
+    if (track) this.playTrack(track, tracks, key);
     else {
       this.stopMusic();
       this.startProceduralMusic();
@@ -193,51 +203,87 @@ export class VerticalSliceAudio {
     if (this.settings.ambienceEnabled) this.startProceduralAmbience();
   }
 
-  private playTrack(track: AudioCatalogueEntry): void {
+  private playTrack(
+    track: AudioCatalogueEntry,
+    playlist: readonly AudioCatalogueEntry[],
+    key: string,
+  ): void {
     if (typeof Audio === 'undefined') return;
-    if (this.musicElement && this.musicTrackId === track.id) {
+    if (this.musicElement && this.musicTrackId === track.id && this.musicPlaylistKey === key) {
       this.musicElement.volume = this.musicElementTargetVolume();
       void this.musicElement.play().catch(() => undefined);
       return;
     }
 
+    // Do not fade from an ended or already paused track. Short-lived callbacks
+    // are guarded by the active element, never by the scene's frame loop.
     const previous = this.musicElement;
     const previousId = this.musicTrackId;
+    const previousKey = this.musicPlaylistKey;
+    const fade = previous && !previous.paused && !previous.ended ? previous : null;
     const next = new Audio(track.path);
-    next.loop = true;
-    next.volume = previous ? 0 : this.musicElementTargetVolume();
+    next.loop = playlist.length === 1;
+    next.volume = fade ? 0 : this.musicElementTargetVolume();
     this.musicElement = next;
     this.musicTrackId = track.id;
-    if (previous) this.fadingTracks.add(previous);
+    this.musicPlaylistKey = key;
+    if (fade) this.fadingTracks.add(fade);
+    if (playlist.length > 1) {
+      next.addEventListener('ended', () => {
+        if (
+          this.musicElement !== next ||
+          this.musicPlaylistKey !== key ||
+          this.settings.muted ||
+          (typeof document !== 'undefined' && document.hidden)
+        )
+          return;
+        const index = playlist.findIndex(({ id }) => id === track.id);
+        const following = playlist[(index + 1) % playlist.length];
+        if (following) this.playTrack(following, playlist, key);
+      });
+    }
 
     void next.play().then(
       () => {
-        if (!previous) return;
-        const startVolume = previous.volume;
+        if (!fade) return;
+        if (this.musicElement !== next) {
+          fade.pause();
+          this.fadingTracks.delete(fade);
+          return;
+        }
+        const startVolume = fade.volume;
         for (let step = 1; step <= 6; step += 1) {
           window.setTimeout(() => {
-            if (this.musicElement !== next) {
-              previous.pause();
-              this.fadingTracks.delete(previous);
+            if (
+              this.musicElement !== next ||
+              this.settings.muted ||
+              (typeof document !== 'undefined' && document.hidden)
+            ) {
+              fade.pause();
+              this.fadingTracks.delete(fade);
               return;
             }
             const mix = step / 6;
-            previous.volume = startVolume * (1 - mix);
+            fade.volume = startVolume * (1 - mix);
             next.volume = this.musicElementTargetVolume() * mix;
             if (step === 6) {
-              previous.pause();
-              this.fadingTracks.delete(previous);
+              fade.pause();
+              this.fadingTracks.delete(fade);
             }
           }, step * 100);
         }
       },
       () => {
         if (this.musicElement !== next) return;
-        if (previous) {
-          this.fadingTracks.delete(previous);
-          this.musicElement = previous;
+        if (fade) {
+          this.fadingTracks.delete(fade);
+          this.musicElement = fade;
           this.musicTrackId = previousId;
-          previous.volume = this.musicElementTargetVolume();
+          this.musicPlaylistKey = previousKey;
+          fade.volume = this.musicElementTargetVolume();
+        } else {
+          // A denied autoplay can recover through unlock; do not spin the playlist.
+          next.volume = this.musicElementTargetVolume();
         }
       },
     );
@@ -253,6 +299,7 @@ export class VerticalSliceAudio {
     this.pauseMusicForVisibility();
     this.musicElement = null;
     this.musicTrackId = null;
+    this.musicPlaylistKey = null;
   }
 
   private musicElementTargetVolume(): number {

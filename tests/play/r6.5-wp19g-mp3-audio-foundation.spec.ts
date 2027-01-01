@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { clickNamedObject } from '../support/browserDiagnostics';
 
 interface DiagnosticObjectSnapshot {
@@ -153,5 +153,97 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
     await expect(page.locator('input[aria-label="Ambience volume"]')).toBeVisible();
     await expect(page.locator('input[aria-label="Effects volume"]')).toBeVisible();
     expect(errors).toEqual([]);
+  });
+  test('rotates real authored scene tracks and keeps the current track across a shared context', async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    // Observe real browser media elements instead of replacing playback. Seeking
+    // to the end exercises the native ended event without waiting minutes.
+    await page.addInitScript(() => {
+      const elements: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const element = Reflect.construct(target, args) as HTMLAudioElement;
+          elements.push(element);
+          return element;
+        },
+      });
+      (window as typeof window & { __soundTestElements?: HTMLAudioElement[] }).__soundTestElements =
+        elements;
+    });
+    await page.goto('/?diagnostics=1');
+    await waitForDiagnostics(page);
+    await page.evaluate(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      api?.startScene('MoonflowerGladeScene');
+    });
+    await page.waitForFunction(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.snapshot().activeScenes.includes('MoonflowerGladeScene') === true;
+    });
+    await page.mouse.click(640, 350);
+    await page.waitForFunction(() => {
+      const elements =
+        (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
+          .__soundTestElements ?? [];
+      return elements.some(
+        (e) =>
+          e.src.includes('Morning%20by%20the%20Stream') && !e.paused && Number.isFinite(e.duration),
+      );
+    });
+    await page.evaluate(() => {
+      const elements =
+        (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
+          .__soundTestElements ?? [];
+      const morning = elements.find(
+        (e) => e.src.includes('Morning%20by%20the%20Stream') && !e.paused,
+      );
+      if (!morning) throw new Error('Glade theme not playing');
+      if (morning.loop) throw new Error('Multi-track playlist is looping a single theme');
+      morning.currentTime = Math.max(0, morning.duration - 0.25);
+    });
+    await page.waitForFunction(() => {
+      const elements =
+        (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
+          .__soundTestElements ?? [];
+      return elements.some((e) => e.src.includes('Moonlit%20Garden%20Whispers') && !e.paused);
+    });
+    const count = await page.evaluate(
+      () =>
+        (
+          (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
+            .__soundTestElements ?? []
+        ).filter((e) => e.src.includes('Moonlit%20Garden%20Whispers')).length,
+    );
+    await page.evaluate(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      api?.startScene('CottageInteriorScene');
+    });
+    await page.waitForFunction(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.snapshot().activeScenes.includes('CottageInteriorScene') === true;
+    });
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const elements =
+            (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
+              .__soundTestElements ?? [];
+          const active = elements.filter((e) => e.src.includes('Moonlit%20Garden%20Whispers'));
+          return { count: active.length, playing: active.some((e) => !e.paused) };
+        }),
+      )
+      .toEqual({ count, playing: true });
+    expect(count).toBe(1);
   });
 });

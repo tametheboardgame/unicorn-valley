@@ -17,7 +17,13 @@ describe('WP19H audio integration bindings', () => {
     expect(resolveMusicContext('SunbeamVillageScene')).toBe('village-interiors');
     expect(resolveMusicContext('ShopScene')).toBe('village-interiors');
     expect(resolveMusicContext('RainbowMeadowScene')).toBe('meadow');
-    expect(resolveMusicContext('CrystalGrottoScene')).toBe('brook-grotto');
+    expect(resolveMusicContext('CrystalGrottoScene')).toBe('grotto');
+    expect(resolveMusicContext('CrystalariumActivityScene')).toBe('grotto');
+    expect(resolveMusicContext('StarlightArcadeScene')).toBe('arcade');
+    expect(resolveMusicContext('MoonbeamGolfScene')).toBe('arcade');
+    expect(resolveMusicContext('GrandFinalExpressScene')).toBe('championship');
+    expect(resolveMusicContext('GrandFinalRoomScene')).toBe('championship');
+    expect(resolveMusicContext('JustGamesScene')).toBe('title-creator');
     expect(resolveMusicContext('FireflyLanternScene')).toBe('woods-nook-grove');
     expect(resolveMusicContext('StarlightBeachScene')).toBe('beach');
     expect(resolveMusicContext('RainbowRunEntryScene')).toBe('meadow');
