@@ -1,19 +1,18 @@
 import type Phaser from 'phaser';
 import {
+  type AmbienceAssetId,
   RACE_MUSIC_ACTIVE,
   resolveInteractionSfxCue,
   resolveMusicContext,
 } from '../../content/audioBindings';
 import { gameEventBus } from '../events/GameEventBus';
 import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
-import { moonflowerStreamAudibility } from './SpatialAmbience';
+import { bindRewardSfxEvents, type SfxOrigin } from './SemanticSfx';
+import { worldAmbienceAudibility } from './SpatialAmbience';
 import { getVerticalSliceAudio, type VerticalSliceSfx } from './VerticalSliceAudio';
 
 const EVENT_CUES = [
   ['CHARACTER_TALKED', 'dialogue'],
-  ['ITEM_COLLECTED', 'collect'],
-  ['DISCOVERY_UNLOCKED', 'discovery'],
-  ['QUEST_COMPLETED', 'quest-complete'],
   ['RELATIONSHIP_CHANGED', 'friendship'],
   ['HOME_DECORATION_CHANGED', 'decoration'],
 ] as const;
@@ -24,6 +23,7 @@ class AudioWorldManager {
   private lastCue?: VerticalSliceSfx;
   private lastCueAt = 0;
   private lastSpatialScene: Phaser.Scene | null = null;
+  private lastSpatialInterior: string | null = null;
   private lastSpatialSample = -Infinity;
 
   public constructor(private readonly game: Phaser.Game) {
@@ -51,24 +51,29 @@ class AudioWorldManager {
         button.title = muted ? 'Unmute game audio' : 'Mute game audio';
       }
     });
+    const eventUnsubscriptions = [
+      bindRewardSfxEvents(gameEventBus, (cue) => this.audio.playSfx(cue, 'event')),
+      ...EVENT_CUES.map(([event, cue]) => gameEventBus.on(event, () => this.play(cue, 'event'))),
+    ];
+    eventUnsubscriptions.push(
+      gameEventBus.on('INTERACTION_ACTIVATED', (event) => {
+        const cue =
+          resolveInteractionSfxCue(event.interactionId) ??
+          (event.actionKind === 'talk' || event.resultType === 'dialogue'
+            ? 'dialogue'
+            : event.actionKind === 'enter'
+              ? 'door'
+              : null);
+        if (cue) {
+          this.play(cue, 'event');
+        }
+      }),
+    );
     game.events.once('destroy', () => {
       unsubscribe();
+      for (const stop of eventUnsubscriptions) stop();
       button?.remove();
-    });
-    for (const [event, cue] of EVENT_CUES) {
-      gameEventBus.on(event, () => this.play(cue));
-    }
-    gameEventBus.on('INTERACTION_ACTIVATED', (event) => {
-      const cue =
-        resolveInteractionSfxCue(event.interactionId) ??
-        (event.actionKind === 'talk' || event.resultType === 'dialogue'
-          ? 'dialogue'
-          : event.actionKind === 'enter'
-            ? 'door'
-            : null);
-      if (cue) {
-        this.play(cue);
-      }
+      if (manager === this) manager = undefined;
     });
     const recoverAudio = () => void this.audio.unlock();
     globalThis.addEventListener?.('pointerdown', recoverAudio, {
@@ -97,31 +102,48 @@ class AudioWorldManager {
         raceActive = context !== 'race' || scene.data.get(RACE_MUSIC_ACTIVE) === true;
       }
     }
-    if (musicSceneKey) {
-      this.audio.enterScene(musicSceneKey, raceActive);
+    if (musicSceneKey && musicScene) {
+      const interior =
+        musicSceneKey === 'VillageInteriorScene' || musicSceneKey === 'R6VillageInteriorScene'
+          ? musicScene.data.get('village-interior-id')
+          : null;
+      const interiorId = typeof interior === 'string' ? interior : null;
+      this.audio.enterScene(musicSceneKey, raceActive, interiorId);
+      // Sample canonical geometry at 10Hz, never re-fetch/decode or recreate
+      // nodes in the render loop. The WebAudio gain smooths the updates.
+      const now = this.game.loop.time;
       if (
-        musicScene &&
-        (musicSceneKey === 'MoonflowerGladeScene' || musicSceneKey === 'MoonflowerPatchScene')
+        this.lastSpatialScene !== musicScene ||
+        this.lastSpatialInterior !== interiorId ||
+        now - this.lastSpatialSample >= 100
       ) {
-        // Sample at 10 Hz rather than creating work in the render loop. The
-        // WebAudio gain smooths the updates as the unicorn moves.
-        const now = this.game.loop.time;
-        if (this.lastSpatialScene !== musicScene || now - this.lastSpatialSample >= 100) {
-          this.lastSpatialScene = musicScene;
-          this.lastSpatialSample = now;
+        this.lastSpatialScene = musicScene;
+        this.lastSpatialInterior = interiorId;
+        this.lastSpatialSample = now;
+        const layers = this.audio.getAmbienceLayers(musicSceneKey);
+        if (layers.some((layer) => layer.source !== 'constant')) {
           const player = musicScene.children.getByName('world-player-unicorn') as
-            | (Phaser.GameObjects.GameObject & { x?: number })
+            | (Phaser.GameObjects.GameObject & { x?: number; y?: number })
             | null;
+          const position =
+            player && typeof player.x === 'number' && typeof player.y === 'number'
+              ? { x: player.x, y: player.y }
+              : null;
           const view = musicScene.cameras.main.worldView;
-          const gain =
-            player && typeof player.x === 'number'
-              ? moonflowerStreamAudibility(player.x, view.left, view.right)
-              : 0;
-          this.audio.setAmbienceSpatialGain(musicSceneKey, gain);
+          const gains: Partial<Record<AmbienceAssetId, number>> = {};
+          for (const layer of layers) {
+            if (layer.source !== 'constant')
+              gains[layer.id] = worldAmbienceAudibility(layer.source, position, view);
+          }
+          this.audio.setAmbienceSpatialGains(musicSceneKey, gains);
         }
-      } else {
-        this.lastSpatialScene = null;
       }
+    } else {
+      // If a scene was replaced by a context-free screen rather than a new
+      // world, stop its bed without discarding playlist continuity.
+      if (this.lastSpatialScene) this.audio.suspendAmbience(this.lastSpatialScene.scene.key);
+      this.lastSpatialScene = null;
+      this.lastSpatialInterior = null;
     }
   }
 
@@ -138,14 +160,14 @@ class AudioWorldManager {
     this.play(/(?:←|back|cancel|close)/i.test(label) ? 'ui-back' : 'ui');
   }
 
-  private play(cue: VerticalSliceSfx): void {
+  private play(cue: VerticalSliceSfx, origin: SfxOrigin = 'direct'): void {
     const now = Date.now();
     if (cue === this.lastCue && now - this.lastCueAt < 120) {
       return;
     }
     this.lastCue = cue;
     this.lastCueAt = now;
-    this.audio.playSfx(cue);
+    this.audio.playSfx(cue, origin);
   }
 }
 

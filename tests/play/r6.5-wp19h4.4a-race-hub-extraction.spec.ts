@@ -566,6 +566,40 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   // Bound setup, hand-in, return and cold Continue independently of racing.
   test.setTimeout(190_000);
   const { nova, tutorialGate, expandedRaceEntries } = RAINBOW_RUN_HUB_LAYOUT;
+  // Observe native sound output from the real tutorial route (not direct cue injection).
+  await page.addInitScript(() => {
+    const tones: { frequency: number; running: boolean }[] = [];
+    const played: { name: string; volume: number }[] = [];
+    const nativeOsc = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      const osc = nativeOsc.call(this);
+      const start = osc.start;
+      osc.start = (when = 0) => {
+        tones.push({ frequency: osc.frequency.value, running: this.state === 'running' });
+        return start.call(osc, when);
+      };
+      return osc;
+    };
+    const NativeAudio = window.Audio;
+    window.Audio = new Proxy(NativeAudio, {
+      construct(target, args) {
+        const element = Reflect.construct(target, args) as HTMLAudioElement;
+        if (
+          element.src.includes('/audio/sfx/world/race-') ||
+          element.src.includes('/audio/music/rainbow-run/')
+        ) {
+          element.addEventListener('playing', () =>
+            played.push({
+              name: decodeURIComponent(element.src.split('/').at(-1) ?? ''),
+              volume: element.volume,
+            }),
+          );
+        }
+        return element;
+      },
+    });
+    Object.assign(window, { novaSoundProbe: { tones, played } });
+  });
   await test.step(
     'Discover the locked gates and start Nova’s First Run',
     async () => {
@@ -597,7 +631,69 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   await test.step(
     'Complete Nova’s First Run and verify the result',
     async () => {
-      await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');
+      await waitForRaceState(page, TUTORIAL, 'raceStarted');
+      await page.keyboard.down('ArrowRight');
+      try {
+        await page.keyboard.press('Space', { delay: 120 });
+        await waitForRaceState(page, TUTORIAL, 'raceFinished');
+        await waitForNamedObject(page, TUTORIAL, 'race-return-to-nova-touch-zone', {
+          polling: 150,
+        });
+      } finally {
+        await page.keyboard.up('ArrowRight');
+      }
+      const sound = () =>
+        page.evaluate(() => {
+          const w = window as unknown as {
+            novaSoundProbe: {
+              tones: { frequency: number; running: boolean }[];
+              played: { name: string; volume: number }[];
+            };
+            __UNICORN_VALLEY_DIAGNOSTICS__: {
+              sceneState(key: string): { racePlayerFinishPlace: number | null };
+            };
+          };
+          return {
+            ...w.novaSoundProbe,
+            place:
+              w.__UNICORN_VALLEY_DIAGNOSTICS__.sceneState('NovaTutorialRaceScene')
+                .racePlayerFinishPlace,
+          };
+        });
+      await expect
+        .poll(async () => {
+          const data = await sound();
+          const frequencies = data.tones
+            .filter((tone) => tone.running)
+            .map((tone) => tone.frequency);
+          const effects = data.played.filter((clip) => clip.volume > 0);
+          return {
+            countdown: frequencies.filter((f) => Math.abs(f - 740) < 0.01).length,
+            go: frequencies.filter((f) => Math.abs(f - 1040) < 0.01).length,
+            jump: effects.filter((clip) => clip.name === 'race-jump.mp3').length,
+            impact: effects.filter((clip) => clip.name === 'race-impact.mp3').length,
+            boost: effects.filter((clip) => clip.name === 'race-boost.mp3').length,
+            correctFinish:
+              effects.filter((clip) => clip.name === 'race-finish.mp3').length ===
+                (data.place === 1 ? 0 : 1) &&
+              frequencies.filter((f) => Math.abs(f - 1174.66) < 0.01).length ===
+                (data.place === 1 ? 1 : 0),
+            rankKnown: data.place !== null && data.place >= 1,
+            music: effects.some((clip) => clip.name === '08 - Speedy Sprints.mp3'),
+          };
+        })
+        .toEqual(
+          expect.objectContaining({
+            countdown: 3,
+            go: 1,
+            jump: 1,
+            impact: 1,
+            boost: 1,
+            rankKnown: true,
+            correctFinish: true,
+            music: true,
+          }),
+        );
       const tutorialSave = await readSave(page);
       expect(tutorialSave.activities.racesById[NOVA_TUTORIAL_RACE_ID]?.bestTimeMs).toBeGreaterThan(
         0,

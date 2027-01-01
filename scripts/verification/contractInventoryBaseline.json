@@ -74,7 +74,6 @@
     "tests/play/r6.5-wp19h4.10-meadow-finishing.spec.ts",
     "tests/play/r6.5-wp19h4.11-meadow-architecture.spec.ts",
     "tests/play/r6.5-wp19h4.4-crystal-brook-entrance.spec.ts",
-    "tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts",
     "tests/play/r6.5-wp19h4.7-race-extraction-cleanup.spec.ts",
     "tests/play/r6.5-wp19h4.8-nature-affordance-cleanup.spec.ts",
     "tests/play/r6.5-wp19h4.9-rainbow-disc.spec.ts",

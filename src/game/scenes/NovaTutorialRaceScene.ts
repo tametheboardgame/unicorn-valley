@@ -254,6 +254,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     }
 
     const wasFinished = this.runState.movement.finished;
+    const wasGrounded = this.runState.movement.grounded;
+    const jumpRequested = this.inputController.justPressed('RACE_JUMP');
     const tuning = resolveRacePlayerTuning(
       EARLY_RACE_DIFFICULTY,
       this.assistanceControl?.getMode() ?? 'standard',
@@ -262,11 +264,14 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       this.runState,
       COURSE,
       delta / 1000,
-      this.inputController.justPressed('RACE_JUMP'),
+      jumpRequested,
       tuning.forwardSpeedMultiplier,
       tuning,
     );
     this.runState = result.state;
+    if (jumpRequested && wasGrounded && !this.runState.movement.grounded) {
+      this.audio.playSfx('race-jump');
+    }
     this.competitionState = stepRaceCompetition(
       this.competitionState,
       TUTORIAL_RACERS,
@@ -297,12 +302,12 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     if (justFinished) {
       this.data.set(RACE_MUSIC_ACTIVE, false);
       this.finishTimeMs = this.elapsedMs;
-      this.playerFinishPlace =
-        this.getCurrentStandings().find((standing) => standing.isPlayer)?.place ?? 1;
+      const finishedPlace = this.getCurrentStandings().find((standing) => standing.isPlayer)?.place;
+      this.playerFinishPlace = finishedPlace ?? 1;
       this.rewardSummary = this.saveRaceResult();
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
       playRaceFinishBurst(this);
-      this.audio.playSfx('race-finish');
+      this.audio.playRaceFinish(finishedPlace);
       this.cameras.main.flash(280, 255, 245, 173, false);
       this.cameras.main.shake(150, 0.0035);
       this.time.delayedCall(260, () => this.showFinishPanel());
@@ -511,11 +516,11 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     for (const event of events) {
       if (event.type === 'obstacle-hit') {
         this.cameras.main.shake(110, 0.006);
-        this.audio.playSfx('ui');
+        this.audio.playSfx('race-impact');
         this.showRaceStatus('Small bump. You are still racing, keep going!');
       } else if (event.type === 'boost-entered') {
         this.speedBurstRemainingMs = 720;
-        this.audio.playSfx('collect');
+        this.audio.playSfx('race-boost');
         this.cameras.main.flash(150, 255, 239, 160, false);
         this.showRaceStatus(`${event.boost.label}! Faster! ✦`);
       } else if (event.type === 'collectable-collected') {

@@ -1,0 +1,37 @@
+---
+id: SOUND-04
+title: Character introduction voices
+status: in_progress
+autonomy: amber
+depends_on: [SOUND-01]
+parallel_safe: true
+human_gate: Owner audition of voices and protected exact-head qualification before production.
+mini_game_platform_impact: none
+test_impact_stage: provisional
+test_impact_scope: Exact registered speaker and text identity, optional local media, subtitle progression and cancellation, shared voice settings, three reachable quest introduction routes.
+---
+
+# SOUND-04 · Character introduction voices
+
+Preserves the approved Pip cast and all existing dialogue, progression and save behaviour. Willow has three intro lines (first line shared with exact prepared text), Nova has three, Ripple has two. The binding requires the registered dialogue/node, exact speaker and exact text plus existing local catalogue ID/path; if a line is edited or missing, it remains text-only rather than playing stale audio. Pebble remains text-only: chosen public provider voice returned HTTP404; no alternate casting or repeated generation was attempted.
+
+The game assets are locally served, original ElevenLabs text-to-speech of existing fictional game scripts with public default voice names Maisie (Willow), Jade (Nova) and the replacement stock Lily voice (Ripple); Willow and Pip retain their approved character timbres with a gentler pitch-preserving cadence, while Ripple is a new natural read with no post-production pitch/formant effect. Nova's approved audio is unchanged. No extra words, audio metadata, account data, credential or provider calls at runtime. These are technical measurements, not a claim of owner listening acceptance.
+
+| File | Pitch | Tempo | Seconds | LUFS | dBTP | Bytes | SHA-256 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `nova-first-race-intro-1.mp3` | 1.12 | 1.13 | 4.571 | -20.1 | -3.3 | 55,214 | `e1f442387891075a597880027ab0e35e6a3be120f6720511d4073c8f3e585a40` |
+| `nova-first-race-intro-2.mp3` | 1.12 | 1.13 | 7.941 | -20.0 | -2.2 | 95,652 | `65f04289f5e9942dac58507c0aca414789cb66bb75793aa385ed6016f36bbcf9` |
+| `nova-first-race-intro-3.mp3` | 1.12 | 1.13 | 5.355 | -20.5 | -2.3 | 64,618 | `e5d749defe6b8604455ca9f265b6cb9e59127bfcea5bb8a216f8d0dee014f882` |
+| `willow-moonflowers-intro-1.mp3` | 1.22 | 0.954 | 3.792 | -20.2 | -4.0 | 45,836 | `af77d885e669e6eb458a83a8742f9e27400ba9ca1727e5916e0a9ad70e63353f` |
+| `willow-moonflowers-intro-2.mp3` | 1.22 | 0.954 | 4.080 | -19.9 | -2.5 | 49,292 | `ea7d8af07b4aae5ffe8a7e3341e7ed0913a3a61653c3df85a6072295d7783629` |
+| `willow-moonflowers-intro-3.mp3` | 1.22 | 0.954 | 4.704 | -19.7 | -3.5 | 56,780 | `7edcbf3afc1de082e4489daf8deb752af57b4ca6dd0c3ea38caf5ca291ba4a3a` |
+| `ripple-brook-song-intro-1.mp3` | 1.00 | 0.94 (provider) | 9.504 | -20.7 | -2.0 | 114,380 | `0067335072c987cf9ae3f46d243a1fe8044b195e59821214b445935803fff5aa` |
+| `ripple-brook-song-intro-2.mp3` | 1.00 | 0.94 (provider) | 7.608 | -20.5 | -4.5 | 91,628 | `5cefd1eafa25238420d4e576af59fa572d7ad6a76b9347bef87c12354bc95fdf` |
+
+Combined candidate qualification: 50 focused audio/binding unit tests, TypeScript, production build, architecture and static smoke passed. Real Chromium played and cancelled the approved Pip welcome and the complete Willow, Nova and Ripple introductions via their reachable NPC routes, with exact subtitle and one active clip at a time; Pebble was explicitly skipped for missing media. Total combined suite: seven passed, one intentionally skipped. Startup gzip 546.5/560 KiB, 112/112 JavaScript chunks, largest lazy 31.4/32 KiB. Owner audition remains open.
+
+## Listening feedback revision (1 January 2027)
+
+David found Pip and Willow a little too fast, approved Nova unchanged, and rejected Ripple's robotic read. The Pip B master (same voice, all original words) is lengthened with pitch-preserving tempo ratio 0.875: 4.937s → 5.616s, -19.7 LUFS, -1.8 dBTP, 67,724 bytes, SHA-256 `77b3767608d8ff3a5a95680324d53932549bff0692dc3023306186cc30e7c4da`. The three Willow masters retain their exact original cast/timbre, with pitch-preserving tempo ratio 0.90 rather than further pitch processing. Effective source tempo is approximately 0.954. Ripple's two exact existing subtitle lines were newly recorded with a different default voice, natural expressive provider settings (speed 0.94), then levelled and re-encoded without pitch/formant manipulation. The original voice path, dialogue identity, fallback and subtitle progression remain unchanged. Nova's three files are byte-identical. The new voices are preview-only pending listening acceptance; technical decode and peak measurements are not a substitute for that review.
+
+Feedback revision verification: 34 focused voice/audio unit contracts and native Chromium Pip, Willow, Nova and Ripple tests passed after editing the recordings (four passed, Pebble explicitly skipped for absent optional media). All exact dialogue and cancellation assertions stayed intact. The voice-only production build/catalogue check and original performance gates passed (546.5/560 KiB startup, 112/112 chunks). Human listening remains pending for the revised masters.

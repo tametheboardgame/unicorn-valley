@@ -1,7 +1,10 @@
 import {
+  AMBIENCE_ASSETS,
+  type AmbienceAssetId,
+  type AmbienceLayer,
   getAudioAsset,
   type MusicContextId,
-  resolveAmbiencePath,
+  resolveAmbienceLayers,
   resolveContextPlaylist,
   resolveMusicContext,
   resolveSfxAsset,
@@ -13,7 +16,9 @@ import {
   getBrowserAudioSettingsStore,
 } from './AudioSettings';
 
-import { SpatialAmbienceLoop } from './SpatialAmbience';
+import { SemanticSfxCoalescer, type SfxOrigin } from './SemanticSfx';
+import { allocateAmbienceMix, AmbienceMixer } from './SpatialAmbience';
+import { isSynthesizedSfx, raceFinishCue, SynthesizedEffects } from './SynthesizedSfx';
 
 export type VerticalSliceSfx =
   | 'ui'
@@ -31,7 +36,11 @@ export type VerticalSliceSfx =
   | 'race-jump'
   | 'race-boost'
   | 'race-impact'
-  | 'race-finish';
+  | 'race-finish'
+  | 'race-finish-first'
+  | 'crystal-note-low'
+  | 'crystal-note-bright'
+  | 'crystal-note-bell';
 export type AudioSceneProfile =
   | 'menu'
   | 'glade'
@@ -83,22 +92,31 @@ export class VerticalSliceAudio {
   private context: AudioContext | null = null;
   private output: GainNode | null = null;
   private proceduralMusicTimer: number | null = null;
-  private ambienceTimer: number | null = null;
   private currentSceneKey: string | null = null;
   private raceActive = true;
   private musicElement: HTMLAudioElement | null = null;
   private musicTrackId: string | null = null;
   private musicPlaylistKey: string | null = null;
-  private readonly ambienceLoop = new SpatialAmbienceLoop();
-  private ambienceSpatialGain = 0;
+  private readonly ambienceMixer = new AmbienceMixer();
+  private ambienceVariant: string | null = null;
+  private ambienceSceneActive = false;
+  private activeAmbience: readonly AmbienceLayer[] = [];
+  private ambienceSpatialGains: Partial<Record<AmbienceAssetId, number>> = {};
   private activeVoice: HTMLAudioElement | null = null;
   private readonly fadingTracks = new Set<HTMLAudioElement>();
-  private readonly activeEffects = new Set<HTMLAudioElement>();
+  private readonly activeEffects = new Map<HTMLAudioElement, VerticalSliceSfx>();
+  private readonly semanticSfx = new SemanticSfxCoalescer();
+  private readonly cancelledEffects = new WeakSet<HTMLAudioElement>();
+  private sfxGeneration = 0;
+  private readonly synthesizedEffects = new SynthesizedEffects();
   private readonly settingsListeners = new Set<(settings: AudioSettings) => void>();
 
   public constructor(
     private readonly settingsStore: AudioSettingsStore = getBrowserAudioSettingsStore(),
-    private readonly resolveAmbience = resolveAmbiencePath,
+    private readonly resolveAmbience: (
+      sceneKey: string,
+      interiorId: string | null,
+    ) => readonly AmbienceLayer[] | string | null = resolveAmbienceLayers,
   ) {
     this.settings = settingsStore.load();
     this.installVisibilityListener();
@@ -112,9 +130,12 @@ export class VerticalSliceAudio {
     const previous = this.settings;
     this.settings = this.settingsStore.save(settings);
     if (this.output) this.output.gain.value = this.settings.muted ? 0 : 1;
-    if (this.settings.muted || !this.settings.sfxEnabled) {
-      for (const effect of this.activeEffects) effect.pause();
-      this.activeEffects.clear();
+    if (this.sfxChannelAudible()) {
+      for (const [effect, kind] of this.activeEffects) effect.volume = this.sfxTargetVolume(kind);
+      this.synthesizedEffects.setVolume(this.sfxTargetVolume());
+    } else {
+      this.stopEffects();
+      this.semanticSfx.clear();
     }
     if (this.settings.muted || !this.settings.voiceEnabled || this.settings.voiceVolume === 0) {
       this.stopVoice();
@@ -122,7 +143,7 @@ export class VerticalSliceAudio {
       this.activeVoice.volume = this.voiceElementTargetVolume();
     }
     if (this.musicElement) this.musicElement.volume = this.musicElementTargetVolume();
-    this.ambienceLoop.setVolume(this.ambienceTargetVolume());
+    this.ambienceMixer.setVolumes(this.ambienceMix());
     if (
       previous.muted !== this.settings.muted ||
       previous.musicEnabled !== this.settings.musicEnabled ||
@@ -146,19 +167,45 @@ export class VerticalSliceAudio {
     return this.setSettings({ ...this.settings, ...patch });
   }
 
-  public enterScene(sceneKey: string, raceActive = true): void {
-    if (this.currentSceneKey === sceneKey && this.raceActive === raceActive) return;
-    if (this.currentSceneKey !== sceneKey) this.ambienceSpatialGain = 0;
+  public enterScene(sceneKey: string, raceActive = true, interiorId: string | null = null): void {
+    const changed = this.currentSceneKey !== sceneKey || this.ambienceVariant !== interiorId;
+    if (!changed && this.raceActive === raceActive && this.ambienceSceneActive) return;
+    this.ambienceSceneActive = true;
+    if (changed) {
+      this.ambienceSpatialGains = {};
+      this.ambienceVariant = interiorId;
+      const resolved = this.resolveAmbience(sceneKey, interiorId);
+      // Compatibility with the original single-stream injection contract.
+      this.activeAmbience =
+        typeof resolved === 'string'
+          ? [{ id: AMBIENCE_ASSETS.stream, source: 'glade-stream', gain: 1, path: resolved }]
+          : (resolved ?? []);
+    }
     this.currentSceneKey = sceneKey;
     this.raceActive = raceActive;
     this.restartSceneLoops();
   }
 
+  public getAmbienceLayers(sceneKey: string): readonly AmbienceLayer[] {
+    return sceneKey === this.currentSceneKey ? this.activeAmbience : [];
+  }
+
   public leaveScene(sceneKey: string): void {
     if (this.currentSceneKey === sceneKey) {
       this.currentSceneKey = null;
+      this.ambienceSceneActive = false;
+      this.ambienceVariant = null;
+      this.activeAmbience = [];
+      this.ambienceSpatialGains = {};
       this.stopAmbience();
     }
+  }
+
+  /** Context-free overlays can keep the music without a stale world emitter. */
+  public suspendAmbience(sceneKey: string): void {
+    if (sceneKey !== this.currentSceneKey) return;
+    this.ambienceSceneActive = false;
+    this.stopAmbience();
   }
 
   public async unlock(): Promise<void> {
@@ -183,11 +230,37 @@ export class VerticalSliceAudio {
     if (restart) this.restartSceneLoops();
   }
 
-  public playSfx(kind: VerticalSliceSfx): void {
-    if (this.settings.muted || !this.settings.sfxEnabled) return;
+  public playSfx(kind: VerticalSliceSfx, origin: SfxOrigin = 'direct'): void {
+    if (!this.sfxAllowed(kind) || !this.semanticSfx.accept(kind, origin)) return;
+    const generation = this.sfxGeneration;
+    const stillAllowed = () => this.sfxGeneration === generation && this.sfxAllowed(kind);
+    if (isSynthesizedSfx(kind)) {
+      const requestedAt = Date.now();
+      const play = () => {
+        if (
+          stillAllowed() &&
+          Date.now() - requestedAt <= 200 &&
+          this.context?.state === 'running' &&
+          this.output
+        ) {
+          this.synthesizedEffects.play(this.context, this.output, kind, this.sfxTargetVolume());
+        }
+      };
+      if (this.context?.state === 'running') play();
+      else void this.unlock().then(play);
+      return;
+    }
     void this.playAuthoredSfx(kind).then((played) => {
-      if (!played) void this.unlock().then(() => this.playProceduralSfx(kind));
+      if (!played && stillAllowed()) {
+        void this.unlock().then(() => {
+          if (stillAllowed()) this.playProceduralSfx(kind);
+        });
+      }
     });
+  }
+
+  public playRaceFinish(place: number | undefined): void {
+    this.playSfx(raceFinishCue(place));
   }
 
   /** Play only a locally catalogued voice clip. No provider calls or dynamic speech. */
@@ -202,6 +275,10 @@ export class VerticalSliceAudio {
       !/^\/audio\/voice\/[a-z0-9/-]+\.mp3$/.test(path)
     )
       return false;
+    // The authored dialogue indicator is only a fallback for unvoiced lines;
+    // stop any just-started event cue before speech, without muting other FX.
+    this.stopEffects('dialogue');
+    this.semanticSfx.clear('dialogue');
     const voice = new Audio(path);
     voice.volume = this.voiceElementTargetVolume();
     const release = () => {
@@ -264,13 +341,7 @@ export class VerticalSliceAudio {
       this.stopMusic();
       this.startProceduralMusic();
     }
-    const path = this.resolveAmbience(this.currentSceneKey ?? '');
-    if (!this.settings.ambienceEnabled || this.settings.ambienceVolume === 0) {
-      this.stopAmbience();
-    } else if (!path || !this.playAmbience(path)) {
-      this.stopAmbience();
-      this.startProceduralAmbience();
-    }
+    this.playAmbience();
   }
 
   private playTrack(
@@ -381,27 +452,71 @@ export class VerticalSliceAudio {
           (this.activeVoice && !this.activeVoice.paused ? 0.35 : 1);
   }
 
+  private sfxChannelAudible(): boolean {
+    return (
+      !this.settings.muted &&
+      this.settings.sfxEnabled &&
+      this.settings.masterVolume > 0 &&
+      this.settings.sfxVolume > 0 &&
+      !(typeof document !== 'undefined' && document.hidden)
+    );
+  }
+
+  private sfxAllowed(kind: VerticalSliceSfx): boolean {
+    return this.sfxChannelAudible() && !(kind === 'dialogue' && this.activeVoice);
+  }
+
+  private sfxTargetVolume(kind?: VerticalSliceSfx): number {
+    // Race action clips are short and should be heard over the running track.
+    // The synthesized timing/finish cues retain their individually tuned gain.
+    const raceClip =
+      kind === 'race-jump' ||
+      kind === 'race-boost' ||
+      kind === 'race-impact' ||
+      kind === 'race-finish';
+    return this.settings.masterVolume * this.settings.sfxVolume * (raceClip ? 1 : 0.68);
+  }
+
+  private stopEffects(kind?: VerticalSliceSfx): void {
+    if (!kind) {
+      this.sfxGeneration += 1;
+      this.synthesizedEffects.stop();
+    }
+    for (const [effect, cue] of this.activeEffects) {
+      if (kind && kind !== cue) continue;
+      this.cancelledEffects.add(effect);
+      effect.pause();
+      this.activeEffects.delete(effect);
+    }
+  }
+
   private async playAuthoredSfx(kind: VerticalSliceSfx): Promise<boolean> {
     const asset = resolveSfxAsset(kind);
     if (!asset || typeof Audio === 'undefined') return false;
     const element = new Audio(asset.path);
     const release = () => this.activeEffects.delete(element);
     try {
-      element.volume = this.settings.masterVolume * this.settings.sfxVolume * 0.68;
+      element.volume = this.sfxTargetVolume(kind);
       element.addEventListener('ended', release, { once: true });
       element.addEventListener('error', release, { once: true });
-      this.activeEffects.add(element);
+      this.activeEffects.set(element, kind);
       await element.play();
+      if (!this.activeEffects.has(element) || !this.sfxAllowed(kind)) {
+        element.pause();
+        release();
+      }
       return true;
     } catch {
+      // An explicit mute, cancellation for speech, or hidden tab abort is not
+      // a missing-asset failure and must not start a fallback tone.
+      const cancelled = this.cancelledEffects.has(element) || !this.sfxAllowed(kind);
       release();
-      return false;
+      return cancelled;
     }
   }
 
   private playProceduralSfx(kind: VerticalSliceSfx): void {
-    if (this.context?.state !== 'running' || this.settings.muted || !this.settings.sfxEnabled)
-      return;
+    if (this.context?.state !== 'running' || !this.sfxAllowed(kind)) return;
     const frequency =
       kind === 'race-impact'
         ? 220
@@ -433,56 +548,53 @@ export class VerticalSliceAudio {
   }
 
   public setAmbienceSpatialGain(sceneKey: string, gain: number): void {
-    if (this.currentSceneKey !== sceneKey || !Number.isFinite(gain)) return;
-    this.ambienceSpatialGain = Math.max(0, Math.min(1, gain));
-    this.ambienceLoop.setVolume(this.ambienceTargetVolume());
+    this.setAmbienceSpatialGains(sceneKey, { [AMBIENCE_ASSETS.stream]: gain });
   }
 
-  private ambienceTargetVolume(): number {
-    return this.settings.muted || !this.settings.ambienceEnabled
-      ? 0
-      : this.settings.masterVolume * this.settings.ambienceVolume * 0.5 * this.ambienceSpatialGain;
+  public setAmbienceSpatialGains(
+    sceneKey: string,
+    gains: Partial<Record<AmbienceAssetId, number>>,
+  ): void {
+    if (this.currentSceneKey !== sceneKey) return;
+    for (const layer of this.activeAmbience) {
+      const gain = gains[layer.id];
+      if (typeof gain === 'number' && Number.isFinite(gain))
+        this.ambienceSpatialGains[layer.id] = Math.max(0, Math.min(1, gain));
+    }
+    this.ambienceMixer.setVolumes(this.ambienceMix());
   }
 
-  private playAmbience(path: string): boolean {
-    if (!/^\/audio\/ambience\/[a-z0-9/-]+\.mp3$/.test(path)) return false;
-    // Wait for the first browser gesture. Never substitute a constantly playing
-    // procedural cue while this specific spatial bed is awaiting audio unlock.
+  private ambienceMix(): readonly { path: string; volume: number }[] {
+    const master =
+      this.settings.muted || !this.settings.ambienceEnabled
+        ? 0
+        : this.settings.masterVolume * this.settings.ambienceVolume * 0.5;
+    return allocateAmbienceMix(this.activeAmbience, this.ambienceSpatialGains, master);
+  }
+
+  private playAmbience(): void {
     if (
+      !this.ambienceSceneActive ||
+      !this.settings.ambienceEnabled ||
+      this.settings.ambienceVolume === 0 ||
       !this.context ||
       this.context.state !== 'running' ||
       !this.output ||
       (typeof document !== 'undefined' && document.hidden)
-    )
-      return true;
-    this.ambienceLoop.start(this.context, this.output, path, this.ambienceTargetVolume(), () => {
-      // A missing stream should be quiet, not an unrelated repeating tone.
-    });
-    return true;
+    ) {
+      this.stopAmbience();
+      return;
+    }
+    this.ambienceMixer.sync(this.context, this.output, this.ambienceMix());
   }
 
   private stopAmbience(): void {
-    this.ambienceLoop.stop();
-  }
-
-  private startProceduralAmbience(): void {
-    if (this.context?.state !== 'running') return;
-    const play = () =>
-      this.playTone(
-        698.46,
-        0.28,
-        'sine',
-        0.002 * this.settings.masterVolume * this.settings.ambienceVolume,
-      );
-    play();
-    this.ambienceTimer = window.setInterval(play, 5_500);
+    this.ambienceMixer.stop();
   }
 
   private stopProceduralLoops(): void {
     if (this.proceduralMusicTimer !== null) window.clearInterval(this.proceduralMusicTimer);
-    if (this.ambienceTimer !== null) window.clearInterval(this.ambienceTimer);
     this.proceduralMusicTimer = null;
-    this.ambienceTimer = null;
   }
 
   private playTone(
@@ -508,6 +620,8 @@ export class VerticalSliceAudio {
     if (typeof document === 'undefined') return;
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
+        this.stopEffects();
+        this.semanticSfx.clear();
         this.stopVoice();
         this.stopAmbience();
         this.stopProceduralLoops();

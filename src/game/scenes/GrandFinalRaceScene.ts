@@ -131,6 +131,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private deck: Array<Phaser.GameObjects.Container | Phaser.GameObjects.Rectangle | Text> = [];
   private paused = false;
   private countdown = 3;
+  private countdownSoundIndex: number | null = null;
   private accumulator = 0;
   private jumpQueued = false;
   private trickQueued = false;
@@ -202,6 +203,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.stage = this.run.racers[0].discipline;
     this.paused = false;
     this.countdown = 3;
+    this.countdownSoundIndex = null;
     this.accumulator = 0;
     this.resultSaved = false;
     this.finishNumber = null;
@@ -581,7 +583,13 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     const elapsed = Math.min(0.12, Math.max(0, delta / 1000));
     if (!this.paused) {
       if (this.countdown > 0) {
+        const index = Math.ceil(this.countdown);
+        if (this.countdownSoundIndex !== index) {
+          this.countdownSoundIndex = index;
+          getVerticalSliceAudio().playSfx('race-countdown');
+        }
         this.countdown = Math.max(0, this.countdown - elapsed);
+        if (this.countdown === 0) getVerticalSliceAudio().playSfx('race-go');
       } else {
         this.accumulator += elapsed;
         const held = [...this.touches.values()];
@@ -899,6 +907,9 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.clearInput();
     this.syncCanvasControls();
     getVerticalSliceAudio().enterScene('RaceScene', false);
+    getVerticalSliceAudio().playRaceFinish(
+      getGrandFinalStandings(this.run).find(({ racer }) => racer.id === 'player')?.place,
+    );
     if (isGrandFinalChampion(this.run)) {
       this.resultPanel = showGrandFinalChampionship(
         this,
@@ -909,7 +920,6 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       );
       return;
     }
-    getVerticalSliceAudio().playSfx('race-finish');
     this.showRaceResultsPanel();
   }
 
@@ -951,6 +961,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     getVerticalSliceAudio().enterScene('RaceScene', true);
     this.run = createGrandFinalRun(this.playerName, this.tint, this.kartOnly);
     this.countdown = 3;
+    this.countdownSoundIndex = null;
     this.paused = false;
     this.accumulator = 0;
     this.resultSaved = false;
