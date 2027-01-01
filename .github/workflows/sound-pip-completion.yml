@@ -1,0 +1,149 @@
+name: Everhorn complete approved Pip voice
+on:
+  push:
+    branches: [agent/sound-pip-completion-20270101]
+    paths: [.github/workflows/sound-pip-completion.yml]
+permissions: {}
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/agent/sound-pip-completion-20270101' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Generate approved original game assets only
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          mkdir -p game-audio
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEJTCCAo2gAwIBAgIUQsTkY3wL32m4a+YfuHhK+JVBMhkwDQYJKoZIhvcNAQEL
+          BQAwIjEgMB4GA1UEAwwXRXZlcmhvcm4gcGlsb3QgdHJhbnNmZXIwHhcNMjcwMTAx
+          MTE0NDIzWhcNMjcwMTE1MTE0NDIzWjAiMSAwHgYDVQQDDBdFdmVyaG9ybiBwaWxv
+          dCB0cmFuc2ZlcjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKxiwc6M
+          H4BDIbHcwq5I9AeQoK+BeGNSTH4iJcOKAZaTe8ydTqJ4QmD3MazqhJwkFrc9xpEM
+          1xQbbGR1dZHmieYPvMriA3pj3HCNaq2Z/+AV/+X8jdiIlWOpAeb5WyHpWJR38bXr
+          X1Ehvc95R9et9wd7JOQ8kwbXMXyDI8cYZcSEg1NLHkwLZYufwQgrZEz3wik/QnV/
+          x7wfObY/1V3Y+7ERzzBoeCKu73Ezj54HDnYR5T0naSrLPXp0LL+imd1J6NKgh42m
+          pHOx3jrbxFWG+884FmeGCo0n2zkyXKK20cmFxPOOxU4eBDZjXLdIpcAqU6RJEZTd
+          YemIxBjUDuOAXs7bhUmftq4Kk+2tntRbdLAM1DO9I6yy8zbsGTu+V3gwN1ELHIiy
+          SPD5AvQiSyrKFJ/wBXVX6LTYdrqQX/AwpEoGknDdBn69ibjLCHRlQtB+Sd7F0fkp
+          yq03dfkN421En+2XyBxunFb09rFcO1thrJ535VjxzEOCnx/WvMzykjWwuwIDAQAB
+          o1MwUTAdBgNVHQ4EFgQUjg+nAKaXM1TyLSM0pYt67cQVyGIwHwYDVR0jBBgwFoAU
+          jg+nAKaXM1TyLSM0pYt67cQVyGIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
+          AQsFAAOCAYEApSnwzD6nYo7E3I2t/gqwGHVXCYcYM8tNSMeNAqFhikN2yKJ831rA
+          IrA50svor72dQ9509SPONJe6AKIf333sKXk24Z++atrdlpGl20lFdyXLYZZUeAdy
+          E66EOp6/NiQmusSZfo/okBSlMet1IlbvcueXCmK8qRhmGBD6D5pCEasbOoZctO5P
+          JaqYijL04uPUu+OWjlBPR3FQ/w/gpmhPGLPhE1wQ4JW6SAGCRrk+6xlYRIw1m0Lc
+          7wYOV5i6GKS2xP/j3gzOoMvr/CKcVeqCDLp5P8seY6Nej1iaL12WBWdKOk524yjp
+          nIb97HjwapjY2UqE1D4yt9qMLvYGiwyH4ix5Nx5kRgQdNCHeHtj190JaKRO5N/KU
+          clrB3ZlfJ8xAMu4xaRcFwTwRj1UJbIWs5U96pE887r9U7dv9l526vpTRKB6MiB14
+          SDeLLe8fnYGBeQ+1DBSCNX38A7ksky8OUqOOvqjJyctNCq4b0y+cCDIZZQ9sYyif
+          p50smbL7Gxl7
+          -----END CERTIFICATE-----
+          PEM
+          python3 - <<'PY'
+          import json, os, sys, re, urllib.request, urllib.error, urllib.parse
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              sys.exit("Missing scoped secret.")
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path, payload=None):
+              try:
+                  headers={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+                  data=None if payload is None else json.dumps(payload).encode()
+                  if data is not None:
+                      headers["Content-Type"]="application/json"
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,headers=headers,data=data,method="GET" if data is None else "POST")
+                  with opener.open(req,timeout=70) as r:
+                      body=r.read(8_000_001)
+                      if len(body)>8_000_000:
+                          raise RuntimeError("Unexpected response size.")
+                      if payload is None:
+                          return json.loads(body)
+                      if r.headers.get_content_type() not in ("audio/mpeg","audio/mp3") or len(body)<1000:
+                          raise RuntimeError("Unexpected audio response.")
+                      cost=r.headers.get("character-cost")
+                      return body,int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("API HTTP "+str(exc.code)) from None
+              except (ValueError,OSError):
+                  raise RuntimeError("API connection/response error.") from None
+          def included_remaining():
+              sub=api("/v1/user/subscription")
+              # Never disclose the account data to logs or artifacts.
+              if sub.get("tier") not in ("starter","creator","pro","scale","business","enterprise"):
+                  raise RuntimeError("Paid eligible tier not confirmed.")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if not isinstance(count,int) or not isinstance(limit,int):
+                  raise RuntimeError("Included allowance not confirmed.")
+              return limit-count
+          if included_remaining()<9000:
+              sys.exit("Insufficient included allowance with safety buffer.")
+          # Select ONLY the exact original game pilot recording A in history, not any unrelated account history.
+          import hashlib, re, time, urllib.parse, datetime
+          line="Poof! Oh! Hello! I'm Pip. I'm a glimmerling. Sorry about the smoke. I was practising a dramatic entrance!"
+          query=urllib.parse.urlencode({"search":line,"source":"TTS","page_size":10,"date_after_unix":int(datetime.datetime(2027,1,1,11,40,tzinfo=datetime.timezone.utc).timestamp()),"date_before_unix":int(datetime.datetime(2027,1,1,12,0,tzinfo=datetime.timezone.utc).timestamp())})
+          try:
+              history=api("/v1/history?"+query)
+              matches=[h for h in history.get("history",[]) if h.get("text")==line and h.get("voice_category")=="premade" and h.get("model_id")=="eleven_multilingual_v2" and (h.get("settings") or {}).get("stability")==0.42 and (h.get("settings") or {}).get("similarity_boost")==0.65 and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(h.get("voice_id","")))]
+              if len(matches)!=1 or history.get("has_more"):
+                  sys.exit("Exact approved raw source A not uniquely established; no new Pip generation.")
+              h=matches[0]
+              hid=h.get("history_item_id","")
+              if not re.fullmatch(r"[A-Za-z0-9]{10,70}",hid):
+                  sys.exit("Exact history record invalid.")
+              req=urllib.request.Request("https://api.elevenlabs.io/v1/history/"+hid+"/audio",headers={"xi-api-key":key,"Accept":"audio/mpeg"})
+              with opener.open(req,timeout=60) as res:
+                  historical_audio=res.read(8_000_001)
+              if hashlib.sha256(historical_audio).hexdigest()!="0f5f9213b520b3a165dc9c73ada691fe7ca57d107f3eb2e6e017bba3ef6fc361":
+                  sys.exit("History original bytes did not match approved raw source A; no generation.")
+              voice_id=h["voice_id"]
+              print("Approved pilot raw source A matched byte-for-byte against exact history. No account data exposed.",flush=True)
+          except (RuntimeError,OSError,ValueError):
+              sys.exit("Scoped exact history lookup or byte verification unavailable; no generation.")
+          lines=json.loads(r'''[{"name":"pip-welcome-home.mp3","text":"Welcome to Moonflower Glade! You're in Unicorn Valley, a province of Everhorn. That cosy cottage is your new home!"},{"name":"pip-welcome-explore.mp3","text":"First, I spotted a bright green sparkle beside the path. Go and take a look. I will wait right here!"},{"name":"pip-found-sparkle.mp3","text":"You found the Moonflower Sparkle! I knew it would like you."},{"name":"pip-next-mystery.mp3","text":"Come and talk to me. I noticed something else strange near the stream, and I think we have a mystery to solve."},{"name":"pip-strange-egg-intro-1.mp3","text":"You found the sparkle! The old lights in the Valley used to answer each other. Listen. Today they are quiet."},{"name":"pip-strange-egg-intro-2.mp3","text":"A silver feather is caught in the reeds on the LEFT bank of the stream, just NORTH of the bridge. I do not know what left it there."},{"name":"pip-strange-egg-intro-3.mp3","text":"Let us follow the clues together. Start with that feather. If you get lost, come back and ask me."},{"name":"pip-strange-egg-searching-1.mp3","text":"We are still following the mysterious trail. Look for the only clue that is gently glowing, or come back to me if you need a hint."},{"name":"pip-strange-egg-feather-1.mp3","text":"First clue: find the SILVER FEATHER caught in the reeds on the left bank of the stream, just north of the bridge."},{"name":"pip-strange-egg-moss-1.mp3","text":"That feather points across the water. Cross the bridge and look for a patch of WARM MOON-MOSS beside the reeds on the far bank."},{"name":"pip-strange-egg-tracks-1.mp3","text":"Something rested in that warm moss. Look just south-east of it for tiny STAR-SHAPED TRACKS in the grass, heading towards Moonflower Field."},{"name":"pip-strange-egg-egg-1.mp3","text":"The little tracks lead straight into Moonflower Field. Follow them into the flowers and look for whatever is hiding at the end."},{"name":"pip-strange-egg-return-1.mp3","text":"You found an EGG at the end of the tracks! I knew this trail was leading somewhere important."},{"name":"pip-strange-egg-return-2.mp3","text":"Check the egg in your Cottage nest. Then inspect the carved spirals on the Hollow Tree beside the Sunbeam Village sign."},{"name":"pip-strange-egg-found-1.mp3","text":"The egg is safe in your Cottage. Inspect the carved spirals on the Hollow Tree by the Sunbeam Village sign."},{"name":"pip-nook-light-found-1.mp3","text":"The Star Jar shone like the egg! Follow the Sunbeam Village sign. I’ll wait just inside, beside the path."},{"name":"pip-strange-egg-warm-1.mp3","text":"The egg is warm now! Have another adventure somewhere in the valley, then come back to the cottage and check it again."},{"name":"pip-strange-egg-glowing-1.mp3","text":"It is glowing! Whatever is inside definitely likes hearing about your adventures. One more adventure might make something happen."},{"name":"pip-strange-egg-cracking-1.mp3","text":"There is a tiny crack in the shell! Do one more adventure, then hurry back and inspect the egg. I think it is nearly ready."},{"name":"pip-strange-egg-hatch-ready-1.mp3","text":"The shell is wobbling! Go inside your cottage and check the nest. I think somebody is ready to meet you!"},{"name":"pip-strange-egg-hatched-1.mp3","text":"Luma chose you! I knew that funny little feather trail was leading us to someone wonderful."},{"name":"pip-world-handoff-01.mp3","text":"Go to Moonflower Bridge and choose Listen."},{"name":"pip-world-handoff-02.mp3","text":"Return to the Hollow Tree, enter the Nook and reach for the glow."},{"name":"pip-world-handoff-03.mp3","text":"Inspect the carved spirals on the Hollow Tree by the Sunbeam Village sign."},{"name":"pip-world-handoff-04.mp3","text":"The shell is wobbling! Hurry back to the Cottage to meet what’s inside."},{"name":"pip-world-handoff-05.mp3","text":"The egg is cracking! Go straight to the Cottage and check the nest."},{"name":"pip-world-handoff-06.mp3","text":"Go through the open Crystal Grotto arch. The egg needs the song from the crystals inside."},{"name":"pip-world-handoff-07.mp3","text":"Go to the musical arch in Crystal Brook. Make your first Crystalarium offering to open the Grotto."},{"name":"pip-world-handoff-08.mp3","text":"The Hollow Tree’s light woke the egg. Find Echo in Crystal Brook, east of Rainbow Meadow."},{"name":"pip-world-handoff-09.mp3","text":"It still glows! The Valley Lights have a home here now. There is always room for another adventure."},{"name":"pip-world-handoff-10.mp3","text":"The tree, the crystals, the fireflies and the sea can hear one another again. Luma heard their song first. You brought it home. Shall we light the lantern?"}]''')
+          tasks=[{"name":r["name"],"path":"/v1/text-to-speech/"+voice_id,"payload":{"text":r["text"],"model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.42,"similarity_boost":0.65,"style":0.12,"use_speaker_boost":True}},"estimate":len(r["text"])} for r in lines]
+          used=0
+          allowed=7000
+          failed=False
+          for n,task in enumerate(tasks):
+              try:
+                  if n: time.sleep(9)
+                  name=task["name"]; estimated=task["estimate"]; guard=max(estimated*2,100)
+                  if used+guard>allowed or included_remaining()<2000+guard:
+                      raise RuntimeError("Included cost guard stopped batch.")
+                  print("Generating "+name,flush=True)
+                  content,cost=api(task["path"]+"?output_format=mp3_44100_128",task["payload"])
+                  Path("game-audio",name).write_bytes(content)
+                  used+=max(estimated,cost or estimated)
+                  if cost is not None and cost>guard:
+                      raise RuntimeError("Unexpected generation cost; remaining requests stopped.")
+              except RuntimeError as exc:
+                  print("Batch stopped: "+str(exc),flush=True)
+                  failed=True
+                  break
+          print("Batch stopped safely." if failed else "All exact Pip lines generated.")
+          PY
+          if [ -n "$(find game-audio -name '*.mp3' -print -quit)" ]; then
+            tar -C game-audio -cf game-audio.tar .
+            openssl cms -encrypt -binary -aes256 -outform DER -in game-audio.tar -out game-audio.der recipient.pem
+            rm -rf game-audio game-audio.tar
+          else
+            echo "No new audio assets to transfer."
+            exit 1
+          fi
+      - name: Upload encrypted newly generated game audio only
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-everhorn-pip-completion-audio
+          path: ${{ runner.temp }}/game-audio.der
+          retention-days: 1
+          if-no-files-found: error
