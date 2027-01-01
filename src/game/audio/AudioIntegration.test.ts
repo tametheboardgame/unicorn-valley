@@ -38,15 +38,16 @@ describe('WP19H audio integration bindings', () => {
       expect(resolveMusicContext(scene, true)).toBe('race');
     }
   });
-  it('assigns uploaded music while leaving beach on its explicit fallback', () => {
+  it('assigns existing playlists and the approved Starlight Beach theme', () => {
     expect(resolveContextPlaylist('title-creator')).toHaveLength(1);
     expect(resolveContextPlaylist('glade-cottage')).toHaveLength(2);
     expect(resolveContextPlaylist('village-interiors')).toHaveLength(3);
     expect(resolveContextPlaylist('brook-grotto')).toHaveLength(2);
     expect(resolveContextPlaylist('woods-nook-grove')).toHaveLength(2);
     expect(resolveContextPlaylist('race')).toHaveLength(1);
-    expect(MUSIC_BINDINGS.beach.themeTrackId).toBeNull();
-    expect(resolveContextPlaylist('beach')).toEqual([]);
+    expect(MUSIC_BINDINGS.beach.themeTrackId).toBe('music:starlight-beach/13-boardwalk-dash');
+    expect(resolveContextPlaylist('beach')).toHaveLength(1);
+    expect(resolveContextPlaylist('beach')[0]?.path).toContain('13 - Boardwalk Dash.mp3');
   });
 
   it('leaves context-free modals free to inherit the current area music', () => {

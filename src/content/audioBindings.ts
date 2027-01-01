@@ -63,7 +63,7 @@ export const MUSIC_BINDINGS: Readonly<Record<MusicContextId, MusicContextBinding
     themeTrackId: 'music:whispering-woods/11-whispering-woodpath',
     playlistTrackIds: ['music:whispering-woods/12-fireflies-in-the-ancient-woods'],
   },
-  beach: { themeTrackId: null, playlistTrackIds: [] },
+  beach: { themeTrackId: 'music:starlight-beach/13-boardwalk-dash', playlistTrackIds: [] },
   race: {
     themeTrackId: 'music:rainbow-run/08-speedy-sprints',
     playlistTrackIds: [],

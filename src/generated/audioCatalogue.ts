@@ -35,6 +35,10 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/music/rainbow-run/08 - Speedy Sprints.mp3"
   },
   {
+    "id": "music:starlight-beach/13-boardwalk-dash",
+    "path": "/audio/music/starlight-beach/13 - Boardwalk Dash.mp3"
+  },
+  {
     "id": "music:sunbeam-village/04-bustling-village-square",
     "path": "/audio/music/sunbeam-village/04 - Bustling Village Square.mp3"
   },

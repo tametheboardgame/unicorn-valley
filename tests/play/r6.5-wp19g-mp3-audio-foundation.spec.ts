@@ -317,4 +317,73 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
       )
       .toBe(true);
   });
+  test('plays approved Boardwalk music in Starlight Beach and keeps it in the shared beach context', async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    await page.addInitScript(() => {
+      const elements: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const element = Reflect.construct(target, args) as HTMLAudioElement;
+          elements.push(element);
+          return element;
+        },
+      });
+      (window as typeof window & { __soundTestElements?: HTMLAudioElement[] }).__soundTestElements =
+        elements;
+    });
+    await page.goto('/?diagnostics=1');
+    await waitForDiagnostics(page);
+    await page.evaluate(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      api?.startScene('StarlightBeachScene');
+    });
+    await page.waitForFunction(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.snapshot().activeScenes.includes('StarlightBeachScene') === true;
+    });
+    await page.mouse.click(640, 350);
+    await page.waitForFunction(() => {
+      const elements =
+        (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
+          .__soundTestElements ?? [];
+      return elements.some(
+        (e) =>
+          e.src.includes('13%20-%20Boardwalk%20Dash.mp3') &&
+          e.loop &&
+          !e.paused &&
+          Number.isFinite(e.duration) &&
+          e.currentTime > 0,
+      );
+    });
+    await page.evaluate(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      api?.startScene('BeachCupEntryScene');
+    });
+    await page.waitForFunction(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.snapshot().activeScenes.includes('BeachCupEntryScene') === true;
+    });
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const elements =
+            (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
+              .__soundTestElements ?? [];
+          const tracks = elements.filter((e) => e.src.includes('13%20-%20Boardwalk%20Dash.mp3'));
+          return { count: tracks.length, playing: tracks.some((e) => !e.paused) };
+        }),
+      )
+      .toEqual({ count: 1, playing: true });
+  });
 });
