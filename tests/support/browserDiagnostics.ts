@@ -31,6 +31,12 @@ export interface BrowserDiagnosticSnapshot {
 
 interface BrowserDiagnosticsApi {
   snapshot(): BrowserDiagnosticSnapshot;
+  sceneState(sceneKey: string): object | null;
+  namedVisibleObjectPositions(sceneKey: string, objectName: string): { x: number; y: number }[];
+  namedObjects(
+    sceneKey: string,
+    objectName: string,
+  ): { width: number; height: number; objects: DiagnosticObjectSnapshot[] };
   startScene(sceneKey: string, data?: object): void;
   primeRainbowDiscTiming(): void;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
@@ -80,8 +86,14 @@ export async function waitForReadySceneSnapshot(
   const handle = await page.waitForFunction(
     ({ key, name, visibility }) => {
       const diagnostics = (window as DiagnosticWindow).__UNICORN_VALLEY_DIAGNOSTICS__;
-      const snapshot = diagnostics?.snapshot();
-      if (!snapshot?.activeScenes.includes(key)) return false;
+      if (!diagnostics?.sceneState(key)) return false;
+      const matches =
+        visibility === 'present'
+          ? diagnostics.namedObjects(key, name).objects
+          : diagnostics.namedVisibleObjectPositions(key, name);
+      if (!matches.length) return false;
+      const snapshot = diagnostics.snapshot();
+      if (!snapshot.activeScenes.includes(key)) return false;
       const scene = snapshot.scenes.find((candidate) => candidate.key === key);
       if (
         !scene?.objects.some(
@@ -104,7 +116,7 @@ export async function waitForReadySceneSnapshot(
 export async function waitForScene(page: Page, sceneKey: string): Promise<void> {
   await page.waitForFunction((key) => {
     const diagnostics = (window as DiagnosticWindow).__UNICORN_VALLEY_DIAGNOSTICS__;
-    return diagnostics?.snapshot().activeScenes.includes(key) ?? false;
+    return diagnostics?.sceneState(key) != null;
   }, sceneKey);
 }
 
@@ -131,8 +143,7 @@ export async function waitForNamedObject(
   await page.waitForFunction(
     ({ key, name }) => {
       const diagnostics = (window as DiagnosticWindow).__UNICORN_VALLEY_DIAGNOSTICS__;
-      const scene = diagnostics?.snapshot().scenes.find((candidate) => candidate.key === key);
-      return scene?.objects.some((object) => object.name === name && object.visible) ?? false;
+      return (diagnostics?.namedVisibleObjectPositions(key, name).length ?? 0) > 0;
     },
     { key: sceneKey, name: objectName },
     options,
@@ -144,11 +155,12 @@ export async function isNamedObjectVisible(
   sceneKey: string,
   objectName: string,
 ): Promise<boolean> {
-  const snapshot = await getDiagnosticSnapshot(page);
-  return (
-    snapshot.scenes
-      .find((scene) => scene.key === sceneKey)
-      ?.objects.some((object) => object.name === objectName && object.visible) ?? false
+  return page.evaluate(
+    ({ key, name }) => {
+      const diagnostics = (window as DiagnosticWindow).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return (diagnostics?.namedVisibleObjectPositions(key, name).length ?? 0) > 0;
+    },
+    { key: sceneKey, name: objectName },
   );
 }
 
@@ -170,12 +182,17 @@ export async function clickNamedObject(
       return;
     }
   }
-  const snapshot = await getDiagnosticSnapshot(page);
-  const object = snapshot.scenes
-    .find((scene) => scene.key === sceneKey)
-    ?.objects.find(
-      (candidate) => candidate.name === objectName && candidate.visible && candidate.interactive,
-    );
+  const snapshot = await page.evaluate(
+    ({ key, name }) => {
+      const diagnostics = (window as DiagnosticWindow).__UNICORN_VALLEY_DIAGNOSTICS__;
+      if (!diagnostics) throw new Error('Browser diagnostics are unavailable.');
+      return diagnostics.namedObjects(key, name);
+    },
+    { key: sceneKey, name: objectName },
+  );
+  const object = snapshot.objects.find(
+    (candidate) => candidate.name === objectName && candidate.visible && candidate.interactive,
+  );
   if (!object) {
     throw new Error(`Interactive ${sceneKey}/${objectName} is not visible.`);
   }
@@ -202,12 +219,17 @@ export async function dragNamedObjectTo(
   targetX: number,
   targetY: number,
 ): Promise<void> {
-  const snapshot = await getDiagnosticSnapshot(page);
-  const object = snapshot.scenes
-    .find((scene) => scene.key === sceneKey)
-    ?.objects.find(
-      (candidate) => candidate.name === objectName && candidate.visible && candidate.interactive,
-    );
+  const snapshot = await page.evaluate(
+    ({ key, name }) => {
+      const diagnostics = (window as DiagnosticWindow).__UNICORN_VALLEY_DIAGNOSTICS__;
+      if (!diagnostics) throw new Error('Browser diagnostics are unavailable.');
+      return diagnostics.namedObjects(key, name);
+    },
+    { key: sceneKey, name: objectName },
+  );
+  const object = snapshot.objects.find(
+    (candidate) => candidate.name === objectName && candidate.visible && candidate.interactive,
+  );
   if (!object) {
     throw new Error(`Interactive ${sceneKey}/${objectName} is not visible for dragging.`);
   }

@@ -5,6 +5,7 @@ import {
   ECHO_CRYSTAL_SONG_COMPLETE_FLAG,
   ECHO_CRYSTAL_SONG_QUEST_ID,
 } from '../../content/r6CrystalBrookDepthContent';
+import { gameEventBus } from '../events/GameEventBus';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
 import { getBrowserMagicalWeatherService } from '../atmosphere/MagicalWeatherService';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
@@ -60,6 +61,8 @@ interface BrookDepthState {
   entrance: Phaser.GameObjects.Container | null;
   cliff: Phaser.GameObjects.Graphics;
   signature: string;
+  lastPersistentCheck: number;
+  saveDirty: boolean;
 }
 
 const REGISTRY_OWNER = 'crystal-brook-depth';
@@ -139,7 +142,11 @@ export class CrystalBrookDepthWorldManager {
 
   public constructor(private readonly game: Phaser.Game) {
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
+    const unsubscribe = gameEventBus.on('SAVE_COMPLETED', () => {
+      if (this.state) this.state.saveDirty = true;
+    });
     this.game.events.once(Phaser.Core.Events.DESTROY, () => {
+      unsubscribe();
       this.game.events.off(Phaser.Core.Events.POST_STEP, this.update, this);
       this.destroyState();
     });
@@ -153,7 +160,17 @@ export class CrystalBrookDepthWorldManager {
     }
 
     const state = this.ensureState(scene);
-    this.syncPersistent(state);
+    // Saved progression is applied on the next step; the bounded fallback also
+    // observes a storage change from another tab without repeatedly decoding
+    // the same persisted Adventure state and quest progress every render frame.
+    const now = this.game.loop.time;
+    if (
+      state.saveDirty ||
+      now - state.lastPersistentCheck >= 100 ||
+      now < state.lastPersistentCheck
+    ) {
+      this.syncPersistent(state);
+    }
   }
 
   private ensureState(scene: Phaser.Scene): BrookDepthState {
@@ -169,6 +186,8 @@ export class CrystalBrookDepthWorldManager {
       entrance: null,
       cliff: createCrystalBrookGrottoPresentation(scene),
       signature: '',
+      lastPersistentCheck: -Infinity,
+      saveDirty: true,
     };
     state.interactions = INTERACTIONS.map((definition) =>
       this.createInteraction(state, definition),
@@ -415,6 +434,8 @@ export class CrystalBrookDepthWorldManager {
   }
 
   private syncPersistent(state: BrookDepthState, force = false): void {
+    state.lastPersistentCheck = this.game.loop.time;
+    state.saveDirty = false;
     const save = this.saveService.load() ?? this.saveService.createNewGame();
     const signature = [
       getGrottoGateAccess(save).unlocked ? 'open' : '',

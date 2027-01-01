@@ -2,11 +2,7 @@ import { expect, test } from '@playwright/test';
 import { dottie, DOTTIE_QUEST, wiggle, pipkin } from '../../src/content/valleyCritters';
 
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
-import {
-  type BrowserDiagnosticSnapshot,
-  getDiagnosticSnapshot,
-  waitForNamedObject,
-} from '../support/browserDiagnostics';
+import { getDiagnosticSnapshot, waitForNamedObject } from '../support/browserDiagnostics';
 import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 
 test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
@@ -93,14 +89,15 @@ for (const [scene, key, c] of [
       ({ key, id, homeX }) => {
         const api = (
           window as typeof window & {
-            __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
+            __UNICORN_VALLEY_DIAGNOSTICS__?: {
+              namedVisibleObjectPositions(
+                sceneKey: string,
+                objectName: string,
+              ): { x: number; y: number }[];
+            };
           }
         ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        const positions = api
-          ?.snapshot()
-          .scenes.find((scene) => scene.key === key)
-          ?.objects.filter((o) => o.name === id && o.visible)
-          .map((o) => Math.round(o.x));
+        const positions = api?.namedVisibleObjectPositions(key, id).map((o) => Math.round(o.x));
         return positions?.length === 1 && positions[0] === homeX ? positions : false;
       },
       { key, id: c.id, homeX },

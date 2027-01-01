@@ -61,6 +61,7 @@ interface DiagnosticSnapshot {
 
 interface DiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  namedObjects(sceneKey: string, objectName: string): { objects: DiagnosticObject[] };
   sceneState(
     sceneKey: string,
   ): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
@@ -72,7 +73,7 @@ async function waitForScene(page: Page, sceneKey: string): Promise<void> {
   await page.waitForFunction((expected) => {
     const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
       .__UNICORN_VALLEY_DIAGNOSTICS__;
-    return api?.snapshot().activeScenes.includes(expected) === true;
+    return api?.sceneState(expected) != null;
   }, sceneKey);
 }
 
@@ -813,7 +814,11 @@ test('a returning save hands in Nova’s race on Picnic Hill', async ({ page }) 
   await clickNamedObject(page, MEADOW, 'nova-race-decision-no');
   await expect
     .poll(async () =>
-      (await sceneObjects(page, MEADOW)).some(({ name }) => name === 'nova-race-decision'),
+      page.evaluate((key) => {
+        const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+          .__UNICORN_VALLEY_DIAGNOSTICS__;
+        return (api?.namedObjects(key, 'nova-race-decision').objects.length ?? 0) > 0;
+      }, MEADOW),
     )
     .toBe(false);
 });

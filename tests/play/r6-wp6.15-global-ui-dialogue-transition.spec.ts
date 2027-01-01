@@ -3,6 +3,7 @@ import { dialogueRegistry } from '../../src/content/registries';
 import { VOICE_BINDINGS } from '../../src/content/voiceBindings';
 import { CRYSTAL_BROOK_RIPPLE_OVERLOOK } from '../../src/game/world/CrystalBrookMap';
 import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
+import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
 import { SUNBEAM_VILLAGE_MAP } from '../../src/game/world/SunbeamVillageMap';
 import { AUDIO_CATALOGUE } from '../../src/generated/audioCatalogue';
 
@@ -43,6 +44,8 @@ interface DiagnosticSnapshot {
 
 interface DiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  namedVisibleObjectPositions(sceneKey: string, objectName: string): { x: number; y: number }[];
+  namedObjects(sceneKey: string, objectName: string): { objects: DiagnosticObject[] };
   startScene(sceneKey: string, data?: object): void;
   arcadeSpriteMotion(sceneKey: string, objectName: string): { x: number; y: number } | null;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
@@ -54,6 +57,8 @@ interface QuestVoiceFixture {
   completeQuest?: string;
   worldFlags?: Record<string, boolean>;
   firstRaceWon?: boolean;
+  discoveryIds?: string[];
+  relationships?: Record<string, { friendshipPoints: number; flags: string[] }>;
 }
 
 async function seedPipReady(
@@ -81,7 +86,7 @@ async function seedPipReady(
           ownedDecorationIds: [],
           specialItemIds: [],
         },
-        relationships: { byCharacterId: {} },
+        relationships: { byCharacterId: state.relationships ?? {} },
         quests: {
           byQuestId: {
             ...(state.returnQuest
@@ -113,7 +118,7 @@ async function seedPipReady(
           },
           discoveredZoneIds: [],
           changedObjectIds: [],
-          uniqueDiscoveryIds: [],
+          uniqueDiscoveryIds: state.discoveryIds ?? [],
         },
         home: {
           ownedFurnitureIds: [],
@@ -125,7 +130,7 @@ async function seedPipReady(
           miniGameRecords: {},
         },
         collections: {
-          discoveryIds: [],
+          discoveryIds: state.discoveryIds ?? [],
           memoryIds: [],
         },
       };
@@ -878,6 +883,344 @@ for (const [key, picked] of [
               .__castVoiceElements ?? [];
           return clips.filter((c) => c.src.includes('/audio/voice/')).every((c) => c.paused);
         }),
+      )
+      .toBe(true);
+  });
+}
+
+const COTTAGE_VOICE_ROUTES = [
+  {
+    speaker: 'Willow',
+    key: 'willow',
+    quest: 'quest:willows-moonflowers',
+    flag: 'flag:willow-garden-planted',
+    x: 545,
+    y: 600,
+  },
+  {
+    speaker: 'Nova',
+    key: 'nova',
+    quest: 'quest:nova-first-race',
+    flag: 'flag:sunrise-sprint-unlocked',
+    x: 990,
+    y: 570,
+  },
+] as const;
+
+for (const route of COTTAGE_VOICE_ROUTES) {
+  test(`SOUND-04 ${route.speaker} real cottage visitor speaks and cancels on advancing`, async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    await seedPipReady(page, false, {
+      completeQuest: route.quest,
+      worldFlags: { [route.flag]: true },
+      relationships: { [`character:${route.key}`]: { friendshipPoints: 5, flags: [] } },
+    });
+    await page.addInitScript(() => {
+      const elements: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const element = Reflect.construct(target, args) as HTMLAudioElement;
+          elements.push(element);
+          return element;
+        },
+      });
+      (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] }).__castVoiceElements =
+        elements;
+    });
+    const scene = 'CottageInteriorScene';
+    await page.goto('/?scene=cottage&diagnostics=1');
+    await waitForDiagnostics(page);
+    await positionPlayer(page, scene, route.x, route.y);
+    await expect
+      .poll(async () =>
+        (await sceneSnapshot(page, scene)).objects.some(
+          (object) => object.visible && object.text === 'Say hello',
+        ),
+      )
+      .toBe(true);
+    await page.keyboard.press('KeyE');
+    const id = `dialogue:${route.key}-cottage-visit` as const;
+    const lines = dialogueRegistry.get(id).nodes.map((node) => {
+      if (node.type !== 'line') throw new Error('Expected visitor line');
+      const binding = VOICE_BINDINGS[`${id}|${node.id}`];
+      expect(binding.text).toBe(node.text);
+      return { text: node.text, path: binding.path };
+    });
+    for (const [index, line] of lines.entries()) {
+      await page.waitForFunction(
+        ({ path, previous }) => {
+          const elements =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return (
+            elements.some((e) => e.src.endsWith(path) && !e.paused && e.currentTime > 0) &&
+            (!previous || elements.filter((e) => e.src.endsWith(previous)).every((e) => e.paused))
+          );
+        },
+        { path: line.path, previous: index ? lines[index - 1].path : null },
+      );
+      const current = await sceneSnapshot(page, scene);
+      expect(namedObject(current, 'dialogue-production-speaker-name').text).toBe(route.speaker);
+      expect(namedObject(current, 'dialogue-production-body').text).toBe(line.text);
+      await page.keyboard.press('KeyE');
+    }
+    await waitForHiddenObject(page, scene, 'dialogue-production-panel');
+    await expect
+      .poll(() =>
+        page.evaluate(
+          (paths) => {
+            const elements =
+              (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+                .__castVoiceElements ?? [];
+            return paths.every(
+              (path) =>
+                elements.some((e) => e.src.endsWith(path)) &&
+                elements.filter((e) => e.src.endsWith(path)).every((e) => e.paused),
+            );
+          },
+          lines.map((x) => x.path),
+        ),
+      )
+      .toBe(true);
+  });
+}
+
+const PIP_COMPLETE_VOICE_ROUTES = [
+  {
+    id: 'dialogue:pip-welcome',
+    scene: 'MoonflowerGladeScene',
+    route: 'glade',
+    discover: false,
+    short: false,
+  },
+  {
+    id: 'dialogue:pip-strange-egg-intro',
+    scene: 'MoonflowerGladeScene',
+    route: 'glade',
+    discover: true,
+    short: false,
+  },
+  {
+    id: 'dialogue:world-conversation-short',
+    scene: 'SunbeamVillageScene',
+    route: 'village',
+    discover: true,
+    short: true,
+  },
+] as const;
+
+for (const route of PIP_COMPLETE_VOICE_ROUTES) {
+  test(`SOUND-04 Pip complete pack ${route.id} speaks exact lines and cancels`, async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    await seedPipReady(page, false, {
+      discoveryIds: route.short
+        ? ['discovery:moonflower-sparkle', 'discovery:hollow-tree-heart-light']
+        : route.discover
+          ? ['discovery:moonflower-sparkle']
+          : [],
+      ...(route.short ? { completeQuest: 'quest:pips-strange-egg' } : {}),
+      worldFlags: route.short ? { 'flag:pip-strange-egg-found': true } : {},
+    });
+    await page.addInitScript(() => {
+      const elements: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const element = Reflect.construct(target, args) as HTMLAudioElement;
+          elements.push(element);
+          return element;
+        },
+      });
+      (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] }).__castVoiceElements =
+        elements;
+    });
+    await page.goto(`/?scene=${route.route}&diagnostics=1`);
+    await waitForDiagnostics(page);
+    if (route.short) {
+      const a = SUNBEAM_VILLAGE_LAYOUT.entrances.moonflowerGlade.approach;
+      await positionPlayer(page, route.scene, a.x + 135, a.y - 32);
+    } else {
+      await positionPlayer(page, route.scene, PIP_APPROACH.x, PIP_APPROACH.y);
+    }
+    await waitForTalkTarget(page, route.scene, 'Pip');
+    await page.keyboard.press('KeyE');
+    const lines = route.short
+      ? [
+          {
+            text: 'The Hollow Tree’s light woke the egg. Find Echo in Crystal Brook, east of Rainbow Meadow.',
+            path: '/audio/voice/pip/pip-world-handoff-08.mp3',
+          },
+        ]
+      : dialogueRegistry.get(route.id).nodes.map((node) => {
+          if (node.type !== 'line') throw new Error('Expected Pip speech line');
+          const binding = VOICE_BINDINGS[`${route.id}|${node.id}`];
+          expect(binding.text).toBe(node.text);
+          return { text: node.text, path: binding.path };
+        });
+    for (const [index, line] of lines.entries()) {
+      await page.waitForFunction(
+        ({ path, previous }) => {
+          const elements =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return (
+            elements.some((e) => e.src.endsWith(path) && !e.paused && e.currentTime > 0) &&
+            (!previous || elements.filter((e) => e.src.endsWith(previous)).every((e) => e.paused))
+          );
+        },
+        { path: line.path, previous: index ? lines[index - 1].path : null },
+      );
+      const current = await sceneSnapshot(page, route.scene);
+      expect(namedObject(current, 'dialogue-production-speaker-name').text).toBe('Pip');
+      expect(namedObject(current, 'dialogue-production-body').text).toBe(line.text);
+      if (index === lines.length - 1) await page.keyboard.press('Escape');
+      else await page.keyboard.press('KeyE');
+    }
+    await waitForHiddenObject(page, route.scene, 'dialogue-production-panel');
+    await expect
+      .poll(() =>
+        page.evaluate(
+          (paths) => {
+            const elements =
+              (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+                .__castVoiceElements ?? [];
+            return paths.every(
+              (path) =>
+                elements.some((e) => e.src.endsWith(path)) &&
+                elements.filter((e) => e.src.endsWith(path)).every((e) => e.paused),
+            );
+          },
+          lines.map((x) => x.path),
+        ),
+      )
+      .toBe(true);
+  });
+}
+
+const RESIDENT_BATCH_ONE_ROUTES = [
+  {
+    actor: 'echo',
+    name: 'Echo',
+    scene: 'CrystalBrookScene',
+    route: 'brook',
+    caption:
+      'See the arch with the golden notes? Play Crystalarium there. Grow and merge matching crystals, then make your first offering to open the Grotto. I’ll meet you inside.',
+    path: '/audio/voice/echo/echo-short-d0f79bc8d4be.mp3',
+  },
+  {
+    actor: 'maple',
+    name: 'Maple',
+    scene: 'SunbeamVillageScene',
+    route: 'village',
+    caption:
+      'I need a celebration cake with personality. Pick a colour plan in the Bakery, then bring the magnificently wobbly result back to me!',
+    path: '/audio/voice/maple/maple-short-db2a11c8946e.mp3',
+  },
+  {
+    actor: 'tansy',
+    name: 'Tansy',
+    scene: 'SunbeamVillageScene',
+    route: 'village',
+    caption:
+      'Three corners escaped from my favourite map. One likes notices, one smells like baking, and one flew somewhere sunny.',
+    path: '/audio/voice/tansy/tansy-short-bb50b8b4c0b9.mp3',
+  },
+] as const;
+
+for (const route of RESIDENT_BATCH_ONE_ROUTES) {
+  test(`SOUND-04 resident ${route.name} actual quest introduction uses authored speech`, async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    await seedPipReady(page, false, {
+      worldFlags: { 'flag:atmosphere-time-manual-morning': true },
+    });
+    await page.addInitScript(() => {
+      const elements: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const element = Reflect.construct(target, args) as HTMLAudioElement;
+          elements.push(element);
+          return element;
+        },
+      });
+      (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] }).__castVoiceElements =
+        elements;
+    });
+    await page.goto(`/?scene=${route.route}&diagnostics=1`);
+    await waitForDiagnostics(page);
+    // Read the moving, actual resident and put the player beside its current
+    // physical target in the same frame. Interaction is the real Talk input.
+    await page.waitForFunction(
+      ({ scene, actor }) => {
+        const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+          .__UNICORN_VALLEY_DIAGNOSTICS__;
+        if (!api?.arcadeSpriteMotion(scene, 'world-player-unicorn')) return false;
+        const positions = api.namedVisibleObjectPositions(
+          scene,
+          `supporting-resident:resident:${actor}`,
+        );
+        if (positions.length !== 1) return false;
+        api.setArcadeSpritePosition(
+          scene,
+          'world-player-unicorn',
+          positions[0].x + 35,
+          positions[0].y + 40,
+        );
+        return true;
+      },
+      { scene: route.scene, actor: route.actor },
+    );
+    await page.waitForFunction(
+      ({ scene, name }) => {
+        const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+          .__UNICORN_VALLEY_DIAGNOSTICS__;
+        return (
+          api
+            ?.namedObjects(scene, 'exploration-interaction-prompt-label')
+            .objects.some((o) => o.visible && o.text === 'Talk') &&
+          api.namedObjects(scene, 'exploration-tablet-hint').objects.some((o) => o.text === name)
+        );
+      },
+      { scene: route.scene, name: route.name },
+    );
+    await page.keyboard.press('KeyE');
+    await waitForVisibleObject(page, route.scene, 'dialogue-production-panel');
+    await expect
+      .poll(
+        async () =>
+          namedObject(await sceneSnapshot(page, route.scene), 'dialogue-production-speaker-name')
+            .text,
+      )
+      .toBe(route.name);
+    expect(
+      namedObject(await sceneSnapshot(page, route.scene), 'dialogue-production-body').text,
+    ).toBe(route.caption);
+    await page.waitForFunction((path) => {
+      const elements =
+        (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+          .__castVoiceElements ?? [];
+      return elements.some((e) => e.src.endsWith(path) && !e.paused && e.currentTime > 0);
+    }, route.path);
+    await page.keyboard.press('Escape');
+    await waitForHiddenObject(page, route.scene, 'dialogue-production-panel');
+    await expect
+      .poll(() =>
+        page.evaluate((path) => {
+          const elements =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return (
+            elements.some((e) => e.src.endsWith(path)) &&
+            elements.filter((e) => e.src.endsWith(path)).every((e) => e.paused)
+          );
+        }, route.path),
       )
       .toBe(true);
   });

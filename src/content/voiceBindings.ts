@@ -15,16 +15,496 @@ const WILLOW_OPENING: VoiceBinding = {
   path: '/audio/voice/willow/willow-moonflowers-intro-1.mp3',
 };
 
+// Fixed authored short lines have their own exact speaker + text key.
+// This is not a dynamic TTS fallback and does not voice arbitrary generated words.
+export const SHORT_VOICE_BINDINGS: readonly VoiceBinding[] = [
+  {
+    speakerId: 'resident:echo',
+    text: 'The egg is cracking! Go straight to the Cottage and check the nest.',
+    path: '/audio/voice/echo/echo-short-02dfd4b6cc6f.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'One more! Tap number 3, the little lavender crystal on the right.',
+    path: '/audio/voice/echo/echo-short-0a25942d6305.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Water changes a chime more than you would expect.',
+    path: '/audio/voice/echo/echo-short-125f531ddbe8.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'The cave crystals are all different sizes, so their notes are different too.',
+    path: '/audio/voice/echo/echo-short-2021a179f74e.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Deep hum first. Bright ping second. Tiny bell last. I am trying not to hum the answer too loudly.',
+    path: '/audio/voice/echo/echo-short-20d6efa85d94.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Ripple says the Brook had room for one more song all along. I think they are right.',
+    path: '/audio/voice/echo/echo-short-2a8ed4e0465d.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Inspect the carved spirals on the Hollow Tree by the Sunbeam Village sign.',
+    path: '/audio/voice/echo/echo-short-2c249c9bf0d5.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Good! Follow the path around the pool to number 2, the tall aqua crystal at the back.',
+    path: '/audio/voice/echo/echo-short-316f7f265737.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Return to the Hollow Tree, enter the Nook and reach for the glow.',
+    path: '/audio/voice/echo/echo-short-3f5ea61254b6.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Go to Moonflower Bridge and choose Listen.',
+    path: '/audio/voice/echo/echo-short-43bd2ff0f645.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Go through the open Crystal Grotto arch. The egg needs the song from the crystals inside.',
+    path: '/audio/voice/echo/echo-short-4deb3e8d043a.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'The Hollow Tree’s light woke the egg. Find Echo in Crystal Brook, east of Rainbow Meadow.',
+    path: '/audio/voice/echo/echo-short-54e0b5eaeb2a.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Let’s play the crystals around this pool. Start with number 1, the broad blue crystal on the left.',
+    path: '/audio/voice/echo/echo-short-8a6f6de7c029.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Every crystal has a note. I am trying to find the silliest one.',
+    path: '/audio/voice/echo/echo-short-95b943e61177.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Go to the musical arch in Crystal Brook. Make your first Crystalarium offering to open the Grotto.',
+    path: '/audio/voice/echo/echo-short-a3d93d858616.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'The Grotto is glowing even before I get there now. That feels like a very good sign.',
+    path: '/audio/voice/echo/echo-short-ae6c7d9d6a58.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Echo listens to the glowing grotto. “There it is again. The Brook kept our three notes and tucked them into its own song.”',
+    path: '/audio/voice/echo/echo-short-cc7fe23eaab0.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'See the arch with the golden notes? Play Crystalarium there. Grow and merge matching crystals, then make your first offering to open the Grotto. I’ll meet you inside.',
+    path: '/audio/voice/echo/echo-short-d0f79bc8d4be.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Your Crystal Chime is the small version. The grotto is the very, very large version.',
+    path: '/audio/voice/echo/echo-short-d1dfe65d32d8.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'The shell is wobbling! Hurry back to the Cottage to meet what’s inside.',
+    path: '/audio/voice/echo/echo-short-dcfdace1662a.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'The grotto kept our three notes. It sounds fuller every time the water moves now.',
+    path: '/audio/voice/echo/echo-short-ea2d0132742e.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Sometimes the Brook answers back. Ripple says that is normal.',
+    path: '/audio/voice/echo/echo-short-ff4df06be264.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'Marigold lets me test the decorations that are too silly for the counter.',
+    path: '/audio/voice/maple/maple-short-1c7339cc4849.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'Marigold lets me test the decorations that are too silly for the counter.',
+    path: '/audio/voice/maple/maple-short-1c7339cc4849.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'I keep finding crumbs in my mane. Very mysterious.',
+    path: '/audio/voice/maple/maple-short-2c02fccf6238.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'I keep finding crumbs in my mane. Very mysterious.',
+    path: '/audio/voice/maple/maple-short-2c02fccf6238.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'The picnic-basket pattern is in the Bakery now. I gave it extra pockets for emergency buns.',
+    path: '/audio/voice/maple/maple-short-2e7209a7176e.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'The picnic-basket pattern is in the Bakery now. I gave it extra pockets for emergency buns.',
+    path: '/audio/voice/maple/maple-short-2e7209a7176e.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'If the race crowd gets hungry later, I have plans. Extremely crumbly plans.',
+    path: '/audio/voice/maple/maple-short-43b1687a7523.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'If the race crowd gets hungry later, I have plans. Extremely crumbly plans.',
+    path: '/audio/voice/maple/maple-short-43b1687a7523.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'A bun tastes better outside. I am almost sure that is science.',
+    path: '/audio/voice/maple/maple-short-5d9c58d2b0f3.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'A bun tastes better outside. I am almost sure that is science.',
+    path: '/audio/voice/maple/maple-short-5d9c58d2b0f3.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'Picnic Hill has the perfect slope: enough view, not enough slope for buns to escape.',
+    path: '/audio/voice/maple/maple-short-7383aa280b4c.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'Picnic Hill has the perfect slope: enough view, not enough slope for buns to escape.',
+    path: '/audio/voice/maple/maple-short-7383aa280b4c.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'I am testing whether snacks taste more colourful in Rainbow Meadow.',
+    path: '/audio/voice/maple/maple-short-ae330102ea2f.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'I am testing whether snacks taste more colourful in Rainbow Meadow.',
+    path: '/audio/voice/maple/maple-short-ae330102ea2f.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'Our Wobbly Cake leaned slightly to the left and tasted completely correct.',
+    path: '/audio/voice/maple/maple-short-b1d244bd2280.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'Our Wobbly Cake leaned slightly to the left and tasted completely correct.',
+    path: '/audio/voice/maple/maple-short-b1d244bd2280.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'I need a celebration cake with personality. Pick a colour plan in the Bakery, then bring the magnificently wobbly result back to me!',
+    path: '/audio/voice/maple/maple-short-db2a11c8946e.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'I need a celebration cake with personality. Pick a colour plan in the Bakery, then bring the magnificently wobbly result back to me!',
+    path: '/audio/voice/maple/maple-short-db2a11c8946e.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'I still think “more sprinkles” is a valid answer to almost every baking question.',
+    path: '/audio/voice/maple/maple-short-f70397ca2f2f.mp3',
+  },
+  {
+    speakerId: 'character:maple',
+    text: 'I still think “more sprinkles” is a valid answer to almost every baking question.',
+    path: '/audio/voice/maple/maple-short-f70397ca2f2f.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'Maps are stories where you get to choose what happens next.',
+    path: '/audio/voice/tansy/tansy-short-1cae60b909a7.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: 'Maps are stories where you get to choose what happens next.',
+    path: '/audio/voice/tansy/tansy-short-1cae60b909a7.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'I keep my favourite clues on little cards so I do not forget them.',
+    path: '/audio/voice/tansy/tansy-short-2c7f12a5924c.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: 'I keep my favourite clues on little cards so I do not forget them.',
+    path: '/audio/voice/tansy/tansy-short-2c7f12a5924c.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'The repaired map is pinned down with four bookmarks now. I am taking no chances.',
+    path: '/audio/voice/tansy/tansy-short-5bd3cb9c472b.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: 'The repaired map is pinned down with four bookmarks now. I am taking no chances.',
+    path: '/audio/voice/tansy/tansy-short-5bd3cb9c472b.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'You found all three map corners in places I had walked past all week. Excellent noticing.',
+    path: '/audio/voice/tansy/tansy-short-7e0889580072.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: 'You found all three map corners in places I had walked past all week. Excellent noticing.',
+    path: '/audio/voice/tansy/tansy-short-7e0889580072.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'Some places look completely different when the sky changes.',
+    path: '/audio/voice/tansy/tansy-short-8460265aa735.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: 'Some places look completely different when the sky changes.',
+    path: '/audio/voice/tansy/tansy-short-8460265aa735.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'Three missing corners. Notice board, Bakery, somewhere sunny. I am repeating that so I do not lose the clues too.',
+    path: '/audio/voice/tansy/tansy-short-949a419f1f5d.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: 'Three missing corners. Notice board, Bakery, somewhere sunny. I am repeating that so I do not lose the clues too.',
+    path: '/audio/voice/tansy/tansy-short-949a419f1f5d.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'The Story House clue table will always tell you which map corner we are looking for next.',
+    path: '/audio/voice/tansy/tansy-short-9a66bdce8b6d.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: 'The Story House clue table will always tell you which map corner we are looking for next.',
+    path: '/audio/voice/tansy/tansy-short-9a66bdce8b6d.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'I added tiny stars beside the places we have actually visited. The map is getting busy!',
+    path: '/audio/voice/tansy/tansy-short-9bfe84fd7efb.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: 'I added tiny stars beside the places we have actually visited. The map is getting busy!',
+    path: '/audio/voice/tansy/tansy-short-9bfe84fd7efb.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'Three corners escaped from my favourite map. One likes notices, one smells like baking, and one flew somewhere sunny.',
+    path: '/audio/voice/tansy/tansy-short-bb50b8b4c0b9.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: 'Three corners escaped from my favourite map. One likes notices, one smells like baking, and one flew somewhere sunny.',
+    path: '/audio/voice/tansy/tansy-short-bb50b8b4c0b9.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'Go to Moonflower Bridge and choose Listen.',
+    path: '/audio/voice/pip/pip-world-handoff-01.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'Return to the Hollow Tree, enter the Nook and reach for the glow.',
+    path: '/audio/voice/pip/pip-world-handoff-02.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'Inspect the carved spirals on the Hollow Tree by the Sunbeam Village sign.',
+    path: '/audio/voice/pip/pip-world-handoff-03.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'The shell is wobbling! Hurry back to the Cottage to meet what’s inside.',
+    path: '/audio/voice/pip/pip-world-handoff-04.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'The egg is cracking! Go straight to the Cottage and check the nest.',
+    path: '/audio/voice/pip/pip-world-handoff-05.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'Go through the open Crystal Grotto arch. The egg needs the song from the crystals inside.',
+    path: '/audio/voice/pip/pip-world-handoff-06.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'Go to the musical arch in Crystal Brook. Make your first Crystalarium offering to open the Grotto.',
+    path: '/audio/voice/pip/pip-world-handoff-07.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'The Hollow Tree’s light woke the egg. Find Echo in Crystal Brook, east of Rainbow Meadow.',
+    path: '/audio/voice/pip/pip-world-handoff-08.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'It still glows! The Valley Lights have a home here now. There is always room for another adventure.',
+    path: '/audio/voice/pip/pip-world-handoff-09.mp3',
+  },
+  {
+    speakerId: 'character:pip',
+    text: 'The tree, the crystals, the fireflies and the sea can hear one another again. Luma heard their song first. You brought it home. Shall we light the lantern?',
+    path: '/audio/voice/pip/pip-world-handoff-10.mp3',
+  },
+];
+
 /** A clip must match the stable dialogue/node identity, exact current text,
  * speaker and exact local catalogue asset. Planned optional clips are silent
  * until present; generic runtime short-line aliases deliberately have no voice
- * entry. Assets are static, local, and demand-loaded by the shared audio owner.
+ * entry unless explicitly frozen in SHORT_VOICE_BINDINGS. Assets are static, local, and demand-loaded by the shared audio owner.
  */
 export const VOICE_BINDINGS: Readonly<Record<string, VoiceBinding>> = {
+  'dialogue:pebble-odd-things-followup|dialogue-node:pebble-odd-things-followup-1': {
+    speakerId: 'character:pebble',
+    text: 'Hear that tiny chime from the fountain? That is the sound of three ridiculous pieces being exactly the right pieces. Keep your curiosity display somewhere special.',
+    path: '/audio/voice/pebble/pebble-odd-things-followup-1.mp3',
+  },
+  'dialogue:pebble-odd-things-reminder|dialogue-node:pebble-odd-things-reminder-1': {
+    speakerId: 'character:pebble',
+    text: 'Still hunting? Try the Glade grass near an old display, the far side of the Story House, and the southern meadow path. The pieces will glint when you are close.',
+    path: '/audio/voice/pebble/pebble-odd-things-reminder-1.mp3',
+  },
+  'dialogue:pebble-odd-things-return|dialogue-node:pebble-odd-things-return-1': {
+    speakerId: 'character:pebble',
+    text: 'You found all three! Moon-glass, a star screw and a rainbow spring. They are completely mismatched. Wonderful.',
+    path: '/audio/voice/pebble/pebble-odd-things-return-1.mp3',
+  },
+  'dialogue:pebble-odd-things-return|dialogue-node:pebble-odd-things-return-2': {
+    speakerId: 'character:pebble',
+    text: 'I can make the fountain sing again with these. I also made you a little curiosity display, because good finds deserve somewhere cosy to live.',
+    path: '/audio/voice/pebble/pebble-odd-things-return-2.mp3',
+  },
   'dialogue:pip-welcome|dialogue-node:pip-welcome-hello': {
     speakerId: 'character:pip',
     text: "Oh! Hello! I'm Pip. I'm a glimmerling. Sorry about the smoke. I was practising a dramatic entrance!",
     path: '/audio/voice/pip/welcome-hello.mp3',
+  },
+  'dialogue:pip-welcome|dialogue-node:pip-welcome-home': {
+    speakerId: 'character:pip',
+    text: "Welcome to Moonflower Glade! You're in Unicorn Valley, a province of Everhorn. That cosy cottage is your new home!",
+    path: '/audio/voice/pip/pip-welcome-home.mp3',
+  },
+  'dialogue:pip-welcome|dialogue-node:pip-welcome-explore': {
+    speakerId: 'character:pip',
+    text: 'First, I spotted a bright green sparkle beside the path. Go and take a look. I will wait right here!',
+    path: '/audio/voice/pip/pip-welcome-explore.mp3',
+  },
+  'dialogue:pip-first-discovery|dialogue-node:pip-found-sparkle': {
+    speakerId: 'character:pip',
+    text: 'You found the Moonflower Sparkle! I knew it would like you.',
+    path: '/audio/voice/pip/pip-found-sparkle.mp3',
+  },
+  'dialogue:pip-first-discovery|dialogue-node:pip-next-mystery': {
+    speakerId: 'character:pip',
+    text: 'Come and talk to me. I noticed something else strange near the stream, and I think we have a mystery to solve.',
+    path: '/audio/voice/pip/pip-next-mystery.mp3',
+  },
+  'dialogue:pip-strange-egg-intro|dialogue-node:pip-strange-egg-intro-1': {
+    speakerId: 'character:pip',
+    text: 'You found the sparkle! The old lights in the Valley used to answer each other. Listen. Today they are quiet.',
+    path: '/audio/voice/pip/pip-strange-egg-intro-1.mp3',
+  },
+  'dialogue:pip-strange-egg-intro|dialogue-node:pip-strange-egg-intro-2': {
+    speakerId: 'character:pip',
+    text: 'A silver feather is caught in the reeds on the LEFT bank of the stream, just NORTH of the bridge. I do not know what left it there.',
+    path: '/audio/voice/pip/pip-strange-egg-intro-2.mp3',
+  },
+  'dialogue:pip-strange-egg-intro|dialogue-node:pip-strange-egg-intro-3': {
+    speakerId: 'character:pip',
+    text: 'Let us follow the clues together. Start with that feather. If you get lost, come back and ask me.',
+    path: '/audio/voice/pip/pip-strange-egg-intro-3.mp3',
+  },
+  'dialogue:pip-strange-egg-searching|dialogue-node:pip-strange-egg-searching-1': {
+    speakerId: 'character:pip',
+    text: 'We are still following the mysterious trail. Look for the only clue that is gently glowing, or come back to me if you need a hint.',
+    path: '/audio/voice/pip/pip-strange-egg-searching-1.mp3',
+  },
+  'dialogue:pip-strange-egg-feather|dialogue-node:pip-strange-egg-feather-1': {
+    speakerId: 'character:pip',
+    text: 'First clue: find the SILVER FEATHER caught in the reeds on the left bank of the stream, just north of the bridge.',
+    path: '/audio/voice/pip/pip-strange-egg-feather-1.mp3',
+  },
+  'dialogue:pip-strange-egg-moss|dialogue-node:pip-strange-egg-moss-1': {
+    speakerId: 'character:pip',
+    text: 'That feather points across the water. Cross the bridge and look for a patch of WARM MOON-MOSS beside the reeds on the far bank.',
+    path: '/audio/voice/pip/pip-strange-egg-moss-1.mp3',
+  },
+  'dialogue:pip-strange-egg-tracks|dialogue-node:pip-strange-egg-tracks-1': {
+    speakerId: 'character:pip',
+    text: 'Something rested in that warm moss. Look just south-east of it for tiny STAR-SHAPED TRACKS in the grass, heading towards Moonflower Field.',
+    path: '/audio/voice/pip/pip-strange-egg-tracks-1.mp3',
+  },
+  'dialogue:pip-strange-egg-egg|dialogue-node:pip-strange-egg-egg-1': {
+    speakerId: 'character:pip',
+    text: 'The little tracks lead straight into Moonflower Field. Follow them into the flowers and look for whatever is hiding at the end.',
+    path: '/audio/voice/pip/pip-strange-egg-egg-1.mp3',
+  },
+  'dialogue:pip-strange-egg-return|dialogue-node:pip-strange-egg-return-1': {
+    speakerId: 'character:pip',
+    text: 'You found an EGG at the end of the tracks! I knew this trail was leading somewhere important.',
+    path: '/audio/voice/pip/pip-strange-egg-return-1.mp3',
+  },
+  'dialogue:pip-strange-egg-return|dialogue-node:pip-strange-egg-return-2': {
+    speakerId: 'character:pip',
+    text: 'Check the egg in your Cottage nest. Then inspect the carved spirals on the Hollow Tree beside the Sunbeam Village sign.',
+    path: '/audio/voice/pip/pip-strange-egg-return-2.mp3',
+  },
+  'dialogue:pip-strange-egg-found|dialogue-node:pip-strange-egg-found-1': {
+    speakerId: 'character:pip',
+    text: 'The egg is safe in your Cottage. Inspect the carved spirals on the Hollow Tree by the Sunbeam Village sign.',
+    path: '/audio/voice/pip/pip-strange-egg-found-1.mp3',
+  },
+  'dialogue:pip-nook-light-found|dialogue-node:pip-nook-light-found-1': {
+    speakerId: 'character:pip',
+    text: 'The Star Jar shone like the egg! Follow the Sunbeam Village sign. I’ll wait just inside, beside the path.',
+    path: '/audio/voice/pip/pip-nook-light-found-1.mp3',
+  },
+  'dialogue:pip-strange-egg-warm|dialogue-node:pip-strange-egg-warm-1': {
+    speakerId: 'character:pip',
+    text: 'The egg is warm now! Have another adventure somewhere in the valley, then come back to the cottage and check it again.',
+    path: '/audio/voice/pip/pip-strange-egg-warm-1.mp3',
+  },
+  'dialogue:pip-strange-egg-glowing|dialogue-node:pip-strange-egg-glowing-1': {
+    speakerId: 'character:pip',
+    text: 'It is glowing! Whatever is inside definitely likes hearing about your adventures. One more adventure might make something happen.',
+    path: '/audio/voice/pip/pip-strange-egg-glowing-1.mp3',
+  },
+  'dialogue:pip-strange-egg-cracking|dialogue-node:pip-strange-egg-cracking-1': {
+    speakerId: 'character:pip',
+    text: 'There is a tiny crack in the shell! Do one more adventure, then hurry back and inspect the egg. I think it is nearly ready.',
+    path: '/audio/voice/pip/pip-strange-egg-cracking-1.mp3',
+  },
+  'dialogue:pip-strange-egg-hatch-ready|dialogue-node:pip-strange-egg-hatch-ready-1': {
+    speakerId: 'character:pip',
+    text: 'The shell is wobbling! Go inside your cottage and check the nest. I think somebody is ready to meet you!',
+    path: '/audio/voice/pip/pip-strange-egg-hatch-ready-1.mp3',
+  },
+  'dialogue:pip-strange-egg-hatched|dialogue-node:pip-strange-egg-hatched-1': {
+    speakerId: 'character:pip',
+    text: 'Luma chose you! I knew that funny little feather trail was leading us to someone wonderful.',
+    path: '/audio/voice/pip/pip-strange-egg-hatched-1.mp3',
   },
   'dialogue:willow-moonflowers-intro|dialogue-node:willow-moonflowers-intro-1': WILLOW_OPENING,
   'dialogue:willow-moonflowers-intro|dialogue-node:willow-moonflowers-intro-2': {
@@ -167,6 +647,58 @@ export const VOICE_BINDINGS: Readonly<Record<string, VoiceBinding>> = {
     text: 'The water song is still here. Sometimes I stand quietly and try to spot which little sound it will use next.',
     path: '/audio/voice/ripple/ripple-brook-song-followup-1.mp3',
   },
+  'dialogue:willow-moonflowers-returning-followup|dialogue-node:willow-moonflowers-returning-followup-1':
+    {
+      speakerId: 'character:willow',
+      text: 'You came back! The moonflowers have been glowing all morning. I think they remember you too.',
+      path: '/audio/voice/willow/willow-moonflowers-returning-followup-1.mp3',
+    },
+  'dialogue:willow-moonflowers-good-friend-followup|dialogue-node:willow-moonflowers-good-friend-followup-1':
+    {
+      speakerId: 'character:willow',
+      text: 'There you are! I saved the brightest little patch for when you visited. It always makes me think of our adventure.',
+      path: '/audio/voice/willow/willow-moonflowers-good-friend-followup-1.mp3',
+    },
+  'dialogue:willow-cottage-visit|dialogue-node:willow-cottage-visit-1': {
+    speakerId: 'character:willow',
+    text: 'I hoped I might find you at home. After our moonflowers settled into the garden, I wanted to see the cottage they glow beside.',
+    path: '/audio/voice/willow/willow-cottage-visit-1.mp3',
+  },
+  'dialogue:willow-cottage-visit|dialogue-node:willow-cottage-visit-2': {
+    speakerId: 'character:willow',
+    text: 'It already feels peaceful here. I think a home grows a little at a time, just like a garden.',
+    path: '/audio/voice/willow/willow-cottage-visit-2.mp3',
+  },
+  'dialogue:willow-cottage-visit-decorated|dialogue-node:willow-cottage-visit-decorated-1': {
+    speakerId: 'character:willow',
+    text: 'Oh, you have been making this place your own! I love seeing the things you chose living beside the moonflower garden.',
+    path: '/audio/voice/willow/willow-cottage-visit-decorated-1.mp3',
+  },
+  'dialogue:willow-cottage-visit-decorated|dialogue-node:willow-cottage-visit-decorated-2': {
+    speakerId: 'character:willow',
+    text: 'That is the nicest thing about visiting a friend. Their home tells you little stories about them without saying a word.',
+    path: '/audio/voice/willow/willow-cottage-visit-decorated-2.mp3',
+  },
+  'dialogue:nova-cottage-visit|dialogue-node:nova-cottage-visit-1': {
+    speakerId: 'character:nova',
+    text: 'Surprise visit! Ever since our first Rainbow Run opened the way to Sunrise Sprint, I have wanted to see where my racing friend winds down.',
+    path: '/audio/voice/nova/nova-cottage-visit-1.mp3',
+  },
+  'dialogue:nova-cottage-visit|dialogue-node:nova-cottage-visit-2': {
+    speakerId: 'character:nova',
+    text: 'Very cosy. A perfect place to rest your hooves before we race again whenever you feel like it.',
+    path: '/audio/voice/nova/nova-cottage-visit-2.mp3',
+  },
+  'dialogue:nova-cottage-visit-ribbon|dialogue-node:nova-cottage-visit-ribbon-1': {
+    speakerId: 'character:nova',
+    text: 'You put a Rainbow Run prize on display! I knew I recognised that flash of ribbon the second I came through the door.',
+    path: '/audio/voice/nova/nova-cottage-visit-ribbon-1.mp3',
+  },
+  'dialogue:nova-cottage-visit-ribbon|dialogue-node:nova-cottage-visit-ribbon-2': {
+    speakerId: 'character:nova',
+    text: 'Now your cottage remembers the race too. That makes this feel like a proper racing-friend headquarters.',
+    path: '/audio/voice/nova/nova-cottage-visit-ribbon-2.mp3',
+  },
   // Provisional Marigold and Lumi audition scripts; exact registered prompt or line.
   'dialogue:marigold-picnic-waiting-for-cake|dialogue-node:marigold-picnic-waiting-for-cake-1': {
     speakerId: 'character:marigold',
@@ -262,13 +794,16 @@ export function resolveVoiceBinding(
   bindings: Readonly<Record<string, VoiceBinding>> = VOICE_BINDINGS,
   catalogue: readonly AudioCatalogueEntry[] = AUDIO_CATALOGUE,
 ): string | null {
-  if (
-    dialogueId === 'dialogue:world-conversation-short' ||
-    dialogueId === 'dialogue:world-conversation-choice'
-  )
-    return null;
-  const binding = bindings[`${dialogueId}|${node.id}`];
   const text = node.type === 'line' ? node.text : node.prompt;
+  if (dialogueId === 'dialogue:world-conversation-choice') return null;
+  const binding =
+    dialogueId === 'dialogue:world-conversation-short'
+      ? String(node.id) === 'world-conversation:short-line' && node.type === 'line'
+        ? SHORT_VOICE_BINDINGS.find(
+            (candidate) => candidate.speakerId === node.speakerId && candidate.text === text,
+          )
+        : undefined
+      : bindings[`${dialogueId}|${node.id}`];
   if (
     binding?.speakerId !== node.speakerId ||
     binding.text !== text ||

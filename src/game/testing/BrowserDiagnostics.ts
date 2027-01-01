@@ -127,6 +127,11 @@ export interface BrowserDiagnosticSnapshot {
 export interface BrowserDiagnosticsApi {
   snapshot(): BrowserDiagnosticSnapshot;
   sceneState(sceneKey: string): DiagnosticSceneState | null;
+  namedVisibleObjectPositions(sceneKey: string, objectName: string): { x: number; y: number }[];
+  namedObjects(
+    sceneKey: string,
+    objectName: string,
+  ): { width: number; height: number; objects: DiagnosticObjectSnapshot[] };
   performance(): FramePerformanceSnapshot;
   events(): readonly BrowserDiagnosticEvent[];
   resetPerformance(): void;
@@ -626,6 +631,43 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
         throw new Error('Rainbow Disc match diagnostics are unavailable.');
       }
       return scene.getDiagnosticMatchState();
+    },
+    // Position-only observation retains the snapshot's matching-object count and
+    // own visible flag, including nested containers, without allocating bounds,
+    // texture/facing, health or other snapshots on each animation frame.
+    namedVisibleObjectPositions: (sceneKey, objectName) => {
+      const scene = game.scene.getScene(sceneKey);
+      if (!scene?.scene.isActive()) return [];
+      const result: { x: number; y: number }[] = [];
+      const visit = (object: Phaser.GameObjects.GameObject): void => {
+        const inspectable = object as InspectableGameObject;
+        if (object.name === objectName && (inspectable.visible ?? true)) {
+          result.push({ x: finite(inspectable.x), y: finite(inspectable.y) });
+        }
+        if (object.type === 'Container') {
+          for (const child of (object as InspectableContainer).list ?? []) visit(child);
+        }
+      };
+      for (const object of scene.children.list) visit(object);
+      return result;
+    },
+    // Same traversal and object snapshot semantics as snapshot(), restricted to
+    // one name so polling and click projection don't serialize every tree/plant.
+    namedObjects: (sceneKey, objectName) => {
+      const scene = game.scene.getScene(sceneKey);
+      const objects: DiagnosticObjectSnapshot[] = [];
+      const visit = (gameObject: Phaser.GameObjects.GameObject, ancestorsVisible = true): void => {
+        const object = gameObject as InspectableGameObject;
+        if (gameObject.name === objectName)
+          objects.push(snapshotObject(gameObject, ancestorsVisible));
+        if (gameObject.type !== 'Container') return;
+        const effectiveVisible =
+          ancestorsVisible && (object.visible ?? true) && finite(object.alpha, 1) > 0;
+        for (const child of (gameObject as InspectableContainer).list ?? [])
+          visit(child, effectiveVisible);
+      };
+      if (scene?.scene.isActive()) for (const object of scene.children.list) visit(object);
+      return { width: Number(game.config.width), height: Number(game.config.height), objects };
     },
     // Read a single rendered sprite without traversing every object in the scene.
     arcadeSpriteMotion: (sceneKey, objectName) => {

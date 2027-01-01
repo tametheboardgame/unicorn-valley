@@ -9,7 +9,6 @@ import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
 import type { BrowserDiagnosticsApi } from '../../src/game/testing/BrowserDiagnostics';
 import {
-  type BrowserDiagnosticSnapshot,
   clickNamedObject,
   waitForNamedObject,
   waitForReadySceneSnapshot,
@@ -55,14 +54,11 @@ const find = (page: Page, key: string, name: string) =>
     ({ key, name }) => {
       const api = (
         window as typeof window & {
-          __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
+          __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi;
         }
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
       if (!api) throw new Error('Missing browser diagnostics');
-      return api
-        .snapshot()
-        .scenes.find((s) => s.key === key)
-        ?.objects.find((o) => o.name === name && o.visible);
+      return api.namedObjects(key, name).objects.find((o) => o.name === name && o.visible);
     },
     { key, name },
   );
@@ -247,9 +243,8 @@ async function waitForLookoutGuidance(page: Page, words: string) {
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
       return api
-        ?.snapshot()
-        .scenes.find(({ key }) => key === mill)
-        ?.objects.some(
+        ?.namedObjects(mill, 'world-feedback-guidance-text')
+        .objects.some(
           (o) => o.name === 'world-feedback-guidance-text' && o.visible && o.text?.includes(words),
         );
     },

@@ -3,7 +3,7 @@ import { AUDIO_CATALOGUE, type AudioCatalogueEntry } from '../generated/audioCat
 import { DialogueSession } from '../game/dialogue/DialogueSession';
 import type { DialogueNode } from './contentTypes';
 import { dialogueRegistry } from './registries';
-import { resolveVoiceBinding, VOICE_BINDINGS } from './voiceBindings';
+import { resolveVoiceBinding, SHORT_VOICE_BINDINGS, VOICE_BINDINGS } from './voiceBindings';
 
 function catalogueEntry(path: string): AudioCatalogueEntry {
   return { id: `voice:${path.slice('/audio/voice/'.length, -4)}`, path };
@@ -157,8 +157,8 @@ describe('SOUND static voice binding', () => {
         'dialogue:willow-moonflowers-prepared|dialogue-node:willow-moonflowers-prepared-5'
       ].path,
     );
-    expect(Object.keys(VOICE_BINDINGS)).toHaveLength(47);
-    expect(plannedCatalogue).toHaveLength(45);
+    expect(Object.keys(VOICE_BINDINGS)).toHaveLength(82);
+    expect(plannedCatalogue).toHaveLength(80);
   });
 
   it('qualifies complete canonical reminder, result and follow-up routes for the same three voices', () => {
@@ -239,6 +239,108 @@ describe('SOUND static voice binding', () => {
     }
   });
 
+  it('covers all non-diagnostic registered Pip lines with a frozen matching binding', () => {
+    const routes = dialogueRegistry
+      .values()
+      .filter((dialogue) => dialogue.id.startsWith('dialogue:pip-'));
+    const lines = routes.flatMap((dialogue) =>
+      dialogue.nodes
+        .filter((node) => node.speakerId === 'character:pip')
+        .map((node) => ({ dialogue, node })),
+    );
+    expect(lines).toHaveLength(22);
+    for (const { dialogue, node } of lines) {
+      expect(resolveVoiceBinding(dialogue.id, node)).toMatch(/^\/audio\/voice\/pip\//);
+    }
+  });
+
+  it('allows only exact fixed authored Pip short messages, never arbitrary text or wrong speakers', () => {
+    const pipShort = SHORT_VOICE_BINDINGS.filter((item) => item.speakerId === 'character:pip');
+    expect(pipShort).toHaveLength(10);
+    const catalogue = AUDIO_CATALOGUE;
+    for (const item of pipShort) {
+      const short = {
+        ...node,
+        id: 'world-conversation:short-line' as typeof node.id,
+        text: item.text,
+      };
+      expect(
+        resolveVoiceBinding('dialogue:world-conversation-short', short, VOICE_BINDINGS, catalogue),
+      ).toBe(item.path);
+      expect(
+        resolveVoiceBinding(
+          'dialogue:world-conversation-short',
+          { ...short, text: `${short.text}!` },
+          VOICE_BINDINGS,
+          catalogue,
+        ),
+      ).toBeNull();
+      expect(
+        resolveVoiceBinding(
+          'dialogue:world-conversation-short',
+          { ...short, speakerId: 'character:willow' },
+          VOICE_BINDINGS,
+          catalogue,
+        ),
+      ).toBeNull();
+      expect(
+        resolveVoiceBinding('dialogue:world-conversation-short', short, VOICE_BINDINGS, []),
+      ).toBeNull();
+    }
+  });
+
+  it('covers every registered Willow and Nova line', () => {
+    const speakers = ['character:willow', 'character:nova'];
+    const lines = dialogueRegistry
+      .values()
+      .flatMap((dialogue) =>
+        dialogue.nodes
+          .filter((node) => speakers.includes(node.speakerId))
+          .map((node) => ({ dialogue, node })),
+      );
+    expect(lines).toHaveLength(33);
+    for (const { dialogue, node } of lines) {
+      expect(resolveVoiceBinding(dialogue.id, node)).toMatch(/^\/audio\/voice\/(willow|nova)\//);
+    }
+  });
+
+  it('matches every authored short resident line and alias to its exact existing local asset', () => {
+    const keys = new Set<string>();
+    for (const binding of SHORT_VOICE_BINDINGS) {
+      const key = JSON.stringify([binding.speakerId, binding.text]);
+      expect(keys.has(key), key).toBe(false);
+      keys.add(key);
+      const current = {
+        ...node,
+        id: 'world-conversation:short-line' as typeof node.id,
+        speakerId: binding.speakerId as typeof node.speakerId,
+        text: binding.text,
+      };
+      expect(resolveVoiceBinding('dialogue:world-conversation-short', current)).toBe(binding.path);
+      expect(
+        resolveVoiceBinding('dialogue:world-conversation-short', {
+          ...current,
+          text: `${current.text}!`,
+        }),
+      ).toBeNull();
+      expect(
+        resolveVoiceBinding('dialogue:world-conversation-short', current, VOICE_BINDINGS, []),
+      ).toBeNull();
+    }
+  });
+
+  it('voices every registered Pebble story line from the newly available local recording', () => {
+    const lines = dialogueRegistry
+      .values()
+      .flatMap((dialogue) =>
+        dialogue.nodes
+          .filter((node) => node.speakerId === 'character:pebble')
+          .map((node) => ({ dialogue, node })),
+      );
+    expect(lines).toHaveLength(7);
+    for (const { dialogue, node } of lines)
+      expect(resolveVoiceBinding(dialogue.id, node)).toMatch(/^\/audio\/voice\/pebble\//);
+  });
   it('rejects generic dynamic identities and external paths', () => {
     for (const generic of [
       'dialogue:world-conversation-short',

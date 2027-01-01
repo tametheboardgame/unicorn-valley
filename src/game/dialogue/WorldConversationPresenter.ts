@@ -220,9 +220,8 @@ export class WorldConversationPresenter {
       characterRegistry.get(node.speakerId).name;
     const dialogueId = active.session.getDialogueId();
     // Keep the expanding exact-text binding registry out of first-playable
-    // assets. Generic runtime messages remain immediately text-only.
+    // assets. Only frozen, exact text matches may play authored short-line audio.
     const voicePath =
-      dialogueId === 'dialogue:world-conversation-short' ||
       dialogueId === 'dialogue:world-conversation-choice'
         ? null
         : import('../../content/voiceBindings').then(({ resolveVoiceBinding }) =>

@@ -47,3 +47,19 @@ The final lazy-route integrated native run passed 10 cases, including the approv
 Marigold's Picnic and Lumi's Starwell additionally receive 14 provisional stock-voice recordings: the prerequisite conversation, real prompt, three distinct choices and their exact follow-ups, and the Woods intro and return. The catalogue now contains 97 MP3s; this new cast is solely a preview audition and preserves the original scripts and save/quest effects. See [manifest](SOUND-VOICE-PICNIC-STARWELL-ASSETS.json).
 
 Final cast native tests passed all five new real paths (Marigold prerequisite, three distinct theme choices, Lumi Starwell), and strict final combined performance remains within 555.2/560 KiB and 112/112 chunks. The Marigold/Lumi audition can be reviewed with the 19 follow-up clips, 18 previous new effects, interaction fix and lazy voice cancellation on one independent preview; no production authorization inferred.
+
+### Returning friends and cottage visits
+
+Ten additional Willow/Nova authored clips are now bound to all remaining registered lines for these two characters, including real optional visits following friendship/story conditions. The visitor manager uses the shared exact lazy resolver; closing, advance and scene cleanup cancel speech. Native Willow and Nova visits passed (two lines each), and the exact binding unit checks verify all 33 registered lines. The existing owner-approved cast remains intact. Pebble is still text-only following the unavailable stock voice response.
+
+### Pip complete authored pack
+
+All 22 non-diagnostic registered Pip lines (including the accepted original welcome) and ten fixed quest handoffs have authored audio. The new 31 clips use the original deterministic same-day cast selector and corrected pacing, continuity-supported by an actual new line compared with both original pilot voices. Frozen short conversations match the exact speaker and caption, never arbitrary text. The original welcome recording remains unchanged.
+
+All 31 Pip media files (plus untouched original welcome) are locally catalogued and decoded. All three actual native Pip routes passed, including the short Sunbeam handoff with a story-consistent fixture; exact audio/caption cancellation verified. The initial fixture was corrected rather than weakening modality or speaker assertions. Core cast and Pip checks now cover all 33 Willow/Nova and 22 non-diagnostic Pip registered lines, plus 10 fixed short handoffs.
+
+### First resident batch
+
+Forty-eight new, mastered original clips: Pebble's seven registered lines, Echo's 22 fixed dialogue lines, Maple's ten and Tansy's nine. Distinct vetted public-stock candidates, source-caption and speaker checks, verified character/resident aliases. Earlier accepted voices, music and adventure state remain unchanged.
+
+Local resident QA passed all four actual native quest-introduction routes and the existing complete Grotto note sequence; 1,424 units, 107 policy tests, architecture and project contract passed. Startup budget 556.4/560 KiB, 112/112 JS chunks, largest lazy 31.7/32 KiB. Prior remote full CI reported a marginal Crystal Brook settled-frame miss, a Wiggle arrival wait, and cumulative timeouts on Picnic Hill and Windmill. The combined draft now checks Brook persistent visuals immediately on committed saves with a bounded 100 ms fallback instead of decoding saved progress on every frame. Targeted read-only diagnostics preserve the same actual coordinates, names, visibility/count, interactive hit projection and assertions while avoiding full-scene serialization during polling. Local performance sampling on this heavily loaded cloud executor timed out before its initial baseline, and the Wiggle journey exceeded its existing overall budget before the final arrival check. No thresholds were relaxed; exact-head remote requalification is required. No production release.

@@ -150,10 +150,19 @@ export class CottageFriendVisitManager {
     }
 
     const speaker = characterRegistry.get(node.speakerId);
-    this.dialogueCard?.show(node, speaker.name, (choice) => {
-      this.dialogueSession?.choose(choice.id);
-      this.refreshDialogue();
-    });
+    const dialogueId = this.dialogueSession.getDialogueId();
+    const voicePath = import('../../content/voiceBindings').then(({ resolveVoiceBinding }) =>
+      resolveVoiceBinding(dialogueId, node),
+    );
+    this.dialogueCard?.show(
+      node,
+      speaker.name,
+      (choice) => {
+        this.dialogueSession?.choose(choice.id);
+        this.refreshDialogue();
+      },
+      voicePath,
+    );
   }
 
   private renderVisitor(visit: ResolvedFriendVisit): void {

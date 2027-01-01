@@ -227,6 +227,94 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/sfx/world/village-chime.mp3"
   },
   {
+    "id": "voice:echo/echo-short-02dfd4b6cc6f",
+    "path": "/audio/voice/echo/echo-short-02dfd4b6cc6f.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-0a25942d6305",
+    "path": "/audio/voice/echo/echo-short-0a25942d6305.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-125f531ddbe8",
+    "path": "/audio/voice/echo/echo-short-125f531ddbe8.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-2021a179f74e",
+    "path": "/audio/voice/echo/echo-short-2021a179f74e.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-20d6efa85d94",
+    "path": "/audio/voice/echo/echo-short-20d6efa85d94.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-2a8ed4e0465d",
+    "path": "/audio/voice/echo/echo-short-2a8ed4e0465d.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-2c249c9bf0d5",
+    "path": "/audio/voice/echo/echo-short-2c249c9bf0d5.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-316f7f265737",
+    "path": "/audio/voice/echo/echo-short-316f7f265737.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-3f5ea61254b6",
+    "path": "/audio/voice/echo/echo-short-3f5ea61254b6.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-43bd2ff0f645",
+    "path": "/audio/voice/echo/echo-short-43bd2ff0f645.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-4deb3e8d043a",
+    "path": "/audio/voice/echo/echo-short-4deb3e8d043a.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-54e0b5eaeb2a",
+    "path": "/audio/voice/echo/echo-short-54e0b5eaeb2a.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-8a6f6de7c029",
+    "path": "/audio/voice/echo/echo-short-8a6f6de7c029.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-95b943e61177",
+    "path": "/audio/voice/echo/echo-short-95b943e61177.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-a3d93d858616",
+    "path": "/audio/voice/echo/echo-short-a3d93d858616.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-ae6c7d9d6a58",
+    "path": "/audio/voice/echo/echo-short-ae6c7d9d6a58.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-cc7fe23eaab0",
+    "path": "/audio/voice/echo/echo-short-cc7fe23eaab0.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-d0f79bc8d4be",
+    "path": "/audio/voice/echo/echo-short-d0f79bc8d4be.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-d1dfe65d32d8",
+    "path": "/audio/voice/echo/echo-short-d1dfe65d32d8.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-dcfdace1662a",
+    "path": "/audio/voice/echo/echo-short-dcfdace1662a.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-ea2d0132742e",
+    "path": "/audio/voice/echo/echo-short-ea2d0132742e.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-ff4df06be264",
+    "path": "/audio/voice/echo/echo-short-ff4df06be264.mp3"
+  },
+  {
     "id": "voice:lumi/lumi-starwell-followup-1",
     "path": "/audio/voice/lumi/lumi-starwell-followup-1.mp3"
   },
@@ -241,6 +329,46 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "voice:lumi/lumi-starwell-intro-3",
     "path": "/audio/voice/lumi/lumi-starwell-intro-3.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-1c7339cc4849",
+    "path": "/audio/voice/maple/maple-short-1c7339cc4849.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-2c02fccf6238",
+    "path": "/audio/voice/maple/maple-short-2c02fccf6238.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-2e7209a7176e",
+    "path": "/audio/voice/maple/maple-short-2e7209a7176e.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-43b1687a7523",
+    "path": "/audio/voice/maple/maple-short-43b1687a7523.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-5d9c58d2b0f3",
+    "path": "/audio/voice/maple/maple-short-5d9c58d2b0f3.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-7383aa280b4c",
+    "path": "/audio/voice/maple/maple-short-7383aa280b4c.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-ae330102ea2f",
+    "path": "/audio/voice/maple/maple-short-ae330102ea2f.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-b1d244bd2280",
+    "path": "/audio/voice/maple/maple-short-b1d244bd2280.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-db2a11c8946e",
+    "path": "/audio/voice/maple/maple-short-db2a11c8946e.mp3"
+  },
+  {
+    "id": "voice:maple/maple-short-f70397ca2f2f",
+    "path": "/audio/voice/maple/maple-short-f70397ca2f2f.mp3"
   },
   {
     "id": "voice:marigold/marigold-picnic-followup-1",
@@ -283,6 +411,22 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/voice/marigold/marigold-picnic-waiting-for-cake-1.mp3"
   },
   {
+    "id": "voice:nova/nova-cottage-visit-1",
+    "path": "/audio/voice/nova/nova-cottage-visit-1.mp3"
+  },
+  {
+    "id": "voice:nova/nova-cottage-visit-2",
+    "path": "/audio/voice/nova/nova-cottage-visit-2.mp3"
+  },
+  {
+    "id": "voice:nova/nova-cottage-visit-ribbon-1",
+    "path": "/audio/voice/nova/nova-cottage-visit-ribbon-1.mp3"
+  },
+  {
+    "id": "voice:nova/nova-cottage-visit-ribbon-2",
+    "path": "/audio/voice/nova/nova-cottage-visit-ribbon-2.mp3"
+  },
+  {
     "id": "voice:nova/nova-first-race-followup-1",
     "path": "/audio/voice/nova/nova-first-race-followup-1.mp3"
   },
@@ -319,6 +463,158 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/voice/nova/nova-first-race-result-win-2.mp3"
   },
   {
+    "id": "voice:pebble/pebble-odd-things-followup-1",
+    "path": "/audio/voice/pebble/pebble-odd-things-followup-1.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-odd-things-intro-1",
+    "path": "/audio/voice/pebble/pebble-odd-things-intro-1.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-odd-things-intro-2",
+    "path": "/audio/voice/pebble/pebble-odd-things-intro-2.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-odd-things-intro-3",
+    "path": "/audio/voice/pebble/pebble-odd-things-intro-3.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-odd-things-reminder-1",
+    "path": "/audio/voice/pebble/pebble-odd-things-reminder-1.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-odd-things-return-1",
+    "path": "/audio/voice/pebble/pebble-odd-things-return-1.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-odd-things-return-2",
+    "path": "/audio/voice/pebble/pebble-odd-things-return-2.mp3"
+  },
+  {
+    "id": "voice:pip/pip-found-sparkle",
+    "path": "/audio/voice/pip/pip-found-sparkle.mp3"
+  },
+  {
+    "id": "voice:pip/pip-next-mystery",
+    "path": "/audio/voice/pip/pip-next-mystery.mp3"
+  },
+  {
+    "id": "voice:pip/pip-nook-light-found-1",
+    "path": "/audio/voice/pip/pip-nook-light-found-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-cracking-1",
+    "path": "/audio/voice/pip/pip-strange-egg-cracking-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-egg-1",
+    "path": "/audio/voice/pip/pip-strange-egg-egg-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-feather-1",
+    "path": "/audio/voice/pip/pip-strange-egg-feather-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-found-1",
+    "path": "/audio/voice/pip/pip-strange-egg-found-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-glowing-1",
+    "path": "/audio/voice/pip/pip-strange-egg-glowing-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-hatch-ready-1",
+    "path": "/audio/voice/pip/pip-strange-egg-hatch-ready-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-hatched-1",
+    "path": "/audio/voice/pip/pip-strange-egg-hatched-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-intro-1",
+    "path": "/audio/voice/pip/pip-strange-egg-intro-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-intro-2",
+    "path": "/audio/voice/pip/pip-strange-egg-intro-2.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-intro-3",
+    "path": "/audio/voice/pip/pip-strange-egg-intro-3.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-moss-1",
+    "path": "/audio/voice/pip/pip-strange-egg-moss-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-return-1",
+    "path": "/audio/voice/pip/pip-strange-egg-return-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-return-2",
+    "path": "/audio/voice/pip/pip-strange-egg-return-2.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-searching-1",
+    "path": "/audio/voice/pip/pip-strange-egg-searching-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-tracks-1",
+    "path": "/audio/voice/pip/pip-strange-egg-tracks-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-strange-egg-warm-1",
+    "path": "/audio/voice/pip/pip-strange-egg-warm-1.mp3"
+  },
+  {
+    "id": "voice:pip/pip-welcome-explore",
+    "path": "/audio/voice/pip/pip-welcome-explore.mp3"
+  },
+  {
+    "id": "voice:pip/pip-welcome-home",
+    "path": "/audio/voice/pip/pip-welcome-home.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-01",
+    "path": "/audio/voice/pip/pip-world-handoff-01.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-02",
+    "path": "/audio/voice/pip/pip-world-handoff-02.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-03",
+    "path": "/audio/voice/pip/pip-world-handoff-03.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-04",
+    "path": "/audio/voice/pip/pip-world-handoff-04.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-05",
+    "path": "/audio/voice/pip/pip-world-handoff-05.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-06",
+    "path": "/audio/voice/pip/pip-world-handoff-06.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-07",
+    "path": "/audio/voice/pip/pip-world-handoff-07.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-08",
+    "path": "/audio/voice/pip/pip-world-handoff-08.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-09",
+    "path": "/audio/voice/pip/pip-world-handoff-09.mp3"
+  },
+  {
+    "id": "voice:pip/pip-world-handoff-10",
+    "path": "/audio/voice/pip/pip-world-handoff-10.mp3"
+  },
+  {
     "id": "voice:pip/welcome-hello",
     "path": "/audio/voice/pip/welcome-hello.mp3"
   },
@@ -347,12 +643,68 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/voice/ripple/ripple-brook-song-return-2.mp3"
   },
   {
+    "id": "voice:tansy/tansy-short-1cae60b909a7",
+    "path": "/audio/voice/tansy/tansy-short-1cae60b909a7.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-short-2c7f12a5924c",
+    "path": "/audio/voice/tansy/tansy-short-2c7f12a5924c.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-short-5bd3cb9c472b",
+    "path": "/audio/voice/tansy/tansy-short-5bd3cb9c472b.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-short-7e0889580072",
+    "path": "/audio/voice/tansy/tansy-short-7e0889580072.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-short-8460265aa735",
+    "path": "/audio/voice/tansy/tansy-short-8460265aa735.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-short-949a419f1f5d",
+    "path": "/audio/voice/tansy/tansy-short-949a419f1f5d.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-short-9a66bdce8b6d",
+    "path": "/audio/voice/tansy/tansy-short-9a66bdce8b6d.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-short-9bfe84fd7efb",
+    "path": "/audio/voice/tansy/tansy-short-9bfe84fd7efb.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-short-bb50b8b4c0b9",
+    "path": "/audio/voice/tansy/tansy-short-bb50b8b4c0b9.mp3"
+  },
+  {
+    "id": "voice:willow/willow-cottage-visit-1",
+    "path": "/audio/voice/willow/willow-cottage-visit-1.mp3"
+  },
+  {
+    "id": "voice:willow/willow-cottage-visit-2",
+    "path": "/audio/voice/willow/willow-cottage-visit-2.mp3"
+  },
+  {
+    "id": "voice:willow/willow-cottage-visit-decorated-1",
+    "path": "/audio/voice/willow/willow-cottage-visit-decorated-1.mp3"
+  },
+  {
+    "id": "voice:willow/willow-cottage-visit-decorated-2",
+    "path": "/audio/voice/willow/willow-cottage-visit-decorated-2.mp3"
+  },
+  {
     "id": "voice:willow/willow-moonflowers-followup-1",
     "path": "/audio/voice/willow/willow-moonflowers-followup-1.mp3"
   },
   {
     "id": "voice:willow/willow-moonflowers-friend-followup-1",
     "path": "/audio/voice/willow/willow-moonflowers-friend-followup-1.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-good-friend-followup-1",
+    "path": "/audio/voice/willow/willow-moonflowers-good-friend-followup-1.mp3"
   },
   {
     "id": "voice:willow/willow-moonflowers-intro-1",
@@ -393,6 +745,10 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "voice:willow/willow-moonflowers-return-3",
     "path": "/audio/voice/willow/willow-moonflowers-return-3.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-returning-followup-1",
+    "path": "/audio/voice/willow/willow-moonflowers-returning-followup-1.mp3"
   },
 ] as const satisfies readonly AudioCatalogueEntry[];
 
