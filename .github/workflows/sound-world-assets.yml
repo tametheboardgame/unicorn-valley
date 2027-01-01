@@ -1,0 +1,128 @@
+name: Everhorn bounded world sound assets
+on:
+  push:
+    branches: [agent/sound-world-assets-20270101]
+    paths: [.github/workflows/sound-world-assets.yml]
+permissions: {}
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/agent/sound-world-assets-20270101' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Generate approved original game assets only
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          mkdir -p game-audio
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEJTCCAo2gAwIBAgIUQsTkY3wL32m4a+YfuHhK+JVBMhkwDQYJKoZIhvcNAQEL
+          BQAwIjEgMB4GA1UEAwwXRXZlcmhvcm4gcGlsb3QgdHJhbnNmZXIwHhcNMjcwMTAx
+          MTE0NDIzWhcNMjcwMTE1MTE0NDIzWjAiMSAwHgYDVQQDDBdFdmVyaG9ybiBwaWxv
+          dCB0cmFuc2ZlcjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKxiwc6M
+          H4BDIbHcwq5I9AeQoK+BeGNSTH4iJcOKAZaTe8ydTqJ4QmD3MazqhJwkFrc9xpEM
+          1xQbbGR1dZHmieYPvMriA3pj3HCNaq2Z/+AV/+X8jdiIlWOpAeb5WyHpWJR38bXr
+          X1Ehvc95R9et9wd7JOQ8kwbXMXyDI8cYZcSEg1NLHkwLZYufwQgrZEz3wik/QnV/
+          x7wfObY/1V3Y+7ERzzBoeCKu73Ezj54HDnYR5T0naSrLPXp0LL+imd1J6NKgh42m
+          pHOx3jrbxFWG+884FmeGCo0n2zkyXKK20cmFxPOOxU4eBDZjXLdIpcAqU6RJEZTd
+          YemIxBjUDuOAXs7bhUmftq4Kk+2tntRbdLAM1DO9I6yy8zbsGTu+V3gwN1ELHIiy
+          SPD5AvQiSyrKFJ/wBXVX6LTYdrqQX/AwpEoGknDdBn69ibjLCHRlQtB+Sd7F0fkp
+          yq03dfkN421En+2XyBxunFb09rFcO1thrJ535VjxzEOCnx/WvMzykjWwuwIDAQAB
+          o1MwUTAdBgNVHQ4EFgQUjg+nAKaXM1TyLSM0pYt67cQVyGIwHwYDVR0jBBgwFoAU
+          jg+nAKaXM1TyLSM0pYt67cQVyGIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
+          AQsFAAOCAYEApSnwzD6nYo7E3I2t/gqwGHVXCYcYM8tNSMeNAqFhikN2yKJ831rA
+          IrA50svor72dQ9509SPONJe6AKIf333sKXk24Z++atrdlpGl20lFdyXLYZZUeAdy
+          E66EOp6/NiQmusSZfo/okBSlMet1IlbvcueXCmK8qRhmGBD6D5pCEasbOoZctO5P
+          JaqYijL04uPUu+OWjlBPR3FQ/w/gpmhPGLPhE1wQ4JW6SAGCRrk+6xlYRIw1m0Lc
+          7wYOV5i6GKS2xP/j3gzOoMvr/CKcVeqCDLp5P8seY6Nej1iaL12WBWdKOk524yjp
+          nIb97HjwapjY2UqE1D4yt9qMLvYGiwyH4ix5Nx5kRgQdNCHeHtj190JaKRO5N/KU
+          clrB3ZlfJ8xAMu4xaRcFwTwRj1UJbIWs5U96pE887r9U7dv9l526vpTRKB6MiB14
+          SDeLLe8fnYGBeQ+1DBSCNX38A7ksky8OUqOOvqjJyctNCq4b0y+cCDIZZQ9sYyif
+          p50smbL7Gxl7
+          -----END CERTIFICATE-----
+          PEM
+          python3 - <<'PY'
+          import json, os, sys, re, urllib.request, urllib.error, urllib.parse
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              sys.exit("Missing scoped secret.")
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path, payload=None):
+              try:
+                  headers={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+                  data=None if payload is None else json.dumps(payload).encode()
+                  if data is not None:
+                      headers["Content-Type"]="application/json"
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,headers=headers,data=data,method="GET" if data is None else "POST")
+                  with opener.open(req,timeout=70) as r:
+                      body=r.read(8_000_001)
+                      if len(body)>8_000_000:
+                          raise RuntimeError("Unexpected response size.")
+                      if payload is None:
+                          return json.loads(body)
+                      if r.headers.get_content_type() not in ("audio/mpeg","audio/mp3") or len(body)<1000:
+                          raise RuntimeError("Unexpected audio response.")
+                      cost=r.headers.get("character-cost")
+                      return body,int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("API HTTP "+str(exc.code)) from None
+              except (ValueError,OSError):
+                  raise RuntimeError("API connection/response error.") from None
+          def included_remaining():
+              sub=api("/v1/user/subscription")
+              # Never disclose the account data to logs or artifacts.
+              if sub.get("tier") not in ("starter","creator","pro","scale","business","enterprise"):
+                  raise RuntimeError("Paid eligible tier not confirmed.")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if not isinstance(count,int) or not isinstance(limit,int):
+                  raise RuntimeError("Included allowance not confirmed.")
+              return limit-count
+          if included_remaining()<7000:
+              sys.exit("Insufficient included allowance with safety buffer.")
+          # Requested original ambient textures and semantic event cues only.
+          tasks=json.loads(r'''[["meadow.mp3",10,true,"A quiet open spring meadow: steady soft breeze rustling short grass, a few very distant natural skylark chirps, calm continuous natural ambience without abrupt events. No speech, music or melody."],["hearth.mp3",10,true,"A small cozy indoor wood-burning hearth, gentle steady soft dry crackling embers, close and warm, no dramatic pops, no voices, no music."],["fountain.mp3",10,true,"A small magical village stone fountain babbling gently into a shallow basin, steady soft splashing water from a single close source, no voices, no music."],["cascade.mp3",10,true,"A clear woodland stream cascading gently over a little rocky waterfall, fuller water than a small brook but calm, steady continuous water texture, no crashing peaks, no voices, no music."],["cavern.mp3",10,true,"An empty friendly underground crystal cavern, soft spacious room tone with occasional tiny water droplets and subtle natural reflections, no scary drones, voices or music."],["woodland.mp3",10,true,"A tranquil enchanted woodland in late afternoon, soft wind rustling leafy canopy and sparse distant natural insects and birds, gentle continuous texture, no dramatic events, no music or speech."],["surf.mp3",10,true,"Gentle small sea waves lapping a sandy beach with soft foam and faint salt breeze, natural rolling ambient texture without dramatic splashes, no beach crowds, no music or voices."],["dialogue.mp3",0.5,false,"One soft friendly rounded tactile acknowledgement click, unobtrusive and very short, non-musical, no speech."],["quest-complete.mp3",1.3,false,"A single soft magical burst of glittering crystal shimmers, rewarding rounded sparkle with gentle decay, no musical notes or tune, no voice."],["friendship.mp3",0.9,false,"One gentle warm fantasy game shimmer like delicate airy sparkles forming a little heart, no voiced sound, no musical notes or melody."],["door.mp3",0.8,false,"A small cottage wooden door latch opening and light wooden movement, close dry sound, gentle not dramatic, one event."],["decoration.mp3",0.8,false,"One satisfying soft wooden object placed on a shelf, tiny tactile tap followed by faint magical sparkle, no music or speech."],["race-countdown.mp3",0.5,false,"One isolated concise soft cartoon racing start-light tick with a bright tactile digital transient, no musical sequence, no voice, fast decay."],["race-go.mp3",0.5,false,"One isolated energetic cartoon race start cue, airy bright swoosh and brief positive tactile pop, no tune, no voice, fast decay."],["race-jump.mp3",0.6,false,"One brief springy cartoon jump whoosh, friendly rounded airy motion, no voice or music."],["race-boost.mp3",0.8,false,"One short rushing airy acceleration boost with magical sparkle, clean rounded transient, no musical notes, no voice."],["race-impact.mp3",0.5,false,"One soft comic bump against a padded obstacle, playful rounded low impact not startling, no voice or music."],["race-finish.mp3",1.3,false,"One short satisfying celebratory confetti burst and airy magical glitter fizz, no cheering, no voice, no musical jingle or melody."]]''')
+          used=0
+          allowed=6000
+          failed=False
+          for name,duration,loop,prompt in tasks:
+              try:
+                  estimated=int(duration*40+0.999)
+                  guard=max(estimated*2,100)
+                  if used+guard>allowed or included_remaining()<2000+guard:
+                      raise RuntimeError("Included cost guard stopped batch.")
+                  print("Generating "+name,flush=True)
+                  payload={"text":prompt,"duration_seconds":duration,"model_id":"eleven_text_to_sound_v3","loop":loop,"prompt_influence":0.4}
+                  content,cost=api("/v1/sound-generation?output_format=mp3_44100_128",payload)
+                  Path("game-audio",name).write_bytes(content)
+                  used+=max(estimated,cost or estimated)
+                  if cost is not None and cost>guard:
+                      raise RuntimeError("Unexpected generation cost; remaining requests stopped.")
+              except RuntimeError as exc:
+                  print("Batch stopped: "+str(exc),flush=True)
+                  failed=True
+                  break
+          print("Batch stopped safely." if failed else "All requested original game sounds generated.")
+          PY
+          if [ -n "$(find game-audio -name '*.mp3' -print -quit)" ]; then
+            tar -C game-audio -cf game-audio.tar .
+            openssl cms -encrypt -binary -aes256 -outform DER -in game-audio.tar -out game-audio.der recipient.pem
+            rm -rf game-audio game-audio.tar
+          else
+            echo "No new audio assets to transfer."
+            exit 1
+          fi
+      - name: Upload encrypted newly generated game audio only
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-everhorn-world-game-audio
+          path: ${{ runner.temp }}/game-audio.der
+          retention-days: 1
+          if-no-files-found: error
