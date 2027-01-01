@@ -85,6 +85,7 @@ export class VerticalSliceAudio {
   private musicElement: HTMLAudioElement | null = null;
   private musicTrackId: string | null = null;
   private musicPlaylistKey: string | null = null;
+  private activeVoice: HTMLAudioElement | null = null;
   private readonly fadingTracks = new Set<HTMLAudioElement>();
   private readonly activeEffects = new Set<HTMLAudioElement>();
   private readonly settingsListeners = new Set<(settings: AudioSettings) => void>();
@@ -107,6 +108,11 @@ export class VerticalSliceAudio {
     if (this.settings.muted || !this.settings.sfxEnabled) {
       for (const effect of this.activeEffects) effect.pause();
       this.activeEffects.clear();
+    }
+    if (this.settings.muted || !this.settings.voiceEnabled || this.settings.voiceVolume === 0) {
+      this.stopVoice();
+    } else if (this.activeVoice) {
+      this.activeVoice.volume = this.voiceElementTargetVolume();
     }
     if (this.musicElement) this.musicElement.volume = this.musicElementTargetVolume();
     if (
@@ -169,6 +175,50 @@ export class VerticalSliceAudio {
     void this.playAuthoredSfx(kind).then((played) => {
       if (!played) void this.unlock().then(() => this.playProceduralSfx(kind));
     });
+  }
+
+  /** Play only a locally catalogued voice clip. No provider calls or dynamic speech. */
+  public playVoice(path: string): boolean {
+    this.stopVoice();
+    if (
+      typeof Audio === 'undefined' ||
+      this.settings.muted ||
+      !this.settings.voiceEnabled ||
+      this.settings.voiceVolume === 0 ||
+      (typeof document !== 'undefined' && document.hidden) ||
+      !/^\/audio\/voice\/[a-z0-9/-]+\.mp3$/.test(path)
+    )
+      return false;
+    const voice = new Audio(path);
+    voice.volume = this.voiceElementTargetVolume();
+    const release = () => {
+      if (this.activeVoice === voice) this.stopVoice();
+    };
+    this.activeVoice = voice;
+    voice.addEventListener('ended', release, { once: true });
+    voice.addEventListener('error', release, { once: true });
+    void voice.play().then(() => {
+      if (this.activeVoice !== voice) {
+        voice.pause();
+        return;
+      }
+      if (this.musicElement) this.musicElement.volume = this.musicElementTargetVolume();
+    }, release);
+    return true;
+  }
+
+  public stopVoice(): void {
+    const voice = this.activeVoice;
+    if (!voice) return;
+    this.activeVoice = null;
+    voice.pause();
+    if (this.musicElement) this.musicElement.volume = this.musicElementTargetVolume();
+  }
+
+  private voiceElementTargetVolume(): number {
+    return this.settings.muted || !this.settings.voiceEnabled
+      ? 0
+      : this.settings.masterVolume * this.settings.voiceVolume;
   }
 
   public playNpcReaction(_characterId: string, _reaction?: string): void {
@@ -303,7 +353,12 @@ export class VerticalSliceAudio {
   }
 
   private musicElementTargetVolume(): number {
-    return this.settings.muted ? 0 : this.settings.masterVolume * this.settings.musicVolume * 0.72;
+    return this.settings.muted
+      ? 0
+      : this.settings.masterVolume *
+          this.settings.musicVolume *
+          0.72 *
+          (this.activeVoice && !this.activeVoice.paused ? 0.35 : 1);
   }
 
   private async playAuthoredSfx(kind: VerticalSliceSfx): Promise<boolean> {
@@ -400,6 +455,7 @@ export class VerticalSliceAudio {
     if (typeof document === 'undefined') return;
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
+        this.stopVoice();
         this.stopProceduralLoops();
         this.pauseMusicForVisibility();
         if (this.context?.state === 'running') void this.context.suspend().catch(() => undefined);

@@ -21,3 +21,7 @@ David authorised starting SOUND after the 1 January inventory. Preserve the exis
 ## Next
 
 Add separate voice channel/toggle/volume, stable dialogue identity and per-line local asset binding, cancellation on advance/exit/global mute, optional ducking. Keep caption-based game progression independent. Add authored ambience layer/cues only where verified; keep original procedural fallback. Pilot uses existing Glade music and a small set of fictional Pip voices and effects. Starlight Beach music auditions are generated separately, only the selected track may be downloaded; rights and credit limits must be verified and no additional spend or provider credentials exposed. Preview and cast/sonic acceptance required before further production.
+
+## Voice playback checkpoint
+
+Voice settings are backward-compatible with existing saves/settings. Captions remain authoritative. Static bindings require exact dialogue, node, speaker and line text; missing or changed lines retain existing reactions. Local voice clips are demand-loaded, cancelled on dialogue advance/hide, mute or hidden tab, and music ducks while speech is active. Sound settings include an independent Voice toggle and volume. No voice clips have been added yet. Focused tests: 36 passed; TypeScript passed. The first playlist browser regression passed (native media end and shared-context scene handoff). Qualify the integrated voice pilot with real assets before production.

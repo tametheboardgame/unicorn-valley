@@ -163,6 +163,42 @@ describe('VerticalSliceAudio visibility continuity', () => {
     await Promise.resolve();
   });
 
+  it('plays a local voice, ducks only music, restores on end, and cancels on mute or replacement', async () => {
+    vi.stubGlobal('Audio', FakeAudioElement);
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    audio.enterScene('TitleScene');
+    const music = requiredAudio(0);
+    const initial = music.volume;
+    expect(audio.playVoice('/audio/voice/pip/first.mp3')).toBe(true);
+    const first = requiredAudio(1);
+    await Promise.resolve();
+    expect(first.volume).toBeCloseTo(0.62 * 0.85);
+    expect(music.volume).toBeCloseTo(initial * 0.35);
+    first.finish();
+    expect(music.volume).toBeCloseTo(initial);
+    expect(audio.playVoice('/audio/voice/pip/second.mp3')).toBe(true);
+    const second = requiredAudio(2);
+    audio.updateSettings({ voiceVolume: 0.5 });
+    expect(second.volume).toBeCloseTo(0.62 * 0.5);
+    expect(audio.playVoice('/audio/voice/pip/third.mp3')).toBe(true);
+    expect(second.paused).toBe(true);
+    const third = requiredAudio(3);
+    second.finish(); // stale event must not stop the replacement
+    expect(third.paused).toBe(false);
+    audio.updateSettings({ voiceEnabled: false });
+    expect(third.paused).toBe(true);
+    expect(music.volume).toBeCloseTo(initial);
+    expect(audio.playVoice('/audio/voice/pip/first.mp3')).toBe(false);
+    audio.updateSettings({ voiceEnabled: true });
+    expect(audio.playVoice('https://example.com/voice.mp3')).toBe(false);
+    expect(audio.playVoice('/audio/voice/pip/first.mp3')).toBe(true);
+    const last = requiredAudio(4);
+    audio.updateSettings({ muted: true });
+    expect(last.paused).toBe(true);
+    expect(music.paused).toBe(true);
+    await Promise.resolve();
+  });
+
   it('keeps global mute across world, hub and race music contexts until explicitly unmuted', () => {
     vi.stubGlobal('Audio', FakeAudioElement);
     const audio = new VerticalSliceAudio(new AudioSettingsStore(null));

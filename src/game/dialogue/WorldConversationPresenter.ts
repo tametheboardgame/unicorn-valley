@@ -8,13 +8,14 @@ import type {
   DialogueNodeId,
 } from '../../content/contentTypes';
 import { characterRegistry, dialogueRegistry } from '../../content/registries';
+import { resolveVoiceBinding } from '../../content/voiceBindings';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { preemptTransientFeedbackForDialogue } from '../ui/TransientFeedbackCoordinator';
+import { applyDialogueEffects } from './applyDialogueEffects';
 import { DialogueCard } from './DialogueCard';
 import { DialogueSession } from './DialogueSession';
-import { applyDialogueEffects } from './applyDialogueEffects';
 
 export interface WorldConversationOptions {
   onComplete?: () => void;
@@ -218,7 +219,12 @@ export class WorldConversationPresenter {
       speakerNameOverride ??
       active.speakerNameOverride ??
       characterRegistry.get(node.speakerId).name;
-    active.card.show(node, speakerName, (choice) => this.choose(choice));
+    active.card.show(
+      node,
+      speakerName,
+      (choice) => this.choose(choice),
+      resolveVoiceBinding(active.session.getDialogueId(), node),
+    );
     this.syncSupportingPortrait(active, node.speakerId);
   }
 

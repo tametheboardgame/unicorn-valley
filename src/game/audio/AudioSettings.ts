@@ -3,10 +3,12 @@ export interface AudioSettings {
   musicEnabled: boolean;
   ambienceEnabled: boolean;
   sfxEnabled: boolean;
+  voiceEnabled: boolean;
   masterVolume: number;
   musicVolume: number;
   ambienceVolume: number;
   sfxVolume: number;
+  voiceVolume: number;
   selectedMusicTrackId: string | null;
 }
 
@@ -22,10 +24,12 @@ export const DEFAULT_AUDIO_SETTINGS: AudioSettings = {
   musicEnabled: true,
   ambienceEnabled: true,
   sfxEnabled: true,
+  voiceEnabled: true,
   masterVolume: 0.62,
   musicVolume: 1,
   ambienceVolume: 1,
   sfxVolume: 1,
+  voiceVolume: 0.85,
   selectedMusicTrackId: null,
 };
 
@@ -55,6 +59,11 @@ export function normaliseAudioSettings(value: unknown): AudioSettings {
       typeof candidate.sfxEnabled === 'boolean'
         ? candidate.sfxEnabled
         : DEFAULT_AUDIO_SETTINGS.sfxEnabled,
+    voiceEnabled:
+      typeof candidate.voiceEnabled === 'boolean'
+        ? candidate.voiceEnabled
+        : DEFAULT_AUDIO_SETTINGS.voiceEnabled,
+    voiceVolume: normaliseVolume(candidate.voiceVolume, DEFAULT_AUDIO_SETTINGS.voiceVolume),
     masterVolume: normaliseVolume(candidate.masterVolume, DEFAULT_AUDIO_SETTINGS.masterVolume),
     musicVolume: normaliseVolume(candidate.musicVolume, DEFAULT_AUDIO_SETTINGS.musicVolume),
     ambienceVolume: normaliseVolume(

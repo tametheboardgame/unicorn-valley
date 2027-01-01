@@ -1,5 +1,5 @@
-import { WORLD } from '../../content/everhorn';
 import Phaser from 'phaser';
+import { WORLD } from '../../content/everhorn';
 import {
   type AccessibilitySettings,
   getBrowserAccessibilitySettingsStore,
@@ -26,18 +26,20 @@ type AudioControlKind =
   | 'music-track'
   | 'music-volume'
   | 'ambience-volume'
-  | 'sfx-volume';
+  | 'sfx-volume'
+  | 'voice-volume';
 
 type SettingsRowKind =
   | GameSettingKind
   | AudioControlKind
+  | 'voice'
   | 'bag-animation'
   | 'time-of-day'
   | 'weather'
   | 'transfer';
 
 const SECTIONS: readonly { id: string; title: string; kinds: readonly SettingsRowKind[] }[] = [
-  { id: 'sound', title: 'Sound', kinds: ['muted', 'master-volume'] },
+  { id: 'sound', title: 'Sound', kinds: ['muted', 'master-volume', 'voice', 'voice-volume'] },
   { id: 'music', title: 'Music', kinds: ['music', 'music-track', 'music-volume'] },
   {
     id: 'effects',
@@ -356,6 +358,12 @@ export class SettingsScene extends Phaser.Scene {
     if (kind === 'music-volume') return { label: 'Music volume', enabled: true };
     if (kind === 'ambience-volume')
       return { label: 'Ambience volume', enabled: audio.ambienceEnabled };
+    if (kind === 'voice')
+      return {
+        label: 'Voices: ' + (audio.voiceEnabled ? 'On' : 'Off'),
+        enabled: audio.voiceEnabled,
+      };
+    if (kind === 'voice-volume') return { label: 'Voice volume', enabled: audio.voiceEnabled };
     if (kind === 'sfx-volume') return { label: 'Effects volume', enabled: audio.sfxEnabled };
     if (kind === 'time-of-day') {
       const definition = this.atmosphericTime.getDefinition();
@@ -396,7 +404,8 @@ export class SettingsScene extends Phaser.Scene {
       kind === 'music-track' ||
       kind === 'music-volume' ||
       kind === 'ambience-volume' ||
-      kind === 'sfx-volume'
+      kind === 'sfx-volume' ||
+      kind === 'voice-volume'
     ) {
       return;
     }
@@ -423,6 +432,8 @@ export class SettingsScene extends Phaser.Scene {
       this.audio.updateSettings({ musicEnabled: !audioSettings.musicEnabled });
     } else if (kind === 'ambience') {
       this.audio.updateSettings({ ambienceEnabled: !audioSettings.ambienceEnabled });
+    } else if (kind === 'voice') {
+      this.audio.updateSettings({ voiceEnabled: !audioSettings.voiceEnabled });
     } else if (kind === 'sfx') {
       this.audio.updateSettings({ sfxEnabled: !audioSettings.sfxEnabled });
     } else if (kind === 'fullscreen') {

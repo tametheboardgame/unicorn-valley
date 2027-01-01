@@ -16,6 +16,7 @@ export const SETTINGS_VOLUMES = [
   ['music', 'musicVolume', 'Music volume'],
   ['ambience', 'ambienceVolume', 'Ambience volume'],
   ['sfx', 'sfxVolume', 'Effects volume'],
+  ['voice', 'voiceVolume', 'Voice volume'],
 ] as const;
 
 interface TouchSettingsOptions<Kind extends string> {
