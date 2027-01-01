@@ -47,3 +47,7 @@ The owner approved Nova's voice, the beach sound and other tested details, while
 ### Preview follow-up: actual first-time Adventure paths
 
 The second listening pass found Nova's first run still used legacy action sounds and active Grotto notes overlapped normal discovery reward audio. SOUND-03 now explicitly qualifies that tutorial race and the active Echo quest rather than assuming a generic race or inactive note demonstration proves them. The Everhorn Pages project is the canonical public and preview hostname. The legacy Unicorn Valley Pages project is still intentionally playable for save recovery under EH1B; it should not be the primary URL for new preview handoffs.
+
+### Third listening follow-up: singing crystal resonance
+
+The Grotto notes now sustain and decay for over five seconds, with layered slow-beating harmonics instead of a short pluck. The actual Grotto quest route, cue identity, note/reward isolation and existing race feedback remain the qualification target; the preview must be listened to before production release.

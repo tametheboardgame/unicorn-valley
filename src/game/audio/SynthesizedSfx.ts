@@ -4,7 +4,8 @@ interface TonePartial {
   offset: number;
   duration: number;
   gain: number;
-  hold?: number;
+  // Crystal resonance stays audible through the body of the decay.
+  resonance?: boolean;
 }
 
 export const SYNTHESIZED_SFX = {
@@ -22,16 +23,19 @@ export const SYNTHESIZED_SFX = {
     { frequency: 1760, wave: 'sine', offset: 0.55, duration: 0.55, gain: 0.04 },
   ],
   'crystal-note-low': [
-    { frequency: 220, wave: 'sine', offset: 0, duration: 0.9, gain: 0.48, hold: 0.2 },
-    { frequency: 440, wave: 'sine', offset: 0, duration: 0.56, gain: 0.16, hold: 0.1 },
+    { frequency: 220, wave: 'sine', offset: 0, duration: 5.2, gain: 0.42, resonance: true },
+    { frequency: 440, wave: 'sine', offset: 0.025, duration: 3.9, gain: 0.12, resonance: true },
+    { frequency: 221.6, wave: 'sine', offset: 0.065, duration: 4.8, gain: 0.08, resonance: true },
   ],
   'crystal-note-bright': [
-    { frequency: 523.25, wave: 'triangle', offset: 0, duration: 0.85, gain: 0.47, hold: 0.18 },
-    { frequency: 1046.5, wave: 'sine', offset: 0, duration: 0.5, gain: 0.14, hold: 0.09 },
+    { frequency: 523.25, wave: 'sine', offset: 0, duration: 5.2, gain: 0.41, resonance: true },
+    { frequency: 1046.5, wave: 'sine', offset: 0.025, duration: 3.9, gain: 0.12, resonance: true },
+    { frequency: 525.2, wave: 'sine', offset: 0.065, duration: 4.8, gain: 0.085, resonance: true },
   ],
   'crystal-note-bell': [
-    { frequency: 783.99, wave: 'sine', offset: 0, duration: 0.95, gain: 0.46, hold: 0.21 },
-    { frequency: 1250, wave: 'sine', offset: 0, duration: 0.55, gain: 0.16, hold: 0.1 },
+    { frequency: 783.99, wave: 'sine', offset: 0, duration: 5.4, gain: 0.4, resonance: true },
+    { frequency: 1250, wave: 'sine', offset: 0.025, duration: 4.1, gain: 0.13, resonance: true },
+    { frequency: 786.3, wave: 'sine', offset: 0.065, duration: 4.9, gain: 0.08, resonance: true },
   ],
 } as const satisfies Readonly<Record<string, readonly TonePartial[]>>;
 
@@ -43,14 +47,36 @@ export function raceFinishCue(place: number | undefined): 'race-finish' | 'race-
   return place === 1 ? 'race-finish-first' : 'race-finish';
 }
 
+// At maximum settings three overlapping crystals must retain headroom.
+// Normal/default volume is unchanged; race cues do not use this ceiling.
+function cueVolume(cue: SynthesizedSfx, volume: number): number {
+  return cue.startsWith('crystal-note-') ? Math.min(volume, 0.46) : volume;
+}
+
 export class SynthesizedEffects {
-  private readonly active = new Set<{ mix: GainNode; oscillators: Set<OscillatorNode> }>();
+  private readonly active = new Set<{
+    cue: SynthesizedSfx;
+    mix: GainNode;
+    oscillators: Set<OscillatorNode>;
+    retiring: boolean;
+  }>();
 
   public play(context: AudioContext, output: GainNode, cue: SynthesizedSfx, volume: number): void {
+    // Permit the three different crystals to harmonise, but never stack
+    // repetitions of one crystal. A short release avoids a retrigger click.
+    if (cue.startsWith('crystal-note-')) {
+      for (const previous of this.active) {
+        if (previous.cue !== cue || previous.retiring) continue;
+        previous.retiring = true;
+        previous.mix.gain.setValueAtTime(previous.mix.gain.value, context.currentTime);
+        previous.mix.gain.linearRampToValueAtTime(0, context.currentTime + 0.04);
+        for (const oscillator of previous.oscillators) oscillator.stop(context.currentTime + 0.04);
+      }
+    }
     const mix = context.createGain();
-    mix.gain.value = volume;
+    mix.gain.value = cueVolume(cue, volume);
     mix.connect(output);
-    const entry = { mix, oscillators: new Set<OscillatorNode>() };
+    const entry = { cue, mix, oscillators: new Set<OscillatorNode>(), retiring: false };
     this.active.add(entry);
     for (const partial of SYNTHESIZED_SFX[cue] as readonly TonePartial[]) {
       const start = context.currentTime + partial.offset;
@@ -60,10 +86,24 @@ export class SynthesizedEffects {
       oscillator.type = partial.wave;
       oscillator.frequency.value = partial.frequency;
       envelope.gain.setValueAtTime(0, start);
-      envelope.gain.linearRampToValueAtTime(partial.gain, start + 0.008);
-      if (partial.hold)
-        envelope.gain.exponentialRampToValueAtTime(partial.gain * 0.65, start + partial.hold);
-      envelope.gain.exponentialRampToValueAtTime(0.001, end - 0.008);
+      if (partial.resonance) {
+        // A gently struck, singing-bowl-like resonance: slow beating partials
+        // and a full sustained body, then a soft, several-second release.
+        envelope.gain.linearRampToValueAtTime(partial.gain, start + 0.065);
+        envelope.gain.exponentialRampToValueAtTime(partial.gain * 0.86, start + 0.7);
+        envelope.gain.exponentialRampToValueAtTime(
+          partial.gain * 0.42,
+          start + partial.duration * 0.58,
+        );
+        envelope.gain.exponentialRampToValueAtTime(
+          partial.gain * 0.1,
+          start + partial.duration * 0.85,
+        );
+        envelope.gain.exponentialRampToValueAtTime(0.001, end - 0.04);
+      } else {
+        envelope.gain.linearRampToValueAtTime(partial.gain, start + 0.008);
+        envelope.gain.exponentialRampToValueAtTime(0.001, end - 0.008);
+      }
       envelope.gain.linearRampToValueAtTime(0, end);
       oscillator.connect(envelope);
       envelope.connect(mix);
@@ -82,7 +122,9 @@ export class SynthesizedEffects {
     }
   }
   public setVolume(volume: number): void {
-    for (const { mix } of this.active) mix.gain.value = volume;
+    for (const { cue, mix, retiring } of this.active) {
+      if (!retiring) mix.gain.value = cueVolume(cue, volume);
+    }
   }
   public stop(): void {
     for (const { mix, oscillators } of this.active) {

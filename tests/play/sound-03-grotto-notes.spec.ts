@@ -14,6 +14,7 @@ interface SoundProbe {
   music: HTMLAudioElement[];
   sfx: string[];
   tones: number[];
+  toneDurations: number[];
   beds: AudioBufferSourceNode[];
 }
 type GrottoWindow = typeof window & { __grottoSoundProbe?: SoundProbe };
@@ -79,7 +80,13 @@ test('Grotto real active quest plays exactly one bespoke note per keyboard/point
     localStorage.setItem('unicorn-valley.save', serialised);
     localStorage.setItem('unicorn-valley.save.schema.2', serialised);
 
-    const probe: SoundProbe = { music: [], sfx: [], tones: [], beds: [] };
+    const probe: SoundProbe = {
+      music: [],
+      sfx: [],
+      tones: [],
+      toneDurations: [],
+      beds: [],
+    };
     const native = window.Audio;
     window.Audio = new Proxy(native, {
       construct(target, args) {
@@ -93,7 +100,14 @@ test('Grotto real active quest plays exactly one bespoke note per keyboard/point
     AudioContext.prototype.createOscillator = function () {
       const osc = nativeOscillator.call(this);
       const start = osc.start;
+      const stop = osc.stop;
+      let startedAt = 0;
+      osc.stop = (when = 0) => {
+        probe.toneDurations.push(when - startedAt);
+        return stop.call(osc, when);
+      };
       osc.start = (when = 0) => {
+        startedAt = when;
         probe.tones.push(Math.round(osc.frequency.value * 100) / 100);
         return start.call(osc, when);
       };
@@ -162,7 +176,11 @@ test('Grotto real active quest plays exactly one bespoke note per keyboard/point
   const audio = () =>
     page.evaluate(() => {
       const probe = (window as GrottoWindow).__grottoSoundProbe;
-      return { tones: probe?.tones ?? [], sfx: probe?.sfx ?? [] };
+      return {
+        tones: probe?.tones ?? [],
+        durations: probe?.toneDurations ?? [],
+        sfx: probe?.sfx ?? [],
+      };
     });
   const saved = () =>
     page.evaluate(() => {
@@ -174,9 +192,9 @@ test('Grotto real active quest plays exactly one bespoke note per keyboard/point
       };
     });
   const notes = [
-    ['low', [220, 440]],
-    ['bright', [523.25, 1046.5]],
-    ['bell', [783.99, 1250]],
+    ['low', [220, 440, 221.6]],
+    ['bright', [523.25, 1046.5, 525.2]],
+    ['bell', [783.99, 1250, 786.3]],
   ] as const;
   for (const [note, pitches] of notes) {
     const { x, y } = GROTTO_NOTES[note].approachPosition;
@@ -200,7 +218,11 @@ test('Grotto real active quest plays exactly one bespoke note per keyboard/point
     await expect
       .poll(async () => (await audio()).tones.slice(before.tones.length))
       .toEqual(pitches);
-    // Let the full note release and any asynchronous legacy audio start.
+    const durations = (await audio()).durations.slice(before.durations.length);
+    expect(durations).toHaveLength(3);
+    expect(durations[0]).toBeGreaterThanOrEqual(5);
+    expect(durations.every((seconds) => seconds > 3.8)).toBe(true);
+    // Allow asynchronous legacy audio to start while the note rings.
     await page.waitForTimeout(1000);
     expect((await audio()).sfx.slice(before.sfx.length)).toEqual([]);
     expect((await audio()).tones.slice(before.tones.length)).toEqual(pitches);
@@ -214,7 +236,7 @@ test('Grotto real active quest plays exactly one bespoke note per keyboard/point
   await clickNamedObject(page, grotto, 'interaction-direct-zone:interaction:grotto-note-bell');
   await expect
     .poll(async () => (await audio()).tones.slice(before.tones.length))
-    .toEqual([783.99, 1250]);
+    .toEqual([783.99, 1250, 786.3]);
   expect((await saved()).chimes).toBe(1);
   expect((await audio()).sfx.slice(before.sfx.length)).toEqual([]);
 });
