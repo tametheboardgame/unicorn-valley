@@ -1,3 +1,16 @@
+---
+id: SOUND-WORLD-COMBINED-PREVIEW
+title: Combined graphics and audio preview
+status: in_progress
+autonomy: amber
+depends_on: [SOUND-03]
+parallel_safe: true
+human_gate: Combined owner listening and visual acceptance plus protected exact-head qualification before production.
+mini_game_platform_impact: none
+test_impact_stage: provisional
+test_impact_scope: Combined world and sound snapshot, real traversal and scene transitions, audio and graphics integration, save isolation and performance.
+---
+
 # Everhorn combined World and sound preview
 
 **Owner decision (1 January 2027):** Keep the accepted sound preview out of production while the full World graphics upgrade proceeds. Develop and listen on a copy of the latest World art, then qualify one combined release. No production change is authorised by this document.

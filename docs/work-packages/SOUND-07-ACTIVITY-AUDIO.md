@@ -1,3 +1,16 @@
+---
+id: SOUND-07-ACTIVITY-AUDIO
+title: Activity sound effect coverage
+status: in_progress
+autonomy: amber
+depends_on: [SOUND-03]
+parallel_safe: true
+human_gate: Combined owner listening and visual acceptance plus protected exact-head qualification before production.
+mini_game_platform_impact: none
+test_impact_stage: provisional
+test_impact_scope: Collision, accepted actions, completion feedback, real activity playback, mute and reward isolation.
+---
+
 # SOUND activity interaction coverage
 
 Candidate expansion of the separately accepted #476 sound foundation. Production stays untouched; this work is for the combined graphics and sound preview. No new music, scene art, reward policy, Pier Pulse chart/sample or Crystalarium tuned resonance is changed.

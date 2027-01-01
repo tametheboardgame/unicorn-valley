@@ -1,3 +1,16 @@
+---
+id: SOUND-06-WORLD-MOVEMENT-ENVIRONMENT
+title: World movement and environmental sound
+status: in_progress
+autonomy: amber
+depends_on: [SOUND-03]
+parallel_safe: true
+human_gate: Combined owner listening and visual acceptance plus protected exact-head qualification before production.
+mini_game_platform_impact: none
+test_impact_stage: provisional
+test_impact_scope: Shared distance cadence, terrain cues and eight canonical interactions, preserving scene transitions and saves.
+---
+
 ### SOUND-06: movement and environment pass
 - **Four terrain hoof contacts:** grass, paved stone, timber and sand. Every contact is based on actual displaced distance of the active world-player Arcade sprite and uses its real velocity, not keypresses or idle animation. A 10Hz sample (existing spatial ambience cadence), 76px stride and minimum 220ms interval limit work; idle, collisions, scene replacement, teleports, stale/hidden frames and muted/disabled effects don't create catch-up contacts. Legitimate rendered movement is still counted on slow frames. One lazily cached native audio element per surface, at most one active contact; missing assets silent, no generic repeated beep. Effects/master sliders govern hoof volume (0.36 coefficient); mute/hidden cancel playback.
 - **Surface selection:** canonical Sunbeam road/plaza structure (stone/grass), canonical beach boardwalk/shore movement classifier (timber/sand), cavern stone and usual cottage/room timber, outdoor default grass. Approximate designed terrain, not a pixel-level painted texture/material sampler. Unknown/minigame/race contexts stay silent; race effects remain separate. The existing BeachTransportArt public surface contract is unchanged; shared pure BeachSurfaceGeometry preserves identical movement-speed and rendered-path calculations and prevents visual code entering startup.
