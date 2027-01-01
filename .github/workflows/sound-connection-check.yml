@@ -39,7 +39,14 @@ jobs:
                   if not isinstance(payload, dict) or not all(k in payload for k in required):
                       sys.exit(label + ": unexpected response schema.")
               except urllib.error.HTTPError as exc:
-                  sys.exit(label + ": HTTP " + str(exc.code) + ".")
+                  try:
+                      detail = json.loads(exc.read(65536)).get("detail", {})
+                      code = detail.get("code", detail.get("status", "")) if isinstance(detail, dict) else ""
+                  except (ValueError, OSError):
+                      code = ""
+                  allowed = {"invalid_api_key", "missing_api_key", "missing_permissions", "insufficient_permissions", "unauthorized", "forbidden", "workspace_access_denied", "subscription_required", "feature_not_available"}
+                  category = code if code in allowed else "unclassified"
+                  sys.exit(label + ": HTTP " + str(exc.code) + " (" + category + ").")
               except (urllib.error.URLError, TimeoutError, ValueError):
                   sys.exit(label + ": connection or response error.")
               print(label + ": read-only authentication succeeded.")
