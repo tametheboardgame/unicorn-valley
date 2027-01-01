@@ -1,18 +1,19 @@
-import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import Phaser from 'phaser';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
 import { type ArcadeDirection, ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
+import { type ArcadeLayout, arcadeLayout } from '../minigames/ArcadeLayout';
 import type { MiniGameId } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
 import { defineSceneContract } from '../scenes/SceneCompositionContract';
 import { bindSceneLifecycle } from '../scenes/SceneLifecycleScope';
 import type { ConfirmationButtonPresentation } from '../ui/ConfirmationModalStyle';
-import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
 import { drawEnamel } from '../ui/UiEnamel';
-import { arcadeLayout, type ArcadeLayout } from '../minigames/ArcadeLayout';
-import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
-import { night, type Brush } from './ArcadeArt';
+import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
+import { type Brush, night } from './ArcadeArt';
 
 export function arcadeChallengeContract<Key extends string>(key: Key) {
   return defineSceneContract({
@@ -42,6 +43,7 @@ interface ChallengePresentation {
   autoPractice?: boolean;
   inlineResult?: boolean;
   pauseAction?: boolean;
+  gameplayAudio?: boolean;
 }
 
 export abstract class ArcadeChallengeScene extends Phaser.Scene {
@@ -293,6 +295,11 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
     this.fitLabel(this.tally, stacked ? w * 0.94 : Math.min(w * 0.7, w - 282 * unit));
     this.fitLabel(this.status, w * 0.94 - (stacked ? 0 : actionWidth));
     this.fitLabel(this.action.label, actionWidth * 0.9);
+    if (this.presentation.gameplayAudio) {
+      const ownsAudio = this.phase === 'playing';
+      if (this.action.hitTarget.getData('activity-owned-audio') !== ownsAudio)
+        this.action.hitTarget.setData('activity-owned-audio', ownsAudio);
+    }
     for (const obj of this.pauseButton?.objects ?? []) obj.setVisible(this.phase === 'playing');
   }
   protected text(x: number, y: number, value: string, size: number, color = '#fff1d7') {
@@ -371,6 +378,7 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
       .setDepth(4)
       .setName(`${this.id}-${name}`)
       .setInteractive({ useHandCursor: true });
+    if (this.presentation.gameplayAudio) area.setData('activity-owned-audio', true);
     area.on('pointerdown', (p: Phaser.Input.Pointer) => {
       if (this.phase === 'playing' && drag === null) {
         drag = p.id;
@@ -401,7 +409,10 @@ export abstract class ArcadeChallengeScene extends Phaser.Scene {
   protected finish(score: number, title: string, detail: string) {
     this.phase = 'result';
     this.controls.clear();
+    const firstResult = this.result === null;
     this.result = { score, title, detail, saved: this.cabinet.settle(score) };
+    if (firstResult && this.presentation.gameplayAudio && score > 0)
+      playActivitySfx('activity-success');
     this.drawResult();
   }
   private drawResult() {

@@ -1,41 +1,42 @@
-import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
-import { BAKING_TABLE, paintSponge, paintCake, paintChoice } from './MapleCakeArt';
-import {
-  BAKING_CHALLENGES,
-  BAKING_LEVELS,
-  advanceIcing,
-  bakingTip,
-  type BakingLevel,
-} from './MapleBakingChallenge';
-import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
+import { MAPLE_REPEAT_BAKE_COST } from '../../content/r6VillageContent';
 import {
   BAKERY_OUTCOMES,
   type BakeryCakeTheme,
   type BakeryFinish,
   type BakeryTopping,
 } from '../../content/r65RepeatableActivities';
-import { MAPLE_REPEAT_BAKE_COST } from '../../content/r6VillageContent';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { formatShimmers } from '../economy/formatShimmers';
 import { applyShimmerEarnToSave, ShimmerEconomyService } from '../economy/ShimmerEconomyService';
-import { getBrowserSaveService } from '../save/browserSaveService';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import {
   canApplyAdventureEffect,
   runMiniGameAdventureEffect,
 } from '../minigames/MiniGameOutcomeGateway';
-import { readMiniGameSession, type MiniGameSession } from '../minigames/MiniGameSession';
-import { PortraitModalCompanion, type PortraitModalAction } from '../ui/PortraitModalCompanion';
-import { createLabelledUiAction, drawUiPanel } from '../ui/UiPrimitives';
+import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
+import { getBrowserSaveService } from '../save/browserSaveService';
+import { type PortraitModalAction, PortraitModalCompanion } from '../ui/PortraitModalCompanion';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
+import { createLabelledUiAction, drawUiPanel } from '../ui/UiPrimitives';
 import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
 import {
   completeMapleQuestCake,
   getMapleBakingProgress,
   judgeMapleCake,
-  recordMapleBakingCake,
   type MapleCakeJudgement,
+  recordMapleBakingCake,
 } from './MapleBakingActivity';
+import {
+  advanceIcing,
+  BAKING_CHALLENGES,
+  BAKING_LEVELS,
+  type BakingLevel,
+  bakingTip,
+} from './MapleBakingChallenge';
+import { BAKING_TABLE, paintCake, paintChoice, paintSponge } from './MapleCakeArt';
 
 interface MapleBakingSceneData {
   returnScene?: string;
@@ -592,7 +593,8 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .rectangle(GAME_WIDTH / 2 - 210, 420, 205, 205, 0xffffff, 0.001)
       .setAlpha(0.001)
       .setInteractive({ useHandCursor: true })
-      .setName(`h3-r2-baking-measure:${ingredient.id}`);
+      .setName(`h3-r2-baking-measure:${ingredient.id}`)
+      .setData('activity-owned-audio', true);
     hit.on('pointerdown', () => this.startMeasure());
 
     this.measureMeterGraphics = this.add.graphics();
@@ -726,6 +728,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     const error = Math.abs(this.measureFill - target);
     const score = Math.max(0, Math.round(100 - error * 220));
     this.ingredientScores.push(score);
+    playActivitySfx('craft-action');
     this.ingredientIndex += 1;
     this.measureFill = 0;
 
@@ -852,7 +855,8 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .ellipse(MIX_CENTRE.x, MIX_CENTRE.y, 330, 190, 0xffffff, 0.001)
       .setAlpha(0.001)
       .setInteractive({ useHandCursor: true })
-      .setName('h3-r2-baking-mix-bowl');
+      .setName('h3-r2-baking-mix-bowl')
+      .setData('activity-owned-audio', true);
     hit.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.startMixTrace(pointer));
 
     this.mixSpoon = this.add
@@ -1004,6 +1008,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.drawMixProgress();
 
     if (this.mixTravel >= this.stirDistance - 0.0001) {
+      playActivitySfx('craft-action');
       this.actionLocked = true;
       this.mixDragging = false;
       this.time.delayedCall(180, () => {
@@ -1164,7 +1169,8 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     const layer = this.add
       .container(startX, startY, [shadow, sponge, icon])
       .setSize(216, 64)
-      .setName(`h3-r2-baking-layer:${index + 1}`);
+      .setName(`h3-r2-baking-layer:${index + 1}`)
+      .setData('activity-owned-audio', true);
 
     if (enabled) {
       layer.setInteractive({ useHandCursor: true });
@@ -1225,6 +1231,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.layerScores[index] = score;
     this.layerOffsets[index] = Phaser.Math.Clamp(droppedX - GAME_WIDTH / 2, -58, 58);
     this.placedLayers.add(index);
+    playActivitySfx('craft-action');
 
     if (this.placedLayers.size >= 3) {
       this.actionLocked = true;
@@ -1268,7 +1275,8 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .rectangle(GAME_WIDTH / 2, ICING_CENTRE_Y, 520, 150, 0xffffff, 0.001)
       .setAlpha(0.001)
       .setInteractive({ useHandCursor: true })
-      .setName('h3-r2-baking-icing-trace');
+      .setName('h3-r2-baking-icing-trace')
+      .setData('activity-owned-audio', true);
     hit.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       this.icingTracing = true;
       this.traceIcing(pointer);
@@ -1288,7 +1296,8 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     const help = this.add
       .rectangle(640, 605, 514, 60, 0, 0)
       .setInteractive({ useHandCursor: true })
-      .setName('baking-trace-step');
+      .setName('baking-trace-step')
+      .setData('activity-owned-audio', true);
     help.on('pointerdown', () => this.keyboardIcing());
     this.body?.add([guide, this.icingGraphics, hit, hint, hintText, help]);
 
@@ -1398,6 +1407,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       return;
     }
     this.actionLocked = true;
+    playActivitySfx('craft-action');
     this.time.delayedCall(180, () => {
       this.stage = 'decorate';
       this.renderStage();
@@ -1447,6 +1457,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       return;
     }
     this.topping = topping;
+    playActivitySfx('craft-action');
     this.renderStage();
   }
 
@@ -1495,6 +1506,7 @@ export class MapleBakingActivityScene extends Phaser.Scene {
     this.best = Math.max(this.best, this.judgement.score);
     this.completedRun = true;
     this.stage = 'result';
+    playActivitySfx('activity-success');
     if (!isReducedMotionEnabled()) this.cameras.main.flash(120, 255, 236, 190, false);
     this.time.delayedCall(120, () => this.renderStage());
   }
@@ -1750,6 +1762,10 @@ export class MapleBakingActivityScene extends Phaser.Scene {
       .rectangle(x, y, width, height, 0xffffff, 0.001)
       .setAlpha(0.001)
       .setInteractive({ useHandCursor: true });
+    if (name.startsWith('h3-r2-baking-topping:') || name.startsWith('h3-r2-baking-finish:')) {
+      hit.setData('activity-owned-audio', true);
+      title.setData('activity-owned-audio', true);
+    }
     const hoverIn = () => card.setAlpha(0.86);
     const hoverOut = () => card.setAlpha(1);
     hit.on('pointerover', hoverIn);

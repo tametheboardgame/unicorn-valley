@@ -8,6 +8,8 @@ import {
 import { gameEventBus } from '../events/GameEventBus';
 import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { bindRewardSfxEvents, type SfxOrigin } from './SemanticSfx';
+import { FootstepCadence } from './FootstepCadence';
+import { worldFootstepSurface } from './WorldFootstepSurface';
 import { worldAmbienceAudibility } from './SpatialAmbience';
 import { getVerticalSliceAudio, type VerticalSliceSfx } from './VerticalSliceAudio';
 
@@ -25,6 +27,7 @@ class AudioWorldManager {
   private lastSpatialScene: Phaser.Scene | null = null;
   private lastSpatialInterior: string | null = null;
   private lastSpatialSample = -Infinity;
+  private readonly hoofCadence = new FootstepCadence();
 
   public constructor(private readonly game: Phaser.Game) {
     const button = document.querySelector<HTMLButtonElement>('.global-mute-button');
@@ -120,15 +123,37 @@ class AudioWorldManager {
         this.lastSpatialScene = musicScene;
         this.lastSpatialInterior = interiorId;
         this.lastSpatialSample = now;
+        const player = musicScene.children.getByName(
+          'world-player-unicorn',
+        ) as Phaser.Physics.Arcade.Sprite | null;
+        const position =
+          player && typeof player.x === 'number' && typeof player.y === 'number'
+            ? { x: player.x, y: player.y }
+            : null;
+        const velocity = player?.body && 'velocity' in player.body ? player.body.velocity : null;
+        const settings = this.audio.getSettings();
+        if (
+          !player ||
+          !position ||
+          !player.active ||
+          !player.visible ||
+          !velocity ||
+          settings.muted ||
+          !settings.sfxEnabled ||
+          settings.masterVolume === 0 ||
+          settings.sfxVolume === 0 ||
+          (typeof document !== 'undefined' && document.hidden)
+        ) {
+          this.hoofCadence.reset();
+          this.audio.stopHoofsteps();
+        } else if (
+          this.hoofCadence.sample(player, position, now, Math.hypot(velocity.x, velocity.y) > 30)
+        ) {
+          const cue = worldFootstepSurface(musicSceneKey, position);
+          if (cue) this.audio.playSfx(cue);
+        }
         const layers = this.audio.getAmbienceLayers(musicSceneKey);
         if (layers.some((layer) => layer.source !== 'constant')) {
-          const player = musicScene.children.getByName('world-player-unicorn') as
-            | (Phaser.GameObjects.GameObject & { x?: number; y?: number })
-            | null;
-          const position =
-            player && typeof player.x === 'number' && typeof player.y === 'number'
-              ? { x: player.x, y: player.y }
-              : null;
           const view = musicScene.cameras.main.worldView;
           const gains: Partial<Record<AmbienceAssetId, number>> = {};
           for (const layer of layers) {
@@ -141,7 +166,11 @@ class AudioWorldManager {
     } else {
       // If a scene was replaced by a context-free screen rather than a new
       // world, stop its bed without discarding playlist continuity.
-      if (this.lastSpatialScene) this.audio.suspendAmbience(this.lastSpatialScene.scene.key);
+      if (this.lastSpatialScene) {
+        this.audio.suspendAmbience(this.lastSpatialScene.scene.key);
+        this.hoofCadence.reset();
+        this.audio.stopHoofsteps();
+      }
       this.lastSpatialScene = null;
       this.lastSpatialInterior = null;
     }
@@ -152,7 +181,10 @@ class AudioWorldManager {
     gameObject: Phaser.GameObjects.GameObject,
   ): void {
     const name = gameObject.name;
-    if (/interaction|^race-jump-control$/.test(name)) {
+    if (
+      gameObject.getData('activity-owned-audio') === true ||
+      /interaction|^race-jump-control$/.test(name)
+    ) {
       return;
     }
     const text = (gameObject as Phaser.GameObjects.GameObject & { text?: unknown }).text;

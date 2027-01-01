@@ -1,23 +1,25 @@
-import { nextStep, practiceRow, type PracticeStep } from './TablePractice';
+import Phaser from 'phaser';
+import { ActivityAudio, playActivitySfx } from '../audio/ActivityAudio';
 import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import { billiardLayout } from '../minigames/ArcadeLayout';
-import { poolBall, tidepool, cueGuide } from './TidepoolArt';
-import Phaser from 'phaser';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import {
   advanceBilliardRound,
   BILLIARD_SHOTS,
-  RACKS,
   BILLIARD_TABLE,
   BILLIARD_TARGETS,
   BILLIARD_TICKETS_PER_BALL,
   createBilliardRound,
+  RACKS,
   takeBilliardShot,
 } from '../minigames/TidepoolBilliardsRules';
 import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
+import { nextStep, type PracticeStep, practiceRow } from './TablePractice';
+import { cueGuide, poolBall, tidepool } from './TidepoolArt';
 
 export const TIDEPOOL_BILLIARDS_CONTRACT = arcadeChallengeContract('TidepoolBilliardsScene');
 export class TidepoolBilliardsScene extends ArcadeChallengeScene {
+  private readonly effectsAudio = new ActivityAudio();
   private balls: Phaser.GameObjects.Image[] = [];
   private round = createBilliardRound();
   private angle = 0;
@@ -79,6 +81,7 @@ export class TidepoolBilliardsScene extends ArcadeChallengeScene {
       instructions: 'Drag to aim, slide for power, then shoot.',
       introduction: 'Pocket all 3 colours in 8 shots.',
       accent: 0x6bafa4,
+      gameplayAudio: true,
     });
   }
 
@@ -147,6 +150,7 @@ export class TidepoolBilliardsScene extends ArcadeChallengeScene {
   protected resetGame(): void {
     this.showOptions();
     this.round = createBilliardRound(RACKS[this.step]);
+    this.effectsAudio.reset();
     this.angle = this.step === 0 ? -Math.PI / 2 : -0.43;
     this.power = this.step === 0 ? 0.35 : 0.57;
     this.repaint();
@@ -161,6 +165,7 @@ export class TidepoolBilliardsScene extends ArcadeChallengeScene {
 
   protected onAction(): void {
     if (!takeBilliardShot(this.round, this.angle, this.power)) return;
+    this.effectsAudio.contact(this.time.now);
     this.showTally();
     this.status.setText('Let the balls settle…');
     this.action.label.setText('Balls rolling…');
@@ -170,7 +175,10 @@ export class TidepoolBilliardsScene extends ArcadeChallengeScene {
     if (this.phase !== 'playing') return;
     const seconds = Math.min(delta, 75) / 1000;
     if (this.round.moving) {
-      advanceBilliardRound(this.round, seconds);
+      const before = this.round.remaining;
+      const contact = advanceBilliardRound(this.round, seconds);
+      if (this.round.remaining < before) playActivitySfx('table-score');
+      else if (contact) this.effectsAudio.contact(_time);
       if (!this.round.moving) this.settled();
       this.repaint();
     } else if (this.controls.horizontal || this.controls.vertical) {

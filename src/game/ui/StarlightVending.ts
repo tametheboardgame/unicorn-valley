@@ -4,14 +4,15 @@ import {
   STARLIGHT_VENDING_STOCK,
   type StarlightVendingMachine,
 } from '../../content/starlightArcadeVendingStock';
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { formatArcadeTicketBalance } from '../economy/ArcadeTicketBalance';
 import {
   getStarlightArcadeProgress,
   type StarlightArcadeService,
 } from '../economy/StarlightArcadeService';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
-import { ArcadeShopView } from './ArcadeShopView';
 import { treat } from './ArcadeShopArt';
+import { ArcadeShopView } from './ArcadeShopView';
 
 const JAM_CHANCE = 0.1;
 const OUTAGE_MS = 15_000;
@@ -131,7 +132,7 @@ export class StarlightVending {
     );
     const step = (keyH - displayH) / 4;
     KEYS.forEach((key, index) => {
-      ui.button(
+      const button = ui.button(
         keyX + (((index % 3) - 1) * keyW) / 3,
         keyY + displayH + (Math.floor(index / 3) + 0.5) * step,
         keyW / 3 - 12,
@@ -141,6 +142,7 @@ export class StarlightVending {
         () => this.useKey(key),
         key === 'OK',
       );
+      if (key === 'OK') button.hitTarget.setData('activity-owned-audio', true);
     });
     this.animation = ui.graphics(4, 'starlight-vending-coil');
     this.parcel = ui
@@ -212,6 +214,7 @@ export class StarlightVending {
   private dispense(machine: StarlightVendingMachine, slot: Slot): void {
     const item = itemRegistry.get(slot.stock.id);
     const jammed = Math.random() < JAM_CHANCE;
+    playActivitySfx('mechanical-spin');
     this.feedback.setText('Dispensing…');
     this.display.setText(slot.stock.code);
     slot.icon.setVisible(false);
@@ -252,6 +255,7 @@ export class StarlightVending {
         this.refreshDisplay();
         const result = this.arcade.buyVending(machine, slot.stock.id);
         if (result === 'purchased') {
+          playActivitySfx('activity-success');
           this.parcel.setAngle(0);
           this.onChange();
           this.refreshBalance();

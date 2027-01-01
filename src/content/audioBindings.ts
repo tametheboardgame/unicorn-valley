@@ -1,5 +1,6 @@
 import type { VerticalSliceSfx } from '../game/audio/VerticalSliceAudio';
 import { AUDIO_CATALOGUE, type AudioCatalogueEntry } from '../generated/audioCatalogue';
+import { ACTIVITY_SFX_CUES } from './activityAudioCues';
 
 export const MUSIC_CONTEXT_IDS = [
   'title-creator',
@@ -82,6 +83,16 @@ export const WORLD_SFX_CUES = [
   'race-boost',
   'race-impact',
   'race-finish',
+  'hoof-grass',
+  'hoof-stone',
+  'hoof-wood',
+  'hoof-sand',
+  'fountain-splash',
+  'village-chime',
+  'playground-slide',
+  'playground-seesaw',
+  'playground-climb',
+  'bench-sit',
 ] as const satisfies readonly VerticalSliceSfx[];
 
 export function availableWorldSfxBindings(
@@ -96,8 +107,20 @@ export function availableWorldSfxBindings(
   return bindings;
 }
 
+export function availableActivitySfxBindings(
+  catalogue: readonly AudioCatalogueEntry[] = AUDIO_CATALOGUE,
+): Partial<Record<VerticalSliceSfx, string>> {
+  const bindings: Partial<Record<VerticalSliceSfx, string>> = {};
+  for (const cue of ACTIVITY_SFX_CUES) {
+    const id = `sfx:activities/${cue}`;
+    const path = `/audio/sfx/activities/${cue}.mp3`;
+    if (catalogue.some((asset) => asset.id === id && asset.path === path)) bindings[cue] = id;
+  }
+  return bindings;
+}
 export const SFX_BINDINGS: Partial<Record<VerticalSliceSfx, string>> = {
   ...availableWorldSfxBindings(),
+  ...availableActivitySfxBindings(),
   ui: 'sfx:ui-soft-chime',
   'ui-back': 'sfx:ui/ui-back',
   discovery: 'sfx:discoveries/discovery',
@@ -111,12 +134,14 @@ export const INTERACTION_SFX_BINDINGS: Readonly<Record<string, VerticalSliceSfx>
   'interaction:grotto-note-bell': 'crystal-note-bell',
   'interaction:display-stump': 'ui',
   'interaction:meadow-ribbon-board': 'ui',
-  'interaction:village-life:fountain-splash': 'ui',
-  'interaction:village-life:bench': 'ui',
-  'world-interaction:r6-5:village-chime': 'ui',
-  'world-interaction:r6-5:village-playground-slide': 'ui',
-  'world-interaction:r6-5:village-playground-seesaw': 'ui',
-  'world-interaction:r6-5:village-playground-climbing-frame': 'ui',
+  'interaction:village-life:fountain-splash': 'fountain-splash',
+  'interaction:village-life:bench': 'bench-sit',
+  'world-interaction:r6-5:village-chime': 'village-chime',
+  'world-interaction:r6-5:village-playground-slide': 'playground-slide',
+  'world-interaction:r6-5:village-playground-seesaw': 'playground-seesaw',
+  'world-interaction:r6-5:village-playground-climbing-frame': 'playground-climb',
+  'world-interaction:r6-5:meadow-puddle': 'fountain-splash',
+  'world-interaction:r6-5:beach-driftwood-chime': 'village-chime',
 };
 
 export const SCENE_MUSIC_CONTEXT: Readonly<Record<string, MusicContextId>> = {

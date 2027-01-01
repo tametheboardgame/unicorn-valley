@@ -1,11 +1,12 @@
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { formatShimmers } from '../economy/formatShimmers';
-import { MoonbeamRoundService, golfPrice } from '../economy/MoonbeamRoundService';
+import { golfPrice, MoonbeamRoundService } from '../economy/MoonbeamRoundService';
+import { greens, lessons } from '../minigames/MoonbeamCourse';
+import { MoonbeamMatch, playerCounts, strokeLimit } from '../minigames/MoonbeamMatch';
+import { advance, ballAt, tick } from '../minigames/MoonbeamPhysics';
 import type { SaveService } from '../save/SaveService';
 import type { GolfReceipt } from '../save/saveSchema';
-import { MoonbeamMatch, playerCounts, strokeLimit } from '../minigames/MoonbeamMatch';
-import { greens, lessons } from '../minigames/MoonbeamCourse';
-import { advance, ballAt, tick } from '../minigames/MoonbeamPhysics';
 import { STARLIGHT_GOLF_HOLES } from '../world/StarlightArcadeMap';
 import { showGameDialog } from './GameDialog';
 import { paintGreen } from './MoonbeamGreen';
@@ -545,6 +546,7 @@ button{min-height:33px}output{font-size:12px}
     b.vy = v.y;
     rolling = true;
     strokes++;
+    playActivitySfx('golf-strike');
     update();
   }
   function draw(now: number) {
@@ -558,6 +560,7 @@ button{min-height:33px}output{font-size:12px}
       if (event === 'roll' || event === 'warp') continue;
       rolling = false;
       won = event === 'cup';
+      if (won) playActivitySfx('table-score');
       if (shop && receipt && lesson < 0 && (won || (match && strokes >= strokeLimit))) {
         const saved = shop.advance(receipt, strokes);
         if (!saved) {

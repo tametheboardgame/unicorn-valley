@@ -125,7 +125,7 @@ function setPierPuckGoal(match: PierPuckMatch, scorer: Side): void {
   resetPierPuckServe(match);
 }
 
-function stepPierPuck(match: PierPuckMatch, target: TablePoint): void {
+function stepPierPuck(match: PierPuckMatch, target: TablePoint): boolean {
   const dt = PIER_PUCK_STEP;
   const { puck, player, keeper } = match;
   moveTableDisc(player, target, MALLET_SPEED, dt);
@@ -161,28 +161,42 @@ function stepPierPuck(match: PierPuckMatch, target: TablePoint): void {
       puck.vx = speed * 0.3 * alternating;
       puck.vy = match.scorer === 'player' ? -speed : speed;
     }
-    return;
+    return false;
   }
 
-  bounceTableDisc(puck, player, PUCK_SPEED_LIMIT);
-  bounceTableDisc(puck, keeper, PUCK_SPEED_LIMIT);
+  const playerContact = bounceTableDisc(puck, player, PUCK_SPEED_LIMIT);
+  const keeperContact = bounceTableDisc(puck, keeper, PUCK_SPEED_LIMIT);
+  const vx = puck.vx;
+  const vy = puck.vy;
   const scorer = movePierPuck(puck, dt);
   if (scorer) {
     setPierPuckGoal(match, scorer);
-    return;
+    return false;
   }
   match.slowSeconds = Math.hypot(puck.vx, puck.vy) < 34 ? match.slowSeconds + dt : 0;
   if (match.slowSeconds >= 1.4) {
     match.scorer = null;
     resetPierPuckServe(match);
   }
+  return (
+    playerContact ||
+    keeperContact ||
+    (Math.abs(vx) > 30 && vx * puck.vx < 0) ||
+    (Math.abs(vy) > 30 && vy * puck.vy < 0)
+  );
 }
 
-export function advancePierPuck(match: PierPuckMatch, frameSeconds: number, aim: TablePoint): void {
+export function advancePierPuck(
+  match: PierPuckMatch,
+  frameSeconds: number,
+  aim: TablePoint,
+): boolean {
+  let contact = false;
   const target = pierPuckPlayerTarget(aim);
   match.remainder += clamp(frameSeconds, 0, 0.1);
   while (!match.winner && match.remainder + 1e-9 >= PIER_PUCK_STEP) {
     match.remainder -= PIER_PUCK_STEP;
-    stepPierPuck(match, target);
+    contact = stepPierPuck(match, target) || contact;
   }
+  return contact;
 }

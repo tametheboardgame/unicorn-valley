@@ -91,6 +91,38 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/music/starlight-beach/13 - Boardwalk Dash.mp3"
   },
   {
+    "id": "sfx:activities/activity-success",
+    "path": "/audio/sfx/activities/activity-success.mp3"
+  },
+  {
+    "id": "sfx:activities/claw-grab",
+    "path": "/audio/sfx/activities/claw-grab.mp3"
+  },
+  {
+    "id": "sfx:activities/craft-action",
+    "path": "/audio/sfx/activities/craft-action.mp3"
+  },
+  {
+    "id": "sfx:activities/golf-strike",
+    "path": "/audio/sfx/activities/golf-strike.mp3"
+  },
+  {
+    "id": "sfx:activities/mechanical-spin",
+    "path": "/audio/sfx/activities/mechanical-spin.mp3"
+  },
+  {
+    "id": "sfx:activities/puzzle-step",
+    "path": "/audio/sfx/activities/puzzle-step.mp3"
+  },
+  {
+    "id": "sfx:activities/table-score",
+    "path": "/audio/sfx/activities/table-score.mp3"
+  },
+  {
+    "id": "sfx:activities/table-tap",
+    "path": "/audio/sfx/activities/table-tap.mp3"
+  },
+  {
     "id": "sfx:discoveries/discovery",
     "path": "/audio/sfx/discoveries/discovery.mp3"
   },
@@ -111,6 +143,10 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/sfx/ui/ui-back.mp3"
   },
   {
+    "id": "sfx:world/bench-sit",
+    "path": "/audio/sfx/world/bench-sit.mp3"
+  },
+  {
     "id": "sfx:world/decoration",
     "path": "/audio/sfx/world/decoration.mp3"
   },
@@ -123,8 +159,40 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/sfx/world/door.mp3"
   },
   {
+    "id": "sfx:world/fountain-splash",
+    "path": "/audio/sfx/world/fountain-splash.mp3"
+  },
+  {
     "id": "sfx:world/friendship",
     "path": "/audio/sfx/world/friendship.mp3"
+  },
+  {
+    "id": "sfx:world/hoof-grass",
+    "path": "/audio/sfx/world/hoof-grass.mp3"
+  },
+  {
+    "id": "sfx:world/hoof-sand",
+    "path": "/audio/sfx/world/hoof-sand.mp3"
+  },
+  {
+    "id": "sfx:world/hoof-stone",
+    "path": "/audio/sfx/world/hoof-stone.mp3"
+  },
+  {
+    "id": "sfx:world/hoof-wood",
+    "path": "/audio/sfx/world/hoof-wood.mp3"
+  },
+  {
+    "id": "sfx:world/playground-climb",
+    "path": "/audio/sfx/world/playground-climb.mp3"
+  },
+  {
+    "id": "sfx:world/playground-seesaw",
+    "path": "/audio/sfx/world/playground-seesaw.mp3"
+  },
+  {
+    "id": "sfx:world/playground-slide",
+    "path": "/audio/sfx/world/playground-slide.mp3"
   },
   {
     "id": "sfx:world/quest-complete",
@@ -153,6 +221,10 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "sfx:world/race-jump",
     "path": "/audio/sfx/world/race-jump.mp3"
+  },
+  {
+    "id": "sfx:world/village-chime",
+    "path": "/audio/sfx/world/village-chime.mp3"
   },
   {
     "id": "voice:nova/nova-first-race-intro-1",

@@ -1,5 +1,5 @@
-import { plush } from './CabinetArt';
 import type Phaser from 'phaser';
+import { playActivitySfx } from '../audio/ActivityAudio';
 import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import type { TablePoint } from '../minigames/ArcadeTablePhysics';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
@@ -7,12 +7,13 @@ import {
   advanceMaze,
   createMazeRound,
   type MazePower,
-  mazeClouds,
   MOONLIGHT_HOME_BONUS,
   MOONLIGHT_LEVELS,
   MOONLIGHT_TIME_PICKUP_MS,
+  mazeClouds,
 } from '../minigames/MoonlightMazeRules';
 import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
+import { plush } from './CabinetArt';
 
 export const MOONLIGHT_MAZE_CONTRACT = arcadeChallengeContract('MoonlightMazeScene');
 const POWER_DISPLAY: Readonly<
@@ -228,6 +229,7 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
 
   private move(): void {
     const { outcome, power } = advanceMaze(this.round);
+    if (power || outcome === 'collected') playActivitySfx('puzzle-step');
     if (power === 'time') this.remainingMs += MOONLIGHT_TIME_PICKUP_MS;
     if (outcome === 'bumped') {
       this.remainingMs = Math.max(0, this.remainingMs - 3500);
@@ -245,7 +247,10 @@ export class MoonlightMazeScene extends ArcadeChallengeScene {
     }
     if (outcome !== 'moving' || power) this.showTally();
     this.paint();
-    if (outcome === 'home') this.completeLevel();
+    if (outcome === 'home') {
+      playActivitySfx('activity-success');
+      this.completeLevel();
+    }
   }
 
   private completeLevel(): void {

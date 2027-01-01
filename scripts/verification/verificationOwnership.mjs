@@ -40,6 +40,8 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/sound-02-ambience.spec.ts',
     'tests/play/sound-03-semantic-sfx.spec.ts',
     'tests/play/sound-03-grotto-notes.spec.ts',
+    'tests/play/sound-06-world-movement-environment.spec.ts',
+    'tests/play/sound-07-activity.spec.ts',
     'tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts',
   ],
   'input-player': [

@@ -1,3 +1,4 @@
+import { ACTIVITY_SFX_CUES, type ActivitySfxCue } from '../../content/activityAudioCues';
 import {
   AMBIENCE_ASSETS,
   type AmbienceAssetId,
@@ -19,8 +20,16 @@ import {
 import { SemanticSfxCoalescer, type SfxOrigin } from './SemanticSfx';
 import { allocateAmbienceMix, AmbienceMixer } from './SpatialAmbience';
 import { isSynthesizedSfx, raceFinishCue, SynthesizedEffects } from './SynthesizedSfx';
+import {
+  type EnvironmentCue,
+  type HoofCue,
+  HoofPlayback,
+  isEnvironmentCue,
+  isHoofCue,
+} from './WorldSoundEffects';
 
 export type VerticalSliceSfx =
+  | ActivitySfxCue
   | 'ui'
   | 'ui-back'
   | 'dialogue'
@@ -40,7 +49,9 @@ export type VerticalSliceSfx =
   | 'race-finish-first'
   | 'crystal-note-low'
   | 'crystal-note-bright'
-  | 'crystal-note-bell';
+  | 'crystal-note-bell'
+  | HoofCue
+  | EnvironmentCue;
 export type AudioSceneProfile =
   | 'menu'
   | 'glade'
@@ -109,6 +120,7 @@ export class VerticalSliceAudio {
   private readonly cancelledEffects = new WeakSet<HTMLAudioElement>();
   private sfxGeneration = 0;
   private readonly synthesizedEffects = new SynthesizedEffects();
+  private readonly hoofPlayback = new HoofPlayback();
   private readonly settingsListeners = new Set<(settings: AudioSettings) => void>();
 
   public constructor(
@@ -133,6 +145,7 @@ export class VerticalSliceAudio {
     if (this.sfxChannelAudible()) {
       for (const [effect, kind] of this.activeEffects) effect.volume = this.sfxTargetVolume(kind);
       this.synthesizedEffects.setVolume(this.sfxTargetVolume());
+      this.hoofPlayback.setVolume(this.hoofVolume());
     } else {
       this.stopEffects();
       this.semanticSfx.clear();
@@ -172,6 +185,7 @@ export class VerticalSliceAudio {
     if (!changed && this.raceActive === raceActive && this.ambienceSceneActive) return;
     this.ambienceSceneActive = true;
     if (changed) {
+      this.hoofPlayback.stop();
       this.ambienceSpatialGains = {};
       this.ambienceVariant = interiorId;
       const resolved = this.resolveAmbience(sceneKey, interiorId);
@@ -232,6 +246,11 @@ export class VerticalSliceAudio {
 
   public playSfx(kind: VerticalSliceSfx, origin: SfxOrigin = 'direct'): void {
     if (!this.sfxAllowed(kind) || !this.semanticSfx.accept(kind, origin)) return;
+    if (isHoofCue(kind)) {
+      const asset = resolveSfxAsset(kind);
+      if (asset) this.hoofPlayback.play(asset.path, this.hoofVolume());
+      return;
+    }
     const generation = this.sfxGeneration;
     const stillAllowed = () => this.sfxGeneration === generation && this.sfxAllowed(kind);
     if (isSynthesizedSfx(kind)) {
@@ -252,11 +271,19 @@ export class VerticalSliceAudio {
     }
     void this.playAuthoredSfx(kind).then((played) => {
       if (!played && stillAllowed()) {
+        if (isEnvironmentCue(kind)) {
+          this.playSfx('ui', origin);
+          return;
+        }
         void this.unlock().then(() => {
           if (stillAllowed()) this.playProceduralSfx(kind);
         });
       }
     });
+  }
+
+  public stopHoofsteps(): void {
+    this.hoofPlayback.stop();
   }
 
   public playRaceFinish(place: number | undefined): void {
@@ -466,6 +493,10 @@ export class VerticalSliceAudio {
     return this.sfxChannelAudible() && !(kind === 'dialogue' && this.activeVoice);
   }
 
+  private hoofVolume(): number {
+    return this.settings.masterVolume * this.settings.sfxVolume * 0.36;
+  }
+
   private sfxTargetVolume(kind?: VerticalSliceSfx): number {
     // Race action clips are short and should be heard over the running track.
     // The synthesized timing/finish cues retain their individually tuned gain.
@@ -474,13 +505,19 @@ export class VerticalSliceAudio {
       kind === 'race-boost' ||
       kind === 'race-impact' ||
       kind === 'race-finish';
-    return this.settings.masterVolume * this.settings.sfxVolume * (raceClip ? 1 : 0.68);
+    const activityClip = ACTIVITY_SFX_CUES.some((cue) => cue === kind);
+    return (
+      this.settings.masterVolume *
+      this.settings.sfxVolume *
+      (raceClip ? 1 : activityClip ? 0.9 : 0.68)
+    );
   }
 
   private stopEffects(kind?: VerticalSliceSfx): void {
     if (!kind) {
       this.sfxGeneration += 1;
       this.synthesizedEffects.stop();
+      this.hoofPlayback.stop();
     }
     for (const [effect, cue] of this.activeEffects) {
       if (kind && kind !== cue) continue;

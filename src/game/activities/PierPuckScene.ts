@@ -1,16 +1,17 @@
-import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
-import { nextStep, practiceRow, type PracticeStep } from './TablePractice';
 import Phaser from 'phaser';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { ActivityAudio, playActivitySfx } from '../audio/ActivityAudio';
 import { ArcadeCabinetRound } from '../minigames/ArcadeCabinetRound';
 import { ArcadeKeyboardControls } from '../minigames/ArcadeKeyboardControls';
 import type { TablePoint } from '../minigames/ArcadeTablePhysics';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
+import { malletTarget, type PierPuckLayout, pierPuckLayout } from '../minigames/PierPuckLayout';
 import {
   advancePierPuck,
-  KEEPERS,
   createPierPuckMatch,
+  KEEPERS,
   PIER_PUCK_GOALS_TO_WIN,
   PIER_PUCK_MALLET_RADII,
   PIER_PUCK_TABLE,
@@ -19,11 +20,11 @@ import {
 } from '../minigames/PierPuckRules';
 import { defineSceneContract } from '../scenes/SceneCompositionContract';
 import { bindSceneLifecycle } from '../scenes/SceneLifecycleScope';
-import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
-import { malletTarget, pierPuckLayout, type PierPuckLayout } from '../minigames/PierPuckLayout';
-import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
 import { drawEnamel } from '../ui/UiEnamel';
+import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import { paintPier, paintPuckPiece } from './PierPuckArt';
+import { nextStep, type PracticeStep, practiceRow } from './TablePractice';
 
 export const PIER_PUCK_CONTRACT = defineSceneContract({
   key: 'PierPuckScene',
@@ -42,6 +43,7 @@ export const PIER_PUCK_CONTRACT = defineSceneContract({
 type MatchStatus = 'ready' | 'playing' | 'paused' | 'result' | 'save-retry';
 
 export class PierPuckScene extends Phaser.Scene {
+  private readonly effectsAudio = new ActivityAudio();
   private step: PracticeStep = 1;
   private choices: Phaser.GameObjects.GameObject[] = [];
   private choose(i: PracticeStep) {
@@ -184,10 +186,13 @@ export class PierPuckScene extends Phaser.Scene {
     const moveY = this.controls.vertical;
     const steering = moveX !== 0 || moveY !== 0;
     const target = steering ? { x: player.x + moveX * 96, y: player.y + moveY * 96 } : this.target;
-    advancePierPuck(this.match, delta / 1000, target);
+    const contact = advancePierPuck(this.match, delta / 1000, target);
     if (steering) this.target = { x: player.x, y: player.y };
     const scored = beforeGoals !== goals.player + goals.keeper;
-    if (scored) this.burstAge = 0;
+    if (scored) {
+      this.burstAge = 0;
+      playActivitySfx('table-score');
+    } else if (contact) this.effectsAudio.contact(_time);
     this.paintMatch();
     this.effects(delta);
     if (wasServing && this.match.serveSeconds <= 0)
@@ -392,6 +397,7 @@ export class PierPuckScene extends Phaser.Scene {
         0,
       )
       .setName('pier-puck-drag')
+      .setData('activity-owned-audio', true)
       .setInteractive({ useHandCursor: true })
       .on('pointerdown', drag(false));
     if (pad) {
@@ -406,6 +412,7 @@ export class PierPuckScene extends Phaser.Scene {
       this.add
         .rectangle(centre, pad.y + pad.height / 2, pad.width, pad.height, 0, 0)
         .setName('pier-puck-pad')
+        .setData('activity-owned-audio', true)
         .setInteractive({ useHandCursor: true })
         .on('pointerdown', drag(true));
     }
@@ -578,6 +585,7 @@ export class PierPuckScene extends Phaser.Scene {
     this.burstAge = 1;
     this.pointerId = null;
     this.match = createPierPuckMatch(!this.cabinet.isPaid, KEEPERS[this.step]);
+    this.effectsAudio.reset();
     this.showChoices();
     this.target = { x: this.match.player.x, y: this.match.player.y };
     this.paintMatch();

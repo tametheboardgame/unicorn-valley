@@ -1,16 +1,17 @@
 import type Phaser from 'phaser';
 import { critters } from '../../content/valleyCritters';
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
+import { crossingLevels, levelNames } from '../minigames/CritterCrossingLevels';
 import {
   type Bridge,
   crossingRoute,
-  reachesHome,
   LEVEL_COUNT,
+  reachesHome,
 } from '../minigames/CritterCrossingRules';
-import { crossingLevels, levelNames } from '../minigames/CritterCrossingLevels';
-import { drawEnamel } from '../ui/UiEnamel';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
+import { drawEnamel } from '../ui/UiEnamel';
 import type { Brush } from './ArcadeArt';
 import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
 import { crossingLayout, loadCrossingArt, paintGarden } from './CritterCrossingArt';
@@ -196,6 +197,7 @@ export class CritterCrossingScene extends ArcadeChallengeScene {
             0,
           )
           .setName('crossing-bridge-' + r + '-' + b)
+          .setData('activity-owned-audio', true)
           .setDepth(4)
           .setInteractive({ useHandCursor: true })
           .on('pointerdown', () => this.switchBridge(r, b));
@@ -242,7 +244,7 @@ export class CritterCrossingScene extends ArcadeChallengeScene {
   private switchBridge(r: number, b: 0 | 1) {
     if (this.phase !== 'playing' || this.travel >= 0) return;
     this.bridges[r] = this.bridges[r] === b ? -1 : b;
-    getVerticalSliceAudio().playSfx('ui');
+    playActivitySfx('puzzle-step');
     this.repaint();
   }
   protected override onDirection(d: ArcadeDirection, repeat: boolean) {
@@ -417,7 +419,7 @@ export class CritterCrossingScene extends ArcadeChallengeScene {
       return;
     }
     this.points += this.tried ? 1 : 2;
-    getVerticalSliceAudio().playSfx('ui');
+    playActivitySfx('activity-success');
     if (this.index + 1 === this.trips.length) {
       this.finish(
         this.points,
