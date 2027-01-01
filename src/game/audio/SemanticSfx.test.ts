@@ -2,7 +2,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as bindings from '../../content/audioBindings';
 import { type GameEventMap, TypedEventBus } from '../events/GameEventBus';
 import { AudioSettingsStore } from './AudioSettings';
-import { bindRewardSfxEvents, SemanticSfxCoalescer } from './SemanticSfx';
+import {
+  bindRewardSfxEvents,
+  SemanticSfxCoalescer,
+  withCrystalNoteRewardAudio,
+} from './SemanticSfx';
 import { VerticalSliceAudio } from './VerticalSliceAudio';
 
 describe('SOUND-03 semantic cue ownership and asset selection', () => {
@@ -32,6 +36,29 @@ describe('SOUND-03 semantic cue ownership and asset selection', () => {
     stop();
     bus.emit('ITEM_COLLECTED', { itemId: 'item:later', quantity: 1 });
     expect(play).toHaveBeenCalledTimes(5);
+  });
+
+  it('lets a Grotto note replace its synchronous reward chimes without dropping events or later audio', () => {
+    const bus = new TypedEventBus<GameEventMap>();
+    const play = vi.fn();
+    const visual = vi.fn();
+    bindRewardSfxEvents(bus, play);
+    bus.on('DISCOVERY_UNLOCKED', visual);
+    withCrystalNoteRewardAudio(() => {
+      bus.emit('DISCOVERY_UNLOCKED', { discoveryId: 'discovery:crystal-grotto-bell-note' });
+      bus.emit('SHIMMER_REWARDED', { amount: 2, balance: 20, labels: [] });
+      bus.emit('ITEM_COLLECTED', { itemId: 'item:echo-crystal-chime', quantity: 1 });
+      bus.emit('QUEST_COMPLETED', { questId: 'quest:echo-crystal-song' });
+    });
+    expect(play).not.toHaveBeenCalled();
+    expect(visual).toHaveBeenCalledTimes(1);
+    expect(() =>
+      withCrystalNoteRewardAudio(() => {
+        throw Error('test');
+      }),
+    ).toThrow('test');
+    bus.emit('DISCOVERY_UNLOCKED', { discoveryId: 'discovery:elsewhere' });
+    expect(play).toHaveBeenCalledExactlyOnceWith('discovery');
   });
 
   it('pairs same-kind opposite-source calls without suppressing other same-kind events', () => {
@@ -151,6 +178,11 @@ describe('SOUND-03 authored SFX playback', () => {
     audio.playSfx('race-jump');
     audio.playSfx('race-jump');
     expect(ProbeAudio.instances).toHaveLength(4);
+    expect(ProbeAudio.instances[2]?.volume).toBeCloseTo(0.4 * 0.5);
+    expect(ProbeAudio.instances[3]?.volume).toBeCloseTo(0.4 * 0.5);
+    audio.updateSettings({ masterVolume: 0.8, sfxVolume: 0.75 });
+    expect(ProbeAudio.instances[2]?.volume).toBeCloseTo(0.8 * 0.75);
+    expect(ProbeAudio.instances[3]?.volume).toBeCloseTo(0.8 * 0.75);
     audio.updateSettings({ muted: true });
     expect(ProbeAudio.instances.every((element) => element.paused)).toBe(true);
     await Promise.resolve();

@@ -43,3 +43,7 @@ Use existing [audio foundation and guide](../AUDIO-UPLOAD-GUIDE.md), existing sc
 ### Owner listening feedback revision — 1 January 2027
 
 The owner approved Nova's voice, the beach sound and other tested details, while requesting a gentler speech pace for Pip and Willow, a natural replacement Ripple cast, more audible hearth/woodland/cavern ambience against music, clear countdown beeps and first-place-only celebratory finish feedback, and distinct musical pitches for the three Grotto crystal notes. These are targeted changes in the combined preview, not a new gameplay or music programme. Preserve Nova, beach and Glade masters/bindings and the underlying quest/race progression. All revisions still require local/browser qualification and owner listening review before expansion production release.
+
+### Preview follow-up: actual first-time Adventure paths
+
+The second listening pass found Nova's first run still used legacy action sounds and active Grotto notes overlapped normal discovery reward audio. SOUND-03 now explicitly qualifies that tutorial race and the active Echo quest rather than assuming a generic race or inactive note demonstration proves them. The Everhorn Pages project is the canonical public and preview hostname. The legacy Unicorn Valley Pages project is still intentionally playable for save recovery under EH1B; it should not be the primary URL for new preview handoffs.

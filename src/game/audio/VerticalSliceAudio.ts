@@ -131,7 +131,7 @@ export class VerticalSliceAudio {
     this.settings = this.settingsStore.save(settings);
     if (this.output) this.output.gain.value = this.settings.muted ? 0 : 1;
     if (this.sfxChannelAudible()) {
-      for (const effect of this.activeEffects.keys()) effect.volume = this.sfxTargetVolume();
+      for (const [effect, kind] of this.activeEffects) effect.volume = this.sfxTargetVolume(kind);
       this.synthesizedEffects.setVolume(this.sfxTargetVolume());
     } else {
       this.stopEffects();
@@ -466,8 +466,15 @@ export class VerticalSliceAudio {
     return this.sfxChannelAudible() && !(kind === 'dialogue' && this.activeVoice);
   }
 
-  private sfxTargetVolume(): number {
-    return this.settings.masterVolume * this.settings.sfxVolume * 0.68;
+  private sfxTargetVolume(kind?: VerticalSliceSfx): number {
+    // Race action clips are short and should be heard over the running track.
+    // The synthesized timing/finish cues retain their individually tuned gain.
+    const raceClip =
+      kind === 'race-jump' ||
+      kind === 'race-boost' ||
+      kind === 'race-impact' ||
+      kind === 'race-finish';
+    return this.settings.masterVolume * this.settings.sfxVolume * (raceClip ? 1 : 0.68);
   }
 
   private stopEffects(kind?: VerticalSliceSfx): void {
@@ -489,7 +496,7 @@ export class VerticalSliceAudio {
     const element = new Audio(asset.path);
     const release = () => this.activeEffects.delete(element);
     try {
-      element.volume = this.sfxTargetVolume();
+      element.volume = this.sfxTargetVolume(kind);
       element.addEventListener('ended', release, { once: true });
       element.addEventListener('error', release, { once: true });
       this.activeEffects.set(element, kind);
