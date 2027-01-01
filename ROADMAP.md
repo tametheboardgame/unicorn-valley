@@ -11,6 +11,10 @@
 5. Finish the existing Valley under the [expanded WP07–WP08 programme](docs/R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md#work-package-sequence): Story House, Windmill Lookout, the three Sunbeam homes, a full Whispering Woods graphics pass, targeted Crystal Brook and other area art, all quests and a final Bag usability/graphics check.
 6. Complete Candylane (formerly Candyland, UV-D034). After all places, quests and routes are settled, complete the full Map redesign and Wonderbook cross-check (WP09M), then proceed to WP19I, WP18H and WP17. No premature section sign-off.
 
+## Independent SOUND — Sound and voice programme
+
+[Sound programme](docs/work-packages/SOUND-PROGRAMME.md): parallel original music, ambience, sound effects and optional character voices using the existing audio foundation. Audit, safe provider access and a small audio-direction pilot first; batch production and final integrated qualification follow. Preserve the existing accepted soundtrack, avoid new spend without approval, and keep audio releases separate from World graphics and Story House preparation.
+
 ## Future player-owned businesses
 
 Deferred by David on 15 December. Revisit running a business after EF3.4 provides evidence on earnings, prices and selling. Shop sales remain in scope now. Business ownership, management and passive income have no current delivery commitment.
