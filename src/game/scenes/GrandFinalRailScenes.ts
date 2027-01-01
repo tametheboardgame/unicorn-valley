@@ -1,27 +1,19 @@
-import { AREAS, PROVINCE } from '../../content/everhorn';
 import Phaser from 'phaser';
+import { AREAS, PROVINCE } from '../../content/everhorn';
 import { GRAND_FINAL_RACE_ID } from '../../content/r65RaceExpansion';
-import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
-import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
+import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
+import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
-import { GrandFinalRoomScene } from './GrandFinalRoomScene';
-import {
-  GRAND_FINAL_ROOM_IDS,
-  GRAND_FINAL_ROOMS,
-  GRAND_FINAL_VILLAGE_DOOR_HIT_AREA,
-  isGrandFinalRoomId,
-  type GrandFinalRoomId,
-} from '../world/GrandFinalRooms';
 import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import { createRacePlate } from '../racing/RaceInterface';
-import { getLumaCompanionMode } from '../story/LumaCompanionState';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { getLumaCompanionMode } from '../story/LumaCompanionState';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import {
@@ -36,16 +28,24 @@ import {
 } from '../world/GrandFinalRailArt';
 import {
   applyGrandFinalJourneyArrival,
-  getGrandFinalJourney,
   GRAND_FINAL_TRAIN_RIDDEN_FLAG,
   type GrandFinalTravelDirection,
+  getGrandFinalJourney,
 } from '../world/GrandFinalRailTravel';
+import {
+  GRAND_FINAL_ROOM_IDS,
+  GRAND_FINAL_ROOMS,
+  GRAND_FINAL_VILLAGE_DOOR_HIT_AREA,
+  type GrandFinalRoomId,
+  isGrandFinalRoomId,
+} from '../world/GrandFinalRooms';
 import {
   createGrandFinalVillageArt,
   createGrandFinalVillageTargets,
 } from '../world/GrandFinalVillageArt';
 import { setStarlightBeachPlayerSpawn } from '../world/StarlightBeachLocation';
 import { setWorldArrivalFacing } from '../world/WorldArrivalState';
+import { GrandFinalRoomScene } from './GrandFinalRoomScene';
 import { defineSceneContract } from './SceneCompositionContract';
 import { bindSceneLifecycle } from './SceneLifecycleScope';
 import { ensureSceneRegistered } from './SceneManifest';
@@ -83,7 +83,6 @@ export { GrandFinalRoomScene };
 
 const JOURNEY_MS = 9000;
 const REGION_NAMES = [AREAS.beach, AREAS.woods, AREAS.brook, AREAS.meadow];
-const AUDIO_KEY = 'CrystalBrookScene';
 const VENUE_OWNER = 'grand-final-venue';
 
 function prepareBeachReturn(): void {
@@ -129,8 +128,8 @@ export class GrandFinalExpressScene extends Phaser.Scene {
       this.reducedMotion || loaded.save.world.flags[GRAND_FINAL_TRAIN_RIDDEN_FLAG] === true;
     const scope = bindSceneLifecycle(this.events);
     const audio = getVerticalSliceAudio();
-    audio.enterScene(AUDIO_KEY);
-    scope.own(() => audio.leaveScene(AUDIO_KEY));
+    audio.enterScene(this.scene.key);
+    scope.own(() => audio.leaveScene(this.scene.key));
     this.cameras.main.setBackgroundColor('#35585c');
 
     this.scenery = this.add.graphics().setName('grand-final-train-window').setDepth(1);
@@ -337,8 +336,8 @@ export class GrandFinalVenueScene extends Phaser.Scene {
       this.runtime = null;
     });
     const audio = getVerticalSliceAudio();
-    audio.enterScene(AUDIO_KEY);
-    scope.own(() => audio.leaveScene(AUDIO_KEY));
+    audio.enterScene(this.scene.key);
+    scope.own(() => audio.leaveScene(this.scene.key));
     getSceneInteractionRegistry(this).replaceOwnerTargets(VENUE_OWNER, [
       ...createGrandFinalVillageTargets(this),
       ...GRAND_FINAL_ROOM_IDS.flatMap((roomId) =>

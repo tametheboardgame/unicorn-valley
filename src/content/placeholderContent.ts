@@ -1,4 +1,3 @@
-import { PROVINCE, WORLD } from './everhorn';
 import type {
   CharacterDefinition,
   ContentBundle,
@@ -7,6 +6,7 @@ import type {
   ItemDefinition,
   QuestDefinition,
 } from './contentTypes';
+import { PROVINCE, WORLD } from './everhorn';
 
 export const ITEMS = [
   {
@@ -91,7 +91,7 @@ export const DIALOGUES = [
         id: 'dialogue-node:pip-welcome-hello',
         type: 'line',
         speakerId: 'character:pip',
-        text: "Poof! Oh! Hello! I'm Pip. I'm a glimmerling. Sorry about the smoke. I was practising a dramatic entrance!",
+        text: "Oh! Hello! I'm Pip. I'm a glimmerling. Sorry about the smoke. I was practising a dramatic entrance!",
         nextNodeId: 'dialogue-node:pip-welcome-home',
       },
       {

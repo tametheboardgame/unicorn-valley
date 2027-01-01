@@ -83,7 +83,7 @@
 #game-container > .settings-audio-select {
   appearance: none;
   min-height: 44px;
-  transform: translateY(-10px);
+  /* Position comes from MusicSettingsLayout; no unscaled legacy translation. */
   padding: 0 52px 0 18px;
   border: 3px solid var(--uv-ui-lavender-strong, #c192d5);
   border-radius: var(--uv-ui-control-radius, 16px);
@@ -239,4 +239,22 @@
   background: transparent;
   color: inherit;
   font: inherit;
+}
+
+/* Music's native controls need their own breathing room on portrait/touch. */
+.touch-settings-content .touch-settings-music-controls {
+  gap: 14px;
+}
+
+.touch-settings-music-controls label {
+  gap: 10px;
+  padding: 12px;
+}
+
+.touch-settings-music-controls label select {
+  padding: 8px 12px;
+  border: 2px solid var(--enamel-edge);
+  border-radius: 10px;
+  background: var(--uv-ui-cream-text, #fffaf1);
+  color: var(--uv-ui-ink, #4f3a5d);
 }

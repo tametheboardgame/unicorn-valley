@@ -3,6 +3,7 @@ import type Phaser from 'phaser';
 import { MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { CanvasDomOverlayBridge, type CanvasDomOverlayPlacement } from './CanvasDomOverlayBridge';
+import { musicSettingsControlTop } from './MusicSettingsLayout';
 import { SETTINGS_VOLUMES, usesTouchSettings } from './TouchSettingsPanel';
 import { UI_DESIGN_TOKENS } from './UiDesignSystem';
 
@@ -46,11 +47,19 @@ export function getSettingsAudioControlsManager(game: Phaser.Game): void {
   const placement = (
     target: Phaser.GameObjects.Rectangle | null,
     visible: boolean,
+    musicControl = false,
   ): CanvasDomOverlayPlacement | null => {
     if (!target || !visible || usesTouchSettings()) return null;
     return {
       x: CONTROL_X,
-      y: target.y - 2,
+      y: musicControl
+        ? musicSettingsControlTop(
+            target.y,
+            target.height,
+            CONTROL_HEIGHT,
+            game.canvas.getBoundingClientRect().height / UI_DESIGN_TOKENS.viewport.logicalHeight,
+          )
+        : target.y - 2,
       width: CONTROL_WIDTH,
       height: CONTROL_HEIGHT,
       minCssWidth: CONTROL_MIN_CSS_WIDTH,
@@ -73,7 +82,7 @@ export function getSettingsAudioControlsManager(game: Phaser.Game): void {
       const settings = audio.getSettings();
       input.value = String(settings[key]);
       input.style.setProperty('--settings-audio-progress', `${settings[key] * 100}%`);
-      return placement(target, Boolean(target?.input?.enabled));
+      return placement(target, Boolean(target?.input?.enabled), kind === 'music');
     });
   }
 
@@ -89,6 +98,6 @@ export function getSettingsAudioControlsManager(game: Phaser.Game): void {
     const target = row('music-track');
     const settings = audio.getSettings();
     select.value = settings.selectedMusicTrackId ?? MUSIC_CATALOGUE[0]?.id ?? '';
-    return placement(target, Boolean(!settings.musicEnabled && target?.visible));
+    return placement(target, Boolean(!settings.musicEnabled && target?.visible), true);
   });
 }
