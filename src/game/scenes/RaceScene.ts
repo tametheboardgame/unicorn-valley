@@ -409,12 +409,12 @@ export class RaceScene extends Phaser.Scene {
     if (justFinished) {
       this.data.set(RACE_MUSIC_ACTIVE, false);
       this.finishTimeMs = this.elapsedMs;
-      this.playerFinishPlace =
-        this.getCurrentStandings().find((standing) => standing.isPlayer)?.place ?? 1;
+      const finishedPlace = this.getCurrentStandings().find((standing) => standing.isPlayer)?.place;
+      this.playerFinishPlace = finishedPlace ?? 1;
       const result = this.saveRaceResult();
       this.raceRewardSummary = result?.summary ?? null;
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
-      this.audio.playSfx('race-finish');
+      this.audio.playRaceFinish(finishedPlace);
       if (result?.wonCup) {
         showRaceCupVictory(
           this,

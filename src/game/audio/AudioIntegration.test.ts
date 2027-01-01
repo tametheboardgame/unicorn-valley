@@ -136,6 +136,19 @@ describe('WP19H audio integration bindings', () => {
     ).toHaveLength(0);
   });
 
+  it('raises only the owner-requested ambience beds and keeps the approved water and beach mixes', () => {
+    expect(planAmbienceLayers('CottageInteriorScene')[0]?.gain).toBe(1);
+    expect(planAmbienceLayers('VillageInteriorScene', 'bakery')[0]?.gain).toBe(0.9);
+    for (const scene of ['WhisperingWoodsScene', 'FireflyGroveScene', 'WoodsCupEntryScene'])
+      expect(planAmbienceLayers(scene)[0]?.gain).toBe(0.95);
+    expect(planAmbienceLayers('CrystalGrottoScene')[0]?.gain).toBe(1);
+    expect(planAmbienceLayers('MoonflowerGladeScene').map(({ gain }) => gain)).toEqual([1, 0.26]);
+    expect(planAmbienceLayers('StarlightBeachScene')[0]?.gain).toBe(0.7);
+    expect(planAmbienceLayers('CoralBeachcombingActivityScene')[0]?.gain).toBe(0.22);
+    expect(planAmbienceLayers('CrystalBrookScene')[0]?.gain).toBe(0.78);
+    expect(planAmbienceLayers('SunbeamVillageScene').map(({ gain }) => gain)).toEqual([0.58, 0.12]);
+  });
+
   it('contains no dangling authored asset references', () => {
     expect(validateAudioBindings()).toEqual([]);
   });

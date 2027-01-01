@@ -39,3 +39,7 @@ SOUND-02, SOUND-03 and SOUND-04 are implemented as a single reviewable preview, 
 ## Operating rules
 
 Use existing [audio foundation and guide](../AUDIO-UPLOAD-GUIDE.md), existing scene/cue contracts and established content-addressed asset staging. Coordinate changes to shared audio, dialogue and World files with their owners, not concurrent overlapping changes. The foundation cast choice and production release are approved subject to qualification; new cast and sonic changes go through the subsequent consolidated preview. Provider usage must be confirmed, allowed and capped before generation; production release of the expansion remains separately authorised. No credentials, private staging URLs or private account details in repository.
+
+### Owner listening feedback revision — 1 January 2027
+
+The owner approved Nova's voice, the beach sound and other tested details, while requesting a gentler speech pace for Pip and Willow, a natural replacement Ripple cast, more audible hearth/woodland/cavern ambience against music, clear countdown beeps and first-place-only celebratory finish feedback, and distinct musical pitches for the three Grotto crystal notes. These are targeted changes in the combined preview, not a new gameplay or music programme. Preserve Nova, beach and Glade masters/bindings and the underlying quest/race progression. All revisions still require local/browser qualification and owner listening review before expansion production release.

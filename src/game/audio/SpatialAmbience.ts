@@ -101,8 +101,8 @@ function boundsAudibility(
   player: AmbiencePoint,
   view: AmbienceView,
   bounds: readonly AmbienceBounds[],
+  reach = Math.max(260, Math.min(780, (view.right - view.left) * 0.54)),
 ): number {
-  const reach = Math.max(260, Math.min(780, (view.right - view.left) * 0.54));
   let gain = 0;
   for (const source of bounds) {
     const nearby = 1 - smoothstep(pointDistance(player, source) / reach);
@@ -133,7 +133,15 @@ export function worldAmbienceAudibility(
     case 'fountain':
       return boundsAudibility(player, view, [FOUNTAIN_BOUNDS]);
     case 'cottage-hearth':
-      return boundsAudibility(player, view, [HEARTH_BOUNDS]);
+      // An enclosed room carries a softer tail farther than an outdoor
+      // emitter. The canonical fireplace remains the loudest point and
+      // the same offscreen fade still applies.
+      return boundsAudibility(
+        player,
+        view,
+        [HEARTH_BOUNDS],
+        Math.max(420, Math.min(940, (view.right - view.left) * 0.78)),
+      );
     case 'cascade':
       return boundsAudibility(player, view, CASCADE_BOUNDS);
     case 'surf': {

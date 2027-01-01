@@ -18,6 +18,7 @@ import {
 
 import { SemanticSfxCoalescer, type SfxOrigin } from './SemanticSfx';
 import { allocateAmbienceMix, AmbienceMixer } from './SpatialAmbience';
+import { isSynthesizedSfx, raceFinishCue, SynthesizedEffects } from './SynthesizedSfx';
 
 export type VerticalSliceSfx =
   | 'ui'
@@ -35,7 +36,11 @@ export type VerticalSliceSfx =
   | 'race-jump'
   | 'race-boost'
   | 'race-impact'
-  | 'race-finish';
+  | 'race-finish'
+  | 'race-finish-first'
+  | 'crystal-note-low'
+  | 'crystal-note-bright'
+  | 'crystal-note-bell';
 export type AudioSceneProfile =
   | 'menu'
   | 'glade'
@@ -103,6 +108,7 @@ export class VerticalSliceAudio {
   private readonly semanticSfx = new SemanticSfxCoalescer();
   private readonly cancelledEffects = new WeakSet<HTMLAudioElement>();
   private sfxGeneration = 0;
+  private readonly synthesizedEffects = new SynthesizedEffects();
   private readonly settingsListeners = new Set<(settings: AudioSettings) => void>();
 
   public constructor(
@@ -126,6 +132,7 @@ export class VerticalSliceAudio {
     if (this.output) this.output.gain.value = this.settings.muted ? 0 : 1;
     if (this.sfxChannelAudible()) {
       for (const effect of this.activeEffects.keys()) effect.volume = this.sfxTargetVolume();
+      this.synthesizedEffects.setVolume(this.sfxTargetVolume());
     } else {
       this.stopEffects();
       this.semanticSfx.clear();
@@ -227,6 +234,22 @@ export class VerticalSliceAudio {
     if (!this.sfxAllowed(kind) || !this.semanticSfx.accept(kind, origin)) return;
     const generation = this.sfxGeneration;
     const stillAllowed = () => this.sfxGeneration === generation && this.sfxAllowed(kind);
+    if (isSynthesizedSfx(kind)) {
+      const requestedAt = Date.now();
+      const play = () => {
+        if (
+          stillAllowed() &&
+          Date.now() - requestedAt <= 200 &&
+          this.context?.state === 'running' &&
+          this.output
+        ) {
+          this.synthesizedEffects.play(this.context, this.output, kind, this.sfxTargetVolume());
+        }
+      };
+      if (this.context?.state === 'running') play();
+      else void this.unlock().then(play);
+      return;
+    }
     void this.playAuthoredSfx(kind).then((played) => {
       if (!played && stillAllowed()) {
         void this.unlock().then(() => {
@@ -234,6 +257,10 @@ export class VerticalSliceAudio {
         });
       }
     });
+  }
+
+  public playRaceFinish(place: number | undefined): void {
+    this.playSfx(raceFinishCue(place));
   }
 
   /** Play only a locally catalogued voice clip. No provider calls or dynamic speech. */
@@ -444,7 +471,10 @@ export class VerticalSliceAudio {
   }
 
   private stopEffects(kind?: VerticalSliceSfx): void {
-    if (!kind) this.sfxGeneration += 1;
+    if (!kind) {
+      this.sfxGeneration += 1;
+      this.synthesizedEffects.stop();
+    }
     for (const [effect, cue] of this.activeEffects) {
       if (kind && kind !== cue) continue;
       this.cancelledEffects.add(effect);

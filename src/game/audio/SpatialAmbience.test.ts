@@ -172,6 +172,10 @@ describe('spatial stream ambience', () => {
       worldAmbienceAudibility('cottage-hearth', { x: 270, y: 450 }, view(270, 450)),
     ).toBeGreaterThan(0.9);
     expect(worldAmbienceAudibility('cottage-hearth', { x: 1100, y: 800 }, view(1100, 800))).toBe(0);
+    const entryView = { left: 100, right: 1380, top: 380, bottom: 1100 };
+    const entryGain = worldAmbienceAudibility('cottage-hearth', { x: 750, y: 945 }, entryView);
+    expect(entryGain).toBeGreaterThan(0.2);
+    expect(entryGain).toBeLessThan(0.5);
     expect(worldAmbienceAudibility('surf', { x: 1180, y: 2190 }, view(1180, 2190))).toBe(1);
     expect(worldAmbienceAudibility('surf', { x: 1580, y: 670 }, view(1580, 670))).toBe(0);
     expect(worldAmbienceAudibility('fountain', null, view(0, 0))).toBe(0);

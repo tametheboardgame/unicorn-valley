@@ -297,12 +297,12 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     if (justFinished) {
       this.data.set(RACE_MUSIC_ACTIVE, false);
       this.finishTimeMs = this.elapsedMs;
-      this.playerFinishPlace =
-        this.getCurrentStandings().find((standing) => standing.isPlayer)?.place ?? 1;
+      const finishedPlace = this.getCurrentStandings().find((standing) => standing.isPlayer)?.place;
+      this.playerFinishPlace = finishedPlace ?? 1;
       this.rewardSummary = this.saveRaceResult();
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
       playRaceFinishBurst(this);
-      this.audio.playSfx('race-finish');
+      this.audio.playRaceFinish(finishedPlace);
       this.cameras.main.flash(280, 255, 245, 173, false);
       this.cameras.main.shake(150, 0.0035);
       this.time.delayedCall(260, () => this.showFinishPanel());

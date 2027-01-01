@@ -148,8 +148,8 @@ describe('SOUND-03 authored SFX playback', () => {
     audio.playSfx('race-go');
     expect(ProbeAudio.instances).toHaveLength(2);
     audio.updateSettings({ sfxVolume: 0.5 });
-    audio.playSfx('race-countdown');
-    audio.playSfx('race-countdown');
+    audio.playSfx('race-jump');
+    audio.playSfx('race-jump');
     expect(ProbeAudio.instances).toHaveLength(4);
     audio.updateSettings({ muted: true });
     expect(ProbeAudio.instances.every((element) => element.paused)).toBe(true);

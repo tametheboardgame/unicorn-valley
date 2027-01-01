@@ -78,8 +78,6 @@ export const WORLD_SFX_CUES = [
   'friendship',
   'door',
   'decoration',
-  'race-countdown',
-  'race-go',
   'race-jump',
   'race-boost',
   'race-impact',
@@ -108,6 +106,9 @@ export const SFX_BINDINGS: Partial<Record<VerticalSliceSfx, string>> = {
 };
 
 export const INTERACTION_SFX_BINDINGS: Readonly<Record<string, VerticalSliceSfx>> = {
+  'interaction:grotto-note-low': 'crystal-note-low',
+  'interaction:grotto-note-bright': 'crystal-note-bright',
+  'interaction:grotto-note-bell': 'crystal-note-bell',
   'interaction:display-stump': 'ui',
   'interaction:meadow-ribbon-board': 'ui',
   'interaction:village-life:fountain-splash': 'ui',
@@ -206,14 +207,16 @@ const glade = [
 const meadow = [
   { id: AMBIENCE_ASSETS.meadow, source: 'constant', gain: 0.34 },
 ] as const satisfies readonly AmbienceLayerBinding[];
+// Owner listening showed these quiet source recordings were masked by music.
+// Rebalanced individually; preserve the existing combined ambience ceiling.
 const woodland = [
-  { id: AMBIENCE_ASSETS.woodland, source: 'constant', gain: 0.34 },
+  { id: AMBIENCE_ASSETS.woodland, source: 'constant', gain: 0.95 },
 ] as const satisfies readonly AmbienceLayerBinding[];
 
 export const AMBIENCE_BINDINGS: Readonly<Record<string, readonly AmbienceLayerBinding[]>> = {
   MoonflowerGladeScene: glade,
   MoonflowerPatchScene: glade,
-  CottageInteriorScene: [{ id: AMBIENCE_ASSETS.hearth, source: 'cottage-hearth', gain: 0.48 }],
+  CottageInteriorScene: [{ id: AMBIENCE_ASSETS.hearth, source: 'cottage-hearth', gain: 1 }],
   SunbeamVillageScene: [
     { id: AMBIENCE_ASSETS.fountain, source: 'fountain', gain: 0.58 },
     { id: AMBIENCE_ASSETS.meadow, source: 'constant', gain: 0.12 },
@@ -221,7 +224,7 @@ export const AMBIENCE_BINDINGS: Readonly<Record<string, readonly AmbienceLayerBi
   RainbowMeadowScene: meadow,
   WindmillLookoutScene: meadow,
   CrystalBrookScene: [{ id: AMBIENCE_ASSETS.cascade, source: 'cascade', gain: 0.78 }],
-  CrystalGrottoScene: [{ id: AMBIENCE_ASSETS.cavern, source: 'constant', gain: 0.32 }],
+  CrystalGrottoScene: [{ id: AMBIENCE_ASSETS.cavern, source: 'constant', gain: 1 }],
   WhisperingWoodsScene: woodland,
   FireflyGroveScene: woodland,
   WoodsCupEntryScene: woodland,
@@ -231,7 +234,7 @@ export const AMBIENCE_BINDINGS: Readonly<Record<string, readonly AmbienceLayerBi
 
 export const MAX_AMBIENCE_LAYERS = 2;
 const bakeryAmbience = [
-  { id: AMBIENCE_ASSETS.hearth, source: 'constant', gain: 0.24 },
+  { id: AMBIENCE_ASSETS.hearth, source: 'constant', gain: 0.9 },
 ] as const satisfies readonly AmbienceLayerBinding[];
 
 /** The registered interior scene is shared by shops and homes. Do not infer

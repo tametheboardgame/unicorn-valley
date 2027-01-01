@@ -1,5 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 import { AUDIO_CATALOGUE } from '../../src/generated/audioCatalogue';
+import { CRYSTAL_GROTTO_OPEN_FLAG } from '../../src/content/r6CrystalBrookDepthContent';
+import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
 
 interface AmbientProbe {
   source: AudioBufferSourceNode;
@@ -7,13 +9,17 @@ interface AmbientProbe {
   stopped: boolean;
 }
 interface AmbientDiagnostics {
-  snapshot(): { activeScenes: string[] };
+  snapshot(): {
+    activeScenes: string[];
+    scenes: { key: string; objects: { name: string; visible: boolean; text: string | null }[] }[];
+  };
   startScene(scene: string, data?: object): Promise<void>;
   setArcadeSpritePosition(scene: string, name: string, x: number, y: number): void;
 }
 type AudioWindow = typeof window & {
   __UNICORN_VALLEY_DIAGNOSTICS__?: AmbientDiagnostics;
   __sound02Probes?: AmbientProbe[];
+  __sound02Music?: HTMLAudioElement[];
 };
 const hasBed = (name: string): boolean =>
   AUDIO_CATALOGUE.some(({ path }) => path === `/audio/ambience/world/${name}.mp3`);
@@ -56,6 +62,34 @@ async function activeGains(page: Page): Promise<number[]> {
   );
 }
 
+async function musicAudible(page: Page): Promise<boolean> {
+  return page.evaluate(() =>
+    ((window as AudioWindow).__sound02Music ?? []).some(
+      (music) => !music.paused && music.currentTime > 0 && music.volume > 0.4,
+    ),
+  );
+}
+
+async function activeBedPeakAfterGain(page: Page): Promise<number> {
+  return page.evaluate(() => {
+    const active = ((window as AudioWindow).__sound02Probes ?? []).filter(
+      ({ source, stopped }) => source.loop && !stopped && source.context.state === 'running',
+    );
+    let mixedPeak = 0;
+    for (const { source, gain } of active) {
+      const buffer = source.buffer;
+      if (!buffer || !gain) continue;
+      let peak = 0;
+      for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+        for (const sample of buffer.getChannelData(channel))
+          peak = Math.max(peak, Math.abs(sample));
+      }
+      mixedPeak += peak * gain.gain.value;
+    }
+    return mixedPeak;
+  });
+}
+
 async function installAmbientProbe(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const probes: AmbientProbe[] = [];
@@ -77,6 +111,16 @@ async function installAmbientProbe(page: Page): Promise<void> {
       return source;
     };
     (window as AudioWindow).__sound02Probes = probes;
+    const music: HTMLAudioElement[] = [];
+    const nativeAudio = window.Audio;
+    window.Audio = new Proxy(nativeAudio, {
+      construct(target, args) {
+        const element = Reflect.construct(target, args) as HTMLAudioElement;
+        if (element.src.includes('/audio/music/')) music.push(element);
+        return element;
+      },
+    });
+    (window as AudioWindow).__sound02Music = music;
   });
 }
 
@@ -128,8 +172,11 @@ test('SOUND-02 keeps a bounded native ambience mix, respects mute and isolates b
 
   await start(page, 'VillageInteriorScene', { interiorId: 'bakery' });
   await expect.poll(async () => (await activeGains(page)).length).toBe(Number(hasBed('hearth')));
-  if (hasBed('hearth'))
-    await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.02);
+  if (hasBed('hearth')) {
+    await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.25);
+    await expect.poll(() => musicAudible(page)).toBe(true);
+    expect(await activeBedPeakAfterGain(page)).toBeLessThan(0.25);
+  }
   await start(page, 'VillageInteriorScene', { interiorId: 'library' });
   await expect.poll(async () => (await activeGains(page)).length).toBe(0);
 
@@ -162,10 +209,15 @@ test('SOUND-02 actual authored region beds respond to canonical source distance 
   await expect.poll(async () => (await activeGains(page)).length).toBe(2);
 
   await start(page, 'CottageInteriorScene');
-  await move(page, 'CottageInteriorScene', 270, 450);
   await expect.poll(async () => requested.has('hearth.mp3')).toBe(true);
   await expect.poll(async () => (await activeGains(page)).length).toBe(1);
-  await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.065);
+  await expect.poll(() => musicAudible(page)).toBe(true);
+  // Default inner door arrival is in the same room; it now hears a soft
+  // tail rather than forcing the player to stand at the fireplace.
+  await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.025);
+  await move(page, 'CottageInteriorScene', 270, 450);
+  await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.26);
+  expect(await activeBedPeakAfterGain(page)).toBeLessThan(0.25);
   await move(page, 'CottageInteriorScene', 1100, 800);
   await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeLessThan(0.02);
 
@@ -177,21 +229,54 @@ test('SOUND-02 actual authored region beds respond to canonical source distance 
   await move(page, 'CrystalBrookScene', 3320, 100);
   await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeLessThan(0.02);
 
-  await start(page, 'CrystalGrottoScene');
+  // Seed only the real gate-open flag, then use the actual Brook entrance
+  // interaction instead of launching the Grotto directly through diagnostics.
+  await page.evaluate((flag) => {
+    const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+    save.world.flags[flag] = true;
+    const serialised = JSON.stringify(save);
+    localStorage.setItem('unicorn-valley.save', serialised);
+    localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
+  }, CRYSTAL_GROTTO_OPEN_FLAG);
+  const gate = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
+  await move(page, 'CrystalBrookScene', gate.x, gate.y - 65);
+  await page.waitForFunction(() =>
+    (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__
+      ?.snapshot()
+      .scenes.find(({ key }) => key === 'CrystalBrookScene')
+      ?.objects.some(
+        ({ name, visible, text }) =>
+          name === 'exploration-interaction-prompt-label' && visible && text === 'Go inside',
+      ),
+  );
+  await page.keyboard.down('KeyE');
+  try {
+    await page.waitForFunction(() =>
+      (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__
+        ?.snapshot()
+        .activeScenes.includes('CrystalGrottoScene'),
+    );
+  } finally {
+    await page.keyboard.up('KeyE');
+  }
   await expect.poll(async () => requested.has('cavern.mp3')).toBe(true);
   await expect.poll(async () => (await activeGains(page)).length).toBe(1);
-  await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.04);
+  await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.28);
+  await expect.poll(() => musicAudible(page)).toBe(true);
+  expect(await activeBedPeakAfterGain(page)).toBeLessThan(0.25);
 
   await start(page, 'WhisperingWoodsScene');
   await expect.poll(async () => requested.has('woodland.mp3')).toBe(true);
   await expect.poll(async () => (await activeGains(page)).length).toBe(1);
-  await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.04);
+  await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.26);
+  await expect.poll(() => musicAudible(page)).toBe(true);
+  expect(await activeBedPeakAfterGain(page)).toBeLessThan(0.25);
 
   await start(page, 'StarlightBeachScene');
   await move(page, 'StarlightBeachScene', 1180, 2190);
   await expect.poll(async () => requested.has('surf.mp3')).toBe(true);
   await expect.poll(async () => (await activeGains(page)).length).toBe(1);
-  await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.11);
+  await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeCloseTo(0.217, 2);
   await move(page, 'StarlightBeachScene', 1580, 670);
   await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeLessThan(0.02);
   await start(page, 'StarlightArcadeScene');

@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { AUDIO_CATALOGUE } from '../../src/generated/audioCatalogue';
+import { GROTTO_NOTES } from '../../src/game/world/MicroLocationTraversalMaps';
+import { clickNamedObject, waitForNamedObject } from '../support/browserDiagnostics';
 
 type Probe = { element: HTMLAudioElement; played: boolean; ended: boolean; failed: boolean };
 interface Diagnostics {
@@ -10,11 +12,17 @@ interface Diagnostics {
   startScene(key: string, data?: object): Promise<void>;
   setArcadeSpritePosition(scene: string, name: string, x: number, y: number): void;
   selectRaceCourse(courseId: string): void;
-  sceneState(key: string): { raceStarted?: boolean; raceGrounded?: boolean } | null;
+  sceneState(key: string): {
+    raceStarted?: boolean;
+    raceGrounded?: boolean;
+    raceFinished?: boolean;
+    racePlayerFinishPlace?: number;
+  } | null;
 }
 type AudioWindow = typeof window & {
   __UNICORN_VALLEY_DIAGNOSTICS__?: Diagnostics;
   __sound03Probes?: Probe[];
+  __sound03Tones?: number[];
 };
 
 const SHIPPED = [
@@ -94,6 +102,18 @@ test('SOUND-03 decodes all eleven authored cues and plays real door and race cou
       },
     });
     (window as AudioWindow).__sound03Probes = probes;
+    const tones: number[] = [];
+    const nativeOsc = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      const osc = nativeOsc.call(this);
+      const nativeStart = osc.start;
+      osc.start = (when = 0) => {
+        tones.push(osc.frequency.value);
+        return nativeStart.call(osc, when);
+      };
+      return osc;
+    };
+    (window as AudioWindow).__sound03Tones = tones;
   });
 
   await page.goto('/?diagnostics=1');
@@ -177,9 +197,46 @@ test('SOUND-03 decodes all eleven authored cues and plays real door and race cou
       (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__?.sceneState('RaceScene')
         ?.raceStarted === true,
   );
-  await expect.poll(async () => (await stats('race-go')).ended).toBe(1);
-  expect(await stats('race-countdown')).toEqual({ count: 3, played: 3, ended: 3, failed: 0 });
-  expect(await stats('race-go')).toEqual({ count: 1, played: 1, ended: 1, failed: 0 });
+  const countTones = (frequency: number) =>
+    page.evaluate(
+      (frequency) =>
+        ((window as AudioWindow).__sound03Tones ?? []).filter(
+          (tone) => Math.abs(tone - frequency) < 0.01,
+        ).length,
+      frequency,
+    );
+  await expect.poll(() => countTones(1040)).toBe(1);
+  expect(await countTones(740)).toBe(3);
+  expect((await stats('race-countdown')).count).toBe(0);
+  expect((await stats('race-go')).count).toBe(0);
+  await page.evaluate(async () => {
+    await (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__?.startScene('CrystalGrottoScene');
+  });
+  await waitForNamedObject(page, 'CrystalGrottoScene', 'crystal-grotto:room');
+  for (const [note, pitch] of [
+    ['low', 220],
+    ['bright', 523.25],
+    ['bell', 1250],
+  ] as const) {
+    const before = await countTones(pitch);
+    const { x, y } = GROTTO_NOTES[note].approachPosition;
+    await page.evaluate(
+      ({ x, y }) =>
+        (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__?.setArcadeSpritePosition(
+          'CrystalGrottoScene',
+          'world-player-unicorn',
+          x,
+          y,
+        ),
+      { x, y },
+    );
+    await clickNamedObject(
+      page,
+      'CrystalGrottoScene',
+      `interaction-direct-zone:interaction:grotto-note-${note}`,
+    );
+    await expect.poll(() => countTones(pitch)).toBe(before + 1);
+  }
 
   await page.locator('.global-mute-button').click();
   await page.evaluate(async () => {
@@ -195,6 +252,6 @@ test('SOUND-03 decodes all eleven authored cues and plays real door and race cou
       (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__?.sceneState('RaceScene')
         ?.raceStarted === true,
   );
-  expect((await stats('race-countdown')).count).toBe(3);
-  expect((await stats('race-go')).count).toBe(1);
+  expect(await countTones(740)).toBe(3);
+  expect(await countTones(1040)).toBe(1);
 });
