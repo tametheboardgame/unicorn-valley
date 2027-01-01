@@ -1,0 +1,49 @@
+name: Sound provider read-only connection check
+on:
+  push:
+    branches: [agent/sound-connection-check]
+    paths: [.github/workflows/sound-connection-check.yml]
+  workflow_dispatch:
+
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/agent/sound-connection-check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify scoped secret without generating audio
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          key = os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              sys.exit("Secret not available to this trusted workflow.")
+          opener = urllib.request.build_opener(NoRedirect())
+          def check(label, path, required):
+              request = urllib.request.Request(
+                  "https://api.elevenlabs.io" + path,
+                  headers={"xi-api-key": key, "Accept": "application/json"},
+                  method="GET",
+              )
+              try:
+                  with opener.open(request, timeout=20) as response:
+                      payload = json.loads(response.read(2_000_000))
+                  if not isinstance(payload, dict) or not all(k in payload for k in required):
+                      sys.exit(label + ": unexpected response schema.")
+              except urllib.error.HTTPError as exc:
+                  sys.exit(label + ": HTTP " + str(exc.code) + ".")
+              except (urllib.error.URLError, TimeoutError, ValueError):
+                  sys.exit(label + ": connection or response error.")
+              print(label + ": read-only authentication succeeded.")
+          check("Subscription", "/v1/user/subscription", ["character_count", "character_limit"])
+          check("Voice library", "/v2/voices?page_size=1", ["voices"])
+          print("No generation endpoints called. No account values or credentials logged.")
+          PY
