@@ -36,6 +36,11 @@ export const BROWSER_GROUPS = Object.freeze({
   audio: [
     'tests/play/r6.5-wp19g-mp3-audio-foundation.spec.ts',
     'tests/play/r6-wp6.14-settings-pause-accessibility.spec.ts',
+    'tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts',
+    'tests/play/sound-02-ambience.spec.ts',
+    'tests/play/sound-03-semantic-sfx.spec.ts',
+    'tests/play/sound-03-grotto-notes.spec.ts',
+    'tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts',
   ],
   'input-player': [
     'tests/play/automated-playtest.spec.ts',

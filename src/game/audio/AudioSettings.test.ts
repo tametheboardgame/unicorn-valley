@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { validateAudioBindings } from '../../content/audioBindings';
+import { MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
 import {
   AUDIO_SETTINGS_STORAGE_KEY,
+  type AudioSettingsStorage,
   AudioSettingsStore,
   DEFAULT_AUDIO_SETTINGS,
-  type AudioSettingsStorage,
   normaliseAudioSettings,
 } from './AudioSettings';
 import {
   AUDIO_SCENE_PROFILES,
-  PRODUCTION_AUDIO_LOOP_MINIMUM_MS,
   getAudioSceneLoopDurationMs,
+  PRODUCTION_AUDIO_LOOP_MINIMUM_MS,
   resolveAudioSceneProfile,
 } from './VerticalSliceAudio';
 
@@ -105,6 +106,17 @@ describe('AudioSettingsStore', () => {
 describe('audio catalogue bindings', () => {
   it('contains no missing or wrong-kind explicit bindings', () => {
     expect(validateAudioBindings()).toEqual([]);
+  });
+});
+
+describe('soundtrack catalogue order', () => {
+  it('lists numbered soundtrack tracks in order, irrespective of region folder', () => {
+    const numbers = MUSIC_CATALOGUE.map((entry) =>
+      Number(entry.path.split('/').at(-1)?.match(/^\d+/)?.[0]),
+    ).filter(Number.isFinite);
+    expect(numbers).toEqual([...numbers].sort((a, b) => a - b));
+    expect(numbers[0]).toBe(1);
+    expect(numbers).toContain(13);
   });
 });
 

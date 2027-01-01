@@ -105,13 +105,14 @@ export default defineConfig({
               priority: 10,
             },
             // All these map modules are already referenced by the initial world or
-            // Continue routing. Co-locate their data to reduce request overhead and
+            // Continue routing, or the SOUND-02 canonical spatial-source sampler.
+            // Co-locate their data to reduce request overhead and
             // repeated gzip dictionaries. Also include the dependency-free race
             // identifiers and scene contract/lifecycle helpers, which otherwise emit tiny
             // separate chunks. Neither module imports any deferred gameplay.
             {
               name: 'game-core-shared',
-              test: /src[\\/](?:content[\\/]r5RaceIds|game[\\/](?:minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/](?:SceneCompositionContract|SceneLifecycleScope)|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
+              test: /src[\\/](?:content[\\/]r5RaceIds|game[\\/](?:minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/](?:SceneCompositionContract|SceneLifecycleScope)|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|CrystalBrookMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
               priority: 10,
             },
           ],

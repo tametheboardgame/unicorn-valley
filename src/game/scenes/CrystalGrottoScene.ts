@@ -1,6 +1,5 @@
-import { HORNSMITH_DOOR_FLAG } from '../story/CrystalSongProgress';
-import { drawHornsmith, HORNSMITH_SPEAKER, preloadHornsmith } from '../world/UnicornServiceArt';
 import type Phaser from 'phaser';
+import { withCrystalNoteRewardAudio } from '../audio/SemanticSfx';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
@@ -12,6 +11,7 @@ import {
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { CrystalGrottoStoryService, type CrystalNoteId } from '../story/CrystalGrottoStoryService';
+import { HORNSMITH_DOOR_FLAG } from '../story/CrystalSongProgress';
 import { getValleyLightsEggClue } from '../story/PipEggArc';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { createNotificationLabel } from '../ui/NotificationTheme';
@@ -31,6 +31,7 @@ import {
   GROTTO_POOL,
   GROTTO_WORKSHOP,
 } from '../world/MicroLocationTraversalMaps';
+import { drawHornsmith, HORNSMITH_SPEAKER, preloadHornsmith } from '../world/UnicornServiceArt';
 import { InteractiveMicroLocationScene } from './InteractiveMicroLocationScene';
 
 const PLAYER_TEXTURE_KEY = 'player-unicorn-crystal-grotto';
@@ -260,7 +261,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       bright: 'Ping! The aqua crystal answers with a clear bright note above the pool. ✨',
       bell: 'Ting! The little lavender crystal finishes the pattern. All three notes echo back together. 🔔🎵',
     };
-    if (this.story?.playCrystalNote(note)) {
+    if (this.story && withCrystalNoteRewardAudio(() => this.story?.playCrystalNote(note))) {
       const clue =
         note === 'bell' && this.story.isGrottoGlowing()
           ? getValleyLightsEggClue(getBrowserSaveService().load())

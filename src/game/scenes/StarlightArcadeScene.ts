@@ -1,6 +1,8 @@
 import { crossingProgress } from '../../content/valleyCritters';
-import { loadCrossingArt, drawCrossingCabinet } from '../activities/CritterCrossingArt';
+import { drawCrossingCabinet, loadCrossingArt } from '../activities/CritterCrossingArt';
+
 export { CritterCrossingScene } from '../activities/CritterCrossingScene';
+
 import Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -35,8 +37,8 @@ import {
   STARLIGHT_PRIZE_COUNTER,
 } from '../world/StarlightArcadeMap';
 import {
-  setStarlightBeachPlayerSpawn,
   STARLIGHT_PLAYER_TEXTURE_KEY,
+  setStarlightBeachPlayerSpawn,
 } from '../world/StarlightBeachLocation';
 import { BEACH_ARCADE_DOOR, STARLIGHT_BEACH_LOCATION_ID } from '../world/StarlightBeachMap';
 import { defineSceneContract } from './SceneCompositionContract';
@@ -68,7 +70,6 @@ export const STARLIGHT_ARCADE_CONTRACT = defineSceneContract({
 });
 
 const OWNER = 'starlight-arcade';
-const AUDIO_KEY = 'CrystalBrookScene';
 
 export class StarlightArcadeScene extends Phaser.Scene {
   private runtime: WalkableInteriorRuntime | null = null;
@@ -138,13 +139,13 @@ export class StarlightArcadeScene extends Phaser.Scene {
       onBack: floor === 'upper' ? takeStairs : leave,
     });
     this.runtime.create();
-    audio.enterScene(AUDIO_KEY);
+    audio.enterScene(this.scene.key);
     scope.own(() => {
       this.events.off(Phaser.Scenes.Events.RESUME, refreshTickets);
       registry.clearOwner(OWNER);
       this.runtime?.destroy();
       this.runtime = null;
-      audio.leaveScene(AUDIO_KEY);
+      audio.leaveScene(this.scene.key);
     });
     if (floor === 'upper') {
       createStarlightGolfArt(this);

@@ -7,12 +7,40 @@ export interface AudioCatalogueEntry {
 
 export const AUDIO_CATALOGUE = [
   {
-    "id": "music:crystal-brook/09-crystal-currents",
-    "path": "/audio/music/crystal-brook/09 - Crystal Currents.mp3"
+    "id": "ambience:glade/stream",
+    "path": "/audio/ambience/glade/stream.mp3"
   },
   {
-    "id": "music:crystal-grotto/10-echoes-of-the-crystal-cave",
-    "path": "/audio/music/crystal-grotto/10 - Echoes of the Crystal Cave.mp3"
+    "id": "ambience:world/cascade",
+    "path": "/audio/ambience/world/cascade.mp3"
+  },
+  {
+    "id": "ambience:world/cavern",
+    "path": "/audio/ambience/world/cavern.mp3"
+  },
+  {
+    "id": "ambience:world/fountain",
+    "path": "/audio/ambience/world/fountain.mp3"
+  },
+  {
+    "id": "ambience:world/hearth",
+    "path": "/audio/ambience/world/hearth.mp3"
+  },
+  {
+    "id": "ambience:world/meadow",
+    "path": "/audio/ambience/world/meadow.mp3"
+  },
+  {
+    "id": "ambience:world/surf",
+    "path": "/audio/ambience/world/surf.mp3"
+  },
+  {
+    "id": "ambience:world/woodland",
+    "path": "/audio/ambience/world/woodland.mp3"
+  },
+  {
+    "id": "music:title/01-the-four-note-path",
+    "path": "/audio/music/title/01 - The Four-note Path.mp3"
   },
   {
     "id": "music:moonflower-glade/02-morning-by-the-stream",
@@ -21,14 +49,6 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "music:moonflower-glade/03-moonlit-garden-whispers",
     "path": "/audio/music/moonflower-glade/03 - Moonlit Garden Whispers.mp3"
-  },
-  {
-    "id": "music:rainbow-meadow/07-meadow-under-the-blue-sky",
-    "path": "/audio/music/rainbow-meadow/07 - Meadow under the Blue Sky.mp3"
-  },
-  {
-    "id": "music:rainbow-run/08-speedy-sprints",
-    "path": "/audio/music/rainbow-run/08 - Speedy Sprints.mp3"
   },
   {
     "id": "music:sunbeam-village/04-bustling-village-square",
@@ -43,8 +63,20 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/music/sunbeam-village/06 - The Illustrated Map.mp3"
   },
   {
-    "id": "music:title/01-the-four-note-path",
-    "path": "/audio/music/title/01 - The Four-note Path.mp3"
+    "id": "music:rainbow-meadow/07-meadow-under-the-blue-sky",
+    "path": "/audio/music/rainbow-meadow/07 - Meadow under the Blue Sky.mp3"
+  },
+  {
+    "id": "music:rainbow-run/08-speedy-sprints",
+    "path": "/audio/music/rainbow-run/08 - Speedy Sprints.mp3"
+  },
+  {
+    "id": "music:crystal-brook/09-crystal-currents",
+    "path": "/audio/music/crystal-brook/09 - Crystal Currents.mp3"
+  },
+  {
+    "id": "music:crystal-grotto/10-echoes-of-the-crystal-cave",
+    "path": "/audio/music/crystal-grotto/10 - Echoes of the Crystal Cave.mp3"
   },
   {
     "id": "music:whispering-woods/11-whispering-woodpath",
@@ -55,8 +87,20 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/music/whispering-woods/12 - Fireflies in the Ancient Woods.mp3"
   },
   {
+    "id": "music:starlight-beach/13-boardwalk-dash",
+    "path": "/audio/music/starlight-beach/13 - Boardwalk Dash.mp3"
+  },
+  {
     "id": "sfx:discoveries/discovery",
     "path": "/audio/sfx/discoveries/discovery.mp3"
+  },
+  {
+    "id": "sfx:pilot/collect",
+    "path": "/audio/sfx/pilot/collect.mp3"
+  },
+  {
+    "id": "sfx:pilot/pip-poof",
+    "path": "/audio/sfx/pilot/pip-poof.mp3"
   },
   {
     "id": "sfx:ui-soft-chime",
@@ -65,6 +109,86 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "sfx:ui/ui-back",
     "path": "/audio/sfx/ui/ui-back.mp3"
+  },
+  {
+    "id": "sfx:world/decoration",
+    "path": "/audio/sfx/world/decoration.mp3"
+  },
+  {
+    "id": "sfx:world/dialogue",
+    "path": "/audio/sfx/world/dialogue.mp3"
+  },
+  {
+    "id": "sfx:world/door",
+    "path": "/audio/sfx/world/door.mp3"
+  },
+  {
+    "id": "sfx:world/friendship",
+    "path": "/audio/sfx/world/friendship.mp3"
+  },
+  {
+    "id": "sfx:world/quest-complete",
+    "path": "/audio/sfx/world/quest-complete.mp3"
+  },
+  {
+    "id": "sfx:world/race-boost",
+    "path": "/audio/sfx/world/race-boost.mp3"
+  },
+  {
+    "id": "sfx:world/race-countdown",
+    "path": "/audio/sfx/world/race-countdown.mp3"
+  },
+  {
+    "id": "sfx:world/race-finish",
+    "path": "/audio/sfx/world/race-finish.mp3"
+  },
+  {
+    "id": "sfx:world/race-go",
+    "path": "/audio/sfx/world/race-go.mp3"
+  },
+  {
+    "id": "sfx:world/race-impact",
+    "path": "/audio/sfx/world/race-impact.mp3"
+  },
+  {
+    "id": "sfx:world/race-jump",
+    "path": "/audio/sfx/world/race-jump.mp3"
+  },
+  {
+    "id": "voice:nova/nova-first-race-intro-1",
+    "path": "/audio/voice/nova/nova-first-race-intro-1.mp3"
+  },
+  {
+    "id": "voice:nova/nova-first-race-intro-2",
+    "path": "/audio/voice/nova/nova-first-race-intro-2.mp3"
+  },
+  {
+    "id": "voice:nova/nova-first-race-intro-3",
+    "path": "/audio/voice/nova/nova-first-race-intro-3.mp3"
+  },
+  {
+    "id": "voice:pip/welcome-hello",
+    "path": "/audio/voice/pip/welcome-hello.mp3"
+  },
+  {
+    "id": "voice:ripple/ripple-brook-song-intro-1",
+    "path": "/audio/voice/ripple/ripple-brook-song-intro-1.mp3"
+  },
+  {
+    "id": "voice:ripple/ripple-brook-song-intro-2",
+    "path": "/audio/voice/ripple/ripple-brook-song-intro-2.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-intro-1",
+    "path": "/audio/voice/willow/willow-moonflowers-intro-1.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-intro-2",
+    "path": "/audio/voice/willow/willow-moonflowers-intro-2.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-intro-3",
+    "path": "/audio/voice/willow/willow-moonflowers-intro-3.mp3"
   },
 ] as const satisfies readonly AudioCatalogueEntry[];
 

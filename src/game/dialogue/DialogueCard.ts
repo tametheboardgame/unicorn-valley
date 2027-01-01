@@ -340,11 +340,14 @@ export class DialogueCard {
     node: DialogueNode,
     speakerName: string,
     onChoice: (choice: DialogueChoice) => void,
+    voicePath: string | null = null,
   ): void {
     this.clearChoices();
     this.setBaseVisible(true);
     this.speakerName.setText(speakerName);
-    getVerticalSliceAudio().playNpcReaction(node.speakerId, 'talk');
+    const audio = getVerticalSliceAudio();
+    audio.stopVoice();
+    if (!voicePath || !audio.playVoice(voicePath)) audio.playNpcReaction(node.speakerId, 'talk');
 
     // Ordinary conversations now keep one stable geometry from first line to final Done state.
     // Short copy intentionally leaves breathing room instead of shrinking the panel mid-conversation.
@@ -380,6 +383,7 @@ export class DialogueCard {
   }
 
   public hide(): void {
+    getVerticalSliceAudio().stopVoice();
     this.portraitRequestId += 1;
     this.requestedPortraitSpeakerId = null;
     this.stopAdvanceMotion();
@@ -390,6 +394,7 @@ export class DialogueCard {
   }
 
   public destroy(): void {
+    getVerticalSliceAudio().stopVoice();
     this.unsubscribeAccessibility();
     this.portraitRequestId += 1;
     this.requestedPortraitSpeakerId = null;

@@ -1,5 +1,5 @@
-import { WORLD } from '../../content/everhorn';
 import Phaser from 'phaser';
+import { WORLD } from '../../content/everhorn';
 import {
   type AccessibilitySettings,
   getBrowserAccessibilitySettingsStore,
@@ -12,6 +12,7 @@ import { closeExplorationModal } from '../interaction/InteractionModalState';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { describeGameSetting, type GameSettingKind } from '../settings/GameSettingsModel';
 import { openAdventureTransfer } from '../ui/AdventureTransferDialog';
+import { MUSIC_SETTINGS_LAYOUT } from '../ui/MusicSettingsLayout';
 import { TouchSettingsPanel, usesTouchSettings } from '../ui/TouchSettingsPanel';
 import { drawEnamel, ENAMEL_INK, ENAMEL_SOFT_INK } from '../ui/UiEnamel';
 import { createUiActionHitTarget } from '../ui/UiPrimitives';
@@ -26,18 +27,20 @@ type AudioControlKind =
   | 'music-track'
   | 'music-volume'
   | 'ambience-volume'
-  | 'sfx-volume';
+  | 'sfx-volume'
+  | 'voice-volume';
 
 type SettingsRowKind =
   | GameSettingKind
   | AudioControlKind
+  | 'voice'
   | 'bag-animation'
   | 'time-of-day'
   | 'weather'
   | 'transfer';
 
 const SECTIONS: readonly { id: string; title: string; kinds: readonly SettingsRowKind[] }[] = [
-  { id: 'sound', title: 'Sound', kinds: ['muted', 'master-volume'] },
+  { id: 'sound', title: 'Sound', kinds: ['muted', 'master-volume', 'voice', 'voice-volume'] },
   { id: 'music', title: 'Music', kinds: ['music', 'music-track', 'music-volume'] },
   {
     id: 'effects',
@@ -211,15 +214,16 @@ export class SettingsScene extends Phaser.Scene {
 
   private createRow(kind: SettingsRowKind): void {
     const tall = kind === 'music-track' || kind.endsWith('-volume');
+    const height =
+      kind === 'music-track'
+        ? MUSIC_SETTINGS_LAYOUT.trackHeight
+        : kind === 'music-volume'
+          ? MUSIC_SETTINGS_LAYOUT.volumeHeight
+          : tall
+            ? VOLUME_HEIGHT
+            : ACTION_HEIGHT;
     const surface = this.add.graphics().setName(`settings-row-surface-${kind}`);
-    const hit = createUiActionHitTarget(
-      this,
-      CX,
-      0,
-      ROW_WIDTH,
-      tall ? VOLUME_HEIGHT : ACTION_HEIGHT,
-      `settings-row-${kind}`,
-    );
+    const hit = createUiActionHitTarget(this, CX, 0, ROW_WIDTH, height, `settings-row-${kind}`);
     const label = this.add
       .text(CX, 0, '', {
         color: ENAMEL_INK,
@@ -250,7 +254,12 @@ export class SettingsScene extends Phaser.Scene {
     const kinds = SECTIONS[this.section].kinds;
     const sceneMusic = this.audio.getSettings().musicEnabled;
     this.visibleRows = [];
-    let top = FIRST_ROW_TOP;
+    const musicSection = SECTIONS[this.section].id === 'music';
+    let top = musicSection
+      ? sceneMusic
+        ? MUSIC_SETTINGS_LAYOUT.sceneTop
+        : MUSIC_SETTINGS_LAYOUT.chosenTop
+      : FIRST_ROW_TOP;
     for (const row of this.rows) {
       const visible = kinds.includes(row.kind) && !(sceneMusic && row.kind === 'music-track');
       row.hit.setVisible(visible);
@@ -266,9 +275,14 @@ export class SettingsScene extends Phaser.Scene {
       const height = row.hit.height;
       const y = top + height / 2;
       row.hit.setY(y);
-      row.label.setY(y - (height === VOLUME_HEIGHT ? 21 : 0));
+      const musicControl = row.kind === 'music-track' || row.kind === 'music-volume';
+      row.label.setY(
+        musicControl
+          ? top + MUSIC_SETTINGS_LAYOUT.labelOffset
+          : y - (height === VOLUME_HEIGHT ? 21 : 0),
+      );
       if (height === ACTION_HEIGHT && row.hit.input?.enabled) this.visibleRows.push(row);
-      top += height + 12;
+      top += height + (musicSection ? MUSIC_SETTINGS_LAYOUT.gap : 12);
     }
     this.selected = Math.min(this.selected, this.visibleRows.length);
     this.drawFocus();
@@ -356,6 +370,12 @@ export class SettingsScene extends Phaser.Scene {
     if (kind === 'music-volume') return { label: 'Music volume', enabled: true };
     if (kind === 'ambience-volume')
       return { label: 'Ambience volume', enabled: audio.ambienceEnabled };
+    if (kind === 'voice')
+      return {
+        label: 'Voices: ' + (audio.voiceEnabled ? 'On' : 'Off'),
+        enabled: audio.voiceEnabled,
+      };
+    if (kind === 'voice-volume') return { label: 'Voice volume', enabled: audio.voiceEnabled };
     if (kind === 'sfx-volume') return { label: 'Effects volume', enabled: audio.sfxEnabled };
     if (kind === 'time-of-day') {
       const definition = this.atmosphericTime.getDefinition();
@@ -396,7 +416,8 @@ export class SettingsScene extends Phaser.Scene {
       kind === 'music-track' ||
       kind === 'music-volume' ||
       kind === 'ambience-volume' ||
-      kind === 'sfx-volume'
+      kind === 'sfx-volume' ||
+      kind === 'voice-volume'
     ) {
       return;
     }
@@ -423,6 +444,8 @@ export class SettingsScene extends Phaser.Scene {
       this.audio.updateSettings({ musicEnabled: !audioSettings.musicEnabled });
     } else if (kind === 'ambience') {
       this.audio.updateSettings({ ambienceEnabled: !audioSettings.ambienceEnabled });
+    } else if (kind === 'voice') {
+      this.audio.updateSettings({ voiceEnabled: !audioSettings.voiceEnabled });
     } else if (kind === 'sfx') {
       this.audio.updateSettings({ sfxEnabled: !audioSettings.sfxEnabled });
     } else if (kind === 'fullscreen') {

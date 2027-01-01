@@ -1,6 +1,5 @@
+import type Phaser from 'phaser';
 import { formatShimmers } from '../economy/formatShimmers';
-import Phaser from 'phaser';
-import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { gameEventBus } from '../events/GameEventBus';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
@@ -28,25 +27,23 @@ export class RewardFeedback {
   private releaseActiveClaim: (() => void) | null = null;
 
   public constructor(private readonly scene: Phaser.Scene) {
+    // AudioWorldManager is the sole semantic event sound subscriber.
+    // Presentation may be suppressed or delayed without duplicating that cue.
     this.unsubscriptions.push(
       gameEventBus.on('ITEM_COLLECTED', ({ suppressRewardFeedback }) => {
-        getVerticalSliceAudio().playSfx('collect');
         if (!suppressRewardFeedback) {
           this.show('Treasure added to your bag!', '🎁');
         }
       }),
       gameEventBus.on('DISCOVERY_UNLOCKED', ({ suppressRewardFeedback }) => {
-        getVerticalSliceAudio().playSfx('discovery');
         if (!suppressRewardFeedback) {
           this.show('New discovery for your Wonderbook!', '✨', 'wonderbook');
         }
       }),
       gameEventBus.on('QUEST_COMPLETED', () => {
-        getVerticalSliceAudio().playSfx('quest-complete');
         this.show('Quest Complete', '✦', 'quest-complete');
       }),
       gameEventBus.on('SHIMMER_REWARDED', ({ amount, balance }) => {
-        getVerticalSliceAudio().playSfx('collect');
         this.show(`+${formatShimmers(amount)} earned! Balance: ${formatShimmers(balance)}`, '✨');
       }),
     );
