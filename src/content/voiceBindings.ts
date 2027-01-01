@@ -65,6 +65,108 @@ export const VOICE_BINDINGS: Readonly<Record<string, VoiceBinding>> = {
     text: 'Two Singing Shells should help me hear where the tune has gone. There are always a couple resting beside the reeds and lower pool.',
     path: '/audio/voice/ripple/ripple-brook-song-intro-2.mp3',
   },
+  // Exact registered quest follow-ups; identical Willow planting line shares its asset.
+  'dialogue:willow-moonflowers-prepared|dialogue-node:willow-moonflowers-prepared-2': {
+    speakerId: 'character:willow',
+    text: 'I was hoping to plant three Moonflower seeds here.',
+    path: '/audio/voice/willow/willow-moonflowers-prepared-2.mp3',
+  },
+  'dialogue:willow-moonflowers-prepared|dialogue-node:willow-moonflowers-prepared-3': {
+    speakerId: 'character:willow',
+    text: 'Wait... you already have three! You found exactly what I need.',
+    path: '/audio/voice/willow/willow-moonflowers-prepared-3.mp3',
+  },
+  'dialogue:willow-moonflowers-prepared|dialogue-node:willow-moonflowers-prepared-4': {
+    speakerId: 'character:willow',
+    text: 'One seed for each colour! Let’s plant them and see what blooms.',
+    path: '/audio/voice/willow/willow-moonflowers-prepared-4.mp3',
+  },
+  'dialogue:willow-moonflowers-prepared|dialogue-node:willow-moonflowers-prepared-5': {
+    speakerId: 'character:willow',
+    text: 'There. All planted! And I made you a Moonflower Lantern to say thank you.',
+    path: '/audio/voice/willow/willow-moonflowers-prepared-5.mp3',
+  },
+  'dialogue:willow-moonflowers-reminder|dialogue-node:willow-moonflowers-reminder-1': {
+    speakerId: 'character:willow',
+    text: 'Look for three glowing crescent seeds beside the stems in Moonflower Field. The flowers can stay where they are.',
+    path: '/audio/voice/willow/willow-moonflowers-reminder-1.mp3',
+  },
+  'dialogue:willow-moonflowers-return|dialogue-node:willow-moonflowers-return-1': {
+    speakerId: 'character:willow',
+    text: 'You found them! They are even brighter than I hoped.',
+    path: '/audio/voice/willow/willow-moonflowers-return-1.mp3',
+  },
+  'dialogue:willow-moonflowers-return|dialogue-node:willow-moonflowers-return-2': {
+    speakerId: 'character:willow',
+    text: 'One seed for each colour! Let’s plant them and see what blooms.',
+    path: '/audio/voice/willow/willow-moonflowers-prepared-4.mp3',
+  },
+  'dialogue:willow-moonflowers-return|dialogue-node:willow-moonflowers-return-3': {
+    speakerId: 'character:willow',
+    text: 'There. All planted! I made you a Moonflower Lantern to say thank you.',
+    path: '/audio/voice/willow/willow-moonflowers-return-3.mp3',
+  },
+  'dialogue:willow-moonflowers-followup|dialogue-node:willow-moonflowers-followup-1': {
+    speakerId: 'character:willow',
+    text: 'Look at them glow! The village feels a little more like home now.',
+    path: '/audio/voice/willow/willow-moonflowers-followup-1.mp3',
+  },
+  'dialogue:willow-moonflowers-friend-followup|dialogue-node:willow-moonflowers-friend-followup-1':
+    {
+      speakerId: 'character:willow',
+      text: 'My friend! Every time the moonflowers glow, I remember that we planted them together.',
+      path: '/audio/voice/willow/willow-moonflowers-friend-followup-1.mp3',
+    },
+  'dialogue:nova-first-race-reminder|dialogue-node:nova-first-race-reminder-1': {
+    speakerId: 'character:nova',
+    text: "The first-run flags are ready. Hold RUN, RIGHT or D to gallop, jump what you want to jump, and keep going to the finish. I'll see you there.",
+    path: '/audio/voice/nova/nova-first-race-reminder-1.mp3',
+  },
+  'dialogue:nova-first-race-result-win|dialogue-node:nova-first-race-result-win-1': {
+    speakerId: 'character:nova',
+    text: "First place on your first run. That was quick. I thought I'd have longer to show you the course!",
+    path: '/audio/voice/nova/nova-first-race-result-win-1.mp3',
+  },
+  'dialogue:nova-first-race-result-win|dialogue-node:nova-first-race-result-win-2': {
+    speakerId: 'character:nova',
+    text: 'That Finisher Ribbon is yours, and the Sunrise Sprint is open now. Winning this one got you bragging rights, not a locked-away story.',
+    path: '/audio/voice/nova/nova-first-race-result-win-2.mp3',
+  },
+  'dialogue:nova-first-race-result-finish|dialogue-node:nova-first-race-result-finish-1': {
+    speakerId: 'character:nova',
+    text: "That's your first Rainbow Run in the book. Now you know where the run, jump, boost and finish all fit together.",
+    path: '/audio/voice/nova/nova-first-race-result-finish-1.mp3',
+  },
+  'dialogue:nova-first-race-result-finish|dialogue-node:nova-first-race-result-finish-2': {
+    speakerId: 'character:nova',
+    text: 'That Finisher Ribbon is yours, and the Sunrise Sprint is open now. Race it whenever you feel like another go.',
+    path: '/audio/voice/nova/nova-first-race-result-finish-2.mp3',
+  },
+  'dialogue:nova-first-race-followup|dialogue-node:nova-first-race-followup-1': {
+    speakerId: 'character:nova',
+    text: "Sunrise Sprint is open whenever you want it. No pressure from me. I'll race when you race.",
+    path: '/audio/voice/nova/nova-first-race-followup-1.mp3',
+  },
+  'dialogue:ripple-brook-song-reminder|dialogue-node:ripple-brook-song-reminder-1': {
+    speakerId: 'character:ripple',
+    text: 'Listen near the reed bank and the lower pool. The shells are not hiding very hard, they like being found.',
+    path: '/audio/voice/ripple/ripple-brook-song-reminder-1.mp3',
+  },
+  'dialogue:ripple-brook-song-return|dialogue-node:ripple-brook-song-return-1': {
+    speakerId: 'character:ripple',
+    text: 'You found both! Hear how they answer each other? That was the missing bit. The brook sounds like itself again.',
+    path: '/audio/voice/ripple/ripple-brook-song-return-1.mp3',
+  },
+  'dialogue:ripple-brook-song-return|dialogue-node:ripple-brook-song-return-2': {
+    speakerId: 'character:ripple',
+    text: 'I made you a prism mobile from safe little crystal chips. Hang it at home and you can keep a piece of the brook light with you.',
+    path: '/audio/voice/ripple/ripple-brook-song-return-2.mp3',
+  },
+  'dialogue:ripple-brook-song-followup|dialogue-node:ripple-brook-song-followup-1': {
+    speakerId: 'character:ripple',
+    text: 'The water song is still here. Sometimes I stand quietly and try to spot which little sound it will use next.',
+    path: '/audio/voice/ripple/ripple-brook-song-followup-1.mp3',
+  },
   'dialogue:pebble-odd-things-intro|dialogue-node:pebble-odd-things-intro-1': {
     speakerId: 'character:pebble',
     text: 'Oh! You have excellent finding-hooves. The Sunbeam Fountain has stopped making its happy little shimmer, and I know exactly the sort of odd things that could fix it.',

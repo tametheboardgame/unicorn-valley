@@ -122,7 +122,7 @@ describe('SOUND static voice binding', () => {
     }
   });
 
-  it('reuses exactly the identical Willow prepared opening, not its subsequent different lines', () => {
+  it('reuses the identical Willow opening and planting line without aliasing distinct text', () => {
     const prepared = new DialogueSession(
       dialogueRegistry.get('dialogue:willow-moonflowers-prepared'),
     );
@@ -133,16 +133,62 @@ describe('SOUND static voice binding', () => {
     ).toBe('/audio/voice/willow/willow-moonflowers-intro-1.mp3');
     prepared.advanceLine();
     while (!prepared.isComplete()) {
-      const current = prepared.getCurrentNode();
-      if (current?.type !== 'line') throw new Error('Missing prepared followup');
+      const node = prepared.getCurrentNode();
+      if (node?.type !== 'line') throw new Error('Missing prepared follow-up');
       expect(
-        resolveVoiceBinding(prepared.getDialogueId(), current, VOICE_BINDINGS, plannedCatalogue),
-      ).toBeNull();
+        resolveVoiceBinding(prepared.getDialogueId(), node, VOICE_BINDINGS, plannedCatalogue),
+      ).toBe(`/audio/voice/willow/${node.id.slice('dialogue-node:'.length)}.mp3`);
       prepared.advanceLine();
     }
-    // 1 approved Pip + 11 new unique recordings; one explicit exact Willow alias.
-    expect(Object.keys(VOICE_BINDINGS)).toHaveLength(13);
-    expect(plannedCatalogue).toHaveLength(12);
+    const preparedPlant =
+      VOICE_BINDINGS[
+        'dialogue:willow-moonflowers-prepared|dialogue-node:willow-moonflowers-prepared-4'
+      ];
+    const returnedPlant =
+      VOICE_BINDINGS[
+        'dialogue:willow-moonflowers-return|dialogue-node:willow-moonflowers-return-2'
+      ];
+    expect(returnedPlant).toEqual(preparedPlant);
+    expect(
+      VOICE_BINDINGS['dialogue:willow-moonflowers-return|dialogue-node:willow-moonflowers-return-3']
+        .path,
+    ).not.toBe(
+      VOICE_BINDINGS[
+        'dialogue:willow-moonflowers-prepared|dialogue-node:willow-moonflowers-prepared-5'
+      ].path,
+    );
+    expect(Object.keys(VOICE_BINDINGS)).toHaveLength(33);
+    expect(plannedCatalogue).toHaveLength(31);
+  });
+
+  it('qualifies complete canonical reminder, result and follow-up routes for the same three voices', () => {
+    const ids = [
+      'dialogue:willow-moonflowers-reminder',
+      'dialogue:willow-moonflowers-return',
+      'dialogue:willow-moonflowers-followup',
+      'dialogue:willow-moonflowers-friend-followup',
+      'dialogue:nova-first-race-reminder',
+      'dialogue:nova-first-race-result-win',
+      'dialogue:nova-first-race-result-finish',
+      'dialogue:nova-first-race-followup',
+      'dialogue:ripple-brook-song-reminder',
+      'dialogue:ripple-brook-song-return',
+      'dialogue:ripple-brook-song-followup',
+    ] as const;
+    for (const id of ids) {
+      const dialogue = dialogueRegistry.get(id);
+      const session = new DialogueSession(dialogue);
+      for (const expected of dialogue.nodes) {
+        const node = session.getCurrentNode();
+        if (node?.type !== 'line') throw new Error(`Missing quest line in ${id}`);
+        expect(node.id).toBe(expected.id);
+        expect(resolveVoiceBinding(id, node, VOICE_BINDINGS, plannedCatalogue)).toMatch(
+          /^\/audio\/voice\/(willow|nova|ripple)\//,
+        );
+        session.advanceLine();
+      }
+      expect(session.isComplete()).toBe(true);
+    }
   });
 
   it('rejects generic dynamic identities and external paths', () => {

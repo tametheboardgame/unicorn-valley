@@ -227,6 +227,10 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/sfx/world/village-chime.mp3"
   },
   {
+    "id": "voice:nova/nova-first-race-followup-1",
+    "path": "/audio/voice/nova/nova-first-race-followup-1.mp3"
+  },
+  {
     "id": "voice:nova/nova-first-race-intro-1",
     "path": "/audio/voice/nova/nova-first-race-intro-1.mp3"
   },
@@ -239,8 +243,32 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/voice/nova/nova-first-race-intro-3.mp3"
   },
   {
+    "id": "voice:nova/nova-first-race-reminder-1",
+    "path": "/audio/voice/nova/nova-first-race-reminder-1.mp3"
+  },
+  {
+    "id": "voice:nova/nova-first-race-result-finish-1",
+    "path": "/audio/voice/nova/nova-first-race-result-finish-1.mp3"
+  },
+  {
+    "id": "voice:nova/nova-first-race-result-finish-2",
+    "path": "/audio/voice/nova/nova-first-race-result-finish-2.mp3"
+  },
+  {
+    "id": "voice:nova/nova-first-race-result-win-1",
+    "path": "/audio/voice/nova/nova-first-race-result-win-1.mp3"
+  },
+  {
+    "id": "voice:nova/nova-first-race-result-win-2",
+    "path": "/audio/voice/nova/nova-first-race-result-win-2.mp3"
+  },
+  {
     "id": "voice:pip/welcome-hello",
     "path": "/audio/voice/pip/welcome-hello.mp3"
+  },
+  {
+    "id": "voice:ripple/ripple-brook-song-followup-1",
+    "path": "/audio/voice/ripple/ripple-brook-song-followup-1.mp3"
   },
   {
     "id": "voice:ripple/ripple-brook-song-intro-1",
@@ -249,6 +277,26 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "voice:ripple/ripple-brook-song-intro-2",
     "path": "/audio/voice/ripple/ripple-brook-song-intro-2.mp3"
+  },
+  {
+    "id": "voice:ripple/ripple-brook-song-reminder-1",
+    "path": "/audio/voice/ripple/ripple-brook-song-reminder-1.mp3"
+  },
+  {
+    "id": "voice:ripple/ripple-brook-song-return-1",
+    "path": "/audio/voice/ripple/ripple-brook-song-return-1.mp3"
+  },
+  {
+    "id": "voice:ripple/ripple-brook-song-return-2",
+    "path": "/audio/voice/ripple/ripple-brook-song-return-2.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-followup-1",
+    "path": "/audio/voice/willow/willow-moonflowers-followup-1.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-friend-followup-1",
+    "path": "/audio/voice/willow/willow-moonflowers-friend-followup-1.mp3"
   },
   {
     "id": "voice:willow/willow-moonflowers-intro-1",
@@ -261,6 +309,34 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "voice:willow/willow-moonflowers-intro-3",
     "path": "/audio/voice/willow/willow-moonflowers-intro-3.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-prepared-2",
+    "path": "/audio/voice/willow/willow-moonflowers-prepared-2.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-prepared-3",
+    "path": "/audio/voice/willow/willow-moonflowers-prepared-3.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-prepared-4",
+    "path": "/audio/voice/willow/willow-moonflowers-prepared-4.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-prepared-5",
+    "path": "/audio/voice/willow/willow-moonflowers-prepared-5.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-reminder-1",
+    "path": "/audio/voice/willow/willow-moonflowers-reminder-1.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-return-1",
+    "path": "/audio/voice/willow/willow-moonflowers-return-1.mp3"
+  },
+  {
+    "id": "voice:willow/willow-moonflowers-return-3",
+    "path": "/audio/voice/willow/willow-moonflowers-return-3.mp3"
   },
 ] as const satisfies readonly AudioCatalogueEntry[];
 

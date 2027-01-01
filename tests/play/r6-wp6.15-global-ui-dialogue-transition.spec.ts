@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { dialogueRegistry } from '../../src/content/registries';
+import { VOICE_BINDINGS } from '../../src/content/voiceBindings';
 import { CRYSTAL_BROOK_RIPPLE_OVERLOOK } from '../../src/game/world/CrystalBrookMap';
 import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
 import { SUNBEAM_VILLAGE_MAP } from '../../src/game/world/SunbeamVillageMap';
@@ -47,9 +48,19 @@ interface DiagnosticsApi {
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
 
-async function seedPipReady(page: Page, reducedMotion = false): Promise<void> {
+interface QuestVoiceFixture {
+  items?: Record<string, number>;
+  returnQuest?: string;
+  firstRaceWon?: boolean;
+}
+
+async function seedPipReady(
+  page: Page,
+  reducedMotion = false,
+  fixture: QuestVoiceFixture = {},
+): Promise<void> {
   await page.addInitScript(
-    ({ useReducedMotion }) => {
+    ({ useReducedMotion, state }) => {
       localStorage.clear();
       const timestamp = new Date().toISOString();
       const save = {
@@ -63,17 +74,28 @@ async function seedPipReady(page: Page, reducedMotion = false): Promise<void> {
           unlockedAbilityIds: [],
         },
         inventory: {
-          itemQuantities: {},
+          itemQuantities: state.items ?? {},
           ownedCosmeticIds: [],
           ownedDecorationIds: [],
           specialItemIds: [],
         },
         relationships: { byCharacterId: {} },
-        quests: { byQuestId: {} },
+        quests: {
+          byQuestId: state.returnQuest
+            ? {
+                [state.returnQuest]: {
+                  status: 'active',
+                  currentStepId: `quest-step:${state.returnQuest.slice('quest:'.length)}:2`,
+                  completedAt: null,
+                },
+              }
+            : {},
+        },
         world: {
           flags: {
             'flag:pip-intro-appeared': true,
             'flag:pip-welcome-complete': true,
+            'flag:nova-first-race-won': state.firstRaceWon ?? false,
           },
           discoveredZoneIds: [],
           changedObjectIds: [],
@@ -103,7 +125,7 @@ async function seedPipReady(page: Page, reducedMotion = false): Promise<void> {
         );
       }
     },
-    { useReducedMotion: reducedMotion },
+    { useReducedMotion: reducedMotion, state: fixture },
   );
 }
 
@@ -492,7 +514,7 @@ function pebbleApproach(): { x: number; y: number } {
   return marker.position;
 }
 
-const CAST_INTRO_ROUTES = [
+const CAST_VOICE_ROUTES = [
   {
     speaker: 'Willow',
     speakerKey: 'willow',
@@ -518,6 +540,51 @@ const CAST_INTRO_ROUTES = [
     approach: CRYSTAL_BROOK_RIPPLE_OVERLOOK,
   },
   {
+    speaker: 'Willow',
+    speakerKey: 'willow',
+    dialogueId: 'dialogue:willow-moonflowers-prepared',
+    scene: 'SunbeamVillageScene',
+    route: 'village',
+    approach: WILLOW_APPROACH,
+    fixture: { items: { 'item:willow-moonflower': 3 } },
+  },
+  {
+    speaker: 'Willow',
+    speakerKey: 'willow',
+    dialogueId: 'dialogue:willow-moonflowers-return',
+    scene: 'SunbeamVillageScene',
+    route: 'village',
+    approach: WILLOW_APPROACH,
+    fixture: { items: { 'item:willow-moonflower': 3 }, returnQuest: 'quest:willows-moonflowers' },
+  },
+  {
+    speaker: 'Nova',
+    speakerKey: 'nova',
+    dialogueId: 'dialogue:nova-first-race-result-win',
+    scene: 'RainbowRunEntryScene',
+    route: 'race-hub',
+    approach: RAINBOW_RUN_HUB_LAYOUT.nova,
+    fixture: { returnQuest: 'quest:nova-first-race', firstRaceWon: true },
+  },
+  {
+    speaker: 'Nova',
+    speakerKey: 'nova',
+    dialogueId: 'dialogue:nova-first-race-result-finish',
+    scene: 'RainbowRunEntryScene',
+    route: 'race-hub',
+    approach: RAINBOW_RUN_HUB_LAYOUT.nova,
+    fixture: { returnQuest: 'quest:nova-first-race', firstRaceWon: false },
+  },
+  {
+    speaker: 'Ripple',
+    speakerKey: 'ripple',
+    dialogueId: 'dialogue:ripple-brook-song-return',
+    scene: 'CrystalBrookScene',
+    route: 'brook',
+    approach: CRYSTAL_BROOK_RIPPLE_OVERLOOK,
+    fixture: { returnQuest: 'quest:ripple-brook-song' },
+  },
+  {
     speaker: 'Pebble',
     speakerKey: 'pebble',
     dialogueId: 'dialogue:pebble-odd-things-intro',
@@ -527,18 +594,24 @@ const CAST_INTRO_ROUTES = [
   },
 ] as const;
 
-for (const route of CAST_INTRO_ROUTES) {
-  test(`SOUND-04 ${route.speaker} reachable registered introduction plays each authored line and stops on advance`, async ({
+for (const route of CAST_VOICE_ROUTES) {
+  test(`SOUND-04 ${route.speaker} ${route.dialogueId} reachable registered dialogue plays each authored line and stops on advance`, async ({
     page,
   }) => {
     test.setTimeout(75_000);
     const lines = dialogueRegistry.get(route.dialogueId).nodes.map((node) => {
       if (node.type !== 'line') throw new Error('Expected a registered spoken introduction line');
-      const relativePath = `${route.speakerKey}/${node.id.slice('dialogue-node:'.length)}`;
+      const binding = VOICE_BINDINGS[`${route.dialogueId}|${node.id}`];
+      if (
+        !binding ||
+        binding.speakerId !== `character:${route.speakerKey}` ||
+        binding.text !== node.text
+      )
+        throw new Error(`Missing exact spoken binding: ${node.id}`);
       return {
         text: node.text,
-        path: `/audio/voice/${relativePath}.mp3`,
-        catalogueId: `voice:${relativePath}`,
+        path: binding.path,
+        catalogueId: `voice:${binding.path.slice('/audio/voice/'.length, -4)}`,
       };
     });
     const missing = lines.filter(
@@ -552,7 +625,7 @@ for (const route of CAST_INTRO_ROUTES) {
       missing.length > 0,
       `Optional cast audio incomplete: ${missing.map((line) => line.path).join(', ')}`,
     );
-    await seedPipReady(page);
+    await seedPipReady(page, false, 'fixture' in route ? route.fixture : {});
     await page.addInitScript(() => {
       const elements: HTMLAudioElement[] = [];
       const native = window.Audio;
