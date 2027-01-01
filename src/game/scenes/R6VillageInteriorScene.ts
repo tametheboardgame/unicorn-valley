@@ -1,3 +1,13 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import {
+  shopIllustration,
+  shopCard,
+  fittingPortrait,
+  shopHeading,
+  paintShop,
+  preloadShopArt,
+  frameShop,
+} from '../world/SunbeamShopArt';
 import { createHomeVisit } from './SunbeamHomeVisit';
 import { isHome } from '../world/SunbeamHomeArt';
 import { EXPLORATION_LOCATION_TITLE_DATA } from '../ui/ExplorationShellConfig';
@@ -9,13 +19,10 @@ import Phaser from 'phaser';
 import type { ItemId, QuestId } from '../../content/contentTypes';
 import {
   MAPLE_CAKE_QUEST_ID,
-  MAPLE_CHARACTER_ID,
   MAPLE_REPEAT_BAKE_COST,
   TANSY_BAKERY_MAP_CORNER_DISCOVERY_ID,
   TANSY_MAP_HUNT_ACTIVE_FLAG,
-  TANSY_MAP_QUEST_ID,
   TANSY_NOTICE_MAP_CORNER_DISCOVERY_ID,
-  TANSY_CHARACTER_ID,
   BAKERY_SECTIONS,
   type BakerySectionId,
 } from '../../content/r6VillageContent';
@@ -46,7 +53,7 @@ import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
-import { UI_COLOURS, UI_FONT, applyButtonHover } from '../ui/uiTheme';
+import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
 import {
   getVillageInteriorAnchor,
   getVillageInteriorMap,
@@ -82,48 +89,7 @@ interface StoryReaderHandle {
 
 const INTERIOR_INTERACTION_OWNER = 'village-interior';
 
-const PRESENTATION: Readonly<Record<VillageInteriorId, InteriorPresentationDefinition>> = {
-  bakery: {
-    title: 'Sunbeam Bakery',
-    subtitle: 'Fresh bakes, picnic treasures and Maple’s famously wobbly cake plan.',
-    icon: '🥐',
-    wallColour: 0xfff8ec,
-    floorColour: 0xf7e7cf,
-    accentColour: 0xe7a4b2,
-  },
-  'accessory-shop': {
-    title: 'Twinkle & Thread',
-    subtitle: 'Wearable treasures that grow with your adventures, never your chores.',
-    icon: '🎀',
-    wallColour: 0xf6d5ef,
-    floorColour: 0xc894bd,
-    accentColour: 0xc56fb6,
-  },
-  'rosehip-cottage': {
-    title: 'Rosehip Cottage',
-    subtitle:
-      'A cosy little home filled with pressed flowers, tea things and notes from the garden.',
-    icon: '🌹',
-    wallColour: 0xffeee9,
-    floorColour: 0xd7b58f,
-    accentColour: 0xb76f78,
-  },
-  'bluebell-cottage': {
-    title: 'Bluebell Cottage',
-    subtitle: 'A neat blue home full of sky notes, tiny bells and half-finished wind chimes.',
-    icon: '🔔',
-    wallColour: 0xe8f2f7,
-    floorColour: 0xaabfd0,
-    accentColour: 0x6f87aa,
-  },
-  'sunpetal-cottage': {
-    title: 'Sunpetal Cottage',
-    subtitle: 'A sunny little home of seed packets, herb pots and muddy garden boots.',
-    icon: '🌻',
-    wallColour: 0xfff1c9,
-    floorColour: 0xd9b56f,
-    accentColour: 0xd58f4d,
-  },
+const PRESENTATION = {
   library: {
     title: 'Story House',
     subtitle: 'Maps, clue cards and little stories from places you have really found.',
@@ -176,7 +142,14 @@ export class VillageInteriorScene extends Phaser.Scene {
     super('VillageInteriorScene');
   }
 
+  public init(data: VillageInteriorSceneData = {}): void {
+    this.interiorId = isVillageInteriorId(data.interiorId) ? data.interiorId : 'accessory-shop';
+  }
+
   public preload(): void {
+    const data = this.sys.settings.data as VillageInteriorSceneData;
+    if (!data?.service && (this.interiorId === 'bakery' || this.interiorId === 'accessory-shop'))
+      preloadShopArt(this);
     preloadPaintedUnicornArt(this);
     preloadHornsmith(this);
   }
@@ -192,7 +165,6 @@ export class VillageInteriorScene extends Phaser.Scene {
       });
       return;
     }
-    this.interiorId = isVillageInteriorId(data.interiorId) ? data.interiorId : 'accessory-shop';
     this.returnScene = data.returnScene ?? 'SunbeamVillageScene';
     this.closing = false;
     this.storyCardCursor = 0;
@@ -209,17 +181,19 @@ export class VillageInteriorScene extends Phaser.Scene {
     if (isHome(this.interiorId)) {
       this.data.set(EXPLORATION_LOCATION_TITLE_DATA, map.title);
       this.homeVisit = createHomeVisit(this, this.interiorId);
-    } else this.createEnvironment(map, PRESENTATION[this.interiorId]);
+    } else if (this.interiorId === 'library') this.createEnvironment(map, PRESENTATION.library);
+    else paintShop(this, map);
 
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: `player-unicorn-village-interior:${this.interiorId}`,
       map,
       colliderNamePrefix: `village-interior-collider:${this.interiorId}`,
       onBack: () => this.leaveInterior(),
-      playerPresentationScale: this.homeVisit ? 1.18 : 1,
+      playerPresentationScale: this.interiorId === 'library' ? 1 : 1.18,
     });
     this.runtime.create();
-    if (this.homeVisit) this.cameras.main.setBounds(0, 0, map.width, map.roomShell.bottom + 36);
+    if (this.interiorId !== 'library')
+      this.cameras.main.setBounds(0, 0, map.width, map.roomShell.bottom + 36);
     if (this.interiorId === 'sunpetal-cottage') {
       // Frame the nook and seed shelf together. Following every step to the
       // planters put Sunpetal behind the movement pad on the far left.
@@ -227,6 +201,8 @@ export class VillageInteriorScene extends Phaser.Scene {
       this.cameras.main.setDeadzone(840, 0).centerOnX(GAME_WIDTH / 2 + 54);
     }
     this.renderInteriorOccupant();
+    if (this.interiorId === 'bakery' || this.interiorId === 'accessory-shop')
+      frameShop(this, this.interiorId, this.occupant);
     this.registerInteractions();
     this.timeUnsubscribe?.();
     this.timeUnsubscribe = this.timeService.subscribe(() => this.refreshInteriorOccupancy());
@@ -247,10 +223,10 @@ export class VillageInteriorScene extends Phaser.Scene {
     const shell = map.roomShell;
     const centreX = (shell.left + shell.right) / 2;
     const roomWidth = shell.right - shell.left;
-    const roomHeight = shell.bottom - shell.top;
+    const _roomHeight = shell.bottom - shell.top;
 
-    const outsideColour = this.interiorId === 'bakery' ? 0xeadde7 : 0x5b4662;
-    this.cameras.main.setBackgroundColor(this.interiorId === 'bakery' ? '#f2e7ed' : '#5d4964');
+    const outsideColour = 0x5b4662;
+    this.cameras.main.setBackgroundColor('#5d4964');
     this.add
       .rectangle(map.width / 2, map.height / 2, map.width, map.height, outsideColour, 1)
       .setName(`village-interior:${this.interiorId}:outside`)
@@ -293,13 +269,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     this.createWindow(1110, 225, definition.accentColour);
     this.createDoorway(map, definition.accentColour);
 
-    if (this.interiorId === 'bakery') {
-      this.createBakerySet();
-    } else if (this.interiorId === 'library') {
-      this.createStoryHouseSet();
-    } else {
-      this.createThreadSet();
-    }
+    this.createStoryHouseSet();
   }
 
   private createWindow(x: number, y: number, accent: number): void {
@@ -313,8 +283,8 @@ export class VillageInteriorScene extends Phaser.Scene {
     const exit = map.anchors.exit;
     const shell = map.roomShell;
     const openingWidth = shell.doorWidth + 54;
-    const outsideColour = this.interiorId === 'bakery' ? 0xeadde7 : 0x5b4662;
-    const frameColour = this.interiorId === 'bakery' ? 0xb77f90 : accent;
+    const outsideColour = 0x5b4662;
+    const frameColour = accent;
 
     this.add
       .rectangle(exit.position.x, shell.bottom + 7, openingWidth, 34, outsideColour, 1)
@@ -339,569 +309,6 @@ export class VillageInteriorScene extends Phaser.Scene {
       6,
       3,
     );
-  }
-
-  private createBakerySet(): void {
-    const counter = getVillageInteriorAnchor('bakery', 'counter');
-    const recipeBoard = getVillageInteriorAnchor('bakery', 'primary-feature');
-    const cakeShowcase = getVillageInteriorAnchor('bakery', 'secondary-feature');
-
-    for (let y = 410; y <= 930; y += 92) {
-      this.add.rectangle(750, y, 1260, 3, 0xd9bfa6, 0.3).setDepth(3.1);
-    }
-    this.add.rectangle(750, 337, 1280, 24, 0xf2ced4, 0.9).setDepth(4.7);
-    this.add.rectangle(750, 350, 1280, 5, 0xffffff, 0.72).setDepth(4.8);
-
-    // Two matching rear service counters leave an open centre gap for Cinnamon.
-    this.createBakeryPatisserieCounter(counter.position.x, counter.position.y);
-    this.createBakeryBreadCounter(1090, counter.position.y);
-
-    // Hero cake display now owns the middle of the room.
-    this.createBakeryCakeShowcase(cakeShowcase.position.x, cakeShowcase.position.y);
-
-    // Recipe board moves towards the front-left wall, away from the service line.
-    this.createBakeryRecipeBoard(recipeBoard.position.x, recipeBoard.position.y);
-
-    // Matching side displays keep the room balanced around the central hero cake.
-    this.createBakeryCupcakeDisplay(420, 640);
-    this.createBakeryDoughnutDisplay(1080, 640);
-
-    // Café nook moves lower and gets richer table detail.
-    const cafe = this.add.graphics().setName('village-interior:bakery:cafe-table');
-    cafe.fillStyle(0xf2d6bd, 1);
-    cafe.lineStyle(4, 0xc99d89, 0.74);
-    cafe.fillEllipse(1210, 835, 170, 106);
-    cafe.strokeEllipse(1210, 835, 170, 106);
-    cafe.fillStyle(0xe8b79f, 1);
-    cafe.fillRoundedRect(1197, 835, 26, 56, 10);
-    cafe.fillEllipse(1210, 891, 82, 24);
-    cafe.fillStyle(0xfff7e8, 1);
-    cafe.fillEllipse(1210, 823, 134, 70);
-    cafe.lineStyle(2, 0xe8b9c4, 0.75);
-    cafe.strokeEllipse(1210, 823, 134, 70);
-    cafe.lineStyle(2, 0xffffff, 0.7);
-    cafe.strokeEllipse(1210, 820, 112, 52);
-
-    // Two cups, a shared pastry plate and a tiny flower vase.
-    cafe.fillStyle(0xd9b5df, 1);
-    cafe.fillCircle(1173, 813, 17);
-    cafe.lineStyle(3, 0xa77fae, 0.8);
-    cafe.strokeCircle(1173, 813, 17);
-    cafe.lineBetween(1187, 812, 1197, 812);
-    cafe.fillStyle(0xfff0c7, 1);
-    cafe.fillCircle(1245, 813, 18);
-    cafe.lineStyle(3, 0xc99d89, 0.78);
-    cafe.strokeCircle(1245, 813, 18);
-    cafe.lineBetween(1260, 812, 1271, 812);
-
-    cafe.fillStyle(0xf7d7a5, 1);
-    cafe.fillEllipse(1208, 840, 56, 24);
-    cafe.lineStyle(2, 0xc99d89, 0.72);
-    cafe.strokeEllipse(1208, 840, 56, 24);
-    cafe.fillStyle(0xe8aa70, 1);
-    cafe.fillRoundedRect(1191, 832, 16, 11, 5);
-    cafe.fillRoundedRect(1210, 831, 17, 12, 5);
-
-    cafe.fillStyle(0xa5c99e, 1);
-    cafe.fillRoundedRect(1204, 790, 12, 25, 5);
-    cafe.fillStyle(0xf0a8bf, 1);
-    cafe.fillCircle(1205, 787, 7);
-    cafe.fillStyle(0xf5d174, 1);
-    cafe.fillCircle(1216, 785, 6);
-    cafe.setDepth(worldDepthForY(890, 0.2));
-
-    this.createBakeryCafeStool(1118, 875);
-    this.createBakeryCafeStool(1302, 870);
-
-    for (const sparkle of [
-      { x: 615, y: 454, r: 4 },
-      { x: 885, y: 454, r: 4 },
-      { x: 625, y: 626, r: 4 },
-      { x: 875, y: 626, r: 4 },
-      { x: 750, y: 545, r: 5 },
-      { x: 750, y: 805, r: 4 },
-    ]) {
-      this.createBakerySparkle(sparkle.x, sparkle.y, sparkle.r);
-    }
-  }
-
-  private createBakeryPatisserieCounter(x: number, y: number): void {
-    const base = this.add.graphics().setName('village-interior:bakery:counter');
-    base.fillStyle(0xd99ba6, 1);
-    base.lineStyle(5, 0xb97988, 0.88);
-    base.fillRoundedRect(x - 195, y - 12, 390, 90, 18);
-    base.strokeRoundedRect(x - 195, y - 12, 390, 90, 18);
-    base.fillStyle(0xfff7e8, 1);
-    base.fillRoundedRect(x - 180, y + 20, 360, 40, 11);
-    base.lineStyle(3, 0xe9c1c8, 0.92);
-    base.strokeRoundedRect(x - 180, y + 20, 360, 40, 11);
-    base.setDepth(worldDepthForY(y + 70, 0.3));
-
-    const glass = this.add.graphics().setName('village-interior:bakery:patisserie-case');
-    glass.fillStyle(0xdff8fb, 0.27);
-    glass.lineStyle(4, 0xa6d7dd, 0.84);
-    glass.fillRoundedRect(x - 180, y - 88, 360, 82, 16);
-    glass.strokeRoundedRect(x - 180, y - 88, 360, 82, 16);
-    glass.lineStyle(2, 0xffffff, 0.72);
-    glass.lineBetween(x - 148, y - 73, x + 140, y - 73);
-    glass.setDepth(worldDepthForY(y + 70, 0.46));
-
-    this.createBakeryDisplayCake(x - 102, y - 38, 0.66, {
-      sponge: 0xf6c98a,
-      icing: 0xf4a9c1,
-      accent: 0xfff1a3,
-    });
-    this.createBakeryDisplayCake(x, y - 38, 0.58, {
-      sponge: 0xe6c493,
-      icing: 0xd7b6ef,
-      accent: 0xaee7e0,
-    });
-    this.createBakeryDisplayCake(x + 102, y - 38, 0.63, {
-      sponge: 0xf0bd83,
-      icing: 0xffe4a3,
-      accent: 0xf49aaa,
-    });
-
-    this.add
-      .text(x, y + 41, 'CAKES & PATISSERIE', {
-        color: '#744f67',
-        fontFamily: UI_FONT,
-        fontSize: '12px',
-        fontStyle: 'bold',
-        letterSpacing: 1,
-      })
-      .setOrigin(0.5)
-      .setDepth(worldDepthForY(y + 72, 0.5));
-  }
-
-  private createBakeryBreadCounter(x: number, y: number): void {
-    const base = this.add.graphics().setName('village-interior:bakery:bread-counter');
-    base.fillStyle(0xe2b78f, 1);
-    base.lineStyle(5, 0xbd8768, 0.86);
-    base.fillRoundedRect(x - 195, y - 12, 390, 90, 18);
-    base.strokeRoundedRect(x - 195, y - 12, 390, 90, 18);
-    base.fillStyle(0xfff8eb, 1);
-    base.fillRoundedRect(x - 180, y + 20, 360, 40, 11);
-    base.lineStyle(3, 0xe7c4a5, 0.92);
-    base.strokeRoundedRect(x - 180, y + 20, 360, 40, 11);
-    base.setDepth(worldDepthForY(y + 70, 0.3));
-
-    const glass = this.add.graphics().setName('village-interior:bakery:bread-case');
-    glass.fillStyle(0xe7f8f8, 0.23);
-    glass.lineStyle(4, 0xb8d7d3, 0.8);
-    glass.fillRoundedRect(x - 180, y - 94, 360, 88, 16);
-    glass.strokeRoundedRect(x - 180, y - 94, 360, 88, 16);
-    glass.lineStyle(2, 0xffffff, 0.68);
-    glass.lineBetween(x - 148, y - 78, x + 140, y - 78);
-    glass.setDepth(worldDepthForY(y + 70, 0.45));
-
-    const boards = this.add.graphics();
-    boards.fillStyle(0xc99567, 0.9);
-    boards.fillRoundedRect(x - 163, y - 50, 132, 11, 5);
-    boards.fillRoundedRect(x - 10, y - 50, 94, 11, 5);
-    boards.fillRoundedRect(x + 96, y - 72, 72, 11, 5);
-    boards.fillStyle(0xc78e67, 0.78);
-    boards.fillEllipse(x - 122, y - 25, 108, 24);
-    boards.fillEllipse(x + 64, y - 25, 126, 24);
-    boards.lineStyle(3, 0x9e6d51, 0.72);
-    boards.strokeEllipse(x - 122, y - 25, 108, 24);
-    boards.strokeEllipse(x + 64, y - 25, 126, 24);
-    boards.setDepth(worldDepthForY(y + 70, 0.455));
-
-    this.createBakeryBreadLoaf(x - 139, y - 62, 'seeded');
-    this.createBakeryBreadLoaf(x - 70, y - 61, 'plait');
-    this.createBakeryBreadLoaf(x + 38, y - 63, 'round');
-    this.createBakeryBreadLoaf(x + 131, y - 78, 'baguette');
-    this.createBakeryBreadLoaf(x - 122, y - 30, 'rolls');
-    this.createBakeryBreadLoaf(x + 64, y - 28, 'plait');
-
-    this.add
-      .text(x, y + 41, 'FRESH BREAD', {
-        color: '#765344',
-        fontFamily: UI_FONT,
-        fontSize: '12px',
-        fontStyle: 'bold',
-        letterSpacing: 1,
-      })
-      .setOrigin(0.5)
-      .setDepth(worldDepthForY(y + 72, 0.5));
-  }
-
-  private createBakeryBreadLoaf(
-    x: number,
-    y: number,
-    kind: 'round' | 'baguette' | 'seeded' | 'plait' | 'rolls',
-  ): void {
-    const bread = this.add.graphics();
-    bread.lineStyle(2, 0xbd7647, 0.86);
-
-    if (kind === 'round') {
-      bread.fillStyle(0xeeb66f, 1);
-      bread.fillEllipse(x, y, 64, 38);
-      bread.strokeEllipse(x, y, 64, 38);
-      bread.lineStyle(2, 0xffd99a, 0.9);
-      for (const slash of [-13, 0, 13]) {
-        bread.lineBetween(x + slash - 5, y - 11, x + slash + 4, y + 8);
-      }
-    } else if (kind === 'baguette') {
-      bread.fillStyle(0xe7a95c, 1);
-      bread.fillRoundedRect(x - 42, y - 13, 84, 26, 13);
-      bread.strokeRoundedRect(x - 42, y - 13, 84, 26, 13);
-      bread.lineStyle(2, 0xffd38f, 0.92);
-      for (const slash of [-24, -8, 8, 24]) {
-        bread.lineBetween(x + slash - 5, y - 9, x + slash + 4, y + 7);
-      }
-    } else if (kind === 'seeded') {
-      bread.fillStyle(0xd99b56, 1);
-      bread.fillRoundedRect(x - 34, y - 18, 68, 36, 16);
-      bread.strokeRoundedRect(x - 34, y - 18, 68, 36, 16);
-      bread.fillStyle(0xf4d197, 0.96);
-      for (const [dx, dy] of [
-        [-20, -7],
-        [-9, 5],
-        [2, -8],
-        [14, 4],
-        [23, -5],
-      ] as const) {
-        bread.fillEllipse(x + dx, y + dy, 5, 3);
-      }
-    } else if (kind === 'plait') {
-      bread.fillStyle(0xf0bd72, 1);
-      for (const offset of [-22, -8, 8, 22]) {
-        bread.fillEllipse(x + offset, y, 30, 27);
-        bread.strokeEllipse(x + offset, y, 30, 27);
-      }
-      bread.lineStyle(2, 0xffdfa0, 0.88);
-      bread.lineBetween(x - 28, y - 8, x + 28, y + 7);
-    } else {
-      bread.fillStyle(0xedb46b, 1);
-      for (const [dx, dy, radius] of [
-        [-24, 1, 12],
-        [-8, -3, 13],
-        [10, 1, 12],
-        [25, -2, 11],
-      ] as const) {
-        bread.fillCircle(x + dx, y + dy, radius);
-        bread.strokeCircle(x + dx, y + dy, radius);
-      }
-      bread.fillStyle(0xffdb98, 0.82);
-      for (const dx of [-24, -8, 10, 25]) {
-        bread.fillCircle(x + dx - 2, y - 6, 3);
-      }
-    }
-
-    bread.setDepth(worldDepthForY(y + 70, 0.47));
-  }
-
-  private createBakeryCupcakeDisplay(x: number, y: number): void {
-    const stand = this.add.graphics().setName('village-interior:bakery:cupcake-display');
-    stand.fillStyle(0xf3d7bd, 1);
-    stand.lineStyle(4, 0xc99d89, 0.78);
-    stand.fillEllipse(x, y + 42, 138, 54);
-    stand.strokeEllipse(x, y + 42, 138, 54);
-    stand.fillStyle(0xf8ecd9, 1);
-    stand.fillRoundedRect(x - 13, y + 38, 26, 56, 10);
-    stand.fillEllipse(x, y + 94, 72, 22);
-    stand.setDepth(worldDepthForY(y + 100, 0.2));
-
-    const tower = this.add.graphics();
-    tower.lineStyle(4, 0xb97b8b, 0.82);
-    tower.fillStyle(0xf7c9d6, 1);
-    tower.fillEllipse(x, y + 10, 126, 32);
-    tower.strokeEllipse(x, y + 10, 126, 32);
-    tower.fillStyle(0xf8e7cd, 1);
-    tower.fillRoundedRect(x - 8, y - 48, 16, 58, 8);
-    tower.fillStyle(0xe8b3bd, 1);
-    tower.fillEllipse(x, y - 42, 92, 26);
-    tower.strokeEllipse(x, y - 42, 92, 26);
-    tower.fillStyle(0xfff3df, 1);
-    tower.fillRoundedRect(x - 6, y - 83, 12, 42, 6);
-    tower.fillStyle(0xd7b6ef, 1);
-    tower.fillEllipse(x, y - 78, 58, 20);
-    tower.strokeEllipse(x, y - 78, 58, 20);
-
-    const cupcakes = [
-      { dx: -40, dy: 0, icing: 0xf3a8c0 },
-      { dx: 0, dy: 2, icing: 0xaee7e0 },
-      { dx: 40, dy: 0, icing: 0xffdfa0 },
-      { dx: -24, dy: -48, icing: 0xd8b9f2 },
-      { dx: 24, dy: -48, icing: 0xf49aaa },
-      { dx: 0, dy: -84, icing: 0xc9e4aa },
-    ] as const;
-    for (const cupcake of cupcakes) {
-      tower.fillStyle(0xd99365, 1);
-      tower.fillRoundedRect(x + cupcake.dx - 10, y + cupcake.dy - 2, 20, 18, 4);
-      tower.fillStyle(cupcake.icing, 1);
-      tower.fillCircle(x + cupcake.dx, y + cupcake.dy - 7, 13);
-      tower.fillStyle(0xfff4d5, 0.9);
-      tower.fillCircle(x + cupcake.dx - 4, y + cupcake.dy - 12, 3);
-    }
-    tower.setDepth(worldDepthForY(y + 101, 0.32));
-
-    this.createBakeryDisplayPlaque(x, y + 72, 'Cupcake Carousel', 0xf3bfd0, 0xb97b8b, 'cupcake');
-  }
-
-  private createBakeryCafeStool(x: number, y: number): void {
-    const stool = this.add.graphics().setName('village-interior:bakery:cafe-stool');
-
-    // Soft shadow under the stool.
-    stool.fillStyle(0x7d5a70, 0.16);
-    stool.fillEllipse(x, y + 24, 62, 18);
-
-    // Two-tone upholstered seat gives the old simple stool more depth.
-    stool.fillStyle(0x9f748c, 1);
-    stool.lineStyle(3, 0x7c586d, 0.82);
-    stool.fillEllipse(x, y, 58, 34);
-    stool.strokeEllipse(x, y, 58, 34);
-
-    stool.fillStyle(0xc79fb4, 1);
-    stool.fillEllipse(x, y - 5, 48, 23);
-    stool.lineStyle(2, 0xe1bfd0, 0.78);
-    stool.strokeEllipse(x, y - 6, 39, 15);
-
-    // Simple tapered legs; deliberately no backrest.
-    stool.fillStyle(0x8f647c, 1);
-    stool.fillRoundedRect(x - 22, y + 11, 9, 32, 4);
-    stool.fillRoundedRect(x + 13, y + 11, 9, 32, 4);
-    stool.fillStyle(0xb889a1, 0.9);
-    stool.fillRoundedRect(x - 19, y + 14, 3, 25, 2);
-    stool.fillRoundedRect(x + 16, y + 14, 3, 25, 2);
-
-    stool.setDepth(worldDepthForY(y + 44, 0.18));
-  }
-
-  private createBakeryDoughnutDisplay(x: number, y: number): void {
-    const stand = this.add.graphics().setName('village-interior:bakery:doughnut-display');
-    stand.fillStyle(0xf3d7bd, 1);
-    stand.lineStyle(4, 0xc99d89, 0.78);
-    stand.fillEllipse(x, y + 42, 138, 54);
-    stand.strokeEllipse(x, y + 42, 138, 54);
-    stand.fillStyle(0xf8ecd9, 1);
-    stand.fillRoundedRect(x - 13, y + 38, 26, 56, 10);
-    stand.fillEllipse(x, y + 94, 72, 22);
-    stand.setDepth(worldDepthForY(y + 100, 0.2));
-
-    const ring = this.add.graphics();
-    ring.fillStyle(0xe9b3bf, 1);
-    ring.lineStyle(4, 0xb97b8b, 0.82);
-    ring.fillCircle(x, y - 8, 62);
-    ring.strokeCircle(x, y - 8, 62);
-    ring.fillStyle(0xfff8ec, 1);
-    ring.fillCircle(x, y - 8, 36);
-    ring.lineStyle(3, 0xf6d3dc, 0.8);
-    ring.strokeCircle(x, y - 8, 36);
-
-    for (const [angle, icing] of [
-      [0, 0xf3a8c0],
-      [60, 0xd8b9f2],
-      [120, 0xaee7e0],
-      [180, 0xffdfa0],
-      [240, 0xf49aaa],
-      [300, 0xc9e4aa],
-    ] as const) {
-      const radians = Phaser.Math.DegToRad(angle);
-      const dx = Math.cos(radians) * 47;
-      const dy = Math.sin(radians) * 47;
-      ring.fillStyle(0xe6ad69, 1);
-      ring.fillCircle(x + dx, y - 8 + dy, 18);
-      ring.fillStyle(icing, 1);
-      ring.fillCircle(x + dx, y - 11 + dy, 14);
-      ring.fillStyle(0xfff8ec, 1);
-      ring.fillCircle(x + dx, y - 11 + dy, 5);
-      ring.fillStyle(0xffffff, 0.75);
-      ring.fillCircle(x + dx - 5, y - 16 + dy, 2);
-    }
-    ring.setDepth(worldDepthForY(y + 101, 0.32));
-
-    this.createBakeryDisplayPlaque(x, y + 72, 'Doughnut Wheel', 0xead2f1, 0xa879a8, 'doughnut');
-  }
-
-  private createBakeryDisplayPlaque(
-    x: number,
-    y: number,
-    label: string,
-    fill: number,
-    stroke: number,
-    motif: 'cupcake' | 'doughnut',
-  ): void {
-    const plaque = this.add.graphics().setName(`village-interior:bakery:${motif}-plaque`);
-    plaque.fillStyle(stroke, 0.18);
-    plaque.fillEllipse(x + 3, y + 5, 128, 42);
-    plaque.fillStyle(fill, 1);
-    plaque.lineStyle(3, stroke, 0.9);
-    plaque.fillRoundedRect(x - 66, y - 18, 132, 36, 16);
-    plaque.strokeRoundedRect(x - 66, y - 18, 132, 36, 16);
-    plaque.fillTriangle(x - 61, y + 7, x - 82, y + 19, x - 55, y + 18);
-    plaque.fillTriangle(x + 61, y + 7, x + 82, y + 19, x + 55, y + 18);
-    plaque.fillStyle(0xfff7e8, 0.9);
-    plaque.fillCircle(x - 48, y, 8);
-
-    if (motif === 'doughnut') {
-      plaque.fillStyle(0xe6ad69, 1);
-      plaque.fillCircle(x - 48, y, 6);
-      plaque.fillStyle(fill, 1);
-      plaque.fillCircle(x - 48, y, 2.5);
-    } else {
-      plaque.fillStyle(0xd99365, 1);
-      plaque.fillRoundedRect(x - 53, y, 10, 7, 2);
-      plaque.fillStyle(0xffe3ed, 1);
-      plaque.fillCircle(x - 48, y - 3, 6);
-    }
-    plaque.setDepth(worldDepthForY(y + 32, 0.42));
-
-    this.add
-      .text(x + 10, y, label, {
-        color: '#6c4d63',
-        fontFamily: UI_FONT,
-        fontSize: '10px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(worldDepthForY(y + 32, 0.5));
-  }
-
-  private createBakeryDisplayCake(
-    x: number,
-    y: number,
-    scale: number,
-    colours: { sponge: number; icing: number; accent: number },
-  ): void {
-    const cake = this.add.graphics();
-    cake.fillStyle(0xb992a5, 0.32);
-    cake.fillEllipse(x, y + 31 * scale, 88 * scale, 16 * scale);
-    cake.fillStyle(0xfff8ec, 1);
-    cake.lineStyle(2, 0xcaa0b1, 0.78);
-    cake.fillEllipse(x, y + 23 * scale, 84 * scale, 14 * scale);
-    cake.strokeEllipse(x, y + 23 * scale, 84 * scale, 14 * scale);
-
-    cake.fillStyle(colours.sponge, 1);
-    cake.fillRoundedRect(x - 31 * scale, y - 3 * scale, 62 * scale, 28 * scale, 7 * scale);
-    cake.fillStyle(colours.icing, 1);
-    cake.fillRoundedRect(x - 33 * scale, y - 8 * scale, 66 * scale, 13 * scale, 7 * scale);
-    cake.fillCircle(x - 20 * scale, y + 4 * scale, 8 * scale);
-    cake.fillCircle(x, y + 5 * scale, 9 * scale);
-    cake.fillCircle(x + 21 * scale, y + 4 * scale, 8 * scale);
-
-    cake.fillStyle(colours.sponge, 1);
-    cake.fillRoundedRect(x - 21 * scale, y - 27 * scale, 42 * scale, 22 * scale, 6 * scale);
-    cake.fillStyle(colours.icing, 1);
-    cake.fillRoundedRect(x - 23 * scale, y - 31 * scale, 46 * scale, 11 * scale, 6 * scale);
-
-    cake.fillStyle(colours.accent, 1);
-    cake.fillCircle(x, y - 38 * scale, 7 * scale);
-    cake.fillCircle(x - 15 * scale, y - 17 * scale, 3.8 * scale);
-    cake.fillCircle(x + 15 * scale, y - 17 * scale, 3.8 * scale);
-    cake.setDepth(worldDepthForY(y + 65, 0.42));
-  }
-
-  private createBakeryRecipeBoard(x: number, y: number): void {
-    const board = this.add.graphics().setName('village-interior:bakery:recipe-shelf');
-    board.fillStyle(0xf4d8bf, 1);
-    board.lineStyle(4, 0xc99d89, 0.78);
-    board.fillRoundedRect(x - 52, y - 92, 104, 184, 16);
-    board.strokeRoundedRect(x - 52, y - 92, 104, 184, 16);
-    board.fillStyle(0xfffbf3, 0.96);
-    board.fillRoundedRect(x - 38, y - 65, 76, 50, 8);
-    board.fillRoundedRect(x - 38, y + 5, 76, 54, 8);
-    board.fillStyle(0xe7a4b2, 1);
-    board.fillRoundedRect(x - 27, y - 52, 15, 28, 4);
-    board.fillStyle(0xb6d9dc, 1);
-    board.fillRoundedRect(x - 5, y - 55, 18, 31, 4);
-    board.fillStyle(0xf3c878, 1);
-    board.fillRoundedRect(x + 20, y - 50, 13, 26, 4);
-    board.lineStyle(3, 0xb98b9f, 0.88);
-    board.lineBetween(x - 25, y + 20, x + 25, y + 20);
-    board.lineBetween(x - 25, y + 34, x + 14, y + 34);
-    board.setDepth(worldDepthForY(y + 95, 0.2));
-
-    this.add
-      .text(x, y - 116, 'RECIPES', {
-        color: '#76566d',
-        fontFamily: UI_FONT,
-        fontSize: '13px',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5)
-      .setDepth(worldDepthForY(y + 96, 0.28));
-  }
-
-  private createBakeryCakeShowcase(x: number, y: number): void {
-    const rug = this.add.graphics();
-    rug.fillStyle(0xf6dbe2, 0.72);
-    rug.lineStyle(4, 0xe5b0be, 0.62);
-    rug.fillEllipse(x, y + 72, 330, 150);
-    rug.strokeEllipse(x, y + 72, 330, 150);
-    rug.setDepth(worldDepthForY(y + 115, 0.08));
-
-    const stand = this.add.graphics().setName('village-interior:bakery:cake-table');
-    stand.fillStyle(0xe8b3bd, 1);
-    stand.lineStyle(5, 0xb97b8b, 0.82);
-    stand.fillEllipse(x, y + 54, 285, 86);
-    stand.strokeEllipse(x, y + 54, 285, 86);
-    stand.fillStyle(0xfaf2df, 1);
-    stand.fillRoundedRect(x - 22, y + 38, 44, 86, 14);
-    stand.fillEllipse(x, y + 122, 122, 32);
-    stand.setDepth(worldDepthForY(y + 126, 0.2));
-
-    const cake = this.add.graphics();
-    cake.fillStyle(0xf4c67d, 1);
-    cake.fillRoundedRect(x - 72, y - 4, 144, 48, 13);
-    cake.fillStyle(0xf2a3bd, 1);
-    cake.fillRoundedRect(x - 76, y - 13, 152, 21, 10);
-    for (const dripX of [-50, -17, 18, 50]) {
-      cake.fillCircle(x + dripX, y + 5, 14);
-    }
-
-    cake.fillStyle(0xf4d68c, 1);
-    cake.fillRoundedRect(x - 53, y - 52, 106, 42, 12);
-    cake.fillStyle(0xd8b9f2, 1);
-    cake.fillRoundedRect(x - 57, y - 61, 114, 20, 10);
-    cake.fillCircle(x - 35, y - 43, 11);
-    cake.fillCircle(x, y - 42, 12);
-    cake.fillCircle(x + 35, y - 43, 11);
-
-    cake.fillStyle(0xf8d899, 1);
-    cake.fillRoundedRect(x - 32, y - 91, 64, 32, 10);
-    cake.fillStyle(0xaee7e0, 1);
-    cake.fillRoundedRect(x - 36, y - 99, 72, 17, 8);
-
-    cake.fillStyle(0xffef9e, 1);
-    cake.fillCircle(x, y - 117, 10);
-    cake.fillStyle(0xf49aaa, 1);
-    cake.fillCircle(x - 25, y - 104, 7);
-    cake.fillStyle(0xa9d9ee, 1);
-    cake.fillCircle(x + 26, y - 104, 7);
-    cake.setDepth(worldDepthForY(y + 128, 0.31));
-
-    const dome = this.add.graphics().setName('village-interior:bakery:magic-cake-dome');
-    dome.fillStyle(0xdff8fb, 0.14);
-    dome.lineStyle(5, 0xa6d7dd, 0.68);
-    dome.fillEllipse(x, y - 4, 250, 238);
-    dome.strokeEllipse(x, y - 4, 250, 238);
-    dome.fillStyle(0xf7d98c, 1);
-    dome.fillCircle(x, y - 129, 9);
-    dome.setDepth(worldDepthForY(y + 128, 0.4));
-
-    for (const point of [
-      { dx: -104, dy: -75, r: 5 },
-      { dx: 104, dy: -52, r: 5 },
-      { dx: -108, dy: 15, r: 4 },
-      { dx: 108, dy: 30, r: 4 },
-      { dx: -70, dy: -118, r: 3 },
-      { dx: 72, dy: -112, r: 3 },
-    ]) {
-      this.createBakerySparkle(x + point.dx, y + point.dy, point.r);
-    }
-  }
-
-  private createBakerySparkle(x: number, y: number, radius: number): void {
-    const sparkle = this.add.graphics();
-    sparkle.fillStyle(0xffdf82, 0.95);
-    sparkle.fillTriangle(x, y - radius * 2.4, x - radius, y, x + radius, y);
-    sparkle.fillTriangle(x, y + radius * 2.4, x - radius, y, x + radius, y);
-    sparkle.fillTriangle(x - radius * 2.4, y, x, y - radius, x, y + radius);
-    sparkle.fillTriangle(x + radius * 2.4, y, x, y - radius, x, y + radius);
-    sparkle.setDepth(worldDepthForY(y + 40, 0.5));
   }
 
   private createStoryHouseSet(): void {
@@ -1136,161 +543,6 @@ export class VillageInteriorScene extends Phaser.Scene {
     chair.setDepth(worldDepthForY(y + 62, 0.2));
   }
 
-  private createThreadSet(): void {
-    const counter = getVillageInteriorAnchor('accessory-shop', 'counter');
-    const display = getVillageInteriorAnchor('accessory-shop', 'primary-feature');
-    const mirror = getVillageInteriorAnchor('accessory-shop', 'secondary-feature');
-
-    // Boutique wall treatment: lighter than the old magenta block and deliberately distinct from Bakery.
-    for (let y = 390; y <= 930; y += 105) {
-      this.add.rectangle(750, y, 1260, 3, 0xd7b4cf, 0.24).setDepth(3.1);
-    }
-    this.add.rectangle(750, 342, 1260, 18, 0xe8c7df, 0.88).setDepth(4.6);
-
-    const rug = this.add.graphics().setName('village-interior:accessory-shop:runway-rug');
-    rug.fillStyle(0xf2dff0, 0.82);
-    rug.lineStyle(4, 0xc99bc5, 0.54);
-    rug.fillRoundedRect(560, 560, 330, 340, 90);
-    rug.strokeRoundedRect(560, 560, 330, 340, 90);
-    rug.lineStyle(2, 0xffffff, 0.55);
-    rug.strokeRoundedRect(586, 586, 278, 288, 70);
-    rug.setDepth(3.2);
-
-    this.createThreadWallRack(280, 500);
-    this.createThreadCounter(counter.position.x, counter.position.y);
-    this.createThreadDisplayIsland(display.position.x, display.position.y, 'ribbons');
-    this.createThreadDisplayIsland(830, 715, 'home');
-    this.createThreadMirror(mirror.position.x, mirror.position.y);
-  }
-
-  private createThreadWallRack(x: number, y: number): void {
-    const rack = this.add.graphics().setName('village-interior:accessory-shop:wall-rack');
-    rack.fillStyle(0xf9edf7, 1);
-    rack.lineStyle(4, 0xa8759d, 0.8);
-    rack.fillRoundedRect(x - 78, y - 125, 156, 250, 22);
-    rack.strokeRoundedRect(x - 78, y - 125, 156, 250, 22);
-    rack.fillStyle(0xd5a9c9, 1);
-    rack.fillRoundedRect(x - 57, y - 92, 114, 12, 6);
-    rack.fillRoundedRect(x - 57, y + 8, 114, 12, 6);
-
-    for (const [dx, colour] of [
-      [-38, 0xf5a9c5],
-      [0, 0xbca8eb],
-      [38, 0x9edbd7],
-    ] as const) {
-      rack.fillStyle(colour, 1);
-      rack.fillCircle(x + dx, y - 52, 16);
-      rack.fillTriangle(x + dx - 13, y - 42, x + dx - 2, y - 7, x + dx + 2, y - 42);
-      rack.fillTriangle(x + dx + 13, y - 42, x + dx + 2, y - 7, x + dx - 2, y - 42);
-    }
-
-    rack.fillStyle(0xfff4d2, 1);
-    rack.fillCircle(x - 36, y + 55, 17);
-    rack.fillStyle(0xe9c0ef, 1);
-    rack.fillCircle(x, y + 55, 17);
-    rack.fillStyle(0xb5e1db, 1);
-    rack.fillCircle(x + 36, y + 55, 17);
-    rack.setDepth(worldDepthForY(y + 126, 0.2));
-  }
-
-  private createThreadCounter(x: number, y: number): void {
-    const counter = this.add.graphics().setName('village-interior:accessory-shop:counter');
-    counter.fillStyle(0xb77baa, 1);
-    counter.lineStyle(5, 0x8e5d86, 0.9);
-    counter.fillRoundedRect(x - 195, y - 18, 390, 96, 22);
-    counter.strokeRoundedRect(x - 195, y - 18, 390, 96, 22);
-    counter.fillStyle(0xfff6fb, 0.95);
-    counter.fillRoundedRect(x - 174, y + 16, 348, 44, 13);
-    counter.lineStyle(3, 0xd8a4cf, 0.88);
-    counter.strokeRoundedRect(x - 174, y + 16, 348, 44, 13);
-
-    counter.fillStyle(0xf3c5d9, 1);
-    counter.fillCircle(x - 105, y - 34, 18);
-    counter.fillStyle(0xbba7ea, 1);
-    counter.fillCircle(x - 35, y - 34, 18);
-    counter.fillStyle(0xa2d8d2, 1);
-    counter.fillCircle(x + 35, y - 34, 18);
-    counter.fillStyle(0xffdea0, 1);
-    counter.fillCircle(x + 105, y - 34, 18);
-    counter.setDepth(worldDepthForY(y + 78, 0.3));
-
-    this.add
-      .text(x, y + 38, 'STYLE DESK', {
-        color: '#744f67',
-        fontFamily: UI_FONT,
-        fontSize: '11px',
-        fontStyle: 'bold',
-        letterSpacing: 1,
-      })
-      .setOrigin(0.5)
-      .setDepth(worldDepthForY(y + 80, 0.42));
-  }
-
-  private createThreadDisplayIsland(x: number, y: number, theme: 'ribbons' | 'home'): void {
-    const display = this.add.graphics().setName(`village-interior:accessory-shop:display-${theme}`);
-    display.fillStyle(0x6b4b64, 0.12);
-    display.fillEllipse(x + 4, y + 44, 196, 42);
-    display.fillStyle(theme === 'ribbons' ? 0xe9bfdc : 0xd8c9ef, 1);
-    display.lineStyle(4, theme === 'ribbons' ? 0xa96f98 : 0x8d77ae, 0.78);
-    display.fillRoundedRect(x - 94, y - 34, 188, 72, 22);
-    display.strokeRoundedRect(x - 94, y - 34, 188, 72, 22);
-    display.fillStyle(0xfff8ef, 1);
-    display.fillEllipse(x, y - 20, 148, 38);
-
-    if (theme === 'ribbons') {
-      for (const [dx, colour] of [
-        [-48, 0xf2a8c0],
-        [0, 0xa8d8d4],
-        [48, 0xd5b8ef],
-      ] as const) {
-        display.fillStyle(colour, 1);
-        display.fillCircle(x + dx, y - 23, 14);
-        display.fillTriangle(x + dx - 10, y - 13, x + dx - 2, y + 13, x + dx + 2, y - 13);
-        display.fillTriangle(x + dx + 10, y - 13, x + dx + 2, y + 13, x + dx - 2, y - 13);
-      }
-    } else {
-      // Tiny physical samples of the cottage stock: cushion, lamp and rug swatch.
-      display.fillStyle(0xbfe2ef, 1);
-      display.fillRoundedRect(x - 65, y - 38, 42, 32, 12);
-      display.lineStyle(2, 0x89b9ca, 0.78);
-      display.strokeRoundedRect(x - 65, y - 38, 42, 32, 12);
-
-      display.fillStyle(0xffdda0, 1);
-      display.fillCircle(x, y - 30, 17);
-      display.fillStyle(0xb28bb9, 1);
-      display.fillRoundedRect(x - 4, y - 14, 8, 20, 4);
-
-      display.fillStyle(0xf0a8bf, 1);
-      display.fillRoundedRect(x + 26, y - 38, 52, 30, 8);
-      display.lineStyle(3, 0xffd36f, 0.9);
-      display.lineBetween(x + 31, y - 32, x + 70, y - 32);
-      display.lineStyle(3, 0xa8d8d4, 0.9);
-      display.lineBetween(x + 31, y - 23, x + 70, y - 23);
-      display.lineStyle(3, 0xbca8eb, 0.9);
-      display.lineBetween(x + 31, y - 14, x + 70, y - 14);
-    }
-    display.setDepth(worldDepthForY(y + 48, 0.24));
-  }
-
-  private createThreadMirror(x: number, y: number): void {
-    const mirror = this.add.graphics().setName('village-interior:accessory-shop:mirror');
-    mirror.fillStyle(0x6b4b64, 0.1);
-    mirror.fillEllipse(x + 6, y + 80, 116, 24);
-    mirror.fillStyle(0xd9b6d3, 1);
-    mirror.lineStyle(5, 0xa5739c, 0.84);
-    mirror.fillRoundedRect(x - 58, y - 94, 116, 188, 56);
-    mirror.strokeRoundedRect(x - 58, y - 94, 116, 188, 56);
-    mirror.fillStyle(0xf8f0ff, 1);
-    mirror.fillRoundedRect(x - 44, y - 79, 88, 158, 44);
-    mirror.lineStyle(3, 0xffffff, 0.7);
-    mirror.lineBetween(x - 25, y - 55, x + 18, y - 10);
-    mirror.lineBetween(x - 16, y - 66, x + 28, y - 20);
-    mirror.fillStyle(0xb783a8, 1);
-    mirror.fillRoundedRect(x - 10, y + 88, 20, 46, 8);
-    mirror.fillEllipse(x, y + 134, 78, 22);
-    mirror.setDepth(worldDepthForY(y + 136, 0.2));
-  }
-
   private renderInteriorOccupant(): void {
     this.occupant = null;
     this.occupantResidentId = null;
@@ -1344,7 +596,9 @@ export class VillageInteriorScene extends Phaser.Scene {
         position: this.homeVisit ? map.anchors.exit.position : map.anchors.exit.approach,
         ...(this.homeVisit
           ? { approachPosition: map.anchors.exit.approach, directArea: { width: 225, height: 78 } }
-          : {}),
+          : this.interiorId === 'library'
+            ? {}
+            : { directArea: { width: 230, height: 92, offsetY: 68 } }),
         interactionRadius: 145,
         priority: 40,
         result: { type: 'callback', activate: () => this.leaveInterior() },
@@ -1375,6 +629,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     const targets: InteractionTarget[] = [
       {
         id: 'interaction:village-interior:bakery:counter',
+        directArea: { width: 390, height: 236, offsetX: 0, offsetY: -175 },
         label: 'Bakery counter',
         actionLabel: 'Browse',
         actionKind: 'buy',
@@ -1385,6 +640,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:village-interior:bakery:bread-counter',
+        directArea: { width: 390, height: 236, offsetX: 0, offsetY: -175 },
         label: 'Fresh bread counter',
         actionLabel: 'Browse',
         actionKind: 'buy',
@@ -1395,6 +651,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:village-interior:bakery:doughnuts',
+        directArea: { width: 157, height: 181, offsetX: 0, offsetY: -116 },
         label: 'Doughnut display',
         actionLabel: 'Browse',
         actionKind: 'buy',
@@ -1405,6 +662,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:village-interior:bakery:cupcakes',
+        directArea: { width: 157, height: 181, offsetX: 0, offsetY: -116 },
         label: 'Cupcake tower',
         actionLabel: 'Browse',
         actionKind: 'buy',
@@ -1415,6 +673,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:village-interior:bakery:cake-table',
+        directArea: { width: 252, height: 223, offsetX: 0, offsetY: -165 },
         label: 'Wobbly Cake table',
         actionLabel: 'Bake a cake',
         actionKind: 'use',
@@ -1425,6 +684,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:village-interior:bakery:recipes',
+        directArea: { width: 123, height: 206, offsetX: -130, offsetY: -16 },
         label: 'Recipe shelf',
         actionLabel: this.shouldShowBakeryMapCorner() ? 'Search' : 'Browse',
         actionKind: 'inspect',
@@ -1450,6 +710,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     if (this.occupant) {
       targets.push({
         id: 'interaction:village-interior:bakery:baker',
+        directArea: { width: 166, height: 161, offsetX: 0, offsetY: -35 },
         label: 'Cinnamon',
         actionLabel: 'Talk',
         actionKind: 'talk',
@@ -1575,6 +836,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     const targets: InteractionTarget[] = [
       {
         id: 'interaction:village-interior:accessory-shop:counter',
+        directArea: { width: 390, height: 190, offsetX: 0, offsetY: -153 },
         label: 'Style desk',
         actionLabel: 'Browse',
         actionKind: 'buy',
@@ -1585,6 +847,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:village-interior:accessory-shop:wall-rack',
+        directArea: { width: 157, height: 247, offsetX: -105, offsetY: -56 },
         label: 'Ribbon wall',
         actionLabel: 'Browse wearables',
         actionKind: 'buy',
@@ -1595,6 +858,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:village-interior:accessory-shop:display',
+        directArea: { width: 196, height: 147, offsetX: 15, offsetY: -143 },
         label: 'Accessory gallery',
         actionLabel: 'Browse wearables',
         actionKind: 'buy',
@@ -1605,6 +869,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:village-interior:accessory-shop:home-display',
+        directArea: { width: 205, height: 146, offsetX: 0, offsetY: -132 },
         label: 'Cottage accents',
         actionLabel: 'Browse décor',
         actionKind: 'buy',
@@ -1615,6 +880,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:village-interior:accessory-shop:mirror',
+        directArea: { width: 163, height: 218, offsetX: 110, offsetY: -143 },
         label: 'Dressing mirror',
         actionLabel: 'Try on',
         actionKind: 'use',
@@ -1685,7 +951,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         {
           color: '#806985',
           fontFamily: UI_FONT,
-          fontSize: section === 'sell' ? '17px' : '12px',
+          fontSize: section === 'sell' ? '17px' : '16px',
           fontStyle: 'bold',
         },
       )
@@ -1714,16 +980,32 @@ export class VillageInteriorScene extends Phaser.Scene {
           ? stock.filter((item) => item.section === tab.id).length
           : '';
       const label = this.add
-        .text(x, 214, `${tab.icon} ${tab.label}  ${count}`, {
-          color: selected ? '#664631' : '#5d4360',
+        .text(x + 17, 214, tab.label + (count ? `  ${count}` : ''), {
+          color: selected ? '#5c361c' : '#532750',
           fontFamily: UI_FONT,
-          fontSize: '14px',
+          fontSize: '16px',
           fontStyle: 'bold',
         })
         .setOrigin(0.5)
         .setScrollFactor(0);
-      hit.setName('bakery-tab-' + tab.id).on('pointerdown', () => this.openBakeryCounter(tab.id));
-      this.overlay?.add([surface, hit, label]);
+      hit.setName(`bakery-tab-${tab.id}`).on('pointerdown', () => this.openBakeryCounter(tab.id));
+      const illustration =
+        tab.id === 'sell'
+          ? 'coin'
+          : (
+              {
+                bread: 'item:honey-oat-loaf',
+                pastries: 'item:berry-bun',
+                doughnuts: 'item:strawberry-star-doughnut',
+                cupcakes: 'item:moonflower-cupcake',
+              } as const
+            )[tab.id];
+      this.overlay?.add([
+        surface,
+        shopIllustration(this, illustration, x - 67, 213, 36),
+        hit,
+        label,
+      ]);
     });
 
     if (section === 'sell') {
@@ -1732,41 +1014,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       if (offers) return;
     }
     visibleStock.forEach((item, index) => {
-      const column = index % 3;
-      const row = Math.floor(index / 3);
-      const x = 320 + column * 320;
-      const y = 345 + row * 155;
-
-      const card = this.add.graphics().setScrollFactor(0);
-      card.fillStyle(0x4b3045, 0.1);
-      card.fillRoundedRect(x - 140 + 5, y - 68 + 6, 280, 136, 18);
-      card.fillStyle(item.isSoldOut ? 0xf2ece9 : 0xfffbef, 1);
-      card.lineStyle(3, item.isUnlocked ? 0xd3a0ae : 0xbfa8c7, 0.9);
-      card.fillRoundedRect(x - 140, y - 68, 280, 136, 18);
-      card.strokeRoundedRect(x - 140, y - 68, 280, 136, 18);
-
-      const iconWell = this.add
-        .circle(x - 104, y - 18, 27, item.isUnlocked ? 0xf1d7cf : 0xe6dfea, 1)
-        .setStrokeStyle(2, item.isUnlocked ? 0xc995a4 : 0xb7a4c1, 0.85)
-        .setScrollFactor(0);
-      const icon = this.add
-        .text(x - 104, y - 18, item.definition.icon ?? '🥐', {
-          fontFamily: UI_FONT,
-          fontSize: '29px',
-        })
-        .setOrigin(0.5)
-        .setScrollFactor(0);
-      const name = this.add
-        .text(x - 67, y - 34, item.definition.name, {
-          color: '#5b4662',
-          fontFamily: UI_FONT,
-          fontSize: '14px',
-          fontStyle: 'bold',
-          wordWrap: { width: 180 },
-        })
-        .setOrigin(0, 0.5)
-        .setScrollFactor(0);
-
+      if (!this.overlay) return;
       const status = !item.isUnlocked
         ? (item.unlockHint ?? 'Locked')
         : item.isOwned
@@ -1774,20 +1022,18 @@ export class VillageInteriorScene extends Phaser.Scene {
           : item.isSoldOut
             ? 'Sold out • back tomorrow'
             : `${formatShimmers(item.price)} • ${item.remainingStock}/${item.maxDailyStock} left`;
-      const detail = this.add
-        .text(x - 67, y, status, {
-          color: item.isSoldOut ? '#8d6f7b' : '#806985',
-          fontFamily: UI_FONT,
-          fontSize: '10px',
-          wordWrap: { width: 182 },
-        })
-        .setOrigin(0, 0.5)
-        .setScrollFactor(0);
-
-      this.overlay?.add([card, iconWell, icon, name, detail]);
+      const button = shopCard(this, this.overlay, {
+        item: item.definition.id,
+        title: item.definition.name,
+        detail: status,
+        index,
+        count: visibleStock.length,
+        boutique: false,
+        locked: !item.isUnlocked || item.isSoldOut,
+      });
       this.createOverlayButton(
-        x,
-        y + 33,
+        button.x,
+        button.y,
         item.isOwned
           ? 'Yours'
           : !item.isUnlocked
@@ -1797,8 +1043,8 @@ export class VillageInteriorScene extends Phaser.Scene {
               : `Buy • ${formatShimmers(item.price)}`,
         () => this.buyBakeryItem(item.definition.id),
         item.isUnlocked && !item.isOwned && !item.isSoldOut,
-        220,
-        36,
+        236,
+        46,
       );
     });
 
@@ -1807,7 +1053,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         .text(GAME_WIDTH / 2, 610, this.bakeryShopFeedback, {
           color: '#704d61',
           fontFamily: UI_FONT,
-          fontSize: '13px',
+          fontSize: '16px',
           fontStyle: 'bold',
           align: 'center',
           wordWrap: { width: 700 },
@@ -1839,7 +1085,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     const label = this.add
       .text(x, y, text, {
         fontFamily: UI_FONT,
-        fontSize: size + 'px',
+        fontSize: `${size}px`,
         fontStyle: 'bold',
         color: colour,
         align: 'center',
@@ -1874,14 +1120,14 @@ export class VillageInteriorScene extends Phaser.Scene {
         .strokeRoundedRect(x, y - 35, 516, 70, 17);
       card.fillStyle(owned ? 0xfae4c6 : 0xe6dbe6).fillCircle(x + 35, y, 25);
       this.overlay?.add(card);
-      this.saleText(x + 35, y, item.icon ?? '🍞', 27, 'bakery-icon-' + i);
-      this.saleText(x + 177, y - 12, item.name, 16, 'bakery-item-' + i);
+      this.overlay?.add(shopIllustration(this, item.id, x + 35, y, 46).setName(`bakery-icon-${i}`));
+      this.saleText(x + 177, y - 12, item.name, 16, `bakery-item-${i}`);
       this.saleText(
         x + 177,
         y + 13,
-        owned ? owned + ' in Bag · ' + (owned - selected) + ' left' : unlockHint || 'None to sell',
+        owned ? `${owned} in Bag · ${owned - selected} left` : unlockHint || 'None to sell',
         15,
-        'bakery-owned-' + i,
+        `bakery-owned-${i}`,
         selected ? '#23654f' : '#795976',
       );
       const change = (amount: number) => {
@@ -1897,9 +1143,9 @@ export class VillageInteriorScene extends Phaser.Scene {
         selected > 0,
         52,
         50,
-        'bakery-minus-' + i,
+        `bakery-minus-${i}`,
       );
-      this.saleText(x + 378, y, String(selected), 21, 'bakery-quantity-' + i);
+      this.saleText(x + 378, y, String(selected), 21, `bakery-quantity-${i}`);
       this.createOverlayButton(
         x + 432,
         y,
@@ -1908,7 +1154,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         selected < owned,
         52,
         50,
-        'bakery-plus-' + i,
+        `bakery-plus-${i}`,
       );
       if (owned > 0)
         this.createOverlayButton(
@@ -1919,10 +1165,10 @@ export class VillageInteriorScene extends Phaser.Scene {
           true,
           42,
           50,
-          'bakery-all-' + i,
+          `bakery-all-${i}`,
         );
     });
-    this.saleText(640, 600, 'You have ' + formatShimmers(offers.balance), 19, 'bakery-wallet');
+    this.saleText(640, 600, `You have ${formatShimmers(offers.balance)}`, 19, 'bakery-wallet');
     this.createOverlayButton(
       271,
       648,
@@ -1947,7 +1193,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       1000,
       648,
       quote
-        ? 'Review · ' + formatShimmers(quote.proceeds)
+        ? `Review · ${formatShimmers(quote.proceeds)}`
         : offers.items.some((item) => item.owned)
           ? 'Choose items above'
           : 'No spare treats today',
@@ -1977,21 +1223,23 @@ export class VillageInteriorScene extends Phaser.Scene {
         .fillRoundedRect(x - 254, y - 30, 508, 60, 16)
         .strokeRoundedRect(x - 254, y - 30, 508, 60, 16);
       this.overlay?.add(row);
-      this.saleText(x - 216, y, item.icon ?? '🍞', 28, 'bakery-review-icon-' + index);
-      this.saleText(x - 44, y - 11, quantity + ' × ' + item.name, 18, 'bakery-line-' + index);
+      this.overlay?.add(
+        shopIllustration(this, item.id, x - 216, y, 46).setName(`bakery-review-icon-${index}`),
+      );
+      this.saleText(x - 44, y - 11, `${quantity} × ${item.name}`, 18, `bakery-line-${index}`);
       this.saleText(
         x - 44,
         y + 13,
-        owned - quantity + ' left in your Bag',
+        `${owned - quantity} left in your Bag`,
         15,
-        'bakery-left-' + index,
+        `bakery-left-${index}`,
       );
-      this.saleText(x + 178, y, formatShimmers(quantity), 17, 'bakery-value-' + index, '#23654f');
+      this.saleText(x + 178, y, formatShimmers(quantity), 17, `bakery-value-${index}`, '#23654f');
     });
     this.saleText(
       640,
       491,
-      'You get ' + formatShimmers(quote.proceeds),
+      `You get ${formatShimmers(quote.proceeds)}`,
       26,
       'bakery-proceeds',
       '#23654f',
@@ -1999,7 +1247,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     this.saleText(
       640,
       534,
-      'New balance  ·  ' + formatShimmers(quote.after),
+      `New balance  ·  ${formatShimmers(quote.after)}`,
       21,
       'bakery-new-balance',
     );
@@ -2026,14 +1274,14 @@ export class VillageInteriorScene extends Phaser.Scene {
     this.createOverlayButton(
       640,
       612,
-      'Sell for ' + formatShimmers(quote.proceeds),
+      `Sell for ${formatShimmers(quote.proceeds)}`,
       () => {
         const result = quote.confirm();
         if (result === 'sold') this.refreshBalance();
         this.openBakeryCounter(
           'sell',
           result === 'sold'
-            ? 'Thank you! You earned ' + formatShimmers(quote.proceeds) + '!'
+            ? `Thank you! You earned ${formatShimmers(quote.proceeds)}!`
             : result === 'failed'
               ? 'Could not save the sale. Please try again.'
               : 'Your Bag changed. Please choose again.',
@@ -2067,6 +1315,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     panel.fillRoundedRect(98, 88, 1074, 94, 22);
 
     this.overlay.add([shade, panel]);
+    shopHeading(this, this.overlay);
   }
 
   private createOverlayButton(
@@ -2101,7 +1350,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       .text(x, y, labelText, {
         color: UI_COLOURS.ink,
         fontFamily: UI_FONT,
-        fontSize: height <= 42 ? '12px' : '15px',
+        fontSize: height <= 42 ? '12px' : '16px',
         fontStyle: 'bold',
         align: 'center',
       })
@@ -2147,7 +1396,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     const result = new BakeryService(getBrowserSaveService()).purchase(itemId);
     if (result.type === 'purchased') {
       this.bakeryShopFeedback = `✨ ${result.item.name} added to your bag. ${formatShimmers(result.balance)} left.`;
-      this.cameras.main.flash(90, 255, 236, 178, false);
+      if (!isReducedMotionEnabled()) this.cameras.main.flash(90, 255, 236, 178, false);
     } else if (result.type === 'insufficient-funds') {
       this.bakeryShopFeedback = `You need ${formatShimmers(result.shortfall, 'more')} for ${result.item.name}.`;
     } else if (result.type === 'locked') {
@@ -2351,7 +1600,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       '🗺️ Map corner found! It had been used as a recipe bookmark and now smells faintly of berry buns.',
       anchor,
     );
-    this.cameras.main.flash(100, 255, 239, 186, false);
+    if (!isReducedMotionEnabled()) this.cameras.main.flash(100, 255, 239, 186, false);
     this.registerInteractions();
   }
 
@@ -2504,7 +1753,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         {
           color: '#806985',
           fontFamily: UI_FONT,
-          fontSize: '12px',
+          fontSize: '16px',
           fontStyle: 'bold',
           align: 'center',
           wordWrap: { width: 760 },
@@ -2514,54 +1763,49 @@ export class VillageInteriorScene extends Phaser.Scene {
       .setScrollFactor(0);
     this.overlay.add([title, note]);
 
+    fittingPortrait(this, this.overlay, options.length ? 305 : 640);
     options.forEach((option, index) => {
       const column = index % 2;
       const row = Math.floor(index / 2);
-      const x = 455 + column * 370;
-      const y = 300 + row * 150;
+      const x = 638 + column * 347;
+      const y = 292 + row * 162;
       const card = this.add.graphics().setScrollFactor(0);
       card.fillStyle(0x4b3045, 0.1);
-      card.fillRoundedRect(x - 165 + 5, y - 60 + 5, 330, 120, 18);
+      card.fillRoundedRect(x - 165 + 5, y - 74 + 5, 330, 148, 18);
       card.fillStyle(option.isEquipped ? 0xfff0cf : 0xfffbef, 1);
       card.lineStyle(3, option.isEquipped ? 0xb7834e : 0xd3a0ae, 0.9);
-      card.fillRoundedRect(x - 165, y - 60, 330, 120, 18);
-      card.strokeRoundedRect(x - 165, y - 60, 330, 120, 18);
+      card.fillRoundedRect(x - 165, y - 74, 330, 148, 18);
+      card.strokeRoundedRect(x - 165, y - 74, 330, 148, 18);
 
-      const icon = this.add
-        .text(x - 125, y - 8, option.icon, {
-          fontFamily: UI_FONT,
-          fontSize: '32px',
-        })
-        .setOrigin(0.5)
-        .setScrollFactor(0);
+      const icon = shopIllustration(this, option.itemId, x - 121, y - 5, 70);
       const name = this.add
-        .text(x - 82, y - 28, option.name, {
+        .text(x - 82, y - 49, option.name, {
           color: '#5b4662',
           fontFamily: UI_FONT,
-          fontSize: '14px',
+          fontSize: '16px',
           fontStyle: 'bold',
-          wordWrap: { width: 190 },
+          wordWrap: { width: 237 },
         })
         .setOrigin(0, 0.5)
         .setScrollFactor(0);
       const description = this.add
-        .text(x - 82, y + 6, option.description, {
+        .text(x - 82, y - 9, option.description, {
           color: '#806985',
           fontFamily: UI_FONT,
-          fontSize: '10px',
-          wordWrap: { width: 190 },
+          fontSize: '13px',
+          wordWrap: { width: 237 },
         })
         .setOrigin(0, 0.5)
         .setScrollFactor(0);
       this.overlay?.add([card, icon, name, description]);
       this.createOverlayButton(
-        x + 90,
-        y + 38,
+        x + 38,
+        y + 45,
         option.isEquipped ? 'Wearing ✓' : 'Wear it',
         () => this.equipThreadWearable(option.itemId),
         !option.isEquipped,
-        130,
-        34,
+        195,
+        44,
       );
     });
 
@@ -2570,7 +1814,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         .text(GAME_WIDTH / 2, 565, this.threadWardrobeFeedback, {
           color: '#704d61',
           fontFamily: UI_FONT,
-          fontSize: '13px',
+          fontSize: '16px',
           fontStyle: 'bold',
           align: 'center',
           wordWrap: { width: 760 },
@@ -2679,11 +1923,11 @@ export class VillageInteriorScene extends Phaser.Scene {
       .text(
         GAME_WIDTH / 2,
         158,
-        'Wearables stay in your collection. Cottage décor can be bought more than once.',
+        'Wearables stay in your collection. You can buy more than one of each decoration.',
         {
           color: '#806985',
           fontFamily: UI_FONT,
-          fontSize: '12px',
+          fontSize: '16px',
           fontStyle: 'bold',
         },
       )
@@ -2692,8 +1936,8 @@ export class VillageInteriorScene extends Phaser.Scene {
     this.overlay.add([title, note]);
 
     const sections = [
-      { id: 'accessories' as const, label: '🎀 Wearables' },
-      { id: 'decorations' as const, label: '✨ Cottage décor' },
+      { id: 'accessories' as const, label: 'Wearables' },
+      { id: 'decorations' as const, label: 'Cottage décor' },
     ];
     sections.forEach((tab, index) => {
       const x = 500 + index * 280;
@@ -2717,65 +1961,31 @@ export class VillageInteriorScene extends Phaser.Scene {
           : definition.category === 'decoration',
       ).length;
       const label = this.add
-        .text(x, 214, `${tab.label}  ${count}`, {
-          color: selected ? '#664631' : '#5d4360',
+        .text(x + 19, 214, `${tab.label}  ${count}`, {
+          color: selected ? '#5c361c' : '#532750',
           fontFamily: UI_FONT,
-          fontSize: '14px',
+          fontSize: '16px',
           fontStyle: 'bold',
         })
         .setOrigin(0.5)
         .setScrollFactor(0);
       hit.on('pointerdown', () => this.openThreadShop(tab.id));
-      this.overlay?.add([surface, hit, label]);
+      this.overlay?.add([
+        surface,
+        shopIllustration(
+          this,
+          tab.id === 'accessories' ? 'item:starlight-bow' : 'item:starlight-lamp',
+          x - 82,
+          213,
+          36,
+        ),
+        hit,
+        label,
+      ]);
     });
 
     visibleStock.forEach((item, index) => {
-      const column = index % 3;
-      const row = Math.floor(index / 3);
-      const x = 320 + column * 320;
-      const y = 345 + row * 155;
-
-      const card = this.add.graphics().setScrollFactor(0);
-      card.fillStyle(0x4b3045, 0.1);
-      card.fillRoundedRect(x - 140 + 5, y - 68 + 6, 280, 136, 18);
-      card.fillStyle(item.isUnlocked ? 0xfffbef : 0xf1ebf1, 1);
-      card.lineStyle(3, item.isUnlocked ? 0xd3a0ae : 0xbfa8c7, 0.9);
-      card.fillRoundedRect(x - 140, y - 68, 280, 136, 18);
-      card.strokeRoundedRect(x - 140, y - 68, 280, 136, 18);
-
-      const iconWell = this.add
-        .circle(x - 104, y - 18, 27, item.isUnlocked ? 0xf1d7cf : 0xe6dfea, 1)
-        .setStrokeStyle(2, item.isUnlocked ? 0xc995a4 : 0xb7a4c1, 0.85)
-        .setScrollFactor(0);
-      const icon = this.add
-        .text(x - 104, y - 18, item.definition.icon ?? '✨', {
-          fontFamily: UI_FONT,
-          fontSize: '29px',
-        })
-        .setOrigin(0.5)
-        .setScrollFactor(0);
-      const name = this.add
-        .text(x - 67, y - 35, item.definition.name, {
-          color: '#5b4662',
-          fontFamily: UI_FONT,
-          fontSize: '14px',
-          fontStyle: 'bold',
-          wordWrap: { width: 180 },
-        })
-        .setOrigin(0, 0.5)
-        .setScrollFactor(0);
-
-      const detail = this.add
-        .text(x - 67, y - 2, item.definition.description ?? '', {
-          color: '#806985',
-          fontFamily: UI_FONT,
-          fontSize: '10px',
-          wordWrap: { width: 182 },
-          lineSpacing: 1,
-        })
-        .setOrigin(0, 0.5)
-        .setScrollFactor(0);
-
+      if (!this.overlay) return;
       const status = !item.isUnlocked
         ? (item.unlockHint ?? 'Locked')
         : item.isUniqueOwned
@@ -2785,21 +1995,23 @@ export class VillageInteriorScene extends Phaser.Scene {
             : item.definition.category === 'accessory'
               ? 'Wearable'
               : 'Cottage décor';
-      const statusText = this.add
-        .text(x - 112, y + 39, status, {
-          color: '#806985',
-          fontFamily: UI_FONT,
-          fontSize: '10px',
-          fontStyle: 'bold',
-          wordWrap: { width: 112 },
-        })
-        .setOrigin(0, 0.5)
-        .setScrollFactor(0);
-
-      this.overlay?.add([card, iconWell, icon, name, detail, statusText]);
+      const description = item.definition.description ?? '';
+      const button = shopCard(this, this.overlay, {
+        item: item.definition.id,
+        title: item.definition.name,
+        detail: !item.isUnlocked
+          ? status
+          : item.isUniqueOwned || item.ownedQuantity
+            ? `${status} · ${description}`
+            : description,
+        index,
+        count: visibleStock.length,
+        boutique: true,
+        locked: !item.isUnlocked,
+      });
       this.createOverlayButton(
-        x + 69,
-        y + 39,
+        button.x,
+        button.y,
         !item.isUnlocked
           ? 'Locked'
           : item.isUniqueOwned
@@ -2807,8 +2019,8 @@ export class VillageInteriorScene extends Phaser.Scene {
             : `Buy • ${formatShimmers(item.price)}`,
         () => this.buyThreadItem(item.definition.id),
         item.isUnlocked && !item.isUniqueOwned,
-        122,
-        36,
+        236,
+        46,
       );
     });
 
@@ -2817,7 +2029,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         .text(GAME_WIDTH / 2, 610, this.threadShopFeedback, {
           color: '#704d61',
           fontFamily: UI_FONT,
-          fontSize: '13px',
+          fontSize: '16px',
           fontStyle: 'bold',
           align: 'center',
           wordWrap: { width: 760 },
@@ -2849,7 +2061,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         result.ownedQuantity === 1
           ? `✨ ${result.item.name} added to your collection. ${formatShimmers(result.balance)} left.`
           : `✨ Another ${result.item.name} added. You now own ${result.ownedQuantity}. ${formatShimmers(result.balance)} left.`;
-      this.cameras.main.flash(90, 255, 236, 190, false);
+      if (!isReducedMotionEnabled()) this.cameras.main.flash(90, 255, 236, 190, false);
     } else if (result.type === 'insufficient-funds') {
       this.threadShopFeedback = `You need ${formatShimmers(result.shortfall, 'more')} for ${result.item.name}.`;
     } else if (result.type === 'locked') {

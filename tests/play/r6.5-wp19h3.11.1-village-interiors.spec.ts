@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForNamedObject } from '../support/browserDiagnostics';
+import { tapWorldPoint } from '../support/starlightWorld';
 
 interface DiagnosticObject {
   name: string;
@@ -641,4 +643,43 @@ test('bedtime appearance works in the physical Story House without changing Adve
   await page.getByRole('button', { name: 'Close Story House Library' }).click();
   await expect(root).toHaveCount(0);
   expect((await snapshot(page)).activeScenes).toContain('VillageInteriorScene');
+});
+
+test.describe('Sunbeam shop artwork', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  const key = 'VillageInteriorScene';
+
+  test('tapping the cupcake stack walks to its own illustrated tray', async ({ page }) => {
+    await page.goto('/?diagnostics=1');
+    await startInterior(page, 'bakery');
+    await waitForNamedObject(page, key, 'village-interior:bakery:cupcake-display');
+    await tapWorldPoint(page, key, { x: 420, y: 622 }, true);
+    await waitForNamedObject(page, key, 'bakery-shop-title');
+    await waitForNamedObject(page, key, 'shop-picture:item:lemon-sparkle-cupcake');
+    await waitForNamedObject(page, key, 'shop-info:item:berry-cloud-cupcake');
+  });
+
+  test('the boutique mirror reflects the approaching player and opens the fitting view', async ({
+    page,
+  }) => {
+    await page.goto('/?diagnostics=1');
+    await startInterior(page, 'accessory-shop');
+    const reflection = 'village-interior:accessory-shop:reflection';
+    const objects = async () =>
+      (await snapshot(page)).scenes.find((s) => s.key === key)?.objects ?? [];
+    await waitForNamedObject(page, key, 'village-interior:accessory-shop:mirror');
+    expect((await objects()).find((o) => o.name === reflection)?.visible).toBe(false);
+    await tapWorldPoint(page, key, { x: 1190, y: 635 }, true);
+    await waitForNamedObject(page, key, 'twinkle-wardrobe-title');
+    await waitForNamedObject(page, key, 'twinkle-fitting-portrait');
+    const view = await objects();
+    const player = view.find((o) => o.name === 'world-player-unicorn');
+    expect(player?.textureKey).toBeTruthy();
+    for (const name of [reflection, 'twinkle-fitting-portrait']) {
+      expect(view.find((o) => o.name === name)).toMatchObject({
+        visible: true,
+        textureKey: player?.textureKey,
+      });
+    }
+  });
 });

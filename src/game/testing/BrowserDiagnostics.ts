@@ -756,6 +756,8 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
             true,
           ),
         );
+      } else if (visit === 'bakery' && query.get('tour') === 'shops') {
+        showWorldTour(game, api, 'shops');
       } else if (visit === 'bakery') {
         api.startScene('VillageInteriorScene', { interiorId: 'bakery', previewSale: true }, true);
       } else if (visit === 'grotto') {

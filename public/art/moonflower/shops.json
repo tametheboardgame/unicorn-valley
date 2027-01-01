@@ -1,0 +1,884 @@
+{
+  "frames": {
+    "bakery": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 1000,
+        "h": 720
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 1000,
+        "h": 720
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1000,
+        "h": 720
+      }
+    },
+    "accessory-shop": {
+      "frame": {
+        "x": 1006,
+        "y": 2,
+        "w": 1000,
+        "h": 720
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 1000,
+        "h": 720
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1000,
+        "h": 720
+      }
+    },
+    "counter": {
+      "frame": {
+        "x": 2,
+        "y": 726,
+        "w": 420,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 420,
+        "h": 126
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 420,
+        "h": 126
+      }
+    },
+    "patisserie-case": {
+      "frame": {
+        "x": 426,
+        "y": 726,
+        "w": 420,
+        "h": 185
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 420,
+        "h": 185
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 420,
+        "h": 185
+      }
+    },
+    "bread-case": {
+      "frame": {
+        "x": 850,
+        "y": 726,
+        "w": 420,
+        "h": 185
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 420,
+        "h": 185
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 420,
+        "h": 185
+      }
+    },
+    "style-desk": {
+      "frame": {
+        "x": 1274,
+        "y": 726,
+        "w": 420,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 420,
+        "h": 220
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 420,
+        "h": 220
+      }
+    },
+    "exit-gap": {
+      "frame": {
+        "x": 2,
+        "y": 856,
+        "w": 394,
+        "h": 210
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 394,
+        "h": 210
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 394,
+        "h": 210
+      }
+    },
+    "cake-table": {
+      "frame": {
+        "x": 1698,
+        "y": 726,
+        "w": 332,
+        "h": 133
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 332,
+        "h": 133
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 332,
+        "h": 133
+      }
+    },
+    "wall-rack": {
+      "frame": {
+        "x": 1698,
+        "y": 863,
+        "w": 197,
+        "h": 300
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 197,
+        "h": 300
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 197,
+        "h": 300
+      }
+    },
+    "magic-cake-dome": {
+      "frame": {
+        "x": 400,
+        "y": 915,
+        "w": 268,
+        "h": 254
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 268,
+        "h": 254
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 268,
+        "h": 254
+      }
+    },
+    "wobbly-cake": {
+      "frame": {
+        "x": 672,
+        "y": 915,
+        "w": 258,
+        "h": 226
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 258,
+        "h": 226
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 258,
+        "h": 226
+      }
+    },
+    "mirror": {
+      "frame": {
+        "x": 934,
+        "y": 915,
+        "w": 206,
+        "h": 258
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 206,
+        "h": 258
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 206,
+        "h": 258
+      }
+    },
+    "display-ribbons": {
+      "frame": {
+        "x": 1144,
+        "y": 950,
+        "w": 240,
+        "h": 170
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 240,
+        "h": 170
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 170
+      }
+    },
+    "display-home": {
+      "frame": {
+        "x": 1388,
+        "y": 950,
+        "w": 240,
+        "h": 170
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 240,
+        "h": 170
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 170
+      }
+    },
+    "cafe-table": {
+      "frame": {
+        "x": 2,
+        "y": 1070,
+        "w": 222,
+        "h": 166
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 222,
+        "h": 166
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 222,
+        "h": 166
+      }
+    },
+    "light": {
+      "frame": {
+        "x": 1144,
+        "y": 1124,
+        "w": 220,
+        "h": 166
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 220,
+        "h": 166
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 220,
+        "h": 166
+      }
+    },
+    "recipe-shelf": {
+      "frame": {
+        "x": 1899,
+        "y": 863,
+        "w": 130,
+        "h": 209
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 130,
+        "h": 209
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 130,
+        "h": 209
+      }
+    },
+    "flourish": {
+      "frame": {
+        "x": 1368,
+        "y": 1124,
+        "w": 192,
+        "h": 82
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 192,
+        "h": 82
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 82
+      }
+    },
+    "cupcake-display": {
+      "frame": {
+        "x": 672,
+        "y": 1145,
+        "w": 180,
+        "h": 191
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 180,
+        "h": 191
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 180,
+        "h": 191
+      }
+    },
+    "doughnut-display": {
+      "frame": {
+        "x": 1564,
+        "y": 1167,
+        "w": 180,
+        "h": 191
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 180,
+        "h": 191
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 180,
+        "h": 191
+      }
+    },
+    "plaque": {
+      "frame": {
+        "x": 228,
+        "y": 1070,
+        "w": 158,
+        "h": 42
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 158,
+        "h": 42
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 158,
+        "h": 42
+      }
+    },
+    "coin": {
+      "frame": {
+        "x": 1899,
+        "y": 1076,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:berry-bun": {
+      "frame": {
+        "x": 228,
+        "y": 1116,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:cloud-biscuit": {
+      "frame": {
+        "x": 1899,
+        "y": 1164,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:sunbeam-swirl": {
+      "frame": {
+        "x": 1748,
+        "y": 1167,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:sunbeam-picnic-basket": {
+      "frame": {
+        "x": 316,
+        "y": 1173,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:wobbly-cake-slice": {
+      "frame": {
+        "x": 404,
+        "y": 1173,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:honey-oat-loaf": {
+      "frame": {
+        "x": 492,
+        "y": 1173,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:moonrise-baguette": {
+      "frame": {
+        "x": 580,
+        "y": 1173,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:starseed-rolls": {
+      "frame": {
+        "x": 856,
+        "y": 1177,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:strawberry-star-doughnut": {
+      "frame": {
+        "x": 944,
+        "y": 1177,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:moon-sugar-ring": {
+      "frame": {
+        "x": 1032,
+        "y": 1177,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:rainbow-glaze-doughnut": {
+      "frame": {
+        "x": 228,
+        "y": 1204,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:berry-cloud-cupcake": {
+      "frame": {
+        "x": 1368,
+        "y": 1210,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:lemon-sparkle-cupcake": {
+      "frame": {
+        "x": 1456,
+        "y": 1210,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:moonflower-cupcake": {
+      "frame": {
+        "x": 2,
+        "y": 1240,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:starlight-bow": {
+      "frame": {
+        "x": 90,
+        "y": 1240,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:moonflower-hair-clip": {
+      "frame": {
+        "x": 1836,
+        "y": 1252,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:rainbow-neck-ribbon": {
+      "frame": {
+        "x": 1924,
+        "y": 1252,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:starlight-shell-ribbon": {
+      "frame": {
+        "x": 1748,
+        "y": 1255,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:cloud-cushion": {
+      "frame": {
+        "x": 316,
+        "y": 1261,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:starlight-lamp": {
+      "frame": {
+        "x": 404,
+        "y": 1261,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "item:rainbow-rug": {
+      "frame": {
+        "x": 492,
+        "y": 1261,
+        "w": 84,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 84,
+        "h": 84
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 84,
+        "h": 84
+      }
+    },
+    "cafe-stool": {
+      "frame": {
+        "x": 580,
+        "y": 1261,
+        "w": 68,
+        "h": 68
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 68,
+        "h": 68
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 68,
+        "h": 68
+      }
+    }
+  }
+}

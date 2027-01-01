@@ -35,7 +35,7 @@ try {
     });
   });
   await page.goto('http://art.local/');
-  for (const scene of ['glade', 'nook', 'interior', 'village']) {
+  for (const scene of ['glade', 'nook', 'interior', 'village', 'shops']) {
     if (process.argv[2] && process.argv[2] !== scene) continue;
     const palettes =
       scene === 'interior'

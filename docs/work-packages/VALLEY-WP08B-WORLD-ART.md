@@ -5,15 +5,15 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
-human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, positive Cottage feedback, resident, wayfinding and Sunbeam Village reviews, combined world review and separate release approval
+human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, positive Cottage and Sunbeam Village feedback, resident, wayfinding and shop reviews, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering. Sunbeam Village atlas, scenery bounds, shop depth, gate collisions, garden, fountain repair, touch tour and player gait.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering. Sunbeam Village atlas, scenery bounds, shop depth, gate collisions, garden, fountain repair, touch tour and player gait. Bakery and boutique displays, product art, sale, fitting, preview isolation, motion and return.
 ---
 
 # World art and interaction quality
 
-World stream, 31 December 2026. [Valley roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) · [WP08 handoff](VALLEY-WP08-AUTONOMOUS-HANDOFF.md) · [Approved interiors](VALLEY-WP08A-LOOKOUT-AND-HOMES.md).
+World stream, 1 January 2027. [Valley roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) · [WP08 handoff](VALLEY-WP08-AUTONOMOUS-HANDOFF.md) · [Approved interiors](VALLEY-WP08A-LOOKOUT-AND-HOMES.md).
 
 David approved the lookout and three homes visually on 28 December. Every playable area now needs to meet that standard of detail and care. Use the rooms as a benchmark while preserving each place’s character. David approved the Woods as the outdoor benchmark on 29 December. The same standard applies throughout Everhorn, including areas that already had an earlier polish pass. This is a partial WP08B checkpoint. The remaining artwork, WP08C quest audit, WP08D Bag and WP08T whole-Valley checks are still open. Keep Candylane at its later design gate.
 
@@ -43,9 +43,9 @@ A tick records owner visual approval only. Keep physical performance and product
 - [ ] **Positive feedback** Crystal Grotto chamber, Echo in both locations, singing pool, plinths, Crystalarium table, Hornsmith workshop, side door and returns.
 - [x] [Moonflower Glade and Hollow Tree Nook](#moonflower-glade-and-hollow-tree-nook), stream and bridge, field, plots, closed gate, cottage frontage and routes. Visual approval on `a5418872`. See seed and return checks below.
 - [ ] **Positive feedback** [Moonflower Cottage](#moonflower-cottage) interior, decoration, styling, egg, hatch, nest, companions, visits and return through the new doorway.
-- [ ] **In review** [Sunbeam Village](#sunbeam-village), streets, plaza, playground, garden, all frontages and gates. Story House exterior only.
-- [ ] **Next** Bakery and Twinkle & Thread interiors, counters, activities, purchase and return.
-- [ ] Rainbow Meadow, shared planting revised for performance. Inspect pond, fairways, den, practice and match spaces, waterfall, windmill exterior and approaches.
+- [ ] **Positive feedback** [Sunbeam Village](#sunbeam-village), streets, plaza, playground, garden, all frontages and gates. Story House exterior only.
+- [ ] **In review** [Sunbeam Bakery and Twinkle & Thread](#sunbeam-shops), interiors, counters, activities, purchase, mirror and return.
+- [ ] **Next** Rainbow Meadow, shared planting revised for performance. Inspect pond, fairways, den, practice and match spaces, waterfall, windmill exterior and approaches.
 - [ ] Mane Attraction exterior, salon, style preview and return.
 - [ ] Starlight Beach, shore, Shell Cove, ferry, pier, residents, collecting and beach gates.
 - [ ] Arcade ground floor, cabinets, counters, prizes, vending and stairs. Upper floor and all six golf holes.
@@ -124,6 +124,26 @@ The pinned Phaser 4.2.1 Arcade shader compared an interpolated texture slot with
 - On the corrected production build the same 13 samples ranged from 3,055 to 3,063 with no WebGL errors. Use these counts for comparison on this renderer only. Inspect sprites on physical hardware too.
 - Both atlases stayed resident on return. No repeat atlas upload appeared in the WebGL trace. Other uploads on the Glade and Nook revisits totalled 81,311 and 24,709 pixels respectively.
 - Reran the production transition spec and all four Glade interaction tests after the correction. All five passed. Sunbeam, Meadow and Brook entries took 977.0, 476.8 and 795.2 ms in this run. The Sunbeam result is close to the unchanged 1,000 ms limit. Continue checking timing in CI and on a physical tablet.
+
+## Sunbeam shops
+
+[Matched tablet views](evidence/wp08b-shops.jpg) · [Previous Village draft CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53015454838)
+
+The Village exterior received positive feedback on `aa4d9310`. Its selected draft checks passed. The shop comparison starts with that work on top of main #474 (`cd53762f`). The Firefly test keeps the current input waits and the World clock and return checks. All four Firefly cases passed locally. No Story House content changes.
+
+On the Everhorn branch preview open `/?diagnostics=1&visit=bakery&tour=shops`. The existing disposable Bakery visit supplies six Shimmers and sample stock. Pick a room and reload to reset. This tour does not grant quest progress.
+
+- In Cinnamon’s Bakery tap the cupcake stack, switch to pastries and check the two locked specials. Check the two counters, recipe book and cake dome. Try a mixed sale and check the quantities after returning. The cake follows the reduced motion setting. Keep Maple’s existing recipe quest and Tansy’s discovery conditions.
+- In Twinkle & Thread try Sunset, tap the ribbons, buy the Starlight Bow and walk to the mirror. Check both the fitting portrait and the reflection behind the glass after wearing and removing it. Return to the Village through the door. Check the same route with existing unlocks.
+- Shop fixtures have separate layers at floor level with the original collision boxes and approaches. Touch regions reach up to the displayed goods. The camera shows more of the counters at the entrance. Cinnamon’s name clears the HUD before it appears. Shops and sale reviews share the same illustrated products. All 21 stock identifiers and the atlas margins are covered by tests.
+
+### Shop rendering and checks
+
+- Rebuild with `node scripts/artwork/moonflower/build.mjs shops`. One 2048 × 1360 sheet holds 44 frames, 471 KiB WebP plus 15 KiB frame data, 10.625 MiB decoded RGBA. The first shop loads it. Both shops reuse it until the game closes. The homes, service rooms and library do not request it. A second bake gave identical files.
+- At the same entrance on a 1024 × 768 touch profile in software Chromium, the Bakery went from 156 to 111 scene objects, 299 to 46 fills and 128 to 56 strokes per frame. Image draws rose from 25 to 42. Twinkle & Thread went from 114 to 96 objects, 103 to 51 fills and 78 to 57 strokes. Image draws rose from 21 to 30. Bakery → Village → boutique → Village → Bakery requested the sheet once. Returning gave the same object and drawing counts. These are rendering costs, not hardware frame rates.
+- Local browser coverage includes opening from the street, counter dialogue, mixed sale and reload, Maple’s Wobbly Cake, touch navigation to the cupcakes and mirror, physical colliders, Bag, settings, book, Map and safe returns. The disposable touch tour preserved a pre-existing local save sentinel through buying, fitting and reload. Keep physical tablet review and production approval separate.
+- The production build, 1,355 unit tests, architecture checks and static smoke passed. Startup was 546.0 KiB gzip of 560, with a largest lazy chunk of 31.4 KiB of 32 and 111 chunks of 112. Switching reduced motion on and off through Settings gave five, one and five distinct cake samples over three equal windows.
+- The tablet and phone walking and Gallop checks passed, including constrained timing and the 30 Hz Continue check. Transition timing on local software Chromium varied without visiting either shop. Sunbeam entered in 537.4 and 597.9 ms. One Brook transition frame took 602.8 ms against the 500 ms ceiling. The next run stopped earlier at Meadow with settled p95 of 122.5 ms against 120 ms (48.7 ms on the first pass). Check against the previous build, CI and real hardware. All budgets remain unchanged.
 
 ## Sunbeam Village
 
