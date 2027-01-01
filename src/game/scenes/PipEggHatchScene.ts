@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { LUMA_SPRITE_TEXTURE_KEY, preloadLumaSprite } from '../story/LumaSpriteAsset';
@@ -65,6 +66,7 @@ export class PipEggHatchScene extends Phaser.Scene {
         ? this.add.image(CENTRE, 344, LUMA_SPRITE_TEXTURE_KEY).setDisplaySize(236, 236)
         : this.add.ellipse(CENTRE, 351, 132, 103, 0xcdb7ee);
       luma.setName('luma-hatch-reveal').setDepth(2);
+      getVerticalSliceAudio().playOptionalActivitySfx('luma-chirp');
       if (!reduceMotion) {
         this.tweens.add({
           targets: luma,
@@ -100,6 +102,7 @@ export class PipEggHatchScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown', finishWithKey);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.keyboard?.off('keydown', finishWithKey);
+      getVerticalSliceAudio().stopOptionalActivitySfx(['luma-chirp']);
     });
   }
 

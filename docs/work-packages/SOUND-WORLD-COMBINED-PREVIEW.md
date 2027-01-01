@@ -67,3 +67,15 @@ Local resident QA passed all four actual native quest-introduction routes and th
 ### Overnight resident coverage, batch 2
 
 57 additional local clips for Fern, Coral, Skipper, Breeze and Quill, bringing the audio catalogue to 243 files. Exact fixed dialogue/choice and scoped non-modal feedback preserve the original captions and quest progression. Voice metadata is independently lazy loaded; startup and chunk budgets remain unchanged and pass. See SOUND-04 and SOUND-VOICE-RESIDENT-BATCH2-ASSETS.json. No new full music tracks, no production deployment; original graphics and sound streams remain untouched.
+
+### Overnight resident coverage, batch 3
+
+43 additional original voice recordings for seven named characters; catalogue now 286 MP3 files. Actual Bakery, Twinkle & Thread and Hornsmith conversation tests pass. Existing music and release separation unchanged.
+
+### Overnight resident coverage, batch 4
+
+46 further supporting resident recordings bring total new resident-pack clips to 194 and the local catalogue to 332. Real Sunny, Facet and Shellby race hub introduction and cancellation contracts passed. Existing clip aliases avoid new generation for identical authored Meadow/Arcade captions. No change to music, rewards or production.
+
+### Final overnight fixed dialogue and effects
+
+Original speech expanded by 279 clips during this overnight pass (31 Pip, 10 core, 194 resident pack, 44 remaining fixed captions; see SOUND-04). All new files mastered locally. Fixed exact captions only; changing player-specific or numeric values are not spoken unless they match an authored asset. New SFX include Crystalarium successful saved actions, surf and kart events, Luma hatch and the Grand Final Express departure; additional physical mini-game feedback uses already qualified short effects. See SOUND-08 and asset manifests. No new full music tracks. Intentionally preview only: graphics and audio release decisions remain separate from ongoing Story House releases.

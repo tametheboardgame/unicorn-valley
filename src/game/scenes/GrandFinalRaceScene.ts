@@ -44,6 +44,7 @@ import {
   settleGrandFinalAtFinish,
   GRAND_FINAL_STEP,
   grandFinalProgress,
+  grandFinalPlayerSoundCues,
   stepGrandFinal,
   type GrandFinalDiscipline,
   type GrandFinalRun,
@@ -219,7 +220,10 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     const scope = bindSceneLifecycle(this.events);
     const audio = getVerticalSliceAudio();
     audio.enterScene('RaceScene', true);
-    scope.own(() => audio.leaveScene('RaceScene'));
+    scope.own(() => {
+      audio.stopOptionalActivitySfx(['surf-splash', 'kart-skid']);
+      audio.leaveScene('RaceScene');
+    });
 
     this.track = this.add.graphics().setDepth(0).setName('grand-final-track');
     this.foreground = this.add.graphics().setDepth(2);
@@ -491,6 +495,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       return;
     }
     this.paused = !this.paused;
+    if (this.paused) getVerticalSliceAudio().stopOptionalActivitySfx(['surf-splash', 'kart-skid']);
     this.pauseText.setText('Resume');
     this.clearInput();
     this.accumulator = 0;
@@ -599,6 +604,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
           Number(down('LEFT') || down('A') || held.includes('left'));
         while (this.accumulator >= GRAND_FINAL_STEP) {
           this.accumulator -= GRAND_FINAL_STEP;
+          const previousPlayer = this.run.racers[0];
           this.run = stepGrandFinal(this.run, {
             throttle: down('RIGHT') || down('D') || held.includes('left') ? 1 : 0,
             jump: this.jumpQueued,
@@ -606,6 +612,11 @@ export class GrandFinalRaceScene extends Phaser.Scene {
             duck: this.stage === 'gallop' && (down('DOWN') || down('S') || held.includes('trick')),
             steer,
           });
+          for (const cue of grandFinalPlayerSoundCues(previousPlayer, this.run.racers[0])) {
+            const audio = getVerticalSliceAudio();
+            if (cue === 'surf-splash' || cue === 'kart-skid') audio.playOptionalActivitySfx(cue);
+            else audio.playSfx(cue);
+          }
           this.jumpQueued = false;
           this.trickQueued = false;
           if (this.run.racers[0].finishTimeSeconds !== null) {

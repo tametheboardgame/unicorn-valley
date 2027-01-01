@@ -129,7 +129,11 @@ export class GrandFinalExpressScene extends Phaser.Scene {
     const scope = bindSceneLifecycle(this.events);
     const audio = getVerticalSliceAudio();
     audio.enterScene(this.scene.key);
-    scope.own(() => audio.leaveScene(this.scene.key));
+    audio.playOptionalActivitySfx('train-departure');
+    scope.own(() => {
+      audio.stopOptionalActivitySfx(['train-departure']);
+      audio.leaveScene(this.scene.key);
+    });
     this.cameras.main.setBackgroundColor('#35585c');
 
     this.scenery = this.add.graphics().setName('grand-final-train-window').setDepth(1);

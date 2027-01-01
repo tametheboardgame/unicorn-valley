@@ -1,3 +1,4 @@
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import {
   SHELL_COVE_DISCOVERY_ID,
@@ -551,6 +552,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
     }
     this.observed.add(index);
     if (this.observed.size < picture.targets.length) {
+      playActivitySfx('puzzle-step');
       this.noteText?.setText(
         'Found it!  ' + (picture.targets.length - this.observed.size) + ' left to find.',
       );
@@ -575,6 +577,7 @@ export class CoralBeachcombingActivityScene extends Phaser.Scene {
       return;
     }
     if (this.isSandboxSession()) this.practiceWins.add(this.level);
+    playActivitySfx('activity-success');
     this.renderRun();
   }
 

@@ -1,0 +1,11 @@
+{
+  "name": "train-departure.mp3",
+  "path": "public/audio/sfx/activities/train-departure.mp3",
+  "original_sha256": "fb3840c6a4b45d50fa690c2a64a007031640aa8b85328f65864bf6b626f2a49e",
+  "sha256": "4ed43ca97def149b89db335a19e82599837906939b3378af49d85fa28dea8b41",
+  "seconds": 1.8,
+  "lufs": "-19.46",
+  "dbtp": "-12.34",
+  "bytes": 21932,
+  "source": "original ElevenLabs sound-generation, isolated steam departure"
+}

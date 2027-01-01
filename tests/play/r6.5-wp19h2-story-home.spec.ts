@@ -367,6 +367,18 @@ test.describe('Luma on the trail', () => {
     const objects = async () => scene(await snapshot(page), lookout).objects;
     const find = async (name: string) => (await objects()).find((item) => item.name === name);
 
+    await page.addInitScript(() => {
+      const clips: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const e = Reflect.construct(target, args) as HTMLAudioElement;
+          clips.push(e);
+          return e;
+        },
+      });
+      (window as typeof window & { __lumaClips?: HTMLAudioElement[] }).__lumaClips = clips;
+    });
     await page.goto('/?diagnostics=1');
     await startScene(page, lookout);
     await expect.poll(async () => Boolean(await find(lumaName))).toBe(true);
@@ -414,6 +426,13 @@ test.describe('Luma on the trail', () => {
     await expect.poll(async () => (await find('exploration-tablet-hint'))?.text).toBe('Luma');
     await page.keyboard.press('KeyE');
     await expect.poll(async () => (await find(dialogueBody))?.text).toBe('Lum… Luma!');
+    await page.waitForFunction(() =>
+      ((window as typeof window & { __lumaClips?: HTMLAudioElement[] }).__lumaClips ?? []).some(
+        (e) =>
+          e.src.endsWith('/audio/voice/luma/luma-choice-5256827b44e9.mp3') && e.currentTime > 0,
+      ),
+    );
+
     await expect
       .poll(async () =>
         (await objects()).some(({ text, visible }) => text === 'Send home' && visible),

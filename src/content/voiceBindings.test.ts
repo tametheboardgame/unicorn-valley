@@ -382,6 +382,39 @@ describe('SOUND static voice binding', () => {
       expect(resolveLegacyNpcVoiceBinding(binding.speakerId, binding.text, [])).toBeNull();
     }
   });
+  it('covers every non-diagnostic registered conversation and has no orphaned local voice clips', () => {
+    const actual = AUDIO_CATALOGUE.filter((a) => a.id.startsWith('voice:'))
+      .map((a) => a.path)
+      .sort();
+    const bound = [
+      ...new Set(
+        [
+          ...Object.values(VOICE_BINDINGS),
+          ...SHORT_VOICE_BINDINGS,
+          ...CHOICE_VOICE_BINDINGS,
+          ...LEGACY_NPC_VOICE_BINDINGS,
+        ].map((b) => b.path),
+      ),
+    ].sort();
+    expect(bound).toEqual(actual);
+    for (const dialogue of dialogueRegistry.values()) {
+      if (dialogue.id === 'dialogue:interaction-sample') continue;
+      for (const node of dialogue.nodes)
+        expect(resolveVoiceBinding(dialogue.id, node), `${dialogue.id}|${node.id}`).toMatch(
+          /^\/audio\/voice\//,
+        );
+    }
+    for (const entries of [
+      SHORT_VOICE_BINDINGS,
+      CHOICE_VOICE_BINDINGS,
+      LEGACY_NPC_VOICE_BINDINGS,
+    ]) {
+      const keys = entries.map((e) =>
+        JSON.stringify([e.speakerId, e.text, 'kind' in e ? e.kind : null]),
+      );
+      expect(new Set(keys).size).toBe(keys.length);
+    }
+  });
   it('rejects generic dynamic identities and external paths', () => {
     for (const generic of [
       'dialogue:world-conversation-short',

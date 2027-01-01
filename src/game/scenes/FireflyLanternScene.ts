@@ -1,3 +1,4 @@
+import { playActivitySfx } from '../audio/ActivityAudio';
 import Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { lanternLayout } from '../activities/FireflyLanternLayout';
@@ -387,8 +388,10 @@ export class FireflyLanternScene extends Phaser.Scene {
     }
     const star = this.currentColour === 'yellow';
     if (caught) {
-      if (star) this.score++;
-      else this.mistakes++;
+      if (star) {
+        this.score++;
+        playActivitySfx('puzzle-step');
+      } else this.mistakes++;
       if (!this.reduced) this.cameras.main.flash(100, 255, star ? 247 : 142, 190, false);
       this.status(
         star ? 'Caught!' : FIREFLY_MULTICOLOUR_MISTAKE_LIMIT - this.mistakes + ' chances left',
@@ -439,6 +442,7 @@ export class FireflyLanternScene extends Phaser.Scene {
       this.modesUnlocked = true;
       if (this.mode === 'endless')
         this.endlessBestAtStart = Math.max(this.endlessBestAtStart, this.score);
+      if (completed) playActivitySfx('activity-success');
       this.showResultPanel(null, completed);
       return;
     }
@@ -450,6 +454,7 @@ export class FireflyLanternScene extends Phaser.Scene {
     });
     this.modesUnlocked = result.modesUnlocked;
     this.endlessBestAtStart = result.endlessBest;
+    if (completed) playActivitySfx('activity-success');
     this.showResultPanel(result, completed);
   }
 

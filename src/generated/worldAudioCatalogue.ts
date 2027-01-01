@@ -103,8 +103,40 @@ export const WORLD_AUDIO_CATALOGUE = [
     "path": "/audio/sfx/activities/craft-action.mp3"
   },
   {
+    "id": "sfx:activities/crystal-grow",
+    "path": "/audio/sfx/activities/crystal-grow.mp3"
+  },
+  {
+    "id": "sfx:activities/crystal-merge",
+    "path": "/audio/sfx/activities/crystal-merge.mp3"
+  },
+  {
+    "id": "sfx:activities/crystal-polish",
+    "path": "/audio/sfx/activities/crystal-polish.mp3"
+  },
+  {
+    "id": "sfx:activities/crystal-refill",
+    "path": "/audio/sfx/activities/crystal-refill.mp3"
+  },
+  {
+    "id": "sfx:activities/crystal-shelf",
+    "path": "/audio/sfx/activities/crystal-shelf.mp3"
+  },
+  {
+    "id": "sfx:activities/crystal-wash",
+    "path": "/audio/sfx/activities/crystal-wash.mp3"
+  },
+  {
     "id": "sfx:activities/golf-strike",
     "path": "/audio/sfx/activities/golf-strike.mp3"
+  },
+  {
+    "id": "sfx:activities/kart-skid",
+    "path": "/audio/sfx/activities/kart-skid.mp3"
+  },
+  {
+    "id": "sfx:activities/luma-chirp",
+    "path": "/audio/sfx/activities/luma-chirp.mp3"
   },
   {
     "id": "sfx:activities/mechanical-spin",
@@ -115,12 +147,20 @@ export const WORLD_AUDIO_CATALOGUE = [
     "path": "/audio/sfx/activities/puzzle-step.mp3"
   },
   {
+    "id": "sfx:activities/surf-splash",
+    "path": "/audio/sfx/activities/surf-splash.mp3"
+  },
+  {
     "id": "sfx:activities/table-score",
     "path": "/audio/sfx/activities/table-score.mp3"
   },
   {
     "id": "sfx:activities/table-tap",
     "path": "/audio/sfx/activities/table-tap.mp3"
+  },
+  {
+    "id": "sfx:activities/train-departure",
+    "path": "/audio/sfx/activities/train-departure.mp3"
   },
   {
     "id": "sfx:discoveries/discovery",

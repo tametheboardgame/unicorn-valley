@@ -1087,3 +1087,80 @@ test.describe('C24 fresh extended touch recovery', () => {
     expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
   });
 });
+
+test('SOUND-08 Crystalarium effects follow accepted saves, not rejected/armed actions, and respect local and global mute', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => {
+    const clips: HTMLAudioElement[] = [];
+    const native = window.Audio;
+    window.Audio = new Proxy(native, {
+      construct(target, args) {
+        const e = Reflect.construct(target, args) as HTMLAudioElement;
+        clips.push(e);
+        return e;
+      },
+    });
+    (window as typeof window & { __crystalSfx?: HTMLAudioElement[] }).__crystalSfx = clips;
+  });
+  const seed = readCrystalariumPotion(createCrystalariumFullState());
+  if (!seed) throw new Error('Cannot initialise potion state');
+  await enterResonanceGarden(page, false, true, { ...seed, potion: 1 });
+  const live = page.locator('[data-crystalarium-live="true"]');
+  const count = live.locator('.crystalarium-live-potion-count');
+  const grow = live.locator('[data-crystalarium-action="well-low"]');
+  const refill = live.locator('[data-crystalarium-action="potion-refill"]');
+  const wash = live.locator('[data-crystalarium-action="wash"]');
+  const cell = live.locator('[data-crystalarium-cell="0"]');
+  const observed = (cue: string) =>
+    page.evaluate((name) => {
+      const clips =
+        (window as typeof window & { __crystalSfx?: HTMLAudioElement[] }).__crystalSfx ?? [];
+      return clips.filter((x) => x.src.endsWith('/audio/sfx/activities/' + name + '.mp3')).length;
+    }, cue);
+  const assertAudible = (cue: string) =>
+    page.waitForFunction((name) => {
+      const clips =
+        (window as typeof window & { __crystalSfx?: HTMLAudioElement[] }).__crystalSfx ?? [];
+      return clips.some(
+        (x) => x.src.endsWith('/audio/sfx/activities/' + name + '.mp3') && x.currentTime > 0,
+      );
+    }, cue);
+  await expect(count).toHaveText('1 / 100');
+  await grow.click();
+  await expect(count).toHaveText('0 / 100');
+  await assertAudible('crystal-grow');
+  expect(await observed('crystal-grow')).toBe(1);
+  await grow.click();
+  await expect(count).toHaveText('0 / 100');
+  expect(await observed('crystal-grow')).toBe(1);
+  await refill.click();
+  await expect(count).toHaveText('25 / 100');
+  await assertAudible('crystal-refill');
+  await cell.click();
+  await wash.click();
+  await expect(wash).toHaveText('Confirm wash');
+  expect(await observed('crystal-wash')).toBe(0);
+  await wash.click();
+  await expect(count).toHaveText('26 / 100');
+  await assertAudible('crystal-wash');
+  expect(await observed('crystal-wash')).toBe(1);
+  await wash.click();
+  expect(await observed('crystal-wash')).toBe(1);
+  // Local quiet must not stop or change the save.
+  await live.locator('[data-crystalarium-action="sound"]').click();
+  await grow.click();
+  await expect(count).toHaveText('25 / 100');
+  expect(await observed('crystal-grow')).toBe(1);
+  await live.locator('[data-crystalarium-action="sound"]').click();
+  // Real global mute, still accepting the next action.
+  const globalMute = page.getByRole('button', { name: 'Mute game audio' });
+  // The full-screen crystal UI intentionally overlays chrome; keyboard activation is accessible.
+  await globalMute.press('Space');
+  await expect(globalMute).toHaveAttribute('aria-pressed', 'true');
+  await grow.click();
+  await expect(count).toHaveText('24 / 100');
+  expect(await observed('crystal-grow')).toBe(1);
+});

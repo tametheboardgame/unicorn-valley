@@ -69,6 +69,18 @@ test('Grand Final Express grants a return ticket and preserves both travel check
     },
     { key: SAVE_STORAGE_KEY, value: save },
   );
+  await page.addInitScript(() => {
+    const clips: HTMLAudioElement[] = [];
+    const native = window.Audio;
+    window.Audio = new Proxy(native, {
+      construct(target, args) {
+        const e = Reflect.construct(target, args) as HTMLAudioElement;
+        clips.push(e);
+        return e;
+      },
+    });
+    (window as typeof window & { __expressAudio?: HTMLAudioElement[] }).__expressAudio = clips;
+  });
   await page.goto('/?scene=beach&diagnostics=1');
   await waitForNamedObject(page, beach, 'world-player-unicorn');
   const objects = async (scene: string) =>
@@ -107,6 +119,19 @@ test('Grand Final Express grants a return ticket and preserves both travel check
   expect(departure).toMatchObject({ location: STARLIGHT_BEACH_LOCATION_ID, tickets: 1 });
   await interactAt(beach, GRAND_FINAL_PLATFORM_BOARD_POINT, 'Grand Final Express');
   await waitForNamedObject(page, express, 'grand-final-train-luma');
+  await page.waitForFunction(() =>
+    ((window as typeof window & { __expressAudio?: HTMLAudioElement[] }).__expressAudio ?? []).some(
+      (e) => e.src.endsWith('/audio/sfx/activities/train-departure.mp3') && e.currentTime > 0,
+    ),
+  );
+  expect(
+    await page.evaluate(
+      () =>
+        (
+          (window as typeof window & { __expressAudio?: HTMLAudioElement[] }).__expressAudio ?? []
+        ).filter((e) => e.src.endsWith('/audio/sfx/activities/train-departure.mp3')).length,
+    ),
+  ).toBe(1);
   expect(await readTravel()).toEqual(departure);
   await waitForNamedObject(page, venue, 'world-player-unicorn');
   expect(await readTravel()).toEqual({
@@ -663,4 +688,155 @@ test.describe('Grand Final tablet pause layout', () => {
     test.setTimeout(90_000);
     await exerciseGrandFinalPause(page, true);
   });
+});
+
+test('SOUND-08 Grand Final accepts a real player jump and plays one jump cue', async ({ page }) => {
+  test.setTimeout(90_000);
+  const venue = 'GrandFinalVenueScene',
+    race = 'GrandFinalRaceScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Audio finalist');
+  await page.addInitScript(
+    ({ key, value }) => {
+      localStorage.setItem(key, JSON.stringify(value));
+      const clips: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const e = Reflect.construct(target, args) as HTMLAudioElement;
+          clips.push(e);
+          return e;
+        },
+      });
+      (window as typeof window & { __raceSoundClips?: HTMLAudioElement[] }).__raceSoundClips =
+        clips;
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  const gate = GRAND_FINAL_VENUE_LAYOUT.startGate;
+  await movePlayer(page, venue, gate.x, gate.y);
+  await expect
+    .poll(async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === venue)
+        ?.objects.some(
+          ({ name, visible, text }) =>
+            visible &&
+            (name === 'exploration-tablet-hint' ||
+              name === 'exploration-interaction-prompt-label') &&
+            text === 'Valley Grand Final',
+        ),
+    )
+    .toBe(true);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForReadySceneSnapshot(page, race, 'grand-final-name-tag:player');
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === race)
+          ?.objects.find(({ name }) => name === 'grand-final-time')?.text,
+      { timeout: 15_000 },
+    )
+    .not.toBe('0:00');
+  const jumpCount = () =>
+    page.evaluate(
+      () =>
+        (
+          (window as typeof window & { __raceSoundClips?: HTMLAudioElement[] }).__raceSoundClips ??
+          []
+        ).filter((e) => e.src.endsWith('/audio/sfx/world/race-jump.mp3')).length,
+    );
+  expect(await jumpCount()).toBe(0);
+  await page.keyboard.press('w');
+  await page.waitForFunction(() =>
+    (
+      (window as typeof window & { __raceSoundClips?: HTMLAudioElement[] }).__raceSoundClips ?? []
+    ).some((e) => e.src.endsWith('/audio/sfx/world/race-jump.mp3') && e.currentTime > 0),
+  );
+  expect(await jumpCount()).toBe(1);
+  await page.keyboard.press('Escape');
+});
+
+test('SOUND-04 Grand Final visiting champion actual guidance speaks once and retains its non-modal UI', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const venue = 'GrandFinalVenueScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Visitor audio');
+  await page.addInitScript(
+    ({ key, value }) => {
+      localStorage.setItem(key, JSON.stringify(value));
+      const clips: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const e = Reflect.construct(target, args) as HTMLAudioElement;
+          clips.push(e);
+          return e;
+        },
+      });
+      (window as typeof window & { __visitorAudio?: HTMLAudioElement[] }).__visitorAudio = clips;
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await startDiagnosticScene(page, venue);
+  await waitForNamedObject(page, venue, 'grand-final-visitor:aurora');
+  // Physical resident patrol: use the current actual sprite location in one frame.
+  await expect
+    .poll(
+      async () => {
+        const frame = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === venue);
+        const actor = frame?.objects.find((o) => o.name === 'grand-final-visitor:aurora');
+        if (!actor) return false;
+        await movePlayer(page, venue, actor.x + 40, actor.y + 30);
+        return (
+          (await getDiagnosticSnapshot(page)).scenes
+            .find((s) => s.key === venue)
+            ?.objects.some(
+              (o) => o.visible && o.name === 'exploration-tablet-hint' && o.text === 'Aurora',
+            ) ?? false
+        );
+      },
+      { timeout: 12000 },
+    )
+    .toBe(true);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  const path = '/audio/voice/aurora/aurora-visitor-05cbd747d2f8.mp3';
+  await page.waitForFunction(
+    (path) =>
+      (
+        (window as typeof window & { __visitorAudio?: HTMLAudioElement[] }).__visitorAudio ?? []
+      ).some((e) => e.src.endsWith(path) && e.currentTime > 0),
+    path,
+  );
+  const frame = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === venue);
+  expect(
+    frame?.objects.some(
+      (o) =>
+        o.visible &&
+        o.text ===
+          'Aurora: I travelled from the Blossom Highlands after winning my mountain Cup. The Valley is beautiful!',
+    ),
+  ).toBe(true);
+  expect(frame?.objects.some((o) => o.visible && o.name === 'dialogue-production-panel')).toBe(
+    false,
+  );
+  await startDiagnosticScene(page, 'TitleScene');
+  await expect
+    .poll(() =>
+      page.evaluate(
+        (path) =>
+          ((window as typeof window & { __visitorAudio?: HTMLAudioElement[] }).__visitorAudio ?? [])
+            .filter((e) => e.src.endsWith(path))
+            .every((e) => e.paused),
+        path,
+      ),
+    )
+    .toBe(true);
 });

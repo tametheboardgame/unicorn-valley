@@ -1,3 +1,4 @@
+import { formatShimmers } from '../game/economy/formatShimmers';
 import { VOICE_CATALOGUE } from '../generated/voiceCatalogue';
 import type { AudioCatalogueEntry } from '../generated/worldAudioCatalogue';
 import type { DialogueNode } from './contentTypes';
@@ -18,7 +19,569 @@ const WILLOW_OPENING: VoiceBinding = {
 
 // Fixed authored short lines have their own exact speaker + text key.
 // This is not a dynamic TTS fallback and does not voice arbitrary generated words.
+// Frozen recording amount, intentionally independent of future live ferry prices.
+const RECORDED_MARINA_FARE = 5;
 export const SHORT_VOICE_BINDINGS: readonly VoiceBinding[] = [
+  {
+    speakerId: 'character:nova',
+    text: 'We are all going to the Grand Final! See you at the starting gate.',
+    path: '/audio/voice/nova/nova-short-1db710239d0b.mp3',
+  },
+  {
+    speakerId: 'character:nova',
+    text: 'The biggest race of our lives! Meet me at the stadium when you are ready.',
+    path: '/audio/voice/nova/nova-short-31ed655736eb.mp3',
+  },
+  {
+    speakerId: 'resident:bean',
+    text: 'Which colour would you choose? I like the purple one. First place in the Grand Final earns the Champion Unicart.',
+    path: '/audio/voice/bean/bean-short-5a8ec05e83ab.mp3',
+  },
+  {
+    speakerId: 'resident:bean',
+    text: 'That’s the Champion Unicart you earned at the Grand Final. It’s already in your Bag. Visit Bean to change the paint and accessories.',
+    path: '/audio/voice/bean/bean-short-d34935714312.mp3',
+  },
+  {
+    speakerId: 'resident:bean',
+    text: 'Here are the Blossom, Crystal and Golden display karts. Win the Valley Grand Final and your Champion Unicart will take pride of place beside them.',
+    path: '/audio/voice/bean/bean-short-f9e6d46b6948.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'Gallop, surf and drive! I have been practising all three.',
+    path: '/audio/voice/breeze/breeze-short-6ce69c2d703d.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'Ready for the biggest race in the Valley? Good luck!',
+    path: '/audio/voice/breeze/breeze-short-ce58395bb410.mp3',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?',
+    path: '/audio/voice/cinnamon/cinnamon-short-d3cc473ea5d6.mp3',
+  },
+  {
+    speakerId: 'resident:clover',
+    text: 'Galloping, surfing and driving in one race. I cannot wait!',
+    path: '/audio/voice/clover/clover-short-6b7285013a6f.mp3',
+  },
+  {
+    speakerId: 'resident:clover',
+    text: 'I like to explore the village before the starting bell. Good luck!',
+    path: '/audio/voice/clover/clover-short-f45a0a0fd9db.mp3',
+  },
+  {
+    speakerId: 'resident:copper',
+    text: 'The Return Express will be here whenever you are ready.',
+    path: '/audio/voice/copper/copper-short-33ea2ddf60b7.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'The surfing stage will be amazing. Good luck!',
+    path: '/audio/voice/coral/coral-short-f96e523378ab.mp3',
+  },
+  {
+    speakerId: 'resident:echo',
+    text: 'Listen to everyone cheering at the stadium.',
+    path: '/audio/voice/echo/echo-short-20fb1720bfb8.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Look at that enormous trophy! I wonder who will win.',
+    path: '/audio/voice/fern/fern-short-e7e59f052252.mp3',
+  },
+  {
+    speakerId: 'resident:hornsmith',
+    text: 'The door is stuck. Please try again.',
+    path: '/audio/voice/hornsmith/hornsmith-short-1d7ff3275037.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'All the regional flags look magnificent together.',
+    path: '/audio/voice/juniper/juniper-short-694312a774bd.mp3',
+  },
+  {
+    speakerId: 'resident:maple',
+    text: 'Cinnamon brought berry buns to the Victory Café. Just follow the lit door!',
+    path: '/audio/voice/maple/maple-short-c9adee55b492.mp3',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: 'Here is your ticket! It is safe in your bag. See you when the ferry opens!',
+    path: '/audio/voice/marina/marina-short-44040f1d7c71.mp3',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: `You need ${formatShimmers(RECORDED_MARINA_FARE)} for a ticket. No worries, enjoy the beach!`,
+    path: '/audio/voice/marina/marina-short-4f6e4dc7974e.mp3',
+  },
+  {
+    speakerId: 'resident:poppy',
+    text: 'We came to cheer on the champions!',
+    path: '/audio/voice/poppy/poppy-short-911681982b2e.mp3',
+  },
+  {
+    speakerId: 'resident:quill',
+    text: 'The Athletes Clubhouse is a lovely place to meet new friends.',
+    path: '/audio/voice/quill/quill-short-bda6c8349a59.mp3',
+  },
+  {
+    speakerId: 'resident:sandy',
+    text: 'Have a look at the Unicarts before you race.',
+    path: '/audio/voice/sandy/sandy-short-51ef2fef5c3c.mp3',
+  },
+  {
+    speakerId: 'resident:seaglass',
+    text: 'There are so many talented racers here from beyond the Valley.',
+    path: '/audio/voice/seaglass/seaglass-short-9f014e91f790.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'You made it all the way from the Beach. I am proud of you!',
+    path: '/audio/voice/skipper/skipper-short-29c1fe7160f3.mp3',
+  },
+  {
+    speakerId: 'resident:splash',
+    text: 'Welcome back, Champion of the Valley! That golden Cup is yours to be proud of.',
+    path: '/audio/voice/splash/splash-short-77ae58c6e48f.mp3',
+  },
+  {
+    speakerId: 'resident:splash',
+    text: 'Four Cups, four places: Rainbow Meadow, Crystal Brook, Whispering Woods and Starlight Beach. Finish all sixteen events to ride the Express.',
+    path: '/audio/voice/splash/splash-short-7bf4137e67e0.mp3',
+  },
+  {
+    speakerId: 'resident:splash',
+    text: 'You finished the Grand Final! All three stages. Fancy another lap sometime?',
+    path: '/audio/voice/splash/splash-short-8fa209c74fc0.mp3',
+  },
+  {
+    speakerId: 'resident:splash',
+    text: 'Hello, finalist! First you gallop, then you surf, and then you drive. I’ll be cheering for you!',
+    path: '/audio/voice/splash/splash-short-bf6868f68940.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: 'Welcome! Every champion gets a warm welcome here.',
+    path: '/audio/voice/tansy/tansy-short-1154c816e72d.mp3',
+  },
+  {
+    speakerId: 'resident:velvet',
+    text: 'Welcome to the village! The stadium is north, past the big gold trophy. The Return Express is south, at the station.',
+    path: '/audio/voice/velvet/velvet-short-5544bf1d21fc.mp3',
+  },
+  {
+    speakerId: 'resident:velvet',
+    text: 'The stadium is north, past the big gold trophy. The Return Express is south, at the station.',
+    path: '/audio/voice/velvet/velvet-short-e07cd5ed004b.mp3',
+  },
+  {
+    speakerId: 'resident:bean',
+    text: 'The yellow flowers are safe today. Probably.',
+    path: '/audio/voice/bean/bean-short-b6989740227e.mp3',
+  },
+  {
+    speakerId: 'resident:bean',
+    text: 'We invented a game where every pink flower is lava. The rules keep changing.',
+    path: '/audio/voice/bean/bean-short-dab5ae12c9e2.mp3',
+  },
+  {
+    speakerId: 'resident:bean',
+    text: 'I make the games and everyone else keeps adding better rules.',
+    path: '/audio/voice/bean/bean-short-f9ede63217dd.mp3',
+  },
+  {
+    speakerId: 'resident:bluebell',
+    text: 'I keep trying to draw the clouds before they change shape. The clouds keep winning.',
+    path: '/audio/voice/bluebell/bluebell-short-0db543ba8748.mp3',
+  },
+  {
+    speakerId: 'resident:bluebell',
+    text: 'The evening breeze is the best one for testing chimes. It never rings two days exactly the same.',
+    path: '/audio/voice/bluebell/bluebell-short-31bf9947b83b.mp3',
+  },
+  {
+    speakerId: 'resident:bluebell',
+    text: 'If you hear a tiny bell after sunset, that is probably me deciding one more adjustment is absolutely necessary.',
+    path: '/audio/voice/bluebell/bluebell-short-884179f8fcb3.mp3',
+  },
+  {
+    speakerId: 'resident:copper',
+    text: 'I keep checking the departures board. One day it will be full of exciting places to visit.',
+    path: '/audio/voice/copper/copper-short-06f02e57b333.mp3',
+  },
+  {
+    speakerId: 'resident:copper',
+    text: 'No trains are running just yet. We are getting the railway ready for a future update!',
+    path: '/audio/voice/copper/copper-short-7dee8d5f990f.mp3',
+  },
+  {
+    speakerId: 'resident:copper',
+    text: 'Welcome to Starlight Station! Platform 1 is open for exploring, but the railway is not running yet.',
+    path: '/audio/voice/copper/copper-short-b98f2aa03f31.mp3',
+  },
+  {
+    speakerId: 'resident:daisy',
+    text: 'I keep the Cup scores here. What would you like to know?',
+    path: '/audio/voice/daisy/daisy-short-9311c770b11f.mp3',
+  },
+  {
+    speakerId: 'resident:daisy',
+    text: 'I’ve got time for a racing tip while you’re here.',
+    path: '/audio/voice/daisy/daisy-short-ed1114784ea9.mp3',
+  },
+  {
+    speakerId: 'resident:facet',
+    text: 'Try the Lantern Trail if you fancy a ride without the other racers.',
+    path: '/audio/voice/facet/facet-short-82a1e5ec0dbc.mp3',
+  },
+  {
+    speakerId: 'resident:facet',
+    text: 'Those shiny paths are full of sparkles. See how many you can spot!',
+    path: '/audio/voice/facet/facet-short-e681cb126b36.mp3',
+  },
+  {
+    speakerId: 'resident:glint',
+    text: 'You can try an event again whenever you feel like it.',
+    path: '/audio/voice/glint/glint-short-34eb819a9543.mp3',
+  },
+  {
+    speakerId: 'resident:glint',
+    text: 'The Cup board shows your best result for each event. Come have a look!',
+    path: '/audio/voice/glint/glint-short-ce80f0d5d3e9.mp3',
+  },
+  {
+    speakerId: 'resident:lulu',
+    text: 'I counted three different ways to say whoosh on the slide.',
+    path: '/audio/voice/lulu/lulu-short-afedcf0871dd.mp3',
+  },
+  {
+    speakerId: 'resident:lulu',
+    text: 'I am practising my fastest slide. I think the whoosh is the important part.',
+    path: '/audio/voice/lulu/lulu-short-d6173fd04674.mp3',
+  },
+  {
+    speakerId: 'resident:lulu',
+    text: 'The top of the slide is the best lookout in the playground.',
+    path: '/audio/voice/lulu/lulu-short-ea7252f72b5d.mp3',
+  },
+  {
+    speakerId: 'resident:milo',
+    text: 'The best seesaw bounce is the one where both unicorns start laughing.',
+    path: '/audio/voice/milo/milo-short-2ce3bc2073b3.mp3',
+  },
+  {
+    speakerId: 'resident:milo',
+    text: 'I saw three matching moons on the reels!',
+    path: '/audio/voice/milo/milo-short-5cb1d725b762.mp3',
+  },
+  {
+    speakerId: 'resident:milo',
+    text: 'I can almost make the seesaw land perfectly level.',
+    path: '/audio/voice/milo/milo-short-85ecb17c54a7.mp3',
+  },
+  {
+    speakerId: 'resident:milo',
+    text: 'Bean says faster is better. I think higher is better.',
+    path: '/audio/voice/milo/milo-short-93c587b848bb.mp3',
+  },
+  {
+    speakerId: 'resident:poppy',
+    text: 'The climbing frame is a castle today. Tomorrow it might be a cloud.',
+    path: '/audio/voice/poppy/poppy-short-085e00dd2b53.mp3',
+  },
+  {
+    speakerId: 'resident:poppy',
+    text: 'I am trying to invent a route that uses every single bar.',
+    path: '/audio/voice/poppy/poppy-short-6c90c34a7c5d.mp3',
+  },
+  {
+    speakerId: 'resident:poppy',
+    text: 'I like watching the pearl go splash when I miss.',
+    path: '/audio/voice/poppy/poppy-short-89428af1127a.mp3',
+  },
+  {
+    speakerId: 'resident:poppy',
+    text: 'I can get all the way across the climbing frame without touching the grass!',
+    path: '/audio/voice/poppy/poppy-short-afb15c867195.mp3',
+  },
+  {
+    speakerId: 'resident:rosehip',
+    text: 'I always mean to take a short valley walk. Somehow I come home with three pockets full of petals.',
+    path: '/audio/voice/rosehip/rosehip-short-0d15b1ec9357.mp3',
+  },
+  {
+    speakerId: 'resident:rosehip',
+    text: 'Bean is very enthusiastic about helping with watering. The plants are still recovering.',
+    path: '/audio/voice/rosehip/rosehip-short-53ec4e09dd1a.mp3',
+  },
+  {
+    speakerId: 'resident:rosehip',
+    text: 'The tea tastes best when the windows are open and the garden has just gone quiet.',
+    path: '/audio/voice/rosehip/rosehip-short-558cc7454f2a.mp3',
+  },
+  {
+    speakerId: 'resident:sandy',
+    text: 'I can make hoofprints in a perfect circle. Almost perfect.',
+    path: '/audio/voice/sandy/sandy-short-1e34e7bf17b3.mp3',
+  },
+  {
+    speakerId: 'resident:sandy',
+    text: 'We are playing chase the sunshine! I think the sunshine is winning.',
+    path: '/audio/voice/sandy/sandy-short-474adb05900f.mp3',
+  },
+  {
+    speakerId: 'resident:sandy',
+    text: 'Try bouncing your puck off the side rail to get around the Harbour Keeper!',
+    path: '/audio/voice/sandy/sandy-short-b923d34b0e19.mp3',
+  },
+  {
+    speakerId: 'resident:seaglass',
+    text: 'I came for a peaceful seaside stroll. I might stay for the sunset.',
+    path: '/audio/voice/seaglass/seaglass-short-66c053223961.mp3',
+  },
+  {
+    speakerId: 'resident:seaglass',
+    text: 'Every bit of sea glass was once something quite different. The sea makes lovely surprises.',
+    path: '/audio/voice/seaglass/seaglass-short-f4bd19bd6585.mp3',
+  },
+  {
+    speakerId: 'resident:shellby',
+    text: 'Catch some air on your board, then try a trick. A good landing gives you a boost!',
+    path: '/audio/voice/shellby/shellby-short-2cd418950280.mp3',
+  },
+  {
+    speakerId: 'resident:shellby',
+    text: 'The race records board shows how you are doing in all four events.',
+    path: '/audio/voice/shellby/shellby-short-8e63b393e042.mp3',
+  },
+  {
+    speakerId: 'resident:shellby',
+    text: 'Welcome to the Beach Cup! Two races on the sand, two out on the waves.',
+    path: '/audio/voice/shellby/shellby-short-ea7e2d0d63b4.mp3',
+  },
+  {
+    speakerId: 'resident:splash',
+    text: 'Sandy made up the rules and I forgot them already.',
+    path: '/audio/voice/splash/splash-short-3c13dc693529.mp3',
+  },
+  {
+    speakerId: 'resident:splash',
+    text: 'You cannot catch me! Unless I stop for a shell, which happens quite a lot.',
+    path: '/audio/voice/splash/splash-short-662d881472b2.mp3',
+  },
+  {
+    speakerId: 'resident:sundae',
+    text: 'My sandcastle needs seven towers. And a very tiny unicorn door!',
+    path: '/audio/voice/sundae/sundae-short-90569a73fc84.mp3',
+  },
+  {
+    speakerId: 'resident:sundae',
+    text: 'Splash and Sandy are so fast! I am making shapes in the sand instead.',
+    path: '/audio/voice/sundae/sundae-short-bbbfd5ce509e.mp3',
+  },
+  {
+    speakerId: 'resident:sunny',
+    text: 'I can help you choose a race or catch up on the Cup.',
+    path: '/audio/voice/sunny/sunny-short-0d0efd3c0618.mp3',
+  },
+  {
+    speakerId: 'resident:sunny',
+    text: 'Welcome! Pick a gate and give it a go.',
+    path: '/audio/voice/sunny/sunny-short-fa8937ae8d33.mp3',
+  },
+  {
+    speakerId: 'resident:sunpetal',
+    text: 'The village beds drink a surprising amount of water. I think the flowers are showing off.',
+    path: '/audio/voice/sunpetal/sunpetal-short-026117212976.mp3',
+  },
+  {
+    speakerId: 'resident:sunpetal',
+    text: 'Muddy boots by the door means it was a productive day. Very muddy boots means I forgot the stepping stones again.',
+    path: '/audio/voice/sunpetal/sunpetal-short-948c95bef065.mp3',
+  },
+  {
+    speakerId: 'resident:sunpetal',
+    text: 'I save the nicest seeds for little corners nobody expects to find flowers in.',
+    path: '/audio/voice/sunpetal/sunpetal-short-e10c2101fa1a.mp3',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'The first tray of berry buns is always the one that makes the whole Bakery smell awake.',
+    path: '/audio/voice/cinnamon/cinnamon-short-9112500b747c.mp3',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'Maple is my most enthusiastic cake planner and my least reliable sprinkle counter.',
+    path: '/audio/voice/cinnamon/cinnamon-short-b63194f8d887.mp3',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'If you hear a tiny bell, the next batch is ready. If you hear a big crash, that was probably a tray.',
+    path: '/audio/voice/cinnamon/cinnamon-short-c9346852be62.mp3',
+  },
+  {
+    speakerId: 'resident:clover',
+    text: 'I like doing one slow lap before I race fast.',
+    path: '/audio/voice/clover/clover-short-0c357eeddd94.mp3',
+  },
+  {
+    speakerId: 'resident:clover',
+    text: 'Breeze says you found a route with no finish line. That sounds like my kind of race.',
+    path: '/audio/voice/clover/clover-short-1e2616edabf9.mp3',
+  },
+  {
+    speakerId: 'resident:clover',
+    text: 'When the Rainbow Meadow Cup gets going, I am absolutely claiming the wobbliest route.',
+    path: '/audio/voice/clover/clover-short-68b164e8cdd9.mp3',
+  },
+  {
+    speakerId: 'resident:clover',
+    text: 'I tried following the curve you spotted from the windmill. I got distracted by three excellent flowers.',
+    path: '/audio/voice/clover/clover-short-9cfb2a461bbc.mp3',
+  },
+  {
+    speakerId: 'resident:clover',
+    text: 'If you spot Breeze, tell them I am ready for another run!',
+    path: '/audio/voice/clover/clover-short-acca0bf9bb84.mp3',
+  },
+  {
+    speakerId: 'resident:clover',
+    text: 'The meadow breeze makes every race feel different.',
+    path: '/audio/voice/clover/clover-short-e90136740918.mp3',
+  },
+  {
+    speakerId: 'resident:hornsmith',
+    text: 'My tools are asleep! Play all three notes with Echo to wake them.',
+    path: '/audio/voice/hornsmith/hornsmith-short-58ea687afa24.mp3',
+  },
+  {
+    speakerId: 'resident:hornsmith',
+    text: 'Hear that ringing? You woke my hammer! Come inside and pick a design for your horn.',
+    path: '/audio/voice/hornsmith/hornsmith-short-b0bdefd6675b.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'The garden smells different now. Sweet, but also a little bit sparkly.',
+    path: '/audio/voice/juniper/juniper-short-0b7d09459e27.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'Tiny tracks are much easier to spot when you stop looking for something enormous.',
+    path: '/audio/voice/juniper/juniper-short-0cbce359e4ca.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'I found a beetle with a shiny back. It was extremely busy.',
+    path: '/audio/voice/juniper/juniper-short-4119f8d2a907.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'I counted seven kinds of petal in that circle and then lost count because a beetle walked past.',
+    path: '/audio/voice/juniper/juniper-short-4e35586fda74.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'I saw the moss-tail too! Only for half a second, but half a second definitely counts.',
+    path: '/audio/voice/juniper/juniper-short-6320fb0e877b.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: "Willow's moonflowers are doing brilliantly. I counted three tiny new buds!",
+    path: '/audio/voice/juniper/juniper-short-63692af17a19.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'Tiny things are easier to notice when you stop walking for a moment.',
+    path: '/audio/voice/juniper/juniper-short-80dd6053bb13.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'I am keeping watch for the first butterfly that notices the new flowers.',
+    path: '/audio/voice/juniper/juniper-short-83c3d554918d.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'You found the flower circle! The butterflies have been using it like a tiny roundabout.',
+    path: '/audio/voice/juniper/juniper-short-d7b40ce8de94.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'I am checking whether moonflowers hum when nobody is looking.',
+    path: '/audio/voice/juniper/juniper-short-e63cb0178a7c.mp3',
+  },
+  {
+    speakerId: 'resident:juniper',
+    text: 'It really does show up differently when the sky changes. I knew I was not imagining it.',
+    path: '/audio/voice/juniper/juniper-short-f21d4e53b63a.mp3',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: 'For now, enjoy a walk along the pier. The sea is beautiful today.',
+    path: '/audio/voice/marina/marina-short-1c9fc48f6bac.mp3',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: 'You already have your advance ticket! Keep it safe until the ferry is ready to sail.',
+    path: '/audio/voice/marina/marina-short-20a749f4430e.mp3',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: 'You already have your advance ticket. You only need one!',
+    path: '/audio/voice/marina/marina-short-3d76ef69491c.mp3',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: 'I cannot check your ticket right now. Try again later.',
+    path: '/audio/voice/marina/marina-short-442efd41e881.mp3',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: 'The boat is not ready to go yet. Come back in a future update!',
+    path: '/audio/voice/marina/marina-short-520bbd898af2.mp3',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: 'I am checking the ropes and getting Starlight Ferry ready for her first adventure.',
+    path: '/audio/voice/marina/marina-short-5ba895b152e9.mp3',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: 'I could not save your ticket. No Shimmers were spent. Try again later.',
+    path: '/audio/voice/marina/marina-short-e87707f21043.mp3',
+  },
+  {
+    speakerId: 'resident:starling',
+    text: 'The prize shelf has one keepsake from each tier and changes each day.',
+    path: '/audio/voice/starling/starling-short-42079039af15.mp3',
+  },
+  {
+    speakerId: 'resident:starling',
+    text: 'I put a fresh roll of tickets in the machines before the pier opens.',
+    path: '/audio/voice/starling/starling-short-a8411fa0bce0.mp3',
+  },
+  {
+    speakerId: 'resident:starling',
+    text: 'The little plush clouds make me smile every time the claw scoops one up.',
+    path: '/audio/voice/starling/starling-short-beedb06e924d.mp3',
+  },
+  {
+    speakerId: 'resident:velvet',
+    text: 'I rearrange the displays whenever inspiration strikes. Inspiration strikes a lot.',
+    path: '/audio/voice/velvet/velvet-short-2cfab4213499.mp3',
+  },
+  {
+    speakerId: 'resident:velvet',
+    text: 'The best accessory is the one that makes you stand a little taller.',
+    path: '/audio/voice/velvet/velvet-short-3cf8e8213515.mp3',
+  },
+  {
+    speakerId: 'resident:velvet',
+    text: 'Some treasures only appear after a proper adventure. I think that makes them better.',
+    path: '/audio/voice/velvet/velvet-short-71c47485e72f.mp3',
+  },
   {
     speakerId: 'resident:breeze',
     text: 'Your little sky pennant looks exactly right when the wind catches it.',
@@ -582,6 +1145,138 @@ export const CHOICE_VOICE_BINDINGS: readonly (VoiceBinding & {
   kind: 'choice' | 'choice-follow-up';
 })[] = [
   {
+    speakerId: 'resident:daisy',
+    text: 'The Cup standings will start once you finish your first event.',
+    path: '/audio/voice/daisy/daisy-choice-follow-up-040271f929eb.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:daisy',
+    text: 'Try both Meadow races. Every finish gets you closer to the Crystal Cup.',
+    path: '/audio/voice/daisy/daisy-choice-follow-up-b2a3844a7dec.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:daisy',
+    text: 'It’s a tie at the top! The Cup board has everyone’s points.',
+    path: '/audio/voice/daisy/daisy-choice-follow-up-ffb62dcbbf0b.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'character:luma',
+    text: 'Lum… Luma!',
+    path: '/audio/voice/luma/luma-choice-5256827b44e9.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:marina',
+    text: `The boat is not ready to go yet, but you can buy one advance ticket for ${formatShimmers(RECORDED_MARINA_FARE)}. Keep it until we sail!`,
+    path: '/audio/voice/marina/marina-choice-c6cae24e0d50.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:starling',
+    text: 'Welcome to Starlight Arcade! What can I do for you?',
+    path: '/audio/voice/starling/starling-choice-8bc24ec71952.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:sunny',
+    text: 'At Sunrise Sprint, jump a little before you reach a log.',
+    path: '/audio/voice/sunny/sunny-choice-follow-up-1a24d4e85142.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:sunny',
+    text: 'The Cup standings will start once you finish your first event.',
+    path: '/audio/voice/sunny/sunny-choice-follow-up-2136b405609c.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:sunny',
+    text: 'It’s a tie at the top! The Cup board has everyone’s points.',
+    path: '/audio/voice/sunny/sunny-choice-follow-up-6930d309e7a8.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:starling',
+    text: 'The prize shelf has one keepsake from each tier and changes each day.',
+    path: '/audio/voice/starling/starling-short-42079039af15.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:sunny',
+    text: 'Welcome! Pick a gate and give it a go.',
+    path: '/audio/voice/sunny/sunny-short-fa8937ae8d33.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:sunny',
+    text: 'I can help you choose a race or catch up on the Cup.',
+    path: '/audio/voice/sunny/sunny-short-0d0efd3c0618.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:daisy',
+    text: 'I keep the Cup scores here. What would you like to know?',
+    path: '/audio/voice/daisy/daisy-short-9311c770b11f.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:daisy',
+    text: 'I’ve got time for a racing tip while you’re here.',
+    path: '/audio/voice/daisy/daisy-short-ed1114784ea9.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'Cinnamon smiles from between the counters. “What can I help you with?”',
+    path: '/audio/voice/cinnamon/cinnamon-choice-c2acfc0def91.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'Maple’s Wobbly Cake is officially a Bakery favourite now. The cake table is always open, and I’ll buy a good bake from you for Shimmer.',
+    path: '/audio/voice/cinnamon/cinnamon-choice-follow-up-85b6f1ff1f84.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'Maple has been sketching a celebration cake outside. If she recruits you, I have plenty of bowls and absolutely no fear of sprinkles.',
+    path: '/audio/voice/cinnamon/cinnamon-choice-follow-up-b1d9eeef2b56.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'That cake is gloriously uneven. Maple is outside and definitely needs to see what you made.',
+    path: '/audio/voice/cinnamon/cinnamon-choice-follow-up-d8509ed02cfb.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'Maple has left her recipe cards on the Wobbly Cake table. Measure carefully, stir smoothly and build the wobble yourself.',
+    path: '/audio/voice/cinnamon/cinnamon-choice-follow-up-e97e93192357.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:cinnamon',
+    text: 'Everything on the counter is fresh today. The Berry Buns disappear fastest, but the Cloud Biscuits make the best crumbs.',
+    path: '/audio/voice/cinnamon/cinnamon-choice-follow-up-ea0c14328ea4.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
+    speakerId: 'resident:velvet',
+    text: 'Velvet gives the nearest display a tiny adjustment. “Looking for something special?”',
+    path: '/audio/voice/velvet/velvet-choice-a27557b21550.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:velvet',
+    text: 'I change the displays whenever the light changes. A ribbon can look completely different in morning sunshine than it does under evening lanterns.',
+    path: '/audio/voice/velvet/velvet-choice-follow-up-a34013d03f46.mp3',
+    kind: 'choice-follow-up',
+  },
+  {
     speakerId: 'resident:quill',
     text: 'Quill closes a little blue book around a silver bookmark. “Looking for a story or just a quiet corner?”',
     path: '/audio/voice/quill/quill-choice-f0e3c9d60788.mp3',
@@ -596,6 +1291,31 @@ export const CHOICE_VOICE_BINDINGS: readonly (VoiceBinding & {
 ];
 
 export const LEGACY_NPC_VOICE_BINDINGS: readonly VoiceBinding[] = [
+  {
+    speakerId: 'resident:aurora',
+    text: 'Aurora: I travelled from the Blossom Highlands after winning my mountain Cup. The Valley is beautiful!',
+    path: '/audio/voice/aurora/aurora-visitor-05cbd747d2f8.mp3',
+  },
+  {
+    speakerId: 'resident:glimmer',
+    text: 'Glimmer: I won the Snowbell Cup. Now I must learn how to surf!',
+    path: '/audio/voice/glimmer/glimmer-visitor-99bfd200939c.mp3',
+  },
+  {
+    speakerId: 'resident:sunburst',
+    text: 'Sunburst: I won the Golden Sands Cup. I cannot wait for the Grand Prix!',
+    path: '/audio/voice/sunburst/sunburst-visitor-170019139570.mp3',
+  },
+  {
+    speakerId: 'resident:thistle',
+    text: 'Thistle: I came from the Emerald Hills Cup. My friends are cheering for every racer.',
+    path: '/audio/voice/thistle/thistle-visitor-a60924efd5f7.mp3',
+  },
+  {
+    speakerId: 'character:luma',
+    text: 'Lum… Luma!',
+    path: '/audio/voice/luma/luma-choice-5256827b44e9.mp3',
+  },
   {
     speakerId: 'resident:coral',
     text: '🐚 Coral: “The three-shell story is still at the Cove, and Twinkle & Thread has copied its pattern onto a new ribbon.”',

@@ -56,6 +56,44 @@ describe('activity sound feedback', () => {
     expect(observed).toBe(true);
     expect(round.remaining).toBe(2);
   });
+  it('plays optional unique effects only on request and stops the owning local cues without stopping another action', async () => {
+    const elements: ProbeAudio[] = [];
+    class ProbeAudio extends EventTarget {
+      public volume = 1;
+      public paused = true;
+      constructor(public readonly src: string) {
+        super();
+        elements.push(this);
+      }
+      public play(): Promise<void> {
+        this.paused = false;
+        return Promise.resolve();
+      }
+      public pause(): void {
+        this.paused = true;
+      }
+    }
+    vi.stubGlobal('Audio', ProbeAudio);
+    try {
+      const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
+      audio.playOptionalActivitySfx('crystal-grow');
+      audio.playOptionalActivitySfx('kart-skid');
+      expect(elements.map((e) => e.src)).toEqual([
+        '/audio/sfx/activities/crystal-grow.mp3',
+        '/audio/sfx/activities/kart-skid.mp3',
+      ]);
+      audio.stopOptionalActivitySfx(['crystal-grow']);
+      expect(elements[0].paused).toBe(true);
+      expect(elements[1].paused).toBe(false);
+      audio.updateSettings({ sfxEnabled: false });
+      expect(elements[1].paused).toBe(true);
+      audio.playOptionalActivitySfx('crystal-wash');
+      expect(elements).toHaveLength(2);
+      await Promise.resolve();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it('applies the activity gain independently and stops existing effects when switched off', async () => {
     const elements: ProbeAudio[] = [];
     class ProbeAudio extends EventTarget {

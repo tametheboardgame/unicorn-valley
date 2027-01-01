@@ -2,6 +2,7 @@ import { cottagePicture } from '../home/CottageArt';
 import Phaser from 'phaser';
 import { LUMA_CHARACTER_ID } from '../../content/r4EggArc';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
+import { LegacyNpcSpeech } from '../audio/LegacyNpcSpeech';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { gameEventBus } from '../events/GameEventBus';
@@ -45,6 +46,7 @@ const FACING_VECTORS = {
 } as const satisfies Record<PlayerFacing, { x: number; y: number }>;
 
 export class LumaCompanionWorldManager {
+  private readonly speech = new LegacyNpcSpeech();
   private actor: Phaser.GameObjects.Container | null = null;
   private nest: Phaser.GameObjects.Image | null = null;
   private scene: Phaser.Scene | null = null;
@@ -66,6 +68,7 @@ export class LumaCompanionWorldManager {
       return;
     }
 
+    this.speech.update(activeScene);
     const sceneChanged = this.scene !== activeScene;
     const previousMode = this.mode;
     if (sceneChanged || this.needsSaveRead) {
@@ -208,6 +211,7 @@ export class LumaCompanionWorldManager {
           if (scene.sys.settings.key === COTTAGE) {
             const { x, y } = this.actor;
             getWorldFeedbackPresenter(scene).showReaction('Lum… Luma!', { x, y }, 2400);
+            this.speech.show(scene, LUMA_CHARACTER_ID, 'Lum… Luma!');
             return;
           }
           getWorldConversationPresenter().startChoice(
@@ -327,6 +331,7 @@ export class LumaCompanionWorldManager {
 
   private clear(): void {
     if (this.scene) {
+      this.speech.cancel();
       this.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, this.clear, this);
       getSceneInteractionRegistry(this.scene).clearOwner(INTERACTION_OWNER);
     }

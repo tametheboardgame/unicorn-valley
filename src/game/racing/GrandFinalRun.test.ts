@@ -20,6 +20,7 @@ import {
   GRAND_FINAL_SURF,
   GRAND_FINAL_STEP,
   grandFinalProgress,
+  grandFinalPlayerSoundCues,
   NEUTRAL_GRAND_FINAL_INPUT,
   settleGrandFinalAtFinish,
   stepGrandFinal,
@@ -232,5 +233,51 @@ describe('Continuous Grand Final', () => {
     const times = standings.map(({ racer }) => racer.finishTimeSeconds);
     expect(times).toEqual([...times].sort((a, b) => (a ?? 0) - (b ?? 0)));
     expect(stepGrandFinal(run, NEUTRAL_GRAND_FINAL_INPUT)).toBe(run);
+  });
+});
+
+describe('Grand Final actual player sound transitions', () => {
+  it('fires a jump, obstacle and boost only on the corresponding accepted movement changes', () => {
+    const prior = createGrandFinalRun().racers[0];
+    const jumped = {
+      ...prior,
+      run: { ...prior.run, movement: { ...prior.run.movement, grounded: false } },
+    };
+    expect(grandFinalPlayerSoundCues(prior, jumped)).toEqual(['race-jump']);
+    expect(grandFinalPlayerSoundCues(jumped, jumped)).toEqual([]);
+    const hit = {
+      ...jumped,
+      run: {
+        ...jumped.run,
+        hitObstacleIds: ['obstacle:example'],
+        activeBoostZoneId: 'boost:example',
+      },
+    };
+    expect(grandFinalPlayerSoundCues(jumped, hit)).toEqual(['race-impact', 'race-boost']);
+    expect(grandFinalPlayerSoundCues(hit, hit)).toEqual([]);
+    const duck = { ...prior, hitDuckGates: ['gate:example'] };
+    expect(grandFinalPlayerSoundCues(prior, duck)).toEqual(['race-impact']);
+  });
+  it('plays a surf landing and trick boost once, and a wet kart skid/boost only on new events', () => {
+    const prior = createGrandFinalRun().racers[0];
+    const water = createRaceRunState(GRAND_FINAL_SURF);
+    if (!water.surf) throw new Error('Expected surf state');
+    const flying = {
+      ...prior,
+      discipline: 'surf' as const,
+      run: { ...water, surf: { ...water.surf, grounded: false } },
+    };
+    const landed = {
+      ...flying,
+      run: { ...water, surf: { ...water.surf, grounded: true, trickCount: 1 } },
+    };
+    expect(grandFinalPlayerSoundCues(flying, landed)).toEqual(['surf-splash', 'race-boost']);
+    expect(grandFinalPlayerSoundCues(landed, landed)).toEqual([]);
+    const kart = { ...prior, discipline: 'kart' as const };
+    const wet = { ...kart, kart: { ...kart.kart, slippery: true, usedBoosts: [1] } };
+    expect(grandFinalPlayerSoundCues(kart, wet)).toEqual(['race-boost', 'kart-skid']);
+    expect(grandFinalPlayerSoundCues(wet, wet)).toEqual([]);
+    expect(grandFinalPlayerSoundCues(landed, kart)).toEqual([]);
+    expect(grandFinalPlayerSoundCues({ ...prior, finishTimeSeconds: 1 }, prior)).toEqual([]);
   });
 });

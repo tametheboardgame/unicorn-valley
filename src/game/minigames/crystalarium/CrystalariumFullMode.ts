@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { getVerticalSliceAudio } from '../../audio/VerticalSliceAudio';
 import { getBrowserAudioSettingsStore } from '../../audio/AudioSettings';
 import { getBrowserQuestEngine } from '../../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../../save/browserSaveService';
@@ -62,6 +63,15 @@ import {
 import type { FirstLessonCommand } from './CrystalariumTutorialPolicy';
 import { completeCrystalariumOpening } from './CrystalariumWorldOutcome';
 
+const CRYSTALARIUM_EFFECTS = [
+  'crystal-grow',
+  'crystal-refill',
+  'crystal-wash',
+  'crystal-polish',
+  'crystal-shelf',
+  'crystal-merge',
+] as const;
+type CrystalariumEffect = (typeof CRYSTALARIUM_EFFECTS)[number];
 const CELL = 56;
 const STEP = 62;
 const LEFT = 174;
@@ -138,7 +148,14 @@ export class CrystalariumFullMode {
         if (!this.permitted({ kind: 'other' })) return;
         this.selected = null;
         const chamber = potionChamber(this.state);
-        if (chamber) this.apply(storeBoardCrystal(chamber, source, targetSlot));
+        if (chamber)
+          this.apply(
+            storeBoardCrystal(chamber, source, targetSlot),
+            undefined,
+            undefined,
+            undefined,
+            'crystal-shelf',
+          );
       },
       dragWash: (source) => {
         if (!this.permitted({ kind: 'other' })) return;
@@ -147,11 +164,21 @@ export class CrystalariumFullMode {
       },
       dragRestore: (slot, target) => {
         const chamber = potionChamber(this.state);
-        if (chamber) this.run({ kind: 'other' }, () => returnStoredCrystal(chamber, slot, target));
+        if (chamber)
+          this.run(
+            { kind: 'other' },
+            () => returnStoredCrystal(chamber, slot, target),
+            'crystal-shelf',
+          );
       },
       moveStored: (source, target) => {
         const chamber = potionChamber(this.state);
-        if (chamber) this.run({ kind: 'other' }, () => moveStoredCrystal(chamber, source, target));
+        if (chamber)
+          this.run(
+            { kind: 'other' },
+            () => moveStoredCrystal(chamber, source, target),
+            'crystal-shelf',
+          );
       },
       dragInvalid: () => {
         this.message = 'Try an empty socket, a matching crystal, the shelf or Brook Wash.';
@@ -181,11 +208,11 @@ export class CrystalariumFullMode {
       restore: (index) => {
         this.selected = null;
         const chamber = potionChamber(this.state);
-        if (chamber) this.run({ kind: 'other' }, () => returnStoredCrystal(chamber, index));
+        if (chamber)
+          this.run({ kind: 'other' }, () => returnStoredCrystal(chamber, index), 'crystal-shelf');
       },
       sound: () => {
-        this.quiet = !this.quiet;
-        this.render();
+        this.toggleSound();
       },
       guide: () => this.toggleGuide(),
       skipGuide: () => {
@@ -216,6 +243,7 @@ export class CrystalariumFullMode {
       this.scene.input.keyboard?.off('keydown', this.keyDown, this);
       this.scene.input.off('pointerup', this.pointerUp, this);
       this.scene.input.off('pointermove', this.pointerMove, this);
+      getVerticalSliceAudio().stopOptionalActivitySfx(CRYSTALARIUM_EFFECTS);
       this.clearDrag();
       this.holder?.destroy(true);
       this.holder = null;
@@ -243,6 +271,7 @@ export class CrystalariumFullMode {
   private leave(): void {
     if (this.leaving) return;
     this.leaving = true;
+    getVerticalSliceAudio().stopOptionalActivitySfx(CRYSTALARIUM_EFFECTS);
     // Hide the native touch surface before returning to the paused caller.
     // Late pointer events from the same touch must not activate the next scene.
     this.portrait?.destroy();
@@ -250,6 +279,12 @@ export class CrystalariumFullMode {
     this.illustrated?.destroy();
     this.illustrated = null;
     this.onExit();
+  }
+
+  private toggleSound(): void {
+    this.quiet = !this.quiet;
+    if (this.quiet) getVerticalSliceAudio().stopOptionalActivitySfx(CRYSTALARIUM_EFFECTS);
+    this.render();
   }
 
   private playResonanceTone(family: CrystalFamily): void {
@@ -301,8 +336,12 @@ export class CrystalariumFullMode {
     this.run({ kind: 'offer' }, () => offerQueuedPattern(queue, id));
   }
 
-  private run(action: FirstLessonCommand, execute: () => FullActionResult): void {
-    if (this.permitted(action)) this.apply(execute());
+  private run(
+    action: FirstLessonCommand,
+    execute: () => FullActionResult,
+    effect?: CrystalariumEffect,
+  ): void {
+    if (this.permitted(action)) this.apply(execute(), undefined, undefined, undefined, effect);
   }
 
   /** The physical well grows once, with one atomic source-and-spawn save. */
@@ -332,6 +371,7 @@ export class CrystalariumFullMode {
     note?: CrystalFamily,
     growthFamily?: CrystalFamily,
     growth: PotionGrowthKind = undefined,
+    requestedEffect?: CrystalariumEffect,
   ): void {
     const updated = applyCrystalariumPotion(this.state, result, growth);
     if (!updated.accepted) {
@@ -352,6 +392,14 @@ export class CrystalariumFullMode {
     const merged = updated.state.merges > this.state.merges;
     const completed = updated.state.completed > this.state.completed;
     const craftedHarmony = updated.state.harmonies > this.state.harmonies;
+    const effect: CrystalariumEffect | undefined =
+      merged || completed || craftedHarmony
+        ? 'crystal-merge'
+        : growthFamily && grownIndex >= 0
+          ? 'crystal-grow'
+          : growth === 'refill' && updated.state.potion > this.state.potion
+            ? 'crystal-refill'
+            : requestedEffect;
     this.guide.observe(this.state, updated.state);
     this.state = updated.state;
     // The visual cue must only follow a *saved* accepted growth. Never fire
@@ -369,6 +417,7 @@ export class CrystalariumFullMode {
       this.scene.cameras.main.flash(110, 160, 225, 255, false);
       this.playResonanceTone(note ?? (completed ? 'bell' : 'bright'));
     }
+    if (!this.quiet && effect) getVerticalSliceAudio().playOptionalActivitySfx(effect);
     this.render();
   }
 
@@ -554,11 +603,13 @@ export class CrystalariumFullMode {
     const y = Math.floor((pointer.y - TOP) / STEP);
     if (kind === 'shelf' && source !== null) {
       if (wasDragging && x >= 0 && x < FULL_COLUMNS && y >= 0 && y < FULL_ROWS) {
-        this.run({ kind: 'other' }, () =>
-          restoreCrystalToCell(this.state, source, y * FULL_COLUMNS + x),
+        this.run(
+          { kind: 'other' },
+          () => restoreCrystalToCell(this.state, source, y * FULL_COLUMNS + x),
+          'crystal-shelf',
         );
       } else if (!wasDragging) {
-        this.run({ kind: 'other' }, () => restoreCrystal(this.state, source));
+        this.run({ kind: 'other' }, () => restoreCrystal(this.state, source), 'crystal-shelf');
       } else {
         this.message = 'Crystal returned safely to its shelf.';
         this.render();
@@ -631,7 +682,14 @@ export class CrystalariumFullMode {
     const source = this.selected;
     this.selected = null;
     const chamber = potionChamber(this.state);
-    if (chamber) this.apply(storeBoardCrystal(chamber, source));
+    if (chamber)
+      this.apply(
+        storeBoardCrystal(chamber, source),
+        undefined,
+        undefined,
+        undefined,
+        'crystal-shelf',
+      );
   }
 
   private washSelected(): void {
@@ -649,7 +707,7 @@ export class CrystalariumFullMode {
     }
     const source = this.selected;
     this.selected = null;
-    this.apply(washCrystal(this.state, source));
+    this.apply(washCrystal(this.state, source), undefined, undefined, undefined, 'crystal-wash');
   }
 
   private polishSelected(): void {
@@ -661,7 +719,7 @@ export class CrystalariumFullMode {
     }
     const result = polishCrystal(this.state, this.selected);
     if (result.accepted) this.selected = null;
-    this.apply(result);
+    this.apply(result, undefined, undefined, undefined, 'crystal-polish');
   }
 
   private freshBoard(): void {
@@ -811,8 +869,7 @@ export class CrystalariumFullMode {
       this.quiet ? 'Sound: Off' : audioSettings.muted ? 'Sound: Muted' : 'Sound: On',
       'crystalarium-full-sound',
       () => {
-        this.quiet = !this.quiet;
-        this.render();
+        this.toggleSound();
       },
     );
     const chapter = activeResonancePattern(this.state);

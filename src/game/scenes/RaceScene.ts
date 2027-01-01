@@ -305,6 +305,7 @@ export class RaceScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.keyboard?.off('keydown-ESC', this.exitRace, this);
       this.input.keyboard?.off('keydown-T', this.requestSurfTrick, this);
+      this.audio.stopOptionalActivitySfx(['surf-splash']);
       this.audio.leaveScene(this.scene.key);
       this.statusTimer?.destroy();
       this.statusTimer = null;
@@ -778,10 +779,12 @@ export class RaceScene extends Phaser.Scene {
         this.audio.playSfx('collect');
         this.cameras.main.flash(90, 255, 247, 190, false);
       } else if (event.type === 'surf-trick-landed') {
+        this.audio.playOptionalActivitySfx('surf-splash');
         this.speedBurstRemainingMs = 1400;
         this.audio.playSfx('race-boost');
         this.showRaceStatus('Trick landed! Surf boost!');
       } else if (event.type === 'surf-trick-missed') {
+        this.audio.playOptionalActivitySfx('surf-splash');
         this.showRaceStatus('Soft splash. Keep surfing!');
       } else if (event.type === 'shortcut-taken' && COURSE.id === CRYSTAL_CASCADE_RACE_ID) {
         showCrystalCascadeShortcutFeedback(this);

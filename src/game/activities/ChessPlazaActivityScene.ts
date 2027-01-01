@@ -1,3 +1,4 @@
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { sunbeamPieceTexture } from './SunbeamChessPieces';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js';
@@ -900,6 +901,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       to: chosen.to,
       promotion: puzzle.promotion ?? chosen.promotion,
     });
+    playActivitySfx('table-tap');
     this.selected = null;
     this.hintMove = null;
 
@@ -2166,6 +2168,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       to: chosen.to,
       promotion: chosen.promotion,
     });
+    playActivitySfx('table-tap');
     this.selected = null;
     this.hintMove = null;
 
@@ -2362,6 +2365,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       to: move.to,
       promotion: move.promotion,
     });
+    playActivitySfx('table-tap');
 
     this.selected = null;
     this.hintMove = null;
@@ -2493,6 +2497,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       to: chosen.to,
       promotion: chosen.promotion,
     });
+    playActivitySfx('table-tap');
     this.selected = null;
     this.hintMove = null;
     this.moveHistoryStart = -1;
@@ -2546,6 +2551,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
         to: chosen.to,
         promotion: chosen.promotion,
       });
+      playActivitySfx('table-tap');
       const opponentName =
         this.view === 'friendly-match'
           ? getSunbeamChessOpponent(this.friendlyOpponentLevel).title

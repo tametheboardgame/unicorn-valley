@@ -51,3 +51,9 @@ The second listening pass found Nova's first run still used legacy action sounds
 ### Third listening follow-up: singing crystal resonance
 
 The Grotto notes now sustain and decay for over five seconds, with layered slow-beating harmonics instead of a short pluck. The actual Grotto quest route, cue identity, note/reward isolation and existing race feedback remain the qualification target; the preview must be listened to before production release.
+
+### Overnight 1 January continuation
+
+David explicitly approved completing the remaining character voices and sound effects autonomously, while reserving selection of all further full soundtracks for a joint review tomorrow. Keep the combined graphics/audio draft separate from production and the active graphics and Story House branches. SOUND-04 and SOUND-08 now cover 279 new speech recordings and ten new effects overnight. The 386-file local catalogue contains 321 unique voice assets covering 44 named characters, 44 effects, eight ambient loops and the thirteen existing music tracks. Every existing local voice asset has a frozen actual binding; no runtime provider request or new full song was introduced.
+
+Tomorrow's music review priorities: distinct identity for interiors (Bakery, Twinkle & Thread, homes, library and workshop where appropriate), cup hub and clubhouse music, championship village/train and the Grand Final's gallop, surf and kart identity. Decide together which existing themes to keep or assign, where looping/crossfade is appropriate, and what genuinely new original full tracks need to be generated. Do not generate or download tracks automatically before that review.

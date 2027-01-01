@@ -7,5 +7,15 @@ export const ACTIVITY_SFX_CUES = [
   'puzzle-step',
   'craft-action',
   'activity-success',
+  'crystal-grow',
+  'crystal-refill',
+  'crystal-wash',
+  'crystal-polish',
+  'crystal-shelf',
+  'crystal-merge',
+  'surf-splash',
+  'kart-skid',
+  'luma-chirp',
+  'train-departure',
 ] as const;
 export type ActivitySfxCue = (typeof ACTIVITY_SFX_CUES)[number];

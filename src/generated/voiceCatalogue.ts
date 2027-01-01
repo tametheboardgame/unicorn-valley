@@ -4,6 +4,46 @@ import type { AudioCatalogueEntry } from './worldAudioCatalogue';
 
 export const VOICE_CATALOGUE = [
   {
+    "id": "voice:aurora/aurora-visitor-05cbd747d2f8",
+    "path": "/audio/voice/aurora/aurora-visitor-05cbd747d2f8.mp3"
+  },
+  {
+    "id": "voice:bean/bean-short-5a8ec05e83ab",
+    "path": "/audio/voice/bean/bean-short-5a8ec05e83ab.mp3"
+  },
+  {
+    "id": "voice:bean/bean-short-b6989740227e",
+    "path": "/audio/voice/bean/bean-short-b6989740227e.mp3"
+  },
+  {
+    "id": "voice:bean/bean-short-d34935714312",
+    "path": "/audio/voice/bean/bean-short-d34935714312.mp3"
+  },
+  {
+    "id": "voice:bean/bean-short-dab5ae12c9e2",
+    "path": "/audio/voice/bean/bean-short-dab5ae12c9e2.mp3"
+  },
+  {
+    "id": "voice:bean/bean-short-f9e6d46b6948",
+    "path": "/audio/voice/bean/bean-short-f9e6d46b6948.mp3"
+  },
+  {
+    "id": "voice:bean/bean-short-f9ede63217dd",
+    "path": "/audio/voice/bean/bean-short-f9ede63217dd.mp3"
+  },
+  {
+    "id": "voice:bluebell/bluebell-short-0db543ba8748",
+    "path": "/audio/voice/bluebell/bluebell-short-0db543ba8748.mp3"
+  },
+  {
+    "id": "voice:bluebell/bluebell-short-31bf9947b83b",
+    "path": "/audio/voice/bluebell/bluebell-short-31bf9947b83b.mp3"
+  },
+  {
+    "id": "voice:bluebell/bluebell-short-884179f8fcb3",
+    "path": "/audio/voice/bluebell/bluebell-short-884179f8fcb3.mp3"
+  },
+  {
     "id": "voice:breeze/breeze-short-0f0acbb5babc",
     "path": "/audio/voice/breeze/breeze-short-0f0acbb5babc.mp3"
   },
@@ -18,6 +58,10 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:breeze/breeze-short-5e6ed85e4020",
     "path": "/audio/voice/breeze/breeze-short-5e6ed85e4020.mp3"
+  },
+  {
+    "id": "voice:breeze/breeze-short-6ce69c2d703d",
+    "path": "/audio/voice/breeze/breeze-short-6ce69c2d703d.mp3"
   },
   {
     "id": "voice:breeze/breeze-short-6e984fd94c8b",
@@ -40,8 +84,100 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/breeze/breeze-short-c9f4d196432b.mp3"
   },
   {
+    "id": "voice:breeze/breeze-short-ce58395bb410",
+    "path": "/audio/voice/breeze/breeze-short-ce58395bb410.mp3"
+  },
+  {
     "id": "voice:breeze/breeze-short-d1b36871631b",
     "path": "/audio/voice/breeze/breeze-short-d1b36871631b.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-choice-c2acfc0def91",
+    "path": "/audio/voice/cinnamon/cinnamon-choice-c2acfc0def91.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-choice-follow-up-85b6f1ff1f84",
+    "path": "/audio/voice/cinnamon/cinnamon-choice-follow-up-85b6f1ff1f84.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-choice-follow-up-b1d9eeef2b56",
+    "path": "/audio/voice/cinnamon/cinnamon-choice-follow-up-b1d9eeef2b56.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-choice-follow-up-d8509ed02cfb",
+    "path": "/audio/voice/cinnamon/cinnamon-choice-follow-up-d8509ed02cfb.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-choice-follow-up-e97e93192357",
+    "path": "/audio/voice/cinnamon/cinnamon-choice-follow-up-e97e93192357.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-choice-follow-up-ea0c14328ea4",
+    "path": "/audio/voice/cinnamon/cinnamon-choice-follow-up-ea0c14328ea4.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-short-9112500b747c",
+    "path": "/audio/voice/cinnamon/cinnamon-short-9112500b747c.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-short-b63194f8d887",
+    "path": "/audio/voice/cinnamon/cinnamon-short-b63194f8d887.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-short-c9346852be62",
+    "path": "/audio/voice/cinnamon/cinnamon-short-c9346852be62.mp3"
+  },
+  {
+    "id": "voice:cinnamon/cinnamon-short-d3cc473ea5d6",
+    "path": "/audio/voice/cinnamon/cinnamon-short-d3cc473ea5d6.mp3"
+  },
+  {
+    "id": "voice:clover/clover-short-0c357eeddd94",
+    "path": "/audio/voice/clover/clover-short-0c357eeddd94.mp3"
+  },
+  {
+    "id": "voice:clover/clover-short-1e2616edabf9",
+    "path": "/audio/voice/clover/clover-short-1e2616edabf9.mp3"
+  },
+  {
+    "id": "voice:clover/clover-short-68b164e8cdd9",
+    "path": "/audio/voice/clover/clover-short-68b164e8cdd9.mp3"
+  },
+  {
+    "id": "voice:clover/clover-short-6b7285013a6f",
+    "path": "/audio/voice/clover/clover-short-6b7285013a6f.mp3"
+  },
+  {
+    "id": "voice:clover/clover-short-9cfb2a461bbc",
+    "path": "/audio/voice/clover/clover-short-9cfb2a461bbc.mp3"
+  },
+  {
+    "id": "voice:clover/clover-short-acca0bf9bb84",
+    "path": "/audio/voice/clover/clover-short-acca0bf9bb84.mp3"
+  },
+  {
+    "id": "voice:clover/clover-short-e90136740918",
+    "path": "/audio/voice/clover/clover-short-e90136740918.mp3"
+  },
+  {
+    "id": "voice:clover/clover-short-f45a0a0fd9db",
+    "path": "/audio/voice/clover/clover-short-f45a0a0fd9db.mp3"
+  },
+  {
+    "id": "voice:copper/copper-short-06f02e57b333",
+    "path": "/audio/voice/copper/copper-short-06f02e57b333.mp3"
+  },
+  {
+    "id": "voice:copper/copper-short-33ea2ddf60b7",
+    "path": "/audio/voice/copper/copper-short-33ea2ddf60b7.mp3"
+  },
+  {
+    "id": "voice:copper/copper-short-7dee8d5f990f",
+    "path": "/audio/voice/copper/copper-short-7dee8d5f990f.mp3"
+  },
+  {
+    "id": "voice:copper/copper-short-b98f2aa03f31",
+    "path": "/audio/voice/copper/copper-short-b98f2aa03f31.mp3"
   },
   {
     "id": "voice:coral/coral-legacy-npc-feedback-933e0ffa8817",
@@ -100,6 +236,30 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/coral/coral-short-f14158b0d603.mp3"
   },
   {
+    "id": "voice:coral/coral-short-f96e523378ab",
+    "path": "/audio/voice/coral/coral-short-f96e523378ab.mp3"
+  },
+  {
+    "id": "voice:daisy/daisy-choice-follow-up-040271f929eb",
+    "path": "/audio/voice/daisy/daisy-choice-follow-up-040271f929eb.mp3"
+  },
+  {
+    "id": "voice:daisy/daisy-choice-follow-up-b2a3844a7dec",
+    "path": "/audio/voice/daisy/daisy-choice-follow-up-b2a3844a7dec.mp3"
+  },
+  {
+    "id": "voice:daisy/daisy-choice-follow-up-ffb62dcbbf0b",
+    "path": "/audio/voice/daisy/daisy-choice-follow-up-ffb62dcbbf0b.mp3"
+  },
+  {
+    "id": "voice:daisy/daisy-short-9311c770b11f",
+    "path": "/audio/voice/daisy/daisy-short-9311c770b11f.mp3"
+  },
+  {
+    "id": "voice:daisy/daisy-short-ed1114784ea9",
+    "path": "/audio/voice/daisy/daisy-short-ed1114784ea9.mp3"
+  },
+  {
     "id": "voice:echo/echo-short-02dfd4b6cc6f",
     "path": "/audio/voice/echo/echo-short-02dfd4b6cc6f.mp3"
   },
@@ -118,6 +278,10 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:echo/echo-short-20d6efa85d94",
     "path": "/audio/voice/echo/echo-short-20d6efa85d94.mp3"
+  },
+  {
+    "id": "voice:echo/echo-short-20fb1720bfb8",
+    "path": "/audio/voice/echo/echo-short-20fb1720bfb8.mp3"
   },
   {
     "id": "voice:echo/echo-short-2a8ed4e0465d",
@@ -188,6 +352,14 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/echo/echo-short-ff4df06be264.mp3"
   },
   {
+    "id": "voice:facet/facet-short-82a1e5ec0dbc",
+    "path": "/audio/voice/facet/facet-short-82a1e5ec0dbc.mp3"
+  },
+  {
+    "id": "voice:facet/facet-short-e681cb126b36",
+    "path": "/audio/voice/facet/facet-short-e681cb126b36.mp3"
+  },
+  {
     "id": "voice:fern/fern-legacy-npc-feedback-19ee8449c22f",
     "path": "/audio/voice/fern/fern-legacy-npc-feedback-19ee8449c22f.mp3"
   },
@@ -244,6 +416,98 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/fern/fern-short-cc976ee531cf.mp3"
   },
   {
+    "id": "voice:fern/fern-short-e7e59f052252",
+    "path": "/audio/voice/fern/fern-short-e7e59f052252.mp3"
+  },
+  {
+    "id": "voice:glimmer/glimmer-visitor-99bfd200939c",
+    "path": "/audio/voice/glimmer/glimmer-visitor-99bfd200939c.mp3"
+  },
+  {
+    "id": "voice:glint/glint-short-34eb819a9543",
+    "path": "/audio/voice/glint/glint-short-34eb819a9543.mp3"
+  },
+  {
+    "id": "voice:glint/glint-short-ce80f0d5d3e9",
+    "path": "/audio/voice/glint/glint-short-ce80f0d5d3e9.mp3"
+  },
+  {
+    "id": "voice:hornsmith/hornsmith-short-1d7ff3275037",
+    "path": "/audio/voice/hornsmith/hornsmith-short-1d7ff3275037.mp3"
+  },
+  {
+    "id": "voice:hornsmith/hornsmith-short-58ea687afa24",
+    "path": "/audio/voice/hornsmith/hornsmith-short-58ea687afa24.mp3"
+  },
+  {
+    "id": "voice:hornsmith/hornsmith-short-b0bdefd6675b",
+    "path": "/audio/voice/hornsmith/hornsmith-short-b0bdefd6675b.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-0b7d09459e27",
+    "path": "/audio/voice/juniper/juniper-short-0b7d09459e27.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-0cbce359e4ca",
+    "path": "/audio/voice/juniper/juniper-short-0cbce359e4ca.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-4119f8d2a907",
+    "path": "/audio/voice/juniper/juniper-short-4119f8d2a907.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-4e35586fda74",
+    "path": "/audio/voice/juniper/juniper-short-4e35586fda74.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-6320fb0e877b",
+    "path": "/audio/voice/juniper/juniper-short-6320fb0e877b.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-63692af17a19",
+    "path": "/audio/voice/juniper/juniper-short-63692af17a19.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-694312a774bd",
+    "path": "/audio/voice/juniper/juniper-short-694312a774bd.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-80dd6053bb13",
+    "path": "/audio/voice/juniper/juniper-short-80dd6053bb13.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-83c3d554918d",
+    "path": "/audio/voice/juniper/juniper-short-83c3d554918d.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-d7b40ce8de94",
+    "path": "/audio/voice/juniper/juniper-short-d7b40ce8de94.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-e63cb0178a7c",
+    "path": "/audio/voice/juniper/juniper-short-e63cb0178a7c.mp3"
+  },
+  {
+    "id": "voice:juniper/juniper-short-f21d4e53b63a",
+    "path": "/audio/voice/juniper/juniper-short-f21d4e53b63a.mp3"
+  },
+  {
+    "id": "voice:lulu/lulu-short-afedcf0871dd",
+    "path": "/audio/voice/lulu/lulu-short-afedcf0871dd.mp3"
+  },
+  {
+    "id": "voice:lulu/lulu-short-d6173fd04674",
+    "path": "/audio/voice/lulu/lulu-short-d6173fd04674.mp3"
+  },
+  {
+    "id": "voice:lulu/lulu-short-ea7252f72b5d",
+    "path": "/audio/voice/lulu/lulu-short-ea7252f72b5d.mp3"
+  },
+  {
+    "id": "voice:luma/luma-choice-5256827b44e9",
+    "path": "/audio/voice/luma/luma-choice-5256827b44e9.mp3"
+  },
+  {
     "id": "voice:lumi/lumi-starwell-followup-1",
     "path": "/audio/voice/lumi/lumi-starwell-followup-1.mp3"
   },
@@ -292,6 +556,10 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/maple/maple-short-b1d244bd2280.mp3"
   },
   {
+    "id": "voice:maple/maple-short-c9adee55b492",
+    "path": "/audio/voice/maple/maple-short-c9adee55b492.mp3"
+  },
+  {
     "id": "voice:maple/maple-short-db2a11c8946e",
     "path": "/audio/voice/maple/maple-short-db2a11c8946e.mp3"
   },
@@ -338,6 +606,62 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:marigold/marigold-picnic-waiting-for-cake-1",
     "path": "/audio/voice/marigold/marigold-picnic-waiting-for-cake-1.mp3"
+  },
+  {
+    "id": "voice:marina/marina-choice-c6cae24e0d50",
+    "path": "/audio/voice/marina/marina-choice-c6cae24e0d50.mp3"
+  },
+  {
+    "id": "voice:marina/marina-short-1c9fc48f6bac",
+    "path": "/audio/voice/marina/marina-short-1c9fc48f6bac.mp3"
+  },
+  {
+    "id": "voice:marina/marina-short-20a749f4430e",
+    "path": "/audio/voice/marina/marina-short-20a749f4430e.mp3"
+  },
+  {
+    "id": "voice:marina/marina-short-3d76ef69491c",
+    "path": "/audio/voice/marina/marina-short-3d76ef69491c.mp3"
+  },
+  {
+    "id": "voice:marina/marina-short-44040f1d7c71",
+    "path": "/audio/voice/marina/marina-short-44040f1d7c71.mp3"
+  },
+  {
+    "id": "voice:marina/marina-short-442efd41e881",
+    "path": "/audio/voice/marina/marina-short-442efd41e881.mp3"
+  },
+  {
+    "id": "voice:marina/marina-short-4f6e4dc7974e",
+    "path": "/audio/voice/marina/marina-short-4f6e4dc7974e.mp3"
+  },
+  {
+    "id": "voice:marina/marina-short-520bbd898af2",
+    "path": "/audio/voice/marina/marina-short-520bbd898af2.mp3"
+  },
+  {
+    "id": "voice:marina/marina-short-5ba895b152e9",
+    "path": "/audio/voice/marina/marina-short-5ba895b152e9.mp3"
+  },
+  {
+    "id": "voice:marina/marina-short-e87707f21043",
+    "path": "/audio/voice/marina/marina-short-e87707f21043.mp3"
+  },
+  {
+    "id": "voice:milo/milo-short-2ce3bc2073b3",
+    "path": "/audio/voice/milo/milo-short-2ce3bc2073b3.mp3"
+  },
+  {
+    "id": "voice:milo/milo-short-5cb1d725b762",
+    "path": "/audio/voice/milo/milo-short-5cb1d725b762.mp3"
+  },
+  {
+    "id": "voice:milo/milo-short-85ecb17c54a7",
+    "path": "/audio/voice/milo/milo-short-85ecb17c54a7.mp3"
+  },
+  {
+    "id": "voice:milo/milo-short-93c587b848bb",
+    "path": "/audio/voice/milo/milo-short-93c587b848bb.mp3"
   },
   {
     "id": "voice:nova/nova-cottage-visit-1",
@@ -390,6 +714,14 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:nova/nova-first-race-result-win-2",
     "path": "/audio/voice/nova/nova-first-race-result-win-2.mp3"
+  },
+  {
+    "id": "voice:nova/nova-short-1db710239d0b",
+    "path": "/audio/voice/nova/nova-short-1db710239d0b.mp3"
+  },
+  {
+    "id": "voice:nova/nova-short-31ed655736eb",
+    "path": "/audio/voice/nova/nova-short-31ed655736eb.mp3"
   },
   {
     "id": "voice:pebble/pebble-odd-things-followup-1",
@@ -548,6 +880,26 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/pip/welcome-hello.mp3"
   },
   {
+    "id": "voice:poppy/poppy-short-085e00dd2b53",
+    "path": "/audio/voice/poppy/poppy-short-085e00dd2b53.mp3"
+  },
+  {
+    "id": "voice:poppy/poppy-short-6c90c34a7c5d",
+    "path": "/audio/voice/poppy/poppy-short-6c90c34a7c5d.mp3"
+  },
+  {
+    "id": "voice:poppy/poppy-short-89428af1127a",
+    "path": "/audio/voice/poppy/poppy-short-89428af1127a.mp3"
+  },
+  {
+    "id": "voice:poppy/poppy-short-911681982b2e",
+    "path": "/audio/voice/poppy/poppy-short-911681982b2e.mp3"
+  },
+  {
+    "id": "voice:poppy/poppy-short-afb15c867195",
+    "path": "/audio/voice/poppy/poppy-short-afb15c867195.mp3"
+  },
+  {
     "id": "voice:quill/quill-choice-f0e3c9d60788",
     "path": "/audio/voice/quill/quill-choice-f0e3c9d60788.mp3"
   },
@@ -562,6 +914,10 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:quill/quill-short-476e71c4c3f5",
     "path": "/audio/voice/quill/quill-short-476e71c4c3f5.mp3"
+  },
+  {
+    "id": "voice:quill/quill-short-bda6c8349a59",
+    "path": "/audio/voice/quill/quill-short-bda6c8349a59.mp3"
   },
   {
     "id": "voice:quill/quill-short-d38f2d9d864c",
@@ -592,6 +948,58 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/ripple/ripple-brook-song-return-2.mp3"
   },
   {
+    "id": "voice:rosehip/rosehip-short-0d15b1ec9357",
+    "path": "/audio/voice/rosehip/rosehip-short-0d15b1ec9357.mp3"
+  },
+  {
+    "id": "voice:rosehip/rosehip-short-53ec4e09dd1a",
+    "path": "/audio/voice/rosehip/rosehip-short-53ec4e09dd1a.mp3"
+  },
+  {
+    "id": "voice:rosehip/rosehip-short-558cc7454f2a",
+    "path": "/audio/voice/rosehip/rosehip-short-558cc7454f2a.mp3"
+  },
+  {
+    "id": "voice:sandy/sandy-short-1e34e7bf17b3",
+    "path": "/audio/voice/sandy/sandy-short-1e34e7bf17b3.mp3"
+  },
+  {
+    "id": "voice:sandy/sandy-short-474adb05900f",
+    "path": "/audio/voice/sandy/sandy-short-474adb05900f.mp3"
+  },
+  {
+    "id": "voice:sandy/sandy-short-51ef2fef5c3c",
+    "path": "/audio/voice/sandy/sandy-short-51ef2fef5c3c.mp3"
+  },
+  {
+    "id": "voice:sandy/sandy-short-b923d34b0e19",
+    "path": "/audio/voice/sandy/sandy-short-b923d34b0e19.mp3"
+  },
+  {
+    "id": "voice:seaglass/seaglass-short-66c053223961",
+    "path": "/audio/voice/seaglass/seaglass-short-66c053223961.mp3"
+  },
+  {
+    "id": "voice:seaglass/seaglass-short-9f014e91f790",
+    "path": "/audio/voice/seaglass/seaglass-short-9f014e91f790.mp3"
+  },
+  {
+    "id": "voice:seaglass/seaglass-short-f4bd19bd6585",
+    "path": "/audio/voice/seaglass/seaglass-short-f4bd19bd6585.mp3"
+  },
+  {
+    "id": "voice:shellby/shellby-short-2cd418950280",
+    "path": "/audio/voice/shellby/shellby-short-2cd418950280.mp3"
+  },
+  {
+    "id": "voice:shellby/shellby-short-8e63b393e042",
+    "path": "/audio/voice/shellby/shellby-short-8e63b393e042.mp3"
+  },
+  {
+    "id": "voice:shellby/shellby-short-ea7e2d0d63b4",
+    "path": "/audio/voice/shellby/shellby-short-ea7e2d0d63b4.mp3"
+  },
+  {
     "id": "voice:skipper/skipper-legacy-npc-feedback-0e57cc7c3aab",
     "path": "/audio/voice/skipper/skipper-legacy-npc-feedback-0e57cc7c3aab.mp3"
   },
@@ -614,6 +1022,10 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:skipper/skipper-short-2301e9526a67",
     "path": "/audio/voice/skipper/skipper-short-2301e9526a67.mp3"
+  },
+  {
+    "id": "voice:skipper/skipper-short-29c1fe7160f3",
+    "path": "/audio/voice/skipper/skipper-short-29c1fe7160f3.mp3"
   },
   {
     "id": "voice:skipper/skipper-short-77f20355d30f",
@@ -646,6 +1058,94 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:skipper/skipper-short-b79413ed5703",
     "path": "/audio/voice/skipper/skipper-short-b79413ed5703.mp3"
+  },
+  {
+    "id": "voice:splash/splash-short-3c13dc693529",
+    "path": "/audio/voice/splash/splash-short-3c13dc693529.mp3"
+  },
+  {
+    "id": "voice:splash/splash-short-662d881472b2",
+    "path": "/audio/voice/splash/splash-short-662d881472b2.mp3"
+  },
+  {
+    "id": "voice:splash/splash-short-77ae58c6e48f",
+    "path": "/audio/voice/splash/splash-short-77ae58c6e48f.mp3"
+  },
+  {
+    "id": "voice:splash/splash-short-7bf4137e67e0",
+    "path": "/audio/voice/splash/splash-short-7bf4137e67e0.mp3"
+  },
+  {
+    "id": "voice:splash/splash-short-8fa209c74fc0",
+    "path": "/audio/voice/splash/splash-short-8fa209c74fc0.mp3"
+  },
+  {
+    "id": "voice:splash/splash-short-bf6868f68940",
+    "path": "/audio/voice/splash/splash-short-bf6868f68940.mp3"
+  },
+  {
+    "id": "voice:starling/starling-choice-8bc24ec71952",
+    "path": "/audio/voice/starling/starling-choice-8bc24ec71952.mp3"
+  },
+  {
+    "id": "voice:starling/starling-short-42079039af15",
+    "path": "/audio/voice/starling/starling-short-42079039af15.mp3"
+  },
+  {
+    "id": "voice:starling/starling-short-a8411fa0bce0",
+    "path": "/audio/voice/starling/starling-short-a8411fa0bce0.mp3"
+  },
+  {
+    "id": "voice:starling/starling-short-beedb06e924d",
+    "path": "/audio/voice/starling/starling-short-beedb06e924d.mp3"
+  },
+  {
+    "id": "voice:sunburst/sunburst-visitor-170019139570",
+    "path": "/audio/voice/sunburst/sunburst-visitor-170019139570.mp3"
+  },
+  {
+    "id": "voice:sundae/sundae-short-90569a73fc84",
+    "path": "/audio/voice/sundae/sundae-short-90569a73fc84.mp3"
+  },
+  {
+    "id": "voice:sundae/sundae-short-bbbfd5ce509e",
+    "path": "/audio/voice/sundae/sundae-short-bbbfd5ce509e.mp3"
+  },
+  {
+    "id": "voice:sunny/sunny-choice-follow-up-1a24d4e85142",
+    "path": "/audio/voice/sunny/sunny-choice-follow-up-1a24d4e85142.mp3"
+  },
+  {
+    "id": "voice:sunny/sunny-choice-follow-up-2136b405609c",
+    "path": "/audio/voice/sunny/sunny-choice-follow-up-2136b405609c.mp3"
+  },
+  {
+    "id": "voice:sunny/sunny-choice-follow-up-6930d309e7a8",
+    "path": "/audio/voice/sunny/sunny-choice-follow-up-6930d309e7a8.mp3"
+  },
+  {
+    "id": "voice:sunny/sunny-short-0d0efd3c0618",
+    "path": "/audio/voice/sunny/sunny-short-0d0efd3c0618.mp3"
+  },
+  {
+    "id": "voice:sunny/sunny-short-fa8937ae8d33",
+    "path": "/audio/voice/sunny/sunny-short-fa8937ae8d33.mp3"
+  },
+  {
+    "id": "voice:sunpetal/sunpetal-short-026117212976",
+    "path": "/audio/voice/sunpetal/sunpetal-short-026117212976.mp3"
+  },
+  {
+    "id": "voice:sunpetal/sunpetal-short-948c95bef065",
+    "path": "/audio/voice/sunpetal/sunpetal-short-948c95bef065.mp3"
+  },
+  {
+    "id": "voice:sunpetal/sunpetal-short-e10c2101fa1a",
+    "path": "/audio/voice/sunpetal/sunpetal-short-e10c2101fa1a.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-short-1154c816e72d",
+    "path": "/audio/voice/tansy/tansy-short-1154c816e72d.mp3"
   },
   {
     "id": "voice:tansy/tansy-short-1cae60b909a7",
@@ -682,6 +1182,38 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:tansy/tansy-short-bb50b8b4c0b9",
     "path": "/audio/voice/tansy/tansy-short-bb50b8b4c0b9.mp3"
+  },
+  {
+    "id": "voice:thistle/thistle-visitor-a60924efd5f7",
+    "path": "/audio/voice/thistle/thistle-visitor-a60924efd5f7.mp3"
+  },
+  {
+    "id": "voice:velvet/velvet-choice-a27557b21550",
+    "path": "/audio/voice/velvet/velvet-choice-a27557b21550.mp3"
+  },
+  {
+    "id": "voice:velvet/velvet-choice-follow-up-a34013d03f46",
+    "path": "/audio/voice/velvet/velvet-choice-follow-up-a34013d03f46.mp3"
+  },
+  {
+    "id": "voice:velvet/velvet-short-2cfab4213499",
+    "path": "/audio/voice/velvet/velvet-short-2cfab4213499.mp3"
+  },
+  {
+    "id": "voice:velvet/velvet-short-3cf8e8213515",
+    "path": "/audio/voice/velvet/velvet-short-3cf8e8213515.mp3"
+  },
+  {
+    "id": "voice:velvet/velvet-short-5544bf1d21fc",
+    "path": "/audio/voice/velvet/velvet-short-5544bf1d21fc.mp3"
+  },
+  {
+    "id": "voice:velvet/velvet-short-71c47485e72f",
+    "path": "/audio/voice/velvet/velvet-short-71c47485e72f.mp3"
+  },
+  {
+    "id": "voice:velvet/velvet-short-e07cd5ed004b",
+    "path": "/audio/voice/velvet/velvet-short-e07cd5ed004b.mp3"
   },
   {
     "id": "voice:willow/willow-cottage-visit-1",

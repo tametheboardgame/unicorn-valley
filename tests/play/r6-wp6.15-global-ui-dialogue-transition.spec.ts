@@ -1370,3 +1370,230 @@ for (const route of RESIDENT_LEGACY_ROUTES) {
     await assertSpeechStopped(page, route.path);
   });
 }
+
+const SHOPKEEPER_VOICE_ROUTES = [
+  {
+    interior: 'bakery',
+    name: 'Cinnamon',
+    x: 750,
+    y: 545,
+    prompt: 'Cinnamon smiles from between the counters. “What can I help you with?”',
+    response:
+      'Maple has been sketching a celebration cake outside. If she recruits you, I have plenty of bowls and absolutely no fear of sprinkles.',
+    first: '/audio/voice/cinnamon/cinnamon-choice-c2acfc0def91.mp3',
+    follow: '/audio/voice/cinnamon/cinnamon-choice-follow-up-b1d9eeef2b56.mp3',
+  },
+  {
+    interior: 'accessory-shop',
+    name: 'Velvet',
+    x: 760,
+    y: 650,
+    prompt: 'Velvet gives the nearest display a tiny adjustment. “Looking for something special?”',
+    response:
+      'I change the displays whenever the light changes. A ribbon can look completely different in morning sunshine than it does under evening lanterns.',
+    first: '/audio/voice/velvet/velvet-choice-a27557b21550.mp3',
+    follow: '/audio/voice/velvet/velvet-choice-follow-up-a34013d03f46.mp3',
+  },
+] as const;
+for (const route of SHOPKEEPER_VOICE_ROUTES) {
+  test(`SOUND-04 resident ${route.name} real shopkeeper dialogue speaks the selected response`, async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    await seedPipReady(page, false, {
+      worldFlags: { 'flag:atmosphere-time-manual-morning': true },
+    });
+    await traceResidentSpeech(page);
+    await page.goto('/?diagnostics=1');
+    await waitForDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
+    const scene = 'VillageInteriorScene';
+    await page.evaluate((interiorId) => {
+      const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+        .__UNICORN_VALLEY_DIAGNOSTICS__;
+      api?.startScene('VillageInteriorScene', { interiorId });
+    }, route.interior);
+    await waitForScene(page, scene);
+    await positionPlayer(page, scene, route.x, route.y);
+    await waitForTalkTarget(page, scene, route.name);
+    await page.keyboard.press('KeyE');
+    await waitForSpeech(page, route.first);
+    expect(namedObject(await sceneSnapshot(page, scene), 'dialogue-production-body').text).toBe(
+      route.prompt,
+    );
+    await page.keyboard.press('2');
+    await waitForSpeech(page, route.follow);
+    expect(namedObject(await sceneSnapshot(page, scene), 'dialogue-production-body').text).toBe(
+      route.response,
+    );
+    await assertSpeechStopped(page, route.first);
+    await page.keyboard.press('Escape');
+    await assertSpeechStopped(page, route.follow);
+  });
+}
+
+test('SOUND-04 resident Hornsmith real sleeping-tools conversation uses the authored clip', async ({
+  page,
+}) => {
+  test.setTimeout(75_000);
+  await seedPipReady(page, false, {
+    worldFlags: { 'flag:r6-crystal-grotto-open': true },
+    discoveryIds: ['discovery:crystal-grotto-chamber'],
+  });
+  await traceResidentSpeech(page);
+  await page.goto('/?diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForScene(page, 'TitleScene');
+  const scene = 'CrystalGrottoScene';
+  await startScene(page, scene);
+  await positionPlayer(page, scene, 205, 335);
+  await waitForTalkTarget(page, scene, 'The Hornsmith');
+  await page.keyboard.press('KeyE');
+  const path = '/audio/voice/hornsmith/hornsmith-short-58ea687afa24.mp3';
+  await waitForSpeech(page, path);
+  expect(namedObject(await sceneSnapshot(page, scene), 'dialogue-production-body').text).toBe(
+    'My tools are asleep! Play all three notes with Echo to wake them.',
+  );
+  await page.keyboard.press('Escape');
+  await assertSpeechStopped(page, path);
+});
+
+const HUB_VOICE_ROUTES = [
+  {
+    scene: 'RainbowRunEntryScene',
+    host: 'Sunny',
+    x: 715,
+    y: 832,
+    text: 'Welcome! Pick a gate and give it a go.',
+    path: '/audio/voice/sunny/sunny-short-fa8937ae8d33.mp3',
+  },
+  {
+    scene: 'CrystalCupEntryScene',
+    host: 'Facet',
+    x: 635,
+    y: 640,
+    text: 'Those shiny paths are full of sparkles. See how many you can spot!',
+    path: '/audio/voice/facet/facet-short-e681cb126b36.mp3',
+  },
+  {
+    scene: 'BeachCupEntryScene',
+    host: 'Shellby',
+    x: 970,
+    y: 505,
+    text: 'Welcome to the Beach Cup! Two races on the sand, two out on the waves.',
+    path: '/audio/voice/shellby/shellby-short-ea7e2d0d63b4.mp3',
+  },
+] as const;
+for (const route of HUB_VOICE_ROUTES) {
+  test(`SOUND-04 resident ${route.host} actual race hub introduction uses exact frozen speech`, async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    await seedPipReady(page, false, {
+      worldFlags: { 'flag:atmosphere-time-manual-morning': true },
+    });
+    await traceResidentSpeech(page);
+    await page.goto('/?diagnostics=1');
+    await waitForDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
+    await startScene(page, route.scene);
+    await positionPlayer(page, route.scene, route.x, route.y);
+    await waitForTalkTarget(page, route.scene, route.host);
+    await page.keyboard.press('KeyE', { delay: 120 });
+    await waitForSpeech(page, route.path);
+    expect(
+      namedObject(await sceneSnapshot(page, route.scene), 'dialogue-production-body').text,
+    ).toBe(route.text);
+    await page.keyboard.press('Escape');
+    await assertSpeechStopped(page, route.path);
+  });
+}
+
+test('SOUND-08 Luma hatch reveal plays a single original creature chirrup', async ({ page }) => {
+  test.setTimeout(60_000);
+  await seedPipReady(page);
+  await traceResidentSpeech(page);
+  await page.goto('/?diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForScene(page, 'TitleScene');
+  // A normal user gesture enables audio before the genuine scene reveal.
+  await page.mouse.click(10, 10);
+  // Audio-only actual scene reveal; the separate full egg journey test owns persistence.
+  await startScene(page, 'PipEggHatchScene');
+  await waitForVisibleObject(page, 'PipEggHatchScene', 'luma-hatch-reveal');
+  const path = '/audio/sfx/activities/luma-chirp.mp3';
+  await page.waitForFunction(
+    (path) =>
+      (
+        (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+          .__castVoiceElements ?? []
+      ).some((e) => e.src.endsWith(path) && e.currentTime > 0),
+    path,
+  );
+  expect(
+    await page.evaluate(
+      (path) =>
+        (
+          (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+            .__castVoiceElements ?? []
+        ).filter((e) => e.src.endsWith(path)).length,
+      path,
+    ),
+  ).toBe(1);
+  await startScene(page, 'TitleScene');
+  await assertSpeechStopped(page, path);
+});
+
+test('SOUND-04 Marina current fixed fare choice and actual ticket purchase response use authored speech', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await seedPipReady(page, false, { items: { 'item:rainbow-run-sparkle': 12 } });
+  await traceResidentSpeech(page);
+  const scene = 'StarlightBeachScene';
+  await page.goto('/?scene=beach&diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForScene(page, scene);
+  await positionPlayer(page, scene, 1706, 2443);
+  await waitForTalkTarget(page, scene, 'Captain Marina');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  const first = '/audio/voice/marina/marina-choice-c6cae24e0d50.mp3';
+  const follow = '/audio/voice/marina/marina-short-44040f1d7c71.mp3';
+  await waitForSpeech(page, first);
+  expect(namedObject(await sceneSnapshot(page, scene), 'dialogue-production-body').text).toBe(
+    'The boat is not ready to go yet, but you can buy one advance ticket for 5 Shimmers. Keep it until we sail!',
+  );
+  await page.keyboard.press('2');
+  await waitForSpeech(page, follow);
+  expect(namedObject(await sceneSnapshot(page, scene), 'dialogue-production-body').text).toBe(
+    'Here is your ticket! It is safe in your bag. See you when the ferry opens!',
+  );
+  await assertSpeechStopped(page, first);
+  await page.keyboard.press('Escape');
+  await assertSpeechStopped(page, follow);
+});
+
+test('SOUND-04 Sunny real choice speaks the previously unvoiced fixed racing tip', async ({
+  page,
+}) => {
+  test.setTimeout(75_000);
+  await seedPipReady(page);
+  await traceResidentSpeech(page);
+  await page.goto('/?diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForScene(page, 'TitleScene');
+  const scene = 'RainbowRunEntryScene';
+  await startScene(page, scene);
+  await positionPlayer(page, scene, 715, 832);
+  await waitForTalkTarget(page, scene, 'Sunny');
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForSpeech(page, '/audio/voice/sunny/sunny-short-fa8937ae8d33.mp3');
+  await page.keyboard.press('1');
+  const follow = '/audio/voice/sunny/sunny-choice-follow-up-1a24d4e85142.mp3';
+  await waitForSpeech(page, follow);
+  expect(namedObject(await sceneSnapshot(page, scene), 'dialogue-production-body').text).toBe(
+    'At Sunrise Sprint, jump a little before you reach a log.',
+  );
+  await page.keyboard.press('Escape');
+  await assertSpeechStopped(page, follow);
+});

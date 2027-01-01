@@ -116,12 +116,13 @@ export default defineConfig({
             // needs it; group the generated voice data with its existing lazy resolver.
             {
               name: 'voiceBindings',
+              includeDependenciesRecursively: false,
               test: /src[\\/](?:content[\\/]voiceBindings|generated[\\/]voiceCatalogue)\.ts$/,
               priority: 15,
             },
             {
               name: 'game-core-shared',
-              test: /src[\\/](?:generated[\\/]worldAudioCatalogue|content[\\/]r5RaceIds|game[\\/](?:audio[\\/]LegacyNpcSpeech|minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/](?:SceneCompositionContract|SceneLifecycleScope)|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|CrystalBrookMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
+              test: /src[\\/](?:generated[\\/]worldAudioCatalogue|content[\\/]r5RaceIds|game[\\/](?:economy[\\/]formatShimmers|audio[\\/]LegacyNpcSpeech|minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/](?:SceneCompositionContract|SceneLifecycleScope)|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|CrystalBrookMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
               priority: 10,
             },
           ],

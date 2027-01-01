@@ -528,7 +528,11 @@ export function createGrandFinalVillageTargets(scene: Phaser.Scene): Interaction
               visitor.line,
             );
           } else {
-            getWorldFeedbackPresenter(scene).showGuidance(`${visitor.name}: ${visitor.line}`, 7000);
+            getWorldFeedbackPresenter(scene).showGuidance(
+              `${visitor.name}: ${visitor.line}`,
+              7000,
+              `resident:${visitor.id}`,
+            );
           }
         },
       },

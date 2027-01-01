@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { LegacyNpcSpeech } from '../audio/LegacyNpcSpeech';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
@@ -52,7 +53,9 @@ export class WorldFeedbackPresenter {
   private guidanceTimer: Phaser.Time.TimerEvent | null = null;
   private reactionTimer: Phaser.Time.TimerEvent | null = null;
   private pendingTimer: Phaser.Time.TimerEvent | null = null;
-  private pendingGuidance: { message: string; durationMs: number } | null = null;
+  private pendingGuidance: { message: string; durationMs: number; speakerId?: string } | null =
+    null;
+  private guidanceSpeech: LegacyNpcSpeech | null = null;
   private pendingReaction: PendingReaction | null = null;
   private reactionAnchor: WorldFeedbackAnchor | null = null;
   private reactionPanel: Phaser.GameObjects.Graphics | null = null;
@@ -66,9 +69,13 @@ export class WorldFeedbackPresenter {
     this.scene.events.once(Phaser.Scenes.Events.DESTROY, this.destroy, this);
   }
 
-  public showGuidance(message: string, durationMs = GUIDANCE_DURATION_MS): void {
+  public showGuidance(
+    message: string,
+    durationMs = GUIDANCE_DURATION_MS,
+    speakerId?: string,
+  ): void {
     if (isInteractionModalActive(this.scene)) {
-      this.pendingGuidance = { message, durationMs };
+      this.pendingGuidance = { message, durationMs, speakerId };
       this.schedulePending();
       return;
     }
@@ -79,7 +86,7 @@ export class WorldFeedbackPresenter {
       this.clearGuidance();
     });
     if (!releaseClaim) {
-      this.pendingGuidance = { message, durationMs };
+      this.pendingGuidance = { message, durationMs, speakerId };
       this.schedulePending();
       return;
     }
@@ -122,6 +129,10 @@ export class WorldFeedbackPresenter {
       .setDepth(20_162);
 
     this.guidanceObjects = [panel, marker, text];
+    if (speakerId) {
+      this.guidanceSpeech ??= new LegacyNpcSpeech();
+      this.guidanceSpeech.show(this.scene, speakerId, message);
+    }
     if (!isReducedMotionEnabled()) {
       for (const object of this.guidanceObjects) {
         object.setAlpha(0);
@@ -261,7 +272,7 @@ export class WorldFeedbackPresenter {
       this.pendingGuidance = null;
       this.pendingReaction = null;
       if (guidance) {
-        this.showGuidance(guidance.message, guidance.durationMs);
+        this.showGuidance(guidance.message, guidance.durationMs, guidance.speakerId);
       }
       if (reaction) {
         this.showReaction(reaction.message, reaction.anchor, reaction.durationMs);
@@ -328,6 +339,7 @@ export class WorldFeedbackPresenter {
   }
 
   private clearGuidance(): void {
+    this.guidanceSpeech?.cancel();
     this.guidanceTimer?.destroy();
     this.guidanceTimer = null;
     for (const object of this.guidanceObjects) {

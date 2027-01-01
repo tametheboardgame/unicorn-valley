@@ -283,6 +283,16 @@ export class VerticalSliceAudio {
     });
   }
 
+  /** Only a qualified optional sound file, never a generic procedural fallback. */
+  public playOptionalActivitySfx(kind: ActivitySfxCue): void {
+    if (this.sfxAllowed(kind)) void this.playAuthoredSfx(kind);
+  }
+
+  /** Scene-local sound controls may stop their own distinct effects, not other audio. */
+  public stopOptionalActivitySfx(cues: readonly ActivitySfxCue[]): void {
+    for (const cue of cues) this.stopEffects(cue);
+  }
+
   public stopHoofsteps(): void {
     this.hoofPlayback.stop();
   }

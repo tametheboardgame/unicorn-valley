@@ -109,7 +109,8 @@ test.describe('activity audio native input', () => {
   test('all eight exact local authored effects fetch and decode natively', async ({ page }) => {
     test.setTimeout(60_000);
     await page.goto(cuePath('table-tap'));
-    expect(ACTIVITY_SFX_CUES.every(authored)).toBe(true);
+    const original = ACTIVITY_SFX_CUES.slice(0, 8);
+    expect(original.every(authored)).toBe(true);
     const durations = await page.evaluate(async (paths) => {
       const context = new AudioContext();
       try {
@@ -123,9 +124,34 @@ test.describe('activity audio native input', () => {
       } finally {
         await context.close();
       }
-    }, ACTIVITY_SFX_CUES.map(cuePath));
+    }, original.map(cuePath));
     expect(durations).toHaveLength(8);
     expect(durations.every((duration) => duration > 0.08 && duration < 1)).toBe(true);
+  });
+  test('SOUND-08 nine new crystal, race and hatch effects fetch and decode natively', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await page.goto(cuePath('crystal-grow'));
+    const added = ACTIVITY_SFX_CUES.slice(8, 17);
+    expect(added).toHaveLength(9);
+    expect(added.every(authored)).toBe(true);
+    const durations = await page.evaluate(async (paths) => {
+      const context = new AudioContext();
+      try {
+        return await Promise.all(
+          paths.map(async (path) => {
+            const response = await fetch(path);
+            if (!response.ok) throw new Error('Missing ' + path);
+            return (await context.decodeAudioData(await response.arrayBuffer())).duration;
+          }),
+        );
+      } finally {
+        await context.close();
+      }
+    }, added.map(cuePath));
+    expect(durations).toHaveLength(9);
+    expect(durations.every((duration) => duration > 0.35 && duration < 1.6)).toBe(true);
   });
   test('real Harbour billiards shot and pocket, no duplicate UI or adventure save', async ({
     page,
@@ -264,5 +290,25 @@ test.describe('activity audio native input', () => {
     expect(stored.activities.starlightArcade.tickets).toBe(4);
     expect(stored.inventory.itemQuantities['item:arcade-apple-pop']).toBe(1);
     expect(stored.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(12);
+  });
+});
+
+test.describe('SOUND-08 additional table activity audio', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('SOUND-08 Pearl Pitch actual centred scoring throw uses the table score effect', async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    await installProbe(page);
+    const scene = 'PearlPitchScene';
+    await practice(page, 'pearl-pitch', scene);
+    await tap(page, scene, 'pearl-pitch-mode-0');
+    const before = await audio(page);
+    await tap(page, scene, 'pearl-pitch-throw');
+    await expect.poll(() => label(page, scene, 'pearl-pitch-shots')).toMatch(/Calm\s+2/);
+    await heard(page, before, 'table-score');
+    await page.keyboard.press('Escape');
+    await waitForScene(page, 'JustGamesScene');
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBeNull();
   });
 });
