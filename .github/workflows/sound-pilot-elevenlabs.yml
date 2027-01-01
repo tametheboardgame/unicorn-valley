@@ -1,0 +1,145 @@
+name: Everhorn bounded game audio pilot
+on:
+  push:
+    branches: [agent/sound-pilot-elevenlabs-20270101]
+    paths: [.github/workflows/sound-pilot-elevenlabs.yml]
+permissions: {}
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/agent/sound-pilot-elevenlabs-20270101' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Generate approved original game assets only
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          mkdir -p game-audio
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEJTCCAo2gAwIBAgIUQsTkY3wL32m4a+YfuHhK+JVBMhkwDQYJKoZIhvcNAQEL
+          BQAwIjEgMB4GA1UEAwwXRXZlcmhvcm4gcGlsb3QgdHJhbnNmZXIwHhcNMjcwMTAx
+          MTE0NDIzWhcNMjcwMTE1MTE0NDIzWjAiMSAwHgYDVQQDDBdFdmVyaG9ybiBwaWxv
+          dCB0cmFuc2ZlcjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKxiwc6M
+          H4BDIbHcwq5I9AeQoK+BeGNSTH4iJcOKAZaTe8ydTqJ4QmD3MazqhJwkFrc9xpEM
+          1xQbbGR1dZHmieYPvMriA3pj3HCNaq2Z/+AV/+X8jdiIlWOpAeb5WyHpWJR38bXr
+          X1Ehvc95R9et9wd7JOQ8kwbXMXyDI8cYZcSEg1NLHkwLZYufwQgrZEz3wik/QnV/
+          x7wfObY/1V3Y+7ERzzBoeCKu73Ezj54HDnYR5T0naSrLPXp0LL+imd1J6NKgh42m
+          pHOx3jrbxFWG+884FmeGCo0n2zkyXKK20cmFxPOOxU4eBDZjXLdIpcAqU6RJEZTd
+          YemIxBjUDuOAXs7bhUmftq4Kk+2tntRbdLAM1DO9I6yy8zbsGTu+V3gwN1ELHIiy
+          SPD5AvQiSyrKFJ/wBXVX6LTYdrqQX/AwpEoGknDdBn69ibjLCHRlQtB+Sd7F0fkp
+          yq03dfkN421En+2XyBxunFb09rFcO1thrJ535VjxzEOCnx/WvMzykjWwuwIDAQAB
+          o1MwUTAdBgNVHQ4EFgQUjg+nAKaXM1TyLSM0pYt67cQVyGIwHwYDVR0jBBgwFoAU
+          jg+nAKaXM1TyLSM0pYt67cQVyGIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
+          AQsFAAOCAYEApSnwzD6nYo7E3I2t/gqwGHVXCYcYM8tNSMeNAqFhikN2yKJ831rA
+          IrA50svor72dQ9509SPONJe6AKIf333sKXk24Z++atrdlpGl20lFdyXLYZZUeAdy
+          E66EOp6/NiQmusSZfo/okBSlMet1IlbvcueXCmK8qRhmGBD6D5pCEasbOoZctO5P
+          JaqYijL04uPUu+OWjlBPR3FQ/w/gpmhPGLPhE1wQ4JW6SAGCRrk+6xlYRIw1m0Lc
+          7wYOV5i6GKS2xP/j3gzOoMvr/CKcVeqCDLp5P8seY6Nej1iaL12WBWdKOk524yjp
+          nIb97HjwapjY2UqE1D4yt9qMLvYGiwyH4ix5Nx5kRgQdNCHeHtj190JaKRO5N/KU
+          clrB3ZlfJ8xAMu4xaRcFwTwRj1UJbIWs5U96pE887r9U7dv9l526vpTRKB6MiB14
+          SDeLLe8fnYGBeQ+1DBSCNX38A7ksky8OUqOOvqjJyctNCq4b0y+cCDIZZQ9sYyif
+          p50smbL7Gxl7
+          -----END CERTIFICATE-----
+          PEM
+          python3 - <<'PY'
+          import json, os, sys, re, urllib.request, urllib.error, urllib.parse
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              sys.exit("Missing scoped secret.")
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path, payload=None):
+              try:
+                  headers={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+                  data=None if payload is None else json.dumps(payload).encode()
+                  if data is not None:
+                      headers["Content-Type"]="application/json"
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,headers=headers,data=data,method="GET" if data is None else "POST")
+                  with opener.open(req,timeout=70) as r:
+                      body=r.read(8_000_001)
+                      if len(body)>8_000_000:
+                          raise RuntimeError("Unexpected response size.")
+                      if payload is None:
+                          return json.loads(body)
+                      if r.headers.get_content_type() not in ("audio/mpeg","audio/mp3") or len(body)<1000:
+                          raise RuntimeError("Unexpected audio response.")
+                      cost=r.headers.get("character-cost")
+                      return body,int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("API HTTP "+str(exc.code)) from None
+              except (ValueError,OSError):
+                  raise RuntimeError("API connection/response error.") from None
+          def included_remaining():
+              sub=api("/v1/user/subscription")
+              # Never disclose the account data to logs or artifacts.
+              if sub.get("tier") not in ("starter","creator","pro","scale","business","enterprise"):
+                  raise RuntimeError("Paid eligible tier not confirmed.")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if not isinstance(count,int) or not isinstance(limit,int):
+                  raise RuntimeError("Included allowance not confirmed.")
+              return limit-count
+          if included_remaining()<3000:
+              sys.exit("Insufficient included allowance with safety buffer.")
+          pool=api("/v2/voices?voice_type=default&category=premade&include_custom_rates=false&page_size=100")
+          voices=[v for v in pool.get("voices",[]) if v.get("category")=="premade" and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(v.get("voice_id","")))]
+          def labels(v):
+              return (str(v.get("description",""))+" "+json.dumps(v.get("labels") or {})).lower()
+          def rank(v,kind):
+              t=labels(v)
+              return sum(weight for term,weight in (("british",8),("english",3),("playful",5),("friendly",4),("expressive",4),("animated",6),("warm",3),("young",2),("story",3),("character",4),("gentle",2),("clear",2)) if term in t)+sum(3 for term in (("bright","cheerful","female") if kind=="a" else ("energetic","male","whimsical")) if term in t)
+          if len(voices)<2:
+              sys.exit("Two eligible default premade voices not confirmed.")
+          voice_a=max(voices,key=lambda v:(rank(v,"a"),v["voice_id"]))
+          voice_b=max([v for v in voices if v["voice_id"]!=voice_a["voice_id"]],key=lambda v:(rank(v,"b"),v["voice_id"]))
+          # Only the newly authored fictional game line and original effects are sent.
+          line="Poof! Oh! Hello! I'm Pip. I'm a glimmerling. Sorry about the smoke. I was practising a dramatic entrance!"
+          tasks=[
+              ("pip-a.mp3","/v1/text-to-speech/"+voice_a["voice_id"],{"text":line,"model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.42,"similarity_boost":0.65,"style":0.12,"use_speaker_boost":True}},len(line)),
+              ("pip-b.mp3","/v1/text-to-speech/"+voice_b["voice_id"],{"text":line,"model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.44,"similarity_boost":0.65,"style":0.12,"use_speaker_boost":True}},len(line)),
+              ("pip-poof.mp3","/v1/sound-generation",{"text":"A tiny friendly woodland magic creature appears in a puff of soft airy glitter and a brief sparkling swirl. Single soft tactile fantasy game sound, no music, no voices, no harsh impact.","duration_seconds":1.5,"model_id":"eleven_text_to_sound_v2","loop":False},60),
+              ("collect.mp3","/v1/sound-generation",{"text":"One satisfying delicate crystalline twinkle when a child collects a little magical object. Soft glass shimmer, rounded transient, short and subtle, no tune or music, no voices.","duration_seconds":1,"model_id":"eleven_text_to_sound_v2","loop":False},40),
+              ("glade-stream.mp3","/v1/sound-generation",{"text":"Gentle continuous small woodland brook flowing over smooth pebbles, quiet meadow breeze through leaves, natural soft texture, seamless loop with no distinct events, no birdsong melody, no speech, no music.","duration_seconds":5,"model_id":"eleven_text_to_sound_v2","loop":True},200),
+          ]
+          used=0
+          failed=False
+          for name,path,payload,estimate in tasks:
+              try:
+                  if used+max(estimate*2,200)>1500 or included_remaining()<2000+max(estimate*2,200):
+                      raise RuntimeError("Included cost guard stopped pilot.")
+                  # Explicit duration and model, no automatic retries.
+                  print("Generating "+name,flush=True)
+                  content,cost=api(path+"?output_format=mp3_44100_128",payload)
+                  Path("game-audio",name).write_bytes(content)
+                  used+=max(estimate,cost or estimate)
+                  if cost is not None and cost>max(estimate*2,200):
+                      raise RuntimeError("Unexpected generation cost; remaining requests stopped.")
+              except RuntimeError as exc:
+                  # This exception only contains fixed strings or numeric HTTP status.
+                  print("Pilot stopped: "+str(exc),flush=True)
+                  failed=True
+                  break
+          print("Pilot generation stopped safely." if failed else "All five game assets generated.")
+          # Never write account metadata, voice identifiers, billing data, or API responses.
+          PY
+          if [ -n "$(find game-audio -name '*.mp3' -print -quit)" ]; then
+            tar -C game-audio -cf game-audio.tar -- *.mp3 2>/dev/null || tar -C game-audio -cf game-audio.tar .
+            openssl cms -encrypt -binary -aes256 -outform DER -in game-audio.tar -out game-audio.der recipient.pem
+            rm -rf game-audio game-audio.tar
+          else
+            echo "No new audio assets to transfer."
+            exit 1
+          fi
+      - name: Upload encrypted newly generated game audio only
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-everhorn-pilot-game-audio
+          path: ${{ runner.temp }}/game-audio.der
+          retention-days: 1
+          if-no-files-found: error
