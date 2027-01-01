@@ -1,0 +1,149 @@
+name: Everhorn interiors and supporting resident cast batch 3
+on:
+  push:
+    branches: [agent/sound-resident-batch-3-20270101]
+    paths: [.github/workflows/sound-resident-batch-3.yml]
+permissions: {}
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/agent/sound-resident-batch-3-20270101' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Generate approved original game assets only
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          mkdir -p game-audio
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEJTCCAo2gAwIBAgIUQsTkY3wL32m4a+YfuHhK+JVBMhkwDQYJKoZIhvcNAQEL
+          BQAwIjEgMB4GA1UEAwwXRXZlcmhvcm4gcGlsb3QgdHJhbnNmZXIwHhcNMjcwMTAx
+          MTE0NDIzWhcNMjcwMTE1MTE0NDIzWjAiMSAwHgYDVQQDDBdFdmVyaG9ybiBwaWxv
+          dCB0cmFuc2ZlcjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKxiwc6M
+          H4BDIbHcwq5I9AeQoK+BeGNSTH4iJcOKAZaTe8ydTqJ4QmD3MazqhJwkFrc9xpEM
+          1xQbbGR1dZHmieYPvMriA3pj3HCNaq2Z/+AV/+X8jdiIlWOpAeb5WyHpWJR38bXr
+          X1Ehvc95R9et9wd7JOQ8kwbXMXyDI8cYZcSEg1NLHkwLZYufwQgrZEz3wik/QnV/
+          x7wfObY/1V3Y+7ERzzBoeCKu73Ezj54HDnYR5T0naSrLPXp0LL+imd1J6NKgh42m
+          pHOx3jrbxFWG+884FmeGCo0n2zkyXKK20cmFxPOOxU4eBDZjXLdIpcAqU6RJEZTd
+          YemIxBjUDuOAXs7bhUmftq4Kk+2tntRbdLAM1DO9I6yy8zbsGTu+V3gwN1ELHIiy
+          SPD5AvQiSyrKFJ/wBXVX6LTYdrqQX/AwpEoGknDdBn69ibjLCHRlQtB+Sd7F0fkp
+          yq03dfkN421En+2XyBxunFb09rFcO1thrJ535VjxzEOCnx/WvMzykjWwuwIDAQAB
+          o1MwUTAdBgNVHQ4EFgQUjg+nAKaXM1TyLSM0pYt67cQVyGIwHwYDVR0jBBgwFoAU
+          jg+nAKaXM1TyLSM0pYt67cQVyGIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
+          AQsFAAOCAYEApSnwzD6nYo7E3I2t/gqwGHVXCYcYM8tNSMeNAqFhikN2yKJ831rA
+          IrA50svor72dQ9509SPONJe6AKIf333sKXk24Z++atrdlpGl20lFdyXLYZZUeAdy
+          E66EOp6/NiQmusSZfo/okBSlMet1IlbvcueXCmK8qRhmGBD6D5pCEasbOoZctO5P
+          JaqYijL04uPUu+OWjlBPR3FQ/w/gpmhPGLPhE1wQ4JW6SAGCRrk+6xlYRIw1m0Lc
+          7wYOV5i6GKS2xP/j3gzOoMvr/CKcVeqCDLp5P8seY6Nej1iaL12WBWdKOk524yjp
+          nIb97HjwapjY2UqE1D4yt9qMLvYGiwyH4ix5Nx5kRgQdNCHeHtj190JaKRO5N/KU
+          clrB3ZlfJ8xAMu4xaRcFwTwRj1UJbIWs5U96pE887r9U7dv9l526vpTRKB6MiB14
+          SDeLLe8fnYGBeQ+1DBSCNX38A7ksky8OUqOOvqjJyctNCq4b0y+cCDIZZQ9sYyif
+          p50smbL7Gxl7
+          -----END CERTIFICATE-----
+          PEM
+          python3 - <<'PY'
+          import json, os, sys, re, urllib.request, urllib.error, urllib.parse
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              sys.exit("Missing scoped secret.")
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path, payload=None):
+              try:
+                  headers={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+                  data=None if payload is None else json.dumps(payload).encode()
+                  if data is not None:
+                      headers["Content-Type"]="application/json"
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,headers=headers,data=data,method="GET" if data is None else "POST")
+                  with opener.open(req,timeout=70) as r:
+                      body=r.read(8_000_001)
+                      if len(body)>8_000_000:
+                          raise RuntimeError("Unexpected response size.")
+                      if payload is None:
+                          return json.loads(body)
+                      if r.headers.get_content_type() not in ("audio/mpeg","audio/mp3") or len(body)<1000:
+                          raise RuntimeError("Unexpected audio response.")
+                      cost=r.headers.get("character-cost")
+                      return body,int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("API HTTP "+str(exc.code)) from None
+              except (ValueError,OSError):
+                  raise RuntimeError("API connection/response error.") from None
+          def included_remaining():
+              sub=api("/v1/user/subscription")
+              # Never disclose the account data to logs or artifacts.
+              if sub.get("tier") not in ("starter","creator","pro","scale","business","enterprise"):
+                  raise RuntimeError("Paid eligible tier not confirmed.")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if not isinstance(count,int) or not isinstance(limit,int):
+                  raise RuntimeError("Included allowance not confirmed.")
+              return limit-count
+          if included_remaining()<11500:
+              sys.exit("Insufficient included allowance with safety buffer.")
+          import time, hashlib
+          rows=json.loads(r'''[{"speaker":"clover","name":"clover-short-1e2616edabf9.mp3","text":"Breeze says you found a route with no finish line. That sounds like my kind of race."},{"speaker":"clover","name":"clover-short-9cfb2a461bbc.mp3","text":"I tried following the curve you spotted from the windmill. I got distracted by three excellent flowers."},{"speaker":"clover","name":"clover-short-68b164e8cdd9.mp3","text":"When the Rainbow Meadow Cup gets going, I am absolutely claiming the wobbliest route."},{"speaker":"juniper","name":"juniper-short-d7b40ce8de94.mp3","text":"You found the flower circle! The butterflies have been using it like a tiny roundabout."},{"speaker":"juniper","name":"juniper-short-4e35586fda74.mp3","text":"I counted seven kinds of petal in that circle and then lost count because a beetle walked past."},{"speaker":"juniper","name":"juniper-short-f21d4e53b63a.mp3","text":"It really does show up differently when the sky changes. I knew I was not imagining it."},{"speaker":"starling","name":"starling-short-42079039af15.mp3","text":"The prize shelf has one keepsake from each tier and changes each day."},{"speaker":"starling","name":"starling-short-a8411fa0bce0.mp3","text":"I put a fresh roll of tickets in the machines before the pier opens."},{"speaker":"starling","name":"starling-short-beedb06e924d.mp3","text":"The little plush clouds make me smile every time the claw scoops one up."},{"speaker":"clover","name":"clover-short-0c357eeddd94.mp3","text":"I like doing one slow lap before I race fast."},{"speaker":"clover","name":"clover-short-e90136740918.mp3","text":"The meadow breeze makes every race feel different."},{"speaker":"clover","name":"clover-short-acca0bf9bb84.mp3","text":"If you spot Breeze, tell them I am ready for another run!"},{"speaker":"cinnamon","name":"cinnamon-short-9112500b747c.mp3","text":"The first tray of berry buns is always the one that makes the whole Bakery smell awake."},{"speaker":"cinnamon","name":"cinnamon-short-b63194f8d887.mp3","text":"Maple is my most enthusiastic cake planner and my least reliable sprinkle counter."},{"speaker":"cinnamon","name":"cinnamon-short-c9346852be62.mp3","text":"If you hear a tiny bell, the next batch is ready. If you hear a big crash, that was probably a tray."},{"speaker":"velvet","name":"velvet-short-3cf8e8213515.mp3","text":"The best accessory is the one that makes you stand a little taller."},{"speaker":"velvet","name":"velvet-short-2cfab4213499.mp3","text":"I rearrange the displays whenever inspiration strikes. Inspiration strikes a lot."},{"speaker":"velvet","name":"velvet-short-71c47485e72f.mp3","text":"Some treasures only appear after a proper adventure. I think that makes them better."},{"speaker":"juniper","name":"juniper-short-4119f8d2a907.mp3","text":"I found a beetle with a shiny back. It was extremely busy."},{"speaker":"juniper","name":"juniper-short-80dd6053bb13.mp3","text":"Tiny things are easier to notice when you stop walking for a moment."},{"speaker":"juniper","name":"juniper-short-e63cb0178a7c.mp3","text":"I am checking whether moonflowers hum when nobody is looking."},{"speaker":"marina","name":"marina-short-520bbd898af2.mp3","text":"The boat is not ready to go yet. Come back in a future update!"},{"speaker":"marina","name":"marina-short-5ba895b152e9.mp3","text":"I am checking the ropes and getting Starlight Ferry ready for her first adventure."},{"speaker":"marina","name":"marina-short-1c9fc48f6bac.mp3","text":"For now, enjoy a walk along the pier. The sea is beautiful today."},{"speaker":"juniper","name":"juniper-short-63692af17a19.mp3","text":"Willow's moonflowers are doing brilliantly. I counted three tiny new buds!"},{"speaker":"juniper","name":"juniper-short-0b7d09459e27.mp3","text":"The garden smells different now. Sweet, but also a little bit sparkly."},{"speaker":"juniper","name":"juniper-short-83c3d554918d.mp3","text":"I am keeping watch for the first butterfly that notices the new flowers."},{"speaker":"juniper","name":"juniper-short-6320fb0e877b.mp3","text":"I saw the moss-tail too! Only for half a second, but half a second definitely counts."},{"speaker":"juniper","name":"juniper-short-0cbce359e4ca.mp3","text":"Tiny tracks are much easier to spot when you stop looking for something enormous."},{"speaker":"cinnamon","name":"cinnamon-choice-c2acfc0def91.mp3","text":"What can I help you with?"},{"speaker":"velvet","name":"velvet-choice-a27557b21550.mp3","text":"Looking for something special?"},{"speaker":"cinnamon","name":"cinnamon-choice-follow-up-b1d9eeef2b56.mp3","text":"Maple has been sketching a celebration cake outside. If she recruits you, I have plenty of bowls and absolutely no fear of sprinkles."},{"speaker":"cinnamon","name":"cinnamon-choice-follow-up-e97e93192357.mp3","text":"Maple has left her recipe cards on the Wobbly Cake table. Measure carefully, stir smoothly and build the wobble yourself."},{"speaker":"cinnamon","name":"cinnamon-choice-follow-up-d8509ed02cfb.mp3","text":"That cake is gloriously uneven. Maple is outside and definitely needs to see what you made."},{"speaker":"cinnamon","name":"cinnamon-choice-follow-up-85b6f1ff1f84.mp3","text":"Maple’s Wobbly Cake is officially a Bakery favourite now. The cake table is always open, and I’ll buy a good bake from you for Shimmer."},{"speaker":"cinnamon","name":"cinnamon-choice-follow-up-ea0c14328ea4.mp3","text":"Everything on the counter is fresh today. The Berry Buns disappear fastest, but the Cloud Biscuits make the best crumbs."},{"speaker":"velvet","name":"velvet-choice-follow-up-a34013d03f46.mp3","text":"I change the displays whenever the light changes. A ribbon can look completely different in morning sunshine than it does under evening lanterns."},{"speaker":"hornsmith","name":"hornsmith-short-58ea687afa24.mp3","text":"My tools are asleep! Play all three notes with Echo to wake them."},{"speaker":"hornsmith","name":"hornsmith-short-b0bdefd6675b.mp3","text":"Hear that ringing? You woke my hammer! Come inside and pick a design for your horn."},{"speaker":"marina","name":"marina-short-20a749f4430e.mp3","text":"You already have your advance ticket! Keep it safe until the ferry is ready to sail."},{"speaker":"marina","name":"marina-short-442efd41e881.mp3","text":"I cannot check your ticket right now. Try again later."},{"speaker":"marina","name":"marina-short-3d76ef69491c.mp3","text":"You already have your advance ticket. You only need one!"},{"speaker":"marina","name":"marina-short-e87707f21043.mp3","text":"I could not save your ticket. No Shimmers were spent. Try again later."}]''')
+          pool=api("/v2/voices?voice_type=default&category=premade&include_custom_rates=false&page_size=100")
+          voices=[v for v in pool.get("voices",[]) if v.get("category")=="premade" and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(v.get("voice_id","")))]
+          reserved={"QtY3JBOUKEB5xzrRfOKc","g7LVvkPWALzPxOQbF6OE","pFZP5JQG7iQjIQuC4Bku","dvbL7qkNGZY1IqPGZAjM","l7kNoIfnJKPg7779LI2t","fs2OqxduwXgp9foh2xjK"}
+          def fingerprint(v): return hashlib.sha256(v["voice_id"].encode()).hexdigest()
+          def labels(v): return (str(v.get("description",""))+" "+json.dumps(v.get("labels") or {})).lower()
+          available=[v for v in voices if v["voice_id"] not in reserved and fingerprint(v) not in {"c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e","2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab","49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5","8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224","62b23d10e7fc47ec8a4a4192ea69f0b8de3d19aa98eb4858c88dcb3b232a1c1b","e029c0d67044a87620036d611b8373ce79f8c7ce8d7943a968b9dbc36a8a1c55","76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746","f27e9906585f23db64e52cdce51eadbbc31c1285a5db721a77d3cbd93cd94342","1ab4aa5359f4438b53724c8a48e7154306b74432929bdb7d57f6242956d05e3c"}]
+          profiles=json.loads(r'''{"hornsmith":{"terms":{"deep":8,"baritone":7,"warm":6,"mature":5,"gruff":5,"british":4,"male":4},"settings":{"stability":0.45,"similarity_boost":0.72,"style":0.18,"use_speaker_boost":true,"speed":0.93}},"cinnamon":{"terms":{"warm":8,"friendly":7,"cheerful":5,"expressive":4,"soft":3,"female":3,"british":3},"settings":{"stability":0.42,"similarity_boost":0.7,"style":0.24,"use_speaker_boost":true,"speed":0.94}},"velvet":{"terms":{"elegant":8,"polished":5,"calm":5,"soft":4,"sophisticated":4,"female":3,"british":3},"settings":{"stability":0.5,"similarity_boost":0.72,"style":0.19,"use_speaker_boost":true,"speed":0.93}},"marina":{"terms":{"friendly":7,"calm":5,"clear":5,"bright":4,"helpful":4,"warm":4,"british":3},"settings":{"stability":0.46,"similarity_boost":0.72,"style":0.19,"use_speaker_boost":true,"speed":0.96}},"juniper":{"terms":{"curious":8,"playful":6,"energetic":5,"young":4,"bright":4,"friendly":4},"settings":{"stability":0.38,"similarity_boost":0.7,"style":0.23,"use_speaker_boost":true,"speed":0.98}},"clover":{"terms":{"friendly":7,"playful":5,"energetic":5,"expressive":4,"cheerful":4,"british":3},"settings":{"stability":0.41,"similarity_boost":0.7,"style":0.24,"use_speaker_boost":true,"speed":0.99}},"starling":{"terms":{"helpful":7,"bright":6,"upbeat":5,"warm":4,"clear":4,"cheerful":4},"settings":{"stability":0.44,"similarity_boost":0.71,"style":0.21,"use_speaker_boost":true,"speed":0.96}}}''')
+          reused_pool=[v for v in voices if fingerprint(v) in ["2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab","49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5","8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224","62b23d10e7fc47ec8a4a4192ea69f0b8de3d19aa98eb4858c88dcb3b232a1c1b","e029c0d67044a87620036d611b8373ce79f8c7ce8d7943a968b9dbc36a8a1c55","76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746","f27e9906585f23db64e52cdce51eadbbc31c1285a5db721a77d3cbd93cd94342","1ab4aa5359f4438b53724c8a48e7154306b74432929bdb7d57f6242956d05e3c"]]
+          used=0
+          allowed=9400
+          generated=0
+          stop=False
+          for actor,profile in profiles.items():
+              if stop: break
+              candidates=available or reused_pool
+              if not candidates:
+                  print("No verified public stock available for "+actor,flush=True)
+                  continue
+              if not available: print("Using a distinct performance profile on a previously successful licensed stock for "+actor,flush=True)
+              chosen=max(candidates,key=lambda v:(sum(w for term,w in profile["terms"].items() if term in labels(v)),v["voice_id"]))
+              available=[v for v in available if v["voice_id"]!=chosen["voice_id"]]
+              print("New cast "+actor+" stock fingerprint "+fingerprint(chosen),flush=True)
+              for row in [x for x in rows if x["speaker"]==actor]:
+                  if generated: time.sleep(9)
+                  estimate=len(row["text"]);guard=max(estimate*2,100)
+                  if used+guard>allowed or included_remaining()<2000+guard:
+                      print("Included cost guard stopped batch.",flush=True);stop=True;break
+                  print("Generating "+row["name"],flush=True)
+                  try:
+                      content,cost=api("/v1/text-to-speech/"+chosen["voice_id"]+"?output_format=mp3_44100_128",{"text":row["text"],"model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":profile["settings"]})
+                  except RuntimeError as exc:
+                      if str(exc)=="API HTTP 404":
+                          print("Unavailable public stock for "+actor+"; skipping this actor without retry.",flush=True)
+                          break
+                      print("Batch safely stopped: "+str(exc),flush=True)
+                      stop=True;break
+                  Path("game-audio",row["name"]).write_bytes(content)
+                  used+=max(estimate,cost or estimate)
+                  if cost is not None and cost>guard:
+                      print("Unexpected cost; batch stopped.",flush=True);stop=True;break
+                  generated+=1
+          print("Batch completed with "+str(generated)+" new recordings.",flush=True)
+          PY
+          if [ -n "$(find game-audio -name '*.mp3' -print -quit)" ]; then
+            tar -C game-audio -cf game-audio.tar .
+            openssl cms -encrypt -binary -aes256 -outform DER -in game-audio.tar -out game-audio.der recipient.pem
+            rm -rf game-audio game-audio.tar
+          else
+            echo "No new audio assets to transfer."
+            exit 1
+          fi
+      - name: Upload encrypted newly generated game audio only
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-everhorn-resident-batch-3-audio
+          path: ${{ runner.temp }}/game-audio.der
+          retention-days: 1
+          if-no-files-found: error
