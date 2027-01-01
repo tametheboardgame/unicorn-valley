@@ -12,6 +12,7 @@ import { closeExplorationModal } from '../interaction/InteractionModalState';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { describeGameSetting, type GameSettingKind } from '../settings/GameSettingsModel';
 import { openAdventureTransfer } from '../ui/AdventureTransferDialog';
+import { MUSIC_SETTINGS_LAYOUT } from '../ui/MusicSettingsLayout';
 import { TouchSettingsPanel, usesTouchSettings } from '../ui/TouchSettingsPanel';
 import { drawEnamel, ENAMEL_INK, ENAMEL_SOFT_INK } from '../ui/UiEnamel';
 import { createUiActionHitTarget } from '../ui/UiPrimitives';
@@ -213,15 +214,16 @@ export class SettingsScene extends Phaser.Scene {
 
   private createRow(kind: SettingsRowKind): void {
     const tall = kind === 'music-track' || kind.endsWith('-volume');
+    const height =
+      kind === 'music-track'
+        ? MUSIC_SETTINGS_LAYOUT.trackHeight
+        : kind === 'music-volume'
+          ? MUSIC_SETTINGS_LAYOUT.volumeHeight
+          : tall
+            ? VOLUME_HEIGHT
+            : ACTION_HEIGHT;
     const surface = this.add.graphics().setName(`settings-row-surface-${kind}`);
-    const hit = createUiActionHitTarget(
-      this,
-      CX,
-      0,
-      ROW_WIDTH,
-      tall ? VOLUME_HEIGHT : ACTION_HEIGHT,
-      `settings-row-${kind}`,
-    );
+    const hit = createUiActionHitTarget(this, CX, 0, ROW_WIDTH, height, `settings-row-${kind}`);
     const label = this.add
       .text(CX, 0, '', {
         color: ENAMEL_INK,
@@ -252,7 +254,12 @@ export class SettingsScene extends Phaser.Scene {
     const kinds = SECTIONS[this.section].kinds;
     const sceneMusic = this.audio.getSettings().musicEnabled;
     this.visibleRows = [];
-    let top = FIRST_ROW_TOP;
+    const musicSection = SECTIONS[this.section].id === 'music';
+    let top = musicSection
+      ? sceneMusic
+        ? MUSIC_SETTINGS_LAYOUT.sceneTop
+        : MUSIC_SETTINGS_LAYOUT.chosenTop
+      : FIRST_ROW_TOP;
     for (const row of this.rows) {
       const visible = kinds.includes(row.kind) && !(sceneMusic && row.kind === 'music-track');
       row.hit.setVisible(visible);
@@ -268,9 +275,14 @@ export class SettingsScene extends Phaser.Scene {
       const height = row.hit.height;
       const y = top + height / 2;
       row.hit.setY(y);
-      row.label.setY(y - (height === VOLUME_HEIGHT ? 21 : 0));
+      const musicControl = row.kind === 'music-track' || row.kind === 'music-volume';
+      row.label.setY(
+        musicControl
+          ? top + MUSIC_SETTINGS_LAYOUT.labelOffset
+          : y - (height === VOLUME_HEIGHT ? 21 : 0),
+      );
       if (height === ACTION_HEIGHT && row.hit.input?.enabled) this.visibleRows.push(row);
-      top += height + 12;
+      top += height + (musicSection ? MUSIC_SETTINGS_LAYOUT.gap : 12);
     }
     this.selected = Math.min(this.selected, this.visibleRows.length);
     this.drawFocus();

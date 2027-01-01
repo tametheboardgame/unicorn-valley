@@ -64,6 +64,8 @@ export class TouchSettingsPanel<Kind extends string> {
       nav.append(button);
       this.tabs.push(button);
       const group = document.createElement('section');
+      if (section.kinds.some((kind) => kind === 'music-track'))
+        group.classList.add('touch-settings-music-controls');
       for (const kind of section.kinds) group.append(this.createControl(kind));
       this.pages.push(group);
       content.append(group);

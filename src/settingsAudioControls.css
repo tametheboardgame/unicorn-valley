@@ -240,3 +240,21 @@
   color: inherit;
   font: inherit;
 }
+
+/* Music's native controls need their own breathing room on portrait/touch. */
+.touch-settings-content .touch-settings-music-controls {
+  gap: 14px;
+}
+
+.touch-settings-music-controls label {
+  gap: 10px;
+  padding: 12px;
+}
+
+.touch-settings-music-controls label select {
+  padding: 8px 12px;
+  border: 2px solid var(--enamel-edge);
+  border-radius: 10px;
+  background: var(--uv-ui-cream-text, #fffaf1);
+  color: var(--uv-ui-ink, #4f3a5d);
+}

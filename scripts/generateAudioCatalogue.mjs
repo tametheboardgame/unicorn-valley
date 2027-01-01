@@ -77,7 +77,17 @@ const entries = [
   ...(await discover('sfx')),
   ...(await discover('ambience')),
   ...(await discover('voice')),
-].sort((left, right) => left.id.localeCompare(right.id));
+].sort((left, right) => {
+  if (left.id.startsWith('music:') && right.id.startsWith('music:')) {
+    // Numbered tracks are a single soundtrack, not grouped by asset folder.
+    const leftName = path.posix.basename(left.path),
+      rightName = path.posix.basename(right.path);
+    return (
+      leftName.localeCompare(rightName, 'en', { numeric: true }) || left.id.localeCompare(right.id)
+    );
+  }
+  return left.id.localeCompare(right.id);
+});
 
 const ids = new Set();
 const publicPaths = new Set();

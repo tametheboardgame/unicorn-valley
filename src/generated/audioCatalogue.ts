@@ -11,12 +11,8 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/ambience/glade/stream.mp3"
   },
   {
-    "id": "music:crystal-brook/09-crystal-currents",
-    "path": "/audio/music/crystal-brook/09 - Crystal Currents.mp3"
-  },
-  {
-    "id": "music:crystal-grotto/10-echoes-of-the-crystal-cave",
-    "path": "/audio/music/crystal-grotto/10 - Echoes of the Crystal Cave.mp3"
+    "id": "music:title/01-the-four-note-path",
+    "path": "/audio/music/title/01 - The Four-note Path.mp3"
   },
   {
     "id": "music:moonflower-glade/02-morning-by-the-stream",
@@ -25,18 +21,6 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "music:moonflower-glade/03-moonlit-garden-whispers",
     "path": "/audio/music/moonflower-glade/03 - Moonlit Garden Whispers.mp3"
-  },
-  {
-    "id": "music:rainbow-meadow/07-meadow-under-the-blue-sky",
-    "path": "/audio/music/rainbow-meadow/07 - Meadow under the Blue Sky.mp3"
-  },
-  {
-    "id": "music:rainbow-run/08-speedy-sprints",
-    "path": "/audio/music/rainbow-run/08 - Speedy Sprints.mp3"
-  },
-  {
-    "id": "music:starlight-beach/13-boardwalk-dash",
-    "path": "/audio/music/starlight-beach/13 - Boardwalk Dash.mp3"
   },
   {
     "id": "music:sunbeam-village/04-bustling-village-square",
@@ -51,8 +35,20 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/music/sunbeam-village/06 - The Illustrated Map.mp3"
   },
   {
-    "id": "music:title/01-the-four-note-path",
-    "path": "/audio/music/title/01 - The Four-note Path.mp3"
+    "id": "music:rainbow-meadow/07-meadow-under-the-blue-sky",
+    "path": "/audio/music/rainbow-meadow/07 - Meadow under the Blue Sky.mp3"
+  },
+  {
+    "id": "music:rainbow-run/08-speedy-sprints",
+    "path": "/audio/music/rainbow-run/08 - Speedy Sprints.mp3"
+  },
+  {
+    "id": "music:crystal-brook/09-crystal-currents",
+    "path": "/audio/music/crystal-brook/09 - Crystal Currents.mp3"
+  },
+  {
+    "id": "music:crystal-grotto/10-echoes-of-the-crystal-cave",
+    "path": "/audio/music/crystal-grotto/10 - Echoes of the Crystal Cave.mp3"
   },
   {
     "id": "music:whispering-woods/11-whispering-woodpath",
@@ -61,6 +57,10 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "music:whispering-woods/12-fireflies-in-the-ancient-woods",
     "path": "/audio/music/whispering-woods/12 - Fireflies in the Ancient Woods.mp3"
+  },
+  {
+    "id": "music:starlight-beach/13-boardwalk-dash",
+    "path": "/audio/music/starlight-beach/13 - Boardwalk Dash.mp3"
   },
   {
     "id": "sfx:discoveries/discovery",
