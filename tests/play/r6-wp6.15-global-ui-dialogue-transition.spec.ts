@@ -46,7 +46,7 @@ interface DiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
   namedVisibleObjectPositions(sceneKey: string, objectName: string): { x: number; y: number }[];
   namedObjects(sceneKey: string, objectName: string): { objects: DiagnosticObject[] };
-  startScene(sceneKey: string, data?: object): void;
+  startScene(sceneKey: string, data?: object): Promise<void>;
   arcadeSpriteMotion(sceneKey: string, objectName: string): { x: number; y: number } | null;
   setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
@@ -182,14 +182,14 @@ async function waitForScene(page: Page, sceneKey: string): Promise<void> {
 }
 
 async function startScene(page: Page, sceneKey: string): Promise<void> {
-  await page.evaluate((key) => {
+  await page.evaluate(async (key) => {
     const diagnostics = (
       window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi }
     ).__UNICORN_VALLEY_DIAGNOSTICS__;
     if (!diagnostics) {
       throw new Error('Browser diagnostics are unavailable.');
     }
-    diagnostics.startScene(key);
+    await diagnostics.startScene(key);
   }, sceneKey);
   await waitForScene(page, sceneKey);
 }
@@ -230,10 +230,15 @@ async function waitForVisibleObject(
   timeout = 12_000,
 ): Promise<void> {
   await expect
-    .poll(async () => hasVisibleNamedObject(await sceneSnapshot(page, sceneKey), name), {
-      timeout,
-      intervals: [250, 500, 1_000],
-    })
+    .poll(
+      async () => {
+        // Lazy scene loading can temporarily leave no active snapshot. Keep polling
+        // for the named visible object, rather than throwing before the scene is ready.
+        const scene = (await snapshot(page)).scenes.find(({ key }) => key === sceneKey);
+        return scene !== undefined && hasVisibleNamedObject(scene, name);
+      },
+      { timeout, intervals: [250, 500, 1_000] },
+    )
     .toBe(true);
 }
 
@@ -941,7 +946,7 @@ for (const route of COTTAGE_VOICE_ROUTES) {
         ),
       )
       .toBe(true);
-    await page.keyboard.press('KeyE');
+    await page.keyboard.press('KeyE', { delay: 120 });
     const id = `dialogue:${route.key}-cottage-visit` as const;
     const lines = dialogueRegistry.get(id).nodes.map((node) => {
       if (node.type !== 'line') throw new Error('Expected visitor line');
@@ -965,7 +970,7 @@ for (const route of COTTAGE_VOICE_ROUTES) {
       const current = await sceneSnapshot(page, scene);
       expect(namedObject(current, 'dialogue-production-speaker-name').text).toBe(route.speaker);
       expect(namedObject(current, 'dialogue-production-body').text).toBe(line.text);
-      await page.keyboard.press('KeyE');
+      await page.keyboard.press('KeyE', { delay: 120 });
     }
     await waitForHiddenObject(page, scene, 'dialogue-production-panel');
     await expect
