@@ -1,5 +1,5 @@
 // Map-space strokes are baked in two passes so the centre of each junction stays walkable.
-export function avenues(b, { map, districts, pathNetwork: p }) {
+export function avenues(b, { map, districts, pathNetwork: p, structuralPaths }) {
   const { c, rand, pick, oval, leaf, bloom, box, at } = b;
   // Keep all the broad, overlapping colour washes off the render thread.
   // The continuous base also avoids seams as the camera crosses junctions.
@@ -35,15 +35,17 @@ export function avenues(b, { map, districts, pathNetwork: p }) {
     );
   }
   lawn(b, map.width, map.height);
-  const routes = [
-    ...p.mainApproaches.map((a) => [a, 126, 94]),
-    ...p.shopBranches.map((a) => [a, 76, 54]),
-    [p.willowBranch, 76, 54],
-    [p.southernRoad, 84, 60],
-    ...p.residentialSideRoads.map((a) => [a, 68, 48]),
-    ...p.residentialBranches.map((a) => [a, 62, 44]),
-    [p.chessPlazaBranch, 72, 52],
-  ];
+  const routes = structuralPaths
+    ? structuralPaths.map(({ points, outerWidth, innerWidth }) => [points, outerWidth, innerWidth])
+    : [
+        ...p.mainApproaches.map((a) => [a, 126, 94]),
+        ...p.shopBranches.map((a) => [a, 76, 54]),
+        [p.willowBranch, 76, 54],
+        [p.southernRoad, 84, 60],
+        ...p.residentialSideRoads.map((a) => [a, 68, 48]),
+        ...p.residentialBranches.map((a) => [a, 62, 44]),
+        [p.chessPlazaBranch, 72, 52],
+      ];
   for (const [k, extra, col] of [
     [1, 8, '#43694455'],
     [1, 0, '#94715b'],

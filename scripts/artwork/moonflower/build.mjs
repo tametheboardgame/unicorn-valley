@@ -5,13 +5,20 @@ import { chromium } from 'playwright';
 import { writeFile, readFile } from 'node:fs/promises';
 // Read the game's typed points directly. A moved shop or path must not leave a
 // second, independently authored road behind in the artwork.
-async function villageLayout() {
+async function streetLayout(scene) {
   const server = await createServer({
     configFile: false,
     server: { middlewareMode: true, hmr: false },
     optimizeDeps: { noDiscovery: true },
   });
   try {
+    if (scene === 'meadow') {
+      const { RAINBOW_MEADOW_LAYOUT } = await server.ssrLoadModule(
+        '/src/game/world/RainbowMeadowMap.ts',
+      );
+      const { bounds, structuralPaths, natureFeatures } = RAINBOW_MEADOW_LAYOUT;
+      return { bounds, structuralPaths, pond: natureFeatures.pond };
+    }
     return (await server.ssrLoadModule('/src/game/world/SunbeamVillageLayout.ts'))
       .SUNBEAM_VILLAGE_LAYOUT;
   } finally {
@@ -35,14 +42,14 @@ try {
     });
   });
   await page.goto('http://art.local/');
-  for (const scene of ['glade', 'nook', 'interior', 'village', 'shops']) {
+  for (const scene of ['glade', 'nook', 'interior', 'village', 'shops', 'salon', 'meadow']) {
     if (process.argv[2] && process.argv[2] !== scene) continue;
     const palettes =
       scene === 'interior'
         ? (await import('../../../src/game/home/CottageFurnitureVariantCatalogue.ts'))
             .COTTAGE_PALETTES
         : {};
-    const layout = scene === 'village' ? await villageLayout() : null;
+    const layout = scene === 'village' || scene === 'meadow' ? await streetLayout(scene) : null;
     const decorations = [];
     if (scene === 'interior') {
       const { COTTAGE_DECORATION_PROFILES, getCottageDecorationVisualKind } = await import(

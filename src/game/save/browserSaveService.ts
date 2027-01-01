@@ -38,6 +38,8 @@ function createService(): SaveService {
       !query.has('scene');
     const coral = query.get('visit') === 'coral' && !query.has('scene');
     const bakery = query.get('visit') === 'bakery' && !query.has('scene');
+    const salon =
+      query.get('visit') === 'salon' && query.get('tour') === 'salon' && !query.has('scene');
     const earnings = query.get('visit') === 'earnings' && query.get('scene') === 'race';
     const flowers = query.get('visit') === 'moonflowers' && query.get('scene') === 'glade';
     const cove = query.get('visit') === 'shell-cove' && query.get('scene') === 'beach';
@@ -47,7 +49,7 @@ function createService(): SaveService {
       query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
     if (
       query.get('diagnostics') === '1' &&
-      (tour || coral || bakery || earnings || grotto || bag || flowers || garden || cove)
+      (tour || coral || bakery || salon || earnings || grotto || bag || flowers || garden || cove)
     ) {
       let data: string | null = null;
       const service = new BrowserSaveService({
@@ -80,6 +82,7 @@ function createService(): SaveService {
           'memory:economy-reward:completed:quest:coral-shells-with-stories',
         );
       }
+      if (salon) save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 6;
       if (bakery) {
         save.inventory.itemQuantities['item:honey-oat-loaf'] = 3;
         save.inventory.itemQuantities['item:moonrise-baguette'] = 1;

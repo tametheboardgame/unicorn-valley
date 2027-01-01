@@ -266,6 +266,9 @@ test('the ribbon, bell and telescope give one pennant and restore the open fligh
   await preparePlayer(page, meadow);
   await resume(page, meadow);
   await waitForNamedObject(page, meadow, 'meadow-depth:windmill-bell-physical');
+  const path = 'meadow-depth:windmill-open-path';
+  const closed = await waitForReadySceneSnapshot(page, meadow, 'meadow-depth:windmill-landmark');
+  expect(closed.objects.some((o) => o.name === path && o.visible)).toBe(false);
   await movePlayer(page, meadow, 1080, 622);
   await tap(page, meadow, [930, 530]);
   await waitForWindmillStep(page, 'ribbon');
@@ -285,6 +288,7 @@ test('the ribbon, bell and telescope give one pennant and restore the open fligh
   expect(await pennants()).toBe(1);
   await tap(page, mill, [640, 606]);
   await checkReturn(page, meadow, [1190, 525]);
+  await waitForNamedObject(page, meadow, path);
   await tap(page, meadow, [1190, 380]);
   await waitForNamedObject(page, mill, 'windmill-lookout:flower-trail');
   await tap(page, mill, [925, 335]);

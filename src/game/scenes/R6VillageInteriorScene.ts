@@ -1,3 +1,4 @@
+import { preloadSalon } from '../world/SalonArt';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import {
   shopIllustration,
@@ -148,6 +149,7 @@ export class VillageInteriorScene extends Phaser.Scene {
 
   public preload(): void {
     const data = this.sys.settings.data as VillageInteriorSceneData;
+    if (data?.service === 'salon') preloadSalon(this);
     if (!data?.service && (this.interiorId === 'bakery' || this.interiorId === 'accessory-shop'))
       preloadShopArt(this);
     preloadPaintedUnicornArt(this);

@@ -278,6 +278,33 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
   });
 });
 
+test('salon mirrors follow the unicorn across the wall and shrink with distance', async ({
+  page,
+}) => {
+  const room = 'VillageInteriorScene';
+  const reflection = 'salon-reflection';
+  await seedSave(page);
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  await startScene(page, room, { service: 'salon' });
+  await waitForNamedObject(page, room, reflection);
+  async function widthAt(x: number, y: number) {
+    await setArcadeSpritePosition(page, room, 'world-player-unicorn', x, y);
+    const read = async () => {
+      const scene = await waitForReadySceneSnapshot(page, room, reflection);
+      return scene.objects.find((o) => o.name === reflection);
+    };
+    await expect.poll(async () => (await read())?.x).toBeCloseTo(x, 0);
+    const width = (await read())?.displayWidth;
+    if (!width) throw new Error('Missing reflected player width');
+    return width;
+  }
+  const near = await widthAt(950, 410);
+  const far = await widthAt(330, 600);
+  expect(near).toBeGreaterThan(far * 1.5);
+  expect(await widthAt(640, 410)).toBeCloseTo(near, 0);
+});
+
 test('salon Reset, Surprise and Back never change an existing identity or spend Shimmers', async ({
   page,
 }) => {

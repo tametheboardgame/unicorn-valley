@@ -1,3 +1,4 @@
+import { meadowPicture, meadowMotion, preloadMeadow } from '../world/MeadowArt';
 import { meadowFlowers, meadowTree } from '../world/MeadowPlanting';
 import { dottie } from '../../content/valleyCritters';
 import { preloadCritter, visitCritter } from '../world/ValleyCritter';
@@ -172,6 +173,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   public preload(): void {
+    preloadMeadow(this);
     preloadCritter(this, dottie);
     preloadPaintedUnicornArt(this);
   }
@@ -191,7 +193,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
         actionKind: 'enter',
         position: { x: 425, y: 576 },
         approachPosition: { x: 425, y: 669 },
-        directArea: { width: 220, height: 160, offsetY: -70 },
+        directArea: { width: 248, height: 246, offsetY: -112 },
         interactionRadius: 125,
         priority: 24,
         result: {
@@ -500,26 +502,14 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   private createEnvironment(): void {
-    const map = RAINBOW_MEADOW_MAP;
-    this.add
-      .rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x9fdf8e)
-      .setName('rainbow-meadow:ground')
-      .setDepth(0);
-
     for (const district of RAINBOW_MEADOW_LAYOUT.districts) {
-      this.add
-        .ellipse(
-          district.centre.x,
-          district.centre.y,
-          district.radiusX * 2,
-          district.radiusY * 2,
-          district.groundColour,
-          district.groundAlpha,
-        )
+      meadowPicture(this, district.centre.x, district.centre.y, 'district')
+        .setDisplaySize(district.radiusX * 2, district.radiusY * 2)
+        .setTint(district.groundColour)
+        .setAlpha(district.groundAlpha)
         .setName(`rainbow-meadow:district:${district.id}`)
         .setDepth(1);
     }
-
     createRainbowMeadowTraversalPresentation(this);
     this.createPond();
     this.createGroves();
@@ -534,69 +524,41 @@ export class RainbowMeadowScene extends Phaser.Scene {
 
   private createPond(): void {
     const pond = RAINBOW_MEADOW_LAYOUT.natureFeatures.pond;
-    this.add
-      .ellipse(
-        pond.position.x,
-        pond.position.y + 8,
-        pond.width + 34,
-        pond.height + 24,
-        0x6aa874,
-        0.28,
-      )
-      .setName('rainbow-meadow:nature:pond-bank')
-      .setDepth(2.9);
-    this.add
-      .ellipse(pond.position.x, pond.position.y, pond.width, pond.height, 0x67c8df, 0.96)
-      .setName('rainbow-meadow:nature:pond')
-      .setDepth(3);
-    this.add
-      .ellipse(
-        pond.position.x - 28,
-        pond.position.y - 20,
-        pond.width - 105,
-        pond.height - 92,
-        0xb9eef0,
-        0.36,
-      )
-      .setName('rainbow-meadow:nature:pond-reflection')
-      .setDepth(4);
+    const { x, y } = pond.position;
+    for (const [frame, depth] of [
+      ['pond-bank', 2.9],
+      ['pond', 3],
+    ] as const) {
+      meadowPicture(this, x, y, frame)
+        .setName('rainbow-meadow:nature:' + frame)
+        .setDepth(depth);
+    }
     for (const { x, y, scale } of pond.lilyPads) {
-      this.add
-        .ellipse(x, y, 52 * scale, 26 * scale, 0x6fa76c, 0.95)
-        .setStrokeStyle(2, 0x4f8653, 0.55)
-        .setDepth(5);
-      this.add.circle(x + 7 * scale, y - 3 * scale, 8 * scale, 0xffd5ef, 0.95).setDepth(6);
+      meadowPicture(this, x, y, 'pad').setScale(scale).setDepth(5);
+      meadowPicture(this, x + 20 * scale, y - 9 * scale, 'lotus')
+        .setScale(scale * 0.8)
+        .setDepth(6);
     }
 
     for (const frog of pond.frogs) {
       const from = pond.lilyPads[frog.padIndex];
       const to = pond.lilyPads[frog.hopToPadIndex];
       if (from && to) {
-        this.createPondFrog(frog.id, from, to, frog.colour, frog.delayMs);
+        this.createPondFrog(frog.id, from, to, frog.delayMs);
       }
     }
 
-    const reedBaseX = pond.position.x - pond.width / 2 + 34;
-    const reedBaseY = pond.position.y + pond.height / 2 - 10;
-    const reeds = this.add
-      .graphics()
-      .setName('rainbow-meadow:nature:pond-reeds')
-      .setDepth(worldDepthForY(reedBaseY, 0.02));
-    reeds.lineStyle(5, 0x5b9362, 0.9);
-    for (const [offsetX, height] of [
-      [0, 54],
-      [16, 72],
-      [34, 48],
-      [52, 66],
-    ] as const) {
-      reeds.lineBetween(
-        reedBaseX + offsetX,
-        reedBaseY,
-        reedBaseX + offsetX + 4,
-        reedBaseY - height,
-      );
-      reeds.fillStyle(0x8d6c45, 0.94);
-      reeds.fillEllipse(reedBaseX + offsetX + 4, reedBaseY - height - 7, 9, 20);
+    for (const [dx, dy, scale] of [
+      [-175, 112, 1],
+      [126, -121, 0.78],
+      [178, 107, 0.68],
+    ]) {
+      meadowPicture(this, x + dx, y + dy, 'pond-reeds')
+        .setOrigin(0.5, 0.85)
+        .setScale(scale)
+        .setFlipX(dx > 0)
+        .setName(dx < 0 ? 'rainbow-meadow:nature:pond-reeds' : 'rainbow-meadow:nature:rushes')
+        .setDepth(worldDepthForY(y + dy, 0.02));
     }
   }
 
@@ -604,17 +566,9 @@ export class RainbowMeadowScene extends Phaser.Scene {
     id: string,
     from: { x: number; y: number },
     to: { x: number; y: number },
-    colour: number,
     delayMs: number,
   ): void {
-    const body = this.add.ellipse(0, 2, 26, 18, colour, 1).setStrokeStyle(2, 0x4f7f4e, 0.8);
-    const head = this.add.ellipse(0, -8, 24, 18, colour, 1).setStrokeStyle(2, 0x4f7f4e, 0.8);
-    const leftEye = this.add.circle(-7, -17, 4.5, 0xf5f5d9, 1);
-    const rightEye = this.add.circle(7, -17, 4.5, 0xf5f5d9, 1);
-    const leftPupil = this.add.circle(-7, -17, 2, 0x3f4044, 1);
-    const rightPupil = this.add.circle(7, -17, 2, 0x3f4044, 1);
-    const frog = this.add
-      .container(from.x, from.y - 13, [body, head, leftEye, rightEye, leftPupil, rightPupil])
+    const frog = meadowPicture(this, from.x, from.y - 13, 'frog-' + id)
       .setName(`rainbow-meadow:nature:frog:${id}`)
       .setDepth(worldDepthForY(from.y, 0.18));
 
@@ -624,7 +578,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
       }
 
       const flight = { progress: 0 };
-      this.tweens.add({
+      const hop = this.tweens.add({
         targets: flight,
         progress: 1,
         duration: 950,
@@ -643,6 +597,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
             .setDepth(worldDepthForY(Phaser.Math.Linear(from.y, to.y, progress), 0.18));
         },
       });
+      meadowMotion(frog, hop);
     });
   }
 
@@ -654,40 +609,18 @@ export class RainbowMeadowScene extends Phaser.Scene {
 
   private createSunbeamVillageSign(): void {
     const { x, y } = RAINBOW_MEADOW_LAYOUT.sunbeamGateway.sign;
-    const depth = worldDepthForY(y + 104, 0.28);
+    // Sort at the board's lower edge, keeping the nameplate readable on the path.
+    const depth = worldDepthForY(y + 30, 0.18);
     const sign = this.add
       .container(x, y)
       .setName('rainbow-meadow:sunbeam-village-sign')
       .setDepth(depth);
 
-    const leftPost = this.add
-      .rectangle(-58, 58, 14, 118, 0x79573f, 1)
-      .setStrokeStyle(2, 0x5c4234, 0.88);
-    const rightPost = this.add
-      .rectangle(58, 58, 14, 118, 0x79573f, 1)
-      .setStrokeStyle(2, 0x5c4234, 0.88);
-
-    const board = this.add.graphics();
-    board.fillStyle(0xeadcaf, 1);
-    board.lineStyle(5, 0x765442, 0.98);
-    board.fillRoundedRect(-126, -42, 252, 86, 18);
-    board.strokeRoundedRect(-126, -42, 252, 86, 18);
-    board.fillStyle(0xd8b9e4, 0.82);
-    board.fillRoundedRect(-112, -31, 224, 9, 5);
-
-    const roofMark = this.add.graphics();
-    roofMark.fillStyle(0x8d5963, 1);
-    roofMark.fillTriangle(-101, 3, -82, -15, -63, 3);
-    roofMark.fillStyle(0x8fc9d8, 1);
-    roofMark.fillRect(-94, 3, 24, 19);
-    roofMark.fillStyle(0x624b5d, 1);
-    roofMark.fillRect(-85, 10, 7, 12);
-    roofMark.fillStyle(0xffefb2, 1);
-    roofMark.fillRect(-92, 6, 6, 6);
+    const board = meadowPicture(this, 0, 0, 'waymark').setOrigin(0.5, 65 / 200);
 
     const label = this.add
-      .text(18, -8, 'SUNBEAM VILLAGE', {
-        color: '#5d4968',
+      .text(0, -10, 'SUNBEAM VILLAGE', {
+        color: '#fff3d5',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '15px',
         fontStyle: 'bold',
@@ -696,15 +629,15 @@ export class RainbowMeadowScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     const direction = this.add
-      .text(18, 18, '←  THIS WAY', {
-        color: '#80657f',
+      .text(4, 13, 'THIS WAY', {
+        color: '#ffd782',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '12px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
 
-    sign.add([leftPost, rightPost, board, roofMark, label, direction]);
+    sign.add([board, label, direction]);
   }
 
   private createRainbowRunHubGateway(): void {

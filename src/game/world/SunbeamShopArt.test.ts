@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { frames } from '../../../public/art/moonflower/shops.json';
+import { frames as meadow } from '../../../public/art/moonflower/meadow.json';
+import { frames as salon } from '../../../public/art/moonflower/salon.json';
+import { RAINBOW_MEADOW_LAYOUT } from './RainbowMeadowMap';
 import { R4_SHOP_STOCK } from '../../content/r4ShopContent';
 import { R65_STARLIGHT_BEACH_SHOP_STOCK } from '../../content/r65StarlightBeach';
 import { R6_BAKERY_STOCK } from '../../content/r6VillageContent';
@@ -17,9 +20,27 @@ describe('Sunbeam shop paintings', () => {
       expect(frames).toHaveProperty([key, 'sourceSize'], { w: 144, h: 88 });
     }
   });
+});
 
-  it('leaves a sampling margin between untrimmed frames', () => {
-    const entries = Object.entries(frames);
+describe('Rainbow Meadow paintings', () => {
+  it('fits the path network to the playable map and paints every frog', () => {
+    const { bounds, natureFeatures } = RAINBOW_MEADOW_LAYOUT;
+    expect(meadow.paths.sourceSize).toEqual({ w: bounds.width / 2, h: bounds.height / 2 });
+    for (const frog of natureFeatures.pond.frogs) {
+      expect(meadow).toHaveProperty(['frog-' + frog.id, 'sourceSize'], { w: 44, h: 40 });
+    }
+  });
+
+  it('keeps the salon wall aligned with the walkable room and the mirrors behind it', () => {
+    expect(salon.salon.sourceSize).toEqual({ w: 1280, h: 720 });
+    expect(salon.glass.sourceSize.w).toBeLessThan(310);
+    expect(salon.glass.sourceSize.h).toBeLessThan(360);
+  });
+});
+
+for (const [name, atlas] of Object.entries({ shops: frames, meadow, salon })) {
+  it(`${name} leaves a sampling margin between untrimmed frames`, () => {
+    const entries = Object.entries(atlas);
     for (const [index, [name, { frame: a, sourceSize }]] of entries.entries()) {
       expect(sourceSize).toEqual({ w: a.w, h: a.h });
       expect(Math.min(a.w, a.h)).toBeGreaterThan(0);
@@ -40,4 +61,4 @@ describe('Sunbeam shop paintings', () => {
       ).toEqual([]);
     }
   });
-});
+}

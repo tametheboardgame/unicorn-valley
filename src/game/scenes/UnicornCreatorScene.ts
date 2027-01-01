@@ -1,3 +1,4 @@
+import { preloadSalon, drawStylingStation } from '../world/SalonArt';
 import { formatShimmers } from '../economy/formatShimmers';
 import { saveUnicornTreatment } from '../economy/UnicornTreatment';
 import { SALON_COST } from '../economy/ServicePrices';
@@ -66,6 +67,8 @@ export class UnicornCreatorScene extends Phaser.Scene {
   }
 
   public preload(): void {
+    const data = this.sys.settings.data as { service?: CreatorService };
+    if (data?.service === 'salon') preloadSalon(this);
     preloadPaintedUnicornArt(this);
   }
 
@@ -155,30 +158,17 @@ export class UnicornCreatorScene extends Phaser.Scene {
 
     const previewFrame = this.add.graphics().setDepth(2);
     drawEnamel(previewFrame, 325, 390, 500, 530, 'panel', 30);
-    drawEnamel(previewFrame, 325, 375, 460, 380, 'pearl', 23);
-    previewFrame
-      .fillStyle(0xfff7e8, 0.38)
-      .fillEllipse(325, 375, 357, 316)
-      .lineStyle(1, 0xb990c5, 0.28)
-      .strokeEllipse(325, 375, 370, 325)
-      .fillStyle(0x76558d, 0.11)
-      .fillEllipse(325, 524, 236, 24);
     if (this.service === 'salon') {
-      const station = this.add.graphics().setDepth(3).setName('salon-styling-station');
-      station.lineStyle(6, 0xdfab69).strokeRoundedRect(116, 197, 418, 346, 96);
-      station.lineStyle(3, 0xffefc7).strokeRoundedRect(123, 204, 404, 332, 91);
-      station.fillStyle(0x975673).fillRoundedRect(223, 506, 204, 44, 19);
-      station.fillStyle(0xe899b0).fillRoundedRect(229, 504, 192, 23, 11);
-      for (const x of [95, 555]) {
-        station.fillStyle(0x89516e).fillRoundedRect(x - 35, 463, 70, 68, 10);
-        station.fillStyle(0xffcb91).fillRoundedRect(x - 37, 455, 74, 12, 6);
-        for (const side of [-1, 1]) {
-          const cx = x + side * 15;
-          station.fillStyle(0x9c6481).fillRect(cx - 5, 421, 10, 17);
-          station.fillStyle(side < 0 ? 0x5ecac9 : 0xc583dd).fillCircle(cx, 445, 12);
-          station.fillStyle(0xffffff, 0.8).fillCircle(cx - 3, 441, 3);
-        }
-      }
+      drawStylingStation(this);
+    } else {
+      drawEnamel(previewFrame, 325, 375, 460, 380, 'pearl', 23);
+      previewFrame
+        .fillStyle(0xfff7e8, 0.38)
+        .fillEllipse(325, 375, 357, 316)
+        .lineStyle(1, 0xb990c5, 0.28)
+        .strokeEllipse(325, 375, 370, 325)
+        .fillStyle(0x76558d, 0.11)
+        .fillEllipse(325, 524, 236, 24);
     }
     this.profileLabel = this.add
       .text(325, 153, unicornName, {

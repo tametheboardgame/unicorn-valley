@@ -1,3 +1,4 @@
+import { followSalonPlayer } from '../world/SalonArt';
 import { shimmerCoinElement } from '../visual/ShimmerArt';
 import { formatShimmers } from '../economy/formatShimmers';
 import type Phaser from 'phaser';
@@ -52,6 +53,7 @@ export function createServiceRoom(
   furnishServiceRoom(scene, salon);
   setWorldArrivalFacing(scene.scene.key, 'left');
   runtime.create();
+  if (salon) followSalonPlayer(scene);
   const host = salon ? 'Rosie' : 'The Hornsmith';
   createCharacterNameTag(scene, resident.x, resident.y - (salon ? 92 : 74), host, 0xffdb84, 99);
   const registry = getSceneInteractionRegistry(scene);
