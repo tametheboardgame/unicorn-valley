@@ -1,3 +1,4 @@
+import { LegacyNpcSpeech, npcFeedbackDuration } from '../audio/LegacyNpcSpeech';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { FIREFLY_GROVE_STEPS } from './WhisperingWoodsMap';
 import { woodPiece, lamp, mushroom, sprig, groveArch } from './WoodsArt';
@@ -146,6 +147,7 @@ export class WoodsDepthWorldManager {
   private readonly time = getBrowserAtmosphericTimeService(this.saveService);
   private readonly weather = getBrowserMagicalWeatherService(this.saveService);
   private state: WoodsDepthState | null = null;
+  private readonly speech = new LegacyNpcSpeech();
 
   public constructor(private readonly game: Phaser.Game) {
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
@@ -163,6 +165,7 @@ export class WoodsDepthWorldManager {
     }
 
     const state = this.ensureState(scene);
+    this.speech.update(scene);
     this.syncPersistent(state);
   }
 
@@ -341,7 +344,7 @@ export class WoodsDepthWorldManager {
     switch (definition.id) {
       case 'fern-firefly-clue': {
         const result = this.story.talkToFern();
-        this.showFeedback(state, result.message);
+        this.showFeedback(state, result.message, 'resident:fern');
         this.syncPersistent(state, true);
         return;
       }
@@ -680,11 +683,14 @@ export class WoodsDepthWorldManager {
     }
   }
 
-  private showFeedback(state: WoodsDepthState, message: string): void {
+  private showFeedback(state: WoodsDepthState, message: string, speakerId?: string): void {
+    if (speakerId) this.speech.show(state.scene, speakerId, message);
+    else this.speech.cancel();
     const serial = ((state.feedback.getData('feedback-serial') as number | undefined) ?? 0) + 1;
     state.feedback.setData('feedback-serial', serial).setText(message).setVisible(true);
-    state.scene.time.delayedCall(3900, () => {
+    state.scene.time.delayedCall(npcFeedbackDuration(message, speakerId), () => {
       if (state.feedback.active && state.feedback.getData('feedback-serial') === serial) {
+        this.speech.cancel();
         state.feedback.setVisible(false);
       }
     });
@@ -694,6 +700,7 @@ export class WoodsDepthWorldManager {
     if (!this.state) {
       return;
     }
+    this.speech.cancel();
     this.state.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     getSceneInteractionRegistry(this.state.scene).clearOwner(REGISTRY_OWNER);
     for (const runtime of this.state.interactions) {

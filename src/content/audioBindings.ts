@@ -1,5 +1,5 @@
 import type { VerticalSliceSfx } from '../game/audio/VerticalSliceAudio';
-import { AUDIO_CATALOGUE, type AudioCatalogueEntry } from '../generated/audioCatalogue';
+import { WORLD_AUDIO_CATALOGUE, type AudioCatalogueEntry } from '../generated/worldAudioCatalogue';
 import { ACTIVITY_SFX_CUES } from './activityAudioCues';
 
 export const MUSIC_CONTEXT_IDS = [
@@ -96,7 +96,7 @@ export const WORLD_SFX_CUES = [
 ] as const satisfies readonly VerticalSliceSfx[];
 
 export function availableWorldSfxBindings(
-  catalogue: readonly AudioCatalogueEntry[] = AUDIO_CATALOGUE,
+  catalogue: readonly AudioCatalogueEntry[] = WORLD_AUDIO_CATALOGUE,
 ): Partial<Record<VerticalSliceSfx, string>> {
   const bindings: Partial<Record<VerticalSliceSfx, string>> = {};
   for (const cue of WORLD_SFX_CUES) {
@@ -108,7 +108,7 @@ export function availableWorldSfxBindings(
 }
 
 export function availableActivitySfxBindings(
-  catalogue: readonly AudioCatalogueEntry[] = AUDIO_CATALOGUE,
+  catalogue: readonly AudioCatalogueEntry[] = WORLD_AUDIO_CATALOGUE,
 ): Partial<Record<VerticalSliceSfx, string>> {
   const bindings: Partial<Record<VerticalSliceSfx, string>> = {};
   for (const cue of ACTIVITY_SFX_CUES) {
@@ -276,7 +276,7 @@ export function planAmbienceLayers(
 export function resolveAmbienceLayers(
   sceneKey: string,
   interiorId?: string | null,
-  catalogue: readonly AudioCatalogueEntry[] = AUDIO_CATALOGUE,
+  catalogue: readonly AudioCatalogueEntry[] = WORLD_AUDIO_CATALOGUE,
 ): readonly AmbienceLayer[] {
   const layers: AmbienceLayer[] = [];
   for (const binding of planAmbienceLayers(sceneKey, interiorId)) {
@@ -307,7 +307,7 @@ export function resolveInteractionSfxCue(interactionId: string): VerticalSliceSf
 }
 
 export function getAudioAsset(id: string | null | undefined): AudioCatalogueEntry | null {
-  return id ? (AUDIO_CATALOGUE.find((entry) => entry.id === id) ?? null) : null;
+  return id ? (WORLD_AUDIO_CATALOGUE.find((entry) => entry.id === id) ?? null) : null;
 }
 
 export function resolveSfxAsset(kind: VerticalSliceSfx): AudioCatalogueEntry | null {

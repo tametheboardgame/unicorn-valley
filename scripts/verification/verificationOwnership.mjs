@@ -165,6 +165,8 @@ export const OWNERSHIP_MAP = Object.freeze([
     sourceGlobs: [
       'src/game/audio/**',
       'src/generated/audioCatalogue.ts',
+      'src/generated/worldAudioCatalogue.ts',
+      'src/generated/voiceCatalogue.ts',
       'src/settingsAudioControls.css',
       'public/audio/**',
     ],

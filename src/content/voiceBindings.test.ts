@@ -3,7 +3,14 @@ import { AUDIO_CATALOGUE, type AudioCatalogueEntry } from '../generated/audioCat
 import { DialogueSession } from '../game/dialogue/DialogueSession';
 import type { DialogueNode } from './contentTypes';
 import { dialogueRegistry } from './registries';
-import { resolveVoiceBinding, SHORT_VOICE_BINDINGS, VOICE_BINDINGS } from './voiceBindings';
+import {
+  CHOICE_VOICE_BINDINGS,
+  LEGACY_NPC_VOICE_BINDINGS,
+  resolveLegacyNpcVoiceBinding,
+  resolveVoiceBinding,
+  SHORT_VOICE_BINDINGS,
+  VOICE_BINDINGS,
+} from './voiceBindings';
 
 function catalogueEntry(path: string): AudioCatalogueEntry {
   return { id: `voice:${path.slice('/audio/voice/'.length, -4)}`, path };
@@ -340,6 +347,40 @@ describe('SOUND static voice binding', () => {
     expect(lines).toHaveLength(7);
     for (const { dialogue, node } of lines)
       expect(resolveVoiceBinding(dialogue.id, node)).toMatch(/^\/audio\/voice\/pebble\//);
+  });
+
+  it('allows only exact authored choice prompts and response lines, not buttons or the wrong runtime kind', () => {
+    for (const binding of CHOICE_VOICE_BINDINGS) {
+      const speakerId = binding.speakerId as typeof node.speakerId;
+      const choice = {
+        id: 'world-conversation:short-choice' as typeof node.id,
+        type: 'choice' as const,
+        speakerId,
+        prompt: binding.text,
+        choices: [],
+      };
+      const reply = {
+        ...node,
+        id: 'world-conversation:short-choice:follow-up:3' as typeof node.id,
+        speakerId,
+        text: binding.text,
+      };
+      const correct = binding.kind === 'choice' ? choice : reply;
+      const incorrect = binding.kind === 'choice' ? reply : choice;
+      expect(resolveVoiceBinding('dialogue:world-conversation-choice', correct)).toBe(binding.path);
+      expect(resolveVoiceBinding('dialogue:world-conversation-choice', incorrect)).toBeNull();
+      expect(
+        resolveVoiceBinding('dialogue:world-conversation-choice', correct, VOICE_BINDINGS, []),
+      ).toBeNull();
+    }
+  });
+  it('resolves only frozen legacy NPC reactions with exact speaker, full caption and existing media', () => {
+    for (const binding of LEGACY_NPC_VOICE_BINDINGS) {
+      expect(resolveLegacyNpcVoiceBinding(binding.speakerId, binding.text)).toBe(binding.path);
+      expect(resolveLegacyNpcVoiceBinding(binding.speakerId, `${binding.text}!`)).toBeNull();
+      expect(resolveLegacyNpcVoiceBinding('character:pip', binding.text)).toBeNull();
+      expect(resolveLegacyNpcVoiceBinding(binding.speakerId, binding.text, [])).toBeNull();
+    }
   });
   it('rejects generic dynamic identities and external paths', () => {
     for (const generic of [

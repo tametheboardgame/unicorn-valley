@@ -1,4 +1,5 @@
-import { AUDIO_CATALOGUE, type AudioCatalogueEntry } from '../generated/audioCatalogue';
+import { VOICE_CATALOGUE } from '../generated/voiceCatalogue';
+import type { AudioCatalogueEntry } from '../generated/worldAudioCatalogue';
 import type { DialogueNode } from './contentTypes';
 
 export interface VoiceBinding {
@@ -18,6 +19,206 @@ const WILLOW_OPENING: VoiceBinding = {
 // Fixed authored short lines have their own exact speaker + text key.
 // This is not a dynamic TTS fallback and does not voice arbitrary generated words.
 export const SHORT_VOICE_BINDINGS: readonly VoiceBinding[] = [
+  {
+    speakerId: 'resident:breeze',
+    text: 'Your little sky pennant looks exactly right when the wind catches it.',
+    path: '/audio/voice/breeze/breeze-short-0f0acbb5babc.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'Racing is fun, but sometimes the best route is the one where nobody is timing you.',
+    path: '/audio/voice/breeze/breeze-short-46b86c57ad69.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'A good race can still be a good race when you stop to look around.',
+    path: '/audio/voice/breeze/breeze-short-5d66bb42da60.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'I always notice the wind before I notice the finish line.',
+    path: '/audio/voice/breeze/breeze-short-5e6ed85e4020.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'High places are best for spotting secret paths.',
+    path: '/audio/voice/breeze/breeze-short-6e984fd94c8b.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'Can you ring the gold bell beside the mill? It opens the lookout!',
+    path: '/audio/voice/breeze/breeze-short-712a26907313.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'Once the lookout opens, look back towards the flowers rather than the north path.',
+    path: '/audio/voice/breeze/breeze-short-8c059afe2caa.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'The windmill bell likes three clear notes. Listen between the gusts.',
+    path: '/audio/voice/breeze/breeze-short-932c6d94d58d.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'You found the glint from the lookout! I knew the Meadow was hiding a curve in that flower path.',
+    path: '/audio/voice/breeze/breeze-short-c9f4d196432b.mp3',
+  },
+  {
+    speakerId: 'resident:breeze',
+    text: 'The door is open! Try the telescope. I saw a flash near the flowers.',
+    path: '/audio/voice/breeze/breeze-short-d1b36871631b.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'Our three-shell story is still sitting at Shell Cove. The tide has not managed to edit it yet.',
+    path: '/audio/voice/coral/coral-short-1864a3887195.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'The best shells are not always the shiniest ones.',
+    path: '/audio/voice/coral/coral-short-38dc43cc8c0d.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'One shell hides near the Cove, one likes the tide pools and one is tucked towards Moonlit Point.',
+    path: '/audio/voice/coral/coral-short-3943374b82a6.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'Twinkle & Thread copied one of the shell patterns onto a ribbon. I think it looks extremely beachy.',
+    path: '/audio/voice/coral/coral-short-44900bc8cde3.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'We need the Sunrise Spiral, Moon-speckle and Wave-fan shells. None of them need to be taken apart or traded.',
+    path: '/audio/voice/coral/coral-short-5cf71762df5d.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'The beachcombing basket is ready whenever you fancy another slow look along the shore.',
+    path: '/audio/voice/coral/coral-short-67cdbd7e0bd2.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'When you have all three, bring them to the little shell circle in the Cove.',
+    path: '/audio/voice/coral/coral-short-6e01a02d7c38.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'The tide leaves clues everywhere if you know where to look.',
+    path: '/audio/voice/coral/coral-short-d05e7c7b5ca8.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: 'I sort beach treasures by the sound they make in my pocket.',
+    path: '/audio/voice/coral/coral-short-f14158b0d603.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'The permanent light trail makes the Grove easy to find without making the Woods feel less mysterious.',
+    path: '/audio/voice/fern/fern-short-1e7ac3299f7b.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fireflies are terrible at standing in tidy lines.',
+    path: '/audio/voice/fern/fern-short-3d722822dbd3.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'The lantern plant still opens when the fireflies gather. I think it likes having company.',
+    path: '/audio/voice/fern/fern-short-586bdf7f23a4.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Your little Firefly Lantern is the take-home version. The Grove is the enormous version.',
+    path: '/audio/voice/fern/fern-short-82f312420491.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'The Woods are never really quiet. You just have to listen smaller.',
+    path: '/audio/voice/fern/fern-short-8af8a576b1a1.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'The fireflies are not rushing us. That is usually a clue in itself.',
+    path: '/audio/voice/fern/fern-short-8e19943fb85c.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Mooncaps glow brightest when the path gets dark.',
+    path: '/audio/voice/fern/fern-short-a71ddb0da8be.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Patient lights first, friendly old tree second, then the lantern plant inside the Grove.',
+    path: '/audio/voice/fern/fern-short-aed74b9582b3.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'The little trail is still shining. The Woods decided this secret can stay findable.',
+    path: '/audio/voice/fern/fern-short-cc976ee531cf.mp3',
+  },
+  {
+    speakerId: 'resident:quill',
+    text: 'A good library should have quiet corners, bright lamps and at least one cushion that is impossible to sit on neatly.',
+    path: '/audio/voice/quill/quill-short-422c7df4db2d.mp3',
+  },
+  {
+    speakerId: 'resident:quill',
+    text: 'I keep the newest adventure cards near the round table so nobody has to reach too high.',
+    path: '/audio/voice/quill/quill-short-476e71c4c3f5.mp3',
+  },
+  {
+    speakerId: 'resident:quill',
+    text: 'Every shelf has a story, but the best ones are the stories you bring back with you.',
+    path: '/audio/voice/quill/quill-short-d38f2d9d864c.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'I’m leaving the flags up so you can race again whenever you like.',
+    path: '/audio/voice/skipper/skipper-short-2301e9526a67.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'Shoreline Surge is ready! Enter the Starlight Beach Cup clubhouse beside Star Dunes.',
+    path: '/audio/voice/skipper/skipper-short-77f20355d30f.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'Start with the striped marker high in Star Dunes. It whistles when the breeze is right.',
+    path: '/audio/voice/skipper/skipper-short-7d864541bb6c.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'Find both wind clues, then bring them back to my route sketch in Star Dunes.',
+    path: '/audio/voice/skipper/skipper-short-8cb19df61e22.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'A kite is just a flag that decided to go exploring.',
+    path: '/audio/voice/skipper/skipper-short-9300b672f559.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'If the dune marker points seaward, keep following the wind all the way to Moonlit Point.',
+    path: '/audio/voice/skipper/skipper-short-98110afa455d.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'The dune marker and Moonlit Point make a very wiggly pair. Exactly what I hoped for.',
+    path: '/audio/voice/skipper/skipper-short-9ce3b1eca2d7.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'If the wind changes, the whole game changes. That is the fun bit.',
+    path: '/audio/voice/skipper/skipper-short-a938535f503b.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: 'Want to help test a sand track? Look for my route sketch in Star Dunes.',
+    path: '/audio/voice/skipper/skipper-short-b79413ed5703.mp3',
+  },
   {
     speakerId: 'resident:echo',
     text: 'The egg is cracking! Go straight to the Cottage and check the nest.',
@@ -375,6 +576,103 @@ export const SHORT_VOICE_BINDINGS: readonly VoiceBinding[] = [
  * until present; generic runtime short-line aliases deliberately have no voice
  * entry unless explicitly frozen in SHORT_VOICE_BINDINGS. Assets are static, local, and demand-loaded by the shared audio owner.
  */
+// Exact authored choice prompts and their optional response lines. Player button
+// labels are not spoken, and a runtime node must have the appropriate kind.
+export const CHOICE_VOICE_BINDINGS: readonly (VoiceBinding & {
+  kind: 'choice' | 'choice-follow-up';
+})[] = [
+  {
+    speakerId: 'resident:quill',
+    text: 'Quill closes a little blue book around a silver bookmark. “Looking for a story or just a quiet corner?”',
+    path: '/audio/voice/quill/quill-choice-f0e3c9d60788.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:quill',
+    text: 'The newest Valley story cards live with the rest of the library now. I like watching the shelves fill up with adventures that really happened.',
+    path: '/audio/voice/quill/quill-choice-follow-up-9d398a242be5.mp3',
+    kind: 'choice-follow-up',
+  },
+];
+
+export const LEGACY_NPC_VOICE_BINDINGS: readonly VoiceBinding[] = [
+  {
+    speakerId: 'resident:coral',
+    text: '🐚 Coral: “The three-shell story is still at the Cove, and Twinkle & Thread has copied its pattern onto a new ribbon.”',
+    path: '/audio/voice/coral/coral-legacy-npc-feedback-933e0ffa8817.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: '🐚 Coral: “You found all three! Try arranging them in the glowing circle just above Shell Cove.”',
+    path: '/audio/voice/coral/coral-legacy-npc-feedback-c06b29cc6565.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: '🐚 Coral: “Three unusual shells keep turning up around the beach. Find the Sunrise Spiral, Moon-speckle and Wave-fan, then bring all three to my shell circle.”',
+    path: '/audio/voice/coral/coral-legacy-npc-feedback-d66d36ba8e46.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: '🐚 Coral: “One shell is near the Cove, one likes the tide pools and one hides towards Moonlit Point. Bring all three to the shell circle.”',
+    path: '/audio/voice/coral/coral-legacy-npc-feedback-e3374916d4ed.mp3',
+  },
+  {
+    speakerId: 'resident:coral',
+    text: '🐚 Coral: “That arrangement is perfect. Keep the shells, they are yours. I have left the story circle here, and my beachcombing basket is ready whenever you want it.”',
+    path: '/audio/voice/coral/coral-legacy-npc-feedback-e9da0db8a71c.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fern: “One last clue. Inside Firefly Grove there is a lantern plant the lights keep circling. I think that is what they wanted us to find.”',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-19ee8449c22f.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fern: “Start at Lantern Clearing. The fireflies that hover in a tidy line are the ones we want.”',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-2a6b4bed48be.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fern: “The lights stopped beside the oldest friendly-looking tree. Give its bark a gentle touch and listen.”',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-87c65474d78b.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fern points beyond Lantern Clearing. “Those fireflies keep waiting for us instead of flying away. Follow the patient lights first, then see what they are trying to show us.” ✨🌿',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-d51efa3fb16e.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fern watches the permanent light trail. “They remember the way now. Even when the Woods changes, those little lights keep the Grove feeling close.”',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-d66ed724a48b.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: '🪁 Skipper: “The striped wind marker is high in Star Dunes. Listen for the one that whistles.”',
+    path: '/audio/voice/skipper/skipper-legacy-npc-feedback-0e57cc7c3aab.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: '🪁 Skipper: “Shoreline Surge is ready! Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race.”',
+    path: '/audio/voice/skipper/skipper-legacy-npc-feedback-7728aee672cd.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: '🪁 Skipper: “The marker chose the sea breeze. Follow it to Moonlit Point and look for the place where two breezes meet.”',
+    path: '/audio/voice/skipper/skipper-legacy-npc-feedback-8ad6e3875ec6.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: '🪁 Skipper: “Help me test a shoreline route! Start with the striped marker in Star Dunes. If it whistles, follow the breeze to Moonlit Point.”',
+    path: '/audio/voice/skipper/skipper-legacy-npc-feedback-c9ff81e6c727.mp3',
+  },
+  {
+    speakerId: 'resident:skipper',
+    text: '🪁 Skipper: “Fancy another go at Shoreline Surge? Enter the Starlight Beach Cup clubhouse beside Star Dunes.”',
+    path: '/audio/voice/skipper/skipper-legacy-npc-feedback-e25130265e9e.mp3',
+  },
+];
+
 export const VOICE_BINDINGS: Readonly<Record<string, VoiceBinding>> = {
   'dialogue:pebble-odd-things-followup|dialogue-node:pebble-odd-things-followup-1': {
     speakerId: 'character:pebble',
@@ -792,10 +1090,9 @@ export function resolveVoiceBinding(
   dialogueId: string,
   node: DialogueNode,
   bindings: Readonly<Record<string, VoiceBinding>> = VOICE_BINDINGS,
-  catalogue: readonly AudioCatalogueEntry[] = AUDIO_CATALOGUE,
+  catalogue: readonly AudioCatalogueEntry[] = VOICE_CATALOGUE,
 ): string | null {
   const text = node.type === 'line' ? node.text : node.prompt;
-  if (dialogueId === 'dialogue:world-conversation-choice') return null;
   const binding =
     dialogueId === 'dialogue:world-conversation-short'
       ? String(node.id) === 'world-conversation:short-line' && node.type === 'line'
@@ -803,13 +1100,38 @@ export function resolveVoiceBinding(
             (candidate) => candidate.speakerId === node.speakerId && candidate.text === text,
           )
         : undefined
-      : bindings[`${dialogueId}|${node.id}`];
+      : dialogueId === 'dialogue:world-conversation-choice'
+        ? CHOICE_VOICE_BINDINGS.find(
+            (candidate) =>
+              candidate.speakerId === node.speakerId &&
+              candidate.text === text &&
+              (candidate.kind === 'choice'
+                ? node.type === 'choice' && String(node.id) === 'world-conversation:short-choice'
+                : node.type === 'line' &&
+                  /^world-conversation:short-choice:follow-up:\d+$/.test(String(node.id))),
+          )
+        : bindings[`${dialogueId}|${node.id}`];
   if (
     binding?.speakerId !== node.speakerId ||
     binding.text !== text ||
     !/^\/audio\/voice\/[a-z0-9/-]+\.mp3$/.test(binding.path)
   )
     return null;
+  const id = `voice:${binding.path.slice('/audio/voice/'.length, -4)}`;
+  return catalogue.some((asset) => asset.id === id && asset.path === binding.path)
+    ? binding.path
+    : null;
+}
+
+export function resolveLegacyNpcVoiceBinding(
+  speakerId: string,
+  text: string,
+  catalogue: readonly AudioCatalogueEntry[] = VOICE_CATALOGUE,
+): string | null {
+  const binding = LEGACY_NPC_VOICE_BINDINGS.find(
+    (item) => item.speakerId === speakerId && item.text === text,
+  );
+  if (!binding || !/^\/audio\/voice\/[a-z0-9/-]+\.mp3$/.test(binding.path)) return null;
   const id = `voice:${binding.path.slice('/audio/voice/'.length, -4)}`;
   return catalogue.some((asset) => asset.id === id && asset.path === binding.path)
     ? binding.path

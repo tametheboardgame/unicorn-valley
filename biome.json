@@ -10,6 +10,8 @@
       "**",
       "!dist",
       "!src/generated/audioCatalogue.ts",
+      "!src/generated/voiceCatalogue.ts",
+      "!src/generated/worldAudioCatalogue.ts",
       "!public/stories/catalogue.json"
     ]
   },

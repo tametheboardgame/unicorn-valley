@@ -1,6 +1,6 @@
 import '../../settingsAudioControls.css';
 import type Phaser from 'phaser';
-import { MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
+import { MUSIC_CATALOGUE } from '../../generated/worldAudioCatalogue';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { CanvasDomOverlayBridge, type CanvasDomOverlayPlacement } from './CanvasDomOverlayBridge';
 import { musicSettingsControlTop } from './MusicSettingsLayout';

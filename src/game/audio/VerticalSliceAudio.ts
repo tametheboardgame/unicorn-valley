@@ -10,7 +10,7 @@ import {
   resolveMusicContext,
   resolveSfxAsset,
 } from '../../content/audioBindings';
-import { type AudioCatalogueEntry, MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
+import { type AudioCatalogueEntry, MUSIC_CATALOGUE } from '../../generated/worldAudioCatalogue';
 import {
   type AudioSettings,
   type AudioSettingsStore,
@@ -114,6 +114,7 @@ export class VerticalSliceAudio {
   private activeAmbience: readonly AmbienceLayer[] = [];
   private ambienceSpatialGains: Partial<Record<AmbienceAssetId, number>> = {};
   private activeVoice: HTMLAudioElement | null = null;
+  private activeVoiceOwner: object | null = null;
   private readonly fadingTracks = new Set<HTMLAudioElement>();
   private readonly activeEffects = new Map<HTMLAudioElement, VerticalSliceSfx>();
   private readonly semanticSfx = new SemanticSfxCoalescer();
@@ -291,7 +292,7 @@ export class VerticalSliceAudio {
   }
 
   /** Play only a locally catalogued voice clip. No provider calls or dynamic speech. */
-  public playVoice(path: string): boolean {
+  public playVoice(path: string, owner?: object): boolean {
     this.stopVoice();
     if (
       typeof Audio === 'undefined' ||
@@ -312,6 +313,7 @@ export class VerticalSliceAudio {
       if (this.activeVoice === voice) this.stopVoice();
     };
     this.activeVoice = voice;
+    this.activeVoiceOwner = owner ?? null;
     voice.addEventListener('ended', release, { once: true });
     voice.addEventListener('error', release, { once: true });
     void voice.play().then(() => {
@@ -324,10 +326,12 @@ export class VerticalSliceAudio {
     return true;
   }
 
-  public stopVoice(): void {
+  public stopVoice(owner?: object): void {
+    if (owner && this.activeVoiceOwner !== owner) return;
     const voice = this.activeVoice;
     if (!voice) return;
     this.activeVoice = null;
+    this.activeVoiceOwner = null;
     voice.pause();
     if (this.musicElement) this.musicElement.volume = this.musicElementTargetVolume();
   }

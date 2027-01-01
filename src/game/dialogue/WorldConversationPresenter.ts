@@ -221,12 +221,9 @@ export class WorldConversationPresenter {
     const dialogueId = active.session.getDialogueId();
     // Keep the expanding exact-text binding registry out of first-playable
     // assets. Only frozen, exact text matches may play authored short-line audio.
-    const voicePath =
-      dialogueId === 'dialogue:world-conversation-choice'
-        ? null
-        : import('../../content/voiceBindings').then(({ resolveVoiceBinding }) =>
-            resolveVoiceBinding(dialogueId, node),
-          );
+    const voicePath = import('../../content/voiceBindings').then(({ resolveVoiceBinding }) =>
+      resolveVoiceBinding(dialogueId, node),
+    );
     active.card.show(node, speakerName, (choice) => this.choose(choice), voicePath);
     this.syncSupportingPortrait(active, node.speakerId);
   }

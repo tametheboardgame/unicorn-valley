@@ -112,9 +112,16 @@ export default defineConfig({
             // separate chunks. The generated audio catalogue is already needed by
             // playback at startup; co-locate it while keeping voice scripts lazy.
             // None of these modules imports any deferred gameplay.
+            // The growing local voice metadata travels only when a dialogue actually
+            // needs it; group the generated voice data with its existing lazy resolver.
+            {
+              name: 'voiceBindings',
+              test: /src[\\/](?:content[\\/]voiceBindings|generated[\\/]voiceCatalogue)\.ts$/,
+              priority: 15,
+            },
             {
               name: 'game-core-shared',
-              test: /src[\\/](?:generated[\\/]audioCatalogue|content[\\/]r5RaceIds|game[\\/](?:minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/](?:SceneCompositionContract|SceneLifecycleScope)|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|CrystalBrookMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
+              test: /src[\\/](?:generated[\\/]worldAudioCatalogue|content[\\/]r5RaceIds|game[\\/](?:audio[\\/]LegacyNpcSpeech|minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/](?:SceneCompositionContract|SceneLifecycleScope)|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|CrystalBrookMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
               priority: 10,
             },
           ],

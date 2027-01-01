@@ -199,6 +199,27 @@ describe('VerticalSliceAudio visibility continuity', () => {
     await Promise.resolve();
   });
 
+  it('never lets expiring NPC feedback cancel a newer dialogue owner', () => {
+    vi.stubGlobal('Audio', FakeAudioElement);
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
+    const feedback = {};
+    const otherFeedback = {};
+    expect(audio.playVoice('/audio/voice/fern/first.mp3', feedback)).toBe(true);
+    const first = requiredAudio(0);
+    audio.stopVoice(otherFeedback);
+    expect(first.paused).toBe(false);
+    expect(audio.playVoice('/audio/voice/quill/second.mp3')).toBe(true);
+    const next = requiredAudio(1);
+    expect(first.paused).toBe(true);
+    audio.stopVoice(feedback);
+    expect(next.paused).toBe(false);
+    audio.stopVoice();
+    expect(next.paused).toBe(true);
+    expect(audio.playVoice('/audio/voice/fern/third.mp3', feedback)).toBe(true);
+    audio.stopVoice(feedback);
+    expect(requiredAudio(2).paused).toBe(true);
+  });
+
   it('waits for browser audio unlock before decoding spatial ambience', () => {
     vi.stubGlobal('Audio', FakeAudioElement);
     const audio = new VerticalSliceAudio(new AudioSettingsStore(null), (scene) =>

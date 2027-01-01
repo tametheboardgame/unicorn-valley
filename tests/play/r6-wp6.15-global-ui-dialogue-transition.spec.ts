@@ -1225,3 +1225,148 @@ for (const route of RESIDENT_BATCH_ONE_ROUTES) {
       .toBe(true);
   });
 }
+
+async function traceResidentSpeech(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const clips: HTMLAudioElement[] = [];
+    const native = window.Audio;
+    window.Audio = new Proxy(native, {
+      construct(target, args) {
+        const element = Reflect.construct(target, args) as HTMLAudioElement;
+        clips.push(element);
+        return element;
+      },
+    });
+    (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] }).__castVoiceElements =
+      clips;
+  });
+}
+
+async function waitForSpeech(page: Page, path: string): Promise<void> {
+  await page.waitForFunction((expected) => {
+    const clips =
+      (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+        .__castVoiceElements ?? [];
+    return clips.some(
+      (clip) => clip.src.endsWith(expected) && !clip.paused && clip.currentTime > 0,
+    );
+  }, path);
+}
+
+async function assertSpeechStopped(page: Page, path: string): Promise<void> {
+  await expect
+    .poll(() =>
+      page.evaluate((expected) => {
+        const clips = (
+          (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+            .__castVoiceElements ?? []
+        ).filter((clip) => clip.src.endsWith(expected));
+        return clips.length > 0 && clips.every((clip) => clip.paused);
+      }, path),
+    )
+    .toBe(true);
+}
+
+test('SOUND-04 resident Quill real storykeeper choice and follow-up use exact speech', async ({
+  page,
+}) => {
+  test.setTimeout(75_000);
+  await seedPipReady(page, false, { worldFlags: { 'flag:atmosphere-time-manual-morning': true } });
+  await traceResidentSpeech(page);
+  await page.goto('/?diagnostics=1');
+  await waitForDiagnostics(page);
+  await waitForScene(page, 'TitleScene');
+  const scene = 'VillageInteriorScene';
+  await page.evaluate(() => {
+    const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+      .__UNICORN_VALLEY_DIAGNOSTICS__;
+    api?.startScene('VillageInteriorScene', { interiorId: 'library' });
+  });
+  await waitForScene(page, scene);
+  await positionPlayer(page, scene, 600, 760);
+  await waitForTalkTarget(page, scene, 'Quill');
+  await page.keyboard.press('KeyE');
+  const first = '/audio/voice/quill/quill-choice-f0e3c9d60788.mp3';
+  const follow = '/audio/voice/quill/quill-choice-follow-up-9d398a242be5.mp3';
+  await waitForSpeech(page, first);
+  expect(namedObject(await sceneSnapshot(page, scene), 'dialogue-production-body').text).toBe(
+    'Quill closes a little blue book around a silver bookmark. “Looking for a story or just a quiet corner?”',
+  );
+  await page.keyboard.press('4');
+  await waitForSpeech(page, follow);
+  expect(namedObject(await sceneSnapshot(page, scene), 'dialogue-production-body').text).toBe(
+    'The newest Valley story cards live with the rest of the library now. I like watching the shelves fill up with adventures that really happened.',
+  );
+  await assertSpeechStopped(page, first);
+  await page.keyboard.press('Escape');
+  await waitForHiddenObject(page, scene, 'dialogue-production-panel');
+  await assertSpeechStopped(page, follow);
+});
+
+const RESIDENT_LEGACY_ROUTES = [
+  {
+    name: 'Fern',
+    route: 'woods',
+    scene: 'WhisperingWoodsScene',
+    x: 2850,
+    y: 1150,
+    prompt: 'Listen with Fern',
+    caption: 'Follow the patient lights first',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-d51efa3fb16e.mp3',
+  },
+  {
+    name: 'Coral',
+    route: 'beach',
+    scene: 'StarlightBeachScene',
+    x: 900,
+    y: 1050,
+    prompt: 'Talk to Coral',
+    caption: 'Three unusual shells keep turning up',
+    path: '/audio/voice/coral/coral-legacy-npc-feedback-d66d36ba8e46.mp3',
+  },
+  {
+    name: 'Skipper',
+    route: 'beach',
+    scene: 'StarlightBeachScene',
+    x: 2400,
+    y: 940,
+    prompt: 'Talk to Skipper',
+    caption: 'Help me test a shoreline route',
+    path: '/audio/voice/skipper/skipper-legacy-npc-feedback-c9ff81e6c727.mp3',
+  },
+] as const;
+
+for (const route of RESIDENT_LEGACY_ROUTES) {
+  test(`SOUND-04 resident ${route.name} actual non-modal quest feedback speaks and stops on scene departure`, async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    await seedPipReady(page, false, {
+      worldFlags: { 'flag:atmosphere-time-manual-morning': true },
+    });
+    await traceResidentSpeech(page);
+    await page.goto(`/?scene=${route.route}&diagnostics=1`);
+    await waitForDiagnostics(page);
+    await waitForScene(page, route.scene);
+    await positionPlayer(page, route.scene, route.x, route.y);
+    await page.waitForFunction(
+      ({ scene, prompt }) => {
+        const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
+          .__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api
+          ?.namedObjects(scene, 'exploration-interaction-prompt-label')
+          .objects.some((o) => o.visible && o.text === prompt);
+      },
+      { scene: route.scene, prompt: route.prompt },
+    );
+    await page.keyboard.press('KeyE');
+    await waitForSpeech(page, route.path);
+    expect(
+      (await sceneSnapshot(page, route.scene)).objects.some(
+        (o) => o.visible && o.text?.includes(route.caption),
+      ),
+    ).toBe(true);
+    await startScene(page, 'TitleScene');
+    await assertSpeechStopped(page, route.path);
+  });
+}
