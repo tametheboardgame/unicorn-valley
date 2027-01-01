@@ -87,26 +87,53 @@ function oven(b) {
   path(door, grad(170, 326, '#352139', '#772732', '#fc6238', '#ffb42f'), dark, 6);
   for (let j = 0; j < 9; j++)
     at(750, 257, () => line('M0 -106V-119', dark, 4), (j - 4) * 0.34, 1.12, 1);
-  for (let j = 0; j < 8; j++)
-    at(
-      661 + j * 24,
-      313,
-      () => {
-        path(
-          'M-18 0Q-32 -16 -6 -39Q-9 -63 9 -92Q5 -51 20 -39Q33 -11 19 0Z',
-          grad(-92, 0, '#fa4929', '#ffbf36', '#fff79d'),
-        );
-        path('M-12 0Q-21 -15 7 -52Q5 -16 16 -9L12 0Z', '#fffd9e');
-      },
-      0,
-      1,
-      b.rand() * 0.55 + 0.45,
-    );
   trim(b, 603, 313, 294, 25);
   glow(750, 294, 175, '#ffad4c60', 0.7);
   oval(750, 141, 38, 35, '#87334c', dark, 5);
   for (let i = 0; i < 12; i++) at(750, 140, () => star(0, 27, 8, rim), (i * b.tau) / 12);
   jewel(b, 750, 140, 18);
+}
+
+// Paint just the opening above the sill. Integer wave counts keep the
+// last frame flowing into the first, including each rising ember.
+export function hearth(b, phase) {
+  const { at, path, grad, oval, glow, tau } = b;
+  const t = phase * tau;
+  const wave = Math.sin;
+  for (let row = 0; row < 2; row++) {
+    const count = row ? 7 : 8;
+    for (let i = 0; i < count; i++) {
+      const x = (row ? 21 : 12) + i * 17;
+      const clock = t + i * 1.9 + row;
+      const height = (row ? 33 : 56) + 10 * wave(clock * 2) + 6 * wave(clock * 3 + i);
+      const tip = 6 * wave(clock * 2 + 0.7) + 3 * wave(clock * 3);
+      const curl = 5 * wave(clock * 2 - 1);
+      at(
+        x,
+        88,
+        () => {
+          path(
+            `M-11 0 C-17 -22 ${curl + 2} -28 ${tip} -60 C${tip + 17} -37 2 -30 10 -20 Q16 -9 10 0Z`,
+            row
+              ? grad(-60, 0, '#ffbe39', '#fff28a', '#fffad3')
+              : grad(-60, 0, '#ff5227', '#ff9c21', '#ffe470'),
+          );
+          if (row) path(`M-7 0 Q-9 -13 ${curl} -37 Q1 -20 9 0Z`, '#fffadb');
+        },
+        0,
+        1,
+        height / 60,
+      );
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    const rise = (phase + i / 6) % 1;
+    const x = 23 + i * 19 + 5 * wave(t + i);
+    const y = 61 - rise * (i === 0 || i === 5 ? 40 : 54);
+    const size = Math.sin(rise * Math.PI);
+    glow(x, y, 7 * size + 0.1, '#ffb629bb');
+    oval(x, y, size * 1.35, size * 2.4, '#fff3a4', null, 0, wave(t + i) * 0.42);
+  }
 }
 
 function floor(b, bake) {

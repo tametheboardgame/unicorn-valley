@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { waitForNamedObject } from '../support/browserDiagnostics';
+import { setArcadeSpritePosition, waitForNamedObject } from '../support/browserDiagnostics';
 import { tapWorldPoint } from '../support/starlightWorld';
 
 interface DiagnosticObject {
@@ -10,6 +10,7 @@ interface DiagnosticObject {
   bodyWidth: number | null;
   bodyHeight: number | null;
   visible: boolean;
+  flipX: boolean;
   textureKey: string | null;
 }
 interface DiagnosticScene {
@@ -652,6 +653,7 @@ test.describe('Sunbeam shop artwork', () => {
   test('tapping the cupcake stack walks to its own illustrated tray', async ({ page }) => {
     await page.goto('/?diagnostics=1');
     await startInterior(page, 'bakery');
+    await waitForNamedObject(page, key, 'village-interior:bakery:oven-fire');
     await waitForNamedObject(page, key, 'village-interior:bakery:cupcake-display');
     await tapWorldPoint(page, key, { x: 420, y: 622 }, true);
     await waitForNamedObject(page, key, 'bakery-shop-title');
@@ -690,6 +692,22 @@ test.describe('Sunbeam shop artwork', () => {
     });
   }
 
+  test('the Try on button leaves the player visible in front of the mirror', async ({ page }) => {
+    await page.goto('/?diagnostics=1');
+    await startInterior(page, 'accessory-shop');
+    await waitForNamedObject(page, key, 'village-interior:accessory-shop:mirror');
+    await setArcadeSpritePosition(page, key, 'world-player-unicorn', 1190, 815);
+    await waitForNamedObject(page, key, 'village-interior:accessory-shop:reflection');
+    // The fixed touch action starts at y=490 on the 720px game canvas.
+    await expect
+      .poll(async () => {
+        const scene = (await snapshot(page)).scenes.find((s) => s.key === key);
+        const player = scene?.objects.find((o) => o.name === 'world-player-unicorn');
+        return scene && player ? player.y - scene.camera.scrollY : Infinity;
+      })
+      .toBeLessThan(480);
+  });
+
   test('the boutique mirror reflects the approaching player and opens the fitting view', async ({
     page,
   }) => {
@@ -706,10 +724,13 @@ test.describe('Sunbeam shop artwork', () => {
     const view = await objects();
     const player = view.find((o) => o.name === 'world-player-unicorn');
     expect(player?.textureKey).toBeTruthy();
+    expect(typeof player?.flipX).toBe('boolean');
+    expect(view.find((o) => o.name === reflection)?.x).toBeLessThan(1190);
     for (const name of [reflection, 'twinkle-fitting-portrait']) {
       expect(view.find((o) => o.name === name)).toMatchObject({
         visible: true,
         textureKey: player?.textureKey,
+        flipX: player?.flipX,
       });
     }
   });

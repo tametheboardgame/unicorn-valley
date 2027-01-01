@@ -8,7 +8,7 @@ parallel_safe: false
 human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, positive Cottage and Sunbeam Village feedback, resident, wayfinding and shop reviews, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering. Sunbeam Village atlas, scenery bounds, shop depth, gate collisions, garden, fountain repair, touch tour and player gait. Bakery and boutique displays, product art, sale, fitting, preview isolation, motion, routing around stationary shopkeepers and return.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering. Sunbeam Village atlas, scenery bounds, shop depth, gate collisions, garden, fountain repair, touch tour and player gait. Bakery and boutique displays, product art, sale, fitting, reflection direction, touch framing, preview isolation, oven motion, routing around stationary shopkeepers and return.
 ---
 
 # World art and interaction quality
@@ -127,7 +127,7 @@ The pinned Phaser 4.2.1 Arcade shader compared an interpolated texture slot with
 
 ## Sunbeam shops
 
-[Matched tablet views](evidence/wp08b-shops.jpg) · [Previous Village draft CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53015454838)
+[Initial tablet views](evidence/wp08b-shops.jpg) · [Previous Village draft CI](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53015454838)
 
 The Village exterior received positive feedback on `aa4d9310`. Its selected draft checks passed. The shop comparison starts with that work on top of main #474 (`cd53762f`). The Firefly test keeps the current input waits and the World clock and return checks. All four Firefly cases passed locally. No Story House content changes.
 
@@ -139,11 +139,20 @@ On the Everhorn branch preview open `/?diagnostics=1&visit=bakery&tour=shops`. T
 
 ### Shop rendering and checks
 
-- Rebuild with `node scripts/artwork/moonflower/build.mjs shops`. One 2048 × 1360 sheet holds 44 frames, 471 KiB WebP plus 15 KiB frame data, 10.625 MiB decoded RGBA. The first shop loads it. Both shops reuse it until the game closes. The homes, service rooms and library do not request it. A second bake gave identical files.
-- At the same entrance on a 1024 × 768 touch profile in software Chromium, the Bakery went from 156 to 111 scene objects, 299 to 46 fills and 128 to 56 strokes per frame. Image draws rose from 25 to 42. Twinkle & Thread went from 114 to 96 objects, 103 to 51 fills and 78 to 57 strokes. Image draws rose from 21 to 30. Bakery → Village → boutique → Village → Bakery requested the sheet once. Returning gave the same object and drawing counts. These are rendering costs, not hardware frame rates.
+- Rebuild with `node scripts/artwork/moonflower/build.mjs shops`. With the oven animation the 2048 × 1510 sheet holds 64 frames, 574 KiB WebP plus 21.4 KiB frame data, 11.80 MiB decoded RGBA. The animation adds 103 KiB WebP and 1.17 MiB decoded. The first shop loads it. Both shops reuse it until the game closes. The homes, service rooms and library do not request it. A second bake gave identical files.
+- Before the oven animation, at the same entrance on a 1024 × 768 touch profile in software Chromium, the Bakery went from 156 to 111 scene objects, 299 to 46 fills and 128 to 56 strokes per frame. Image draws rose from 25 to 42. Twinkle & Thread went from 114 to 96 objects, 103 to 51 fills and 78 to 57 strokes. Image draws rose from 21 to 30. Bakery → Village → boutique → Village → Bakery requested the sheet once. Returning gave the same object and drawing counts. These are rendering costs, not hardware frame rates.
 - Local browser coverage includes opening from the street, counter dialogue, mixed sale and reload, Maple’s Wobbly Cake, touch navigation to the cupcakes and mirror, physical colliders, Bag, settings, book, Map and safe returns. The disposable touch tour preserved a pre-existing local save sentinel through buying, fitting and reload. Keep physical tablet review and production approval separate.
 - The production build, 1,355 unit tests, architecture checks and static smoke passed. Startup was 546.0 KiB gzip of 560, with a largest lazy chunk of 31.4 KiB of 32 and 111 chunks of 112. Switching reduced motion on and off through Settings gave five, one and five distinct cake samples over three equal windows.
 - The tablet and phone walking and Gallop checks passed, including constrained timing and the 30 Hz Continue check. Transition timing on local software Chromium varied without visiting either shop. Sunbeam entered in 537.4 and 597.9 ms. One Brook transition frame took 602.8 ms against the 500 ms ceiling. The next run stopped earlier at Meadow with settled p95 of 122.5 ms against 120 ms (48.7 ms on the first pass). Check against the previous build, CI and real hardware. All budgets remain unchanged.
+
+### Oven and mirror follow-up
+
+The [selected shop checks](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53121929780) passed on `940841d9` before this change.
+
+- Turn both ways in front of the back wall in Twinkle & Thread. The reflection now moves across the glass with the player. It shares the player’s facing and appearance in the room and the fitting view. The camera eases down on the mirror side so the fixed Try on button leaves the player visible.
+- Walk up to Cinnamon. Two layers of flame and rising embers share one sprite with 20 painted frames at 16 fps. Only the Bakery plays the animation. The flame holds its first frame with reduced motion and resumes on a settings change. No redraw or texture creation is needed to animate it.
+- On a 1024 × 768 touch profile, five samples of the oven gave five different images with motion on, one with reduced motion and five after switching back. The mirror tracked both directions and the fitting portrait matched the player. The tour left the isolated save sentinel intact.
+- All 12 selected shop browser checks passed locally, including physical collision, tap routes, touch clearance and fitting. The production build, architecture, format, lint, static smoke and bundle gates passed with existing lint warnings. Startup stayed at 546.0 KiB gzip. In a separate Canvas check, Bakery → Village → boutique → Village → Bakery reused the same texture with one WebP request. The Bakery had 112 scene objects on both visits, one extra for the fire. Timing under concurrent software rendering is unsuitable for a device performance claim.
 
 ### Across the shop floor
 

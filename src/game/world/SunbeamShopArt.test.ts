@@ -11,6 +11,13 @@ describe('Sunbeam shop paintings', () => {
     expect(pictures.sort()).toEqual(stock.map((item) => item.itemId).sort());
   });
 
+  it('packs a complete oven cycle with a fixed base for the flames', () => {
+    for (let i = 0; i < 20; i++) {
+      const key = `hearth-${String(i).padStart(2, '0')}`;
+      expect(frames).toHaveProperty([key, 'sourceSize'], { w: 144, h: 88 });
+    }
+  });
+
   it('leaves a sampling margin between untrimmed frames', () => {
     const entries = Object.entries(frames);
     for (const [index, [name, { frame: a, sourceSize }]] of entries.entries()) {

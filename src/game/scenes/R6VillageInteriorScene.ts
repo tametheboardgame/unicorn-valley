@@ -206,7 +206,7 @@ export class VillageInteriorScene extends Phaser.Scene {
       playerPresentationScale: this.interiorId === 'library' ? 1 : 1.18,
     });
     this.runtime.create();
-    if (this.interiorId !== 'library')
+    if (this.interiorId !== 'library' && shop !== 'accessory-shop')
       this.cameras.main.setBounds(0, 0, map.width, map.roomShell.bottom + 36);
     if (this.interiorId === 'sunpetal-cottage') {
       // Frame the nook and seed shelf together. Following every step to the

@@ -68,9 +68,29 @@ export function paintShop(scene: Phaser.Scene, map: VillageInteriorDefinition) {
     picture('cake-table', x, 722, 779);
     const cake = picture('wobbly-cake', x, 720, 780).setScale(0.91, 0.77).setOrigin(0.5, 0.93);
     picture('magic-cake-dome', x, 642, 781).setScale(0.93, 0.78);
+    // One sprite local to the Bakery, with no repaint or new texture on a tick.
+    const fire = scene.add
+      .sprite(750, 313, atlas, 'hearth-00')
+      .setName(`${prefix}oven-fire`)
+      .setDepth(1.5)
+      .setOrigin(0.5, 1)
+      .setScale(1.5);
+    fire.anims.create({
+      key: 'flicker',
+      frames: scene.anims.generateFrameNames(atlas, {
+        prefix: 'hearth-',
+        start: 0,
+        end: 19,
+        zeroPad: 2,
+      }),
+      frameRate: 16,
+      repeat: -1,
+    });
     const settings = getBrowserAccessibilitySettingsStore();
+    const still = settings.load().reducedMotion;
+    if (!still) fire.play('flicker');
     const wobble = scene.tweens.add({
-      paused: settings.load().reducedMotion,
+      paused: still,
       targets: cake,
       angle: { from: -1.9, to: 1.9 },
       duration: 1350,
@@ -80,9 +100,13 @@ export function paintShop(scene: Phaser.Scene, map: VillageInteriorDefinition) {
     });
     const changeMotion = settings.subscribe(({ reducedMotion }) => {
       if (reducedMotion) {
+        fire.stop().setFrame('hearth-00');
         wobble.pause();
         cake.setAngle(0);
-      } else if (wobble.isPaused()) wobble.resume();
+      } else {
+        fire.play('flicker', true);
+        if (wobble.isPaused()) wobble.resume();
+      }
     });
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, changeMotion);
     picture('cafe-table', 1210, 827, 899);
@@ -112,7 +136,10 @@ export function frameShop(
   const frame = () => {
     if (!player.body) return;
     const lift = Phaser.Math.Clamp((player.y - 486) * 0.68, 0, 260);
-    camera.followOffset.y = Math.min(260, camera.followOffset.y + lift);
+    // Ease back to normal framing on the mirror side so the fixed Try on
+    // button doesn't hide the unicorn standing in front of the glass.
+    const byMirror = shop === 'accessory-shop' ? Phaser.Math.SmoothStep(player.x, 780, 1140) : 0;
+    camera.followOffset.y = Math.min(260, camera.followOffset.y + lift * (1 - byMirror));
     // At the doorway the currency counter can cover part of the baker's
     // name. Reveal it as soon as the whole plate clears the HUD.
     if (keeper && nameplate instanceof Phaser.GameObjects.Container) {
@@ -125,7 +152,8 @@ export function frameShop(
     scene.events.off(Phaser.Scenes.Events.POST_UPDATE, frame),
   );
   if (shop !== 'accessory-shop') return;
-  // One reflected image shares the player's current appearance and gait.
+  // The mirror is on the back wall. Left and right stay aligned with
+  // the player as they turn and walk across the glass.
   const reflection = scene.add
     .image(1190, 650, player.texture.key)
     .setName('village-interior:accessory-shop:reflection')
@@ -141,8 +169,8 @@ export function frameShop(
     if (reflection.texture !== player.texture) reflection.setTexture(player.texture.key);
     reflection
       .setDisplaySize(113, 93)
-      .setFlipX(!player.flipX)
-      .setPosition(1190 - dx * 0.046, 648 + dy * 0.055);
+      .setFlipX(player.flipX)
+      .setPosition(1190 + dx * 0.046, 648 + dy * 0.055);
   };
   scene.events.on(Phaser.Scenes.Events.POST_UPDATE, reflect);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
@@ -175,7 +203,7 @@ export function fittingPortrait(
   const pony = scene.add
     .image(x, 375, player.texture.key)
     .setDisplaySize(213, 175)
-    .setFlipX(!player.flipX)
+    .setFlipX(player.flipX)
     .setScrollFactor(0)
     .setName('twinkle-fitting-portrait');
   panel.add([mirror, pony]);

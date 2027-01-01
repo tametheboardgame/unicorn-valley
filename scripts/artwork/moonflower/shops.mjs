@@ -1,5 +1,5 @@
 import { stockPlates } from './shopstock.mjs';
-import { room, threshold } from './shoprooms.mjs';
+import { hearth, room, threshold } from './shoprooms.mjs';
 import {
   cabinet,
   pastryCase,
@@ -16,8 +16,15 @@ import {
 import { desk, rack, island, mirror } from './atelier.mjs';
 
 export function plates() {
+  const fireFrames = 20;
   return [
     ...stockPlates(),
+    ...Array.from({ length: fireFrames }, (_, i) => [
+      `hearth-${String(i).padStart(2, '0')}`,
+      144,
+      88,
+      (b) => hearth(b, i / fireFrames),
+    ]),
     ['bakery', 1000, 720, (b) => room(b, true)],
     ['accessory-shop', 1000, 720, (b) => room(b, false)],
     ['exit-gap', 394, 210, (b) => b.at(51, 40, () => threshold(b))],
