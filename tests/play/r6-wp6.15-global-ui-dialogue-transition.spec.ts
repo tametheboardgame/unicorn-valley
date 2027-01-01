@@ -259,7 +259,7 @@ test('ordinary Pip conversation stays in-world, stable and explicitly paced', as
   expect(namedObject(scene, 'dialogue-production-body').y).toBeGreaterThan(450);
   expect(namedObject(scene, 'dialogue-production-speaker-name').text).toBe('Pip');
   expect(namedObject(scene, 'dialogue-production-body').text).toBe(
-    "Poof! Oh! Hello! I'm Pip. I'm a glimmerling. Sorry about the smoke. I was practising a dramatic entrance!",
+    "Oh! Hello! I'm Pip. I'm a glimmerling. Sorry about the smoke. I was practising a dramatic entrance!",
   );
   expect(namedObject(scene, 'dialogue-production-continue-label').text).toBe('Continue');
   expect(hasVisibleNamedObject(scene, 'exploration-interaction-prompt')).toBe(false);
@@ -317,6 +317,53 @@ test('ordinary Pip conversation stays in-world, stable and explicitly paced', as
 
   await page.keyboard.press('KeyE');
   await waitForHiddenObject(page, 'MoonflowerGladeScene', 'dialogue-production-panel');
+});
+
+test('Pip welcome plays the authored voice and advancing cancels it', async ({ page }) => {
+  await seedPipReady(page);
+  await page.addInitScript(() => {
+    const elements: HTMLAudioElement[] = [];
+    const native = window.Audio;
+    window.Audio = new Proxy(native, {
+      construct(target, args) {
+        const element = Reflect.construct(target, args) as HTMLAudioElement;
+        elements.push(element);
+        return element;
+      },
+    });
+    (window as typeof window & { __pipVoiceElements?: HTMLAudioElement[] }).__pipVoiceElements =
+      elements;
+  });
+  await page.goto('/?diagnostics=1');
+  await waitForDiagnostics(page);
+  await openPipConversation(page);
+  await page.waitForFunction(() => {
+    const elements =
+      (window as typeof window & { __pipVoiceElements?: HTMLAudioElement[] }).__pipVoiceElements ??
+      [];
+    return elements.some(
+      (e) => e.src.includes('/audio/voice/pip/welcome-hello.mp3') && !e.paused && e.currentTime > 0,
+    );
+  });
+  await page.keyboard.press('KeyE');
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const elements =
+          (window as typeof window & { __pipVoiceElements?: HTMLAudioElement[] })
+            .__pipVoiceElements ?? [];
+        const voice = elements.filter((e) => e.src.includes('/audio/voice/pip/welcome-hello.mp3'));
+        return voice.length === 1 && voice.every((e) => e.paused);
+      }),
+    )
+    .toBe(true);
+  await expect
+    .poll(
+      async () =>
+        namedObject(await sceneSnapshot(page, 'MoonflowerGladeScene'), 'dialogue-production-body')
+          .text,
+    )
+    .toContain('Welcome to Moonflower Glade!');
 });
 
 test('supporting resident uses the shared dialogue family with production portrait identity', async ({

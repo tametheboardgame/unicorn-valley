@@ -78,6 +78,10 @@ export const AUDIO_CATALOGUE = [
     "id": "sfx:ui/ui-back",
     "path": "/audio/sfx/ui/ui-back.mp3"
   },
+  {
+    "id": "voice:pip/welcome-hello",
+    "path": "/audio/voice/pip/welcome-hello.mp3"
+  },
 ] as const satisfies readonly AudioCatalogueEntry[];
 
 export const MUSIC_CATALOGUE = AUDIO_CATALOGUE.filter((entry) => entry.id[0] === 'm');

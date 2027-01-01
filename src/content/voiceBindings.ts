@@ -10,7 +10,13 @@ export interface VoiceBinding {
  * Generic runtime short-line aliases deliberately have no voice entry.
  * Assets are static, local, and demand-loaded by the shared audio owner.
  */
-export const VOICE_BINDINGS: Readonly<Record<string, VoiceBinding>> = {};
+export const VOICE_BINDINGS: Readonly<Record<string, VoiceBinding>> = {
+  'dialogue:pip-welcome|dialogue-node:pip-welcome-hello': {
+    speakerId: 'character:pip',
+    text: "Oh! Hello! I'm Pip. I'm a glimmerling. Sorry about the smoke. I was practising a dramatic entrance!",
+    path: '/audio/voice/pip/welcome-hello.mp3',
+  },
+};
 
 export function resolveVoiceBinding(
   dialogueId: string,
