@@ -83,7 +83,7 @@
 #game-container > .settings-audio-select {
   appearance: none;
   min-height: 44px;
-  transform: translateY(-10px);
+  /* Position comes from MusicSettingsLayout; no unscaled legacy translation. */
   padding: 0 52px 0 18px;
   border: 3px solid var(--uv-ui-lavender-strong, #c192d5);
   border-radius: var(--uv-ui-control-radius, 16px);

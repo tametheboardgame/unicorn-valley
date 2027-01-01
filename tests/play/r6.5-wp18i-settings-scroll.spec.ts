@@ -27,9 +27,17 @@ test('Settings sections keep their controls and Done inside the panel without sc
   const read = async () =>
     (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === 'SettingsScene')
       ?.objects ?? [];
-  const done = (await read()).find(({ name }) => name === 'settings-done');
+  // The Settings panel stays at the same canvas size throughout this test.
+  // Reuse the latest observed tab targets instead of fetching a second snapshot
+  // and bounding box through clickNamedObject for every tab on a slow runner.
+  const initial = await getDiagnosticSnapshot(page);
+  const canvas = await page.locator('#game-container canvas').boundingBox();
+  if (!canvas || initial.width <= 0 || initial.height <= 0)
+    throw new Error('Settings canvas bounds unavailable');
+  let objects = initial.scenes.find(({ key }) => key === 'SettingsScene')?.objects ?? [];
+  const done = objects.find(({ name }) => name === 'settings-done');
   const pages = [
-    ['sound', ['muted', 'master-volume']],
+    ['sound', ['muted', 'master-volume', 'voice', 'voice-volume']],
     ['music', ['music', 'music-volume']],
     ['effects', ['ambience', 'ambience-volume', 'sfx', 'sfx-volume']],
     ['accessibility', ['reduced-motion', 'high-visibility', 'bag-animation']],
@@ -37,8 +45,15 @@ test('Settings sections keep their controls and Done inside the panel without sc
   ] as const;
 
   for (const [id, names] of pages) {
-    await clickNamedObject(page, 'SettingsScene', `settings-tab-${id}`);
-    const objects = await read();
+    const tab = objects.find(
+      ({ name, visible, interactive }) => name === `settings-tab-${id}` && visible && interactive,
+    );
+    if (!tab) throw new Error(`Interactive settings tab ${id} is not visible.`);
+    await page.mouse.click(
+      canvas.x + (tab.x / initial.width) * canvas.width,
+      canvas.y + (tab.y / initial.height) * canvas.height,
+    );
+    objects = await read();
     const visibleRows = objects.filter(
       ({ name, visible }) => visible && /^settings-row-(?!surface-).+(?<!-label)$/.test(name),
     );
