@@ -1,0 +1,142 @@
+name: Everhorn fixed conversations and finale voices
+on:
+  push:
+    branches: [agent/sound-final-fixed-voices-20270101]
+    paths: [.github/workflows/sound-final-fixed-voices.yml]
+permissions: {}
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/agent/sound-final-fixed-voices-20270101' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Generate approved original game assets only
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          mkdir -p game-audio
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEJTCCAo2gAwIBAgIUQsTkY3wL32m4a+YfuHhK+JVBMhkwDQYJKoZIhvcNAQEL
+          BQAwIjEgMB4GA1UEAwwXRXZlcmhvcm4gcGlsb3QgdHJhbnNmZXIwHhcNMjcwMTAx
+          MTE0NDIzWhcNMjcwMTE1MTE0NDIzWjAiMSAwHgYDVQQDDBdFdmVyaG9ybiBwaWxv
+          dCB0cmFuc2ZlcjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKxiwc6M
+          H4BDIbHcwq5I9AeQoK+BeGNSTH4iJcOKAZaTe8ydTqJ4QmD3MazqhJwkFrc9xpEM
+          1xQbbGR1dZHmieYPvMriA3pj3HCNaq2Z/+AV/+X8jdiIlWOpAeb5WyHpWJR38bXr
+          X1Ehvc95R9et9wd7JOQ8kwbXMXyDI8cYZcSEg1NLHkwLZYufwQgrZEz3wik/QnV/
+          x7wfObY/1V3Y+7ERzzBoeCKu73Ezj54HDnYR5T0naSrLPXp0LL+imd1J6NKgh42m
+          pHOx3jrbxFWG+884FmeGCo0n2zkyXKK20cmFxPOOxU4eBDZjXLdIpcAqU6RJEZTd
+          YemIxBjUDuOAXs7bhUmftq4Kk+2tntRbdLAM1DO9I6yy8zbsGTu+V3gwN1ELHIiy
+          SPD5AvQiSyrKFJ/wBXVX6LTYdrqQX/AwpEoGknDdBn69ibjLCHRlQtB+Sd7F0fkp
+          yq03dfkN421En+2XyBxunFb09rFcO1thrJ535VjxzEOCnx/WvMzykjWwuwIDAQAB
+          o1MwUTAdBgNVHQ4EFgQUjg+nAKaXM1TyLSM0pYt67cQVyGIwHwYDVR0jBBgwFoAU
+          jg+nAKaXM1TyLSM0pYt67cQVyGIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
+          AQsFAAOCAYEApSnwzD6nYo7E3I2t/gqwGHVXCYcYM8tNSMeNAqFhikN2yKJ831rA
+          IrA50svor72dQ9509SPONJe6AKIf333sKXk24Z++atrdlpGl20lFdyXLYZZUeAdy
+          E66EOp6/NiQmusSZfo/okBSlMet1IlbvcueXCmK8qRhmGBD6D5pCEasbOoZctO5P
+          JaqYijL04uPUu+OWjlBPR3FQ/w/gpmhPGLPhE1wQ4JW6SAGCRrk+6xlYRIw1m0Lc
+          7wYOV5i6GKS2xP/j3gzOoMvr/CKcVeqCDLp5P8seY6Nej1iaL12WBWdKOk524yjp
+          nIb97HjwapjY2UqE1D4yt9qMLvYGiwyH4ix5Nx5kRgQdNCHeHtj190JaKRO5N/KU
+          clrB3ZlfJ8xAMu4xaRcFwTwRj1UJbIWs5U96pE887r9U7dv9l526vpTRKB6MiB14
+          SDeLLe8fnYGBeQ+1DBSCNX38A7ksky8OUqOOvqjJyctNCq4b0y+cCDIZZQ9sYyif
+          p50smbL7Gxl7
+          -----END CERTIFICATE-----
+          PEM
+          python3 - <<'PY'
+          import json, os, sys, re, urllib.request, urllib.error, urllib.parse
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              sys.exit("Missing scoped secret.")
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path, payload=None):
+              try:
+                  headers={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+                  data=None if payload is None else json.dumps(payload).encode()
+                  if data is not None:
+                      headers["Content-Type"]="application/json"
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,headers=headers,data=data,method="GET" if data is None else "POST")
+                  with opener.open(req,timeout=70) as r:
+                      body=r.read(8_000_001)
+                      if len(body)>8_000_000:
+                          raise RuntimeError("Unexpected response size.")
+                      if payload is None:
+                          return json.loads(body)
+                      if r.headers.get_content_type() not in ("audio/mpeg","audio/mp3") or len(body)<1000:
+                          raise RuntimeError("Unexpected audio response.")
+                      cost=r.headers.get("character-cost")
+                      return body,int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("API HTTP "+str(exc.code)) from None
+              except (ValueError,OSError):
+                  raise RuntimeError("API connection/response error.") from None
+          def included_remaining():
+              sub=api("/v1/user/subscription")
+              # Never disclose the account data to logs or artifacts.
+              if sub.get("tier") not in ("starter","creator","pro","scale","business","enterprise"):
+                  raise RuntimeError("Paid eligible tier not confirmed.")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if not isinstance(count,int) or not isinstance(limit,int):
+                  raise RuntimeError("Included allowance not confirmed.")
+              return limit-count
+          if included_remaining()<9500:
+              sys.exit("Insufficient included allowance with safety buffer.")
+          import time, hashlib
+          rows=json.loads(r'''[{"speaker":"marina","name":"marina-short-44040f1d7c71.mp3","text":"Here is your ticket! It is safe in your bag. See you when the ferry opens!"},{"speaker":"marina","name":"marina-choice-c6cae24e0d50.mp3","text":"The boat is not ready to go yet, but you can buy one advance ticket for 5 Shimmers. Keep it until we sail!"},{"speaker":"marina","name":"marina-short-4f6e4dc7974e.mp3","text":"You need 5 Shimmers for a ticket. No worries, enjoy the beach!"},{"speaker":"hornsmith","name":"hornsmith-short-1d7ff3275037.mp3","text":"The door is stuck. Please try again."},{"speaker":"starling","name":"starling-choice-8bc24ec71952.mp3","text":"Welcome to Starlight Arcade! What can I do for you?"},{"speaker":"sunny","name":"sunny-choice-follow-up-2136b405609c.mp3","text":"The Cup standings will start once you finish your first event."},{"speaker":"sunny","name":"sunny-choice-follow-up-6930d309e7a8.mp3","text":"It’s a tie at the top! The Cup board has everyone’s points."},{"speaker":"daisy","name":"daisy-choice-follow-up-040271f929eb.mp3","text":"The Cup standings will start once you finish your first event."},{"speaker":"daisy","name":"daisy-choice-follow-up-ffb62dcbbf0b.mp3","text":"It’s a tie at the top! The Cup board has everyone’s points."},{"speaker":"sunny","name":"sunny-choice-follow-up-1a24d4e85142.mp3","text":"At Sunrise Sprint, jump a little before you reach a log."},{"speaker":"daisy","name":"daisy-choice-follow-up-b2a3844a7dec.mp3","text":"Try both Meadow races. Every finish gets you closer to the Crystal Cup."},{"speaker":"nova","name":"nova-short-1db710239d0b.mp3","text":"We are all going to the Grand Final! See you at the starting gate."},{"speaker":"clover","name":"clover-short-6b7285013a6f.mp3","text":"Galloping, surfing and driving in one race. I cannot wait!"},{"speaker":"breeze","name":"breeze-short-ce58395bb410.mp3","text":"Ready for the biggest race in the Valley? Good luck!"},{"speaker":"tansy","name":"tansy-short-1154c816e72d.mp3","text":"Welcome! Every champion gets a warm welcome here."},{"speaker":"maple","name":"maple-short-c9adee55b492.mp3","text":"Cinnamon brought berry buns to the Victory Café. Just follow the lit door!"},{"speaker":"juniper","name":"juniper-short-694312a774bd.mp3","text":"All the regional flags look magnificent together."},{"speaker":"fern","name":"fern-short-e7e59f052252.mp3","text":"Look at that enormous trophy! I wonder who will win."},{"speaker":"coral","name":"coral-short-f96e523378ab.mp3","text":"The surfing stage will be amazing. Good luck!"},{"speaker":"skipper","name":"skipper-short-29c1fe7160f3.mp3","text":"You made it all the way from the Beach. I am proud of you!"},{"speaker":"echo","name":"echo-short-20fb1720bfb8.mp3","text":"Listen to everyone cheering at the stadium."},{"speaker":"poppy","name":"poppy-short-911681982b2e.mp3","text":"We came to cheer on the champions!"},{"speaker":"sandy","name":"sandy-short-51ef2fef5c3c.mp3","text":"Have a look at the Unicarts before you race."},{"speaker":"copper","name":"copper-short-33ea2ddf60b7.mp3","text":"The Return Express will be here whenever you are ready."},{"speaker":"seaglass","name":"seaglass-short-9f014e91f790.mp3","text":"There are so many talented racers here from beyond the Valley."},{"speaker":"quill","name":"quill-short-bda6c8349a59.mp3","text":"The Athletes Clubhouse is a lovely place to meet new friends."},{"speaker":"clover","name":"clover-short-f45a0a0fd9db.mp3","text":"I like to explore the village before the starting bell. Good luck!"},{"speaker":"breeze","name":"breeze-short-6ce69c2d703d.mp3","text":"Gallop, surf and drive! I have been practising all three."},{"speaker":"nova","name":"nova-short-31ed655736eb.mp3","text":"The biggest race of our lives! Meet me at the stadium when you are ready."},{"speaker":"velvet","name":"velvet-short-e07cd5ed004b.mp3","text":"The stadium is north, past the big gold trophy. The Return Express is south, at the station."},{"speaker":"velvet","name":"velvet-short-5544bf1d21fc.mp3","text":"Welcome to the village! The stadium is north, past the big gold trophy. The Return Express is south, at the station."},{"speaker":"splash","name":"splash-short-7bf4137e67e0.mp3","text":"Four Cups, four places: Rainbow Meadow, Crystal Brook, Whispering Woods and Starlight Beach. Finish all sixteen events to ride the Express."},{"speaker":"splash","name":"splash-short-77ae58c6e48f.mp3","text":"Welcome back, Champion of the Valley! That golden Cup is yours to be proud of."},{"speaker":"splash","name":"splash-short-8fa209c74fc0.mp3","text":"You finished the Grand Final! All three stages. Fancy another lap sometime?"},{"speaker":"splash","name":"splash-short-bf6868f68940.mp3","text":"Hello, finalist! First you gallop, then you surf, and then you drive. I’ll be cheering for you!"},{"speaker":"cinnamon","name":"cinnamon-short-d3cc473ea5d6.mp3","text":"Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?"},{"speaker":"bean","name":"bean-short-d34935714312.mp3","text":"That’s the Champion Unicart you earned at the Grand Final. It’s already in your Bag. Visit Bean to change the paint and accessories."},{"speaker":"bean","name":"bean-short-f9e6d46b6948.mp3","text":"Here are the Blossom, Crystal and Golden display karts. Win the Valley Grand Final and your Champion Unicart will take pride of place beside them."},{"speaker":"bean","name":"bean-short-5a8ec05e83ab.mp3","text":"Which colour would you choose? I like the purple one. First place in the Grand Final earns the Champion Unicart."},{"speaker":"luma","name":"luma-choice-5256827b44e9.mp3","text":"Lum… Luma!"}]''')
+          pool=api("/v2/voices?voice_type=default&category=premade&include_custom_rates=false&page_size=100")
+          voices=[v for v in pool.get("voices",[]) if v.get("category")=="premade" and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(v.get("voice_id","")))]
+          def fingerprint(v): return hashlib.sha256(v["voice_id"].encode()).hexdigest()
+          profiles=json.loads(r'''{"bean":{"fingerprint":"109c4ca3bd6e18cedd3675ed3e690de60b6bd8c00bebd004d3c7305c3c24c6e4","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":1.0}},"breeze":{"fingerprint":"f27e9906585f23db64e52cdce51eadbbc31c1285a5db721a77d3cbd93cd94342","settings":{"stability":0.4,"similarity_boost":0.7,"style":0.24,"use_speaker_boost":true,"speed":0.97}},"cinnamon":{"fingerprint":"f5b329fb06fca9f98a0b449c48e3e289f7a7ccbadc60f4b76bbc4cd2898447cf","settings":{"stability":0.42,"similarity_boost":0.7,"style":0.24,"use_speaker_boost":true,"speed":0.94}},"clover":{"fingerprint":"588e12dd2f837a5f5404b64477c64fcfa5a69c0862d98444e6f0860675e481a9","settings":{"stability":0.41,"similarity_boost":0.7,"style":0.24,"use_speaker_boost":true,"speed":0.99}},"copper":{"fingerprint":"284a555efc11ca5f2159c90be4465943f5408fa37d4548189b0f357c7f9edb62","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":0.94}},"coral":{"fingerprint":"e029c0d67044a87620036d611b8373ce79f8c7ce8d7943a968b9dbc36a8a1c55","settings":{"stability":0.42,"similarity_boost":0.7,"style":0.22,"use_speaker_boost":true,"speed":0.96}},"daisy":{"fingerprint":"ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":0.98}},"echo":{"fingerprint":"49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","settings":{"stability":0.46,"similarity_boost":0.72,"style":0.18,"use_speaker_boost":true,"speed":0.92}},"fern":{"fingerprint":"62b23d10e7fc47ec8a4a4192ea69f0b8de3d19aa98eb4858c88dcb3b232a1c1b","settings":{"stability":0.49,"similarity_boost":0.72,"style":0.16,"use_speaker_boost":true,"speed":0.92}},"hornsmith":{"fingerprint":"ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3","settings":{"stability":0.45,"similarity_boost":0.72,"style":0.18,"use_speaker_boost":true,"speed":0.93}},"juniper":{"fingerprint":"21d370a4c53dd9bbf57129b556361793ec4fb427eb7ff0b8c535f6fdee2bcf9a","settings":{"stability":0.38,"similarity_boost":0.7,"style":0.23,"use_speaker_boost":true,"speed":0.98}},"luma":{"fingerprint":"d40b9107f907392e0c9ce4e8c6da27d431591b1449acec54b9f5f620d16c8017","settings":{"stability":0.36,"similarity_boost":0.65,"style":0.2,"use_speaker_boost":true,"speed":0.94}},"maple":{"fingerprint":"c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5","settings":{"stability":0.39,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.96}},"marina":{"fingerprint":"41ceeceb352c56d5fd945d9050cd44abb712405409bb4cbef67d14140ceba0eb","settings":{"stability":0.46,"similarity_boost":0.72,"style":0.19,"use_speaker_boost":true,"speed":0.96}},"nova":{"fingerprint":"479e9cc27943ca375db2462d2eeb553307a0e384899bdd595d77094eb80cafdd","settings":{"stability":0.31,"similarity_boost":0.66,"style":0.28,"use_speaker_boost":true}},"poppy":{"fingerprint":"c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":1.02}},"quill":{"fingerprint":"1ab4aa5359f4438b53724c8a48e7154306b74432929bdb7d57f6242956d05e3c","settings":{"stability":0.5,"similarity_boost":0.73,"style":0.17,"use_speaker_boost":true,"speed":0.93}},"sandy":{"fingerprint":"f27e9906585f23db64e52cdce51eadbbc31c1285a5db721a77d3cbd93cd94342","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":1.0}},"seaglass":{"fingerprint":"49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":0.91}},"skipper":{"fingerprint":"76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746","settings":{"stability":0.39,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.98}},"splash":{"fingerprint":"41ceeceb352c56d5fd945d9050cd44abb712405409bb4cbef67d14140ceba0eb","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":1.03}},"starling":{"fingerprint":"1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9","settings":{"stability":0.44,"similarity_boost":0.71,"style":0.21,"use_speaker_boost":true,"speed":0.96}},"sunny":{"fingerprint":"1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":0.98}},"tansy":{"fingerprint":"8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224","settings":{"stability":0.44,"similarity_boost":0.7,"style":0.18,"use_speaker_boost":true,"speed":0.94}},"velvet":{"fingerprint":"91cc41cb39f8fd64324b641c27257db192f66dc7c3fc83ad3c7e17cf13146a32","settings":{"stability":0.5,"similarity_boost":0.72,"style":0.19,"use_speaker_boost":true,"speed":0.93}}}''')
+          used=0
+          allowed=7400
+          generated=0
+          stop=False
+          for actor,profile in profiles.items():
+              if stop: break
+              chosen=next((v for v in voices if fingerprint(v)==profile["fingerprint"]),None)
+              if not chosen:
+                  print("Previously approved stock unavailable for "+actor+"; skipping without substitution.",flush=True)
+                  continue
+              print("Locked cast "+actor+" stock fingerprint "+fingerprint(chosen),flush=True)
+              for row in [x for x in rows if x["speaker"]==actor]:
+                  if generated: time.sleep(9)
+                  estimate=len(row["text"]);guard=max(estimate*2,100)
+                  if used+guard>allowed or included_remaining()<2000+guard:
+                      print("Included cost guard stopped batch.",flush=True);stop=True;break
+                  print("Generating "+row["name"],flush=True)
+                  try:
+                      content,cost=api("/v1/text-to-speech/"+chosen["voice_id"]+"?output_format=mp3_44100_128",{"text":row["text"],"model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":profile["settings"]})
+                  except RuntimeError as exc:
+                      if str(exc)=="API HTTP 404":
+                          print("Unavailable public stock for "+actor+"; skipping this actor without retry.",flush=True)
+                          break
+                      print("Batch safely stopped: "+str(exc),flush=True)
+                      stop=True;break
+                  Path("game-audio",row["name"]).write_bytes(content)
+                  used+=max(estimate,cost or estimate)
+                  if cost is not None and cost>guard:
+                      print("Unexpected cost; batch stopped.",flush=True);stop=True;break
+                  generated+=1
+          print("Batch completed with "+str(generated)+" new recordings.",flush=True)
+          PY
+          if [ -n "$(find game-audio -name '*.mp3' -print -quit)" ]; then
+            tar -C game-audio -cf game-audio.tar .
+            openssl cms -encrypt -binary -aes256 -outform DER -in game-audio.tar -out game-audio.der recipient.pem
+            rm -rf game-audio game-audio.tar
+          else
+            echo "No new audio assets to transfer."
+            exit 1
+          fi
+      - name: Upload encrypted newly generated game audio only
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-everhorn-final-fixed-voices-audio
+          path: ${{ runner.temp }}/game-audio.der
+          retention-days: 1
+          if-no-files-found: error
