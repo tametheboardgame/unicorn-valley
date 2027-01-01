@@ -1,15 +1,9 @@
+import { expect, type Page, test } from '@playwright/test';
 import {
-  catchEightClockedFireflies,
-  freezeFireflyClock,
-  waitForClockedFireflyObject,
-} from '../support/fireflyClock';
-import { createDefaultSave } from '../../src/game/save/createDefaultSave';
-import {
-  FIREFLY_LANTERN_FIRST_COMPLETION_MEMORY,
   FIREFLY_LANTERN_ENDLESS_ACTIVITY_ID,
+  FIREFLY_LANTERN_FIRST_COMPLETION_MEMORY,
 } from '../../src/game/activities/FireflyLanternActivity';
-import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
-import { expect, test, type Page } from '@playwright/test';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -17,6 +11,12 @@ import {
   waitForNamedObject as waitForControl,
   waitForScene,
 } from '../support/browserDiagnostics';
+import {
+  catchEightClockedFireflies,
+  freezeFireflyClock,
+  waitForClockedFireflyObject,
+} from '../support/fireflyClock';
+import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 
 interface DiagnosticObject {
   name: string;
@@ -112,6 +112,32 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   await openDiagnostics(page);
   const read = () => page.evaluate(() => localStorage.getItem('unicorn-valley.save'));
   const before = await read();
+  // A newly constructed Phaser hit target is visible to diagnostics before
+  // InputPlugin's next pre-update registers it. Wait for actual game steps
+  // after each new control appears, rather than advancing virtual milliseconds
+  // (which need not run a frame on a busy CI renderer).
+  const waitForInputRegistration = async () => {
+    await page.evaluate(() => {
+      const diagnostics = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            resetPerformance(): void;
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      diagnostics?.resetPerformance();
+    });
+    await page.waitForFunction(() => {
+      const diagnostics = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            snapshot(): { health: { recentFrameCount: number } };
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return (diagnostics?.snapshot().health.recentFrameCount ?? 0) >= 2;
+    });
+  };
   for (const [scene, name] of [
     ['TitleScene', 'title-menu-just-games'],
     ['JustGamesScene', 'just-games-card:firefly-lantern'],
@@ -119,19 +145,18 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
     ['JustGamesScene', 'just-games-play'],
   ]) {
     await waitForControl(page, scene, name);
-    if (name === 'just-games-variant:endless') {
-      // Selecting the card replaces the detail layer synchronously. Its new
-      // hit areas enter Phaser's input list on the following pre-update.
-      await page.evaluate(
-        () =>
-          new Promise<void>((resolve) =>
-            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-          ),
-      );
-    }
+    await waitForInputRegistration();
     await clickNamedObject(page, scene, name);
   }
   await waitForNamedObject(page, 'firefly-lantern-target');
+  const launched = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === lamp);
+  expect(
+    launched?.objects.find((object) => object.name === 'firefly-instructions')?.text,
+  ).toContain('Catch every star');
+  expect(launched?.objects.find((object) => object.name === 'firefly-status')?.text).toContain(
+    'Streak 0',
+  );
+  // Let the actual Endless opportunity expire on the real game clock.
   await waitForNamedObject(page, 'firefly-result-panel');
   const line = async (name: string) =>
     (await getDiagnosticSnapshot(page)).scenes
@@ -140,6 +165,7 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   expect(await line('firefly-instructions')).toContain('One miss ends the streak');
   const click = async (name: string) => {
     await waitForNamedObject(page, name);
+    await waitForInputRegistration();
     await clickNamedObject(page, lamp, name);
   };
   await click('lantern-choose');

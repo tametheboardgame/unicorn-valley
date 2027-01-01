@@ -23,8 +23,8 @@ import type {
   StoryIllustrationSetManifest,
   StoryLibraryManifest,
 } from './StoryLibraryTypes';
-import { type StoryReadingPosition, StoryReadingService } from './StoryReadingService';
 import { getBrowserStoryReaderThemeStore, type StoryReaderTheme } from './StoryReaderTheme';
+import { type StoryReadingPosition, StoryReadingService } from './StoryReadingService';
 import './StoryReaderAppearance.css';
 
 export interface StoryReaderOverlayOptions {
@@ -233,18 +233,19 @@ export class StoryReaderOverlay {
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-modal', 'true');
     root.setAttribute('aria-label', 'Story House Library');
-    // Keep native button activation inside the DOM dialog. The canvas keyboard
-    // listener otherwise consumes Space before the browser can click a focused button.
-    const protectButtonActivation = (event: KeyboardEvent): void => {
+    // Keep native text editing and button activation inside the DOM dialog.
+    // The canvas keyboard listener otherwise captures Space and movement keys.
+    // Stop propagation only: browser text input, editing and activation remain native.
+    const protectNativeControls = (event: KeyboardEvent): void => {
       if (
-        event.target instanceof HTMLButtonElement &&
-        (event.key === ' ' || event.key === 'Enter')
+        (event.target instanceof HTMLInputElement && event.target.type === 'search') ||
+        (event.target instanceof HTMLButtonElement && (event.key === ' ' || event.key === 'Enter'))
       ) {
         event.stopPropagation();
       }
     };
-    root.addEventListener('keydown', protectButtonActivation);
-    root.addEventListener('keyup', protectButtonActivation);
+    root.addEventListener('keydown', protectNativeControls);
+    root.addEventListener('keyup', protectNativeControls);
     this.root = root;
     document.body.append(root);
     globalThis.addEventListener('keydown', this.onKeyDown, true);

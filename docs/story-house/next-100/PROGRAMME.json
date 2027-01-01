@@ -906,7 +906,40 @@
         }
       ],
       "targetAfterBatch": 77,
-      "status": "approved_queued"
+      "status": "released_verified",
+      "release": {
+        "pullRequest": 471,
+        "candidateCommit": "af4386d1e02509f461914f1ef8d955ff1b9d4c06",
+        "productCommit": "7884c130f1574b82944a6c210ee5ea7c7edff433",
+        "tree": "22cfb5d7e189d496c049c7ceee6e60473d05060f",
+        "candidateCI": 52931597541,
+        "immutableSmoke": 52931597582,
+        "productionSmoke": 52943433136,
+        "mainCI": 52943432976,
+        "verifiedAt": "2026-12-31T19:00:00Z",
+        "hosts": ["https://everhorn.pages.dev/", "https://unicorn-valley.pages.dev/"],
+        "titles": 77,
+        "editions": 145,
+        "pages": 2733,
+        "modernIllustrations": 109,
+        "historicIllustrations": 55,
+        "readerPageVisits": 1092,
+        "decodedPlacements": 554,
+        "hostedReaderQualification": "Both original production deploy checks and exact 77-title catalogues verified. Actual primary production reader sample partial; legacy interactive UI unavailable under access restrictions. David reviewed live new books and explicitly accepted release of reader follow-up. No assertion of full hosted reader coverage.",
+        "readerFollowup": {
+          "pullRequest": 472,
+          "productCommit": "9a86a99975d06bc3d0d145eea5bf0182accef201",
+          "candidateCommit": "07d6d148beed5fa85d289367ec0a3a5118ab6696",
+          "candidateCI": 53009657095,
+          "immutableSmoke": 53009657055,
+          "productionSmoke": 53015968847,
+          "mainCI": 53015968942,
+          "primaryCloudflareCheckId": 164158337008,
+          "primaryImmutable": "https://d5f72f36.everhorn.pages.dev/",
+          "legacyExactRecheck": "unavailable; runtime-equivalent original preview on both hosts passed; no claim of latest legacy deployment verification",
+          "humanAcceptance": "Native preview much better; explicitly approved merge and deploy 31 December 17:34 GMT."
+        }
+      }
     },
     {
       "id": "SH2-B07",
@@ -1987,9 +2020,9 @@
     }
   ],
   "progress": {
-    "lastCompletedBatch": "SH2-B05",
-    "nextBatch": "SH2-B06",
-    "completedNewTitles": 30,
+    "lastCompletedBatch": "SH2-B06",
+    "nextBatch": "SH2-B07",
+    "completedNewTitles": 40,
     "releaseApprovals": [
       {
         "batch": "SH2-B03",
@@ -2011,6 +2044,13 @@
         "candidateCommit": "7714176b20a21e126e5f187297a237e75916fbba",
         "productCommit": "71d6fd4dfaff7855e8c84b817e401d6ee31322fd",
         "verifiedAt": "2026-12-31T04:50:39Z"
+      },
+      {
+        "batch": "SH2-B06",
+        "approval": "Standing exact 100-title approval, 2026-12-30 13:48:11 GMT; alternate legacy preview evidence approved 31 Dec 09:54 GMT",
+        "candidateCommit": "af4386d1e02509f461914f1ef8d955ff1b9d4c06",
+        "productCommit": "7884c130f1574b82944a6c210ee5ea7c7edff433",
+        "verifiedAt": "2026-12-31T19:00:00Z"
       }
     ]
   }
