@@ -30,8 +30,10 @@ Use a descriptive source filename, for example:
 
 For a first version, create a new Drive file.
 
-For a replacement of an already staged image, replace that Drive file **in place** so its file ID
-does not change.
+For a replacement of an already staged image, replace that Drive file **in place**. Keep the
+source filename and locator within the authorised staging boundary; never paste them into Git,
+public workflow inputs, receipts or error logs. Privately compute the exact source byte count
+and SHA-256 checksum before upload.
 
 ## 4. Add or update the manifest
 
@@ -49,10 +51,11 @@ Example destination:
 
 Manifest fields:
 
-- `schemaVersion`: currently `1`;
+- `schemaVersion`: `2` for every new manifest;
 - `source.provider`: `google-drive`;
-- `source.fileId`: staged Drive file ID;
-- `expectedSourceName`: guards against accidentally materialising the wrong Drive file;
+- `source.sha256`: exact lowercase SHA-256 hex digest of the source bytes;
+- `source.bytes`: exact source byte count as an integer (not rounded);
+- no source file ID or expected source filename; legacy schema 1 remains read-compatible only;
 - `destination`: approved generated WebP path;
 - `transform.maxWidth` / `maxHeight`;
 - `transform.quality`;
@@ -69,7 +72,12 @@ branch.
 Do not repeatedly poll Actions. Check once when useful; if it is still running, report what is
 pending and stop.
 
-If the workflow fails, inspect and fix the failure immediately.
+If the workflow fails, inspect its redacted diagnostics. If the eligible source checksum is
+unavailable, matching content is not unique, metadata drifts, or search is incomplete, stop.
+Resolve the problem privately in the same authorised folder. Never widen search, add permission,
+download unrelated sources, publish staging metadata or substitute a provider. Offline mock
+qualification does not establish live WIF success; complete the authorised two-pass synthetic
+smoke in the pipeline document before use.
 
 ## 6. Wire the image into Story House
 
@@ -126,7 +134,8 @@ If an illustration needs another attempt:
 
 1. generate the replacement;
 2. replace the same Drive file in place;
-3. increment `revision` in the existing manifest;
+3. update the manifest's SHA-256 and byte count to the replacement bytes and increment
+   `revision` (schema 2);
 4. commit;
 5. let Actions rematerialise the same destination;
 6. visually review the new Cloudflare deployment.

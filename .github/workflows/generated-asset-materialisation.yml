@@ -34,15 +34,23 @@ jobs:
       - name: Resolve target branch
         id: target
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_BRANCH: ${{ inputs.target_branch }}
+          PUSH_BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            branch="${{ inputs.target_branch }}"
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            branch="$DISPATCH_BRANCH"
           else
-            branch="${{ github.ref_name }}"
+            branch="$PUSH_BRANCH"
           fi
           if [[ -z "$branch" || "$branch" == "main" ]]; then
             echo "::error::Generated assets must materialise onto an existing development branch, never directly onto main."
+            exit 1
+          fi
+          if [[ "$branch" == -* ]] || ! git check-ref-format "refs/heads/$branch" >/dev/null 2>&1; then
+            echo "::error::Invalid development branch."
             exit 1
           fi
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
@@ -67,16 +75,22 @@ jobs:
       - name: Install image and Drive tooling
         run: python -m pip install --disable-pip-version-check pillow google-api-python-client google-auth
 
+      - name: Test materialiser offline
+        run: python -m unittest discover -s scripts/generated-assets -p 'test_materialise_drive_asset.py'
+
       - name: Resolve manifests
         id: manifests
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_MANIFEST: ${{ inputs.manifest_path }}
         run: |
           set -euo pipefail
           output="$RUNNER_TEMP/generated-asset-manifests.txt"
           : > "$output"
 
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            manifest="${{ inputs.manifest_path }}"
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            manifest="$DISPATCH_MANIFEST"
             if [[ ! "$manifest" =~ ^generated-assets/manifests/[A-Za-z0-9._-]+\.json$ ]]; then
               echo "::error::manifest_path must be a JSON file directly under generated-assets/manifests/"
               exit 1
@@ -97,11 +111,13 @@ jobs:
 
       - name: Materialise staged images
         shell: bash
+        env:
+          MANIFEST_LIST: ${{ steps.manifests.outputs.path }}
         run: |
           set -euo pipefail
           while IFS= read -r manifest; do
             python scripts/generated-assets/materialise_drive_asset.py --manifest "$manifest"
-          done < "${{ steps.manifests.outputs.path }}"
+          done < "$MANIFEST_LIST"
 
       - name: Verify generated WebP files
         shell: python
@@ -181,6 +197,6 @@ jobs:
               check=True,
           )
           subprocess.run(
-              ["git", "push", "origin", f"HEAD:${{ steps.target.outputs.branch }}"],
+              ["git", "push", "origin", f"HEAD:{os.environ['TARGET_BRANCH']}"],
               check=True,
           )
