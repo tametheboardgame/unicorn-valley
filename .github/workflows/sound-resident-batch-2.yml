@@ -1,0 +1,146 @@
+name: Everhorn new resident cast batch 2
+on:
+  push:
+    branches: [agent/sound-resident-batch-2-20270101]
+    paths: [.github/workflows/sound-resident-batch-2.yml]
+permissions: {}
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/agent/sound-resident-batch-2-20270101' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Generate approved original game assets only
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          mkdir -p game-audio
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEJTCCAo2gAwIBAgIUQsTkY3wL32m4a+YfuHhK+JVBMhkwDQYJKoZIhvcNAQEL
+          BQAwIjEgMB4GA1UEAwwXRXZlcmhvcm4gcGlsb3QgdHJhbnNmZXIwHhcNMjcwMTAx
+          MTE0NDIzWhcNMjcwMTE1MTE0NDIzWjAiMSAwHgYDVQQDDBdFdmVyaG9ybiBwaWxv
+          dCB0cmFuc2ZlcjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKxiwc6M
+          H4BDIbHcwq5I9AeQoK+BeGNSTH4iJcOKAZaTe8ydTqJ4QmD3MazqhJwkFrc9xpEM
+          1xQbbGR1dZHmieYPvMriA3pj3HCNaq2Z/+AV/+X8jdiIlWOpAeb5WyHpWJR38bXr
+          X1Ehvc95R9et9wd7JOQ8kwbXMXyDI8cYZcSEg1NLHkwLZYufwQgrZEz3wik/QnV/
+          x7wfObY/1V3Y+7ERzzBoeCKu73Ezj54HDnYR5T0naSrLPXp0LL+imd1J6NKgh42m
+          pHOx3jrbxFWG+884FmeGCo0n2zkyXKK20cmFxPOOxU4eBDZjXLdIpcAqU6RJEZTd
+          YemIxBjUDuOAXs7bhUmftq4Kk+2tntRbdLAM1DO9I6yy8zbsGTu+V3gwN1ELHIiy
+          SPD5AvQiSyrKFJ/wBXVX6LTYdrqQX/AwpEoGknDdBn69ibjLCHRlQtB+Sd7F0fkp
+          yq03dfkN421En+2XyBxunFb09rFcO1thrJ535VjxzEOCnx/WvMzykjWwuwIDAQAB
+          o1MwUTAdBgNVHQ4EFgQUjg+nAKaXM1TyLSM0pYt67cQVyGIwHwYDVR0jBBgwFoAU
+          jg+nAKaXM1TyLSM0pYt67cQVyGIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
+          AQsFAAOCAYEApSnwzD6nYo7E3I2t/gqwGHVXCYcYM8tNSMeNAqFhikN2yKJ831rA
+          IrA50svor72dQ9509SPONJe6AKIf333sKXk24Z++atrdlpGl20lFdyXLYZZUeAdy
+          E66EOp6/NiQmusSZfo/okBSlMet1IlbvcueXCmK8qRhmGBD6D5pCEasbOoZctO5P
+          JaqYijL04uPUu+OWjlBPR3FQ/w/gpmhPGLPhE1wQ4JW6SAGCRrk+6xlYRIw1m0Lc
+          7wYOV5i6GKS2xP/j3gzOoMvr/CKcVeqCDLp5P8seY6Nej1iaL12WBWdKOk524yjp
+          nIb97HjwapjY2UqE1D4yt9qMLvYGiwyH4ix5Nx5kRgQdNCHeHtj190JaKRO5N/KU
+          clrB3ZlfJ8xAMu4xaRcFwTwRj1UJbIWs5U96pE887r9U7dv9l526vpTRKB6MiB14
+          SDeLLe8fnYGBeQ+1DBSCNX38A7ksky8OUqOOvqjJyctNCq4b0y+cCDIZZQ9sYyif
+          p50smbL7Gxl7
+          -----END CERTIFICATE-----
+          PEM
+          python3 - <<'PY'
+          import json, os, sys, re, urllib.request, urllib.error, urllib.parse
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              sys.exit("Missing scoped secret.")
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path, payload=None):
+              try:
+                  headers={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+                  data=None if payload is None else json.dumps(payload).encode()
+                  if data is not None:
+                      headers["Content-Type"]="application/json"
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,headers=headers,data=data,method="GET" if data is None else "POST")
+                  with opener.open(req,timeout=70) as r:
+                      body=r.read(8_000_001)
+                      if len(body)>8_000_000:
+                          raise RuntimeError("Unexpected response size.")
+                      if payload is None:
+                          return json.loads(body)
+                      if r.headers.get_content_type() not in ("audio/mpeg","audio/mp3") or len(body)<1000:
+                          raise RuntimeError("Unexpected audio response.")
+                      cost=r.headers.get("character-cost")
+                      return body,int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("API HTTP "+str(exc.code)) from None
+              except (ValueError,OSError):
+                  raise RuntimeError("API connection/response error.") from None
+          def included_remaining():
+              sub=api("/v1/user/subscription")
+              # Never disclose the account data to logs or artifacts.
+              if sub.get("tier") not in ("starter","creator","pro","scale","business","enterprise"):
+                  raise RuntimeError("Paid eligible tier not confirmed.")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if not isinstance(count,int) or not isinstance(limit,int):
+                  raise RuntimeError("Included allowance not confirmed.")
+              return limit-count
+          if included_remaining()<14000:
+              sys.exit("Insufficient included allowance with safety buffer.")
+          import time, hashlib
+          rows=json.loads(r'''[{"speaker":"breeze","name":"breeze-short-c9f4d196432b.mp3","text":"You found the glint from the lookout! I knew the Meadow was hiding a curve in that flower path."},{"speaker":"breeze","name":"breeze-short-0f0acbb5babc.mp3","text":"Your little sky pennant looks exactly right when the wind catches it."},{"speaker":"breeze","name":"breeze-short-46b86c57ad69.mp3","text":"Racing is fun, but sometimes the best route is the one where nobody is timing you."},{"speaker":"breeze","name":"breeze-short-932c6d94d58d.mp3","text":"The windmill bell likes three clear notes. Listen between the gusts."},{"speaker":"breeze","name":"breeze-short-8c059afe2caa.mp3","text":"Once the lookout opens, look back towards the flowers rather than the north path."},{"speaker":"breeze","name":"breeze-short-5e6ed85e4020.mp3","text":"I always notice the wind before I notice the finish line."},{"speaker":"breeze","name":"breeze-short-6e984fd94c8b.mp3","text":"High places are best for spotting secret paths."},{"speaker":"breeze","name":"breeze-short-5d66bb42da60.mp3","text":"A good race can still be a good race when you stop to look around."},{"speaker":"quill","name":"quill-short-d38f2d9d864c.mp3","text":"Every shelf has a story, but the best ones are the stories you bring back with you."},{"speaker":"quill","name":"quill-short-476e71c4c3f5.mp3","text":"I keep the newest adventure cards near the round table so nobody has to reach too high."},{"speaker":"quill","name":"quill-short-422c7df4db2d.mp3","text":"A good library should have quiet corners, bright lamps and at least one cushion that is impossible to sit on neatly."},{"speaker":"fern","name":"fern-short-8af8a576b1a1.mp3","text":"The Woods are never really quiet. You just have to listen smaller."},{"speaker":"fern","name":"fern-short-3d722822dbd3.mp3","text":"Fireflies are terrible at standing in tidy lines."},{"speaker":"fern","name":"fern-short-a71ddb0da8be.mp3","text":"Mooncaps glow brightest when the path gets dark."},{"speaker":"coral","name":"coral-short-38dc43cc8c0d.mp3","text":"The best shells are not always the shiniest ones."},{"speaker":"coral","name":"coral-short-f14158b0d603.mp3","text":"I sort beach treasures by the sound they make in my pocket."},{"speaker":"coral","name":"coral-short-d05e7c7b5ca8.mp3","text":"The tide leaves clues everywhere if you know where to look."},{"speaker":"skipper","name":"skipper-short-9300b672f559.mp3","text":"A kite is just a flag that decided to go exploring."},{"speaker":"skipper","name":"skipper-short-b79413ed5703.mp3","text":"Want to help test a sand track? Look for my route sketch in Star Dunes."},{"speaker":"skipper","name":"skipper-short-a938535f503b.mp3","text":"If the wind changes, the whole game changes. That is the fun bit."},{"speaker":"coral","name":"coral-short-1864a3887195.mp3","text":"Our three-shell story is still sitting at Shell Cove. The tide has not managed to edit it yet."},{"speaker":"coral","name":"coral-short-67cdbd7e0bd2.mp3","text":"The beachcombing basket is ready whenever you fancy another slow look along the shore."},{"speaker":"coral","name":"coral-short-44900bc8cde3.mp3","text":"Twinkle & Thread copied one of the shell patterns onto a ribbon. I think it looks extremely beachy."},{"speaker":"coral","name":"coral-short-5cf71762df5d.mp3","text":"We need the Sunrise Spiral, Moon-speckle and Wave-fan shells. None of them need to be taken apart or traded."},{"speaker":"coral","name":"coral-short-3943374b82a6.mp3","text":"One shell hides near the Cove, one likes the tide pools and one is tucked towards Moonlit Point."},{"speaker":"coral","name":"coral-short-6e01a02d7c38.mp3","text":"When you have all three, bring them to the little shell circle in the Cove."},{"speaker":"skipper","name":"skipper-short-77f20355d30f.mp3","text":"Shoreline Surge is ready! Enter the Starlight Beach Cup clubhouse beside Star Dunes."},{"speaker":"skipper","name":"skipper-short-9ce3b1eca2d7.mp3","text":"The dune marker and Moonlit Point make a very wiggly pair. Exactly what I hoped for."},{"speaker":"skipper","name":"skipper-short-2301e9526a67.mp3","text":"I’m leaving the flags up so you can race again whenever you like."},{"speaker":"skipper","name":"skipper-short-7d864541bb6c.mp3","text":"Start with the striped marker high in Star Dunes. It whistles when the breeze is right."},{"speaker":"skipper","name":"skipper-short-98110afa455d.mp3","text":"If the dune marker points seaward, keep following the wind all the way to Moonlit Point."},{"speaker":"skipper","name":"skipper-short-8cb19df61e22.mp3","text":"Find both wind clues, then bring them back to my route sketch in Star Dunes."},{"speaker":"fern","name":"fern-short-1e7ac3299f7b.mp3","text":"The permanent light trail makes the Grove easy to find without making the Woods feel less mysterious."},{"speaker":"fern","name":"fern-short-586bdf7f23a4.mp3","text":"The lantern plant still opens when the fireflies gather. I think it likes having company."},{"speaker":"fern","name":"fern-short-82f312420491.mp3","text":"Your little Firefly Lantern is the take-home version. The Grove is the enormous version."},{"speaker":"fern","name":"fern-short-aed74b9582b3.mp3","text":"Patient lights first, friendly old tree second, then the lantern plant inside the Grove."},{"speaker":"fern","name":"fern-short-8e19943fb85c.mp3","text":"The fireflies are not rushing us. That is usually a clue in itself."},{"speaker":"fern","name":"fern-short-cc976ee531cf.mp3","text":"The little trail is still shining. The Woods decided this secret can stay findable."},{"speaker":"quill","name":"quill-choice-f0e3c9d60788.mp3","text":"Looking for a story or just a quiet corner?"},{"speaker":"breeze","name":"breeze-short-712a26907313.mp3","text":"Can you ring the gold bell beside the mill? It opens the lookout!"},{"speaker":"breeze","name":"breeze-short-d1b36871631b.mp3","text":"The door is open! Try the telescope. I saw a flash near the flowers."},{"speaker":"quill","name":"quill-choice-follow-up-9d398a242be5.mp3","text":"The newest Valley story cards live with the rest of the library now. I like watching the shelves fill up with adventures that really happened."},{"speaker":"fern","name":"fern-legacy-npc-feedback-d51efa3fb16e.mp3","text":"Those fireflies keep waiting for us instead of flying away. Follow the patient lights first, then see what they are trying to show us."},{"speaker":"fern","name":"fern-legacy-npc-feedback-d66ed724a48b.mp3","text":"They remember the way now. Even when the Woods changes, those little lights keep the Grove feeling close."},{"speaker":"fern","name":"fern-legacy-npc-feedback-2a6b4bed48be.mp3","text":"Start at Lantern Clearing. The fireflies that hover in a tidy line are the ones we want."},{"speaker":"fern","name":"fern-legacy-npc-feedback-87c65474d78b.mp3","text":"The lights stopped beside the oldest friendly-looking tree. Give its bark a gentle touch and listen."},{"speaker":"fern","name":"fern-legacy-npc-feedback-19ee8449c22f.mp3","text":"One last clue. Inside Firefly Grove there is a lantern plant the lights keep circling. I think that is what they wanted us to find."},{"speaker":"coral","name":"coral-legacy-npc-feedback-d66d36ba8e46.mp3","text":"Three unusual shells keep turning up around the beach. Find the Sunrise Spiral, Moon-speckle and Wave-fan, then bring all three to my shell circle."},{"speaker":"coral","name":"coral-legacy-npc-feedback-e9da0db8a71c.mp3","text":"That arrangement is perfect. Keep the shells, they are yours. I have left the story circle here, and my beachcombing basket is ready whenever you want it."},{"speaker":"coral","name":"coral-legacy-npc-feedback-c06b29cc6565.mp3","text":"You found all three! Try arranging them in the glowing circle just above Shell Cove."},{"speaker":"coral","name":"coral-legacy-npc-feedback-e3374916d4ed.mp3","text":"One shell is near the Cove, one likes the tide pools and one hides towards Moonlit Point. Bring all three to the shell circle."},{"speaker":"coral","name":"coral-legacy-npc-feedback-933e0ffa8817.mp3","text":"The three-shell story is still at the Cove, and Twinkle & Thread has copied its pattern onto a new ribbon."},{"speaker":"skipper","name":"skipper-legacy-npc-feedback-c9ff81e6c727.mp3","text":"Help me test a shoreline route! Start with the striped marker in Star Dunes. If it whistles, follow the breeze to Moonlit Point."},{"speaker":"skipper","name":"skipper-legacy-npc-feedback-7728aee672cd.mp3","text":"Shoreline Surge is ready! Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race."},{"speaker":"skipper","name":"skipper-legacy-npc-feedback-8ad6e3875ec6.mp3","text":"The marker chose the sea breeze. Follow it to Moonlit Point and look for the place where two breezes meet."},{"speaker":"skipper","name":"skipper-legacy-npc-feedback-0e57cc7c3aab.mp3","text":"The striped wind marker is high in Star Dunes. Listen for the one that whistles."},{"speaker":"skipper","name":"skipper-legacy-npc-feedback-e25130265e9e.mp3","text":"Fancy another go at Shoreline Surge? Enter the Starlight Beach Cup clubhouse beside Star Dunes."}]''')
+          pool=api("/v2/voices?voice_type=default&category=premade&include_custom_rates=false&page_size=100")
+          voices=[v for v in pool.get("voices",[]) if v.get("category")=="premade" and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(v.get("voice_id","")))]
+          reserved={"QtY3JBOUKEB5xzrRfOKc","g7LVvkPWALzPxOQbF6OE","pFZP5JQG7iQjIQuC4Bku","dvbL7qkNGZY1IqPGZAjM","l7kNoIfnJKPg7779LI2t","fs2OqxduwXgp9foh2xjK"}
+          def fingerprint(v): return hashlib.sha256(v["voice_id"].encode()).hexdigest()
+          def labels(v): return (str(v.get("description",""))+" "+json.dumps(v.get("labels") or {})).lower()
+          available=[v for v in voices if v["voice_id"] not in reserved and fingerprint(v) not in {"c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e","2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab","49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5","8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224"}]
+          profiles=json.loads(r'''{"fern":{"terms":{"gentle":8,"calm":7,"soft":5,"warm":5,"thoughtful":4,"female":3,"british":3},"settings":{"stability":0.49,"similarity_boost":0.72,"style":0.16,"use_speaker_boost":true,"speed":0.92}},"coral":{"terms":{"bright":7,"cheerful":6,"friendly":6,"warm":5,"sunny":4,"female":3,"british":3},"settings":{"stability":0.42,"similarity_boost":0.7,"style":0.22,"use_speaker_boost":true,"speed":0.96}},"skipper":{"terms":{"animated":7,"energetic":6,"playful":5,"clear":4,"expressive":4,"male":3,"british":3},"settings":{"stability":0.39,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.98}},"breeze":{"terms":{"energetic":7,"bright":5,"young":4,"animated":5,"clear":4,"playful":4,"british":3},"settings":{"stability":0.4,"similarity_boost":0.7,"style":0.24,"use_speaker_boost":true,"speed":0.97}},"quill":{"terms":{"story":8,"articulate":7,"thoughtful":5,"warm":5,"calm":4,"british":4,"mature":3},"settings":{"stability":0.5,"similarity_boost":0.73,"style":0.17,"use_speaker_boost":true,"speed":0.93}}}''')
+          used=0
+          allowed=12000
+          generated=0
+          stop=False
+          for actor,profile in profiles.items():
+              if stop: break
+              if not available:
+                  print("No new distinct public stock available for "+actor,flush=True)
+                  continue
+              chosen=max(available,key=lambda v:(sum(w for term,w in profile["terms"].items() if term in labels(v)),v["voice_id"]))
+              available=[v for v in available if v["voice_id"]!=chosen["voice_id"]]
+              print("New cast "+actor+" stock fingerprint "+fingerprint(chosen),flush=True)
+              for row in [x for x in rows if x["speaker"]==actor]:
+                  if generated: time.sleep(9)
+                  estimate=len(row["text"]);guard=max(estimate*2,100)
+                  if used+guard>allowed or included_remaining()<2000+guard:
+                      print("Included cost guard stopped batch.",flush=True);stop=True;break
+                  print("Generating "+row["name"],flush=True)
+                  try:
+                      content,cost=api("/v1/text-to-speech/"+chosen["voice_id"]+"?output_format=mp3_44100_128",{"text":row["text"],"model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":profile["settings"]})
+                  except RuntimeError as exc:
+                      if str(exc)=="API HTTP 404":
+                          print("Unavailable public stock for "+actor+"; skipping this actor without retry.",flush=True)
+                          break
+                      print("Batch safely stopped: "+str(exc),flush=True)
+                      stop=True;break
+                  Path("game-audio",row["name"]).write_bytes(content)
+                  used+=max(estimate,cost or estimate)
+                  if cost is not None and cost>guard:
+                      print("Unexpected cost; batch stopped.",flush=True);stop=True;break
+                  generated+=1
+          print("Batch completed with "+str(generated)+" new recordings.",flush=True)
+          PY
+          if [ -n "$(find game-audio -name '*.mp3' -print -quit)" ]; then
+            tar -C game-audio -cf game-audio.tar .
+            openssl cms -encrypt -binary -aes256 -outform DER -in game-audio.tar -out game-audio.der recipient.pem
+            rm -rf game-audio game-audio.tar
+          else
+            echo "No new audio assets to transfer."
+            exit 1
+          fi
+      - name: Upload encrypted newly generated game audio only
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-everhorn-resident-batch-2-audio
+          path: ${{ runner.temp }}/game-audio.der
+          retention-days: 1
+          if-no-files-found: error
