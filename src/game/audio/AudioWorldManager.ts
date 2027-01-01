@@ -6,6 +6,7 @@ import {
 } from '../../content/audioBindings';
 import { gameEventBus } from '../events/GameEventBus';
 import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
+import { moonflowerStreamAudibility } from './SpatialAmbience';
 import { getVerticalSliceAudio, type VerticalSliceSfx } from './VerticalSliceAudio';
 
 const EVENT_CUES = [
@@ -22,6 +23,8 @@ class AudioWorldManager {
   private readonly attachedScenes = new WeakSet<Phaser.Scene>();
   private lastCue?: VerticalSliceSfx;
   private lastCueAt = 0;
+  private lastSpatialScene: Phaser.Scene | null = null;
+  private lastSpatialSample = -Infinity;
 
   public constructor(private readonly game: Phaser.Game) {
     const button = document.querySelector<HTMLButtonElement>('.global-mute-button');
@@ -78,6 +81,7 @@ class AudioWorldManager {
 
   private update(): void {
     let musicSceneKey: string | undefined;
+    let musicScene: Phaser.Scene | null = null;
     let raceActive = true;
     for (const scene of this.game.scene.getScenes(true)) {
       if (!scene) continue;
@@ -89,10 +93,36 @@ class AudioWorldManager {
       const context = resolveMusicContext(scene.scene.key);
       if (context) {
         musicSceneKey = scene.scene.key;
+        musicScene = scene;
         raceActive = context !== 'race' || scene.data.get(RACE_MUSIC_ACTIVE) === true;
       }
     }
-    if (musicSceneKey) this.audio.enterScene(musicSceneKey, raceActive);
+    if (musicSceneKey) {
+      this.audio.enterScene(musicSceneKey, raceActive);
+      if (
+        musicScene &&
+        (musicSceneKey === 'MoonflowerGladeScene' || musicSceneKey === 'MoonflowerPatchScene')
+      ) {
+        // Sample at 10 Hz rather than creating work in the render loop. The
+        // WebAudio gain smooths the updates as the unicorn moves.
+        const now = this.game.loop.time;
+        if (this.lastSpatialScene !== musicScene || now - this.lastSpatialSample >= 100) {
+          this.lastSpatialScene = musicScene;
+          this.lastSpatialSample = now;
+          const player = musicScene.children.getByName('world-player-unicorn') as
+            | (Phaser.GameObjects.GameObject & { x?: number })
+            | null;
+          const view = musicScene.cameras.main.worldView;
+          const gain =
+            player && typeof player.x === 'number'
+              ? moonflowerStreamAudibility(player.x, view.left, view.right)
+              : 0;
+          this.audio.setAmbienceSpatialGain(musicSceneKey, gain);
+        }
+      } else {
+        this.lastSpatialScene = null;
+      }
+    }
   }
 
   private onGameObjectDown(

@@ -24,6 +24,7 @@ interface BrowserDiagnosticSnapshot {
 interface BrowserDiagnosticsApi {
   snapshot(): BrowserDiagnosticSnapshot;
   startScene(sceneKey: string, data?: object): void;
+  setArcadeSpritePosition(sceneKey: string, objectName: string, x: number, y: number): void;
 }
 
 const AUDIO_STORAGE_KEY = 'unicorn-valley:audio-settings:v1';
@@ -243,18 +244,6 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
           e.src.includes('Morning%20by%20the%20Stream') && !e.paused && Number.isFinite(e.duration),
       );
     });
-    await page.waitForFunction(() => {
-      const elements =
-        (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
-          .__soundTestElements ?? [];
-      return elements.some(
-        (e) =>
-          e.src.includes('/audio/ambience/glade/stream.mp3') &&
-          e.loop &&
-          !e.paused &&
-          Number.isFinite(e.duration),
-      );
-    });
     await page.evaluate(() => {
       const elements =
         (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
@@ -303,20 +292,117 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
       )
       .toEqual({ count, playing: true });
     expect(count).toBe(1);
-    await expect
-      .poll(() =>
-        page.evaluate(() => {
-          const elements =
-            (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
-              .__soundTestElements ?? [];
-          const streams = elements.filter((e) =>
-            e.src.includes('/audio/ambience/glade/stream.mp3'),
-          );
-          return streams.length > 0 && streams.every((e) => e.paused);
-        }),
-      )
-      .toBe(true);
   });
+  test('uses a continuous decoded stream loop with smoothly spatialized gain', async ({ page }) => {
+    test.setTimeout(75_000);
+    await page.addInitScript(() => {
+      type Probe = { source: AudioBufferSourceNode; gain: GainNode | null; stopped: boolean };
+      const probes: Probe[] = [];
+      const native = AudioContext.prototype.createBufferSource;
+      AudioContext.prototype.createBufferSource = function () {
+        const source = native.call(this);
+        const probe: Probe = { source, gain: null, stopped: false };
+        probes.push(probe);
+        const connect = source.connect;
+        source.connect = function (...args: unknown[]) {
+          if (args[0] instanceof GainNode) probe.gain = args[0];
+          return Reflect.apply(connect, this, args);
+        } as typeof source.connect;
+        const stop = source.stop;
+        source.stop = function (...args) {
+          probe.stopped = true;
+          return stop.apply(this, args);
+        };
+        return source;
+      };
+      (window as typeof window & { __streamProbes?: Probe[] }).__streamProbes = probes;
+    });
+    await page.goto('/?diagnostics=1');
+    await waitForDiagnostics(page);
+    await page.evaluate(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      api?.startScene('MoonflowerGladeScene');
+    });
+    await page.waitForFunction(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.snapshot().activeScenes.includes('MoonflowerGladeScene') === true;
+    });
+    await page.mouse.click(640, 350);
+    await page.waitForFunction(() => {
+      const probes =
+        (
+          window as typeof window & {
+            __streamProbes?: {
+              source: AudioBufferSourceNode;
+              gain: GainNode | null;
+              stopped: boolean;
+            }[];
+          }
+        ).__streamProbes ?? [];
+      return probes.some(
+        (p) =>
+          p.source.loop &&
+          (p.source.buffer?.duration ?? 0) > 4.5 &&
+          (p.source.buffer?.duration ?? 0) < 5 &&
+          p.gain &&
+          !p.stopped &&
+          p.source.context.state === 'running',
+      );
+    });
+    const move = async (x: number) =>
+      page.evaluate((x) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        api?.setArcadeSpritePosition('MoonflowerGladeScene', 'world-player-unicorn', x, 900);
+      }, x);
+    const gain = async () =>
+      page.evaluate(() => {
+        const probes =
+          (
+            window as typeof window & {
+              __streamProbes?: {
+                source: AudioBufferSourceNode;
+                gain: GainNode | null;
+                stopped: boolean;
+              }[];
+            }
+          ).__streamProbes ?? [];
+        const loops = probes.filter(
+          (p) =>
+            p.source.loop &&
+            (p.source.buffer?.duration ?? 0) > 4.5 &&
+            (p.source.buffer?.duration ?? 0) < 5 &&
+            !p.stopped,
+        );
+        return { count: loops.length, gain: loops[0]?.gain?.gain.value ?? -1 };
+      });
+    await move(1400);
+    await expect.poll(async () => (await gain()).gain).toBeGreaterThan(0.23);
+    await move(450);
+    await expect.poll(async () => (await gain()).gain).toBeLessThan(0.02);
+    expect((await gain()).count).toBe(1);
+    await move(1400);
+    await expect.poll(async () => (await gain()).gain).toBeGreaterThan(0.23);
+    // The global switch must silence the native node immediately; unmute
+    // reuses the decoded bed at the same spatial gain.
+    await page.locator('.global-mute-button').click();
+    await expect.poll(async () => (await gain()).count).toBe(0);
+    await page.locator('.global-mute-button').click();
+    await expect.poll(async () => (await gain()).gain).toBeGreaterThan(0.23);
+    await page.evaluate(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      api?.startScene('CottageInteriorScene');
+    });
+    await expect.poll(async () => (await gain()).count).toBe(0);
+  });
+
   test('plays approved Boardwalk music in Starlight Beach and keeps it in the shared beach context', async ({
     page,
   }) => {

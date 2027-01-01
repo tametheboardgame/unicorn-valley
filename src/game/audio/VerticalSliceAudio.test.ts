@@ -199,37 +199,19 @@ describe('VerticalSliceAudio visibility continuity', () => {
     await Promise.resolve();
   });
 
-  it('keeps a scene-specific authored ambience independent of music and voice', async () => {
-    const document = new FakeVisibilityDocument();
-    vi.stubGlobal('document', document);
+  it('waits for browser audio unlock before decoding spatial ambience', () => {
     vi.stubGlobal('Audio', FakeAudioElement);
     const audio = new VerticalSliceAudio(new AudioSettingsStore(null), (scene) =>
       scene === 'MoonflowerGladeScene' ? '/audio/ambience/glade/stream.mp3' : null,
     );
     audio.enterScene('MoonflowerGladeScene');
     const music = requiredAudio(0);
-    const ambience = requiredAudio(1);
-    expect(ambience.src).toContain('/audio/ambience/glade/stream.mp3');
-    expect(ambience.loop).toBe(true);
-    expect(ambience.volume).toBeCloseTo(0.62 * 0.24);
-    audio.updateSettings({ ambienceVolume: 0.5 });
-    expect(ambience.volume).toBeCloseTo(0.62 * 0.5 * 0.24);
-    expect(FakeAudioElement.instances).toHaveLength(2);
-    document.setHidden(true);
-    expect(ambience.paused).toBe(true);
-    document.setHidden(false);
-    expect(ambience.paused).toBe(false);
+    audio.setAmbienceSpatialGain('MoonflowerGladeScene', 1);
+    expect(FakeAudioElement.instances).toHaveLength(1); // no gap-prone HTML ambience
     audio.updateSettings({ ambienceEnabled: false });
-    expect(ambience.paused).toBe(true);
     expect(music.paused).toBe(false);
-    audio.updateSettings({ ambienceEnabled: true });
-    const replacement = requiredAudio(2);
-    ambience.dispatchEvent(new Event('error'));
-    expect(replacement.paused).toBe(false);
     audio.enterScene('CottageInteriorScene');
-    expect(replacement.paused).toBe(true);
-    expect(music.paused).toBe(false);
-    await Promise.resolve();
+    expect(FakeAudioElement.instances).toHaveLength(1);
   });
 
   it('keeps global mute across world, hub and race music contexts until explicitly unmuted', () => {
