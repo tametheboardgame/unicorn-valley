@@ -1,0 +1,128 @@
+name: Everhorn original Marigold and Lumi quest voices
+on:
+  push:
+    branches: [agent/sound-picnic-starwell-20270101]
+    paths: [.github/workflows/sound-picnic-starwell.yml]
+permissions: {}
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/agent/sound-picnic-starwell-20270101' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Generate approved original game assets only
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          mkdir -p game-audio
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEJTCCAo2gAwIBAgIUQsTkY3wL32m4a+YfuHhK+JVBMhkwDQYJKoZIhvcNAQEL
+          BQAwIjEgMB4GA1UEAwwXRXZlcmhvcm4gcGlsb3QgdHJhbnNmZXIwHhcNMjcwMTAx
+          MTE0NDIzWhcNMjcwMTE1MTE0NDIzWjAiMSAwHgYDVQQDDBdFdmVyaG9ybiBwaWxv
+          dCB0cmFuc2ZlcjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKxiwc6M
+          H4BDIbHcwq5I9AeQoK+BeGNSTH4iJcOKAZaTe8ydTqJ4QmD3MazqhJwkFrc9xpEM
+          1xQbbGR1dZHmieYPvMriA3pj3HCNaq2Z/+AV/+X8jdiIlWOpAeb5WyHpWJR38bXr
+          X1Ehvc95R9et9wd7JOQ8kwbXMXyDI8cYZcSEg1NLHkwLZYufwQgrZEz3wik/QnV/
+          x7wfObY/1V3Y+7ERzzBoeCKu73Ezj54HDnYR5T0naSrLPXp0LL+imd1J6NKgh42m
+          pHOx3jrbxFWG+884FmeGCo0n2zkyXKK20cmFxPOOxU4eBDZjXLdIpcAqU6RJEZTd
+          YemIxBjUDuOAXs7bhUmftq4Kk+2tntRbdLAM1DO9I6yy8zbsGTu+V3gwN1ELHIiy
+          SPD5AvQiSyrKFJ/wBXVX6LTYdrqQX/AwpEoGknDdBn69ibjLCHRlQtB+Sd7F0fkp
+          yq03dfkN421En+2XyBxunFb09rFcO1thrJ535VjxzEOCnx/WvMzykjWwuwIDAQAB
+          o1MwUTAdBgNVHQ4EFgQUjg+nAKaXM1TyLSM0pYt67cQVyGIwHwYDVR0jBBgwFoAU
+          jg+nAKaXM1TyLSM0pYt67cQVyGIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
+          AQsFAAOCAYEApSnwzD6nYo7E3I2t/gqwGHVXCYcYM8tNSMeNAqFhikN2yKJ831rA
+          IrA50svor72dQ9509SPONJe6AKIf333sKXk24Z++atrdlpGl20lFdyXLYZZUeAdy
+          E66EOp6/NiQmusSZfo/okBSlMet1IlbvcueXCmK8qRhmGBD6D5pCEasbOoZctO5P
+          JaqYijL04uPUu+OWjlBPR3FQ/w/gpmhPGLPhE1wQ4JW6SAGCRrk+6xlYRIw1m0Lc
+          7wYOV5i6GKS2xP/j3gzOoMvr/CKcVeqCDLp5P8seY6Nej1iaL12WBWdKOk524yjp
+          nIb97HjwapjY2UqE1D4yt9qMLvYGiwyH4ix5Nx5kRgQdNCHeHtj190JaKRO5N/KU
+          clrB3ZlfJ8xAMu4xaRcFwTwRj1UJbIWs5U96pE887r9U7dv9l526vpTRKB6MiB14
+          SDeLLe8fnYGBeQ+1DBSCNX38A7ksky8OUqOOvqjJyctNCq4b0y+cCDIZZQ9sYyif
+          p50smbL7Gxl7
+          -----END CERTIFICATE-----
+          PEM
+          python3 - <<'PY'
+          import json, os, sys, re, urllib.request, urllib.error, urllib.parse
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              sys.exit("Missing scoped secret.")
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path, payload=None):
+              try:
+                  headers={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+                  data=None if payload is None else json.dumps(payload).encode()
+                  if data is not None:
+                      headers["Content-Type"]="application/json"
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,headers=headers,data=data,method="GET" if data is None else "POST")
+                  with opener.open(req,timeout=70) as r:
+                      body=r.read(8_000_001)
+                      if len(body)>8_000_000:
+                          raise RuntimeError("Unexpected response size.")
+                      if payload is None:
+                          return json.loads(body)
+                      if r.headers.get_content_type() not in ("audio/mpeg","audio/mp3") or len(body)<1000:
+                          raise RuntimeError("Unexpected audio response.")
+                      cost=r.headers.get("character-cost")
+                      return body,int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("API HTTP "+str(exc.code)) from None
+              except (ValueError,OSError):
+                  raise RuntimeError("API connection/response error.") from None
+          def included_remaining():
+              sub=api("/v1/user/subscription")
+              # Never disclose the account data to logs or artifacts.
+              if sub.get("tier") not in ("starter","creator","pro","scale","business","enterprise"):
+                  raise RuntimeError("Paid eligible tier not confirmed.")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if not isinstance(count,int) or not isinstance(limit,int):
+                  raise RuntimeError("Included allowance not confirmed.")
+              return limit-count
+          if included_remaining()<5400:
+              sys.exit("Insufficient included allowance with safety buffer.")
+          # Exact registered original Marigold and Lumi scripts, two distinct licensed Infinity voice candidates; provisional audition only; single attempt.
+          import time
+          tasks=json.loads(r'''[{"name":"marigold-picnic-waiting-for-cake-1.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"I am planning a picnic, but Maple is still in the middle of her very important Wobbly Cake business. Help her finish that first, then come back and we can make Picnic Hill properly spectacular.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":193},{"name":"marigold-picnic-intro-1.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"Perfect timing! I have buns, berry fizz, napkins and exactly no idea what our meadow picnic should look like.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":109},{"name":"marigold-picnic-theme-choice.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"Which picnic theme should we make?","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":34},{"name":"marigold-picnic-sunshine-picked.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"Sunshine it is! Yellow blankets, sunflower jars and enough warm colour to make the clouds jealous. Meet us on Picnic Hill!","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":122},{"name":"marigold-picnic-moonflower-picked.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"Moonflowers! Blue blankets, little silver stars and glowing flowers. Picnic Hill is going to look dreamy.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":105},{"name":"marigold-picnic-rainbow-picked.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"Rainbow bright! Every colour gets invited. I will bring the striped blanket, you bring yourself, and we will meet on Picnic Hill!","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":129},{"name":"marigold-picnic-sunshine-followup-1.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"Your sunshine picnic is still waiting on the hill. I may have baked one or twelve extra buns for it.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":100},{"name":"marigold-picnic-moonflower-followup-1.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"The Moonflower picnic looks especially magical when the breeze moves the little silver stars. Excellent choosing.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":113},{"name":"marigold-picnic-rainbow-followup-1.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"The rainbow picnic can be spotted from halfway across the meadow. Subtle? No. Splendid? Absolutely.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":99},{"name":"marigold-picnic-followup-1.mp3","path":"/v1/text-to-speech/dvbL7qkNGZY1IqPGZAjM","payload":{"text":"The picnic is ready on the meadow hill. Come and see what everyone has brought!","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.4,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.94}},"estimate":79},{"name":"lumi-starwell-intro-1.mp3","path":"/v1/text-to-speech/l7kNoIfnJKPg7779LI2t","payload":{"text":"You followed the spiral and the humming tree all the way here. Most visitors notice one clue and hurry past the other.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.48,"similarity_boost":0.7,"style":0.15,"use_speaker_boost":true,"speed":0.92}},"estimate":118},{"name":"lumi-starwell-intro-2.mp3","path":"/v1/text-to-speech/l7kNoIfnJKPg7779LI2t","payload":{"text":"I am Lumi. I look after the little lights when they gather around the Starwell, but they chose to show you the path themselves.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.48,"similarity_boost":0.7,"style":0.15,"use_speaker_boost":true,"speed":0.92}},"estimate":127},{"name":"lumi-starwell-intro-3.mp3","path":"/v1/text-to-speech/l7kNoIfnJKPg7779LI2t","payload":{"text":"The Woods is not trying to trick you. It just likes being noticed slowly. Come back sometimes and the lights may arrange themselves differently.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.48,"similarity_boost":0.7,"style":0.15,"use_speaker_boost":true,"speed":0.92}},"estimate":144},{"name":"lumi-starwell-followup-1.mp3","path":"/v1/text-to-speech/l7kNoIfnJKPg7779LI2t","payload":{"text":"The Starwell remembers you now. The fireflies are much less secretive once they decide someone pays attention.","model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.48,"similarity_boost":0.7,"style":0.15,"use_speaker_boost":true,"speed":0.92}},"estimate":110}]''')
+          used=0
+          allowed=3600
+          failed=False
+          for n,task in enumerate(tasks):
+              try:
+                  if n: time.sleep(9)
+                  name=task["name"]; estimated=task["estimate"]; guard=max(estimated*2,100)
+                  if used+guard>allowed or included_remaining()<2000+guard:
+                      raise RuntimeError("Included cost guard stopped batch.")
+                  print("Generating "+name,flush=True)
+                  content,cost=api(task["path"]+"?output_format=mp3_44100_128",task["payload"])
+                  Path("game-audio",name).write_bytes(content)
+                  used+=max(estimated,cost or estimated)
+                  if cost is not None and cost>guard:
+                      raise RuntimeError("Unexpected generation cost; remaining requests stopped.")
+              except RuntimeError as exc:
+                  print("Batch stopped: "+str(exc),flush=True)
+                  failed=True
+                  break
+          print("Batch stopped safely." if failed else "All quest follow-up lines generated.")
+          PY
+          if [ -n "$(find game-audio -name '*.mp3' -print -quit)" ]; then
+            tar -C game-audio -cf game-audio.tar .
+            openssl cms -encrypt -binary -aes256 -outform DER -in game-audio.tar -out game-audio.der recipient.pem
+            rm -rf game-audio game-audio.tar
+          else
+            echo "No new audio assets to transfer."
+            exit 1
+          fi
+      - name: Upload encrypted newly generated game audio only
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-everhorn-picnic-starwell-audio
+          path: ${{ runner.temp }}/game-audio.der
+          retention-days: 1
+          if-no-files-found: error
