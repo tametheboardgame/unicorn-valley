@@ -1,3 +1,4 @@
+import { AUDIO_CATALOGUE, type AudioCatalogueEntry } from '../generated/audioCatalogue';
 import type { DialogueNode } from './contentTypes';
 
 export interface VoiceBinding {
@@ -6,9 +7,18 @@ export interface VoiceBinding {
   path: string;
 }
 
-/** A clip must match the stable dialogue/node identity and exact current text.
- * Generic runtime short-line aliases deliberately have no voice entry.
- * Assets are static, local, and demand-loaded by the shared audio owner.
+// These are frozen recording scripts, not live references to content text.
+// Editing a subtitle must invalidate its old clip until it has been re-recorded.
+const WILLOW_OPENING: VoiceBinding = {
+  speakerId: 'character:willow',
+  text: "Oh! Hello. I'm Willow. I'm trying to make this little patch feel more magical.",
+  path: '/audio/voice/willow/willow-moonflowers-intro-1.mp3',
+};
+
+/** A clip must match the stable dialogue/node identity, exact current text,
+ * speaker and exact local catalogue asset. Planned optional clips are silent
+ * until present; generic runtime short-line aliases deliberately have no voice
+ * entry. Assets are static, local, and demand-loaded by the shared audio owner.
  */
 export const VOICE_BINDINGS: Readonly<Record<string, VoiceBinding>> = {
   'dialogue:pip-welcome|dialogue-node:pip-welcome-hello': {
@@ -16,23 +26,83 @@ export const VOICE_BINDINGS: Readonly<Record<string, VoiceBinding>> = {
     text: "Oh! Hello! I'm Pip. I'm a glimmerling. Sorry about the smoke. I was practising a dramatic entrance!",
     path: '/audio/voice/pip/welcome-hello.mp3',
   },
+  'dialogue:willow-moonflowers-intro|dialogue-node:willow-moonflowers-intro-1': WILLOW_OPENING,
+  'dialogue:willow-moonflowers-intro|dialogue-node:willow-moonflowers-intro-2': {
+    speakerId: 'character:willow',
+    text: 'I’d love to grow Moonflowers here. Could you bring me three Moonflower seeds?',
+    path: '/audio/voice/willow/willow-moonflowers-intro-2.mp3',
+  },
+  'dialogue:willow-moonflowers-intro|dialogue-node:willow-moonflowers-intro-3': {
+    speakerId: 'character:willow',
+    text: 'Look beside the stems in Moonflower Field. The seeds glow like tiny moons!',
+    path: '/audio/voice/willow/willow-moonflowers-intro-3.mp3',
+  },
+  // The already-prepared quest opening is the same exact recorded line.
+  'dialogue:willow-moonflowers-prepared|dialogue-node:willow-moonflowers-prepared-1':
+    WILLOW_OPENING,
+  'dialogue:nova-first-race-intro|dialogue-node:nova-first-race-intro-1': {
+    speakerId: 'character:nova',
+    text: "Hey! You made it. I'm Nova. Rainbow Run looks fast, but your first go is just about finding the rhythm.",
+    path: '/audio/voice/nova/nova-first-race-intro-1.mp3',
+  },
+  'dialogue:nova-first-race-intro|dialogue-node:nova-first-race-intro-2': {
+    speakerId: 'character:nova',
+    text: 'Hold RIGHT or D, or hold the RUN button, to gallop. Tap JUMP or press Space when an obstacle comes up, and the bright strips give you a boost.',
+    path: '/audio/voice/nova/nova-first-race-intro-2.mp3',
+  },
+  'dialogue:nova-first-race-intro|dialogue-node:nova-first-race-intro-3': {
+    speakerId: 'character:nova',
+    text: "Cross the finish and come find me. Your first ribbon is for finishing, so your place doesn't decide whether you get one.",
+    path: '/audio/voice/nova/nova-first-race-intro-3.mp3',
+  },
+  'dialogue:ripple-brook-song-intro|dialogue-node:ripple-brook-song-intro-1': {
+    speakerId: 'character:ripple',
+    text: 'Hello! I am Ripple. Crystal Brook usually hums when the water reaches this bend, but today one little part of the tune is missing.',
+    path: '/audio/voice/ripple/ripple-brook-song-intro-1.mp3',
+  },
+  'dialogue:ripple-brook-song-intro|dialogue-node:ripple-brook-song-intro-2': {
+    speakerId: 'character:ripple',
+    text: 'Two Singing Shells should help me hear where the tune has gone. There are always a couple resting beside the reeds and lower pool.',
+    path: '/audio/voice/ripple/ripple-brook-song-intro-2.mp3',
+  },
+  'dialogue:pebble-odd-things-intro|dialogue-node:pebble-odd-things-intro-1': {
+    speakerId: 'character:pebble',
+    text: 'Oh! You have excellent finding-hooves. The Sunbeam Fountain has stopped making its happy little shimmer, and I know exactly the sort of odd things that could fix it.',
+    path: '/audio/voice/pebble/pebble-odd-things-intro-1.mp3',
+  },
+  'dialogue:pebble-odd-things-intro|dialogue-node:pebble-odd-things-intro-2': {
+    speakerId: 'character:pebble',
+    text: 'I need three peculiar pieces. One is somewhere in Moonflower Glade, one is beyond the Story House, and one is down in Rainbow Meadow. None are rare, just well hidden.',
+    path: '/audio/voice/pebble/pebble-odd-things-intro-2.mp3',
+  },
+  'dialogue:pebble-odd-things-intro|dialogue-node:pebble-odd-things-intro-3': {
+    speakerId: 'character:pebble',
+    text: 'Look for little glints while you explore. If a thing looks too strange to be useful, it is probably perfect.',
+    path: '/audio/voice/pebble/pebble-odd-things-intro-3.mp3',
+  },
 };
 
 export function resolveVoiceBinding(
   dialogueId: string,
   node: DialogueNode,
   bindings: Readonly<Record<string, VoiceBinding>> = VOICE_BINDINGS,
+  catalogue: readonly AudioCatalogueEntry[] = AUDIO_CATALOGUE,
 ): string | null {
   if (
     dialogueId === 'dialogue:world-conversation-short' ||
     dialogueId === 'dialogue:world-conversation-choice'
   )
     return null;
-  const binding = bindings[dialogueId + '|' + node.id];
+  const binding = bindings[`${dialogueId}|${node.id}`];
   const text = node.type === 'line' ? node.text : node.prompt;
-  return binding?.speakerId === node.speakerId &&
-    binding.text === text &&
-    /^\/audio\/voice\/[a-z0-9/-]+\.mp3$/.test(binding.path)
+  if (
+    binding?.speakerId !== node.speakerId ||
+    binding.text !== text ||
+    !/^\/audio\/voice\/[a-z0-9/-]+\.mp3$/.test(binding.path)
+  )
+    return null;
+  const id = `voice:${binding.path.slice('/audio/voice/'.length, -4)}`;
+  return catalogue.some((asset) => asset.id === id && asset.path === binding.path)
     ? binding.path
     : null;
 }

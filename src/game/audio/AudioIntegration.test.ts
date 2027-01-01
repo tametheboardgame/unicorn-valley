@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
+  AMBIENCE_ASSETS,
+  availableWorldSfxBindings,
   INTERACTION_SFX_BINDINGS,
+  planAmbienceLayers,
+  resolveAmbienceLayers,
+  MAX_AMBIENCE_LAYERS,
   MUSIC_BINDINGS,
   resolveAmbiencePath,
   resolveContextPlaylist,
@@ -60,7 +65,7 @@ describe('WP19H audio integration bindings', () => {
     expect(SFX_BINDINGS.ui).toBe('sfx:ui-soft-chime');
     expect(SFX_BINDINGS['ui-back']).toBe('sfx:ui/ui-back');
     expect(SFX_BINDINGS.discovery).toBe('sfx:discoveries/discovery');
-    expect(SFX_BINDINGS.dialogue).toBeUndefined();
+    expect(SFX_BINDINGS.dialogue).toBe(availableWorldSfxBindings().dialogue);
     expect(SFX_BINDINGS.collect).toBe('sfx:pilot/collect');
     expect(SFX_BINDINGS['pip-appears']).toBe('sfx:pilot/pip-poof');
   });
@@ -72,10 +77,63 @@ describe('WP19H audio integration bindings', () => {
     expect(resolveInteractionSfxCue('interaction:not-assigned')).toBeNull();
   });
 
-  it('binds the authored woodland stream only to its intended outdoors areas', () => {
+  it('binds the approved stream only to its intended outdoors areas and gates new beds on the local catalogue', () => {
     expect(resolveAmbiencePath('MoonflowerGladeScene')).toBe('/audio/ambience/glade/stream.mp3');
-    expect(resolveAmbiencePath('CottageInteriorScene')).toBeNull();
-    expect(resolveAmbiencePath('StarlightBeachScene')).toBeNull();
+    const oldCatalogue = [{ id: AMBIENCE_ASSETS.stream, path: '/audio/ambience/glade/stream.mp3' }];
+    expect(resolveAmbienceLayers('MoonflowerGladeScene', null, oldCatalogue)).toHaveLength(1);
+    expect(resolveAmbienceLayers('CottageInteriorScene', null, oldCatalogue)).toHaveLength(0);
+    expect(resolveAmbienceLayers('StarlightBeachScene', null, oldCatalogue)).toHaveLength(0);
+
+    expect(planAmbienceLayers('MoonflowerPatchScene').map(({ id }) => id)).toEqual([
+      AMBIENCE_ASSETS.stream,
+      AMBIENCE_ASSETS.meadow,
+    ]);
+    expect(planAmbienceLayers('CottageInteriorScene').map(({ id }) => id)).toEqual([
+      AMBIENCE_ASSETS.hearth,
+    ]);
+    expect(planAmbienceLayers('SunbeamVillageScene').map(({ id }) => id)).toEqual([
+      AMBIENCE_ASSETS.fountain,
+      AMBIENCE_ASSETS.meadow,
+    ]);
+    expect(planAmbienceLayers('StarlightBeachScene').map(({ id }) => id)).toEqual([
+      AMBIENCE_ASSETS.surf,
+    ]);
+    expect(planAmbienceLayers('VillageInteriorScene', 'bakery').map(({ id }) => id)).toEqual([
+      AMBIENCE_ASSETS.hearth,
+    ]);
+    for (const variant of ['library', 'accessory-shop', 'rosehip-cottage', null])
+      expect(planAmbienceLayers('VillageInteriorScene', variant)).toHaveLength(0);
+    for (const key of [
+      'TitleScene',
+      'StarlightArcadeScene',
+      'RaceScene',
+      'CrystalariumActivityScene',
+      'HollowTreeNookScene',
+    ])
+      expect(planAmbienceLayers(key)).toHaveLength(0);
+  });
+
+  it('limits each scene to distinct local authored ambience assets and leaves missing or invalid optional layers silent', () => {
+    const fullCatalogue = Object.values(AMBIENCE_ASSETS).map((id) => ({
+      id,
+      path: `/audio/${id.replace(':', '/')}.mp3`,
+    }));
+    for (const scene of [
+      'MoonflowerGladeScene',
+      'SunbeamVillageScene',
+      'CrystalBrookScene',
+      'WhisperingWoodsScene',
+    ]) {
+      const resolved = resolveAmbienceLayers(scene, null, fullCatalogue);
+      expect(resolved.length).toBeGreaterThan(0);
+      expect(resolved.length).toBeLessThanOrEqual(MAX_AMBIENCE_LAYERS);
+      expect(new Set(resolved.map(({ path }) => path)).size).toBe(resolved.length);
+    }
+    expect(
+      resolveAmbienceLayers('CrystalBrookScene', null, [
+        { id: AMBIENCE_ASSETS.cascade, path: '/audio/music/no.mp3' },
+      ]),
+    ).toHaveLength(0);
   });
 
   it('contains no dangling authored asset references', () => {

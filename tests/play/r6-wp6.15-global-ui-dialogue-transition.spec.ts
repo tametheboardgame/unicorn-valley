@@ -1,5 +1,9 @@
 import { expect, type Page, test } from '@playwright/test';
+import { dialogueRegistry } from '../../src/content/registries';
+import { CRYSTAL_BROOK_RIPPLE_OVERLOOK } from '../../src/game/world/CrystalBrookMap';
 import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
+import { SUNBEAM_VILLAGE_MAP } from '../../src/game/world/SunbeamVillageMap';
+import { AUDIO_CATALOGUE } from '../../src/generated/audioCatalogue';
 
 const PLAYER_NAME = 'world-player-unicorn';
 const PIP_APPROACH = { x: 1110, y: 825 } as const;
@@ -481,3 +485,133 @@ test('Pip dialogue card renders across all four supported display classes', asyn
     });
   }
 });
+
+function pebbleApproach(): { x: number; y: number } {
+  const marker = SUNBEAM_VILLAGE_MAP.npcMarkers.find(({ id }) => id === 'pebble');
+  if (!marker) throw new Error('Missing Pebble Talk marker');
+  return marker.position;
+}
+
+const CAST_INTRO_ROUTES = [
+  {
+    speaker: 'Willow',
+    speakerKey: 'willow',
+    dialogueId: 'dialogue:willow-moonflowers-intro',
+    scene: 'SunbeamVillageScene',
+    route: 'village',
+    approach: WILLOW_APPROACH,
+  },
+  {
+    speaker: 'Nova',
+    speakerKey: 'nova',
+    dialogueId: 'dialogue:nova-first-race-intro',
+    scene: 'RainbowRunEntryScene',
+    route: 'race-hub',
+    approach: RAINBOW_RUN_HUB_LAYOUT.nova,
+  },
+  {
+    speaker: 'Ripple',
+    speakerKey: 'ripple',
+    dialogueId: 'dialogue:ripple-brook-song-intro',
+    scene: 'CrystalBrookScene',
+    route: 'brook',
+    approach: CRYSTAL_BROOK_RIPPLE_OVERLOOK,
+  },
+  {
+    speaker: 'Pebble',
+    speakerKey: 'pebble',
+    dialogueId: 'dialogue:pebble-odd-things-intro',
+    scene: 'SunbeamVillageScene',
+    route: 'village',
+    approach: pebbleApproach(),
+  },
+] as const;
+
+for (const route of CAST_INTRO_ROUTES) {
+  test(`SOUND-04 ${route.speaker} reachable registered introduction plays each authored line and stops on advance`, async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    const lines = dialogueRegistry.get(route.dialogueId).nodes.map((node) => {
+      if (node.type !== 'line') throw new Error('Expected a registered spoken introduction line');
+      const relativePath = `${route.speakerKey}/${node.id.slice('dialogue-node:'.length)}`;
+      return {
+        text: node.text,
+        path: `/audio/voice/${relativePath}.mp3`,
+        catalogueId: `voice:${relativePath}`,
+      };
+    });
+    const missing = lines.filter(
+      (line) =>
+        !AUDIO_CATALOGUE.some((asset) => asset.id === line.catalogueId && asset.path === line.path),
+    );
+    // This contract explicitly qualifies only complete local voice packs. If a
+    // generation failed, unit/fallback tests still apply; report this skipped
+    // native route as unqualified, rather than marking partial recordings green.
+    test.skip(
+      missing.length > 0,
+      `Optional cast audio incomplete: ${missing.map((line) => line.path).join(', ')}`,
+    );
+    await seedPipReady(page);
+    await page.addInitScript(() => {
+      const elements: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const element = Reflect.construct(target, args) as HTMLAudioElement;
+          elements.push(element);
+          return element;
+        },
+      });
+      (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] }).__castVoiceElements =
+        elements;
+    });
+    // As in the existing migrated Talk-route acceptance, load the authored
+    // scene through real Boot/Preload and activate the actual shared Talk action.
+    await page.goto(`/?scene=${route.route}&diagnostics=1`);
+    await waitForDiagnostics(page);
+    await positionPlayer(page, route.scene, route.approach.x, route.approach.y);
+    await waitForTalkTarget(page, route.scene, route.speaker);
+    await page.keyboard.press('KeyE');
+    for (const [index, line] of lines.entries()) {
+      await page.waitForFunction(
+        ({ expectedPath, previousPath }) => {
+          const elements =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return (
+            elements.some(
+              (element) =>
+                element.src.endsWith(expectedPath) && !element.paused && element.currentTime > 0,
+            ) &&
+            (!previousPath ||
+              elements
+                .filter((element) => element.src.endsWith(previousPath))
+                .every((element) => element.paused))
+          );
+        },
+        { expectedPath: line.path, previousPath: index ? lines[index - 1].path : null },
+      );
+      const scene = await sceneSnapshot(page, route.scene);
+      expect(namedObject(scene, 'dialogue-production-speaker-name').text).toBe(route.speaker);
+      expect(namedObject(scene, 'dialogue-production-body').text).toBe(line.text);
+      await page.keyboard.press('KeyE');
+    }
+    await expect
+      .poll(() =>
+        page.evaluate(
+          (paths) => {
+            const elements =
+              (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+                .__castVoiceElements ?? [];
+            return paths.every((path) => {
+              const voice = elements.filter((element) => element.src.endsWith(path));
+              return voice.length === 1 && voice[0].paused;
+            });
+          },
+          lines.map((line) => line.path),
+        ),
+      )
+      .toBe(true);
+  });
+}
