@@ -140,6 +140,11 @@ export function island(b, decor) {
     posy(b, 212, 89, 0.88);
   }
 }
+// Keep the silvering behind the pony and the frame and highlights in front.
+export function silvering({ oval, grad }) {
+  oval(72, 89, 71, 88, grad(-1, 177, '#764da3', '#beddff', '#fff8d3', '#ffacca'));
+}
+
 export function mirror(b) {
   const { grad, oval, star, line, clip, path } = b;
   oval(103, 238, 99, 17, '#44204c70');
@@ -149,15 +154,9 @@ export function mirror(b) {
   }
   oval(103, 123, 88, 104, grad(18, 220, '#ffde7b', '#c16a47', '#863859'), dark, 5);
   oval(103, 123, 79, 96, null, '#fff0ad', 3);
-  const glass = oval(
-    103,
-    123,
-    71,
-    88,
-    grad(33, 211, '#764da3', '#beddff', '#fff8d3', '#ffacca'),
-    dark,
-    4,
-  );
+  const glass = oval(103, 123, 71, 88);
+  clip(glass, () => b.c.clearRect(0, 0, 206, 258));
+  oval(103, 123, 71, 88, null, dark, 4);
   clip(glass, () => {
     path(
       'M30 110L99 21H119L27 146ZM22 170L137 26H146L23 188ZM58 219L193 47V69L87 214Z',

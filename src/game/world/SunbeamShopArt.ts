@@ -9,6 +9,12 @@ import type { VillageInteriorDefinition } from './VillageInteriorMap';
 import { worldDepthForY } from './WorldDepth';
 
 const atlas = 'sunbeam:shops';
+// The glass in the 206 × 258 frame is centred six pixels above its midpoint.
+const mirrorX = 1190;
+const glassY = 648;
+const glassRadius = 70;
+const mirrorFoot = 761;
+
 export function preloadShopArt(scene: Phaser.Scene) {
   if (!scene.textures.exists(atlas))
     scene.load.atlas(atlas, '/art/moonflower/shops.webp', '/art/moonflower/shops.json');
@@ -118,7 +124,8 @@ export function paintShop(scene: Phaser.Scene, map: VillageInteriorDefinition) {
   lettering('Style desk', counter.x, 411, 453, 17);
   picture('display-ribbons', 500, 626, 696);
   picture('display-home', 830, 692, 761);
-  picture('mirror', 1190, 654, 761);
+  picture('silvering', mirrorX, glassY, mirrorFoot);
+  picture('mirror', mirrorX, glassY + 6, mirrorFoot).setDepth(worldDepthForY(mirrorFoot, 0.18));
 }
 
 export function frameShop(
@@ -152,25 +159,51 @@ export function frameShop(
     scene.events.off(Phaser.Scenes.Events.POST_UPDATE, frame),
   );
   if (shop !== 'accessory-shop') return;
-  // The mirror is on the back wall. Left and right stay aligned with
-  // the player as they turn and walk across the glass.
+  // The rim sits above the reflection and cuts its corners to the oval.
+  // Crop to the width of the glass so nothing spills out beyond the frame.
   const reflection = scene.add
-    .image(1190, 650, player.texture.key)
+    .image(mirrorX, glassY, player.texture.key)
     .setName('village-interior:accessory-shop:reflection')
-    .setDepth(worldDepthForY(761, 0.14))
-    .setAlpha(0.84)
+    .setDepth(worldDepthForY(mirrorFoot, 0.14))
     .setVisible(false);
+  const webGL = scene.renderer.type === Phaser.WEBGL;
+  let lastX = NaN;
+  let lastY = NaN;
   const reflect = () => {
-    const dx = player.x - 1190,
-      dy = player.y - 690;
-    const near = dy > -110 && dx * dx + dy * dy < 265 * 265;
-    reflection.setVisible(near);
-    if (!near) return;
-    if (reflection.texture !== player.texture) reflection.setTexture(player.texture.key);
+    const { x, y, flipX, texture, frame } = player;
+    if (lastX === x && lastY === y && flipX === reflection.flipX && frame === reflection.frame)
+      return;
+    lastX = x;
+    lastY = y;
+    const distance = y - mirrorFoot;
+    // Perspective from the nearest standing position to the back of the aisle.
+    const scale = 170 / (170 + Math.max(0, distance - 24));
+    const width = 144 * scale;
+    const offset = (x - mirrorX) * 0.92;
+    if (distance <= 0 || Math.abs(offset) >= glassRadius + width / 2) {
+      reflection.setVisible(false);
+      return;
+    }
+    if (frame !== reflection.frame) reflection.setTexture(texture.key, frame.name);
+    const left = Math.max(0, width / 2 - glassRadius - offset);
+    const right = Math.max(0, width / 2 - glassRadius + offset);
+    // Phaser 4.2 Canvas places a flipped crop in display coordinates.
+    // Its WebGL quad flips the trimmed edges too. Shift the pivot by
+    // their difference so both renderers keep the same pixels in the rim.
+    const pivot = webGL && flipX ? 0.5 + (right - left) / width : 0.5;
     reflection
-      .setDisplaySize(113, 93)
-      .setFlipX(player.flipX)
-      .setPosition(1190 + dx * 0.046, 648 + dy * 0.055);
+      .setVisible(true)
+      .setFlipX(flipX)
+      .setOrigin(pivot, 0.5)
+      .setAlpha(0.92 * Phaser.Math.SmoothStep(distance, 0, 24))
+      .setPosition(mirrorX + offset, glassY - 24 * (1 - scale))
+      .setDisplaySize(width, 118 * scale)
+      .setCrop(
+        left / reflection.scaleX,
+        0,
+        (width - left - right) / reflection.scaleX,
+        reflection.height,
+      );
   };
   scene.events.on(Phaser.Scenes.Events.POST_UPDATE, reflect);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
@@ -199,6 +232,10 @@ export function fittingPortrait(
 ) {
   const player = scene.children.getByName('world-player-unicorn');
   if (!(player instanceof Phaser.GameObjects.Sprite)) return;
+  const silvering = scene.add
+    .image(x, 376 - 6 * 1.53, atlas, 'silvering')
+    .setScale(1.53)
+    .setScrollFactor(0);
   const mirror = scene.add.image(x, 376, atlas, 'mirror').setScale(1.53).setScrollFactor(0);
   const pony = scene.add
     .image(x, 375, player.texture.key)
@@ -206,7 +243,7 @@ export function fittingPortrait(
     .setFlipX(player.flipX)
     .setScrollFactor(0)
     .setName('twinkle-fitting-portrait');
-  panel.add([mirror, pony]);
+  panel.add([silvering, pony, mirror]);
 }
 
 export function shopHeading(scene: Phaser.Scene, panel: Phaser.GameObjects.Container) {

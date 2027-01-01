@@ -11,6 +11,8 @@ interface DiagnosticObject {
   bodyHeight: number | null;
   visible: boolean;
   flipX: boolean;
+  displayWidth: number;
+  depth: number;
   textureKey: string | null;
 }
 interface DiagnosticScene {
@@ -706,6 +708,57 @@ test.describe('Sunbeam shop artwork', () => {
         return scene && player ? player.y - scene.camera.scrollY : Infinity;
       })
       .toBeLessThan(480);
+  });
+
+  test('the glass shows partial reflections at both edges and perspective down the aisle', async ({
+    page,
+  }) => {
+    await page.goto('/?diagnostics=1');
+    await startInterior(page, 'accessory-shop');
+    const prefix = 'village-interior:accessory-shop:';
+    await waitForNamedObject(page, key, `${prefix}mirror`);
+    const stand = async (x: number, y: number) => {
+      await setArcadeSpritePosition(page, key, 'world-player-unicorn', x, y);
+      // Let the world finish its post-update before sampling the new pose.
+      await page.evaluate(
+        () =>
+          new Promise<void>((done) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => done())),
+          ),
+      );
+      const objects = (await snapshot(page)).scenes.find((s) => s.key === key)?.objects ?? [];
+      const find = (name: string) => {
+        const object = objects.find((o) => o.name === prefix + name);
+        if (!object) throw new Error(`Missing mirror layer ${name}`);
+        return object;
+      };
+      const image = find('reflection');
+      expect(image.depth).toBeGreaterThan(find('silvering').depth);
+      expect(image.depth).toBeLessThan(find('mirror').depth);
+      return image;
+    };
+
+    const close = await stand(1190, 790);
+    const middle = await stand(1190, 868);
+    const far = await stand(1190, 945);
+    for (const image of [close, middle, far]) {
+      expect(image.visible).toBe(true);
+      expect(image.x).toBeCloseTo(1190);
+    }
+    expect(close.displayWidth).toBeGreaterThan(middle.displayWidth);
+    expect(middle.displayWidth).toBeGreaterThan(far.displayWidth);
+    expect(far.displayWidth).toBeLessThan(close.displayWidth * 0.7);
+    for (const direction of [-1, 1]) {
+      const edge = await stand(1190 + direction * 90, 814);
+      expect(edge.visible).toBe(true);
+      const offset = direction * (edge.x - 1190);
+      // The centre is outside the glass but part of the pony is still inside.
+      expect(offset).toBeGreaterThan(70);
+      expect(offset - edge.displayWidth / 2).toBeLessThan(70);
+      expect((await stand(1190 + direction * 160, 814)).visible).toBe(false);
+    }
+    expect((await stand(1360, 690)).visible).toBe(false);
+    expect((await stand(1190, 565)).visible).toBe(false);
   });
 
   test('the boutique mirror reflects the approaching player and opens the fitting view', async ({

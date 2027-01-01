@@ -13,7 +13,7 @@ import {
   cafe,
   stool,
 } from './patisserie.mjs';
-import { desk, rack, island, mirror } from './atelier.mjs';
+import { desk, rack, island, mirror, silvering } from './atelier.mjs';
 
 export function plates() {
   const fireFrames = 20;
@@ -46,5 +46,6 @@ export function plates() {
     ['display-ribbons', 240, 170, (b) => island(b, false)],
     ['display-home', 240, 170, (b) => island(b, true)],
     ['mirror', 206, 258, mirror],
+    ['silvering', 144, 178, silvering],
   ];
 }
