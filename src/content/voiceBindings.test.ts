@@ -157,8 +157,8 @@ describe('SOUND static voice binding', () => {
         'dialogue:willow-moonflowers-prepared|dialogue-node:willow-moonflowers-prepared-5'
       ].path,
     );
-    expect(Object.keys(VOICE_BINDINGS)).toHaveLength(33);
-    expect(plannedCatalogue).toHaveLength(31);
+    expect(Object.keys(VOICE_BINDINGS)).toHaveLength(47);
+    expect(plannedCatalogue).toHaveLength(45);
   });
 
   it('qualifies complete canonical reminder, result and follow-up routes for the same three voices', () => {
@@ -188,6 +188,54 @@ describe('SOUND static voice binding', () => {
         session.advanceLine();
       }
       expect(session.isComplete()).toBe(true);
+    }
+  });
+
+  it('binds Marigold choice prompts and all three exact branches without voicing a different choice', () => {
+    const id = 'dialogue:marigold-picnic-intro';
+    for (const choice of ['sunshine', 'moonflower', 'rainbow']) {
+      const session = new DialogueSession(dialogueRegistry.get(id));
+      const first = session.getCurrentNode();
+      if (first?.type !== 'line') throw new Error('Missing picnic introduction');
+      expect(resolveVoiceBinding(id, first, VOICE_BINDINGS, plannedCatalogue)).toBe(
+        '/audio/voice/marigold/marigold-picnic-intro-1.mp3',
+      );
+      session.advanceLine();
+      const prompt = session.getCurrentNode();
+      if (prompt?.type !== 'choice') throw new Error('Missing picnic theme choice');
+      expect(resolveVoiceBinding(id, prompt, VOICE_BINDINGS, plannedCatalogue)).toBe(
+        '/audio/voice/marigold/marigold-picnic-theme-choice.mp3',
+      );
+      expect(
+        resolveVoiceBinding(
+          id,
+          { ...prompt, prompt: 'Altered question' },
+          VOICE_BINDINGS,
+          plannedCatalogue,
+        ),
+      ).toBeNull();
+      session.choose(choice);
+      const picked = session.getCurrentNode();
+      if (picked?.type !== 'line') throw new Error('Missing picnic theme reaction');
+      expect(resolveVoiceBinding(id, picked, VOICE_BINDINGS, plannedCatalogue)).toBe(
+        `/audio/voice/marigold/marigold-picnic-${choice}-picked.mp3`,
+      );
+      session.advanceLine();
+      expect(session.isComplete()).toBe(true);
+    }
+  });
+
+  it('binds Lumi introduction and follow-up as distinct registered lines', () => {
+    for (const id of ['dialogue:lumi-starwell-intro', 'dialogue:lumi-starwell-followup'] as const) {
+      const session = new DialogueSession(dialogueRegistry.get(id));
+      while (!session.isComplete()) {
+        const line = session.getCurrentNode();
+        if (line?.type !== 'line') throw new Error('Missing Starwell line');
+        expect(resolveVoiceBinding(id, line, VOICE_BINDINGS, plannedCatalogue)).toBe(
+          `/audio/voice/lumi/${line.id.slice('dialogue-node:'.length)}.mp3`,
+        );
+        session.advanceLine();
+      }
     }
   });
 

@@ -176,6 +176,32 @@ test.describe('activity audio native input', () => {
     expect((await audio(page)).tones).toHaveLength(muted.tones.length);
     expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBeNull();
   });
+  test('Moonbeam mini golf uses the authored audio for a committed putt', async ({ page }) => {
+    test.setTimeout(75_000);
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.addInitScript(() => localStorage.clear());
+    await installProbe(page);
+    await openDiagnostics(page);
+    await waitForScene(page, 'TitleScene');
+    await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
+    await waitForScene(page, 'JustGamesScene');
+    for (let i = 0; i < 2; i++)
+      await clickNamedObject(page, 'JustGamesScene', 'just-games-catalogue-next');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-card:moonbeam-golf');
+    await clickNamedObject(page, 'JustGamesScene', 'just-games-play');
+    await expect(page.getByText(/Free practice · Six holes/)).toBeVisible();
+    await page.getByRole('button', { name: 'Solo', exact: true }).click();
+    await page.getByRole('button', { name: 'Skip tutorial' }).click();
+    const score = page.locator('dialog section span');
+    await expect(score).toContainText('Strokes 0');
+    const before = await audio(page);
+    await page.keyboard.press('Space');
+    await expect(score).toContainText('Strokes 1');
+    await heard(page, before, 'golf-strike');
+    await page.getByRole('button', { name: 'Exit', exact: true }).click();
+    await waitForScene(page, 'JustGamesScene');
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBeNull();
+  });
   test('Adventure vending uses real paid purchase, invalid code never dispenses', async ({
     page,
   }) => {

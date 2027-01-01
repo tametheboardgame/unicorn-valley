@@ -51,6 +51,8 @@ interface DiagnosticsApi {
 interface QuestVoiceFixture {
   items?: Record<string, number>;
   returnQuest?: string;
+  completeQuest?: string;
+  worldFlags?: Record<string, boolean>;
   firstRaceWon?: boolean;
 }
 
@@ -81,21 +83,33 @@ async function seedPipReady(
         },
         relationships: { byCharacterId: {} },
         quests: {
-          byQuestId: state.returnQuest
-            ? {
-                [state.returnQuest]: {
-                  status: 'active',
-                  currentStepId: `quest-step:${state.returnQuest.slice('quest:'.length)}:2`,
-                  completedAt: null,
-                },
-              }
-            : {},
+          byQuestId: {
+            ...(state.returnQuest
+              ? {
+                  [state.returnQuest]: {
+                    status: 'active',
+                    currentStepId: `quest-step:${state.returnQuest.slice('quest:'.length)}:2`,
+                    completedAt: null,
+                  },
+                }
+              : {}),
+            ...(state.completeQuest
+              ? {
+                  [state.completeQuest]: {
+                    status: 'completed',
+                    currentStepId: null,
+                    completedAt: timestamp,
+                  },
+                }
+              : {}),
+          },
         },
         world: {
           flags: {
             'flag:pip-intro-appeared': true,
             'flag:pip-welcome-complete': true,
             'flag:nova-first-race-won': state.firstRaceWon ?? false,
+            ...state.worldFlags,
           },
           discoveredZoneIds: [],
           changedObjectIds: [],
@@ -585,6 +599,23 @@ const CAST_VOICE_ROUTES = [
     fixture: { returnQuest: 'quest:ripple-brook-song' },
   },
   {
+    speaker: 'Marigold',
+    speakerKey: 'marigold',
+    dialogueId: 'dialogue:marigold-picnic-waiting-for-cake',
+    scene: 'SunbeamVillageScene',
+    route: 'village',
+    approach: MARIGOLD_APPROACH,
+  },
+  {
+    speaker: 'Lumi',
+    speakerKey: 'lumi',
+    dialogueId: 'dialogue:lumi-starwell-intro',
+    scene: 'WhisperingWoodsScene',
+    route: 'woods',
+    approach: { x: 2870, y: 1530 },
+    fixture: { worldFlags: { 'flag:r5-woods-starwell-revealed': true } },
+  },
+  {
     speaker: 'Pebble',
     speakerKey: 'pebble',
     dialogueId: 'dialogue:pebble-odd-things-intro',
@@ -684,6 +715,169 @@ for (const route of CAST_VOICE_ROUTES) {
           },
           lines.map((line) => line.path),
         ),
+      )
+      .toBe(true);
+  });
+}
+
+test('SOUND-04 cold voice metadata load cannot speak a skipped Willow line', async ({ page }) => {
+  test.setTimeout(75_000);
+  await seedPipReady(page);
+  await page.addInitScript(() => {
+    const elements: HTMLAudioElement[] = [];
+    const native = window.Audio;
+    window.Audio = new Proxy(native, {
+      construct(target, args) {
+        const element = Reflect.construct(target, args) as HTMLAudioElement;
+        elements.push(element);
+        return element;
+      },
+    });
+    (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] }).__castVoiceElements =
+      elements;
+  });
+  let release: () => void = () => undefined;
+  let requested = false;
+  const permit = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(/\/assets\/voiceBindings-[^/]+\.js(?:\?.*)?$/, async (route) => {
+    requested = true;
+    await permit;
+    await route.continue();
+  });
+  try {
+    await page.goto('/?scene=village&diagnostics=1');
+    await waitForDiagnostics(page);
+    await positionPlayer(page, 'SunbeamVillageScene', WILLOW_APPROACH.x, WILLOW_APPROACH.y);
+    await waitForTalkTarget(page, 'SunbeamVillageScene', 'Willow');
+    await page.keyboard.press('KeyE');
+    await waitForVisibleObject(page, 'SunbeamVillageScene', 'dialogue-production-panel');
+    await expect.poll(() => requested).toBe(true);
+    const dialogue = dialogueRegistry.get('dialogue:willow-moonflowers-intro');
+    const first = dialogue.nodes[0];
+    const second = dialogue.nodes[1];
+    if (first.type !== 'line' || second.type !== 'line') throw new Error('Expected Willow lines');
+    const body = async () =>
+      namedObject(await sceneSnapshot(page, 'SunbeamVillageScene'), 'dialogue-production-body')
+        .text;
+    await expect.poll(body).toBe(first.text);
+    await page.keyboard.press('KeyE');
+    await expect.poll(body).toBe(second.text);
+    release();
+    await page.waitForFunction(() => {
+      const clips =
+        (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+          .__castVoiceElements ?? [];
+      return clips.some(
+        (clip) =>
+          clip.src.endsWith('/willow-moonflowers-intro-2.mp3') &&
+          !clip.paused &&
+          clip.currentTime > 0,
+      );
+    });
+    expect(
+      await page.evaluate(() => {
+        const clips =
+          (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+            .__castVoiceElements ?? [];
+        return clips.some((clip) => clip.src.endsWith('/willow-moonflowers-intro-1.mp3'));
+      }),
+    ).toBe(false);
+    await page.keyboard.press('Escape');
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const clips =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return clips
+            .filter((clip) => clip.src.includes('/audio/voice/'))
+            .every((clip) => clip.paused);
+        }),
+      )
+      .toBe(true);
+  } finally {
+    release();
+  }
+});
+
+for (const [key, picked] of [
+  ['1', 'sunshine'],
+  ['2', 'moonflower'],
+  ['3', 'rainbow'],
+] as const) {
+  test(`SOUND-04 Marigold real picnic ${picked} choice uses exact prompt and response audio`, async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    const dialogueId = 'dialogue:marigold-picnic-intro';
+    const session = dialogueRegistry.get(dialogueId);
+    const names = [
+      'marigold-picnic-intro-1',
+      'marigold-picnic-theme-choice',
+      `marigold-picnic-${picked}-picked`,
+    ];
+    const nodes = names.map((name) => {
+      const node = session.nodes.find(({ id }) => id === `dialogue-node:${name}`);
+      if (!node) throw new Error(`Missing picnic node ${name}`);
+      return node;
+    });
+    const paths = nodes.map((node) => {
+      const binding = VOICE_BINDINGS[`${dialogueId}|${node.id}`];
+      if (!binding) throw new Error(`Missing picnic recording ${node.id}`);
+      return binding.path;
+    });
+    test.skip(
+      paths.some((path) => !AUDIO_CATALOGUE.some((a) => a.path === path)),
+      'Optional picnic audio incomplete',
+    );
+    await seedPipReady(page, false, { completeQuest: 'quest:maple-wobbly-cake-plan' });
+    await page.addInitScript(() => {
+      const elements: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const element = Reflect.construct(target, args) as HTMLAudioElement;
+          elements.push(element);
+          return element;
+        },
+      });
+      (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] }).__castVoiceElements =
+        elements;
+    });
+    const scene = 'SunbeamVillageScene';
+    await page.goto('/?scene=village&diagnostics=1');
+    await waitForDiagnostics(page);
+    await positionPlayer(page, scene, MARIGOLD_APPROACH.x, MARIGOLD_APPROACH.y);
+    await waitForTalkTarget(page, scene, 'Marigold');
+    await page.keyboard.press('KeyE');
+    for (const [index, node] of nodes.entries()) {
+      await page.waitForFunction(
+        ({ path, prior }) => {
+          const clips =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return (
+            clips.some((c) => c.src.endsWith(path) && !c.paused && c.currentTime > 0) &&
+            (!prior || clips.filter((c) => c.src.endsWith(prior)).every((c) => c.paused))
+          );
+        },
+        { path: paths[index], prior: index ? paths[index - 1] : null },
+      );
+      expect(namedObject(await sceneSnapshot(page, scene), 'dialogue-production-body').text).toBe(
+        node.type === 'line' ? node.text : node.prompt,
+      );
+      await page.keyboard.press(node.type === 'choice' ? key : 'KeyE');
+    }
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const clips =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return clips.filter((c) => c.src.includes('/audio/voice/')).every((c) => c.paused);
+        }),
       )
       .toBe(true);
   });

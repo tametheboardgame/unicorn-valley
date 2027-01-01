@@ -8,7 +8,6 @@ import type {
   DialogueNodeId,
 } from '../../content/contentTypes';
 import { characterRegistry, dialogueRegistry } from '../../content/registries';
-import { resolveVoiceBinding } from '../../content/voiceBindings';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -219,12 +218,17 @@ export class WorldConversationPresenter {
       speakerNameOverride ??
       active.speakerNameOverride ??
       characterRegistry.get(node.speakerId).name;
-    active.card.show(
-      node,
-      speakerName,
-      (choice) => this.choose(choice),
-      resolveVoiceBinding(active.session.getDialogueId(), node),
-    );
+    const dialogueId = active.session.getDialogueId();
+    // Keep the expanding exact-text binding registry out of first-playable
+    // assets. Generic runtime messages remain immediately text-only.
+    const voicePath =
+      dialogueId === 'dialogue:world-conversation-short' ||
+      dialogueId === 'dialogue:world-conversation-choice'
+        ? null
+        : import('../../content/voiceBindings').then(({ resolveVoiceBinding }) =>
+            resolveVoiceBinding(dialogueId, node),
+          );
+    active.card.show(node, speakerName, (choice) => this.choose(choice), voicePath);
     this.syncSupportingPortrait(active, node.speakerId);
   }
 

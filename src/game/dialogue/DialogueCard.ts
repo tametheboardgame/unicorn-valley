@@ -11,6 +11,7 @@ import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { drawUiPanel, drawUiPanelShadow } from '../ui/UiPrimitives';
 import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
 import { fitDialoguePortrait } from './DialoguePortraitArt';
+import { DialogueVoicePlayback } from './DialogueVoicePlayback';
 
 type CoreNpcId = 'nova' | 'willow' | 'pip' | 'pebble' | 'lumi' | 'marigold';
 type DialogueLayout = 'compact' | 'expanded';
@@ -122,6 +123,7 @@ function drawRoundedControlShadow(
 }
 
 export class DialogueCard {
+  private readonly voicePlayback = new DialogueVoicePlayback(getVerticalSliceAudio());
   private readonly dimmer: Phaser.GameObjects.Rectangle;
   private readonly panelShadow: Phaser.GameObjects.Graphics;
   private readonly panel: Phaser.GameObjects.Graphics;
@@ -340,14 +342,12 @@ export class DialogueCard {
     node: DialogueNode,
     speakerName: string,
     onChoice: (choice: DialogueChoice) => void,
-    voicePath: string | null = null,
+    voicePath: string | null | Promise<string | null> = null,
   ): void {
     this.clearChoices();
     this.setBaseVisible(true);
     this.speakerName.setText(speakerName);
-    const audio = getVerticalSliceAudio();
-    audio.stopVoice();
-    if (!voicePath || !audio.playVoice(voicePath)) audio.playNpcReaction(node.speakerId, 'talk');
+    this.voicePlayback.show(node.speakerId, voicePath);
 
     // Ordinary conversations now keep one stable geometry from first line to final Done state.
     // Short copy intentionally leaves breathing room instead of shrinking the panel mid-conversation.
@@ -383,7 +383,7 @@ export class DialogueCard {
   }
 
   public hide(): void {
-    getVerticalSliceAudio().stopVoice();
+    this.voicePlayback.cancel();
     this.portraitRequestId += 1;
     this.requestedPortraitSpeakerId = null;
     this.stopAdvanceMotion();
@@ -394,7 +394,7 @@ export class DialogueCard {
   }
 
   public destroy(): void {
-    getVerticalSliceAudio().stopVoice();
+    this.voicePlayback.cancel();
     this.unsubscribeAccessibility();
     this.portraitRequestId += 1;
     this.requestedPortraitSpeakerId = null;

@@ -167,6 +167,78 @@ export const VOICE_BINDINGS: Readonly<Record<string, VoiceBinding>> = {
     text: 'The water song is still here. Sometimes I stand quietly and try to spot which little sound it will use next.',
     path: '/audio/voice/ripple/ripple-brook-song-followup-1.mp3',
   },
+  // Provisional Marigold and Lumi audition scripts; exact registered prompt or line.
+  'dialogue:marigold-picnic-waiting-for-cake|dialogue-node:marigold-picnic-waiting-for-cake-1': {
+    speakerId: 'character:marigold',
+    text: 'I am planning a picnic, but Maple is still in the middle of her very important Wobbly Cake business. Help her finish that first, then come back and we can make Picnic Hill properly spectacular.',
+    path: '/audio/voice/marigold/marigold-picnic-waiting-for-cake-1.mp3',
+  },
+  'dialogue:marigold-picnic-intro|dialogue-node:marigold-picnic-intro-1': {
+    speakerId: 'character:marigold',
+    text: 'Perfect timing! I have buns, berry fizz, napkins and exactly no idea what our meadow picnic should look like.',
+    path: '/audio/voice/marigold/marigold-picnic-intro-1.mp3',
+  },
+  'dialogue:marigold-picnic-intro|dialogue-node:marigold-picnic-theme-choice': {
+    speakerId: 'character:marigold',
+    text: 'Which picnic theme should we make?',
+    path: '/audio/voice/marigold/marigold-picnic-theme-choice.mp3',
+  },
+  'dialogue:marigold-picnic-intro|dialogue-node:marigold-picnic-sunshine-picked': {
+    speakerId: 'character:marigold',
+    text: 'Sunshine it is! Yellow blankets, sunflower jars and enough warm colour to make the clouds jealous. Meet us on Picnic Hill!',
+    path: '/audio/voice/marigold/marigold-picnic-sunshine-picked.mp3',
+  },
+  'dialogue:marigold-picnic-intro|dialogue-node:marigold-picnic-moonflower-picked': {
+    speakerId: 'character:marigold',
+    text: 'Moonflowers! Blue blankets, little silver stars and glowing flowers. Picnic Hill is going to look dreamy.',
+    path: '/audio/voice/marigold/marigold-picnic-moonflower-picked.mp3',
+  },
+  'dialogue:marigold-picnic-intro|dialogue-node:marigold-picnic-rainbow-picked': {
+    speakerId: 'character:marigold',
+    text: 'Rainbow bright! Every colour gets invited. I will bring the striped blanket, you bring yourself, and we will meet on Picnic Hill!',
+    path: '/audio/voice/marigold/marigold-picnic-rainbow-picked.mp3',
+  },
+  'dialogue:marigold-picnic-sunshine-followup|dialogue-node:marigold-picnic-sunshine-followup-1': {
+    speakerId: 'character:marigold',
+    text: 'Your sunshine picnic is still waiting on the hill. I may have baked one or twelve extra buns for it.',
+    path: '/audio/voice/marigold/marigold-picnic-sunshine-followup-1.mp3',
+  },
+  'dialogue:marigold-picnic-moonflower-followup|dialogue-node:marigold-picnic-moonflower-followup-1':
+    {
+      speakerId: 'character:marigold',
+      text: 'The Moonflower picnic looks especially magical when the breeze moves the little silver stars. Excellent choosing.',
+      path: '/audio/voice/marigold/marigold-picnic-moonflower-followup-1.mp3',
+    },
+  'dialogue:marigold-picnic-rainbow-followup|dialogue-node:marigold-picnic-rainbow-followup-1': {
+    speakerId: 'character:marigold',
+    text: 'The rainbow picnic can be spotted from halfway across the meadow. Subtle? No. Splendid? Absolutely.',
+    path: '/audio/voice/marigold/marigold-picnic-rainbow-followup-1.mp3',
+  },
+  'dialogue:marigold-picnic-followup|dialogue-node:marigold-picnic-followup-1': {
+    speakerId: 'character:marigold',
+    text: 'The picnic is ready on the meadow hill. Come and see what everyone has brought!',
+    path: '/audio/voice/marigold/marigold-picnic-followup-1.mp3',
+  },
+  'dialogue:lumi-starwell-intro|dialogue-node:lumi-starwell-intro-1': {
+    speakerId: 'character:lumi',
+    text: 'You followed the spiral and the humming tree all the way here. Most visitors notice one clue and hurry past the other.',
+    path: '/audio/voice/lumi/lumi-starwell-intro-1.mp3',
+  },
+  'dialogue:lumi-starwell-intro|dialogue-node:lumi-starwell-intro-2': {
+    speakerId: 'character:lumi',
+    text: 'I am Lumi. I look after the little lights when they gather around the Starwell, but they chose to show you the path themselves.',
+    path: '/audio/voice/lumi/lumi-starwell-intro-2.mp3',
+  },
+  'dialogue:lumi-starwell-intro|dialogue-node:lumi-starwell-intro-3': {
+    speakerId: 'character:lumi',
+    text: 'The Woods is not trying to trick you. It just likes being noticed slowly. Come back sometimes and the lights may arrange themselves differently.',
+    path: '/audio/voice/lumi/lumi-starwell-intro-3.mp3',
+  },
+  'dialogue:lumi-starwell-followup|dialogue-node:lumi-starwell-followup-1': {
+    speakerId: 'character:lumi',
+    text: 'The Starwell remembers you now. The fireflies are much less secretive once they decide someone pays attention.',
+    path: '/audio/voice/lumi/lumi-starwell-followup-1.mp3',
+  },
   'dialogue:pebble-odd-things-intro|dialogue-node:pebble-odd-things-intro-1': {
     speakerId: 'character:pebble',
     text: 'Oh! You have excellent finding-hooves. The Sunbeam Fountain has stopped making its happy little shimmer, and I know exactly the sort of odd things that could fix it.',

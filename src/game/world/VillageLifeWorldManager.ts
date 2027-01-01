@@ -95,9 +95,10 @@ const VILLAGE_POINTS: readonly VillageLifePoint[] = [
     label: 'Sunbeam Fountain water',
     actionLabel: 'Splash',
     actionKind: 'interact',
-    x: SUNBEAM_VILLAGE_LAYOUT.fountain.x,
-    y: SUNBEAM_VILLAGE_LAYOUT.fountain.y,
-    radius: SUNBEAM_VILLAGE_LAYOUT.fountain.interactionRadius,
+    // Use the authored side pocket, separate from the primary Make a Wish anchor.
+    x: SUNBEAM_VILLAGE_LAYOUT.villageLife.fountainSplash.x,
+    y: SUNBEAM_VILLAGE_LAYOUT.villageLife.fountainSplash.y,
+    radius: 118,
     // The fountain already communicates water visually. Keep only the interaction anchor instead
     // of adding a detached droplet marker on top of the plaza.
     createProp: () => [],

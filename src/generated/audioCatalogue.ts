@@ -227,6 +227,62 @@ export const AUDIO_CATALOGUE = [
     "path": "/audio/sfx/world/village-chime.mp3"
   },
   {
+    "id": "voice:lumi/lumi-starwell-followup-1",
+    "path": "/audio/voice/lumi/lumi-starwell-followup-1.mp3"
+  },
+  {
+    "id": "voice:lumi/lumi-starwell-intro-1",
+    "path": "/audio/voice/lumi/lumi-starwell-intro-1.mp3"
+  },
+  {
+    "id": "voice:lumi/lumi-starwell-intro-2",
+    "path": "/audio/voice/lumi/lumi-starwell-intro-2.mp3"
+  },
+  {
+    "id": "voice:lumi/lumi-starwell-intro-3",
+    "path": "/audio/voice/lumi/lumi-starwell-intro-3.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-followup-1",
+    "path": "/audio/voice/marigold/marigold-picnic-followup-1.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-intro-1",
+    "path": "/audio/voice/marigold/marigold-picnic-intro-1.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-moonflower-followup-1",
+    "path": "/audio/voice/marigold/marigold-picnic-moonflower-followup-1.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-moonflower-picked",
+    "path": "/audio/voice/marigold/marigold-picnic-moonflower-picked.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-rainbow-followup-1",
+    "path": "/audio/voice/marigold/marigold-picnic-rainbow-followup-1.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-rainbow-picked",
+    "path": "/audio/voice/marigold/marigold-picnic-rainbow-picked.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-sunshine-followup-1",
+    "path": "/audio/voice/marigold/marigold-picnic-sunshine-followup-1.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-sunshine-picked",
+    "path": "/audio/voice/marigold/marigold-picnic-sunshine-picked.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-theme-choice",
+    "path": "/audio/voice/marigold/marigold-picnic-theme-choice.mp3"
+  },
+  {
+    "id": "voice:marigold/marigold-picnic-waiting-for-cake-1",
+    "path": "/audio/voice/marigold/marigold-picnic-waiting-for-cake-1.mp3"
+  },
+  {
     "id": "voice:nova/nova-first-race-followup-1",
     "path": "/audio/voice/nova/nova-first-race-followup-1.mp3"
   },

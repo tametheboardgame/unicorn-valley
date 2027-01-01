@@ -131,3 +131,42 @@ test('world hoofsteps track actual grass and paved route movement, idle and bloc
     expect(probe.created.filter((path) => path === pathFor(cue)).length).toBe(1);
   }
 });
+
+test('wood and sand use different physical hoof sounds on the beach and in the cottage', async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  await openGame(page);
+  await startScene(page, 'StarlightBeachScene');
+  await walk(page, 'StarlightBeachScene', 'hoof-wood', 420, 1128);
+  await walk(page, 'StarlightBeachScene', 'hoof-sand', 420, 1450);
+  await startScene(page, 'CottageInteriorScene');
+  await walk(page, 'CottageInteriorScene', 'hoof-wood', 500, 850);
+  const probe = await readProbe(page);
+  for (const cue of ['hoof-wood', 'hoof-sand']) {
+    expect(probe.created.filter((path) => path === pathFor(cue)).length).toBe(1);
+  }
+});
+
+test('fountain has a reachable secondary Splash action with its authored water sound', async ({
+  page,
+}) => {
+  test.setTimeout(75_000);
+  await openGame(page);
+  const scene = 'SunbeamVillageScene';
+  await startScene(page, scene);
+  await place(page, scene, 1750, 1100);
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === scene)
+          ?.objects.find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+    )
+    .toBe('Splash');
+  const before = await count(page, pathFor('fountain-splash'));
+  await page.keyboard.press('KeyE');
+  await expect.poll(() => count(page, pathFor('fountain-splash'))).toBe(before + 1);
+});
