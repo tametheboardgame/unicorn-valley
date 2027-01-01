@@ -184,9 +184,23 @@ export class VillageInteriorScene extends Phaser.Scene {
     } else if (this.interiorId === 'library') this.createEnvironment(map, PRESENTATION.library);
     else paintShop(this, map);
 
+    const shop =
+      this.interiorId === 'bakery' || this.interiorId === 'accessory-shop' ? this.interiorId : null;
+    if (shop) this.renderInteriorOccupant();
+    // A straight route from the ribbon rack to the desk crosses Velvet.
+    // Reserve personal space only while a stationary shopkeeper is present.
+    // ResidentCollisionManager still handles contact and manual movement.
+    const shopkeeper = shop ? this.occupant : null;
     this.runtime = new WalkableInteriorRuntime(this, {
       playerTextureKey: `player-unicorn-village-interior:${this.interiorId}`,
-      map,
+      map: shopkeeper
+        ? {
+            ...map,
+            clickObstacles: [
+              { id: 'shopkeeper', x: shopkeeper.x, y: shopkeeper.y, width: 116, height: 116 },
+            ],
+          }
+        : map,
       colliderNamePrefix: `village-interior-collider:${this.interiorId}`,
       onBack: () => this.leaveInterior(),
       playerPresentationScale: this.interiorId === 'library' ? 1 : 1.18,
@@ -200,9 +214,8 @@ export class VillageInteriorScene extends Phaser.Scene {
       // Keep vertical tracking and let the player pan to either side wall.
       this.cameras.main.setDeadzone(840, 0).centerOnX(GAME_WIDTH / 2 + 54);
     }
-    this.renderInteriorOccupant();
-    if (this.interiorId === 'bakery' || this.interiorId === 'accessory-shop')
-      frameShop(this, this.interiorId, this.occupant);
+    if (shop) frameShop(this, shop, shopkeeper);
+    else this.renderInteriorOccupant();
     this.registerInteractions();
     this.timeUnsubscribe?.();
     this.timeUnsubscribe = this.timeService.subscribe(() => this.refreshInteriorOccupancy());
@@ -634,6 +647,9 @@ export class VillageInteriorScene extends Phaser.Scene {
         actionLabel: 'Browse',
         actionKind: 'buy',
         position: counter.approach,
+        // Stand in the clear strip between the case and the cupcake stand.
+        // The old destination fell inside the stand's navigation margin.
+        approachPosition: { x: 470, y: 552 },
         interactionRadius: 155,
         priority: 28,
         result: { type: 'callback', activate: () => this.openBakeryCounter('pastries') },
@@ -645,6 +661,7 @@ export class VillageInteriorScene extends Phaser.Scene {
         actionLabel: 'Browse',
         actionKind: 'buy',
         position: { x: 1090, y: 565 },
+        approachPosition: { x: 1030, y: 552 },
         interactionRadius: 155,
         priority: 28,
         result: { type: 'callback', activate: () => this.openBakeryCounter('bread') },

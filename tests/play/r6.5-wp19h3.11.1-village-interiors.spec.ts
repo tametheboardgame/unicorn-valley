@@ -659,6 +659,37 @@ test.describe('Sunbeam shop artwork', () => {
     await waitForNamedObject(page, key, 'shop-info:item:berry-cloud-cupcake');
   });
 
+  for (const [room, item, fromX, fromY, x, y] of [
+    ['bakery', 'berry-bun', 1030, 786, 410, 435],
+    ['bakery', 'honey-oat-loaf', 430, 780, 1090, 448],
+    ['accessory-shop', 'starlight-shell-ribbon', 464, 534, 1080, 423],
+  ] as const) {
+    test(`tapping across ${room} reaches the ${item} counter in one walk`, async ({ page }) => {
+      await page.goto('/?diagnostics=1');
+      await startInterior(page, room);
+      await waitForNamedObject(page, key, `village-interior:${room}:counter`);
+      await page.evaluate(
+        ({ key, fromX, fromY }) => {
+          (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: Diagnostics }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__?.setArcadeSpritePosition(
+            key,
+            'world-player-unicorn',
+            fromX,
+            fromY,
+          );
+        },
+        { key, fromX, fromY },
+      );
+      await tapWorldPoint(page, key, { x, y }, true);
+      await waitForNamedObject(page, key, `shop-info:item:${item}`);
+      const player = (await snapshot(page)).scenes
+        .find((s) => s.key === key)
+        ?.objects.find((o) => o.name === 'world-player-unicorn');
+      expect(Math.abs((player?.x ?? 0) - x)).toBeLessThan(155);
+    });
+  }
+
   test('the boutique mirror reflects the approaching player and opens the fitting view', async ({
     page,
   }) => {
