@@ -1,3 +1,13 @@
+---
+id: SOUND-00
+title: Existing Everhorn sound inventory
+status: complete
+autonomy: amber
+depends_on: []
+parallel_safe: true
+human_gate: Inventory only; subsequent asset and release decisions separately approved.
+mini_game_platform_impact: none
+---
 # SOUND-00 Audio inventory — 1 January 2027
 
 Read-only inventory of shipped main cd53762fcba41637513f64201dd704856dd32d91. World graphics drafts and future Candylane are not released; reconcile future text and audio changes before batches. All 15 MP3 files physically present, catalogue check passes, all decoded successfully in FFmpeg. No audio generation, provider downloads, extra spending, runtime changes or release. Provider selection: Suno only for original music; ElevenLabs for speech, ambience, effects and short cues. No Story House narration in scope.

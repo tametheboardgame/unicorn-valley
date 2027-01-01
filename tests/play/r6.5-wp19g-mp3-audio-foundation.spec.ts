@@ -154,6 +154,52 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
     await expect(page.locator('input[aria-label="Effects volume"]')).toBeVisible();
     expect(errors).toEqual([]);
   });
+  test('persists separate voice toggle and volume controls', async ({ page }) => {
+    test.setTimeout(75_000);
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto('/?diagnostics=1');
+    await waitForDiagnostics(page);
+    await openSettings(page);
+    const settings = await sceneSnapshot(page, 'SettingsScene');
+    expect(findObject(settings, 'settings-row-voice-label').text).toContain('Voices: On');
+    const voiceVolume = page.locator('input[aria-label="Voice volume"]');
+    await expect(voiceVolume).toBeVisible();
+    await voiceVolume.evaluate((element) => {
+      const input = element as HTMLInputElement;
+      input.value = '0.5';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await expect
+      .poll(() =>
+        page.evaluate(
+          (key) => JSON.parse(localStorage.getItem(key) ?? '{}').voiceVolume,
+          AUDIO_STORAGE_KEY,
+        ),
+      )
+      .toBe(0.5);
+    await clickNamedObject(page, 'SettingsScene', 'settings-row-voice');
+    await expect
+      .poll(() =>
+        page.evaluate(
+          (key) => JSON.parse(localStorage.getItem(key) ?? '{}').voiceEnabled,
+          AUDIO_STORAGE_KEY,
+        ),
+      )
+      .toBe(false);
+    await clickNamedObject(page, 'SettingsScene', 'settings-row-voice');
+
+    await expect
+      .poll(() =>
+        page.evaluate(
+          (key) => JSON.parse(localStorage.getItem(key) ?? '{}').voiceEnabled,
+          AUDIO_STORAGE_KEY,
+        ),
+      )
+      .toBe(true);
+    expect(errors).toEqual([]);
+  });
+
   test('rotates real authored scene tracks and keeps the current track across a shared context', async ({
     page,
   }) => {
@@ -195,6 +241,18 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
       return elements.some(
         (e) =>
           e.src.includes('Morning%20by%20the%20Stream') && !e.paused && Number.isFinite(e.duration),
+      );
+    });
+    await page.waitForFunction(() => {
+      const elements =
+        (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
+          .__soundTestElements ?? [];
+      return elements.some(
+        (e) =>
+          e.src.includes('/audio/ambience/glade/stream.mp3') &&
+          e.loop &&
+          !e.paused &&
+          Number.isFinite(e.duration),
       );
     });
     await page.evaluate(() => {
@@ -245,5 +303,18 @@ test.describe('R6.5-WP19G MP3 audio foundation', () => {
       )
       .toEqual({ count, playing: true });
     expect(count).toBe(1);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const elements =
+            (window as typeof window & { __soundTestElements?: HTMLAudioElement[] })
+              .__soundTestElements ?? [];
+          const streams = elements.filter((e) =>
+            e.src.includes('/audio/ambience/glade/stream.mp3'),
+          );
+          return streams.length > 0 && streams.every((e) => e.paused);
+        }),
+      )
+      .toBe(true);
   });
 });

@@ -1,3 +1,13 @@
+---
+id: SOUND-PROGRAMME
+title: Everhorn sound production programme
+status: in_progress
+autonomy: amber
+depends_on: [SOUND-00]
+parallel_safe: true
+human_gate: Pilot voice and music choice, exact-head qualification, and production approval required.
+mini_game_platform_impact: none
+---
 # SOUND — Everhorn audio production programme
 
 Status: SOUND-00 baseline inventory complete; other packages planned; independent parallel workstream alongside World and Story House. Requested 1 January 2027. Preserve the shipped WP19G/H playback foundation and accepted soundtrack. No live generation, new spending, external account access or deployment is implied by this plan.

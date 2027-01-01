@@ -74,6 +74,8 @@ export const SFX_BINDINGS: Partial<Record<VerticalSliceSfx, string>> = {
   ui: 'sfx:ui-soft-chime',
   'ui-back': 'sfx:ui/ui-back',
   discovery: 'sfx:discoveries/discovery',
+  collect: 'sfx:pilot/collect',
+  'pip-appears': 'sfx:pilot/pip-poof',
 };
 
 export const INTERACTION_SFX_BINDINGS: Readonly<Record<string, VerticalSliceSfx>> = {
@@ -137,6 +139,18 @@ export const SCENE_MUSIC_CONTEXT: Readonly<Record<string, MusicContextId>> = {
   RiderTrialScene: 'race',
 };
 
+/** Environment beds are scene-specific, never inferred from a music alias
+ * (so outdoor birds/water cannot follow the player into a cottage). */
+export const AMBIENCE_BINDINGS: Readonly<Record<string, string>> = {
+  MoonflowerGladeScene: '/audio/ambience/glade/stream.mp3',
+  MoonflowerPatchScene: '/audio/ambience/glade/stream.mp3',
+};
+
+export function resolveAmbiencePath(sceneKey: string): string | null {
+  const path = AMBIENCE_BINDINGS[sceneKey];
+  return path && /^\/audio\/ambience\/[a-z0-9/-]+\.mp3$/.test(path) ? path : null;
+}
+
 export function resolveMusicContext(sceneKey: string, raceActive = true): MusicContextId | null {
   const context = SCENE_MUSIC_CONTEXT[sceneKey] ?? null;
   return context === 'race' && !raceActive ? null : context;
@@ -191,6 +205,10 @@ export function validateAudioBindings(): string[] {
     const asset = getAudioAsset(id);
     if (!asset) errors.push(`${cue} references missing audio asset ${id}`);
     else if (asset.id[0] !== 's') errors.push(`${cue} references non-SFX audio asset ${id}`);
+  }
+  for (const [scene, path] of Object.entries(AMBIENCE_BINDINGS)) {
+    if (!AUDIO_CATALOGUE.some((asset) => asset.id.startsWith('ambience:') && asset.path === path))
+      errors.push(`${scene} references missing or incorrect ambience asset ${path}`);
   }
   return errors;
 }

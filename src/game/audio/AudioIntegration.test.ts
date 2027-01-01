@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   INTERACTION_SFX_BINDINGS,
   MUSIC_BINDINGS,
+  resolveAmbiencePath,
   resolveContextPlaylist,
   resolveInteractionSfxCue,
   resolveMusicContext,
@@ -59,6 +60,8 @@ describe('WP19H audio integration bindings', () => {
     expect(SFX_BINDINGS['ui-back']).toBe('sfx:ui/ui-back');
     expect(SFX_BINDINGS.discovery).toBe('sfx:discoveries/discovery');
     expect(SFX_BINDINGS.dialogue).toBeUndefined();
+    expect(SFX_BINDINGS.collect).toBe('sfx:pilot/collect');
+    expect(SFX_BINDINGS['pip-appears']).toBe('sfx:pilot/pip-poof');
   });
 
   it('resolves optional object sounds from stable interaction IDs', () => {
@@ -66,6 +69,12 @@ describe('WP19H audio integration bindings', () => {
     expect(resolveInteractionSfxCue('interaction:display-stump')).toBe('ui');
     expect(resolveInteractionSfxCue('interaction:meadow-ribbon-board')).toBe('ui');
     expect(resolveInteractionSfxCue('interaction:not-assigned')).toBeNull();
+  });
+
+  it('binds the authored woodland stream only to its intended outdoors areas', () => {
+    expect(resolveAmbiencePath('MoonflowerGladeScene')).toBe('/audio/ambience/glade/stream.mp3');
+    expect(resolveAmbiencePath('CottageInteriorScene')).toBeNull();
+    expect(resolveAmbiencePath('StarlightBeachScene')).toBeNull();
   });
 
   it('contains no dangling authored asset references', () => {

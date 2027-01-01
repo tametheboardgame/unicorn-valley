@@ -3,8 +3,12 @@ id: SOUND-01
 title: Audio playback foundation and controlled pilot
 status: in_progress
 autonomy: amber
+depends_on: [SOUND-00]
+parallel_safe: true
+human_gate: Pilot voice and music choice; exact-head verification and user approval before production.
 mini_game_platform_impact: none
 test_impact_stage: provisional
+test_impact_scope: Shared contextual music, dialogue playback, independent ambience and effects, World, racing and arcade scene entry, sound settings, native media lifecycle, save isolation and performance.
 ---
 
 # SOUND-01 · Contextual playback foundation
@@ -25,3 +29,11 @@ Add separate voice channel/toggle/volume, stable dialogue identity and per-line 
 ## Voice playback checkpoint
 
 Voice settings are backward-compatible with existing saves/settings. Captions remain authoritative. Static bindings require exact dialogue, node, speaker and line text; missing or changed lines retain existing reactions. Local voice clips are demand-loaded, cancelled on dialogue advance/hide, mute or hidden tab, and music ducks while speech is active. Sound settings include an independent Voice toggle and volume. No voice clips have been added yet. Focused tests: 36 passed; TypeScript passed. The first playlist browser regression passed (native media end and shared-context scene handoff). Qualify the integrated voice pilot with real assets before production.
+
+
+## Bounded pilot asset and ambience checkpoint
+
+- ElevenLabs pilot used one guarded, single-attempt generation workflow, with included paid allowance verified before each request. Five original clips decoded: two Pip voice auditions (6.64 and 7.60 seconds), appearance effect (1.52s), collect (1.04s), looping Glade stream (5.04s). The voice audition files are held separately until a cast choice; no private provider or account data is included in repository assets.
+- Authored ambience now follows its own scene binding rather than a music context; looping stream stops when entering the cottage, changes with Ambience volume and mute, pauses when the page is hidden, and falls back on missing/failed files. The SFX uses existing collect semantics, and Pip's appearance effect is tied to the actual arrival (not resumed dialogue).
+- Game assets have provider metadata removed, stream level lifted by 6 dB with decoded headroom, and the generated catalogue checks both new ambience and effects. No production release. Beach's revised original surf-pop auditions are available for selection without yet consuming a download.
+- Separate voice-control native browser regression passed; the aggregate settings/browser test was split after its earlier 75-second timeout on a busy runner, without removing assertions or enlarging the timeout. Native playlist regression had passed before authored ambience; rerun after integration.

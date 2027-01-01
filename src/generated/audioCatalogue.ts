@@ -7,6 +7,10 @@ export interface AudioCatalogueEntry {
 
 export const AUDIO_CATALOGUE = [
   {
+    "id": "ambience:glade/stream",
+    "path": "/audio/ambience/glade/stream.mp3"
+  },
+  {
     "id": "music:crystal-brook/09-crystal-currents",
     "path": "/audio/music/crystal-brook/09 - Crystal Currents.mp3"
   },
@@ -57,6 +61,14 @@ export const AUDIO_CATALOGUE = [
   {
     "id": "sfx:discoveries/discovery",
     "path": "/audio/sfx/discoveries/discovery.mp3"
+  },
+  {
+    "id": "sfx:pilot/collect",
+    "path": "/audio/sfx/pilot/collect.mp3"
+  },
+  {
+    "id": "sfx:pilot/pip-poof",
+    "path": "/audio/sfx/pilot/pip-poof.mp3"
   },
   {
     "id": "sfx:ui-soft-chime",

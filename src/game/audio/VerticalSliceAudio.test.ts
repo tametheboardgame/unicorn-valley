@@ -75,7 +75,7 @@ describe('VerticalSliceAudio visibility continuity', () => {
     vi.stubGlobal('document', document);
     vi.stubGlobal('Audio', FakeAudioElement);
 
-    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
     audio.enterScene('MoonflowerGladeScene');
     await Promise.resolve();
 
@@ -104,7 +104,7 @@ describe('VerticalSliceAudio visibility continuity', () => {
 
   it('rotates all authored Glade tracks and preserves an active secondary track on Cottage entry', async () => {
     vi.stubGlobal('Audio', FakeAudioElement);
-    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
     audio.enterScene('MoonflowerGladeScene');
     const morning = requiredAudio(0);
     expect(morning.src).toContain('Morning by the Stream');
@@ -126,7 +126,7 @@ describe('VerticalSliceAudio visibility continuity', () => {
     vi.useFakeTimers();
     vi.stubGlobal('window', { setTimeout, clearTimeout, setInterval, clearInterval });
     vi.stubGlobal('Audio', FakeAudioElement);
-    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
     audio.enterScene('MoonflowerGladeScene');
     const morning = requiredAudio(0);
     audio.enterScene('SunbeamVillageScene');
@@ -150,7 +150,7 @@ describe('VerticalSliceAudio visibility continuity', () => {
     const document = new FakeVisibilityDocument();
     vi.stubGlobal('document', document);
     vi.stubGlobal('Audio', FakeAudioElement);
-    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
     audio.enterScene('MoonflowerGladeScene');
     const morning = requiredAudio(0);
     document.setHidden(true);
@@ -165,7 +165,7 @@ describe('VerticalSliceAudio visibility continuity', () => {
 
   it('plays a local voice, ducks only music, restores on end, and cancels on mute or replacement', async () => {
     vi.stubGlobal('Audio', FakeAudioElement);
-    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
     audio.enterScene('TitleScene');
     const music = requiredAudio(0);
     const initial = music.volume;
@@ -199,9 +199,42 @@ describe('VerticalSliceAudio visibility continuity', () => {
     await Promise.resolve();
   });
 
+  it('keeps a scene-specific authored ambience independent of music and voice', async () => {
+    const document = new FakeVisibilityDocument();
+    vi.stubGlobal('document', document);
+    vi.stubGlobal('Audio', FakeAudioElement);
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), (scene) =>
+      scene === 'MoonflowerGladeScene' ? '/audio/ambience/glade/stream.mp3' : null,
+    );
+    audio.enterScene('MoonflowerGladeScene');
+    const music = requiredAudio(0);
+    const ambience = requiredAudio(1);
+    expect(ambience.src).toContain('/audio/ambience/glade/stream.mp3');
+    expect(ambience.loop).toBe(true);
+    expect(ambience.volume).toBeCloseTo(0.62 * 0.24);
+    audio.updateSettings({ ambienceVolume: 0.5 });
+    expect(ambience.volume).toBeCloseTo(0.62 * 0.5 * 0.24);
+    expect(FakeAudioElement.instances).toHaveLength(2);
+    document.setHidden(true);
+    expect(ambience.paused).toBe(true);
+    document.setHidden(false);
+    expect(ambience.paused).toBe(false);
+    audio.updateSettings({ ambienceEnabled: false });
+    expect(ambience.paused).toBe(true);
+    expect(music.paused).toBe(false);
+    audio.updateSettings({ ambienceEnabled: true });
+    const replacement = requiredAudio(2);
+    ambience.dispatchEvent(new Event('error'));
+    expect(replacement.paused).toBe(false);
+    audio.enterScene('CottageInteriorScene');
+    expect(replacement.paused).toBe(true);
+    expect(music.paused).toBe(false);
+    await Promise.resolve();
+  });
+
   it('keeps global mute across world, hub and race music contexts until explicitly unmuted', () => {
     vi.stubGlobal('Audio', FakeAudioElement);
-    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
     audio.enterScene('MoonflowerGladeScene');
     audio.updateSettings({ muted: true });
 
@@ -218,7 +251,7 @@ describe('VerticalSliceAudio visibility continuity', () => {
 
   it('mutes the running track and keeps the existing channel preferences on unmute', () => {
     vi.stubGlobal('Audio', FakeAudioElement);
-    const audio = new VerticalSliceAudio(new AudioSettingsStore(null));
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
     const changes: boolean[] = [];
     const unsubscribe = audio.subscribeSettings(({ muted }) => {
       changes.push(muted);

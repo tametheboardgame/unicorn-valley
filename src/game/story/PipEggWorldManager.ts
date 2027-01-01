@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { LUMA_COMPANION_HATCHED_FLAG, PIP_STRANGE_EGG_QUEST_ID } from '../../content/r4EggArc';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { DiscoveryService } from '../discovery/DiscoveryService';
 import { gameEventBus } from '../events/GameEventBus';
@@ -17,11 +18,11 @@ import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { createNotificationLabel } from '../ui/NotificationTheme';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { resolvePipPresence } from '../world/CoreNpcPresenceService';
 import {
   COTTAGE_SEMANTIC_ANCHOR_IDS,
   resolveCottageSemanticAnchor,
 } from '../world/CottageSemanticAnchors';
-import { resolvePipPresence } from '../world/CoreNpcPresenceService';
 import { worldDepthForY } from '../world/WorldDepth';
 import { getBrowserPipEggArcService } from './browserPipEggArc';
 import type { LumaCompanionWorldManager } from './LumaCompanionWorldManager';
@@ -239,6 +240,7 @@ export class PipEggWorldManager {
     this.introScene = scene;
     scene.physics.pause();
     const puff = this.createPipPuff(scene);
+    getVerticalSliceAudio().playSfx('pip-appears');
 
     const revealDelay = isReducedMotionEnabled() ? 90 : 260;
     const conversationDelay = isReducedMotionEnabled() ? 180 : 560;
