@@ -1,0 +1,54 @@
+name: Sound pilot synthetic transfer test
+on:
+  push:
+    branches: [agent/sound-pilot-transfer-check]
+    paths: [.github/workflows/sound-pilot-transfer-check.yml]
+permissions: {}
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/agent/sound-pilot-transfer-check' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Create encrypted synthetic fixture only
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEJTCCAo2gAwIBAgIUQsTkY3wL32m4a+YfuHhK+JVBMhkwDQYJKoZIhvcNAQEL
+          BQAwIjEgMB4GA1UEAwwXRXZlcmhvcm4gcGlsb3QgdHJhbnNmZXIwHhcNMjcwMTAx
+          MTE0NDIzWhcNMjcwMTE1MTE0NDIzWjAiMSAwHgYDVQQDDBdFdmVyaG9ybiBwaWxv
+          dCB0cmFuc2ZlcjCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAKxiwc6M
+          H4BDIbHcwq5I9AeQoK+BeGNSTH4iJcOKAZaTe8ydTqJ4QmD3MazqhJwkFrc9xpEM
+          1xQbbGR1dZHmieYPvMriA3pj3HCNaq2Z/+AV/+X8jdiIlWOpAeb5WyHpWJR38bXr
+          X1Ehvc95R9et9wd7JOQ8kwbXMXyDI8cYZcSEg1NLHkwLZYufwQgrZEz3wik/QnV/
+          x7wfObY/1V3Y+7ERzzBoeCKu73Ezj54HDnYR5T0naSrLPXp0LL+imd1J6NKgh42m
+          pHOx3jrbxFWG+884FmeGCo0n2zkyXKK20cmFxPOOxU4eBDZjXLdIpcAqU6RJEZTd
+          YemIxBjUDuOAXs7bhUmftq4Kk+2tntRbdLAM1DO9I6yy8zbsGTu+V3gwN1ELHIiy
+          SPD5AvQiSyrKFJ/wBXVX6LTYdrqQX/AwpEoGknDdBn69ibjLCHRlQtB+Sd7F0fkp
+          yq03dfkN421En+2XyBxunFb09rFcO1thrJ535VjxzEOCnx/WvMzykjWwuwIDAQAB
+          o1MwUTAdBgNVHQ4EFgQUjg+nAKaXM1TyLSM0pYt67cQVyGIwHwYDVR0jBBgwFoAU
+          jg+nAKaXM1TyLSM0pYt67cQVyGIwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0B
+          AQsFAAOCAYEApSnwzD6nYo7E3I2t/gqwGHVXCYcYM8tNSMeNAqFhikN2yKJ831rA
+          IrA50svor72dQ9509SPONJe6AKIf333sKXk24Z++atrdlpGl20lFdyXLYZZUeAdy
+          E66EOp6/NiQmusSZfo/okBSlMet1IlbvcueXCmK8qRhmGBD6D5pCEasbOoZctO5P
+          JaqYijL04uPUu+OWjlBPR3FQ/w/gpmhPGLPhE1wQ4JW6SAGCRrk+6xlYRIw1m0Lc
+          7wYOV5i6GKS2xP/j3gzOoMvr/CKcVeqCDLp5P8seY6Nej1iaL12WBWdKOk524yjp
+          nIb97HjwapjY2UqE1D4yt9qMLvYGiwyH4ix5Nx5kRgQdNCHeHtj190JaKRO5N/KU
+          clrB3ZlfJ8xAMu4xaRcFwTwRj1UJbIWs5U96pE887r9U7dv9l526vpTRKB6MiB14
+          SDeLLe8fnYGBeQ+1DBSCNX38A7ksky8OUqOOvqjJyctNCq4b0y+cCDIZZQ9sYyif
+          p50smbL7Gxl7
+          -----END CERTIFICATE-----
+          PEM
+          printf '%s' 'everhorn-audio-transfer-test-v1' > synthetic-fixture.txt
+          openssl cms -encrypt -binary -aes256 -outform DER -in synthetic-fixture.txt -out synthetic-fixture.der recipient.pem
+          rm synthetic-fixture.txt
+      - name: Upload encrypted synthetic test file
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-synthetic-fixture
+          path: ${{ runner.temp }}/synthetic-fixture.der
+          retention-days: 1
+          if-no-files-found: error
