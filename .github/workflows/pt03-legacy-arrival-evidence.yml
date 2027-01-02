@@ -1,22 +1,22 @@
-name: PT03 sixth exact eight Nook Bag lifecycle cycles
+name: PT03 sixth exact Grove gait clear lane
 on:
   push:
-    branches: [agent/pt03-sixth-nook-lifecycle-qa-20270102]
+    branches: [agent/pt03-sixth-grove-gait-qa-20270102]
 jobs:
   native:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e0e6c6d80b251077c210dfd7edae991826be198d
+          ref: c83bf55b3183199d9075433b4952735dfe794dec
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
-      - run: npx playwright test tests/play/r6.5-wp18b-freeze-stability.spec.ts --grep 'Hollow Tree Nook remains playable across repeated Bag'
+      - run: npx playwright test tests/play/r6-wp6.18c-click-navigation-facing.spec.ts --grep 'correct gait in Firefly Grove|walking and companion checks cover every walkable'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: eight-real-nook-lifecycle-cycles
+          name: actual-grove-gait-and-manifest
           path: playtest-artifacts
