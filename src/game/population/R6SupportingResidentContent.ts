@@ -866,7 +866,9 @@ export const R6_AMBIENT_RESIDENT_PLACEMENTS = [
     priority: 60,
     waypoints: [
       { id: 'fern-woods-a', x: 2550, y: 850, pauseMs: 2200 },
-      { id: 'fern-woods-b', x: 2980, y: 820, pauseMs: 1900 },
+      // Keep Fern on the north side of Lantern Clearing instead of
+      // pausing across the direct patient-light-to-Grove walking route.
+      { id: 'fern-woods-b', x: 2850, y: 800, pauseMs: 1900 },
     ],
   },
   ...R6_MEADOW_RESIDENT_PLACEMENTS,

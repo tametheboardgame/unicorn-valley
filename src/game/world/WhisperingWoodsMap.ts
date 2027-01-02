@@ -19,7 +19,7 @@ export const WOODS_BEACH_PASSAGE = {
   ],
 } as const;
 
-// Approach from below so Fern can still stop on the trail at (2980,820).
+// Approach from below; Fern patrols the north-west edge of Lantern Clearing.
 export const FIREFLY_GROVE_STEPS = { x: 3110, y: 902 } as const;
 export const FIREFLY_GROVE_WALK_THROUGH = { x: 3130, y: 850 } as const;
 

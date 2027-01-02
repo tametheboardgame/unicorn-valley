@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { findClickNavigationPath } from '../input/ClickNavigationPath';
+import { EXPLORATION_MAIN_ROUTES } from '../world/ExplorationPathRoutes';
+import {
+  FIREFLY_GROVE_STEPS,
+  FIREFLY_GROVE_WALK_THROUGH,
+  WHISPERING_WOODS_MAP,
+} from '../world/WhisperingWoodsMap';
 import { isPointBlocked } from '../world/MapTraversal';
 import { SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
 import { SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
@@ -83,6 +90,49 @@ describe('R6.5 functional resident placements', () => {
 
     expect(fern.interactionRadius).toBeGreaterThanOrEqual(130);
     expect(fern.waypoints.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('keeps Fern beside the painted Lantern Clearing path but clear of the entire Grove ingress', () => {
+    const fern = requirePlacement('resident:fern', 'WhisperingWoodsScene');
+    const map = WHISPERING_WOODS_MAP;
+    const endpoint = fern.waypoints.at(-1)!;
+    expect(endpoint).toMatchObject({ x: 2850, y: 800 });
+    const [trailFrom, trailTo] = EXPLORATION_MAIN_ROUTES.WhisperingWoodsScene.slice(-2);
+    const t = (endpoint.x - trailFrom.x) / (trailTo.x - trailFrom.x);
+    const centreY = trailFrom.y + (trailTo.y - trailFrom.y) * t;
+    expect(Math.abs(endpoint.y - centreY)).toBeLessThan(66); // painted path half width
+    const interpolate = (
+      from: { x: number; y: number },
+      to: { x: number; y: number },
+      fraction: number,
+    ) => ({
+      x: from.x + (to.x - from.x) * fraction,
+      y: from.y + (to.y - from.y) * fraction,
+    });
+    const patrol = fern.waypoints;
+    const ingressStarts = [
+      { x: 2745, y: 1115 }, // Woods quest's initial Lantern Clearing approach
+      { x: 2860, y: 970 }, // actual patient light trail target
+      FIREFLY_GROVE_STEPS, // authoritative outside arrival/return
+    ];
+    for (let i = 1; i < patrol.length; i++) {
+      for (let sample = 0; sample <= 20; sample++) {
+        const npc = interpolate(patrol[i - 1], patrol[i], sample / 20);
+        expect(isPointBlocked(npc, map.colliders, 42)).toBe(false);
+        for (const start of ingressStarts) {
+          const path = [start, ...findClickNavigationPath(map, start, FIREFLY_GROVE_WALK_THROUGH)];
+          expect(path.at(-1)).toEqual(FIREFLY_GROVE_WALK_THROUGH);
+          for (let p = 1; p < path.length; p++) {
+            for (let step = 0; step <= 20; step++) {
+              const player = interpolate(path[p - 1], path[p], step / 20);
+              // ResidentCollisionManager resumes beyond 108px. Keep an
+              // additional buffer across both complete physical routes.
+              expect(Math.hypot(player.x - npc.x, player.y - npc.y)).toBeGreaterThan(108);
+            }
+          }
+        }
+      }
+    }
   });
 
   it('keeps Maple beside the bakery and the full door approach clear', () => {

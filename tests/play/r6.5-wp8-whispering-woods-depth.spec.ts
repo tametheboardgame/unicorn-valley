@@ -243,6 +243,10 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
   test(`Fern’s trail via ${entry} leads into Firefly Grove and leaves the lantern and permanent lights`, async ({
     page,
   }) => {
+    // Full quest, actual gate crossings, save/reload, and completed dialogue
+    // repeat. Keep the per-action waits unchanged; allow the whole journey
+    // enough time for loaded CI runners to reach its final assertions.
+    test.setTimeout(75_000);
     const woods = 'WhisperingWoodsScene';
     const grove = 'FireflyGroveScene';
     await openDiagnostics(page, '/?scene=woods&diagnostics=1');
