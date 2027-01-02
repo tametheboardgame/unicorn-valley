@@ -1,7 +1,7 @@
-name: PT03 Stage3B Woods and Beach physical openings
+name: PT03 Stage3C Meadow physical boundary cleanup
 on:
   push:
-    branches: [agent/pt03-walk-through-stage3b-qa-20270102]
+    branches: [agent/pt03-walk-through-stage3c-qa-20270102]
 jobs:
   native:
     runs-on: ubuntu-24.04
@@ -9,23 +9,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: native-two-cup-doors-continue
-            command: npx playwright test tests/play/pt03-walk-through-doors.spec.ts --grep 'physical exterior exit'
-          - label: native-fern-quest-and-grove-touch
-            command: npx playwright test tests/play/r6.5-wp8-whispering-woods-depth.spec.ts --grep 'Fern’s trail via|tap on the open arch'
-          - label: native-regional-race-entry
-            command: npx playwright test tests/play/cup-race-expansion.spec.ts --grep 'exposes coherent regional race|Woods Cup launches Mooncap'
-          - label: native-beach-quest-and-cup
-            command: npx playwright test tests/play/r6.5-wp9-starlight-beach-core.spec.ts --grep 'Skipper unlocks Shoreline|Beach Cup physical board'
-          - label: native-woods-touch-races
-            command: npx playwright test tests/play/r6.5-wp8-whispering-woods-depth.spec.ts tests/play/race-rider-trial-preview.spec.ts --grep 'Mooncap Trail sign itself|Firefly Lantern Trail scores a Cup win'
-          - label: native-surf
-            command: npx playwright test tests/play/r6.5-wp9-starlight-beach-core.spec.ts --grep 'rolling water, airborne tricks|keeps three touch controls separate'
+          - label: real-meadow-touch-and-keyboard
+            command: npx playwright test tests/play/pt03-walk-through-doors.spec.ts --grep 'Meadow west gateway|Meadow north gateway'
+          - label: actual-meadow-hub-nova-and-clover
+            command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'walks through the Meadow/Hub|Nova.s gate and Sunny|Nova walks out of the picnic|Clover.s real route card'
     name: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 24e771a3d74cd50f513588e301a043148f9178fa
+          ref: 05920d099b3a3285a15713d3be9717d5cf0a25ae
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
