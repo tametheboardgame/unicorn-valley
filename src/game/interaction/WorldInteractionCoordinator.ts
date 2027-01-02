@@ -42,6 +42,7 @@ interface SceneCoordinatorState {
   preferredTargetId: string | null;
   automaticTargetId: string | null;
   walkThrough: WalkThroughCrossingTracker;
+  pendingOccupiedDoorId: string | null;
   directZones: Map<string, Phaser.GameObjects.Zone>;
   wasDialogueBlocking: boolean;
 }
@@ -228,6 +229,7 @@ export class WorldInteractionCoordinator {
       preferredTargetId: null,
       automaticTargetId: null,
       walkThrough: new WalkThroughCrossingTracker(),
+      pendingOccupiedDoorId: null,
       directZones: new Map(),
       wasDialogueBlocking: false,
     };
@@ -251,6 +253,10 @@ export class WorldInteractionCoordinator {
   ): boolean {
     state.input.update();
     const player = findPlayer(state.scene);
+    // An explicit, occupied door tap is a one-frame intent, not a deferred
+    // teleport. Consume it even on a subsequently blocked frame.
+    const occupiedDoorIntent = state.pendingOccupiedDoorId;
+    state.pendingOccupiedDoorId = null;
     const dialogueBlocking = isDialogueBlocking(state.scene);
     const blockActivation =
       dialogueBlocking || state.wasDialogueBlocking || isInteractionActivationSuppressed();
@@ -307,11 +313,15 @@ export class WorldInteractionCoordinator {
       return keyboardInteractionRequested;
     }
 
-    if (walkThrough.size > 0) {
+    if (walkThrough.size > 0 || (occupiedDoorIntent && !hasHeldExplorationMovementInput())) {
       const currentTargets = getSceneInteractionRegistry(state.scene).getTargetSnapshot();
       const crossing = selectWalkThroughInteractionTarget(
         player,
-        currentTargets.filter(({ id }) => walkThrough.has(id)),
+        currentTargets.filter(
+          ({ id }) =>
+            walkThrough.has(id) ||
+            (id === occupiedDoorIntent && !hasHeldExplorationMovementInput()),
+        ),
       );
       if (crossing) {
         this.waitForMovementRelease = hasHeldExplorationMovementInput();
@@ -419,6 +429,13 @@ export class WorldInteractionCoordinator {
             if (navigationAccepted && !hasHeldExplorationMovementInput()) {
               this.waitForMovementRelease = false;
               this.arrivalQuietFrames = 0;
+              // A held-key arrival can already have placed the feet inside
+              // this exact real doorway. An explicit new tap on that same
+              // reachable door is a deliberate in-place arrival. Never
+              // accept a remote target or an intent with a held key.
+              if (selectWalkThroughInteractionTarget(currentPlayer, [currentTarget])) {
+                state.pendingOccupiedDoorId = currentTarget.id;
+              }
             }
             return;
           }
