@@ -23,6 +23,36 @@ const WILLOW_OPENING: VoiceBinding = {
 const RECORDED_MARINA_FARE = 5;
 export const SHORT_VOICE_BINDINGS: readonly VoiceBinding[] = [
   {
+    speakerId: 'resident:birdie',
+    text: 'A gentle putt is often better than a huge one. Try the Practice Green first!',
+    path: '/audio/voice/birdie/birdie-golf-bd846ed250a9.mp3',
+  },
+  {
+    speakerId: 'resident:birdie',
+    text: 'If the shell is in your way, try banking a gentle shot off the top rail.',
+    path: '/audio/voice/birdie/birdie-golf-5366ec3ee2d2.mp3',
+  },
+  {
+    speakerId: 'resident:dimple',
+    text: 'The spring drums make the ball zoom! I like seeing how many it can bounce off.',
+    path: '/audio/voice/dimple/dimple-golf-2d61ae68ba0b.mp3',
+  },
+  {
+    speakerId: 'resident:dimple',
+    text: 'On Star Bridge, aim for both wooden crossings so your ball stays dry.',
+    path: '/audio/voice/dimple/dimple-golf-9e6187e8d791.mp3',
+  },
+  {
+    speakerId: 'resident:caddie',
+    text: 'Look for the matching portal letters on the last hole. The arrow shows which way the ball will come out.',
+    path: '/audio/voice/caddie/caddie-golf-916ce210633e.mp3',
+  },
+  {
+    speakerId: 'resident:caddie',
+    text: 'The moving pearl on Tide Gate leaves a gap. Take your shot when it swings away.',
+    path: '/audio/voice/caddie/caddie-golf-f0d887352c29.mp3',
+  },
+  {
     speakerId: 'resident:cardamom',
     text: 'Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?',
     path: '/audio/voice/cardamom/cardamom-newcast-d1f022d56d35.mp3',

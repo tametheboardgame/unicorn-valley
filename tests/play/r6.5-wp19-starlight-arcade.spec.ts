@@ -30,6 +30,12 @@ import {
 } from '../../src/game/world/StarlightBeachMap';
 import { arcadeCanvas } from '../support/arcadeCanvas';
 import {
+  traceExtendedVoice,
+  expectExtendedVoiceStopped,
+  extendedVoiceCount,
+} from '../support/extendedVoice';
+import { readFileSync } from 'node:fs';
+import {
   clickNamedObject,
   type DiagnosticSceneSnapshot,
   getDiagnosticSnapshot,
@@ -535,6 +541,93 @@ test.describe('Starlight Arcade touch play', () => {
         STARLIGHT_GOLF_VISITORS.some((v) => o.name === `village-interior-resident:${v.id}`),
       ),
     ).toBe(false);
+  });
+
+  test('PT42 six exact upstairs resident voices rotate on native Talk and cancel when dialogue closes', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    await traceExtendedVoice(page);
+    const arcade = 'StarlightArcadeScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Moonbeam Listener';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 4;
+    save.activities.starlightArcade = { tickets: 17 };
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    const ledger: typeof import('../../docs/work-packages/SOUND-VOICE-GOLF-RESIDENTS.json') =
+      JSON.parse(
+        readFileSync(
+          new URL('../../docs/work-packages/SOUND-VOICE-GOLF-RESIDENTS.json', import.meta.url),
+          'utf8',
+        ),
+      );
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    const ground = STARLIGHT_ARCADE_STAIRS.ground;
+    await movePlayer(page, arcade, ground.x, ground.y + 100);
+    await tapArcadePoint(page, { x: ground.x, y: ground.y - 5 });
+    await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
+    const economy = () =>
+      page.evaluate((key) => {
+        const stored = JSON.parse(localStorage.getItem(key) ?? '{}');
+        return { inventory: stored.inventory, arcade: stored.activities.starlightArcade };
+      }, SAVE_STORAGE_KEY);
+    const before = await economy();
+    const stillOpen = async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find((scene) => scene.key === arcade)
+        ?.objects.some((obj) => obj.name === 'dialogue-production-body' && obj.visible) ?? false;
+    for (const [index, visitor] of STARLIGHT_GOLF_VISITORS.entries()) {
+      await movePlayer(page, arcade, visitor.approach.x, visitor.approach.y);
+      await waitForNamedObject(page, arcade, `village-interior-resident:${visitor.id}`);
+      const resident = MOONBEAM_GOLF_RESIDENTS[index];
+      for (const text of resident.talk.lines) {
+        const planned = ledger.planned.find(
+          (line) => line.speakerId === visitor.id && line.spoken === text,
+        );
+        if (!planned) throw new Error('Missing exact golf speech ledger entry');
+        const clip = ledger.shipped.find((line) => line.name === planned.name);
+        const path = clip ? clip.path.slice('public'.length) : null;
+        const oldCount = await extendedVoiceCount(page, path);
+        if (index === 1) await tapArcadePoint(page, { x: visitor.x, y: visitor.y - 20 });
+        else await page.keyboard.press('KeyE', { delay: 120 });
+        const line = await visibleObject(page, arcade, 'dialogue-production-body');
+        expect(line?.text).toBe(text);
+        await waitForNamedObject(page, arcade, `dialogue-production-portrait-${visitor.id}`);
+        if (path) {
+          await page.waitForFunction((expected) => {
+            const clips =
+              (window as typeof window & { __extendedVoiceClips?: HTMLAudioElement[] })
+                .__extendedVoiceClips ?? [];
+            return clips.some(
+              (clip) => clip.src.endsWith(expected) && !clip.paused && clip.currentTime > 0,
+            );
+          }, path);
+          expect(await extendedVoiceCount(page, path)).toBe(oldCount + 1);
+        } else {
+          await page.waitForTimeout(350);
+          expect(
+            await page.evaluate((actor) => {
+              const clips =
+                (window as typeof window & { __extendedVoiceClips?: HTMLAudioElement[] })
+                  .__extendedVoiceClips ?? [];
+              return clips.some(
+                (clip) => clip.src.includes('/audio/voice/' + actor + '/') && !clip.paused,
+              );
+            }, resident.id.slice(9)),
+          ).toBe(false);
+        }
+        await page.keyboard.press('KeyE', { delay: 120 });
+        if (await stillOpen()) await page.keyboard.press('KeyE', { delay: 120 });
+        await expect.poll(stillOpen).toBe(false);
+        await expectExtendedVoiceStopped(page, path);
+      }
+    }
+    expect(await economy()).toEqual(before);
   });
 
   test('shows tickets in the portrait arcade HUD and in the Bag outside', async ({ page }) => {

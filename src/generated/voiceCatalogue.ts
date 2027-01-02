@@ -32,6 +32,14 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/bean/bean-short-f9ede63217dd.mp3"
   },
   {
+    "id": "voice:birdie/birdie-golf-5366ec3ee2d2",
+    "path": "/audio/voice/birdie/birdie-golf-5366ec3ee2d2.mp3"
+  },
+  {
+    "id": "voice:birdie/birdie-golf-bd846ed250a9",
+    "path": "/audio/voice/birdie/birdie-golf-bd846ed250a9.mp3"
+  },
+  {
     "id": "voice:bluebell/bluebell-short-0db543ba8748",
     "path": "/audio/voice/bluebell/bluebell-short-0db543ba8748.mp3"
   },
@@ -90,6 +98,14 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:breeze/breeze-short-d1b36871631b",
     "path": "/audio/voice/breeze/breeze-short-d1b36871631b.mp3"
+  },
+  {
+    "id": "voice:caddie/caddie-golf-916ce210633e",
+    "path": "/audio/voice/caddie/caddie-golf-916ce210633e.mp3"
+  },
+  {
+    "id": "voice:caddie/caddie-golf-f0d887352c29",
+    "path": "/audio/voice/caddie/caddie-golf-f0d887352c29.mp3"
   },
   {
     "id": "voice:cardamom/cardamom-newcast-6dab5a95d70e",
@@ -274,6 +290,14 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:daisy/daisy-short-ed1114784ea9",
     "path": "/audio/voice/daisy/daisy-short-ed1114784ea9.mp3"
+  },
+  {
+    "id": "voice:dimple/dimple-golf-2d61ae68ba0b",
+    "path": "/audio/voice/dimple/dimple-golf-2d61ae68ba0b.mp3"
+  },
+  {
+    "id": "voice:dimple/dimple-golf-9e6187e8d791",
+    "path": "/audio/voice/dimple/dimple-golf-9e6187e8d791.mp3"
   },
   {
     "id": "voice:echo/echo-repair-bfe8305a8e87",
