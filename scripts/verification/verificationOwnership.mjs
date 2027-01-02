@@ -32,6 +32,8 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6-wp6.6-touch-accessibility.spec.ts',
     'tests/play/r6.5-wp18i-settings-scroll.spec.ts',
     'tests/play/r6.5-wp18j-responsive-concept-ui.spec.ts',
+    'tests/play/pt54-quest-tracker.spec.ts',
+    'tests/play/visual-playthrough-polish.spec.ts',
   ],
   audio: [
     'tests/play/r6.5-wp19g-mp3-audio-foundation.spec.ts',
@@ -43,6 +45,9 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/sound-06-world-movement-environment.spec.ts',
     'tests/play/sound-07-activity.spec.ts',
     'tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts',
+    'tests/play/sidequest-repair.spec.ts',
+    'tests/play/story-repair-pip-voice.spec.ts',
+    'tests/play/podium-grand-final-preview.spec.ts',
   ],
   'input-player': [
     'tests/play/automated-playtest.spec.ts',
@@ -50,6 +55,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6-wp6.6-touch-accessibility.spec.ts',
     'tests/play/r6.5-wp19d-remediation.spec.ts',
     'tests/play/story-house-search-keyboard.spec.ts',
+    'tests/play/pt03-walk-through-doors.spec.ts',
   ],
   'world-navigation': [
     'tests/play/automated-playtest.spec.ts',
@@ -57,11 +63,19 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6.5-wp19b-world-navigation.spec.ts',
     'tests/play/ef3-2-meadow-critter.spec.ts',
     'tests/play/valley-wp08a-homes.spec.ts',
+    'tests/play/playthrough-declutter.spec.ts',
+    'tests/play/playthrough-npc-dialogue.spec.ts',
+    'tests/play/pt03-walk-through-doors.spec.ts',
+    'tests/play/visual-playthrough-polish.spec.ts',
   ],
   'interaction-dialogue': [
     'tests/play/automated-playtest.spec.ts',
     'tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts',
     'tests/play/r6.5-wp19d-remediation.spec.ts',
+    'tests/play/playthrough-npc-dialogue.spec.ts',
+    'tests/play/pt03-walk-through-doors.spec.ts',
+    'tests/play/sidequest-repair.spec.ts',
+    'tests/play/story-repair-pip-voice.spec.ts',
   ],
   racing: [
     'tests/play/r6-wp6.18e-crystal-cascade-balance.spec.ts',
@@ -71,6 +85,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/progression-grand-final.spec.ts',
     'tests/play/r6.5-wp19-starlight-arcade.spec.ts',
     'tests/play/race-rider-trial-preview.spec.ts',
+    'tests/play/podium-grand-final-preview.spec.ts',
   ],
   'mini-games': [
     'tests/play/h6.9c-crystalarium-full-game.spec.ts',
@@ -88,11 +103,18 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6.5-wp18e-bag-map-food.spec.ts',
     'tests/play/r6-wp6.18d1-sunbeam-shops.spec.ts',
     'tests/play/ef3-4b-bakery-sales.spec.ts',
+    'tests/play/playthrough-npc-dialogue.spec.ts',
+    'tests/play/pt54-quest-tracker.spec.ts',
+    'tests/play/visual-playthrough-polish.spec.ts',
   ],
   'progression-story': [
     'tests/play/r6.5-wp11-existing-valley-quest-pack.spec.ts',
     'tests/play/r6.5-wp13-cross-region-followups.spec.ts',
     'tests/play/r6.5-wp15-wonderbook-progress.spec.ts',
+    'tests/play/playthrough-declutter.spec.ts',
+    'tests/play/pt54-quest-tracker.spec.ts',
+    'tests/play/sidequest-repair.spec.ts',
+    'tests/play/story-repair-pip-voice.spec.ts',
   ],
   onboarding: [
     'tests/play/r6-wp6.11-main-menu-deluxe.spec.ts',
@@ -107,6 +129,8 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6.5-wp18j-responsive-concept-ui.spec.ts',
     'tests/play/r6.5-wp19f-ui-consistency.spec.ts',
     'tests/play/r6.5-final-graphics-tightening.spec.ts',
+    'tests/play/playthrough-declutter.spec.ts',
+    'tests/play/visual-playthrough-polish.spec.ts',
   ],
 });
 

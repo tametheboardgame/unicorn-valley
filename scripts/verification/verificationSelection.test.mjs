@@ -55,6 +55,40 @@ test('Just Games scene changes select both world-navigation and mini-game contra
   assert.ok(plan.browserTests.includes('tests/play/mg-wp3-just-games.spec.ts'));
 });
 
+test('playthrough repair browser contracts are selected from their runtime owners', () => {
+  const projections = [
+    [
+      'src/game/world/GladeDepthWorldManager.ts',
+      ['playthrough-declutter', 'visual-playthrough-polish'],
+    ],
+    [
+      'src/game/dialogue/SupportingDialoguePortrait.ts',
+      ['playthrough-npc-dialogue', 'pt03-walk-through-doors', 'sidequest-repair'],
+    ],
+    [
+      'src/game/quests/QuestTrackerModel.ts',
+      ['pt54-quest-tracker', 'sidequest-repair', 'story-repair-pip-voice'],
+    ],
+    [
+      'src/game/inventory/BagLookDeformation.ts',
+      ['pt54-quest-tracker', 'visual-playthrough-polish'],
+    ],
+    ['src/game/input/KeyboardInputAdapter.ts', ['pt03-walk-through-doors']],
+    [
+      'src/game/audio/LegacyNpcSpeech.ts',
+      ['story-repair-pip-voice', 'sidequest-repair', 'podium-grand-final-preview'],
+    ],
+    ['src/game/racing/PodiumAnnouncer.ts', ['podium-grand-final-preview']],
+  ];
+  for (const [source, specs] of projections) {
+    const plan = buildVerificationSelection([source]);
+    for (const spec of specs) {
+      assert.ok(plan.browserTests.includes(`tests/play/${spec}.spec.ts`), `${source} owns ${spec}`);
+    }
+    assert.equal(new Set(plan.browserTests).size, plan.browserTests.length);
+  }
+});
+
 test('direct Playwright changes select the changed contract rather than a hard-coded WP bucket', () => {
   const file = 'tests/play/r6.5-wp19g-mp3-audio-foundation.spec.ts';
   const plan = buildVerificationSelection([file]);
