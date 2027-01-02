@@ -200,6 +200,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
       createWalkThroughDoorTarget(
         {
           id: 'interaction:crystal-cup-hub-exit',
+          doorDirection: 'down',
           label: 'Crystal Brook',
           actionLabel: 'Return to Brook',
           position: { x: 900, y: 970 },
@@ -242,6 +243,7 @@ export class CrystalCupEntryScene extends Phaser.Scene {
     return [
       createWalkThroughDoorTarget({
         id: 'interaction:crystal-cup-clubhouse-exit',
+        doorDirection: 'down',
         label: 'Raceway plaza',
         actionLabel: 'Leave Clubhouse',
         position: CRYSTAL_CUP_CLUBHOUSE.exit,

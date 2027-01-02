@@ -127,6 +127,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         ? { width: 246, height: 100, offsetY: 35 }
         : { width: 264, height: 166, offsetY: -67 },
       takeStairs,
+      floor === 'upper' ? 'down' : 'up',
     );
     const leave = () => {
       // Phaser retains scene data across starts. Use the same arrival point as other Beach routes.
@@ -282,6 +283,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         STARLIGHT_ARCADE_EXIT,
         { width: 144, height: 66, offsetY: -15 },
         leave,
+        'down',
       ),
       ...STARLIGHT_ARCADE_CABINETS.map((cabinet) => ({
         id: `interaction:starlight-cabinet:${cabinet.id}`,

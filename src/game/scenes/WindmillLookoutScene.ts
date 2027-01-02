@@ -73,6 +73,7 @@ export class WindmillLookoutScene extends Phaser.Scene {
           position: { x: 640, y: 576 },
           directArea: { width: 254, height: 106, offsetY: 34 },
           activationMode: 'walk-through' as const,
+          doorDirection: 'down' as const,
           interactionRadius: 34,
           worldAffordance: false,
         }),

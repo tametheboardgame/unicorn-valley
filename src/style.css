@@ -1916,3 +1916,20 @@ canvas {
 .global-fullscreen-button[aria-pressed="true"] .fullscreen-exit {
   display: inline;
 }
+
+/* Physical doorway transitions remain visible over a cold destination preload. */
+.world-door-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: #243247;
+  color: #fff4d8;
+  font:
+    700 clamp(1.1rem, 3vw, 1.6rem) system-ui,
+    sans-serif;
+  text-align: center;
+  padding: 1rem;
+  touch-action: none;
+}

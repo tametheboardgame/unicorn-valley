@@ -118,6 +118,7 @@ export class GrandFinalRoomScene extends Phaser.Scene {
         GRAND_FINAL_ROOM_EXIT,
         { width: 146, height: 66, offsetY: -16 },
         leave,
+        'down',
       ),
       {
         id: 'interaction:grand-final-room-exhibit',

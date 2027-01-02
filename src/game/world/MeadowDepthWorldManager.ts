@@ -216,6 +216,7 @@ export class MeadowDepthWorldManager {
       ...(definition.id === 'windmill-lookout' &&
         this.story.isLookoutOpen() && {
           activationMode: 'walk-through' as const,
+          doorDirection: 'up' as const,
           interactionRadius: 34,
           worldAffordance: false,
         }),

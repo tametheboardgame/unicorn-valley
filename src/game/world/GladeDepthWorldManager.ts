@@ -335,6 +335,7 @@ export class GladeDepthWorldManager {
           position: { x: 2200, y: 735 },
           directArea: { width: 212, height: 268, offsetY: -96 },
           activationMode: 'walk-through' as const,
+          doorDirection: 'up' as const,
           interactionRadius: 34,
           worldAffordance: false,
         }),

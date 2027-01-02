@@ -95,6 +95,7 @@ export const MOONFLOWER_GLADE_INTERACTIONS = [
     actionLabel: 'Go towards Rainbow Meadow',
     actionKind: 'enter',
     activationMode: 'automatic',
+    doorDirection: 'right',
     position: entrancePosition('sunbeam-village'),
     interactionRadius: 120,
     priority: 20,

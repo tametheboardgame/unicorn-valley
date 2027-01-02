@@ -1,4 +1,4 @@
-import type { InteractionTarget } from './InteractionTarget';
+import type { DoorDirection, InteractionTarget } from './InteractionTarget';
 import { createWalkThroughDoorTarget } from './createWalkThroughDoorTarget';
 
 /** One physical threshold and painted hit area; a tap walks to it without a separate prompt. */
@@ -9,6 +9,7 @@ export function createWalkInDoorTargets(
   position: InteractionTarget['position'],
   directArea: NonNullable<InteractionTarget['directArea']>,
   activate: () => void,
+  doorDirection: DoorDirection = 'up',
 ): InteractionTarget[] {
   return [
     createWalkThroughDoorTarget(
@@ -18,6 +19,7 @@ export function createWalkInDoorTargets(
         actionLabel,
         position,
         priority: 25,
+        doorDirection,
         directArea,
         result: { type: 'callback', activate },
       },

@@ -1,21 +1,26 @@
 /** Per scene, per physical threshold: initial occupancy (including Continue or unlock)
- * is not a crossing. Suppressed frames still update occupancy; reopening a modal
- * cannot turn standing on a threshold into a deferred transition.
+ * is not a crossing. After a lateral crossing, a deliberate matching movement can
+ * still enter while physically inside. Suppression disarms until outside again.
  */
 export class WalkThroughCrossingTracker {
-  private previous = new Map<string, boolean>();
+  private armed = new Map<string, boolean>();
 
   public observe(
-    targets: readonly { id: string; inside: boolean }[],
+    targets: readonly { id: string; inside: boolean; directed?: boolean }[],
     allowActivation: boolean,
   ): ReadonlySet<string> {
     const crossed = new Set<string>();
     const next = new Map<string, boolean>();
-    for (const { id, inside } of targets) {
-      if (inside && allowActivation && this.previous.get(id) === false) crossed.add(id);
-      next.set(id, inside);
+    for (const { id, inside, directed = true } of targets) {
+      if (!inside) {
+        next.set(id, true);
+        continue;
+      }
+      const armed = this.armed.get(id) === true && allowActivation;
+      if (armed && directed) crossed.add(id);
+      next.set(id, armed && !directed);
     }
-    this.previous = next;
+    this.armed = next;
     return crossed;
   }
 }

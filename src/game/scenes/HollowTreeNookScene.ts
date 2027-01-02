@@ -72,6 +72,7 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
     return [
       {
         id: 'interaction:hollow-tree-nook-exit',
+        doorDirection: 'down',
         directArea: { width: 232, height: 126, offsetY: 24 },
         label: 'Moonflower Glade',
         actionLabel: 'Go outside',

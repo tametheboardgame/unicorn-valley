@@ -12,6 +12,7 @@ export type InteractionActionKind =
   | 'decorate'
   | 'interact';
 
+export type DoorDirection = 'up' | 'down' | 'left' | 'right';
 export type InteractionActivationMode = 'explicit' | 'automatic' | 'walk-through';
 export type InteractionPosition = MapPoint | (() => MapPoint);
 export type InteractionCondition = boolean | (() => boolean);
@@ -68,6 +69,8 @@ export interface InteractionTarget {
   /** Walk-through doors are armed only after a real outside-to-inside crossing. The
    * invisible directArea is a click-to-walk surface, never an activation button. */
   activationMode?: InteractionActivationMode;
+  /** Normal direction of deliberate movement into the physical threshold. */
+  doorDirection?: DoorDirection;
   worldAffordance?: boolean;
   position: InteractionPosition;
   interactionRadius: number;

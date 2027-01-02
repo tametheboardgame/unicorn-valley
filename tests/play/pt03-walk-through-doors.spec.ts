@@ -29,7 +29,8 @@ async function resume(
     | 'location:crystal-cup-hub'
     | 'location:woods-cup-hub'
     | 'location:beach-cup-hub'
-    | 'location:rainbow-meadow',
+    | 'location:rainbow-meadow'
+    | 'location:whispering-woods',
 ) {
   const save = createDefaultSave();
   save.profile.name = 'Door explorer';
@@ -53,6 +54,7 @@ async function resume(
       'location:woods-cup-hub': 'WoodsCupEntryScene',
       'location:beach-cup-hub': 'BeachCupEntryScene',
       'location:rainbow-meadow': 'RainbowMeadowScene',
+      'location:whispering-woods': 'WhisperingWoodsScene',
     }[locationId],
     PLAYER,
   );
@@ -353,4 +355,144 @@ test('Meadow north gateway from Rainbow hub return only crosses on deliberate ac
   await assertStableScene(page, meadow);
   await walk(page, 'ArrowUp', hub);
   await assertStableScene(page, hub);
+});
+
+test('PT03 lateral movement passes a clubhouse doorway; only deliberate Up enters and Down exits', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const hub = 'RainbowRunEntryScene';
+  await resume(page, 'location:rainbow-run-hub');
+  await groundWalk(page, hub, { x: 950, y: 940 });
+  const movement = async (key: string, x: number) => {
+    await page.keyboard.down(key);
+    try {
+      await page.waitForFunction(
+        ({ scene, target }) => {
+          const motion = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionProbe }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+          return !!motion && Math.abs(motion.x - target) <= 12;
+        },
+        { scene: hub, target: x },
+        { timeout: 12_000, polling: 50 },
+      );
+    } finally {
+      await page.keyboard.up(key);
+    }
+  };
+  // Both lateral directions physically pass through the old radial trigger.
+  await movement('ArrowRight', 1240);
+  await waitForNamedObject(page, hub, 'rainbow-run-hub:clubhouse');
+  await movement('ArrowLeft', 1100);
+  await waitForNamedObject(page, hub, 'rainbow-run-hub:clubhouse');
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
+  // Now turn into the entrance while physically standing in the threshold.
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForNamedObject(page, hub, 'rainbow-run-clubhouse:interior');
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await assertStableScene(page, hub);
+  await page.keyboard.down('ArrowDown');
+  try {
+    await waitForNamedObject(page, hub, 'rainbow-run-hub:clubhouse');
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
+  await assertStableScene(page, hub);
+});
+
+test('PT03 delayed cold cottage assets have immediate visible loading until the real interior is ready', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  await resume(page, 'location:moonflower-glade');
+  await groundWalk(page, GLADE, { x: 560, y: 820 });
+  let release: () => void = () => undefined;
+  const delayed = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let requested = false;
+  await page.route('**/art/moonflower/interior.webp', async (route) => {
+    requested = true;
+    await delayed;
+    await route.continue();
+  });
+  try {
+    await tapWorldPoint(page, GLADE, MOONFLOWER_COTTAGE_WALK_THROUGH.threshold, true);
+    const feedback = page
+      .getByRole('status')
+      .filter({ hasText: 'Travelling to Moonflower Cottage' });
+    await expect(feedback).toBeVisible();
+    await expect.poll(() => requested).toBe(true);
+    await page.keyboard.press('ArrowRight', { delay: 500 });
+    await expect(feedback).toBeVisible();
+    expect(
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === COTTAGE)
+        ?.objects.some(({ name }) => name === PLAYER),
+    ).not.toBe(true);
+  } finally {
+    release();
+  }
+  await waitForNamedObject(page, COTTAGE, PLAYER);
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
+  await assertStableScene(page, COTTAGE);
+  await walk(page, 'ArrowDown', GLADE);
+  await assertStableScene(page, GLADE);
+});
+
+test('PT03 cold Woods race hub registration freezes the source and reveals loading immediately', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const woods = 'WhisperingWoodsScene';
+  const hub = 'WoodsCupEntryScene';
+  await resume(page, 'location:whispering-woods');
+  // Real ground navigation from the standard west entrance.
+  await groundWalk(page, woods, { x: 810, y: 980 });
+  await groundWalk(page, woods, { x: 1180, y: 840 });
+  await groundWalk(page, woods, { x: 1180, y: 620 });
+  let release: () => void = () => undefined;
+  const delayed = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let requested = false;
+  await page.route('**/assets/RegionalRacewayScenes-*.js', async (route) => {
+    requested = true;
+    await delayed;
+    await route.continue();
+  });
+  try {
+    await tapWorldPoint(page, woods, WOODS_CUP_DOOR.position, true);
+    const feedback = page
+      .getByRole('status')
+      .filter({ hasText: 'Travelling to Mooncap Grove Race Hub' });
+    await expect(feedback).toBeVisible();
+    await expect.poll(() => requested).toBe(true);
+    const position = async () =>
+      page.evaluate((scene) => {
+        return (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionProbe }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+      }, woods);
+    const before = await position();
+    expect(before).not.toBeNull();
+    await page.keyboard.press('ArrowRight', { delay: 650 });
+    const after = await position();
+    expect(after).not.toBeNull();
+    expect(
+      Math.hypot((after?.x ?? 0) - (before?.x ?? 0), (after?.y ?? 0) - (before?.y ?? 0)),
+    ).toBeLessThan(3);
+    await expect(feedback).toBeVisible();
+  } finally {
+    release();
+  }
+  await waitForNamedObject(page, hub, PLAYER);
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
+  await assertStableScene(page, hub);
+  await walk(page, 'ArrowDown', woods);
+  await assertStableScene(page, woods);
 });

@@ -314,6 +314,7 @@ export class CottageInteriorScene extends Phaser.Scene {
       },
       createWalkThroughDoorTarget({
         id: 'interaction:cottage-exit',
+        doorDirection: 'down',
         directArea: { width: 214, height: 90, offsetY: -1 },
         label: 'Moonflower Glade',
         actionLabel: 'Go outside',

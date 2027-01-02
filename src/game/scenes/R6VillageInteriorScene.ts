@@ -607,6 +607,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     const targets: InteractionTarget[] = [
       createWalkThroughDoorTarget({
         id: `interaction:village-interior:${this.interiorId}:exit`,
+        doorDirection: 'down',
         label: 'Sunbeam Village',
         actionLabel: 'Go outside',
         actionKind: 'enter',

@@ -12,6 +12,7 @@ export function createWalkThroughDoorTarget(
   return {
     ...target,
     actionKind: 'enter',
+    doorDirection: target.doorDirection ?? 'up',
     activationMode: 'walk-through',
     interactionRadius: radius,
     worldAffordance: false,

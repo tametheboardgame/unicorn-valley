@@ -43,6 +43,7 @@ export class WoodsCupEntryScene extends Phaser.Scene {
     getSceneInteractionRegistry(this).replaceOwnerTargets(INTERACTION_OWNER, [
       createWalkThroughDoorTarget({
         id: 'interaction:woods-cup-hub-exit',
+        doorDirection: 'down',
         label: 'Whispering Woods',
         actionLabel: 'Return to Woods',
         position: WOODS_CUP_LAYOUT.exitWalkThrough,

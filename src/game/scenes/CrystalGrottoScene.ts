@@ -125,6 +125,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
           position: GROTTO_WORKSHOP.approachPosition,
           directArea: { width: 174, height: 176, offsetX: -50, offsetY: -141 },
           activationMode: 'walk-through' as const,
+          doorDirection: 'up' as const,
           interactionRadius: 34,
           worldAffordance: false,
         }),
@@ -159,6 +160,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       },
       {
         id: 'interaction:grotto-exit',
+        doorDirection: 'down',
         label: 'Crystal Brook',
         actionLabel: 'Go outside',
         ...GROTTO_EXIT,

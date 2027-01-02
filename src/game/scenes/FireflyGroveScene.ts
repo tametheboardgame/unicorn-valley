@@ -123,6 +123,7 @@ export class FireflyGroveScene extends Phaser.Scene {
     return [
       createWalkThroughDoorTarget({
         id: 'interaction:firefly-grove-exit',
+        doorDirection: 'down',
         label: 'Whispering Woods',
         actionLabel: 'Go outside',
         position: FIREFLY_GROVE_EXIT_THRESHOLD,

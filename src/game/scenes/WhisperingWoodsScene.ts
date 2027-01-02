@@ -240,7 +240,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
         position: WOODS_CUP_DOOR.walkThrough,
         priority: 25,
         directArea: { width: 184, height: 150, offsetY: -99 },
-        result: { type: 'callback', activate: () => void this.enterRaceHub() },
+        result: { type: 'callback', activate: () => this.enterRaceHub() },
       }),
     ]);
   }

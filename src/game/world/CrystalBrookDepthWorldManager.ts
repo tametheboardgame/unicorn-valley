@@ -264,6 +264,7 @@ export class CrystalBrookDepthWorldManager {
           position: CRYSTAL_BROOK_GROTTO_THRESHOLD.walkThrough,
           directArea: { width: 220, height: 230, offsetY: -20 },
           activationMode: 'walk-through' as const,
+          doorDirection: 'down' as const,
           interactionRadius: 34,
           worldAffordance: false,
         }),

@@ -1,3 +1,5 @@
+import { matchesDoorDirection } from '../interaction/DoorMovementIntent';
+import { runWorldDoorTransition } from '../interaction/WorldDoorTransition';
 import { meadowPicture, meadowMotion, preloadMeadow } from '../world/MeadowArt';
 import { meadowFlowers, meadowTree } from '../world/MeadowPlanting';
 import { dottie } from '../../content/valleyCritters';
@@ -152,6 +154,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
         position: { x: 425, y: 669 },
         directArea: { width: 248, height: 246, offsetY: -205 },
         activationMode: 'walk-through',
+        doorDirection: 'up',
         interactionRadius: 34,
         worldAffordance: false,
         priority: 24,
@@ -332,12 +335,19 @@ export class RainbowMeadowScene extends Phaser.Scene {
       return false;
     }
 
-    this.boundaryTransitionStarted = true;
-    if (destination === 'rainbow-run-hub') {
-      this.transitionToRaceHub();
-    } else {
-      this.transitionToSunbeamVillage();
+    const direction = destination === 'rainbow-run-hub' ? 'up' : 'left';
+    if (!matchesDoorDirection(direction, this.player.sprite.getData('world-movement-intent'))) {
+      return false;
     }
+    this.boundaryTransitionStarted = true;
+    runWorldDoorTransition(
+      this,
+      destination === 'rainbow-run-hub' ? 'Rainbow Run' : 'Sunbeam Village',
+      () => {
+        if (destination === 'rainbow-run-hub') this.transitionToRaceHub();
+        else this.transitionToSunbeamVillage();
+      },
+    );
     return true;
   }
 

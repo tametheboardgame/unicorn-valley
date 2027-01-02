@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { isWorldDoorTransitionActive } from '../interaction/WorldDoorTransition';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
 
 const BLOCKING_OBJECT_NAMES = new Set(['exploration-controls-panel']);
@@ -12,7 +13,7 @@ export function isBlockingExplorationObject(
 }
 
 export function isExplorationMovementBlocked(scene: Phaser.Scene): boolean {
-  if (isInteractionModalActive(scene)) {
+  if (isInteractionModalActive(scene) || isWorldDoorTransitionActive(scene)) {
     return true;
   }
 

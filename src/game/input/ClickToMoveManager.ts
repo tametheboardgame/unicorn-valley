@@ -4,6 +4,8 @@ import { DEFAULT_PLAYER_SPEED, type PlayerMovementCommand } from '../player/Play
 import type { MapPoint } from '../world/MapTraversal';
 import { parsePlayerFacing, resolveClickNavigationFacing } from './ClickNavigationFacing';
 import { findClickNavigationPath } from './ClickNavigationPath';
+import { findDoorNavigationPath } from './DoorNavigationPath';
+import type { DoorDirection } from '../interaction/InteractionTarget';
 import { clickNavigationStepScale } from './ClickNavigationStep';
 import { isExplorationMovementBlocked } from './ExplorationMovementBlocker';
 import { hasHeldExplorationMovementInput } from './KeyboardInputAdapter';
@@ -227,6 +229,7 @@ export class ClickToMoveManager {
     target: MapPoint,
     arrivalDistance: number,
     onArrive: () => void,
+    door?: { direction: DoorDirection; radius: number },
   ): boolean {
     const state = this.ensureScene(scene);
     const world = getWalkableWorldPlayer(scene);
@@ -234,7 +237,15 @@ export class ClickToMoveManager {
       return false;
     }
 
-    const path = findClickNavigationPath(world.traversalMap, world.sprite, target);
+    const path = door
+      ? findDoorNavigationPath(
+          world.traversalMap,
+          world.sprite,
+          target,
+          door.direction,
+          door.radius,
+        )
+      : findClickNavigationPath(world.traversalMap, world.sprite, target);
     if (path.length === 0) {
       this.cancel(state);
       return false;
@@ -250,6 +261,10 @@ export class ClickToMoveManager {
       interactionTargetId,
     );
     return true;
+  }
+
+  public getInteractionNavigationTargetId(scene: Phaser.Scene): string | null {
+    return this.states.get(scene)?.interactionTargetId ?? null;
   }
 
   private startNavigation(

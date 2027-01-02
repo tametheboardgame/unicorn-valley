@@ -351,7 +351,7 @@ export class GrandFinalVenueScene extends Phaser.Scene {
           'Enter',
           GRAND_FINAL_ROOMS[roomId].entrance,
           GRAND_FINAL_VILLAGE_DOOR_HIT_AREA,
-          () => void this.enterRoom(roomId),
+          () => this.enterRoom(roomId),
         ),
       ),
       {

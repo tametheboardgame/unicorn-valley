@@ -14,6 +14,8 @@ import {
   isInteractionModalActive,
 } from './InteractionModalState';
 import type { InteractionTarget } from './InteractionTarget';
+import { matchesDoorDirection } from './DoorMovementIntent';
+import { isWorldDoorTransitionActive, runWorldDoorTransition } from './WorldDoorTransition';
 import {
   getInteractionApproachPosition,
   getInteractionTargetPosition,
@@ -69,7 +71,7 @@ function findPlayer(scene: Phaser.Scene): Point | null {
 }
 
 function isDialogueBlocking(scene: Phaser.Scene): boolean {
-  if (isInteractionModalActive(scene)) {
+  if (isInteractionModalActive(scene) || isWorldDoorTransitionActive(scene)) {
     return true;
   }
   const panel = scene.children.getByName('dialogue-production-panel');
@@ -257,6 +259,10 @@ export class WorldInteractionCoordinator {
     // teleport. Consume it even on a subsequently blocked frame.
     const occupiedDoorIntent = state.pendingOccupiedDoorId;
     state.pendingOccupiedDoorId = null;
+    const movement = getWalkableWorldPlayer(state.scene)?.sprite.getData('world-movement-intent');
+    const navigationTarget = getClickToMoveManager(this.game).getInteractionNavigationTargetId(
+      state.scene,
+    );
     const dialogueBlocking = isDialogueBlocking(state.scene);
     const blockActivation =
       dialogueBlocking || state.wasDialogueBlocking || isInteractionActivationSuppressed();
@@ -273,6 +279,9 @@ export class WorldInteractionCoordinator {
               const point = getInteractionTargetPosition(target);
               return {
                 id: target.id,
+                directed:
+                  (!navigationTarget || navigationTarget === target.id) &&
+                  matchesDoorDirection(target.doorDirection ?? 'up', movement),
                 inside:
                   Math.hypot(player.x - point.x, player.y - point.y) <= target.interactionRadius,
               };
@@ -327,12 +336,18 @@ export class WorldInteractionCoordinator {
         this.waitForMovementRelease = hasHeldExplorationMovementInput();
         this.arrivalQuietFrames = 0;
         state.pointer.setButton('INTERACT', false);
-        this.activate(state.scene, crossing);
+        runWorldDoorTransition(state.scene, crossing.label, () =>
+          this.activate(state.scene, crossing),
+        );
         return keyboardInteractionRequested;
       }
     }
 
-    if (automatic) {
+    if (
+      automatic &&
+      (!automatic.doorDirection || matchesDoorDirection(automatic.doorDirection, movement)) &&
+      !this.waitForMovementRelease
+    ) {
       if (state.automaticTargetId === automatic.id) {
         return false;
       }
@@ -345,7 +360,9 @@ export class WorldInteractionCoordinator {
       }
 
       state.automaticTargetId = automatic.id;
-      this.activate(state.scene, revalidated);
+      runWorldDoorTransition(state.scene, revalidated.label, () =>
+        this.activate(state.scene, revalidated),
+      );
       return false;
     }
     state.automaticTargetId = null;
@@ -421,7 +438,22 @@ export class WorldInteractionCoordinator {
               currentTarget.id,
               getInteractionTargetPosition(currentTarget),
               22,
-              () => undefined,
+              () => {
+                // A deliberate tap on the actual painted doorway is allowed only
+                // after reaching its physical threshold, even from a lateral path.
+                const arrived = findPlayer(state.scene);
+                if (
+                  arrived &&
+                  selectWalkThroughInteractionTarget(arrived, [currentTarget]) &&
+                  !hasHeldExplorationMovementInput()
+                ) {
+                  state.pendingOccupiedDoorId = currentTarget.id;
+                }
+              },
+              {
+                direction: currentTarget.doorDirection ?? 'up',
+                radius: currentTarget.interactionRadius,
+              },
             );
             // A new deliberate, accepted door click after releasing every carried key
             // replaces inherited arrival motion. Do not suppress its crossing
@@ -495,7 +527,7 @@ export class WorldInteractionCoordinator {
     }
   }
 
-  private activate(scene: Phaser.Scene, target: InteractionTarget): void {
+  private activate(scene: Phaser.Scene, target: InteractionTarget): unknown {
     gameEventBus.emit('INTERACTION_ACTIVATED', {
       interactionId: target.id,
       actionKind: target.actionKind ?? 'interact',
@@ -504,8 +536,7 @@ export class WorldInteractionCoordinator {
 
     switch (target.result.type) {
       case 'callback':
-        target.result.activate();
-        return;
+        return target.result.activate();
       case 'scene-transition':
         scene.scene.start(target.result.sceneKey, target.result.payload);
         return;

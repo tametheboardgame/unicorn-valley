@@ -219,6 +219,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       createWalkThroughDoorTarget(
         {
           id: 'interaction:race-hub-exit',
+          doorDirection: 'down',
           label: 'Rainbow Meadow',
           actionLabel: 'Return to Meadow',
           position: RAINBOW_RUN_HUB_LAYOUT.meadowExit.walkThroughPosition,
@@ -308,6 +309,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     return [
       createWalkThroughDoorTarget({
         id: 'interaction:race-hub-clubhouse-exit',
+        doorDirection: 'down',
         label: 'Race plaza',
         actionLabel: 'Leave Clubhouse',
         position: RAINBOW_RUN_CLUBHOUSE.entrance,

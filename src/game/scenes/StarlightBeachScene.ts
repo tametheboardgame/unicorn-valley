@@ -359,7 +359,7 @@ export class StarlightBeachScene extends Phaser.Scene {
         position: BEACH_CUP_DOOR.walkThrough,
         priority: 25,
         directArea: { width: 136, height: 146, offsetY: -95 },
-        result: { type: 'callback', activate: () => void this.enterRaceHub() },
+        result: { type: 'callback', activate: () => this.enterRaceHub() },
       }),
       ...createWalkInDoorTargets(
         'interaction:starlight-arcade-door',
@@ -367,7 +367,7 @@ export class StarlightBeachScene extends Phaser.Scene {
         'Enter Arcade',
         BEACH_ARCADE_DOOR.position,
         BEACH_ARCADE_DOOR.hitArea,
-        () => void this.enterArcade(),
+        () => this.enterArcade(),
       ),
       ...(this.grandFinalReady
         ? [

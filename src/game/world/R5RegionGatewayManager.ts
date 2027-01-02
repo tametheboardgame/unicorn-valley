@@ -1,3 +1,10 @@
+import { matchesDoorDirection } from '../interaction/DoorMovementIntent';
+import { WalkThroughCrossingTracker } from '../interaction/WalkThroughCrossingTracker';
+import {
+  isWorldDoorTransitionActive,
+  runWorldDoorTransition,
+} from '../interaction/WorldDoorTransition';
+import { isInteractionActivationSuppressed } from '../interaction/InteractionModalState';
 import Phaser from 'phaser';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
@@ -53,7 +60,7 @@ interface GatewayState {
   definition: RegionGatewayDefinition;
   container: Phaser.GameObjects.Container;
   lockClue: Phaser.GameObjects.Text | null;
-  insideWalkThrough: boolean;
+  crossing: WalkThroughCrossingTracker;
 }
 
 function requireEntrance<T extends { id: string }>(
@@ -186,12 +193,23 @@ export class R5RegionGatewayManager {
 
       if (!definition.raceCourseId) {
         const insideWalkThrough = shouldActivateWalkThroughGateway(distance, false);
-        if (insideWalkThrough && !state.insideWalkThrough) {
-          state.insideWalkThrough = true;
-          this.activateGateway(state);
+        const crossed = state.crossing.observe(
+          [
+            {
+              id: definition.id,
+              inside: insideWalkThrough,
+              directed: matchesDoorDirection(
+                definition.destinationFacing,
+                player.getData('world-movement-intent'),
+              ),
+            },
+          ],
+          !isInteractionActivationSuppressed() && !isWorldDoorTransitionActive(scene),
+        );
+        if (crossed.size) {
+          runWorldDoorTransition(scene, definition.label, () => this.activateGateway(state));
           return;
         }
-        state.insideWalkThrough = insideWalkThrough;
         continue;
       }
 
@@ -230,7 +248,7 @@ export class R5RegionGatewayManager {
         definition,
         container,
         lockClue: null,
-        insideWalkThrough: false,
+        crossing: new WalkThroughCrossingTracker(),
       };
       this.states.set(definition.id, state);
       return state;
@@ -285,7 +303,7 @@ export class R5RegionGatewayManager {
       definition,
       container,
       lockClue,
-      insideWalkThrough: false,
+      crossing: new WalkThroughCrossingTracker(),
     };
 
     scene.tweens.add({
@@ -324,7 +342,7 @@ export class R5RegionGatewayManager {
     return state;
   }
 
-  private activateGateway(state: GatewayState): void {
+  private async activateGateway(state: GatewayState): Promise<void> {
     if (!state.scene.scene.isActive()) {
       return;
     }
@@ -359,18 +377,12 @@ export class R5RegionGatewayManager {
       setCrystalCupHubPlayerSpawn(state.definition.destinationSpawn);
     }
 
+    if (state.definition.destinationSceneKey === 'CrystalCupEntryScene') {
+      await ensureSceneRegistered(this.game, 'CrystalCupEntryScene');
+      if (!state.scene.scene.isActive()) return;
+    }
     setWorldArrivalFacing(state.definition.destinationSceneKey, state.definition.destinationFacing);
     saveLocationCheckpoint(getBrowserSaveService(), state.definition.destinationLocationId);
-
-    if (state.definition.destinationSceneKey === 'CrystalCupEntryScene') {
-      void ensureSceneRegistered(this.game, 'CrystalCupEntryScene').then(() => {
-        if (state.scene.scene.isActive()) {
-          state.scene.scene.start('CrystalCupEntryScene');
-        }
-      });
-      return;
-    }
-
     state.scene.scene.start(state.definition.destinationSceneKey);
   }
 

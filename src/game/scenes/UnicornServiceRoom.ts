@@ -228,6 +228,7 @@ export function createServiceRoom(
     },
     {
       id: 'interaction:service-exit',
+      doorDirection: 'down',
       label: 'Outside',
       position: { x: 640, y: 610 },
       directArea: { width: 162, height: 58 },
