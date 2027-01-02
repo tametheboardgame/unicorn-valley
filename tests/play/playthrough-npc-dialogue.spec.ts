@@ -10,7 +10,6 @@ import { RACE_HUB_CUPS, getRiderTrailKey } from '../../src/game/racing/RaceHubCu
 import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { CRYSTAL_GROTTO_GLOWING_FLAG } from '../../src/content/r6CrystalBrookDepthContent';
 import { HORNSMITH_DOOR_FLAG } from '../../src/game/story/CrystalSongProgress';
-import { SALON_HOST, WORKSHOP_HOST } from '../../src/game/world/ServiceRoomArt';
 import {
   getDiagnosticSnapshot,
   openDiagnostics,
@@ -19,6 +18,10 @@ import {
   waitForNamedObject,
 } from '../support/browserDiagnostics';
 import { tapWorldPoint } from '../support/starlightWorld';
+
+// Authored positions from SalonArt/ServiceRoomArt, kept independent of Phaser runtime imports.
+const SALON_HOST = { x: 535, y: 434 };
+const WORKSHOP_HOST = { x: 565, y: 482 };
 
 async function seed(page: Page, save: SaveGame) {
   save.profile.name = 'Star';
