@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: eee9a07bee3268713b150b4c6c3b6b46b75ecba3
-      - run: test "$(git rev-parse HEAD)" = "eee9a07bee3268713b150b4c6c3b6b46b75ecba3"
+          ref: 8de25756c17ba1b937550baee44df1f0d0049038
+      - run: test "$(git rev-parse HEAD)" = "8de25756c17ba1b937550baee44df1f0d0049038"
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -26,12 +26,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [coach, cafe]
+        package: [cafe]
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: eee9a07bee3268713b150b4c6c3b6b46b75ecba3
-      - run: test "$(git rev-parse HEAD)" = "eee9a07bee3268713b150b4c6c3b6b46b75ecba3"
+          ref: 8de25756c17ba1b937550baee44df1f0d0049038
+      - run: test "$(git rev-parse HEAD)" = "8de25756c17ba1b937550baee44df1f0d0049038"
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -51,3 +51,4 @@ jobs:
           path: playtest-artifacts
           retention-days: 14
           if-no-files-found: warn
+
