@@ -5,9 +5,9 @@ import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import {
   RACE_CUP_VICTORY_ACTIVE,
+  RACE_JUMP_TARGET,
   RACE_RESULTS_ACTIVE,
   setRaceDeck,
-  RACE_JUMP_TARGET,
 } from '../racing/RaceInterface';
 import type { GrandFinalRaceScene } from '../scenes/GrandFinalRaceScene';
 import type { NovaTutorialRaceScene } from '../scenes/NovaTutorialRaceScene';
@@ -48,6 +48,7 @@ export class RaceMobileControlsManager {
   private readonly trickButton: HTMLButtonElement;
   private readonly trickHint: HTMLSpanElement;
   private readonly hint: HTMLParagraphElement;
+  private readonly snack: HTMLSpanElement;
   private surfControls: boolean | null = false;
   private finalStage: 'gallop' | 'surf' | 'kart' | null = null;
   private readonly leaveButton: HTMLButtonElement;
@@ -74,6 +75,10 @@ export class RaceMobileControlsManager {
     copy.className = 'race-mobile-copy';
     const heading = document.createElement('h2');
     heading.textContent = 'Race controls';
+    this.snack = document.createElement('span');
+    this.snack.className = 'race-mobile-snack';
+    this.snack.hidden = true;
+    heading.append(this.snack);
     this.hint = document.createElement('p');
     this.hint.textContent = 'Hold RUN to race. Tap JUMP to clear obstacles.';
     copy.append(heading, this.hint);
@@ -238,6 +243,25 @@ export class RaceMobileControlsManager {
 
     const results = scene?.data.get(RACE_RESULTS_ACTIVE) === true;
     this.root.hidden = !active || results;
+    const snackPlate = scene?.children.getByName('race-hud-snack-plate');
+    const snackLabel =
+      snackPlate instanceof Phaser.GameObjects.Container
+        ? findNestedByName(snackPlate.list, 'race-hud-snack-boost')
+        : null;
+    // Canvas HUD gets very small on portrait phones. Mirror the same live indicator
+    // in readable CSS-sized text, never another expiry clock.
+    const snackVisible =
+      active &&
+      !results &&
+      !this.pausedRaceScene &&
+      !final?.mobileControlState().paused &&
+      snackPlate instanceof Phaser.GameObjects.Container &&
+      snackPlate.visible &&
+      snackLabel instanceof Phaser.GameObjects.Text;
+    this.snack.hidden = !snackVisible;
+    if (snackVisible && this.snack.textContent !== snackLabel.text.replace('\n', ' · ')) {
+      this.snack.textContent = snackLabel.text.replace('\n', ' · ');
+    }
     this.root.classList.toggle('is-landscape-tablet', tabletMode);
     this.root.classList.toggle(
       'is-paused',

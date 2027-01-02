@@ -15,7 +15,7 @@ import {
 import { getNpcPaceMultiplier, RAINBOW_RUN_NPC_RACERS } from './RaceCompetition';
 import type { RaceCourseDefinition } from './RaceCourse';
 import { createRaceRunState, type RaceRunState, stepRaceRun } from './RaceRun';
-import { surfRaceMovement, type SurfMotionState } from './SurfRacePhysics';
+import { type SurfMotionState, surfRaceMovement } from './SurfRacePhysics';
 import { sampleSurfSurface } from './SurfWave';
 
 export const GRAND_FINAL_LAND_LENGTH = 27_000;
@@ -63,6 +63,8 @@ export interface GrandFinalInput {
   trick: boolean;
   steer: number;
   duck?: boolean;
+  /** Adventure player pace only. Kart motors and NPCs remain unaffected. */
+  snackPaceMultiplier?: number;
 }
 
 export const NEUTRAL_GRAND_FINAL_INPUT: GrandFinalInput = {
@@ -299,7 +301,10 @@ export function stepGrandFinal(
       dt,
       !ducking && (isPlayer ? input.jump : autoJump),
       pace * landPace * (ducking ? 0.94 : 1),
-      { surfTrickRequested: isPlayer ? input.trick : autoTrick },
+      {
+        surfTrickRequested: isPlayer ? input.trick : autoTrick,
+        snackPaceMultiplier: isPlayer ? input.snackPaceMultiplier : 1,
+      },
     );
     let nextRun = result.state;
     let surfCrestJumpStart = racer.surfCrestJumpStart;

@@ -5,17 +5,17 @@ import type {
   RaceObstacleDefinition,
 } from './RaceCourse';
 import {
-  RACE_MAX_FRAME_SECONDS,
   createRaceMovementState,
-  stepRaceMovement,
+  RACE_MAX_FRAME_SECONDS,
   type RaceMovementState,
+  stepRaceMovement,
 } from './RaceMovement';
 import { getRaceShortcut, type RaceShortcutDefinition } from './RaceShortcut';
 import {
   createSurfMotion,
+  type SurfMotionState,
   stepSurfMotion,
   surfRaceMovement,
-  type SurfMotionState,
 } from './SurfRacePhysics';
 import { sampleSurfSurface } from './SurfWave';
 
@@ -27,6 +27,8 @@ export interface RaceRunTuning {
   obstacleClearanceAllowance?: number;
   obstacleWidthMultiplier?: number;
   surfTrickRequested?: boolean;
+  /** Speed food affects hoof propulsion, not a jump already in flight. */
+  snackPaceMultiplier?: number;
 }
 
 export interface RaceRunState {
@@ -133,7 +135,7 @@ export function stepRaceRun(
       course,
       deltaSeconds,
       jumpRequested,
-      baseForwardSpeedMultiplier,
+      baseForwardSpeedMultiplier * (tuning.snackPaceMultiplier ?? 1),
       tuning.surfTrickRequested ?? false,
     );
   }
@@ -154,7 +156,10 @@ export function stepRaceRun(
       ? RACE_SLOWDOWN_MULTIPLIER
       : 1;
   const forwardSpeedMultiplier =
-    baseSpeedMultiplier * controlSpeedMultiplier * effectSpeedMultiplier;
+    baseSpeedMultiplier *
+    controlSpeedMultiplier *
+    effectSpeedMultiplier *
+    (state.movement.grounded && !jumpRequested ? (tuning.snackPaceMultiplier ?? 1) : 1);
   const obstacleClearanceAllowance = Number.isFinite(tuning.obstacleClearanceAllowance)
     ? Math.max(0, tuning.obstacleClearanceAllowance ?? 0)
     : 0;

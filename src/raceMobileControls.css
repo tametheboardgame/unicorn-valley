@@ -56,6 +56,26 @@
   line-height: 1.05;
 }
 
+/* The portrait canvas is letterboxed, so show the existing snack status at CSS size. */
+.race-mobile-snack {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: #fff2ca;
+  color: #543a2a;
+  font:
+    800 14px / 1.15 "Trebuchet MS",
+    system-ui,
+    sans-serif;
+  white-space: nowrap;
+}
+
+.race-mobile-snack[hidden] {
+  display: none !important;
+}
+
 .race-mobile-copy p {
   margin: 3px 0 0;
   color: #efd9fd;
@@ -536,6 +556,23 @@
   margin-top: 3px;
   font-size: 0.7em;
   font-weight: 700;
+}
+
+/* Non-interactive rider status remains beside the existing back control rather than
+   consuming space in the four riding buttons. */
+.rider-trail-snack {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .rider-trail-snack:not([hidden]) {
+    position: absolute;
+    display: inline-block;
+    top: max(64px, calc(env(safe-area-inset-top) + 54px));
+    left: 12px;
+    margin-left: 0;
+    pointer-events: none;
+  }
 }
 
 .rider-trail-controls .rider-trail-back {

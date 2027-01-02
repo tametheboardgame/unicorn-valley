@@ -4,6 +4,7 @@ import { WORLD } from '../../content/everhorn';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { formatShimmers } from '../economy/formatShimmers';
+import { getExplorationSnackBoostRemainingSeconds } from '../input/ExplorationGallop';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
@@ -518,6 +519,10 @@ export class RiderTrialScene extends Phaser.Scene {
   }
 
   public update(_time: number, delta: number): void {
+    const snackSeconds =
+      this.session?.sideEffectPolicy === 'world' ? getExplorationSnackBoostRemainingSeconds() : 0;
+    this.hud?.setSnackBoost(snackSeconds, false);
+    this.touchControls?.setSnackSeconds(snackSeconds);
     if (this.run.outcome !== 'riding' && this.progress?.text) return;
     const trail = RIDER_TRAILS[this.trailKey];
     if (this.run.outcome === 'riding') {
