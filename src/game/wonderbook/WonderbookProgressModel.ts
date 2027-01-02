@@ -1,12 +1,12 @@
 import { critters } from '../../content/valleyCritters';
 import { critterStage } from '../quests/CritterQuest';
 import type { DiscoveryDefinition } from '../../content/contentTypes';
-import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
+import { NOVA_FIRST_RACE_QUEST_ID } from '../../content/r3Quests';
+import { NOVA_TUTORIAL_RACE_ID } from '../../content/r3RaceIds';
 import { R5_CRYSTAL_BROOK_DISCOVERIES } from '../../content/r5CrystalBrook';
 import { R5_CRYSTAL_BROOK_STORY_DISCOVERIES } from '../../content/r5CrystalBrookStory';
 import { R5_FIREFLY_LANTERN_DISCOVERIES } from '../../content/r5FireflyLantern';
 import { R5_LUMI_DISCOVERIES } from '../../content/r5LumiWoodsStory';
-import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { R5_WHISPERING_WOODS_DISCOVERIES } from '../../content/r5WhisperingWoods';
 import { R6_CRYSTAL_BROOK_DEPTH_DISCOVERIES } from '../../content/r6CrystalBrookDepthContent';
 import { R6_GLADE_HOME_DISCOVERIES } from '../../content/r6GladeHomeContent';
@@ -15,11 +15,13 @@ import { R6_VILLAGE_DISCOVERIES } from '../../content/r6VillageContent';
 import { R6_WHISPERING_WOODS_DEPTH_DISCOVERIES } from '../../content/r6WhisperingWoodsDepthContent';
 import { R65_CROSS_REGION_FOLLOW_UP_DISCOVERIES } from '../../content/r65CrossRegionFollowUp';
 import {
-  MOONCAP_TRAIL_RACE_ID,
+  GRAND_FINAL_COMPLETED_FLAG,
+  GRAND_FINAL_RACE_ID,
+  GRAND_FINAL_TROPHY_ITEM_ID,
+  RAINBOW_CUP_COMPLETE_FLAG,
+  RAINBOW_CUP_PENNANT_ITEM_ID,
   MOONCAP_TRAIL_RIBBONS_DISCOVERY_ID,
-  PETAL_PARADE_RACE_ID,
   PETAL_PARADE_RIBBONS_DISCOVERY_ID,
-  SHORELINE_SURGE_RACE_ID,
   SHORELINE_SURGE_RIBBONS_DISCOVERY_ID,
 } from '../../content/r65RaceExpansion';
 import {
@@ -34,7 +36,26 @@ import {
   FIREFLY_LANTERN_ENDLESS_ACTIVITY_ID,
   FIREFLY_LANTERN_MULTICOLOUR_ACTIVITY_ID,
 } from '../activities/FireflyLanternActivity';
-import { getGrandFinalQualification } from '../racing/GrandFinalProgression';
+import {
+  canBoardGrandFinalExpress,
+  getGrandFinalQualification,
+} from '../racing/GrandFinalProgression';
+import {
+  getBeachCupUnlockState,
+  getRiderTrailKey,
+  getRiderTrailUnlockState,
+  RACE_HUB_CUPS,
+  type RaceHubCup,
+} from '../racing/RaceHubCups';
+import { getNovaRaceClue } from '../racing/RaceProgression';
+import {
+  getRainbowCupEventStates,
+  VALLEY_RACING_PENNANT_EVENTS,
+  hasFinishedRegularRace,
+} from '../racing/RainbowCup';
+import { getCupRaceBestPlace, getCupTrailBestScore, trailPlace } from '../racing/RainbowCupPoints';
+import { RIDER_TRAILS } from '../racing/RiderTrialRun';
+import { getNovaFirstRacePhase, NOVA_FIRST_RACE_WON_FLAG } from '../story/NovaFirstRaceStory';
 import type { SaveGame } from '../save/saveSchema';
 import { getValleyLightsProgress } from '../story/ValleyLightsProgress';
 
@@ -56,8 +77,14 @@ export interface WonderbookRaceEntry {
   id: string;
   name: string;
   icon: string;
+  cup: RaceHubCup | 'grand-final';
+  groupTitle: string;
   finished: boolean;
+  /** A Cup event that counts towards the Grand Final; never a Just Games result. */
+  qualifies: boolean;
+  unlocked: boolean;
   ribbonCount: number;
+  badge: string;
   progressText: string;
   hint: string;
 }
@@ -92,13 +119,6 @@ interface RegionDefinition {
   discoveryIds: readonly string[];
   alwaysRevealed?: boolean;
   collectionLine?: (save: SaveGame) => string | undefined;
-}
-
-interface RaceDefinition {
-  id: string;
-  name: string;
-  icon: string;
-  hint: string;
 }
 
 function discoveryIds(definitions: readonly DiscoveryDefinition[]): readonly string[] {
@@ -210,38 +230,36 @@ const REGION_DEFINITIONS: readonly RegionDefinition[] = [
   },
 ];
 
-const RACE_DEFINITIONS: readonly RaceDefinition[] = [
-  {
-    id: SUNRISE_SPRINT_RACE_ID,
-    name: 'Sunrise Sprint',
-    icon: '🌅',
-    hint: 'Rainbow Run has a bright first regular course when you feel like racing.',
-  },
-  {
-    id: CRYSTAL_CASCADE_RACE_ID,
-    name: 'Crystal Cascade',
-    icon: '💎',
-    hint: 'Finish Sunrise Sprint to open Crystal Cascade at Crystal Cup Raceway.',
-  },
-  {
-    id: PETAL_PARADE_RACE_ID,
-    name: 'Petal Parade',
-    icon: '🌸',
-    hint: 'Look for the Petal Parade sign at Rainbow Run Race Hub.',
-  },
-  {
-    id: MOONCAP_TRAIL_RACE_ID,
-    name: 'Mooncap Trail',
-    icon: '🍄',
-    hint: 'A woodland course waits after you have explored Whispering Woods.',
-  },
-  {
-    id: SHORELINE_SURGE_RACE_ID,
-    name: 'Shoreline Surge',
-    icon: '🌊',
-    hint: 'Skipper has a dunes-to-Moonlit-Point course at Starlight Beach.',
-  },
-];
+const CUP_LOCATIONS: Record<RaceHubCup, string> = {
+  meadow: 'Rainbow Run Race Hub',
+  crystal: 'Crystal Cup Raceway',
+  woods: 'Mooncap Grove',
+  beach: 'Starlight Beach Race Hub',
+};
+
+function racePlaceText(place: number | null): string | null {
+  if (place === 1) return 'Best place: 1st';
+  if (place === 2) return 'Best place: 2nd';
+  if (place === 3) return 'Best place: 3rd';
+  return place === 4 ? 'Best place: 4th' : null;
+}
+
+function bestTimeText(save: SaveGame, id: string): string | null {
+  return hasFinishedRegularRace(save, id)
+    ? `Best time ${((save.activities.racesById[id].bestTimeMs ?? 0) / 1000).toFixed(1)}s`
+    : null;
+}
+
+function ribbonText(ribbonCount: number): string | null {
+  return ribbonCount > 0 ? `${ribbonCount} ribbon${ribbonCount === 1 ? '' : 's'} remembered` : null;
+}
+
+// Preserve the old Wonderbook’s ribbon-only memory display, but do not use it
+// to authorise Cup qualification (which requires a real finish or valid score).
+function hasLegacyRaceMemory(save: SaveGame, id: string): boolean {
+  const record = save.activities.racesById[id];
+  return record?.bestTimeMs != null || (record?.ribbonIds.length ?? 0) > 0;
+}
 
 export function buildWonderbookRegionEntries(save: SaveGame): readonly WonderbookRegionEntry[] {
   const found = new Set(save.collections.discoveryIds);
@@ -263,21 +281,123 @@ export function buildWonderbookRegionEntries(save: SaveGame): readonly Wonderboo
 }
 
 export function buildWonderbookRaceEntries(save: SaveGame): readonly WonderbookRaceEntry[] {
-  return RACE_DEFINITIONS.map((race) => {
-    const record = save.activities.racesById[race.id];
-    const ribbonCount = record?.ribbonIds.length ?? 0;
-    const finished = record?.bestTimeMs != null || ribbonCount > 0;
+  const finale = getGrandFinalQualification(save);
+  const regular = getRainbowCupEventStates(save);
+  const entries: WonderbookRaceEntry[] = finale.events.map(({ cup, courseId: id, completed }) => {
+    const groupTitle = RACE_HUB_CUPS[cup].title;
+    const ribbonCount = save.activities.racesById[id]?.ribbonIds.length ?? 0;
+    const trail = getRiderTrailKey(id);
+    const tutorial = id === NOVA_TUTORIAL_RACE_ID;
+    const event = regular.find(({ courseId }) => courseId === id);
+    const tutorialPhase = getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]);
+    const unlock = tutorial
+      ? {
+          unlocked: !completed && tutorialPhase === 'ready-to-race',
+          clue: getNovaRaceClue(save),
+        }
+      : trail
+        ? getRiderTrailUnlockState(save, trail)
+        : cup === 'beach' && !getBeachCupUnlockState(save).unlocked
+          ? getBeachCupUnlockState(save)
+          : (event ?? { unlocked: false, clue: 'This course is not available yet.' });
+
+    const finished = completed || (!trail && ribbonCount > 0);
+    const score = trail && completed ? getCupTrailBestScore(save, trail) : null;
+    const tutorialWin = save.world.flags[NOVA_FIRST_RACE_WON_FLAG];
+    const place = tutorial
+      ? completed && typeof tutorialWin === 'boolean'
+        ? tutorialWin
+          ? 1
+          : 2
+        : null
+      : trail
+        ? score !== null
+          ? trailPlace(trail, score)
+          : null
+        : getCupRaceBestPlace(save, cup, id);
+    const progressText = [
+      !completed && finished ? 'Earlier finish remembered — finish for Cup credit.' : null,
+      bestTimeText(save, id),
+      trail && score !== null
+        ? `Best: ${score}/${RIDER_TRAILS[trail].sparkles.length} sparkles`
+        : null,
+      racePlaceText(place),
+      ribbonText(ribbonCount),
+      completed && tutorial && tutorialPhase === 'result-ready' ? 'Tell Nova how it went.' : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    const hint = unlock.unlocked && !tutorial ? `Ready at ${CUP_LOCATIONS[cup]}.` : unlock.clue;
     return {
-      ...race,
+      id,
+      name: tutorial ? 'Nova’s First Run' : trail ? RIDER_TRAILS[trail].title : (event?.name ?? id),
+      icon: tutorial ? '🌈' : trail ? '✦' : (event?.icon ?? '🎀'),
+      cup,
+      groupTitle,
       finished,
+      qualifies: completed,
+      unlocked: unlock.unlocked,
       ribbonCount,
-      progressText: finished
-        ? ribbonCount > 0
-          ? `Finished · ${ribbonCount} ribbon${ribbonCount === 1 ? '' : 's'} remembered`
-          : 'Finished · every finish counts'
-        : 'Ready whenever racing sounds fun',
+      progressText: progressText || (finished ? 'Finished — every finish counts.' : ''),
+      hint,
+      badge: completed
+        ? tutorial
+          ? tutorialPhase === 'result-ready'
+            ? 'Race finished · talk to Nova'
+            : 'Tutorial finished ✨'
+          : unlock.unlocked
+            ? 'Course finished ✨'
+            : 'Finished · currently locked'
+        : finished
+          ? 'Earlier finish · Cup credit missing'
+          : tutorial && unlock.unlocked
+            ? 'Ready · story tutorial'
+            : unlock.unlocked
+              ? 'Ready · not finished yet'
+              : tutorial
+                ? 'Locked · story tutorial'
+                : 'Locked · not finished yet',
     };
   });
+
+  const finalFinished =
+    hasFinishedRegularRace(save, GRAND_FINAL_RACE_ID) ||
+    save.world.flags[GRAND_FINAL_COMPLETED_FLAG] === true;
+  const finalUnlocked = canBoardGrandFinalExpress(save);
+  const finalPlace = save.activities.miniGameRecords['record:grand-final-best-place'];
+  const finalTrophy = (save.inventory.itemQuantities[GRAND_FINAL_TROPHY_ITEM_ID] ?? 0) > 0;
+  entries.push({
+    id: GRAND_FINAL_RACE_ID,
+    name: 'Valley Grand Final',
+    icon: '🏆',
+    cup: 'grand-final',
+    groupTitle: 'Valley Grand Final',
+    finished: finalFinished,
+    qualifies: false,
+    unlocked: finalUnlocked,
+    ribbonCount: 0,
+    progressText:
+      [
+        bestTimeText(save, GRAND_FINAL_RACE_ID),
+        racePlaceText(finalPlace ?? null),
+        finalTrophy ? 'Champion trophy earned!' : null,
+      ]
+        .filter(Boolean)
+        .join(' · ') || (finalFinished ? 'Finished — every finish counts.' : ''),
+    hint: finalUnlocked
+      ? 'Take the Express from Starlight Station, Platform 1.'
+      : finale.qualified
+        ? 'All Cups finished! Visit Starlight Beach for your Express ticket.'
+        : `Finish all ${finale.requiredCount} Cup events to qualify (${finale.completedCount}/${finale.requiredCount} finished).`,
+    badge: finalFinished
+      ? 'Grand Final finished ✨'
+      : finalUnlocked
+        ? 'Ready · not finished yet'
+        : finale.qualified
+          ? 'Qualified · ticket awaits'
+          : 'Locked · not finished yet',
+  });
+  return entries;
 }
 
 export function buildWonderbookGoalEntries(
@@ -286,13 +406,19 @@ export function buildWonderbookGoalEntries(
     knownFriends: number;
     totalFriends: number;
     regions?: readonly WonderbookRegionEntry[];
-    races?: readonly WonderbookRaceEntry[];
   },
 ): readonly WonderbookGoalEntry[] {
   const regions = options.regions ?? buildWonderbookRegionEntries(save);
-  const races = options.races ?? buildWonderbookRaceEntries(save);
   const exploredRegions = regions.filter(({ revealed }) => revealed).length;
-  const finishedRaces = races.filter(({ finished }) => finished).length;
+  // Legacy goal and reward remain the five original races, not the 16-event display.
+  const legacyTarget = VALLEY_RACING_PENNANT_EVENTS.length;
+  const pennantEarned =
+    save.world.flags[RAINBOW_CUP_COMPLETE_FLAG] === true ||
+    (save.inventory.itemQuantities[RAINBOW_CUP_PENNANT_ITEM_ID] ?? 0) > 0;
+  const finishedRaces = pennantEarned
+    ? legacyTarget
+    : VALLEY_RACING_PENNANT_EVENTS.filter(({ courseId }) => hasLegacyRaceMemory(save, courseId))
+        .length;
   const friendshipTarget = Math.max(1, Math.min(6, options.totalFriends));
   const curiosityTarget = 12;
   const curiosityCount = Math.min(curiosityTarget, save.collections.discoveryIds.length);
@@ -365,11 +491,12 @@ export function buildWonderbookGoalEntries(
       id: 'goal:ribbon-journey',
       name: 'Ribbon Journey',
       icon: '🎀',
-      description: 'Try every regular valley race course. Finishing matters; first place does not.',
+      description:
+        'Try the five original valley race courses. Finishing matters; first place does not.',
       current: finishedRaces,
-      target: races.length,
-      complete: finishedRaces >= races.length,
-      progressText: `${finishedRaces} of ${races.length} regular courses finished`,
+      target: legacyTarget,
+      complete: finishedRaces >= legacyTarget,
+      progressText: `${finishedRaces} of ${legacyTarget} original courses finished`,
       hint: 'Finish the five original races to earn the Valley Racing Pennant.',
     },
     {

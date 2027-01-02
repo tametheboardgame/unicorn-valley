@@ -44,6 +44,7 @@ interface WonderbookCard {
   known: boolean;
   celebrate: boolean;
   badge?: string;
+  groupTitle?: string;
   kind?: WonderbookEntry['kind'];
 }
 
@@ -121,7 +122,6 @@ export class WonderbookScene extends Phaser.Scene {
       knownFriends: this.characterEntries.filter(({ known }) => known).length,
       totalFriends: this.characterEntries.length,
       regions: this.regionEntries,
-      races: this.raceEntries,
     });
     this.portraitCompanion = PortraitModalCompanion.create('wonderbook', 'My Wonderbook');
     this.rebuildSpreads();
@@ -475,7 +475,15 @@ export class WonderbookScene extends Phaser.Scene {
     if (hasNext) {
       this.nextButton?.setInteractive({ useHandCursor: true });
     }
+    if (this.activeSection === 'races') {
+      this.sectionHeading?.setText(this.raceSpreadHeading());
+    }
     this.refreshPortraitCompanion();
+  }
+
+  private raceSpreadHeading(): string {
+    // One four-event Cup per spread, followed by the separate Grand Final.
+    return this.spreads[this.spreadIndex]?.left[0]?.groupTitle ?? 'Races & Ribbons 🎀';
   }
 
   private refreshPortraitCompanion(): void {
@@ -491,7 +499,7 @@ export class WonderbookScene extends Phaser.Scene {
     const cards = [...spread.left, ...spread.right];
     const pageLabel = `Pages ${spread.leftPageNumber}–${spread.rightPageNumber}`;
     this.portraitCompanion.setHeader(
-      `📖 ${section?.heading ?? 'My Wonderbook'}`,
+      `📖 ${this.activeSection === 'races' ? this.raceSpreadHeading() : (section?.heading ?? 'My Wonderbook')}`,
       `${this.summaryForSection()} · ${pageLabel}. Scroll this panel to read every card comfortably.`,
     );
     this.portraitCompanion.setCards(
@@ -709,6 +717,25 @@ export class WonderbookScene extends Phaser.Scene {
   }
 
   private rebuildSpreads(): void {
+    if (this.activeSection === 'races') {
+      // Keep a Cup together even if a future canonical event changes the count.
+      const groups = [...new Set(this.raceEntries.map(({ cup }) => cup))];
+      this.spreads = groups
+        .flatMap((cup) =>
+          paginateWonderbookProgress(
+            this.raceEntries
+              .filter((entry) => entry.cup === cup)
+              .map((entry) => this.raceCard(entry)),
+          ),
+        )
+        .map((spread, index) => ({
+          ...spread,
+          index,
+          leftPageNumber: index * 2 + 1,
+          rightPageNumber: index * 2 + 2,
+        }));
+      return;
+    }
     this.spreads = paginateWonderbookProgress(this.cardsForSection());
   }
 
@@ -780,11 +807,19 @@ export class WonderbookScene extends Phaser.Scene {
     return {
       id: entry.id,
       title: entry.name,
-      description: entry.finished ? entry.progressText : entry.hint,
+      groupTitle: entry.groupTitle,
+      description: entry.finished
+        ? [
+            entry.progressText,
+            !entry.unlocked && entry.badge === 'Finished · currently locked' ? entry.hint : null,
+          ]
+            .filter(Boolean)
+            .join(' ')
+        : entry.hint,
       icon: entry.icon,
       known: true,
       celebrate: entry.finished,
-      badge: entry.finished ? 'Course finished ✨' : 'Optional · every finish counts',
+      badge: entry.badge,
     };
   }
 
@@ -839,8 +874,10 @@ export class WonderbookScene extends Phaser.Scene {
         return `${WORLD} · ${PROVINCE} · ${count}`;
       }
       case 'races': {
-        const finished = this.raceEntries.filter(({ finished }) => finished).length;
-        return `${finished} of ${this.raceEntries.length} regular courses finished`;
+        const cupEvents = this.raceEntries.filter(({ cup }) => cup !== 'grand-final');
+        const finished = cupEvents.filter(({ qualifies }) => qualifies).length;
+        const final = this.raceEntries.find(({ cup }) => cup === 'grand-final');
+        return `${finished} of ${cupEvents.length} Cup events finished · Grand Final: ${final?.finished ? 'finished' : final?.unlocked ? 'ready' : 'awaiting'}`;
       }
       case 'goals': {
         const complete = this.goalEntries.filter(({ complete }) => complete).length;
