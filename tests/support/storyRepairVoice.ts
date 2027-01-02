@@ -1,5 +1,12 @@
 import { expect, type Page } from '@playwright/test';
-import repair from '../../docs/work-packages/SOUND-VOICE-STORY-REPAIR-ASSETS.json';
+import { readFileSync } from 'node:fs';
+type RepairLedger = typeof import('../../docs/work-packages/SOUND-VOICE-STORY-REPAIR-ASSETS.json');
+const repair: RepairLedger = JSON.parse(
+  readFileSync(
+    new URL('../../docs/work-packages/SOUND-VOICE-STORY-REPAIR-ASSETS.json', import.meta.url),
+    'utf8',
+  ),
+);
 
 type Kind = 'short' | 'choice' | 'choice-follow-up' | 'legacy-npc-feedback';
 

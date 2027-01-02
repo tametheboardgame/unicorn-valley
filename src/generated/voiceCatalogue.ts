@@ -252,6 +252,14 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/daisy/daisy-choice-follow-up-ffb62dcbbf0b.mp3"
   },
   {
+    "id": "voice:daisy/daisy-repair-5c8ed8145384",
+    "path": "/audio/voice/daisy/daisy-repair-5c8ed8145384.mp3"
+  },
+  {
+    "id": "voice:daisy/daisy-repair-5e5618be43d5",
+    "path": "/audio/voice/daisy/daisy-repair-5e5618be43d5.mp3"
+  },
+  {
     "id": "voice:daisy/daisy-short-9311c770b11f",
     "path": "/audio/voice/daisy/daisy-short-9311c770b11f.mp3"
   },
@@ -756,6 +764,26 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/pebble/pebble-odd-things-return-2.mp3"
   },
   {
+    "id": "voice:pebble/pebble-repair-3d26de7dd569",
+    "path": "/audio/voice/pebble/pebble-repair-3d26de7dd569.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-repair-643892b8ad7f",
+    "path": "/audio/voice/pebble/pebble-repair-643892b8ad7f.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-repair-9c34dfc21db3",
+    "path": "/audio/voice/pebble/pebble-repair-9c34dfc21db3.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-repair-9cab3716bd9d",
+    "path": "/audio/voice/pebble/pebble-repair-9cab3716bd9d.mp3"
+  },
+  {
+    "id": "voice:pebble/pebble-repair-d201d0915b8f",
+    "path": "/audio/voice/pebble/pebble-repair-d201d0915b8f.mp3"
+  },
+  {
     "id": "voice:pip/pip-found-sparkle",
     "path": "/audio/voice/pip/pip-found-sparkle.mp3"
   },
@@ -1008,6 +1036,22 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/ripple/ripple-brook-song-return-2.mp3"
   },
   {
+    "id": "voice:ripple/ripple-repair-4af0a34edc80",
+    "path": "/audio/voice/ripple/ripple-repair-4af0a34edc80.mp3"
+  },
+  {
+    "id": "voice:ripple/ripple-repair-c534c40217d0",
+    "path": "/audio/voice/ripple/ripple-repair-c534c40217d0.mp3"
+  },
+  {
+    "id": "voice:ripple/ripple-repair-c97bf4b23951",
+    "path": "/audio/voice/ripple/ripple-repair-c97bf4b23951.mp3"
+  },
+  {
+    "id": "voice:ripple/ripple-repair-ecd24503fe38",
+    "path": "/audio/voice/ripple/ripple-repair-ecd24503fe38.mp3"
+  },
+  {
     "id": "voice:rosehip/rosehip-short-0d15b1ec9357",
     "path": "/audio/voice/rosehip/rosehip-short-0d15b1ec9357.mp3"
   },
@@ -1204,6 +1248,14 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/sunny/sunny-choice-follow-up-6930d309e7a8.mp3"
   },
   {
+    "id": "voice:sunny/sunny-repair-4798e681e523",
+    "path": "/audio/voice/sunny/sunny-repair-4798e681e523.mp3"
+  },
+  {
+    "id": "voice:sunny/sunny-repair-e66ce32f79d5",
+    "path": "/audio/voice/sunny/sunny-repair-e66ce32f79d5.mp3"
+  },
+  {
     "id": "voice:sunny/sunny-short-0d0efd3c0618",
     "path": "/audio/voice/sunny/sunny-short-0d0efd3c0618.mp3"
   },
@@ -1222,6 +1274,18 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:sunpetal/sunpetal-short-e10c2101fa1a",
     "path": "/audio/voice/sunpetal/sunpetal-short-e10c2101fa1a.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-repair-4ee39eadf4b8",
+    "path": "/audio/voice/tansy/tansy-repair-4ee39eadf4b8.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-repair-6df5b0d04c92",
+    "path": "/audio/voice/tansy/tansy-repair-6df5b0d04c92.mp3"
+  },
+  {
+    "id": "voice:tansy/tansy-repair-a0eeac46bf21",
+    "path": "/audio/voice/tansy/tansy-repair-a0eeac46bf21.mp3"
   },
   {
     "id": "voice:tansy/tansy-short-1154c816e72d",

@@ -129,3 +129,9 @@ Historical stock locks verified from successful generation records, plus latest 
 
 - Run 53302445533: all 20 previously unattempted exact Pip/Skipper/Echo lines recorded and securely transferred (1,444,644 bytes), 25 actual new binding keys including five exact non-modal Skipper wrappers. All existing audio assets unchanged. 3,846 conservative included-credit reservation, provider-reported character-cost headers total 845 where provided. No monetary charge is inferred. No duplicate request was made during this run.
 - These 20 are now candidate-bound with the corrected authored source captions. The missing nine Nova, plus remaining other actor scripts, retain text-only fallback until a separately guarded replacement completes. No stale prior captions are rebound to changed text.
+
+## Authorised recovery replacement checkpoint
+
+Exact one-time replacement run 53303036680 successfully rendered 16 lines, including the only remaining previously unattempted Tansy line. The other fifteen had been mastered in the first failed transfer, and were explicitly authorised for a single recovery replacement only after history access was denied. 1,450,487 bytes transferred and SHA-256 verified; 3,924 conservative included-credit reservation and 865 provider-reported character-cost headers, no monetary charge inferred. All 36 final new MP3s are present, 2,895,131 bytes total; 44 of 53 planned exact binding keys (Nova's unavailable identity accounts for nine held keys). All existing approved media remain byte-identical. All revised Nova lines remain correct text-only, with no substitute cast. No further generation authorised or attempted.
+
+First checkpoint static type, format, architecture, catalogue and binding units green. Initial browser harness needed Node-compatible local JSON ledger read; corrected in final candidate before re-running.

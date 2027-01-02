@@ -123,6 +123,101 @@ export const SHORT_VOICE_BINDINGS: readonly VoiceBinding[] = [
     path: '/audio/voice/pip/pip-repair-8319358301b5.mp3',
   },
   {
+    speakerId: 'resident:sunny',
+    text: 'Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.',
+    path: '/audio/voice/sunny/sunny-repair-4798e681e523.mp3',
+  },
+  {
+    speakerId: 'resident:sunny',
+    text: 'Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.',
+    path: '/audio/voice/sunny/sunny-repair-e66ce32f79d5.mp3',
+  },
+  {
+    speakerId: 'resident:daisy',
+    text: 'Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.',
+    path: '/audio/voice/daisy/daisy-repair-5c8ed8145384.mp3',
+  },
+  {
+    speakerId: 'resident:daisy',
+    text: 'Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.',
+    path: '/audio/voice/daisy/daisy-repair-5e5618be43d5.mp3',
+  },
+  {
+    speakerId: 'character:pebble',
+    text: 'The fountain needs three odd parts! Look south-west of Little Bridge in the Glade, just east of Bluebell Cottage in Sunbeam, and on the south-east edge of Picnic Hill in the Meadow. Bring all three to me.',
+    path: '/audio/voice/pebble/pebble-repair-9c34dfc21db3.mp3',
+  },
+  {
+    speakerId: 'character:ripple',
+    text: 'Hello! I am Ripple. The Brook has lost part of its song. Find two Singing Shells: one above and to the right of my overlook, and one on the grass south of the lower pool. Walk right up to each shell to collect it, then come back to me.',
+    path: '/audio/voice/ripple/ripple-repair-c97bf4b23951.mp3',
+  },
+  {
+    speakerId: 'character:pebble',
+    text: 'Still looking for the Moon-glass Washer? Follow the west bank of the Glade stream south from Little Bridge. Look for a little round glint in the grass.',
+    path: '/audio/voice/pebble/pebble-repair-643892b8ad7f.mp3',
+  },
+  {
+    speakerId: 'character:pebble',
+    text: 'The Star-headed Screw is just east of Bluebell Cottage, well south of the Story House. Look between the cottages and the playground.',
+    path: '/audio/voice/pebble/pebble-repair-9cab3716bd9d.mp3',
+  },
+  {
+    speakerId: 'character:pebble',
+    text: 'The Rainbow Spring is on the south-east edge of Picnic Hill in Rainbow Meadow, just below the picnic spot.',
+    path: '/audio/voice/pebble/pebble-repair-3d26de7dd569.mp3',
+  },
+  {
+    speakerId: 'character:pebble',
+    text: 'You have all three peculiar pieces! Bring them to me by the Sunbeam Fountain.',
+    path: '/audio/voice/pebble/pebble-repair-d201d0915b8f.mp3',
+  },
+  {
+    speakerId: 'character:ripple',
+    text: 'Look above and to the right of my overlook for the Singing Shell by the reeds. Walk right up to the little pearly shell.',
+    path: '/audio/voice/ripple/ripple-repair-4af0a34edc80.mp3',
+  },
+  {
+    speakerId: 'character:ripple',
+    text: 'Look on the grassy bank south and a little east of the lower pool, not in the water. Walk right up to the Singing Shell.',
+    path: '/audio/voice/ripple/ripple-repair-ecd24503fe38.mp3',
+  },
+  {
+    speakerId: 'character:ripple',
+    text: 'You already have both Singing Shells in your bag! Talk to me so we can restore the Brook song.',
+    path: '/audio/voice/ripple/ripple-repair-c534c40217d0.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: '0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square.',
+    path: '/audio/voice/tansy/tansy-repair-6df5b0d04c92.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: '0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square.',
+    path: '/audio/voice/tansy/tansy-repair-6df5b0d04c92.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: '1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark.',
+    path: '/audio/voice/tansy/tansy-repair-4ee39eadf4b8.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: '1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark.',
+    path: '/audio/voice/tansy/tansy-repair-4ee39eadf4b8.mp3',
+  },
+  {
+    speakerId: 'character:tansy',
+    text: '2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square.',
+    path: '/audio/voice/tansy/tansy-repair-a0eeac46bf21.mp3',
+  },
+  {
+    speakerId: 'resident:tansy',
+    text: '2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square.',
+    path: '/audio/voice/tansy/tansy-repair-a0eeac46bf21.mp3',
+  },
+  {
     speakerId: 'resident:fern',
     text: 'Fern: “One last clue. Inside Firefly Grove there is a lantern plant the lights keep circling. I think that is what they wanted us to find.”',
     path: '/audio/voice/fern/fern-legacy-npc-feedback-19ee8449c22f.mp3',

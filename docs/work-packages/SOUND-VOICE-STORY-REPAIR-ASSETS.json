@@ -1,6 +1,6 @@
 {
   "source_commit": "860d122d2eade70fd8501a298ef942d7014b99a3",
-  "generation_workflow_run": 53302445533,
+  "generation_workflow_runs": [53302445533, 53303036680],
   "failed_run": 53301911216,
   "history_recovery_run": 53302275071,
   "history_recovery_status": "Provider HTTP status 401; no prior stored clips retrieved.",
@@ -1266,9 +1266,440 @@
       "sample_rate": 48000,
       "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
       "provider_cost": 56
+    },
+    {
+      "speaker": "sunny",
+      "spoken": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.",
+      "name": "sunny-repair-4798e681e523.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:sunny",
+          "text": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicHostHint"],
+      "estimate": 104,
+      "path": "public/audio/voice/sunny/sunny-repair-4798e681e523.mp3",
+      "original_sha256": "307503b1a1c779229dba40b73a1a345856398da57b5007132b756231085f559d",
+      "sha256": "26548922ddbad7e06d50cb31e9e3ac9222368d9228ff58c3c35f7bc58976c85c",
+      "seconds": 5.28,
+      "lufs": -21.44,
+      "dbtp": -5.1,
+      "bytes": 63693,
+      "post_pitch": 1.19,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9",
+      "provider_cost": 46
+    },
+    {
+      "speaker": "sunny",
+      "spoken": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.",
+      "name": "sunny-repair-e66ce32f79d5.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:sunny",
+          "text": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards."
+        }
+      ],
+      "sources": ["NovaStoryCopy.cottageHostHint"],
+      "estimate": 108,
+      "path": "public/audio/voice/sunny/sunny-repair-e66ce32f79d5.mp3",
+      "original_sha256": "09fd5ae222f8c3161ee50e4f50681f20d91977b2e4eba3d0ec5d3881061e5d34",
+      "sha256": "f3a0f31900f69d044ed814e2a3048b876ce690b13f15523a21fe85c040342e0d",
+      "seconds": 5.016,
+      "lufs": -21.44,
+      "dbtp": -5.97,
+      "bytes": 60525,
+      "post_pitch": 1.19,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9",
+      "provider_cost": 48
+    },
+    {
+      "speaker": "daisy",
+      "spoken": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.",
+      "name": "daisy-repair-5c8ed8145384.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:daisy",
+          "text": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicHostHint"],
+      "estimate": 104,
+      "path": "public/audio/voice/daisy/daisy-repair-5c8ed8145384.mp3",
+      "original_sha256": "df0325a4dac775a168a4befd67011162d3ec675e9f98e4374b2ebb2d4257c7cf",
+      "sha256": "ff708706f4f7570ee13904f4b0943c9aa8554108090961160b92888a0a3817ce",
+      "seconds": 7.896,
+      "lufs": -21.69,
+      "dbtp": -3.4,
+      "bytes": 95085,
+      "post_pitch": 1.28,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3",
+      "provider_cost": 46
+    },
+    {
+      "speaker": "daisy",
+      "spoken": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.",
+      "name": "daisy-repair-5e5618be43d5.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:daisy",
+          "text": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards."
+        }
+      ],
+      "sources": ["NovaStoryCopy.cottageHostHint"],
+      "estimate": 108,
+      "path": "public/audio/voice/daisy/daisy-repair-5e5618be43d5.mp3",
+      "original_sha256": "588f843b3ee440310982b2502afbed231acec150775baa49b1f5352fb1f2ccda",
+      "sha256": "4b71ebcf35bb318f43fed26ebd6a6f7b49dc347f3b13aca9cc4ac2982ffcc755",
+      "seconds": 8.856,
+      "lufs": -21.45,
+      "dbtp": -3.67,
+      "bytes": 106605,
+      "post_pitch": 1.28,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3",
+      "provider_cost": 48
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "The fountain needs three odd parts! Look south-west of Little Bridge in the Glade, just east of Bluebell Cottage in Sunbeam, and on the south-east edge of Picnic Hill in the Meadow. Bring all three to me.",
+      "name": "pebble-repair-9c34dfc21db3.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "The fountain needs three odd parts! Look south-west of Little Bridge in the Glade, just east of Bluebell Cottage in Sunbeam, and on the south-east edge of Picnic Hill in the Meadow. Bring all three to me."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_INTRO"],
+      "estimate": 204,
+      "path": "public/audio/voice/pebble/pebble-repair-9c34dfc21db3.mp3",
+      "original_sha256": "5a2eb2661a63ba5dfafacf5ba06a472418f8b51f8a5b3bf86a28f8cc8e0e3b7f",
+      "sha256": "8807c518a30d2dd83464b0c8c678598c8bd11e830796a348c333d2d4f79902f7",
+      "seconds": 10.944,
+      "lufs": -21.45,
+      "dbtp": -3.37,
+      "bytes": 131661,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 90
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "Hello! I am Ripple. The Brook has lost part of its song. Find two Singing Shells: one above and to the right of my overlook, and one on the grass south of the lower pool. Walk right up to each shell to collect it, then come back to me.",
+      "name": "ripple-repair-c97bf4b23951.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "Hello! I am Ripple. The Brook has lost part of its song. Find two Singing Shells: one above and to the right of my overlook, and one on the grass south of the lower pool. Walk right up to each shell to collect it, then come back to me."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_INTRO"],
+      "estimate": 235,
+      "path": "public/audio/voice/ripple/ripple-repair-c97bf4b23951.mp3",
+      "original_sha256": "9a5bd13beddabf99f7022fb758496f97aa1584c69247c2b83c7df0ce4b7e72df",
+      "sha256": "196714f4922454e116867ebda4c3224df263dfd6a234698466735bf8ec96bd2c",
+      "seconds": 16.44,
+      "lufs": -21.59,
+      "dbtp": -3.33,
+      "bytes": 197613,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276",
+      "provider_cost": 103
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "Still looking for the Moon-glass Washer? Follow the west bank of the Glade stream south from Little Bridge. Look for a little round glint in the grass.",
+      "name": "pebble-repair-643892b8ad7f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "Still looking for the Moon-glass Washer? Follow the west bank of the Glade stream south from Little Bridge. Look for a little round glint in the grass."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.washer"],
+      "estimate": 151,
+      "path": "public/audio/voice/pebble/pebble-repair-643892b8ad7f.mp3",
+      "original_sha256": "269df8b0f0268c700bbe54de168451f7f1fdda2fec10576380f66562f9e6578a",
+      "sha256": "f69e0ddf7d4ea34f4f357fb2b3b3aa229552b97508fcf961e4b01d25ff54063c",
+      "seconds": 8.712,
+      "lufs": -21.43,
+      "dbtp": -3.68,
+      "bytes": 104877,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 66
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "The Star-headed Screw is just east of Bluebell Cottage, well south of the Story House. Look between the cottages and the playground.",
+      "name": "pebble-repair-9cab3716bd9d.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "The Star-headed Screw is just east of Bluebell Cottage, well south of the Story House. Look between the cottages and the playground."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.screw"],
+      "estimate": 132,
+      "path": "public/audio/voice/pebble/pebble-repair-9cab3716bd9d.mp3",
+      "original_sha256": "d0943e2e19a58b9b793867d8482f41dbaa98503d1e4edd9aa7ede3a56a5ae607",
+      "sha256": "0dff23c0447487303d8d6913d65de1c992b0a4a1c052b6af555b50c8e2832b48",
+      "seconds": 6.72,
+      "lufs": -21.72,
+      "dbtp": -3.27,
+      "bytes": 80973,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 58
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "The Rainbow Spring is on the south-east edge of Picnic Hill in Rainbow Meadow, just below the picnic spot.",
+      "name": "pebble-repair-3d26de7dd569.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "The Rainbow Spring is on the south-east edge of Picnic Hill in Rainbow Meadow, just below the picnic spot."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.spring"],
+      "estimate": 106,
+      "path": "public/audio/voice/pebble/pebble-repair-3d26de7dd569.mp3",
+      "original_sha256": "8066129bc4df08ad2323052f755882451476a98234427cb043ee5b0a964ba10a",
+      "sha256": "8d343d58b41d6bef26140b9f294b363382e822dafef971a3cb14dc304d82abc7",
+      "seconds": 5.832,
+      "lufs": -21.43,
+      "dbtp": -3.24,
+      "bytes": 70317,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 47
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "You have all three peculiar pieces! Bring them to me by the Sunbeam Fountain.",
+      "name": "pebble-repair-d201d0915b8f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "You have all three peculiar pieces! Bring them to me by the Sunbeam Fountain."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.ready"],
+      "estimate": 77,
+      "path": "public/audio/voice/pebble/pebble-repair-d201d0915b8f.mp3",
+      "original_sha256": "650e684f8529392f3f10c58fa6b8372b5cd0a807c403facd55399fd8af2b1e21",
+      "sha256": "3d83bc4fdccc7ebabf5e034a70103952099d988e93c32d2b2994d05d6e943efa",
+      "seconds": 4.488,
+      "lufs": -21.95,
+      "dbtp": -3.3,
+      "bytes": 54189,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 34
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "Look above and to the right of my overlook for the Singing Shell by the reeds. Walk right up to the little pearly shell.",
+      "name": "ripple-repair-4af0a34edc80.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "Look above and to the right of my overlook for the Singing Shell by the reeds. Walk right up to the little pearly shell."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_HINTS.reedBank"],
+      "estimate": 120,
+      "path": "public/audio/voice/ripple/ripple-repair-4af0a34edc80.mp3",
+      "original_sha256": "b552a91feca612ce80a2bfead4ce56d5db981801c2dfa0bfaab430c2f6e264c6",
+      "sha256": "3b9878287ec0836b5e6097bd7540733e17178a4dde25d8ad8fa3147efa0cf11f",
+      "seconds": 7.104,
+      "lufs": -21.43,
+      "dbtp": -3.82,
+      "bytes": 85581,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276",
+      "provider_cost": 53
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "Look on the grassy bank south and a little east of the lower pool, not in the water. Walk right up to the Singing Shell.",
+      "name": "ripple-repair-ecd24503fe38.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "Look on the grassy bank south and a little east of the lower pool, not in the water. Walk right up to the Singing Shell."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_HINTS.lowerPool"],
+      "estimate": 120,
+      "path": "public/audio/voice/ripple/ripple-repair-ecd24503fe38.mp3",
+      "original_sha256": "dcd5e4f252b704c69bc9abfcc3b24c3ffe0a4f19dfa96421a2c5fce959412a80",
+      "sha256": "6a31f1ca01e3328a811d3bdee57bd6c33a140784efdf0520f8545da398428410",
+      "seconds": 7.224,
+      "lufs": -21.45,
+      "dbtp": -3.89,
+      "bytes": 87021,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276",
+      "provider_cost": 53
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "You already have both Singing Shells in your bag! Talk to me so we can restore the Brook song.",
+      "name": "ripple-repair-c534c40217d0.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "You already have both Singing Shells in your bag! Talk to me so we can restore the Brook song."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_HINTS.ready"],
+      "estimate": 94,
+      "path": "public/audio/voice/ripple/ripple-repair-c534c40217d0.mp3",
+      "original_sha256": "7163888a6a31b93edd73d9a5cd75fbb2e428a8e60a3ac722c58a85302a650fb3",
+      "sha256": "7891ea37377841177815d00d822273e836bad96fae2f3947cda9ed2872e97fbc",
+      "seconds": 5.928,
+      "lufs": -21.41,
+      "dbtp": -5.4,
+      "bytes": 71469,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276",
+      "provider_cost": 41
+    },
+    {
+      "speaker": "tansy",
+      "spoken": "0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square.",
+      "name": "tansy-repair-6df5b0d04c92.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:tansy",
+          "text": "0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square."
+        },
+        {
+          "kind": "short",
+          "speakerId": "resident:tansy",
+          "text": "0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square."
+        }
+      ],
+      "sources": ["TANSY_MAP_HINTS.notice"],
+      "estimate": 108,
+      "path": "public/audio/voice/tansy/tansy-repair-6df5b0d04c92.mp3",
+      "original_sha256": "c414887235c6f2f3ee5c0cac5c691537b601e80a8900d794a83af684a9def803",
+      "sha256": "267ef61b44ca61af167822ca9b19c65a1da79b5944341ac08f66f8e15ca1b0e7",
+      "seconds": 7.131,
+      "lufs": -21.43,
+      "dbtp": -6.59,
+      "bytes": 85935,
+      "post_pitch": 1.02,
+      "post_tempo": 1,
+      "sample_rate": 44100,
+      "voice_fingerprint": "c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5",
+      "provider_cost": 48
+    },
+    {
+      "speaker": "tansy",
+      "spoken": "1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark.",
+      "name": "tansy-repair-4ee39eadf4b8.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:tansy",
+          "text": "1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark."
+        },
+        {
+          "kind": "short",
+          "speakerId": "resident:tansy",
+          "text": "1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark."
+        }
+      ],
+      "sources": ["TANSY_MAP_HINTS.bakery"],
+      "estimate": 103,
+      "path": "public/audio/voice/tansy/tansy-repair-4ee39eadf4b8.mp3",
+      "original_sha256": "f65d7b94434d27785eb15391e2ff60e10f1d598d7474d724308f9fe5254fb589",
+      "sha256": "181b2116380b0213aa1b072aa5eb0ce95d2c8107c48c202bc3364bb92f78c197",
+      "seconds": 7.001,
+      "lufs": -21.43,
+      "dbtp": -6.22,
+      "bytes": 84368,
+      "post_pitch": 1.02,
+      "post_tempo": 1,
+      "sample_rate": 44100,
+      "voice_fingerprint": "c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5",
+      "provider_cost": 45
+    },
+    {
+      "speaker": "tansy",
+      "spoken": "2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square.",
+      "name": "tansy-repair-a0eeac46bf21.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:tansy",
+          "text": "2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square."
+        },
+        {
+          "kind": "short",
+          "speakerId": "resident:tansy",
+          "text": "2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square."
+        }
+      ],
+      "sources": ["TANSY_MAP_HINTS.sundial"],
+      "estimate": 88,
+      "path": "public/audio/voice/tansy/tansy-repair-a0eeac46bf21.mp3",
+      "original_sha256": "67a4ad62d9501b187cd90a95f508e109502471917d8673f80d4a67fe85760aae",
+      "sha256": "20752f8d964a8e8f5a93cf630e7e7fc5dba67d34902de2b462efcd3d4b26f905",
+      "seconds": 5.851,
+      "lufs": -21.44,
+      "dbtp": -6.05,
+      "bytes": 70575,
+      "post_pitch": 1.02,
+      "post_tempo": 1,
+      "sample_rate": 44100,
+      "voice_fingerprint": "c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5",
+      "provider_cost": 39
     }
   ],
-  "deferred_actors": ["daisy", "nova", "pebble", "ripple", "sunny", "tansy"],
+  "deferred_actors": ["nova"],
   "failed_original_masters": [
     {
       "utc": "2027-01-02T13:10:36.1402450Z",
@@ -1361,7 +1792,7 @@
       "lufs": -21.43
     }
   ],
-  "generation_guard": 3846,
-  "reported_provider_character_cost": 845,
+  "generation_guards": [3846, 3924],
+  "reported_provider_character_cost": 1710,
   "errors": []
 }
