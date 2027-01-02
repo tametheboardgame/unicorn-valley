@@ -1,0 +1,52 @@
+name: Visual motion exact QA
+on:
+  push:
+    branches: [agent/playthrough-visual-motion-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8b78aaf5cfedaaecfb407539fd08e30cde067319
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run architecture:validate
+      - run: npx biome lint src/game/world/AmbientWorldMotion.ts src/game/world/MeadowDepthWorldManager.ts src/game/world/GladeDepthWorldManager.ts src/game/story/PebbleCollectionWorldManager.ts src/game/inventory/BagLookDeformation.ts src/game/ui/BagSummon.ts src/game/world/WindmillLookoutArt.ts src/game/world/AmbientWorldMotion.test.ts src/game/inventory/BagLookDeformation.test.ts tests/play/visual-playthrough-polish.spec.ts
+      - run: npx biome format src/game/world/AmbientWorldMotion.ts src/game/world/MeadowDepthWorldManager.ts src/game/world/GladeDepthWorldManager.ts src/game/story/PebbleCollectionWorldManager.ts src/game/inventory/BagLookDeformation.ts src/game/ui/BagSummon.ts src/game/world/WindmillLookoutArt.ts src/game/world/AmbientWorldMotion.test.ts src/game/inventory/BagLookDeformation.test.ts tests/play/visual-playthrough-polish.spec.ts
+      - run: npx vitest run src/game/world/AmbientWorldMotion.test.ts src/game/inventory/BagLookDeformation.test.ts src/game/inventory/BagTiming.test.ts src/game/world/RainbowMeadowLayout.test.ts src/game/world/SunbeamVillageMap.test.ts src/game/accessibility/AccessibilitySettings.test.ts src/game/discovery/R6GladeSecretFlow.test.ts
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: visual
+            args: tests/play/visual-playthrough-polish.spec.ts
+          - suite: prior
+            args: tests/play/r6.5-wp19h4.8-nature-affordance-cleanup.spec.ts tests/play/sidequest-repair.spec.ts --grep 'H4.8|Pebble'
+          - suite: bag
+            args: tests/play/r6.5-wp18e-bag-map-food.spec.ts --grep 'Bag exposes|Bag retains'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8b78aaf5cfedaaecfb407539fd08e30cde067319
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test ${{ matrix.args }} --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-motion-${{ matrix.suite }}
+          path: playtest-artifacts
