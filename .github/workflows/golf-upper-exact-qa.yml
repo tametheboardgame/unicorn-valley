@@ -1,13 +1,26 @@
-name: Reproduce exact sixth Mooncap keyboard and tablet jump timing
+name: Mooncap leading-edge native jump timing exact qualification
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
 permissions:
   contents: read
 jobs:
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 21efb794cad214e49769eeef5ed860275ae0989c
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck && npx biome lint tests/play/cup-race-expansion.spec.ts && npx biome format tests/play/cup-race-expansion.spec.ts
+      - run: npx vitest run src/game/racing/RaceRun.test.ts src/game/racing/RaceMovement.test.ts src/game/racing/RaceShortcut.test.ts
   native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -15,16 +28,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: bb8599594e305c0743cefc230468e8879f3a4cdd
+          ref: 21efb794cad214e49769eeef5ed860275ae0989c
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/play/cup-race-expansion.spec.ts --grep '${{ matrix.suite }}' --repeat-each=2 --workers=1
+      - run: npx playwright test tests/play/cup-race-expansion.spec.ts --grep '${{ matrix.suite }}' --repeat-each=3 --workers=1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mooncap-exact-replay-${{ strategy.job-index }}
+          name: mooncap-safe-runup-${{ strategy.job-index }}
           path: playtest-artifacts
