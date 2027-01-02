@@ -40,6 +40,21 @@ async function fullBoardSnapshot(page: Page) {
   return scene;
 }
 
+async function expectGrottoPlayerNear(
+  page: Page,
+  expected: { x: number; y: number },
+  tolerance = 12,
+) {
+  await expect
+    .poll(async () => {
+      const player = (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === 'CrystalGrottoScene')
+        ?.objects.find(({ name, visible }) => name === 'world-player-unicorn' && visible);
+      return player ? Math.hypot(player.x - expected.x, player.y - expected.y) : Infinity;
+    })
+    .toBeLessThan(tolerance);
+}
+
 test.describe('H6.9C first complete playable Crystalarium visual evidence', () => {
   test('desktop board, source, shelf and controls remain visible', async ({ page }, testInfo) => {
     await enterResonanceGarden(page);
@@ -452,8 +467,10 @@ test('H6.9C10 an offered pattern survives leaving and restarting Just Games', as
 
 test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the sole Grotto table', async ({
   page,
-}) => {
-  test.setTimeout(90_000);
+}, testInfo) => {
+  // The extra same-session re-entry proves the arrival payload was consumed;
+  // retain the subsequent reload/regular-play persistence checks.
+  test.setTimeout(150_000);
   const brook = 'CrystalBrookScene';
   const grotto = 'CrystalGrottoScene';
   const fixture = createDefaultSave('2026-10-24T11:00:00.000Z');
@@ -495,6 +512,7 @@ test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the so
   } finally {
     await page.keyboard.up('ArrowDown');
   }
+  await expectGrottoPlayerNear(page, CRYSTAL_GROTTO_MAP.playerSpawn, 35);
   const table = CRYSTALARIUM_TABLE_APPROACH;
   await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', table.x, table.y);
   await expect
@@ -507,7 +525,19 @@ test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the so
           )?.text,
     )
     .toBe('Make an offering');
-  await page.keyboard.press('KeyE');
+  // Trigger the actual board from the ordinary entrance, not a diagnostic launch.
+  await setArcadeSpritePosition(
+    page,
+    grotto,
+    'world-player-unicorn',
+    CRYSTAL_GROTTO_MAP.playerSpawn.x,
+    CRYSTAL_GROTTO_MAP.playerSpawn.y,
+  );
+  await clickNamedObject(
+    page,
+    grotto,
+    'interaction-direct-zone:interaction:grotto-crystalarium-altar',
+  );
   await waitForNamedObject(page, SCENE, 'crystalarium-full-cell:0');
   const readSave = () =>
     page.evaluate(() => JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}'));
@@ -524,6 +554,30 @@ test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the so
   await clickNamedObject(page, SCENE, 'crystalarium-full-exit');
   await waitForScene(page, grotto);
   await waitForNamedObject(page, grotto, 'supporting-resident:resident:echo');
+  await expectGrottoPlayerNear(page, table);
+  await page.screenshot({ path: testInfo.outputPath('crystalarium-first-offering-return.png') });
+  await setArcadeSpritePosition(
+    page,
+    grotto,
+    'world-player-unicorn',
+    GROTTO_EXIT.approachPosition.x,
+    GROTTO_EXIT.approachPosition.y,
+  );
+  await page.keyboard.down('ArrowDown');
+  try {
+    await waitForScene(page, brook);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
+  // Re-enter before reloading to catch Phaser retaining the last start payload.
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', door.x, door.y - 150);
+  await page.keyboard.down('ArrowDown');
+  try {
+    await waitForScene(page, grotto);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
+  await expectGrottoPlayerNear(page, CRYSTAL_GROTTO_MAP.playerSpawn, 35);
   await setArcadeSpritePosition(
     page,
     grotto,
@@ -562,6 +616,11 @@ test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the so
   expect((await readSave()).activities.crystalarium.completed).toBe(1);
   await clickNamedObject(page, SCENE, 'crystalarium-full-exit');
   await waitForScene(page, grotto);
+  await expectGrottoPlayerNear(page, table, 35);
+  expect((await readSave()).activities.crystalarium.completed).toBe(1);
+  expect((await readSave()).quests.byQuestId[ECHO_CRYSTAL_SONG_QUEST_ID].currentStepId).toBe(
+    getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 3),
+  );
 });
 
 test('H6.9C6 Crystal Grotto table blocks movement and launches and saves the game', async ({
@@ -631,6 +690,7 @@ test('H6.9C6 Crystal Grotto table blocks movement and launches and saves the gam
   expect(save.world.flags['flag:r6-crystal-grotto-open']).toBe(true);
   await clickNamedObject(page, SCENE, 'crystalarium-full-exit');
   await waitForScene(page, 'CrystalGrottoScene');
+  await expectGrottoPlayerNear(page, tableApproach, 35);
   expect(
     (await getDiagnosticSnapshot(page)).scenes
       .find((scene) => scene.key === 'CrystalGrottoScene')

@@ -3,6 +3,7 @@ import { findClickNavigationPath } from '../input/ClickNavigationPath';
 import { isPointBlocked } from './MapTraversal';
 import {
   CRYSTAL_GROTTO_MAP,
+  CRYSTALARIUM_TABLE,
   CRYSTALARIUM_TABLE_APPROACH,
   FIREFLY_GROVE_MAP,
   FIREFLY_GROVE_EXIT_THRESHOLD,
@@ -61,6 +62,22 @@ it('connects every grotto approach and the floor directly below the aqua crystal
       expect(findClickNavigationPath(map, from, to).at(-1)).toEqual(to);
     }
   }
+});
+
+it('keeps the Crystalarium return approach beside the table clear of its collider and exit', () => {
+  const map = CRYSTAL_GROTTO_MAP;
+  const returnPoint = CRYSTALARIUM_TABLE_APPROACH;
+  expect(isPointBlocked(CRYSTALARIUM_TABLE, map.colliders)).toBe(true);
+  expect(isPointBlocked(returnPoint, map.colliders, 42)).toBe(false);
+  expect(
+    Math.hypot(returnPoint.x - CRYSTALARIUM_TABLE.x, returnPoint.y - CRYSTALARIUM_TABLE.y),
+  ).toBeLessThan(134);
+  expect(
+    Math.hypot(returnPoint.x - GROTTO_EXIT.position.x, returnPoint.y - GROTTO_EXIT.position.y),
+  ).toBeGreaterThan(34);
+  expect(findClickNavigationPath(map, returnPoint, GROTTO_EXIT.approachPosition).at(-1)).toEqual(
+    GROTTO_EXIT.approachPosition,
+  );
 });
 
 it('keeps Echo body solid without blocking the close bank behind or below her', () => {

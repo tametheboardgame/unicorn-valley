@@ -79,7 +79,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     preloadHornsmith(this);
   }
 
-  public create(data: { fromHornsmith?: boolean } = {}): void {
+  public create(data: { fromHornsmith?: boolean; fromCrystalarium?: boolean } = {}): void {
     const saveService = getBrowserSaveService();
     this.story = new CrystalGrottoStoryService(saveService, getBrowserQuestEngine());
     this.doorOpen = saveService.load()?.world.flags[HORNSMITH_DOOR_FLAG] === true;
@@ -96,9 +96,16 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     }
     const echoPresent = this.story.isGrottoOpen();
     const { colliders, playerSpawn } = CRYSTAL_GROTTO_MAP;
-    const arrival = data.fromHornsmith ? GROTTO_WORKSHOP.returnPosition : playerSpawn;
-    // Phaser keeps the last start data when the Brook starts this scene without a payload.
-    if (data.fromHornsmith) this.sys.settings.data = { ...data, fromHornsmith: false };
+    const arrival = data.fromCrystalarium
+      ? CRYSTALARIUM_TABLE_APPROACH
+      : data.fromHornsmith
+        ? GROTTO_WORKSHOP.returnPosition
+        : playerSpawn;
+    // These return arrivals are consumed once; Phaser retains the last start data
+    // when the Brook starts this scene without a payload.
+    if (data.fromHornsmith || data.fromCrystalarium) {
+      this.sys.settings.data = { ...data, fromHornsmith: false, fromCrystalarium: false };
+    }
     this.initialiseMicroLocation({
       playerTextureKey: PLAYER_TEXTURE_KEY,
       worldBounds: CRYSTAL_GROTTO_MAP.walkableBounds,
@@ -233,7 +240,13 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         source: 'world',
         // Restart this chamber after an opening lesson: Echo's position, note beacons
         // and collider are derived from the newly persisted step, not stale suspended art.
-        ...(firstOffering && { returnTarget: { sceneKey: 'CrystalGrottoScene', mode: 'start' } }),
+        ...(firstOffering && {
+          returnTarget: {
+            sceneKey: 'CrystalGrottoScene',
+            mode: 'start',
+            payload: { fromCrystalarium: true },
+          },
+        }),
         worldContext: {
           locationId: 'crystal-grotto',
           interactionId: 'crystalarium-altar',
