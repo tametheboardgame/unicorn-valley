@@ -44,9 +44,11 @@ it('connects every grotto approach and the floor directly below the aqua crystal
     { x: 108, y: 470 },
     ...Object.values(GROTTO_NOTES).map((note) => note.approachPosition),
     GROTTO_WORKSHOP.approachPosition,
+    GROTTO_WORKSHOP.returnPosition,
     GROTTO_ECHO.approachPosition,
     GROTTO_POOL.approachPosition,
     GROTTO_EXIT.approachPosition,
+    { x: GROTTO_EXIT.position.x, y: GROTTO_EXIT.position.y - 3 },
     CRYSTALARIUM_TABLE_APPROACH,
   ];
   for (const from of stops) {

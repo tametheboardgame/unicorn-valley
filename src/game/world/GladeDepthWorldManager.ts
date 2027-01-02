@@ -198,7 +198,7 @@ export class GladeDepthWorldManager {
       if (this.story.listenAtBridge()) {
         this.showFeedback(
           state,
-          'The bridge answered and opened the Hollow Tree. Return to the tree and choose Enter Nook.',
+          'The bridge answered and opened the Hollow Tree. Return to the tree and walk into the open doorway.',
         );
       } else {
         this.showFeedback(
@@ -329,6 +329,14 @@ export class GladeDepthWorldManager {
           ? { width: 212, height: 268, offsetX: 43, offsetY: -71 }
           : undefined,
       interactionRadius: runtime.radius,
+      ...(runtime.id === 'hollow-tree' &&
+        nookOpen && {
+          position: { x: 2200, y: 735 },
+          directArea: { width: 212, height: 268, offsetY: -96 },
+          activationMode: 'walk-through' as const,
+          interactionRadius: 34,
+          worldAffordance: false,
+        }),
       priority: 15,
       visible: () => runtime.container.active,
       result: { type: 'callback', activate: runtime.activate },

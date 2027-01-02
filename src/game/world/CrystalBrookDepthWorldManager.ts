@@ -239,6 +239,10 @@ export class CrystalBrookDepthWorldManager {
           ? 'interact'
           : definition.actionKind,
       position: definition.position,
+      ...(definition.id === 'crystal-grotto' && {
+        approachPosition: CRYSTAL_BROOK_GROTTO_THRESHOLD.approach,
+        directArea: { width: 220, height: 230, offsetY: -85 },
+      }),
       ...(definition.id === 'reflection-pool' && {
         approachPosition: BROOK_POOL_APPROACH,
         directArea: { width: 286, height: 135 },
@@ -255,6 +259,14 @@ export class CrystalBrookDepthWorldManager {
           }
         : {}),
       interactionRadius: definition.radius,
+      ...(definition.id === 'crystal-grotto' &&
+        this.story.canEnterGrotto() && {
+          position: CRYSTAL_BROOK_GROTTO_THRESHOLD.walkThrough,
+          directArea: { width: 220, height: 230, offsetY: -20 },
+          activationMode: 'walk-through' as const,
+          interactionRadius: 34,
+          worldAffordance: false,
+        }),
       priority: definition.actionKind === 'talk' ? 30 : definition.actionKind === 'enter' ? 20 : 12,
       visible: () => container.active,
       result: { type: 'callback', activate: () => this.activate(state, definition) },

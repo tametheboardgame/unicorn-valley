@@ -184,6 +184,12 @@ test('Echo opens the Grotto table for the first offering, then the song awards t
   await expect.poll(async () => (await getDiagnosticSnapshot(page)).activeScenes).toContain(brook);
   expect((await getDiagnosticSnapshot(page)).activeScenes).not.toContain(opening);
   expect((await getDiagnosticSnapshot(page)).activeScenes).not.toContain(grotto);
+  await page.keyboard.press('ArrowDown', { delay: 800 });
+  const stillOutside = await sceneSnapshot(page, brook);
+  expect(stillOutside.objects.find(({ name }) => name === 'world-player-unicorn')?.y).toBeLessThan(
+    archY,
+  );
+  expect((await getDiagnosticSnapshot(page)).activeScenes).not.toContain(grotto);
 
   await waitForNamedObject(page, brook, 'supporting-resident:resident:echo');
   const echo = (await sceneSnapshot(page, brook)).objects.find(
@@ -215,16 +221,8 @@ test('Echo opens the Grotto table for the first offering, then the song awards t
       .toBe(false);
   });
 
-  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
-  await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, brook)).objects.find(
-          ({ name }) => name === 'exploration-interaction-prompt-label',
-        )?.text,
-    )
-    .toBe('Go inside');
-  await holdKeyUntil('KeyE', () => waitForScene(page, grotto));
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY - 85);
+  await holdKeyUntil('ArrowDown', () => waitForScene(page, grotto));
   expect(await isNamedObjectVisible(page, grotto, 'supporting-resident:resident:echo')).toBe(false);
   expect(
     await page.evaluate(
@@ -363,20 +361,12 @@ test('Echo opens the Grotto table for the first offering, then the song awards t
     GROTTO_EXIT.approachPosition.x,
     GROTTO_EXIT.approachPosition.y,
   );
-  await holdKeyUntil('KeyE', () => waitForScene(page, brook));
+  await holdKeyUntil('ArrowDown', () => waitForScene(page, brook));
   await expect
     .poll(() => isNamedObjectVisible(page, brook, 'supporting-resident:resident:echo'))
     .toBe(false);
-  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
-  await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, brook)).objects.find(
-          ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
-        )?.text,
-    )
-    .toBe('Go inside');
-  await holdKeyUntil('KeyE', () => waitForScene(page, grotto));
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY - 85);
+  await holdKeyUntil('ArrowDown', () => waitForScene(page, grotto));
   await waitForNamedObject(page, grotto, 'supporting-resident:resident:echo');
   await expect.poll(getStoryState).toEqual({ open: true, progress: 'completed', chimes: 1 });
   const cottage = 'CottageInteriorScene';

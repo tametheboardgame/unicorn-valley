@@ -25,6 +25,7 @@ export const GROTTO_NOTES = {
 export const GROTTO_WORKSHOP = {
   position: { x: 155, y: 258 },
   approachPosition: { x: 205, y: 335 },
+  returnPosition: { x: 270, y: 335 },
 } as const;
 export const GROTTO_ECHO = {
   position: { x: 262, y: 500 },

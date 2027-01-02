@@ -69,6 +69,13 @@ export class WindmillLookoutScene extends Phaser.Scene {
         ...stop,
         id: 'interaction:windmill-' + stop.id,
         actionKind: stop.id === 'lookout-exit' ? 'enter' : 'inspect',
+        ...(stop.id === 'lookout-exit' && {
+          position: { x: 640, y: 576 },
+          directArea: { width: 254, height: 106, offsetY: 34 },
+          activationMode: 'walk-through' as const,
+          interactionRadius: 34,
+          worldAffordance: false,
+        }),
         result: { type: 'callback', activate: () => react(stop.id) },
       })),
     );

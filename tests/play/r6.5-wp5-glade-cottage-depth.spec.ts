@@ -244,7 +244,13 @@ test('A fresh Pip and egg trail leads through the bridge and Nook and on to Sunb
     .toContain('Moonflower Bridge');
   await nearAndInteract(glade, 1396, 916, 'Listen');
   await waitForNamedObject(page, glade, 'glade-depth:hollow-tree-open-doorway');
-  await nearAndInteract(glade, 2140, 729, 'Enter Nook', nook);
+  await setArcadeSpritePosition(page, glade, player, 2200, 810);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForScene(page, nook);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
 
   async function pushFrom(x: number, y: number, key: string) {
     await setArcadeSpritePosition(page, nook, player, x, y);
@@ -283,7 +289,13 @@ test('A fresh Pip and egg trail leads through the bridge and Nook and on to Sunb
       { timeout: 7000 },
     )
     .toContain('Sunbeam Village');
-  await nearAndInteract(nook, 640, 585, 'Go outside', glade);
+  await setArcadeSpritePosition(page, nook, player, 640, 565);
+  await page.keyboard.down('ArrowDown');
+  try {
+    await waitForScene(page, glade);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
   await waitForNamedObject(page, glade, 'world-feedback-guidance-text');
   const revisit = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === glade);
   expect(
