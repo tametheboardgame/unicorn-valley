@@ -67,18 +67,45 @@ async function walk(page: Page, direction: string, destination: string) {
   }
 }
 
+/** Approach under ordinary keyboard movement; diagnostics only read the player's position. */
+async function approachAxis(page: Page, scene: string, axis: 'x' | 'y', target: number) {
+  const read = async () => {
+    const point = (await getDiagnosticSnapshot(page)).scenes
+      .find(({ key }) => key === scene)
+      ?.objects.find(({ name }) => name === PLAYER);
+    if (!point) throw new Error('Expected the active walking player');
+    return point[axis];
+  };
+  const start = await read();
+  const rising = start < target;
+  const direction =
+    axis === 'x' ? (rising ? 'ArrowRight' : 'ArrowLeft') : rising ? 'ArrowDown' : 'ArrowUp';
+  await page.keyboard.down(direction);
+  try {
+    await expect
+      .poll(async () => (rising ? (await read()) >= target - 6 : (await read()) <= target + 6))
+      .toBe(true);
+  } finally {
+    await page.keyboard.up(direction);
+  }
+}
+
 test('Moonflower Cottage tap is real walking, south threshold leaves, and reentry/Continue never bounces', async ({
   page,
 }) => {
   test.setTimeout(65_000);
   await resume(page, 'location:moonflower-glade');
   await assertNoDoorPrompt(page, GLADE);
+  // The top of the cottage is behind the fixed HUD from the initial camera.
+  // Approach the foreground path first and tap visible door art, just as the player would.
+  await approachAxis(page, GLADE, 'x', 560);
+  await approachAxis(page, GLADE, 'y', 820);
   const before = (await getDiagnosticSnapshot(page)).scenes
     .find(({ key }) => key === GLADE)
     ?.objects.find(({ name }) => name === PLAYER);
-  expect(before?.x).toBeGreaterThan(MOONFLOWER_COTTAGE_WALK_THROUGH.threshold.x);
-  await tapWorldPoint(page, GLADE, { x: 560, y: 605 }, true);
-  // The tap targets painted door art from the normal outdoor spawn, not a scene shortcut.
+  expect(before?.y).toBeGreaterThan(MOONFLOWER_COTTAGE_WALK_THROUGH.threshold.y + 80);
+  await tapWorldPoint(page, GLADE, MOONFLOWER_COTTAGE_WALK_THROUGH.threshold, true);
+  // The tap targets the painted doorway from the real path, not a scene shortcut.
   expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(GLADE);
   await waitForNamedObject(page, COTTAGE, PLAYER);
   await assertStableScene(page, COTTAGE);
@@ -103,7 +130,11 @@ test('Sunbeam bakery works from the normal village spawn using touchscreen door 
   test.setTimeout(70_000);
   await resume(page, 'location:sunbeam-village');
   const { doorstep, approach } = SUNBEAM_VILLAGE_LAYOUT.buildings.bakery;
-  await tapWorldPoint(page, VILLAGE, { x: doorstep.x, y: doorstep.y - 80 }, true);
+  // The bakery is partly above the first view, so walk along the high street to
+  // its approach, then tap the visible painted doorstep itself.
+  await approachAxis(page, VILLAGE, 'x', doorstep.x);
+  await approachAxis(page, VILLAGE, 'y', approach.y + 60);
+  await tapWorldPoint(page, VILLAGE, { x: doorstep.x, y: doorstep.y + 20 }, true);
   await waitForNamedObject(page, INTERIOR, 'village-interior:bakery:room-shell');
   await assertStableScene(page, INTERIOR);
   await tapWorldPoint(page, INTERIOR, { x: 750, y: 970 }, true);
