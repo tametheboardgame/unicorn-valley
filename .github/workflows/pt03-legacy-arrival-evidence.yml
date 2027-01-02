@@ -10,14 +10,14 @@ jobs:
       matrix:
         include:
           - label: official-locked-and-held
-            command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'Crystal Cup Raceway explains|PT03 legacy Brook|PT03 a released legacy'
+            command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'Crystal Cup Raceway explains|PT03 legacy Brook|PT03 a released legacy|PT03 an occupied doorway'
           - label: native-door-regression
             command: npx playwright test tests/play/pt03-walk-through-doors.spec.ts
     name: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: cfb96dae300e9497d91379ba299a3d52ec6c48c9
+          ref: 6d435808fa2e19d726dd09fa24701eb6e83a7705
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
