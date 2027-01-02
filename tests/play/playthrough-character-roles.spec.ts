@@ -49,6 +49,18 @@ async function text(page: Page, scene: string, name: string) {
     .find((s) => s.key === scene)
     ?.objects.find((o) => o.visible && o.name === name)?.text;
 }
+async function expectSageHeadshot(page: Page, scene: string, expectedTexture: string) {
+  await waitForNamedObject(page, scene, 'sunbeam-chess:teacher');
+  const objects = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === scene)?.objects;
+  const portrait = objects?.find((o) => o.name === 'sunbeam-chess:teacher' && o.visible);
+  const frame = objects?.find((o) => o.name === 'sunbeam-chess:teacher-portrait-frame' && o.visible);
+  expect(portrait?.textureKey).toBe(expectedTexture);
+  expect(portrait?.x).toBeCloseTo(frame?.x ?? -1);
+  expect(portrait?.y).toBeCloseTo(frame?.y ?? -1);
+  expect(portrait?.displayWidth).toBeCloseTo(portrait?.displayHeight ?? -1);
+  expect(portrait?.displayWidth).toBeCloseTo((frame?.displayWidth ?? 0) - 10);
+}
+
 async function readSave(page: Page) {
   return page.evaluate(
     (key) => JSON.parse(localStorage.getItem(key) ?? '{}') as SaveGame,
@@ -119,6 +131,11 @@ for (const touch of [false, true])
         .poll(() => text(page, world, 'dialogue-production-body'))
         .toBe(SAGE.talk.lines[0]);
       await waitForNamedObject(page, world, 'dialogue-production-portrait-resident:sage');
+      const worldHead = (await getDiagnosticSnapshot(page)).scenes
+        .find((scene) => scene.key === world)
+        ?.objects.find((o) => o.name === 'dialogue-production-portrait-resident:sage')?.textureKey;
+      expect(worldHead).toMatch(/^dialogue-head:/);
+      if (!worldHead) throw new Error('Sage has no world dialogue headshot');
       const sageChoice = await expectNewCastVoice(page, SAGE.id, SAGE.talk.lines[0], 'choice');
       await page.screenshot({ path: test.info().outputPath('sage-world.png') });
       await choose(page, world, touch, 1);
@@ -138,7 +155,7 @@ for (const touch of [false, true])
       await talk();
       await choose(page, world, touch, 2);
       const chess = 'ChessPlazaActivityScene';
-      await waitForNamedObject(page, chess, 'sunbeam-chess:teacher');
+      await expectSageHeadshot(page, chess, worldHead);
       await expect
         .poll(() => text(page, chess, 'sunbeam-chess:coach-intro'))
         .toBe(SAGE.talk.lines[1]);
@@ -152,7 +169,10 @@ for (const touch of [false, true])
       await clickNamedObject(page, chess, 'sunbeam-chess:mode:lessons');
       await expectNewCastVoiceStopped(page, sageIntro);
       await waitForNamedObject(page, chess, 'sunbeam-chess:lesson-card:rook-rays');
+      await expectSageHeadshot(page, chess, worldHead);
       await clickNamedObject(page, chess, 'sunbeam-chess:lesson-card:rook-rays');
+      await expectSageHeadshot(page, chess, worldHead);
+      await page.screenshot({ path: test.info().outputPath('sage-lesson-headshot.png') });
       await clickNamedObject(page, chess, 'sunbeam-chess:piece:w:r:d4');
       await clickNamedObject(page, chess, 'sunbeam-chess:square:d7');
       await expect
