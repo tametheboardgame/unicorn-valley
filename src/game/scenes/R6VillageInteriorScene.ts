@@ -50,6 +50,7 @@ import { getVillageInteriorOccupancyService } from '../population/VillageInterio
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getQuestStepId } from '../quests/QuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { getTansyMapGuidance } from '../story/SidequestGuidance';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -717,8 +718,11 @@ export class VillageInteriorScene extends Phaser.Scene {
               this.findBakeryMapCorner();
               return;
             }
+            const save = getBrowserSaveService().load();
             this.showFeedback(
-              'Maple’s recipe shelf contains berry buns, cloud biscuits and one page simply labelled “TRY MORE SPRINKLES”.',
+              save?.world.flags[TANSY_MAP_HUNT_ACTIVE_FLAG] === true
+                ? getTansyMapGuidance(save)
+                : 'Maple’s recipe shelf contains berry buns, cloud biscuits and one page simply labelled “TRY MORE SPRINKLES”.',
               recipes.approach,
             );
           },
@@ -1616,7 +1620,7 @@ export class VillageInteriorScene extends Phaser.Scene {
     }
     service.unlockDiscovery(TANSY_BAKERY_MAP_CORNER_DISCOVERY_ID);
     this.showFeedback(
-      '🗺️ Map corner found! It had been used as a recipe bookmark and now smells faintly of berry buns.',
+      '🗺️ 2 of 3 map corners found! Next, inspect the sunny little sundial in the Village square.',
       anchor,
     );
     if (!isReducedMotionEnabled()) this.cameras.main.flash(100, 255, 239, 186, false);

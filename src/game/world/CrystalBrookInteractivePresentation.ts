@@ -133,12 +133,22 @@ export function createCrystalBrookTreasurePresentation(
 
   const glimmer = scene.add.graphics();
   glimmer.fillStyle(0xf6ffeb, 0.9);
-  glimmer.fillEllipse(isCrystal ? 10 : -6, -40, 9, 3);
-  glimmer.fillEllipse(isCrystal ? 14 : -2, -37, 3, 9);
+  if (isCrystal) {
+    glimmer.fillEllipse(10, -40, 9, 3);
+    glimmer.fillEllipse(14, -37, 3, 9);
+  } else {
+    // The pale shell used to blend into the bright reed-bank paint. Keep its
+    // artwork and map position, but give uncollected shells a readable glint.
+    glimmer.fillStyle(0x486d70, 0.72);
+    glimmer.fillCircle(-3, -44, 11);
+    glimmer.fillStyle(0xfff8c6, 1);
+    glimmer.fillEllipse(-3, -44, 18, 5);
+    glimmer.fillEllipse(-3, -44, 5, 18);
+  }
   if (!isReducedMotionEnabled())
     scene.tweens.add({
       targets: glimmer,
-      alpha: { from: 0.18, to: 0.75 },
+      alpha: { from: isCrystal ? 0.18 : 0.58, to: isCrystal ? 0.75 : 1 },
       duration: 1500,
       yoyo: true,
       repeat: -1,

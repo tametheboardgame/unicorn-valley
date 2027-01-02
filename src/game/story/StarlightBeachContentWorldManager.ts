@@ -13,8 +13,6 @@ import {
   MOONLIT_BREEZE_DISCOVERY_ID,
   MOON_SPECKLE_SHELL_ITEM_ID,
   SHELL_STORY_CIRCLE_DISCOVERY_ID,
-  SKIPPER_CHARACTER_ID,
-  SKIPPER_FOLLOW_THE_WIND_QUEST_ID,
   SKIPPER_WIND_STORY_ACTIVE_FLAG,
   SUNRISE_SPIRAL_SHELL_ITEM_ID,
   WAVE_FAN_SHELL_ITEM_ID,
@@ -29,6 +27,7 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveGame } from '../save/saveSchema';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { worldDepthForY } from '../world/WorldDepth';
+import { SKIPPER_WIND_LINES, talkToSkipperWind } from './SkipperWindStory';
 
 interface BeachContentPoint {
   id: string;
@@ -284,17 +283,17 @@ export class StarlightBeachContentWorldManager {
     }
     if (definition.id === 'dune-wind-marker') {
       this.discoveries.unlockDiscovery(DUNE_WIND_MARKER_DISCOVERY_ID);
-      this.showFeedback(
-        state,
-        '🌬️ The striped marker whistles and leans towards the sea. Skipper’s clue points all the way to Moonlit Point.',
+      getWorldFeedbackPresenter(state.scene).showGuidance(
+        '🌬️ 1 of 2 wind clues! The marker points towards the sea. Follow it south to Moonlit Point and feel the cross-breeze.',
+        6500,
       );
       return;
     }
     if (definition.id === 'moonlit-cross-breeze') {
       this.discoveries.unlockDiscovery(MOONLIT_BREEZE_DISCOVERY_ID);
-      this.showFeedback(
-        state,
-        '🌙 Two breezes cross here. That’s both clues! Look for Skipper’s route sketch in Star Dunes to hand them in.',
+      getWorldFeedbackPresenter(state.scene).showGuidance(
+        '🌙 2 of 2 wind clues! Return to Skipper or his route sketch in Star Dunes to unlock Shoreline Surge.',
+        6500,
       );
       return;
     }
@@ -368,42 +367,15 @@ export class StarlightBeachContentWorldManager {
   }
 
   private talkToSkipper(state: BeachContentState): void {
-    const progress = this.quests.getProgress(SKIPPER_FOLLOW_THE_WIND_QUEST_ID);
-    if (progress.status === 'not-started') {
-      this.quests.startQuest(SKIPPER_FOLLOW_THE_WIND_QUEST_ID);
-      this.quests.notifyCharacterTalked(SKIPPER_CHARACTER_ID);
-      this.showNpcFeedback(
-        'resident:skipper',
-        state,
-        '🪁 Skipper: “Help me test a shoreline route! Start with the striped marker in Star Dunes. If it whistles, follow the breeze to Moonlit Point.”',
-      );
-      return;
-    }
-    if (progress.status === 'active') {
-      const firstFound = this.discoveries.hasDiscovery(DUNE_WIND_MARKER_DISCOVERY_ID);
-      const secondFound = this.discoveries.hasDiscovery(MOONLIT_BREEZE_DISCOVERY_ID);
-      if (secondFound) {
-        this.quests.notifyCharacterTalked(SKIPPER_CHARACTER_ID);
-        this.showNpcFeedback(
-          'resident:skipper',
-          state,
-          '🪁 Skipper: “Shoreline Surge is ready! Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race.”',
-        );
-        return;
-      }
-      this.showNpcFeedback(
-        'resident:skipper',
-        state,
-        firstFound
-          ? '🪁 Skipper: “The marker chose the sea breeze. Follow it to Moonlit Point and look for the place where two breezes meet.”'
-          : '🪁 Skipper: “The striped wind marker is high in Star Dunes. Listen for the one that whistles.”',
-      );
-      return;
-    }
-    this.showNpcFeedback(
+    const line = talkToSkipperWind(this.saveService, this.quests);
+    const message =
+      line === SKIPPER_WIND_LINES.followup
+        ? '🪁 Skipper: “Fancy another go at Shoreline Surge? Enter the Starlight Beach Cup clubhouse beside Star Dunes.”'
+        : `🪁 Skipper: “${line}”`;
+    getWorldFeedbackPresenter(state.scene).showGuidance(
+      message,
+      npcFeedbackDuration(message, 'resident:skipper'),
       'resident:skipper',
-      state,
-      '🪁 Skipper: “Fancy another go at Shoreline Surge? Enter the Starlight Beach Cup clubhouse beside Star Dunes.”',
     );
   }
 
