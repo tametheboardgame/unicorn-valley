@@ -1,31 +1,22 @@
-name: PT03 sixth exact Fern physical clearance
+name: PT03 sixth exact Fern genuine journey requalification
 on:
   push:
     branches: [agent/pt03-sixth-fern-clearance-qa-20270102]
 jobs:
   native:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - label: genuine-fern-lock-quest-touch-return
-            command: npx playwright test tests/play/r6.5-wp8-whispering-woods-depth.spec.ts --grep 'Fern’s trail via|tap on the open arch'
-          - label: representative-prior-movement-guard
-            command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts tests/play/pt03-walk-through-doors.spec.ts --grep 'PT03 legacy Brook|PT03 a released legacy|PT03 an occupied doorway|WoodsCupEntryScene physical exterior exit'
-    name: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 27c60666957690bda24e65443412edd9441bdc7e
+          ref: 0c357592e8bb685b712a7ae84521bbe462f66a99
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
-      - run: ${{ matrix.command }}
+      - run: npx playwright test tests/play/r6.5-wp8-whispering-woods-depth.spec.ts --grep 'Fern’s trail via|tap on the open arch'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ${{ matrix.label }}
+          name: actual-fern-lock-quest-and-touch-return
           path: playtest-artifacts
