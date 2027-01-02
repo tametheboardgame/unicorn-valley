@@ -1,0 +1,33 @@
+name: Exact declutter native QA
+on:
+  push:
+    branches: [agent/playthrough-declutter-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 54103569c431640f21f254a2b7043ebec05e12c8
+      - run: test "$(git rev-parse HEAD)" = "54103569c431640f21f254a2b7043ebec05e12c8"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck && npm run architecture:check
+      - run: npx biome format src/game/world/GladeDepthWorldManager.ts src/game/scenes/HollowTreeNookScene.ts tests/play/playthrough-declutter.spec.ts
+      - run: npx biome lint src/game/world/GladeDepthWorldManager.ts src/game/scenes/HollowTreeNookScene.ts tests/play/playthrough-declutter.spec.ts
+      - run: npx vitest run src/game/story/HollowTreeStoryService.test.ts src/game/home/CottageHomeView.test.ts src/game/home/HomeDecorationService.test.ts src/game/discovery/SecretDiscoveryService.test.ts src/game/story/LumiWoodsStory.test.ts src/game/world/RegionGatewayRules.test.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/play/playthrough-declutter.spec.ts tests/play/r6.5-wp5-glade-cottage-depth.spec.ts --grep 'PT-12|PT-13|PT-28|fresh Pip and egg trail' --timeout=150000 --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: declutter-native-evidence
+          path: playtest-artifacts
+          retention-days: 14
+          if-no-files-found: warn
