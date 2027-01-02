@@ -1,9 +1,7 @@
 [
   {
     "speaker": "bean",
-    "speakerIds": [
-      "resident:bean"
-    ],
+    "speakerIds": ["resident:bean"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "The yellow flowers are safe today. Probably.",
     "spoken": "The yellow flowers are safe today. Probably.",
@@ -22,9 +20,7 @@
   },
   {
     "speaker": "bean",
-    "speakerIds": [
-      "resident:bean"
-    ],
+    "speakerIds": ["resident:bean"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "We invented a game where every pink flower is lava. The rules keep changing.",
     "spoken": "We invented a game where every pink flower is lava. The rules keep changing.",
@@ -43,9 +39,7 @@
   },
   {
     "speaker": "bean",
-    "speakerIds": [
-      "resident:bean"
-    ],
+    "speakerIds": ["resident:bean"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I make the games and everyone else keeps adding better rules.",
     "spoken": "I make the games and everyone else keeps adding better rules.",
@@ -64,9 +58,7 @@
   },
   {
     "speaker": "bluebell",
-    "speakerIds": [
-      "resident:bluebell"
-    ],
+    "speakerIds": ["resident:bluebell"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I keep trying to draw the clouds before they change shape. The clouds keep winning.",
     "spoken": "I keep trying to draw the clouds before they change shape. The clouds keep winning.",
@@ -85,9 +77,7 @@
   },
   {
     "speaker": "bluebell",
-    "speakerIds": [
-      "resident:bluebell"
-    ],
+    "speakerIds": ["resident:bluebell"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "The evening breeze is the best one for testing chimes. It never rings two days exactly the same.",
     "spoken": "The evening breeze is the best one for testing chimes. It never rings two days exactly the same.",
@@ -106,9 +96,7 @@
   },
   {
     "speaker": "bluebell",
-    "speakerIds": [
-      "resident:bluebell"
-    ],
+    "speakerIds": ["resident:bluebell"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "If you hear a tiny bell after sunset, that is probably me deciding one more adjustment is absolutely necessary.",
     "spoken": "If you hear a tiny bell after sunset, that is probably me deciding one more adjustment is absolutely necessary.",
@@ -127,9 +115,7 @@
   },
   {
     "speaker": "copper",
-    "speakerIds": [
-      "resident:copper"
-    ],
+    "speakerIds": ["resident:copper"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I keep checking the departures board. One day it will be full of exciting places to visit.",
     "spoken": "I keep checking the departures board. One day it will be full of exciting places to visit.",
@@ -148,9 +134,7 @@
   },
   {
     "speaker": "copper",
-    "speakerIds": [
-      "resident:copper"
-    ],
+    "speakerIds": ["resident:copper"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "No trains are running just yet. We are getting the railway ready for a future update!",
     "spoken": "No trains are running just yet. We are getting the railway ready for a future update!",
@@ -169,9 +153,7 @@
   },
   {
     "speaker": "copper",
-    "speakerIds": [
-      "resident:copper"
-    ],
+    "speakerIds": ["resident:copper"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "Welcome to Starlight Station! Platform 1 is open for exploring, but the railway is not running yet.",
     "spoken": "Welcome to Starlight Station! Platform 1 is open for exploring, but the railway is not running yet.",
@@ -190,9 +172,7 @@
   },
   {
     "speaker": "daisy",
-    "speakerIds": [
-      "resident:daisy"
-    ],
+    "speakerIds": ["resident:daisy"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "I keep the Cup scores here. What would you like to know?",
     "spoken": "I keep the Cup scores here. What would you like to know?",
@@ -211,9 +191,7 @@
   },
   {
     "speaker": "daisy",
-    "speakerIds": [
-      "resident:daisy"
-    ],
+    "speakerIds": ["resident:daisy"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "I’ve got time for a racing tip while you’re here.",
     "spoken": "I’ve got time for a racing tip while you’re here.",
@@ -232,9 +210,7 @@
   },
   {
     "speaker": "facet",
-    "speakerIds": [
-      "resident:facet"
-    ],
+    "speakerIds": ["resident:facet"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "Try the Lantern Trail if you fancy a ride without the other racers.",
     "spoken": "Try the Lantern Trail if you fancy a ride without the other racers.",
@@ -253,9 +229,7 @@
   },
   {
     "speaker": "facet",
-    "speakerIds": [
-      "resident:facet"
-    ],
+    "speakerIds": ["resident:facet"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "Those shiny paths are full of sparkles. See how many you can spot!",
     "spoken": "Those shiny paths are full of sparkles. See how many you can spot!",
@@ -274,9 +248,7 @@
   },
   {
     "speaker": "glint",
-    "speakerIds": [
-      "resident:glint"
-    ],
+    "speakerIds": ["resident:glint"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "You can try an event again whenever you feel like it.",
     "spoken": "You can try an event again whenever you feel like it.",
@@ -295,9 +267,7 @@
   },
   {
     "speaker": "glint",
-    "speakerIds": [
-      "resident:glint"
-    ],
+    "speakerIds": ["resident:glint"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "The Cup board shows your best result for each event. Come have a look!",
     "spoken": "The Cup board shows your best result for each event. Come have a look!",
@@ -316,9 +286,7 @@
   },
   {
     "speaker": "lulu",
-    "speakerIds": [
-      "resident:lulu"
-    ],
+    "speakerIds": ["resident:lulu"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I counted three different ways to say whoosh on the slide.",
     "spoken": "I counted three different ways to say whoosh on the slide.",
@@ -337,9 +305,7 @@
   },
   {
     "speaker": "lulu",
-    "speakerIds": [
-      "resident:lulu"
-    ],
+    "speakerIds": ["resident:lulu"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I am practising my fastest slide. I think the whoosh is the important part.",
     "spoken": "I am practising my fastest slide. I think the whoosh is the important part.",
@@ -358,9 +324,7 @@
   },
   {
     "speaker": "lulu",
-    "speakerIds": [
-      "resident:lulu"
-    ],
+    "speakerIds": ["resident:lulu"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "The top of the slide is the best lookout in the playground.",
     "spoken": "The top of the slide is the best lookout in the playground.",
@@ -379,9 +343,7 @@
   },
   {
     "speaker": "milo",
-    "speakerIds": [
-      "resident:milo"
-    ],
+    "speakerIds": ["resident:milo"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "The best seesaw bounce is the one where both unicorns start laughing.",
     "spoken": "The best seesaw bounce is the one where both unicorns start laughing.",
@@ -400,9 +362,7 @@
   },
   {
     "speaker": "milo",
-    "speakerIds": [
-      "resident:milo"
-    ],
+    "speakerIds": ["resident:milo"],
     "source": "src/game/world/StarlightArcadeMap.ts",
     "text": "I saw three matching moons on the reels!",
     "spoken": "I saw three matching moons on the reels!",
@@ -421,9 +381,7 @@
   },
   {
     "speaker": "milo",
-    "speakerIds": [
-      "resident:milo"
-    ],
+    "speakerIds": ["resident:milo"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I can almost make the seesaw land perfectly level.",
     "spoken": "I can almost make the seesaw land perfectly level.",
@@ -442,9 +400,7 @@
   },
   {
     "speaker": "milo",
-    "speakerIds": [
-      "resident:milo"
-    ],
+    "speakerIds": ["resident:milo"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "Bean says faster is better. I think higher is better.",
     "spoken": "Bean says faster is better. I think higher is better.",
@@ -463,9 +419,7 @@
   },
   {
     "speaker": "poppy",
-    "speakerIds": [
-      "resident:poppy"
-    ],
+    "speakerIds": ["resident:poppy"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "The climbing frame is a castle today. Tomorrow it might be a cloud.",
     "spoken": "The climbing frame is a castle today. Tomorrow it might be a cloud.",
@@ -484,9 +438,7 @@
   },
   {
     "speaker": "poppy",
-    "speakerIds": [
-      "resident:poppy"
-    ],
+    "speakerIds": ["resident:poppy"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I am trying to invent a route that uses every single bar.",
     "spoken": "I am trying to invent a route that uses every single bar.",
@@ -505,9 +457,7 @@
   },
   {
     "speaker": "poppy",
-    "speakerIds": [
-      "resident:poppy"
-    ],
+    "speakerIds": ["resident:poppy"],
     "source": "src/game/world/StarlightArcadeMap.ts",
     "text": "I like watching the pearl go splash when I miss.",
     "spoken": "I like watching the pearl go splash when I miss.",
@@ -526,9 +476,7 @@
   },
   {
     "speaker": "poppy",
-    "speakerIds": [
-      "resident:poppy"
-    ],
+    "speakerIds": ["resident:poppy"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I can get all the way across the climbing frame without touching the grass!",
     "spoken": "I can get all the way across the climbing frame without touching the grass!",
@@ -547,9 +495,7 @@
   },
   {
     "speaker": "rosehip",
-    "speakerIds": [
-      "resident:rosehip"
-    ],
+    "speakerIds": ["resident:rosehip"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I always mean to take a short valley walk. Somehow I come home with three pockets full of petals.",
     "spoken": "I always mean to take a short valley walk. Somehow I come home with three pockets full of petals.",
@@ -568,9 +514,7 @@
   },
   {
     "speaker": "rosehip",
-    "speakerIds": [
-      "resident:rosehip"
-    ],
+    "speakerIds": ["resident:rosehip"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "Bean is very enthusiastic about helping with watering. The plants are still recovering.",
     "spoken": "Bean is very enthusiastic about helping with watering. The plants are still recovering.",
@@ -589,9 +533,7 @@
   },
   {
     "speaker": "rosehip",
-    "speakerIds": [
-      "resident:rosehip"
-    ],
+    "speakerIds": ["resident:rosehip"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "The tea tastes best when the windows are open and the garden has just gone quiet.",
     "spoken": "The tea tastes best when the windows are open and the garden has just gone quiet.",
@@ -610,9 +552,7 @@
   },
   {
     "speaker": "sandy",
-    "speakerIds": [
-      "resident:sandy"
-    ],
+    "speakerIds": ["resident:sandy"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I can make hoofprints in a perfect circle. Almost perfect.",
     "spoken": "I can make hoofprints in a perfect circle. Almost perfect.",
@@ -631,9 +571,7 @@
   },
   {
     "speaker": "sandy",
-    "speakerIds": [
-      "resident:sandy"
-    ],
+    "speakerIds": ["resident:sandy"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "We are playing chase the sunshine! I think the sunshine is winning.",
     "spoken": "We are playing chase the sunshine! I think the sunshine is winning.",
@@ -652,9 +590,7 @@
   },
   {
     "speaker": "sandy",
-    "speakerIds": [
-      "resident:sandy"
-    ],
+    "speakerIds": ["resident:sandy"],
     "source": "src/game/world/StarlightArcadeMap.ts",
     "text": "Try bouncing your puck off the side rail to get around the Harbour Keeper!",
     "spoken": "Try bouncing your puck off the side rail to get around the Harbour Keeper!",
@@ -673,9 +609,7 @@
   },
   {
     "speaker": "seaglass",
-    "speakerIds": [
-      "resident:seaglass"
-    ],
+    "speakerIds": ["resident:seaglass"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I came for a peaceful seaside stroll. I might stay for the sunset.",
     "spoken": "I came for a peaceful seaside stroll. I might stay for the sunset.",
@@ -694,9 +628,7 @@
   },
   {
     "speaker": "seaglass",
-    "speakerIds": [
-      "resident:seaglass"
-    ],
+    "speakerIds": ["resident:seaglass"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "Every bit of sea glass was once something quite different. The sea makes lovely surprises.",
     "spoken": "Every bit of sea glass was once something quite different. The sea makes lovely surprises.",
@@ -715,9 +647,7 @@
   },
   {
     "speaker": "shellby",
-    "speakerIds": [
-      "resident:shellby"
-    ],
+    "speakerIds": ["resident:shellby"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "Catch some air on your board, then try a trick. A good landing gives you a boost!",
     "spoken": "Catch some air on your board, then try a trick. A good landing gives you a boost!",
@@ -736,9 +666,7 @@
   },
   {
     "speaker": "shellby",
-    "speakerIds": [
-      "resident:shellby"
-    ],
+    "speakerIds": ["resident:shellby"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "The race records board shows how you are doing in all four events.",
     "spoken": "The race records board shows how you are doing in all four events.",
@@ -757,9 +685,7 @@
   },
   {
     "speaker": "shellby",
-    "speakerIds": [
-      "resident:shellby"
-    ],
+    "speakerIds": ["resident:shellby"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "Welcome to the Beach Cup! Two races on the sand, two out on the waves.",
     "spoken": "Welcome to the Beach Cup! Two races on the sand, two out on the waves.",
@@ -778,9 +704,7 @@
   },
   {
     "speaker": "splash",
-    "speakerIds": [
-      "resident:splash"
-    ],
+    "speakerIds": ["resident:splash"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "Sandy made up the rules and I forgot them already.",
     "spoken": "Sandy made up the rules and I forgot them already.",
@@ -799,9 +723,7 @@
   },
   {
     "speaker": "splash",
-    "speakerIds": [
-      "resident:splash"
-    ],
+    "speakerIds": ["resident:splash"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "You cannot catch me! Unless I stop for a shell, which happens quite a lot.",
     "spoken": "You cannot catch me! Unless I stop for a shell, which happens quite a lot.",
@@ -820,9 +742,7 @@
   },
   {
     "speaker": "sundae",
-    "speakerIds": [
-      "resident:sundae"
-    ],
+    "speakerIds": ["resident:sundae"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "My sandcastle needs seven towers. And a very tiny unicorn door!",
     "spoken": "My sandcastle needs seven towers. And a very tiny unicorn door!",
@@ -841,9 +761,7 @@
   },
   {
     "speaker": "sundae",
-    "speakerIds": [
-      "resident:sundae"
-    ],
+    "speakerIds": ["resident:sundae"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "Splash and Sandy are so fast! I am making shapes in the sand instead.",
     "spoken": "Splash and Sandy are so fast! I am making shapes in the sand instead.",
@@ -862,9 +780,7 @@
   },
   {
     "speaker": "sunny",
-    "speakerIds": [
-      "resident:sunny"
-    ],
+    "speakerIds": ["resident:sunny"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "I can help you choose a race or catch up on the Cup.",
     "spoken": "I can help you choose a race or catch up on the Cup.",
@@ -883,9 +799,7 @@
   },
   {
     "speaker": "sunny",
-    "speakerIds": [
-      "resident:sunny"
-    ],
+    "speakerIds": ["resident:sunny"],
     "source": "src/game/population/R6RaceHubResidents.ts",
     "text": "Welcome! Pick a gate and give it a go.",
     "spoken": "Welcome! Pick a gate and give it a go.",
@@ -904,9 +818,7 @@
   },
   {
     "speaker": "sunpetal",
-    "speakerIds": [
-      "resident:sunpetal"
-    ],
+    "speakerIds": ["resident:sunpetal"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "The village beds drink a surprising amount of water. I think the flowers are showing off.",
     "spoken": "The village beds drink a surprising amount of water. I think the flowers are showing off.",
@@ -925,9 +837,7 @@
   },
   {
     "speaker": "sunpetal",
-    "speakerIds": [
-      "resident:sunpetal"
-    ],
+    "speakerIds": ["resident:sunpetal"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "Muddy boots by the door means it was a productive day. Very muddy boots means I forgot the stepping stones again.",
     "spoken": "Muddy boots by the door means it was a productive day. Very muddy boots means I forgot the stepping stones again.",
@@ -946,9 +856,7 @@
   },
   {
     "speaker": "sunpetal",
-    "speakerIds": [
-      "resident:sunpetal"
-    ],
+    "speakerIds": ["resident:sunpetal"],
     "source": "src/game/population/R6SupportingResidentContent.ts",
     "text": "I save the nicest seeds for little corners nobody expects to find flowers in.",
     "spoken": "I save the nicest seeds for little corners nobody expects to find flowers in.",

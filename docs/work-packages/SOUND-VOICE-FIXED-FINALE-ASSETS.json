@@ -1,9 +1,7 @@
 [
   {
     "speaker": "bean",
-    "speakerIds": [
-      "resident:bean"
-    ],
+    "speakerIds": ["resident:bean"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "Which colour would you choose? I like the purple one. First place in the Grand Final earns the Champion Unicart.",
     "spoken": "Which colour would you choose? I like the purple one. First place in the Grand Final earns the Champion Unicart.",
@@ -22,9 +20,7 @@
   },
   {
     "speaker": "bean",
-    "speakerIds": [
-      "resident:bean"
-    ],
+    "speakerIds": ["resident:bean"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "That’s the Champion Unicart you earned at the Grand Final. It’s already in your Bag. Visit Bean to change the paint and accessories.",
     "spoken": "That’s the Champion Unicart you earned at the Grand Final. It’s already in your Bag. Visit Bean to change the paint and accessories.",
@@ -43,9 +39,7 @@
   },
   {
     "speaker": "bean",
-    "speakerIds": [
-      "resident:bean"
-    ],
+    "speakerIds": ["resident:bean"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "Here are the Blossom, Crystal and Golden display karts. Win the Valley Grand Final and your Champion Unicart will take pride of place beside them.",
     "spoken": "Here are the Blossom, Crystal and Golden display karts. Win the Valley Grand Final and your Champion Unicart will take pride of place beside them.",
@@ -64,9 +58,7 @@
   },
   {
     "speaker": "breeze",
-    "speakerIds": [
-      "resident:breeze"
-    ],
+    "speakerIds": ["resident:breeze"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "Gallop, surf and drive! I have been practising all three.",
     "spoken": "Gallop, surf and drive! I have been practising all three.",
@@ -85,9 +77,7 @@
   },
   {
     "speaker": "breeze",
-    "speakerIds": [
-      "resident:breeze"
-    ],
+    "speakerIds": ["resident:breeze"],
     "source": "src/game/world/GrandFinalRailArt.ts",
     "text": "Ready for the biggest race in the Valley? Good luck!",
     "spoken": "Ready for the biggest race in the Valley? Good luck!",
@@ -106,9 +96,7 @@
   },
   {
     "speaker": "cinnamon",
-    "speakerIds": [
-      "resident:cinnamon"
-    ],
+    "speakerIds": ["resident:cinnamon"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?",
     "spoken": "Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?",
@@ -127,9 +115,7 @@
   },
   {
     "speaker": "clover",
-    "speakerIds": [
-      "resident:clover"
-    ],
+    "speakerIds": ["resident:clover"],
     "source": "src/game/world/GrandFinalRailArt.ts",
     "text": "Galloping, surfing and driving in one race. I cannot wait!",
     "spoken": "Galloping, surfing and driving in one race. I cannot wait!",
@@ -148,9 +134,7 @@
   },
   {
     "speaker": "clover",
-    "speakerIds": [
-      "resident:clover"
-    ],
+    "speakerIds": ["resident:clover"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "I like to explore the village before the starting bell. Good luck!",
     "spoken": "I like to explore the village before the starting bell. Good luck!",
@@ -169,9 +153,7 @@
   },
   {
     "speaker": "copper",
-    "speakerIds": [
-      "resident:copper"
-    ],
+    "speakerIds": ["resident:copper"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "The Return Express will be here whenever you are ready.",
     "spoken": "The Return Express will be here whenever you are ready.",
@@ -190,9 +172,7 @@
   },
   {
     "speaker": "coral",
-    "speakerIds": [
-      "resident:coral"
-    ],
+    "speakerIds": ["resident:coral"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "The surfing stage will be amazing. Good luck!",
     "spoken": "The surfing stage will be amazing. Good luck!",
@@ -211,9 +191,7 @@
   },
   {
     "speaker": "daisy",
-    "speakerIds": [
-      "resident:daisy"
-    ],
+    "speakerIds": ["resident:daisy"],
     "source": "src/game/scenes/RainbowRunEntryScene.ts",
     "text": "The Cup standings will start once you finish your first event.",
     "spoken": "The Cup standings will start once you finish your first event.",
@@ -232,9 +210,7 @@
   },
   {
     "speaker": "daisy",
-    "speakerIds": [
-      "resident:daisy"
-    ],
+    "speakerIds": ["resident:daisy"],
     "source": "src/game/scenes/RainbowRunEntryScene.ts",
     "text": "Try both Meadow races. Every finish gets you closer to the Crystal Cup.",
     "spoken": "Try both Meadow races. Every finish gets you closer to the Crystal Cup.",
@@ -253,9 +229,7 @@
   },
   {
     "speaker": "daisy",
-    "speakerIds": [
-      "resident:daisy"
-    ],
+    "speakerIds": ["resident:daisy"],
     "source": "src/game/scenes/RainbowRunEntryScene.ts",
     "text": "It’s a tie at the top! The Cup board has everyone’s points.",
     "spoken": "It’s a tie at the top! The Cup board has everyone’s points.",
@@ -274,9 +248,7 @@
   },
   {
     "speaker": "echo",
-    "speakerIds": [
-      "resident:echo"
-    ],
+    "speakerIds": ["resident:echo"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "Listen to everyone cheering at the stadium.",
     "spoken": "Listen to everyone cheering at the stadium.",
@@ -295,9 +267,7 @@
   },
   {
     "speaker": "fern",
-    "speakerIds": [
-      "resident:fern"
-    ],
+    "speakerIds": ["resident:fern"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "Look at that enormous trophy! I wonder who will win.",
     "spoken": "Look at that enormous trophy! I wonder who will win.",
@@ -316,9 +286,7 @@
   },
   {
     "speaker": "hornsmith",
-    "speakerIds": [
-      "resident:hornsmith"
-    ],
+    "speakerIds": ["resident:hornsmith"],
     "source": "src/game/scenes/CrystalGrottoScene.ts",
     "text": "The door is stuck. Please try again.",
     "spoken": "The door is stuck. Please try again.",
@@ -337,9 +305,7 @@
   },
   {
     "speaker": "juniper",
-    "speakerIds": [
-      "resident:juniper"
-    ],
+    "speakerIds": ["resident:juniper"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "All the regional flags look magnificent together.",
     "spoken": "All the regional flags look magnificent together.",
@@ -358,9 +324,7 @@
   },
   {
     "speaker": "luma",
-    "speakerIds": [
-      "character:luma"
-    ],
+    "speakerIds": ["character:luma"],
     "source": "src/game/story/LumaCompanionWorldManager.ts",
     "text": "Lum… Luma!",
     "spoken": "Lum… Luma!",
@@ -379,9 +343,7 @@
   },
   {
     "speaker": "maple",
-    "speakerIds": [
-      "resident:maple"
-    ],
+    "speakerIds": ["resident:maple"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "Cinnamon brought berry buns to the Victory Café. Just follow the lit door!",
     "spoken": "Cinnamon brought berry buns to the Victory Café. Just follow the lit door!",
@@ -400,9 +362,7 @@
   },
   {
     "speaker": "marina",
-    "speakerIds": [
-      "resident:marina"
-    ],
+    "speakerIds": ["resident:marina"],
     "source": "src/game/population/AmbientPopulationWorldManager.ts",
     "text": "The boat is not ready to go yet, but you can buy one advance ticket for 5 Shimmers. Keep it until we sail!",
     "spoken": "The boat is not ready to go yet, but you can buy one advance ticket for 5 Shimmers. Keep it until we sail!",
@@ -421,9 +381,7 @@
   },
   {
     "speaker": "marina",
-    "speakerIds": [
-      "resident:marina"
-    ],
+    "speakerIds": ["resident:marina"],
     "source": "src/game/population/AmbientPopulationWorldManager.ts",
     "text": "Here is your ticket! It is safe in your bag. See you when the ferry opens!",
     "spoken": "Here is your ticket! It is safe in your bag. See you when the ferry opens!",
@@ -442,9 +400,7 @@
   },
   {
     "speaker": "marina",
-    "speakerIds": [
-      "resident:marina"
-    ],
+    "speakerIds": ["resident:marina"],
     "source": "src/game/population/AmbientPopulationWorldManager.ts",
     "text": "You need 5 Shimmers for a ticket. No worries, enjoy the beach!",
     "spoken": "You need 5 Shimmers for a ticket. No worries, enjoy the beach!",
@@ -463,9 +419,7 @@
   },
   {
     "speaker": "poppy",
-    "speakerIds": [
-      "resident:poppy"
-    ],
+    "speakerIds": ["resident:poppy"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "We came to cheer on the champions!",
     "spoken": "We came to cheer on the champions!",
@@ -484,9 +438,7 @@
   },
   {
     "speaker": "quill",
-    "speakerIds": [
-      "resident:quill"
-    ],
+    "speakerIds": ["resident:quill"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "The Athletes Clubhouse is a lovely place to meet new friends.",
     "spoken": "The Athletes Clubhouse is a lovely place to meet new friends.",
@@ -505,9 +457,7 @@
   },
   {
     "speaker": "sandy",
-    "speakerIds": [
-      "resident:sandy"
-    ],
+    "speakerIds": ["resident:sandy"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "Have a look at the Unicarts before you race.",
     "spoken": "Have a look at the Unicarts before you race.",
@@ -526,9 +476,7 @@
   },
   {
     "speaker": "seaglass",
-    "speakerIds": [
-      "resident:seaglass"
-    ],
+    "speakerIds": ["resident:seaglass"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "There are so many talented racers here from beyond the Valley.",
     "spoken": "There are so many talented racers here from beyond the Valley.",
@@ -547,9 +495,7 @@
   },
   {
     "speaker": "skipper",
-    "speakerIds": [
-      "resident:skipper"
-    ],
+    "speakerIds": ["resident:skipper"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "You made it all the way from the Beach. I am proud of you!",
     "spoken": "You made it all the way from the Beach. I am proud of you!",
@@ -568,9 +514,7 @@
   },
   {
     "speaker": "splash",
-    "speakerIds": [
-      "resident:splash"
-    ],
+    "speakerIds": ["resident:splash"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "Welcome back, Champion of the Valley! That golden Cup is yours to be proud of.",
     "spoken": "Welcome back, Champion of the Valley! That golden Cup is yours to be proud of.",
@@ -589,9 +533,7 @@
   },
   {
     "speaker": "splash",
-    "speakerIds": [
-      "resident:splash"
-    ],
+    "speakerIds": ["resident:splash"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "Four Cups, four places: Rainbow Meadow, Crystal Brook, Whispering Woods and Starlight Beach. Finish all sixteen events to ride the Express.",
     "spoken": "Four Cups, four places: Rainbow Meadow, Crystal Brook, Whispering Woods and Starlight Beach. Finish all sixteen events to ride the Express.",
@@ -610,9 +552,7 @@
   },
   {
     "speaker": "splash",
-    "speakerIds": [
-      "resident:splash"
-    ],
+    "speakerIds": ["resident:splash"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "You finished the Grand Final! All three stages. Fancy another lap sometime?",
     "spoken": "You finished the Grand Final! All three stages. Fancy another lap sometime?",
@@ -631,9 +571,7 @@
   },
   {
     "speaker": "splash",
-    "speakerIds": [
-      "resident:splash"
-    ],
+    "speakerIds": ["resident:splash"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "Hello, finalist! First you gallop, then you surf, and then you drive. I’ll be cheering for you!",
     "spoken": "Hello, finalist! First you gallop, then you surf, and then you drive. I’ll be cheering for you!",
@@ -652,9 +590,7 @@
   },
   {
     "speaker": "starling",
-    "speakerIds": [
-      "resident:starling"
-    ],
+    "speakerIds": ["resident:starling"],
     "source": "src/game/scenes/StarlightArcadeScene.ts",
     "text": "Welcome to Starlight Arcade! What can I do for you?",
     "spoken": "Welcome to Starlight Arcade! What can I do for you?",
@@ -673,9 +609,7 @@
   },
   {
     "speaker": "sunny",
-    "speakerIds": [
-      "resident:sunny"
-    ],
+    "speakerIds": ["resident:sunny"],
     "source": "src/game/scenes/RainbowRunEntryScene.ts",
     "text": "At Sunrise Sprint, jump a little before you reach a log.",
     "spoken": "At Sunrise Sprint, jump a little before you reach a log.",
@@ -694,9 +628,7 @@
   },
   {
     "speaker": "sunny",
-    "speakerIds": [
-      "resident:sunny"
-    ],
+    "speakerIds": ["resident:sunny"],
     "source": "src/game/scenes/RainbowRunEntryScene.ts",
     "text": "The Cup standings will start once you finish your first event.",
     "spoken": "The Cup standings will start once you finish your first event.",
@@ -715,9 +647,7 @@
   },
   {
     "speaker": "sunny",
-    "speakerIds": [
-      "resident:sunny"
-    ],
+    "speakerIds": ["resident:sunny"],
     "source": "src/game/scenes/RainbowRunEntryScene.ts",
     "text": "It’s a tie at the top! The Cup board has everyone’s points.",
     "spoken": "It’s a tie at the top! The Cup board has everyone’s points.",
@@ -736,9 +666,7 @@
   },
   {
     "speaker": "tansy",
-    "speakerIds": [
-      "resident:tansy"
-    ],
+    "speakerIds": ["resident:tansy"],
     "source": "src/game/world/GrandFinalVillageArt.ts",
     "text": "Welcome! Every champion gets a warm welcome here.",
     "spoken": "Welcome! Every champion gets a warm welcome here.",
@@ -757,9 +685,7 @@
   },
   {
     "speaker": "velvet",
-    "speakerIds": [
-      "resident:velvet"
-    ],
+    "speakerIds": ["resident:velvet"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "Welcome to the village! The stadium is north, past the big gold trophy. The Return Express is south, at the station.",
     "spoken": "Welcome to the village! The stadium is north, past the big gold trophy. The Return Express is south, at the station.",
@@ -778,9 +704,7 @@
   },
   {
     "speaker": "velvet",
-    "speakerIds": [
-      "resident:velvet"
-    ],
+    "speakerIds": ["resident:velvet"],
     "source": "src/game/world/GrandFinalRooms.ts",
     "text": "The stadium is north, past the big gold trophy. The Return Express is south, at the station.",
     "spoken": "The stadium is north, past the big gold trophy. The Return Express is south, at the station.",
