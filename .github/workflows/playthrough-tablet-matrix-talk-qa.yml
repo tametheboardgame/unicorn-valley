@@ -1,0 +1,27 @@
+name: PT03 tablet matrix explicit Talk exact QA
+on:
+  push:
+    branches: [agent/playthrough-tablet-matrix-talk-qa-20270102]
+jobs:
+  native-tablet-matrix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a3818aca68357f1947acf51775b2c844ae88483e
+      - run: test "$(git rev-parse HEAD)" = "a3818aca68357f1947acf51775b2c844ae88483e"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx biome format tests/play/r6.5-wp18i-concept-ui.spec.ts
+      - run: npm run typecheck
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/r6.5-wp18i-concept-ui.spec.ts --grep "keeps the concept composition contained|renders explicit Talk" --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tablet-matrix-talk-evidence
+          path: playtest-artifacts
