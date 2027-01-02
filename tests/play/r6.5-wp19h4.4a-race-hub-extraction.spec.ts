@@ -1,3 +1,4 @@
+import { pointerWorldPoint } from '../support/starlightWorld';
 import { NOVA_STORY_COPY } from '../../src/game/story/NovaStoryCopy';
 import {
   expectStoryRepairVoice,
@@ -200,12 +201,18 @@ test('H4.4A walks through the Meadow/Hub gateway in both directions', async ({ p
   // Walk through the authored north boundary. This is independent of the nearby
   // explicit Enter Race Hub prompt and is preserved by the H4.7 replacement owner.
   const gate = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance;
-  await positionPlayer(page, 'RainbowMeadowScene', gate.position.x, gate.position.y);
-  await waitForScene(page, 'RainbowRunEntryScene');
+  await positionPlayer(page, 'RainbowMeadowScene', gate.approach.x, gate.approach.y);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForScene(page, 'RainbowRunEntryScene');
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
   await waitForNamedObject(page, 'RainbowRunEntryScene', PLAYER_NAME);
 
   const exit = RAINBOW_RUN_HUB_LAYOUT.meadowExit.walkThroughPosition;
-  await positionPlayer(page, 'RainbowRunEntryScene', exit.x, exit.y);
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
+  await pointerWorldPoint(page, 'RainbowRunEntryScene', exit);
   await waitForScene(page, 'RainbowMeadowScene');
   await waitForNamedObject(page, 'RainbowMeadowScene', PLAYER_NAME);
 
@@ -482,7 +489,7 @@ test('PT03 a released legacy gateway key allows an intentional fresh clubhouse c
           const motion = window.__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(
             ${JSON.stringify(hub)}, 'world-player-unicorn');
           const bounds = document.querySelector('#game-container canvas')?.getBoundingClientRect();
-          if (!motion || !bounds) {
+          if (!motion || !bounds || document.querySelector('.world-door-transition')) {
             if (performance.now() >= deadline) return resolve(null);
             requestAnimationFrame(observe);
             return;

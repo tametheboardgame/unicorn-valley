@@ -297,7 +297,14 @@ export class WorldInteractionCoordinator {
       state.preferredTargetId = null;
       state.automaticTargetId = null;
       state.pointer.setButton('INTERACT', false);
-      this.syncDirectZones(state, targets, null);
+      // Prepare the arriving scene's real hit zones while its loading overlay
+      // still blocks all input. The first visible ready frame must accept a
+      // deliberate painted-door tap, not treat it as anonymous ground walking.
+      this.syncDirectZones(
+        state,
+        targets,
+        isWorldDoorTransitionActive(state.scene) ? player : null,
+      );
       return keyboardInteractionRequested;
     }
 

@@ -364,27 +364,58 @@ test('PT03 lateral movement passes a clubhouse doorway; only deliberate Up enter
   const hub = 'RainbowRunEntryScene';
   await resume(page, 'location:rainbow-run-hub');
   await groundWalk(page, hub, { x: 950, y: 940 });
-  const movement = async (key: string, x: number) => {
-    await page.keyboard.down(key);
+  const cdp = await page.context().newCDPSession(page);
+  const movement = async (key: 'ArrowLeft' | 'ArrowRight', x: number) => {
+    const params = { key, code: key, windowsVirtualKeyCode: key === 'ArrowLeft' ? 37 : 39 };
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', ...params });
     try {
-      await page.waitForFunction(
-        ({ scene, target }) => {
-          const motion = (
-            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionProbe }
-          ).__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(scene, 'world-player-unicorn');
-          return !!motion && Math.abs(motion.x - target) <= 12;
-        },
-        { scene: hub, target: x },
-        { timeout: 12_000, polling: 50 },
-      );
+      // Sample real motion each browser frame and use a monotonic crossing,
+      // not a narrow equality probe that a fast unicorn can step over.
+      const crossed = await cdp.send('Runtime.evaluate', {
+        expression: `new Promise(resolve => {
+          const deadline = performance.now() + 12000;
+          const frame = () => {
+            const motion = window.__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(
+              ${JSON.stringify(hub)}, 'world-player-unicorn');
+            if (motion && (${key === 'ArrowRight' ? 'motion.x >= ' : 'motion.x <= '}${x}))
+              return resolve(true);
+            if (performance.now() >= deadline) return resolve(false);
+            requestAnimationFrame(frame);
+          };
+          frame();
+        })`,
+        awaitPromise: true,
+        returnByValue: true,
+      });
+      expect(crossed.result.value).toBe(true);
     } finally {
-      await page.keyboard.up(key);
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...params });
     }
   };
-  // Both lateral directions physically pass through the old radial trigger.
-  await movement('ArrowRight', 1240);
-  await waitForNamedObject(page, hub, 'rainbow-run-hub:clubhouse');
-  await movement('ArrowLeft', 1100);
+  try {
+    // Both lateral directions traverse the old radial threshold completely.
+    await movement('ArrowRight', 1240);
+    await waitForNamedObject(page, hub, 'rainbow-run-hub:clubhouse');
+    await movement('ArrowLeft', 950);
+    await waitForNamedObject(page, hub, 'rainbow-run-hub:clubhouse');
+    // Stop within the physical threshold, rather than teleporting onto it.
+    await movement('ArrowRight', 1090);
+  } finally {
+    await cdp.detach();
+  }
+  await page.waitForFunction(
+    () => {
+      const motion = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionProbe }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(
+        'RainbowRunEntryScene',
+        'world-player-unicorn',
+      );
+      return !!motion && motion.speed < 5 && Math.hypot(motion.x - 1100, motion.y - 940) <= 34;
+    },
+    undefined,
+    { timeout: 12000 },
+  );
   await waitForNamedObject(page, hub, 'rainbow-run-hub:clubhouse');
   await expect(page.locator('.world-door-transition')).toHaveCount(0);
   // Now turn into the entrance while physically standing in the threshold.
