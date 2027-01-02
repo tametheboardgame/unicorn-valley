@@ -87,6 +87,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/cup-race-expansion.spec.ts',
     'tests/play/r6.5-wp9-starlight-beach-core.spec.ts',
     'tests/play/progression-grand-final.spec.ts',
+    'tests/play/playthrough-grand-final-active-food.spec.ts',
     'tests/play/r6.5-wp19-starlight-arcade.spec.ts',
     'tests/play/race-rider-trial-preview.spec.ts',
     'tests/play/podium-grand-final-preview.spec.ts',
@@ -105,6 +106,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6.5-wp19-starlight-arcade.spec.ts',
     'tests/play/r6.5-wp14-repeatable-activities.spec.ts',
     'tests/play/r6.5-wp18e-bag-map-food.spec.ts',
+    'tests/play/playthrough-grand-final-active-food.spec.ts',
     'tests/play/r6-wp6.18d1-sunbeam-shops.spec.ts',
     'tests/play/ef3-4b-bakery-sales.spec.ts',
     'tests/play/playthrough-npc-dialogue.spec.ts',
@@ -232,6 +234,7 @@ export const OWNERSHIP_MAP = Object.freeze([
     sourceGlobs: [
       'src/game/racing/**',
       'src/game/scenes/RaceScene.ts',
+      'src/game/scenes/GrandFinalRaceScene.ts',
       'src/game/scenes/NovaTutorialRaceScene.ts',
       'src/game/scenes/RainbowRunEntryScene.ts',
       'src/game/scenes/RiderTrialScene.ts',

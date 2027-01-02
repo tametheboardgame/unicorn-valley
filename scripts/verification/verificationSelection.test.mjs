@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { buildContractInventory, inspectContractInventory } from './contractInventory.mjs';
 import { matchesGlob, selectVerificationOwnership } from './verificationOwnership.mjs';
 import { buildVerificationSelection } from './verificationSelection.mjs';
-import { buildContractInventory, inspectContractInventory } from './contractInventory.mjs';
 
 test('ownership glob matching is path-aware and supports recursive globs', () => {
   assert.equal(matchesGlob('src/game/audio/AudioSettings.ts', 'src/game/audio/**'), true);
@@ -81,6 +81,8 @@ test('playthrough repair browser contracts are selected from their runtime owner
       ['story-repair-pip-voice', 'sidequest-repair', 'podium-grand-final-preview'],
     ],
     ['src/game/racing/PodiumAnnouncer.ts', ['podium-grand-final-preview']],
+    ['src/game/scenes/GrandFinalRaceScene.ts', ['playthrough-grand-final-active-food']],
+    ['src/game/scenes/InventoryScene.ts', ['playthrough-grand-final-active-food']],
   ];
   for (const [source, specs] of projections) {
     const plan = buildVerificationSelection([source]);
