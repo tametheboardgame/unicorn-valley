@@ -397,7 +397,10 @@ function paint(
   }
   ctx.drawImage(maneArt, maneX, maneY, mane.width, mane.height);
   if (role === 'monocle') paintMonocle(ctx, ...LENS_CENTRES[view]);
-  if (role === 'baker') paintChefHat(ctx, eye[0] - 24, eye[1] - 22);
+  // The first painted mane pixels sit below the tile's transparent top edge.
+  // Seat the hat band onto the hair, still behind the horn, rather than floating
+  // above that transparent edge. Its anchor follows each pose's eye as before.
+  if (role === 'baker') paintChefHat(ctx, eye[0] - 24, eye[1] - 10);
 
   if (accessory === 'flower' || accessory === 'bow')
     part(accessory, eye[0] - 36, eye[1] - 15, ...ACCESSORY_SIZE[accessory]);
