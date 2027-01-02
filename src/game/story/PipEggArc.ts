@@ -181,7 +181,7 @@ export function getValleyLightsEggClue(save: SaveGame | null): string | null {
     return 'Go through the open Crystal Grotto arch. The egg needs the song from the crystals inside.';
   }
   if (save.quests.byQuestId[ECHO_CRYSTAL_SONG_QUEST_ID]?.status === 'active') {
-    return 'Go to the musical arch in Crystal Brook. Make your first Crystalarium offering to open the Grotto.';
+    return 'Go inside the Crystal Grotto in Crystal Brook. Make your first Crystalarium offering at the table, then play the song with Echo.';
   }
   return 'The Hollow Tree’s light woke the egg. Find Echo in Crystal Brook, east of Rainbow Meadow.';
 }

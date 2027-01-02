@@ -8,6 +8,10 @@ import {
   ECHO_CRYSTAL_CHIME_ITEM_ID,
   ECHO_CRYSTAL_SONG_QUEST_ID,
 } from '../../src/content/r6CrystalBrookDepthContent';
+import {
+  CRYSTALARIUM_TABLE_APPROACH,
+  GROTTO_EXIT,
+} from '../../src/game/world/MicroLocationTraversalMaps';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../src/content/r6GladeHomeContent';
 import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
@@ -92,7 +96,9 @@ test('Crystal Brook exposes repeated non-race curiosity and an Echo resident', a
   expect(depthObjects.some(({ name }) => name === 'brook-depth:waterfall-mist')).toBe(true);
   expect(depthObjects.some(({ name }) => name === 'brook-depth:reflection-pool')).toBe(true);
   expect(depthObjects.some(({ name }) => name === 'brook-depth:singing-crystals')).toBe(true);
-  expect(depthObjects.length).toBeGreaterThanOrEqual(9);
+  expect(depthObjects.some(({ name }) => name === 'brook-depth:crystalarium-nursery')).toBe(false);
+  expect(depthObjects.some(({ name }) => name === 'brook-depth:crystalarium-garden')).toBe(true);
+  expect(depthObjects.length).toBeGreaterThanOrEqual(8);
   expect(brook.objects.some(({ name }) => name === 'supporting-resident:resident:echo')).toBe(true);
 });
 
@@ -133,10 +139,10 @@ test('Crystal Grotto is a real movable micro-location with three authored notes'
   expect(await isNamedObjectVisible(page, scene, 'hornsmith-door')).toBe(true);
 });
 
-test('Echo’s song opens the Grotto, awards the chime and stays complete after reload', async ({
+test('Echo opens the Grotto table for the first offering, then the song awards the chime and survives reload', async ({
   page,
 }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(150_000);
   const brook = 'CrystalBrookScene';
   const opening = 'CrystalariumActivityScene';
   const grotto = 'CrystalGrottoScene';
@@ -174,6 +180,10 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
         )?.text,
     )
     .toBe('Listen at the sealed arch');
+  await page.keyboard.press('KeyE');
+  await expect.poll(async () => (await getDiagnosticSnapshot(page)).activeScenes).toContain(brook);
+  expect((await getDiagnosticSnapshot(page)).activeScenes).not.toContain(opening);
+  expect((await getDiagnosticSnapshot(page)).activeScenes).not.toContain(grotto);
 
   await waitForNamedObject(page, brook, 'supporting-resident:resident:echo');
   const echo = (await sceneSnapshot(page, brook)).objects.find(
@@ -213,6 +223,24 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
           ({ name }) => name === 'exploration-interaction-prompt-label',
         )?.text,
     )
+    .toBe('Go inside');
+  await holdKeyUntil('KeyE', () => waitForScene(page, grotto));
+  expect(await isNamedObjectVisible(page, grotto, 'supporting-resident:resident:echo')).toBe(false);
+  expect(
+    await page.evaluate(
+      (flag) => JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}').world?.flags[flag],
+      CRYSTAL_GROTTO_OPEN_FLAG,
+    ),
+  ).not.toBe(true);
+  const approach = CRYSTALARIUM_TABLE_APPROACH;
+  await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', approach.x, approach.y);
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, grotto)).objects.find(
+          ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+        )?.text,
+    )
     .toBe('Make an offering');
   await holdKeyUntil('KeyE', () => waitForScene(page, opening));
   const board = page.locator('[data-crystalarium-live="true"]');
@@ -229,31 +257,18 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
       }),
     )
     .toBe(1);
-  const returnToBrook = board.getByRole('button', { name: 'Back to the Brook' });
-  await expect(returnToBrook).toBeVisible();
+  const returnToGrotto = board.getByRole('button', { name: 'Back to the Grotto' });
+  await expect(returnToGrotto).toBeVisible();
   // The pale success panel must not lend its dark text colour to the dark button.
-  await expect(returnToBrook).toHaveCSS('color', 'rgb(255, 244, 203)');
-  await expect(returnToBrook).toHaveCSS('background-color', 'rgb(25, 70, 106)');
-  await expect(returnToBrook).toHaveCSS('min-height', '48px');
-  await returnToBrook.hover();
-  await expect(returnToBrook).toHaveCSS('color', 'rgb(20, 43, 66)');
-  await expect(returnToBrook).toHaveCSS('background-color', 'rgb(255, 228, 160)');
-  await returnToBrook.click();
+  await expect(returnToGrotto).toHaveCSS('color', 'rgb(255, 244, 203)');
+  await expect(returnToGrotto).toHaveCSS('background-color', 'rgb(25, 70, 106)');
+  await expect(returnToGrotto).toHaveCSS('min-height', '48px');
+  await returnToGrotto.hover();
+  await expect(returnToGrotto).toHaveCSS('color', 'rgb(20, 43, 66)');
+  await expect(returnToGrotto).toHaveCSS('background-color', 'rgb(255, 228, 160)');
+  await returnToGrotto.click();
 
-  await waitForScene(page, brook);
-  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
-  await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, brook)).objects.find(
-          ({ name }) => name === 'exploration-interaction-prompt-label',
-        )?.text,
-    )
-    .toBe('Go inside');
-  await expect
-    .poll(() => isNamedObjectVisible(page, brook, 'supporting-resident:resident:echo'))
-    .toBe(false);
-  await holdKeyUntil('KeyE', () => waitForScene(page, grotto));
+  await waitForScene(page, grotto);
   await waitForNamedObject(page, grotto, 'supporting-resident:resident:echo');
   const getStoryState = () =>
     page.evaluate(
@@ -341,6 +356,29 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(true);
 
   expect(await jewels()).toEqual(['low', 'bright', 'bell']);
+  await setArcadeSpritePosition(
+    page,
+    grotto,
+    'world-player-unicorn',
+    GROTTO_EXIT.approachPosition.x,
+    GROTTO_EXIT.approachPosition.y,
+  );
+  await holdKeyUntil('KeyE', () => waitForScene(page, brook));
+  await expect
+    .poll(() => isNamedObjectVisible(page, brook, 'supporting-resident:resident:echo'))
+    .toBe(false);
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY);
+  await expect
+    .poll(
+      async () =>
+        (await sceneSnapshot(page, brook)).objects.find(
+          ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+        )?.text,
+    )
+    .toBe('Go inside');
+  await holdKeyUntil('KeyE', () => waitForScene(page, grotto));
+  await waitForNamedObject(page, grotto, 'supporting-resident:resident:echo');
+  await expect.poll(getStoryState).toEqual({ open: true, progress: 'completed', chimes: 1 });
   const cottage = 'CottageInteriorScene';
   await startScene(page, cottage, { playerPosition: { x: 520, y: 885 } });
   await waitForNamedObject(page, cottage, 'cottage-story:egg-nest:cracking');

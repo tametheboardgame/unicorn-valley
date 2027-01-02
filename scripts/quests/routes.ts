@@ -225,11 +225,12 @@ export const questRoutes: readonly QuestRoute[] = [
   {
     id: 'quest:echo-crystal-song',
     evidence:
-      'Chromium verified the sealed door, Echo conversation, first Crystalarium offering, notes, chime reward and reload on a fresh quest state. The test positions the player at interactions.',
+      'Native browser contract: sealed door, Echo conversation, entry to the Grotto table, first offering, notes, chime reward and reload. The test positions the player at interactions.',
     areas: ['Crystal Brook', 'Crystal Grotto'],
-    start: 'Talk to Echo near the arch, then play Crystalarium and make your first offering.',
+    start:
+      'Talk to Echo near the arch, enter the Grotto and make your first Crystalarium offering at the table.',
     outcome:
-      'The offering opens the arch. Find Echo inside, then play the blue, aqua and lavender notes in order to light the Grotto.',
+      'The offering wakes the song. Find Echo by the pool, then play the blue, aqua and lavender notes in order to light the Grotto.',
     sources: [
       'src/game/story/CrystalGrottoStoryService.ts',
       'src/game/minigames/crystalarium/CrystalariumWorldOutcome.ts',
@@ -238,13 +239,13 @@ export const questRoutes: readonly QuestRoute[] = [
   {
     id: 'unlock:crystal-grotto',
     evidence:
-      'Chromium verified that making the first adventure offering opens the arch and that the door flag survives reload.',
+      'Native browser contract: the first Echo conversation allows entry, and the saved first offering unlocks the notes. The original resonance flag and legacy access survive reload.',
     title: 'Crystal Grotto door',
     kind: 'unlock',
     areas: ['Crystal Brook', 'Crystal Grotto'],
     start: 'Check the Grotto door after Echo starts the Crystal Song.',
     outcome:
-      'Make the first Crystalarium offering on the adventure board to open the Grotto. Earlier compatible adventure saves can retain access through legacy evidence.',
+      'Echo opens physical access to the Grotto so the first offering can be made inside. Earlier adventure saves retain access through legacy evidence.',
     sources: [
       'src/game/world/CrystalBrookDepthWorldManager.ts',
       'src/game/minigames/crystalarium/CrystalariumGrottoGate.ts',
@@ -253,7 +254,7 @@ export const questRoutes: readonly QuestRoute[] = [
       {
         id: 'quest:echo-crystal-song',
         condition:
-          'Talk to Echo to reveal the offering. Echo and the numbered notes will be inside once it opens.',
+          'Talk to Echo to enter; complete the offering at the Grotto table to begin the numbered notes.',
       },
     ],
   },

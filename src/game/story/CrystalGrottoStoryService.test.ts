@@ -42,10 +42,10 @@ function createHarness() {
         gameId: 'crystalarium',
         source: 'world',
         variantId: 'opening-melody',
-        returnTarget: { sceneKey: 'CrystalBrookScene', mode: 'resume' },
+        returnTarget: { sceneKey: 'CrystalGrottoScene', mode: 'start' },
         worldContext: {
-          locationId: 'crystal-brook',
-          interactionId: 'crystal-grotto',
+          locationId: 'crystal-grotto',
+          interactionId: 'crystalarium-altar',
           questContext: ECHO_CRYSTAL_SONG_QUEST_ID,
         },
       }),
@@ -68,11 +68,14 @@ function createHarness() {
 }
 
 describe('Crystal Grotto story service', () => {
-  it('keeps the entrance sealed until the first offering succeeds, then completes the Crystal Song', () => {
+  it('permits entry after Echo but keeps notes sealed until the first offering succeeds', () => {
     const { saveService, quests, story, completeOpening, saveOffering } = createHarness();
 
+    expect(story.canEnterGrotto()).toBe(false);
     expect(story.talkToEcho().state).toBe('started');
+    expect(story.canEnterGrotto()).toBe(true);
     expect(story.isGrottoOpen()).toBe(false);
+    expect(story.playCrystalNote('low')).toBe(false);
     expect(story.isOfferingReady()).toBe(true);
     expect(saveService.load()?.world.flags[CRYSTAL_GROTTO_OPEN_FLAG]).not.toBe(true);
     expect(quests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID).currentStepId).toBe(
@@ -126,6 +129,7 @@ describe('Crystal Grotto story service', () => {
       reloadedEvents,
     );
 
+    expect(reloadedStory.canEnterGrotto()).toBe(true);
     expect(reloadedStory.isGrottoOpen()).toBe(true);
     expect(reloadedStory.isOfferingReady()).toBe(false);
     expect(reloadedQuests.getProgress(ECHO_CRYSTAL_SONG_QUEST_ID).currentStepId).toBe(

@@ -77,7 +77,8 @@ const STEP = 62;
 const LEFT = 174;
 const TOP = 181;
 const FONT = 'system-ui, sans-serif';
-const GROTTO_OPEN_MESSAGE = 'The Grotto is open! Return to the Brook and go through the arch.';
+const GROTTO_OPEN_MESSAGE =
+  'Your first offering shines! Return to the Grotto and meet Echo at the singing pool.';
 
 export class CrystalariumFullMode {
   private state: CrystalariumPotionState;
@@ -113,7 +114,7 @@ export class CrystalariumFullMode {
     this.guide = new CrystalariumGuide(session.source, this.state);
     this.openingGrotto = isGrottoOpeningSession(session);
     if (this.openingGrotto) {
-      this.message = 'Make your first offering to open the Crystal Grotto.';
+      this.message = 'Make your first offering to wake the Crystal Grotto’s song.';
       this.tryOpenGrotto();
     }
   }
@@ -944,7 +945,7 @@ export class CrystalariumFullMode {
       160,
       624,
       162,
-      this.grottoOpened ? 'Back to Brook' : '← Leave & save',
+      this.grottoOpened ? 'Back to Grotto' : '← Leave & save',
       'crystalarium-full-exit',
       () => this.leave(),
     );

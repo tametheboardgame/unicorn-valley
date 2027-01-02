@@ -1114,7 +1114,7 @@ const RESIDENT_BATCH_ONE_ROUTES = [
     scene: 'CrystalBrookScene',
     route: 'brook',
     caption:
-      'See the arch with the golden notes? Play Crystalarium there. Grow and merge matching crystals, then make your first offering to open the Grotto. I’ll meet you inside.',
+      'See the arch with the golden notes? Go inside and play Crystalarium at the table. Grow and merge matching crystals, then make your first offering. I’ll meet you by the singing pool.',
     path: '/audio/voice/echo/echo-short-d0f79bc8d4be.mp3',
   },
   {
@@ -1138,7 +1138,7 @@ const RESIDENT_BATCH_ONE_ROUTES = [
 ] as const;
 
 for (const route of RESIDENT_BATCH_ONE_ROUTES) {
-  test(`SOUND-04 resident ${route.name} actual quest introduction uses authored speech`, async ({
+  test(`SOUND-04 resident ${route.name} actual quest introduction ${route.actor === 'echo' ? 'uses current caption without stale speech' : 'uses authored speech'}`, async ({
     page,
   }) => {
     test.setTimeout(75_000);
@@ -1207,6 +1207,21 @@ for (const route of RESIDENT_BATCH_ONE_ROUTES) {
     expect(
       namedObject(await sceneSnapshot(page, route.scene), 'dialogue-production-body').text,
     ).toBe(route.caption);
+    // The updated Echo route is intentionally text-only until the coordinated
+    // voice recast. Never play the old outdoor-offering recording for new text.
+    if (route.actor === 'echo') {
+      expect(
+        await page.evaluate((path) => {
+          const elements =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return elements.some((e) => e.src.endsWith(path));
+        }, route.path),
+      ).toBe(false);
+      await page.keyboard.press('Escape');
+      await waitForHiddenObject(page, route.scene, 'dialogue-production-panel');
+      return;
+    }
     await page.waitForFunction((path) => {
       const elements =
         (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })

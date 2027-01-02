@@ -21,14 +21,14 @@ export interface GrottoGateAccess {
 }
 
 /**
- * Read-only migration predicate for H6.9B. Never reset an already-open Grotto.
+ * Read-only resonance-completion predicate for H6.9B. Never reset an already-open Grotto.
  *
- * The shipped quest opens the door *before* entering the three-note song.
+ * The preserved save flag records the first offering *before* entering the three-note song.
  * A save already at note step 3/4/5, or a later song step, is therefore
  * evidence that the opening sequence is finished, even if its flag was lost.
  *
- * New quest progress at index 1 (the future introductory resonance step)
- * must NOT grant access.
+ * New quest progress at index 1 permits physical entry to the altar via the story service, but
+ * must NOT count as completed resonance or unlock the notes.
  */
 export function getGrottoGateAccess(
   save: Pick<SaveGame, 'world' | 'quests' | 'inventory'> | null,

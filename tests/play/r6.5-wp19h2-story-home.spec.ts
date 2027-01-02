@@ -146,8 +146,15 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
     });
 
   await setPlayerPosition(page, 520, 885);
-  await page.waitForTimeout(100);
-  await clickWorldPoint(page, 'CottageInteriorScene', 420, 888);
+  await expect
+    .poll(
+      async () =>
+        scene(await snapshot(page), 'CottageInteriorScene').objects.find(
+          ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+        )?.text,
+    )
+    .toBe('Check egg');
+  await page.keyboard.press('KeyE');
 
   await expect
     .poll(async () =>
@@ -202,6 +209,47 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
   });
   expect(flags['flag:pip-strange-egg-hatch-ready']).toBe(false);
   expect(flags['flag:companion-luma-hatched']).toBe(true);
+});
+
+test.describe('Cottage egg touch approach', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('tap the nest from across the Cottage to approach, then hatch with the same shared target', async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    const save = createDefaultSave('2026-12-01T10:00:00.000Z');
+    save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] = true;
+    save.world.flags['flag:r6-crystal-grotto-glowing'] = true;
+    save.collections.discoveryIds.push('discovery:hollow-tree-heart-light');
+    await page.addInitScript(
+      (value) => localStorage.setItem('unicorn-valley.save', JSON.stringify(value)),
+      save,
+    );
+    await page.goto('/?diagnostics=1');
+    const cottage = 'CottageInteriorScene';
+    await startScene(page, cottage);
+    await expect
+      .poll(async () =>
+        scene(await snapshot(page), cottage).objects.some(
+          ({ name, visible, interactive }) =>
+            name === 'cottage-story:egg-inspect' && visible && interactive,
+        ),
+      )
+      .toBe(true);
+    await setPlayerPosition(page, 700, 850);
+    await tapWorldPoint(page, cottage, { x: 420, y: 875 }, true);
+    await expect
+      .poll(async () => (await snapshot(page)).activeScenes)
+      .toEqual(['PipEggHatchScene']);
+    expect(
+      await page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}').world.flags[
+            'flag:pip-strange-egg-hatch-ready'
+          ],
+      ),
+    ).toBe(true);
+  });
 });
 
 test('H2.9 uses the smaller detailed strange egg with collision in Moonflower Glade', async ({

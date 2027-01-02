@@ -29,9 +29,10 @@ export function isGrottoOpeningSession(session: MiniGameSession | null): boolean
       session.variantId === CRYSTALARIUM_OPENING_VARIANT_ID &&
       session.source === 'world' &&
       session.sideEffectPolicy === 'world' &&
-      session.returnTarget.sceneKey === 'CrystalBrookScene' &&
-      session.worldContext?.locationId === 'crystal-brook' &&
-      session.worldContext.interactionId === 'crystal-grotto' &&
+      session.returnTarget.sceneKey === 'CrystalGrottoScene' &&
+      session.returnTarget.mode === 'start' &&
+      session.worldContext?.locationId === 'crystal-grotto' &&
+      session.worldContext.interactionId === 'crystalarium-altar' &&
       session.worldContext.questContext === ECHO_CRYSTAL_SONG_QUEST_ID,
   );
 }
@@ -44,12 +45,9 @@ export function isFullCrystalariumSession(session: MiniGameSession | null): bool
       ((session.source === 'just-games' && session.sideEffectPolicy === 'sandbox') ||
         (session.source === 'world' &&
           session.sideEffectPolicy === 'world' &&
-          ((session.returnTarget.sceneKey === 'CrystalBrookScene' &&
-            session.worldContext?.locationId === 'crystal-brook' &&
-            session.worldContext.interactionId === 'crystalarium-nursery') ||
-            (session.returnTarget.sceneKey === 'CrystalGrottoScene' &&
-              session.worldContext?.locationId === 'crystal-grotto' &&
-              session.worldContext.interactionId === 'crystalarium-altar')))),
+          session.returnTarget.sceneKey === 'CrystalGrottoScene' &&
+          session.worldContext?.locationId === 'crystal-grotto' &&
+          session.worldContext.interactionId === 'crystalarium-altar')),
   );
 }
 /** Invalid or future-version sandbox records never contaminate adventure state. */

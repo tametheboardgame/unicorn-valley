@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { ECHO_CRYSTAL_SONG_QUEST_ID } from '../../content/r6CrystalBrookDepthContent';
 import { withCrystalNoteRewardAudio } from '../audio/SemanticSfx';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
@@ -140,7 +141,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       {
         id: 'interaction:grotto-crystalarium-altar',
         label: 'Crystalarium Table',
-        actionLabel: 'Play Crystalarium',
+        actionLabel: this.story?.isOfferingReady() ? 'Make an offering' : 'Play Crystalarium',
         actionKind: 'start',
         position: CRYSTALARIUM_TABLE,
         approachPosition: CRYSTALARIUM_TABLE_APPROACH,
@@ -210,13 +211,22 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       return;
     }
     if (id === 'interaction:grotto-crystalarium-altar') {
+      if (!this.story?.canEnterGrotto()) {
+        this.showMicroLocationFeedback('Talk to Echo in Crystal Brook before making an offering.');
+        return;
+      }
+      const firstOffering = this.story.isOfferingReady();
       void launchMiniGame(this, {
         gameId: 'crystalarium',
-        variantId: 'resonance-patterns',
+        variantId: firstOffering ? 'opening-melody' : 'resonance-patterns',
         source: 'world',
+        // Restart this chamber after an opening lesson: Echo's position, note beacons
+        // and collider are derived from the newly persisted step, not stale suspended art.
+        ...(firstOffering && { returnTarget: { sceneKey: 'CrystalGrottoScene', mode: 'start' } }),
         worldContext: {
           locationId: 'crystal-grotto',
           interactionId: 'crystalarium-altar',
+          ...(firstOffering && { questContext: ECHO_CRYSTAL_SONG_QUEST_ID }),
         },
       }).catch(() => {
         this.showMicroLocationFeedback('The altar is resting. Please try again.');
@@ -311,6 +321,9 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   }
 
   private noteInstruction(): string | null {
+    if (this.story?.isOfferingReady()) {
+      return 'Make your first Crystalarium offering at the table. Echo will meet you by the singing pool.';
+    }
     const next = this.story?.getNextNote();
     const note = NOTE_INTERACTIONS.find(({ note }) => note === next);
     return note ? `Tap ${note.label} to play the next note.` : null;

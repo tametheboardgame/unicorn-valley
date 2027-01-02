@@ -401,7 +401,7 @@ export class CrystalariumPortraitView {
       intro,
       this.button(view.guide ? 'Skip guide' : 'Help', this.actions.guide, 'quiet', false, 'guide'),
       this.button(
-        view.grottoOpened ? 'Back to Brook' : 'Leave',
+        view.grottoOpened ? 'Back to Grotto' : 'Leave',
         this.actions.exit,
         'quiet',
         false,

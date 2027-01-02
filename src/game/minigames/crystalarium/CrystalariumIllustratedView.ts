@@ -608,10 +608,10 @@ export class CrystalariumIllustratedView {
       const route = node('aside', 'crystalarium-live-guide');
       const copy = node('div', 'crystalarium-live-guide-copy');
       copy.append(
-        node('strong', '', 'Crystal Grotto is open'),
-        node('span', '', 'Echo is waiting just inside the arch.'),
+        node('strong', '', 'Your first offering is complete'),
+        node('span', '', 'Echo is waiting by the singing pool.'),
       );
-      route.append(copy, this.button('Back to the Brook', 'return-brook', this.actions.exit));
+      route.append(copy, this.button('Back to the Grotto', 'return-brook', this.actions.exit));
       orders.insertBefore(route, orderRow);
     } else if (prompt) {
       // Put the tutorial in the order panel; it cannot compress the main board.
