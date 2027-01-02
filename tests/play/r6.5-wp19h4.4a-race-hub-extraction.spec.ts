@@ -202,7 +202,8 @@ for (const viewport of [
       await expect
         .poll(async () =>
           (await sceneObjects(page, HUB)).some(
-            (o) => o.visible && o.text === 'At Sunrise Sprint, jump a little before you reach a log.',
+            (o) =>
+              o.visible && o.text === 'At Sunrise Sprint, jump a little before you reach a log.',
           ),
         )
         .toBe(true);
