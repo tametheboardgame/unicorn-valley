@@ -1,0 +1,76 @@
+name: First combined playthrough repair qualification
+on:
+  push:
+    branches: [agent/playthrough-firstbatch-combined-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d8c429ceab6da6b27e6b42aa05442f35f63a875e
+          fetch-depth: 0
+      - run: test "$(git rev-parse HEAD)" = "d8c429ceab6da6b27e6b42aa05442f35f63a875e"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run architecture:check
+      - run: npm run quest:library:check
+      - run: npm run audio:catalogue:check
+      - name: Format and lint exact changed TypeScript files
+        run: |
+          git diff --name-only 844527721089ee21bf2e465ae3d53df5e4e31cd4 HEAD -- '*.ts' | xargs npx biome format
+          git diff --name-only 844527721089ee21bf2e465ae3d53df5e4e31cd4 HEAD -- '*.ts' | xargs npx biome lint --max-diagnostics=100
+      - run: npx vitest run src/game/story/WoodsDepthStoryService.test.ts src/game/story/CrossRegionFollowUpStoryService.test.ts src/game/story/PipEggArc.test.ts src/game/intro/PipIntro.test.ts src/game/wonderbook/WonderbookProgressModel.test.ts src/content/voiceBindings.test.ts src/game/world/CoreNpcPresenceService.test.ts src/game/racing/RaceProgression.test.ts src/game/story/NovaFirstRaceStory.test.ts src/game/story/ExistingValleyQuestPackService.test.ts src/game/story/SidequestGuidance.test.ts src/game/quests/R6VillageQuestFlow.test.ts src/game/quests/R65StarlightBeachQuestFlow.test.ts src/game/discovery/StoryHouseService.test.ts src/game/activities/SunbeamNoticeBoardModel.test.ts src/game/racing/RainbowCupPoints.test.ts src/game/racing/GrandFinalProgression.test.ts src/game/minigames/JustGamesRaceAccess.test.ts src/game/activities/FireflyLanternActivity.test.ts src/game/activities/FireflyLanternRules.test.ts src/game/activities/FireflyLanternLayout.test.ts src/game/racing/RaceShortcut.test.ts src/game/racing/RaceRun.test.ts src/game/racing/R65RaceExpansion.test.ts
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [valley, nova, wonderbook, sidequest, firefly, mooncap]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d8c429ceab6da6b27e6b42aa05442f35f63a875e
+          fetch-depth: 0
+      - run: test "$(git rev-parse HEAD)" = "d8c429ceab6da6b27e6b42aa05442f35f63a875e"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Valley and Fern story routes
+        if: matrix.package == 'valley'
+        run: |
+          npx playwright test tests/play/r6.5-wp8-whispering-woods-depth.spec.ts tests/play/r6.5-wp13-cross-region-followups.spec.ts --timeout=90000 --workers=1
+          npx playwright test tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts --grep 'ordinary Pip conversation' --timeout=90000 --workers=1
+      - name: Nova and Clover story routes
+        if: matrix.package == 'nova'
+        run: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts tests/play/r6.5-wp19e-nova-picnic-race-regression.spec.ts --workers=1
+      - name: Wonderbook physical and touch routes
+        if: matrix.package == 'wonderbook'
+        run: npx playwright test tests/play/r6.5-wp15-wonderbook-progress.spec.ts tests/play/r6.5-wp16-portrait-modal-readability.spec.ts -g 'PT-55|WP15|portrait phone can read and navigate the expanded Wonderbook'
+      - name: Sidequest actual routes
+        if: matrix.package == 'sidequest'
+        run: npx playwright test tests/play/sidequest-repair.spec.ts tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts tests/play/r6.5-wp9-starlight-beach-core.spec.ts --grep 'Pebble actual|Ripple visible|Tansy actual|Skipper real resident|SOUND-04 (Pebble|Ripple|resident Tansy|resident Skipper)|Skipper unlocks' --workers=1
+      - name: Firefly native controls
+        if: matrix.package == 'firefly'
+        run: npx playwright test tests/play/r5-wp5.5-firefly-lantern.spec.ts tests/play/r5-wp5.10-final-tightening.spec.ts --grep 'Firefly Lantern|active Normal|perfect first Normal|WP07B Choose game|PT-36 Endless touch play|WP07B the Woods lantern|Firefly mode buttons'
+      - name: Mooncap native controls
+        if: matrix.package == 'mooncap'
+        run: npx playwright test tests/play/cup-race-expansion.spec.ts --grep 'PT-43|WP12 Mooncap Trail'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firstbatch-${{ matrix.package }}-evidence
+          path: playtest-artifacts
+          retention-days: 14
+          if-no-files-found: warn
