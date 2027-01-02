@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { CRYSTAL_CASCADE_RACE_COURSE } from './RaceCourse';
+import { MOONCAP_TRAIL_RACE_COURSE } from './R65RaceCourses';
 import {
-  RAINBOW_RUN_NPC_RACERS,
   createRaceCompetitionState,
+  RAINBOW_RUN_NPC_RACERS,
   stepRaceCompetition,
 } from './RaceCompetition';
+import { CRYSTAL_CASCADE_RACE_COURSE } from './RaceCourse';
 import { createRaceMovementState } from './RaceMovement';
-import { createRaceRunState, stepRaceRun, type RaceRunState } from './RaceRun';
-import { CRYSTAL_CASCADE_PRISM_CURRENT_SHORTCUT } from './RaceShortcut';
+import { createRaceRunState, type RaceRunState, stepRaceRun } from './RaceRun';
+import {
+  CRYSTAL_CASCADE_PRISM_CURRENT_SHORTCUT,
+  MOONCAP_TRAIL_ROOT_HOP_SHORTCUT,
+} from './RaceShortcut';
 
 function airborneState(progress: number, height: number): RaceRunState {
   return {
@@ -82,4 +86,58 @@ describe('R5-WP5.9D Prism Current route variation', () => {
 
     expect(competition.npcRacers.every((racer) => racer.run.movement.finished)).toBe(true);
   });
+});
+
+function runMooncap(fps: number, hopAt: number | null, skipFollowingJump = false) {
+  let run = createRaceRunState();
+  const course = MOONCAP_TRAIL_RACE_COURSE;
+  let hopRequested = false;
+  let hopCount = 0;
+  let time = 0;
+  for (let frame = 0; frame < fps * 25 && !run.movement.finished; frame++) {
+    const p = run.movement.progress;
+    const nextObstacle = course.obstacles.find((obstacle) => obstacle.progress > p);
+    const requestedHop =
+      hopAt !== null &&
+      !hopRequested &&
+      p >= hopAt &&
+      p <= MOONCAP_TRAIL_ROOT_HOP_SHORTCUT.entryEndProgress;
+    const jump =
+      run.movement.grounded &&
+      (requestedHop ||
+        (nextObstacle !== undefined &&
+          nextObstacle.progress - p <= 118 &&
+          !(skipFollowingJump && nextObstacle.id === 'obstacle:mooncap-root-two')));
+    if (jump && requestedHop) hopRequested = true;
+    const result = stepRaceRun(run, course, 1 / fps, jump);
+    hopCount += result.events.filter(({ type }) => type === 'shortcut-taken').length;
+    run = result.state;
+    time += 1 / fps;
+  }
+  return { run, hopCount, time };
+}
+
+describe('Mooncap Root Hop avoids a forced collision on the real standard route', () => {
+  it.each([30, 60, 120])(
+    'leaves ground route unchanged and rewards a clean hop at %i fps',
+    (fps) => {
+      const standard = runMooncap(fps, null);
+      expect(standard.run.movement.finished).toBe(true);
+      expect(standard.hopCount).toBe(0);
+      expect(standard.run.hitObstacleIds).toEqual([]);
+      for (const launch of [1420, 1450, 1480]) {
+        const skilled = runMooncap(fps, launch);
+        expect(skilled.run.movement.finished).toBe(true);
+        expect(skilled.hopCount, 'root hop must be taken at ' + launch).toBe(1);
+        expect(
+          skilled.run.hitObstacleIds,
+          'must leave room for the following root at ' + launch,
+        ).toEqual([]);
+        expect(skilled.time).toBeLessThan(standard.time);
+        const missed = runMooncap(fps, launch, true);
+        expect(missed.hopCount).toBe(1);
+        expect(missed.run.hitObstacleIds).toContain('obstacle:mooncap-root-two');
+      }
+    },
+  );
 });

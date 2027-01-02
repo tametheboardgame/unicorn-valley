@@ -1,40 +1,39 @@
-import { playActivitySfx } from '../audio/ActivityAudio';
 import Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
-import { lanternLayout } from '../activities/FireflyLanternLayout';
 import {
-  GROVE,
-  drawFirefly,
-  LanternView,
-  type LanternChoice,
-} from '../activities/FireflyLanternArt';
-import {
-  getFireflyLanternProgress,
-  recordFireflyLanternAttempt,
   type FireflyLanternAttemptResult,
   type FireflyLanternMilestone,
+  getFireflyLanternProgress,
+  recordFireflyLanternAttempt,
 } from '../activities/FireflyLanternActivity';
+import {
+  drawFirefly,
+  GROVE,
+  type LanternChoice,
+  LanternView,
+} from '../activities/FireflyLanternArt';
+import { lanternLayout } from '../activities/FireflyLanternLayout';
 import {
   FIREFLY_MULTICOLOUR_MISTAKE_LIMIT,
   FIREFLY_NORMAL_TARGET,
   FIREFLY_NORMAL_TUNING,
-  getEndlessTuning,
-  getMulticolourFireflyColour,
-  isMulticolourAttemptFinished,
-  normalCompletionCopy,
   type FireflyColour,
   type FireflyLanternMode,
   type FireflyLanternTuning,
   type FireflyNormalDifficulty,
+  getEndlessTuning,
+  getMulticolourFireflyColour,
+  isMulticolourAttemptFinished,
+  normalCompletionCopy,
 } from '../activities/FireflyLanternRules';
-
-import { getBrowserSaveService } from '../save/browserSaveService';
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import {
+  type MiniGameSession,
   miniGameSceneData,
   readMiniGameSession,
-  type MiniGameSession,
 } from '../minigames/MiniGameSession';
+import { getBrowserSaveService } from '../save/browserSaveService';
 
 const MULTICOLOUR_TUNING: FireflyLanternTuning = {
   lifetimeMs: 2250,
@@ -174,8 +173,8 @@ export class FireflyLanternScene extends Phaser.Scene {
     const key = event.key;
     if (key === 'Escape') this.leaveActivity();
     else if (key === ' ' || key === 'Enter') {
+      // Resume remains keyboard-accessible; only a direct hit can catch a light.
       if (this.paused) this.setPause(false);
-      else this.completeCurrentFirefly(true);
     } else if (this.activeSelector) this.options[Number(key) - 1]?.run();
     else if (this.finished) {
       if (event.code === 'KeyR') this.retryAttempt();
@@ -210,7 +209,6 @@ export class FireflyLanternScene extends Phaser.Scene {
     this.hud = this.view.hud(
       { text: '‹ Back', name: 'lantern-back', run: () => this.leaveActivity() },
       { text: 'Pause', name: 'lantern-pause', run: () => this.setPause(true) },
-      { text: 'Catch!', name: 'lantern-catch', run: () => this.completeCurrentFirefly(true) },
     );
     this.hud.actions.setVisible(this.attemptStarted && !this.paused);
     this.instruction(instruction);
@@ -302,11 +300,11 @@ export class FireflyLanternScene extends Phaser.Scene {
     this.hud.actions.setVisible(true);
 
     if (mode === 'normal') {
-      this.instruction(`Normal · ${difficulty}   •   Tap the stars or Catch!`);
+      this.instruction(`Normal · ${difficulty}   •   Tap or click the stars.`);
     } else if (mode === 'multicolour') {
-      this.instruction('Catch stars. Let crosses fly by.');
+      this.instruction('Tap or click stars. Let crosses fly by.');
     } else {
-      this.instruction('Catch every star. One miss ends the streak.');
+      this.instruction('Catch every star by tapping it. One miss ends the streak.');
     }
     this.updateScoreText();
     this.status('Ready!');
@@ -359,7 +357,10 @@ export class FireflyLanternScene extends Phaser.Scene {
       .setName('firefly-lantern-target')
       .setDepth(40);
     this.currentTarget = target;
-    zone.on('pointerdown', () => this.completeCurrentFirefly(true));
+    zone.on('pointerdown', () => {
+      // Ignore stale/twice-delivered pointer events after a target was replaced.
+      if (this.currentTarget === target) this.completeCurrentFirefly(true);
+    });
     if (!this.reduced)
       this.tweens.add({
         targets: target,
