@@ -1,0 +1,45 @@
+name: Isolated PT03 physical traversal evidence
+on:
+  push:
+    branches: [agent/pt03-walk-through-wif-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [new-journeys, cottage-regressions, village-regressions, painted-homes]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 92910657cb4feb0d7044d4d6cc3b6c4c66970e22
+          lfs: true
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.23.2
+          package-manager-cache: false
+      - run: git rev-parse HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - if: matrix.suite == 'new-journeys'
+        run: |
+          npm run typecheck
+          npx vitest run src/game/interaction/WalkThroughCrossingTracker.test.ts src/game/interaction/InteractionTargeting.test.ts src/game/interaction/WorldInteractionAffordanceModel.test.ts src/game/interaction/SunbeamVillageInteractions.test.ts
+          npx playwright test tests/play/pt03-walk-through-doors.spec.ts
+      - if: matrix.suite == 'cottage-regressions'
+        run: |
+          npx playwright test tests/play/r6.5-wp5-glade-cottage-depth.spec.ts tests/play/r6.5-wp19h2-story-home.spec.ts tests/play/r6.5-wp13-cross-region-followups.spec.ts tests/play/r6.5-wp18i-concept-ui.spec.ts tests/play/sound-03-semantic-sfx.spec.ts --grep 'Hollow Tree Nook is a real|Painted Glade targets|Luma follows an older|WP13 resumes|renders explicit Talk while|SOUND-03 decodes'
+      - if: matrix.suite == 'village-regressions'
+        run: |
+          npx playwright test tests/play/r6-wp6.18d1-sunbeam-shops.spec.ts tests/play/r6.5-wp19h3.11.1-village-interiors.spec.ts tests/play/r6.5-wp19h3.11.5-rosehip-cottage.spec.ts tests/play/r6.5-wp19h3.11.6-bluebell-cottage.spec.ts tests/play/r6.5-wp19h3.11.7-sunpetal-cottage.spec.ts tests/play/r6.5-wp19h3.9-unified-interactions.spec.ts tests/play/r6.5-wp18b-freeze-stability.spec.ts --grep 'Twinkle & Thread opens|H3.11.1 makes|H3.11.5 Rosehip|H3.11.6 Bluebell|H3.11.7 Sunpetal|H3.9 activates cottage|Twinkle & Thread survives'
+      - if: matrix.suite == 'painted-homes'
+        run: npx playwright test tests/play/valley-wp08a-homes.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pt03-${{ matrix.suite }}
+          path: playtest-artifacts/
+          retention-days: 7
