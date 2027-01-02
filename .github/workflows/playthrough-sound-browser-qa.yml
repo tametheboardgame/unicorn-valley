@@ -1,7 +1,7 @@
-name: PT34 speed snack qualification
+name: PT40 PT38 cabinet and beach props qualification
 on:
   push:
-    branches: [agent/playthrough-speed-food-browser-qa-20270102]
+    branches: [agent/playthrough-cabinet-beach-browser-qa-20270102]
 permissions:
   contents: read
 jobs:
@@ -9,36 +9,39 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [portrait]
+        group: [cabinet, rescues, beach, touch]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: d6e80080bfd09e9aa098e1c90331548192508183
-      - name: Confirm exact reviewed candidate
-        run: test "$(git rev-parse HEAD)" = "d6e80080bfd09e9aa098e1c90331548192508183"
+          ref: 27065a4facd752a25344e763b1e38c8312039142
+      - name: Confirm reviewed candidate
+        run: test "$(git rev-parse HEAD)" = "27065a4facd752a25344e763b1e38c8312039142"
       - uses: actions/setup-node@v6
         with:
           node-version: 22.23.2
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
-      - name: Check scoped contracts
-        run: npm run typecheck && npm run architecture:check && npx vitest run src/game/input/ExplorationGallop.test.ts src/game/inventory/FoodUseService.test.ts src/game/racing/GrandFinalRun.test.ts src/game/racing/RaceShortcut.test.ts src/game/racing/RaceRun.test.ts
+      - name: Exact geometry, quest and reward contracts
+        run: npm run typecheck && npm run architecture:check && npx vitest run src/game/world/StarlightArcadeMap.test.ts src/game/world/StarlightBeachMap.test.ts src/game/quests/MeadowCritterQuest.test.ts src/game/economy/StarlightArcadeService.test.ts src/game/economy/StarlightBeachEconomy.test.ts src/game/activities/CoralBeachcombingActivity.test.ts src/game/activities/CoralPictureHunt.test.ts
       - run: npx playwright install chromium
-      - name: Actual food use, Adventure and sandbox race pace, expiry
-        if: matrix.group == 'food-race'
-        run: npx playwright test tests/play/r6.5-wp18e-bag-map-food.spec.ts --grep 'PT-34 actual food'
-      - name: Real portrait countdown and existing bag consumption
-        if: matrix.group == 'portrait'
-        run: npx playwright test tests/play/r6.5-wp18e-bag-map-food.spec.ts --grep 'PT-34 real food|Bag exposes categories'
-      - name: Native race routes and controls remain correct
-        if: matrix.group == 'controls'
-        run: npx playwright test tests/play/cup-race-expansion.spec.ts tests/play/race-rider-trial-preview.spec.ts tests/play/progression-grand-final.spec.ts --grep 'PT-20|PT-43'
+      - name: Actual locked cabinet and returning rescue economy
+        if: matrix.group == 'cabinet'
+        run: npx playwright test tests/play/ef3-2-meadow-critter.spec.ts --grep 'PT-40|a returning rescuer'
+      - name: Actual three individual rescue routes
+        if: matrix.group == 'rescues'
+        run: npx playwright test tests/play/ef3-2-meadow-critter.spec.ts --grep 'Dottie follows|can be found, reloaded'
+      - name: Coral real shell story, reward and activity return
+        if: matrix.group == 'beach'
+        run: npx playwright test tests/play/r6.5-wp14-repeatable-activities.spec.ts --grep 'WP14 Coral beachcombing records|Coral’s three-shell story'
+      - name: Native touch shell pickup and portrait notebook return
+        if: matrix.group == 'touch'
+        run: npx playwright test tests/play/r6.5-wp14-repeatable-activities.spec.ts tests/play/r6.5-wp16-portrait-modal-readability.spec.ts --grep 'PT-38|portrait phone can read and complete Coral'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: exact-speed-food-browser-evidence-${{ matrix.group }}
+          name: cabinet-beach-proof-${{ matrix.group }}
           path: playtest-artifacts
           if-no-files-found: warn
           retention-days: 14
