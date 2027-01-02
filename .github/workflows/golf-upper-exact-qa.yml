@@ -1,32 +1,25 @@
-name: Fifth deferred race art exact budget check
+name: PT28 exact Brook visual verification
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
 permissions:
   contents: read
 jobs:
-  budget:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 0a376b4a038fa556e3cd4a4f589afddc570e5a00
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.23.2'
-          cache: npm
-      - run: npm ci
-      - run: npm run build && npm run perf:budget && npm run smoke:static
   browser:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0a376b4a038fa556e3cd4a4f589afddc570e5a00
+          ref: 5d8259c754a781a5e8277a8b5ac7d45a3d546010
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/play/progression-grand-final.spec.ts --grep 'PT-49|PT-50|qualified Grand Final gate' --workers=1
+      - run: npx playwright test tests/play/r6.5-wp19h6.3-meadow-gorge.spec.ts --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pt28-painted-west-sign-evidence
+          path: playtest-artifacts
