@@ -403,19 +403,39 @@ test('PT03 lateral movement passes a clubhouse doorway; only deliberate Up enter
   } finally {
     await cdp.detach();
   }
-  await page.waitForFunction(
-    () => {
-      const motion = (
+  // The key-up crosses a remote-driver round trip; like a player, make a
+  // few actual short sideways corrections after observed settled motion.
+  // Do not force-set the coordinates or weaken the physical radius.
+  const settled = async () => {
+    await page.waitForFunction(
+      () => {
+        const motion = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionProbe }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(
+          'RainbowRunEntryScene',
+          'world-player-unicorn',
+        );
+        return !!motion && motion.speed < 5;
+      },
+      undefined,
+      { timeout: 12000 },
+    );
+    return page.evaluate(() =>
+      (
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionProbe }
       ).__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(
         'RainbowRunEntryScene',
         'world-player-unicorn',
-      );
-      return !!motion && motion.speed < 5 && Math.hypot(motion.x - 1100, motion.y - 940) <= 34;
-    },
-    undefined,
-    { timeout: 12000 },
-  );
+      ),
+    );
+  };
+  let motion = await settled();
+  const distance = () => (motion ? Math.hypot(motion.x - 1100, motion.y - 940) : Infinity);
+  for (let attempt = 0; attempt < 6 && motion && distance() > 34; attempt++) {
+    await page.keyboard.press(motion.x > 1100 ? 'ArrowLeft' : 'ArrowRight', { delay: 60 });
+    motion = await settled();
+  }
+  expect(distance(), `real occupied threshold: ${JSON.stringify(motion)}`).toBeLessThanOrEqual(34);
   await waitForNamedObject(page, hub, 'rainbow-run-hub:clubhouse');
   await expect(page.locator('.world-door-transition')).toHaveCount(0);
   // Now turn into the entrance while physically standing in the threshold.
