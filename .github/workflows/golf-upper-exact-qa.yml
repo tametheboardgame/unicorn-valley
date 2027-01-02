@@ -1,30 +1,27 @@
-name: PT42 deduplicated resident and bundle QA
+name: Fifth staging interim exact QA
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
 permissions:
   contents: read
 jobs:
-  checks:
+  static:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        ref: [05c984709c5e7f55e3863e84335c87142720b9c0, cb7231abc9a7e882562f6775f0c8b6846942a775]
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.ref }}
+          ref: a88f11f4927852a15ddbef626b6a94c7a2227a7b
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run architecture:validate
-      - run: npx vitest run src/game/world/StarlightArcadeMap.test.ts src/game/minigames/MoonbeamMatch.test.ts src/game/minigames/MoonbeamPhysics.test.ts src/game/economy/MoonbeamRoundService.test.ts src/game/population/AmbientPopulationValidation.test.ts src/game/population/R6SupportingResidentContent.test.ts
-      - run: npm run build
-      - run: npm run perf:budget
+      - run: npm run audio:catalogue:check && npm run story:catalogue:check && npm run quest:library:check
+      - run: npm run format:check && npm run lint
+      - run: npm run typecheck && npm run architecture:validate
+      - run: npm run verification:policy:test && npm run performance:policy:test
+      - run: npm run build && npm run perf:budget && npm run smoke:static
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -32,22 +29,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - suite: pt42
-            ref: 05c984709c5e7f55e3863e84335c87142720b9c0
-            args: tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'PT42 all six'
-          - suite: prior
-            ref: 05c984709c5e7f55e3863e84335c87142720b9c0
-            args: tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'opens mini golf by touch'
-          - suite: bundle-doors
-            ref: cb7231abc9a7e882562f6775f0c8b6846942a775
-            args: tests/play/pt03-walk-through-doors.spec.ts
-          - suite: bundle-residents
-            ref: cb7231abc9a7e882562f6775f0c8b6846942a775
-            args: tests/play/playthrough-npc-dialogue.spec.ts
+          - suite: golf-and-prior
+            args: tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'PT42 all six|opens mini golf by touch'
+          - suite: transfer
+            args: tests/play/r6-wp6.14-settings-pause-accessibility.spec.ts --grep 'transfer'
+          - suite: grand-final
+            args: tests/play/progression-grand-final.spec.ts --grep 'PT-49|PT-50|qualified Grand Final gate'
+          - suite: entrance-hat
+            args: tests/play/playthrough-entrance-hat.spec.ts
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.ref }}
+          ref: a88f11f4927852a15ddbef626b6a94c7a2227a7b
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
@@ -58,5 +51,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pt42-and-bundle-evidence-${{ matrix.suite }}
+          name: fifth-interim-${{ matrix.suite }}
           path: playtest-artifacts
