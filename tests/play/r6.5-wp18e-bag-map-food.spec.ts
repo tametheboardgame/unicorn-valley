@@ -542,9 +542,27 @@ async function racePace(page: Page, scene: string) {
   try {
     await expect.poll(async () => (await raceMotion(page, scene)).forwardControlMultiplier).toBe(1);
     const before = await raceMotion(page, scene);
-    await page.waitForTimeout(180);
-    const after = await raceMotion(page, scene);
-    expect(after.raceElapsedMs).toBeGreaterThan(before.raceElapsedMs);
+    // Sample actual game time, not a wall-clock sleep that can fall between
+    // rendered frames on a loaded runner (especially after changing fixed time).
+    const handle = await page.waitForFunction(
+      ({ scene, elapsed }) => {
+        const api = (
+          window as unknown as {
+            __UNICORN_VALLEY_DIAGNOSTICS__: {
+              sceneState(key: string): { raceElapsedMs: number; raceProgress: number };
+            };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const live = api.sceneState(scene);
+        return live.raceElapsedMs - elapsed >= 120 ? live : false;
+      },
+      { scene, elapsed: before.raceElapsedMs },
+      { polling: 'raf', timeout: 10_000 },
+    );
+    const after = await handle.jsonValue();
+    await handle.dispose();
+    if (!after) throw new Error('Race measurement did not advance');
+    expect(after.raceElapsedMs).toBeGreaterThanOrEqual(before.raceElapsedMs + 120);
     return (
       (after.raceProgress - before.raceProgress) /
       ((after.raceElapsedMs - before.raceElapsedMs) / 1000)
