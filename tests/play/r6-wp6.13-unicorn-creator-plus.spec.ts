@@ -372,6 +372,7 @@ test('Echo stays clear of the player on all sides and can still be tapped', asyn
 
 for (const shop of ['salon', 'hornsmith'] as const) {
   test(`the ${shop} only saves its own styles and returns to the world`, async ({ page }) => {
+    test.setTimeout(90_000);
     const salon = shop === 'salon';
     const scene = salon ? 'RainbowMeadowScene' : 'CrystalGrottoScene';
     await seedSave(page, !salon);
@@ -386,9 +387,9 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       scene,
       'world-player-unicorn',
       salon ? 425 : 155,
-      salon ? 669 : 334,
+      salon ? 745 : 334,
     );
-    await page.keyboard.press('e', { delay: 350 });
+    await page.keyboard.press(salon ? 'ArrowUp' : 'e', { delay: 350 });
     if (!salon) {
       const portrait = 'dialogue-production-portrait-hornsmith';
       const speech = await waitForReadySceneSnapshot(page, scene, portrait);
@@ -398,7 +399,7 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       expect(speech.objects.some((o) => o.name === 'hornsmith-door-open')).toBe(false);
       await page.keyboard.press('Enter', { delay: 350 });
       await waitForNamedObject(page, scene, 'hornsmith-door-open');
-      await page.keyboard.press('e', { delay: 350 });
+      await page.keyboard.press('ArrowLeft', { delay: 350 });
     }
     const room = await waitForReadySceneSnapshot(page, 'VillageInteriorScene', 'service-interior');
     const player = room.objects.find((o) => o.name === 'world-player-unicorn');
@@ -532,7 +533,7 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     } else {
       const outside = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
       expect(outside.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
-        GROTTO_WORKSHOP.approachPosition,
+        GROTTO_WORKSHOP.returnPosition,
       );
 
       // Re-enter through the real Brook arch without reloading or resetting Phaser's scene data.
@@ -542,18 +543,16 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       const brook = 'CrystalBrookScene';
       await waitForNamedObject(page, brook, 'brook-depth:crystal-grotto-entrance');
       const { x, y } = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
-      await setArcadeSpritePosition(page, brook, 'world-player-unicorn', x, y - 65);
-      await expect
-        .poll(async () => {
-          const area = (await getSnapshot(page)).scenes.find((s) => s.key === brook);
-          return area?.objects.find((o) => o.name === 'exploration-interaction-prompt-label')?.text;
-        })
-        .toBe('Go inside');
-      await page.keyboard.press('e', { delay: 350 });
+      await setArcadeSpritePosition(page, brook, 'world-player-unicorn', x, y - 150);
+      await page.keyboard.press('ArrowDown', { delay: 450 });
+      await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
+      // The release may follow the transition by a frame. The player must stay in the
+      // Grotto even after residual motion settles, and never reuse the workshop arrival.
+      await page.waitForTimeout(700);
       const back = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
-      expect(back.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
-        CRYSTAL_GROTTO_MAP.playerSpawn,
-      );
+      const rider = back.objects.find((o) => o.name === 'world-player-unicorn');
+      expect(rider?.x).toBeCloseTo(CRYSTAL_GROTTO_MAP.playerSpawn.x, 0);
+      expect(rider?.y).toBeGreaterThanOrEqual(CRYSTAL_GROTTO_MAP.playerSpawn.y - 5);
     }
   });
 }

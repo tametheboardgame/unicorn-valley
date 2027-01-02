@@ -259,17 +259,14 @@ test('SOUND-02 actual authored region beds respond to canonical source distance 
     localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
   }, CRYSTAL_GROTTO_OPEN_FLAG);
   const gate = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
-  await move(page, 'CrystalBrookScene', gate.x, gate.y - 65);
+  await move(page, 'CrystalBrookScene', gate.x, gate.y - 150);
   await page.waitForFunction(() =>
     (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__
       ?.snapshot()
       .scenes.find(({ key }) => key === 'CrystalBrookScene')
-      ?.objects.some(
-        ({ name, visible, text }) =>
-          name === 'exploration-interaction-prompt-label' && visible && text === 'Go inside',
-      ),
+      ?.objects.some(({ name }) => name === 'brook-depth:grotto-open-portal'),
   );
-  await page.keyboard.down('KeyE');
+  await page.keyboard.down('ArrowDown');
   try {
     await page.waitForFunction(() =>
       (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__
@@ -277,7 +274,7 @@ test('SOUND-02 actual authored region beds respond to canonical source distance 
         .activeScenes.includes('CrystalGrottoScene'),
     );
   } finally {
-    await page.keyboard.up('KeyE');
+    await page.keyboard.up('ArrowDown');
   }
   await expect.poll(async () => requested.has('cavern.mp3')).toBe(true);
   await expect.poll(async () => (await activeGains(page)).length).toBe(1);

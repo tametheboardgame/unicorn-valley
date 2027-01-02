@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { findClickNavigationPath } from '../input/ClickNavigationPath';
 import { CRYSTAL_CUP_CLUBHOUSE, CRYSTAL_CUP_CLUBHOUSE_MAP } from './CrystalCupClubhouseMap';
 import {
   CRYSTAL_CUP_HUB_LAYOUT,
@@ -8,6 +9,17 @@ import {
 import { findUnreachableTargets, isPointBlocked } from './MapTraversal';
 
 describe('Crystal Cup Raceway layout', () => {
+  it('covers the reachable solid clubhouse face while leaving the return outside', () => {
+    const { walkThrough, returnPoint } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse;
+    expect(walkThrough.y - 640.5).toBeGreaterThan(38);
+    expect(Math.abs(walkThrough.y - 650.52)).toBeLessThanOrEqual(34);
+    expect(
+      Math.hypot(walkThrough.x - returnPoint.x, walkThrough.y - returnPoint.y),
+    ).toBeGreaterThan(34);
+    expect(findClickNavigationPath(CRYSTAL_CUP_HUB_MAP, returnPoint, walkThrough).at(-1)).toEqual(
+      walkThrough,
+    );
+  });
   it('owns a distinct traversable space between Crystal Brook and Crystal Cascade', () => {
     expect(CRYSTAL_CUP_HUB_MAP.width).toBe(1800);
     expect(CRYSTAL_CUP_HUB_MAP.height).toBe(1100);

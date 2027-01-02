@@ -96,7 +96,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
     }
     const echoPresent = this.story.isGrottoOpen();
     const { colliders, playerSpawn } = CRYSTAL_GROTTO_MAP;
-    const arrival = data.fromHornsmith ? GROTTO_WORKSHOP.approachPosition : playerSpawn;
+    const arrival = data.fromHornsmith ? GROTTO_WORKSHOP.returnPosition : playerSpawn;
     // Phaser keeps the last start data when the Brook starts this scene without a payload.
     if (data.fromHornsmith) this.sys.settings.data = { ...data, fromHornsmith: false };
     this.initialiseMicroLocation({
@@ -121,6 +121,13 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         ...GROTTO_WORKSHOP,
         directArea: { width: 174, height: 176, offsetY: -64 },
         interactionRadius: 145,
+        ...(this.doorOpen && {
+          position: GROTTO_WORKSHOP.approachPosition,
+          directArea: { width: 174, height: 176, offsetX: -50, offsetY: -141 },
+          activationMode: 'walk-through' as const,
+          interactionRadius: 34,
+          worldAffordance: false,
+        }),
         priority: 24,
         result: { type: 'message', title: 'Hornsmith', message: '' },
       },
@@ -155,8 +162,12 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         label: 'Crystal Brook',
         actionLabel: 'Go outside',
         ...GROTTO_EXIT,
-        directArea: { width: 205, height: 76, offsetY: 16 },
-        interactionRadius: 80,
+        position: { x: GROTTO_EXIT.position.x, y: GROTTO_EXIT.position.y - 3 },
+        directArea: { width: 205, height: 76, offsetY: 19 },
+        actionKind: 'enter',
+        activationMode: 'walk-through',
+        interactionRadius: 34,
+        worldAffordance: false,
         priority: 30,
         result: { type: 'message', title: 'Exit', message: '' },
       },

@@ -138,7 +138,7 @@ test('Grotto real active quest plays exactly one bespoke note per keyboard/point
     'CrystalBrookScene',
     'world-player-unicorn',
     gate.x,
-    gate.y - 65,
+    gate.y - 150,
   );
   const prompt = async (scene: string) =>
     (await getDiagnosticSnapshot(page)).scenes
@@ -146,12 +146,11 @@ test('Grotto real active quest plays exactly one bespoke note per keyboard/point
       ?.objects.find(
         ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
       )?.text;
-  await expect.poll(() => prompt('CrystalBrookScene')).toBe('Go inside');
-  await page.keyboard.down('KeyE');
+  await page.keyboard.down('ArrowDown');
   try {
     await waitForScene(page, 'CrystalGrottoScene');
   } finally {
-    await page.keyboard.up('KeyE');
+    await page.keyboard.up('ArrowDown');
   }
   const grotto = 'CrystalGrottoScene';
   await waitForNamedObject(page, grotto, 'crystal-grotto:room');

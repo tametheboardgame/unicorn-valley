@@ -3,7 +3,9 @@ import { getWorldConversationPresenter } from '../dialogue/WorldConversationPres
 import { gameEventBus } from '../events/GameEventBus';
 import { getClickToMoveManager } from '../input/ClickToMoveManager';
 import { InputController } from '../input/InputController';
+import { hasHeldExplorationMovementInput } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
+import { getWalkableWorldPlayer } from '../player/PlayerEntity';
 import { InteractionPrompt } from '../ui/InteractionPrompt';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
@@ -40,6 +42,7 @@ interface SceneCoordinatorState {
   preferredTargetId: string | null;
   automaticTargetId: string | null;
   walkThrough: WalkThroughCrossingTracker;
+  pendingOccupiedDoorId: string | null;
   directZones: Map<string, Phaser.GameObjects.Zone>;
   wasDialogueBlocking: boolean;
 }
@@ -101,6 +104,8 @@ function isWorldInteractionKey(event: KeyboardEvent): boolean {
 export class WorldInteractionCoordinator {
   private readonly states = new Map<string, SceneCoordinatorState>();
   private pendingKeyboardInteraction = false;
+  private waitForMovementRelease = false;
+  private arrivalQuietFrames = 0;
 
   public constructor(private readonly game: Phaser.Game) {
     globalThis.addEventListener?.('keydown', this.onKeyDown);
@@ -131,6 +136,27 @@ export class WorldInteractionCoordinator {
   };
 
   private update(): void {
+    // Exploration intentionally retains physical keys across a scene start.
+    // Down enters the Grotto, whose exit is also Down; residual acceleration
+    // also keeps the new player's body moving just after the key is released.
+    // Observe every occupied threshold while waiting for a settled arrival.
+    if (this.waitForMovementRelease) {
+      const velocities = this.game.scene.getScenes(true).flatMap((scene) => {
+        const body = getWalkableWorldPlayer(scene)?.sprite.body as
+          | Phaser.Physics.Arcade.Body
+          | undefined;
+        return body ? [body.velocity] : [];
+      });
+      const quiet =
+        !hasHeldExplorationMovementInput() &&
+        velocities.length > 0 &&
+        velocities.every(({ x, y }) => Math.hypot(x, y) < 5);
+      this.arrivalQuietFrames = quiet ? this.arrivalQuietFrames + 1 : 0;
+      if (this.arrivalQuietFrames >= 2) {
+        this.waitForMovementRelease = false;
+        this.arrivalQuietFrames = 0;
+      }
+    }
     const activeKeys = new Set<string>();
     let keyboardInteractionAvailable = this.pendingKeyboardInteraction;
     // Keyboard interaction is an edge, never a queued future action. If no eligible target
@@ -144,7 +170,7 @@ export class WorldInteractionCoordinator {
       }
 
       activeKeys.add(scene.scene.key);
-      const state = this.ensureState(scene);
+      const state = this.ensureState(scene, targets);
       const consumedKeyboardInteraction = this.refreshState(
         state,
         targets,
@@ -163,13 +189,33 @@ export class WorldInteractionCoordinator {
     }
   }
 
-  private ensureState(scene: Phaser.Scene): SceneCoordinatorState {
+  private ensureState(
+    scene: Phaser.Scene,
+    targets: readonly InteractionTarget[],
+  ): SceneCoordinatorState {
     const existing = this.states.get(scene.scene.key);
     if (existing?.scene === scene) {
       return existing;
     }
     if (existing) {
       this.destroyState(existing);
+    }
+
+    // Legacy region gateways are physical too, but they do not call the
+    // coordinator's activate method. On an arriving world scene carrying
+    // walk-through targets, inherit the same settle guard before secondary
+    // doors can fire. Check actual held keys and first-frame body momentum.
+    const arrivingBody = getWalkableWorldPlayer(scene)?.sprite.body as
+      | Phaser.Physics.Arcade.Body
+      | undefined;
+    if (
+      arrivingBody &&
+      targets.some(({ activationMode }) => activationMode === 'walk-through') &&
+      (hasHeldExplorationMovementInput() ||
+        Math.hypot(arrivingBody.velocity.x, arrivingBody.velocity.y) >= 5)
+    ) {
+      this.waitForMovementRelease = true;
+      this.arrivalQuietFrames = 0;
     }
 
     const pointer = new PointerTouchInputAdapter();
@@ -183,6 +229,7 @@ export class WorldInteractionCoordinator {
       preferredTargetId: null,
       automaticTargetId: null,
       walkThrough: new WalkThroughCrossingTracker(),
+      pendingOccupiedDoorId: null,
       directZones: new Map(),
       wasDialogueBlocking: false,
     };
@@ -206,6 +253,10 @@ export class WorldInteractionCoordinator {
   ): boolean {
     state.input.update();
     const player = findPlayer(state.scene);
+    // An explicit, occupied door tap is a one-frame intent, not a deferred
+    // teleport. Consume it even on a subsequently blocked frame.
+    const occupiedDoorIntent = state.pendingOccupiedDoorId;
+    state.pendingOccupiedDoorId = null;
     const dialogueBlocking = isDialogueBlocking(state.scene);
     const blockActivation =
       dialogueBlocking || state.wasDialogueBlocking || isInteractionActivationSuppressed();
@@ -227,7 +278,7 @@ export class WorldInteractionCoordinator {
               };
             })
         : [],
-      !blockActivation,
+      !blockActivation && !this.waitForMovementRelease,
     );
     if (!player || dialogueBlocking) {
       state.wasDialogueBlocking = dialogueBlocking;
@@ -262,13 +313,19 @@ export class WorldInteractionCoordinator {
       return keyboardInteractionRequested;
     }
 
-    if (walkThrough.size > 0) {
+    if (walkThrough.size > 0 || (occupiedDoorIntent && !hasHeldExplorationMovementInput())) {
       const currentTargets = getSceneInteractionRegistry(state.scene).getTargetSnapshot();
       const crossing = selectWalkThroughInteractionTarget(
         player,
-        currentTargets.filter(({ id }) => walkThrough.has(id)),
+        currentTargets.filter(
+          ({ id }) =>
+            walkThrough.has(id) ||
+            (id === occupiedDoorIntent && !hasHeldExplorationMovementInput()),
+        ),
       );
       if (crossing) {
+        this.waitForMovementRelease = hasHeldExplorationMovementInput();
+        this.arrivalQuietFrames = 0;
         state.pointer.setButton('INTERACT', false);
         this.activate(state.scene, crossing);
         return keyboardInteractionRequested;
@@ -359,13 +416,27 @@ export class WorldInteractionCoordinator {
           if (currentTarget.activationMode === 'walk-through') {
             // Never call the transition on a tap or arrival callback. The same narrow
             // physical crossing used by keyboard/touch movement owns activation.
-            getClickToMoveManager(this.game).navigateToInteraction(
+            const navigationAccepted = getClickToMoveManager(this.game).navigateToInteraction(
               state.scene,
               currentTarget.id,
               getInteractionTargetPosition(currentTarget),
               22,
               () => undefined,
             );
+            // A new deliberate, accepted door click after releasing every carried key
+            // replaces inherited arrival motion. Do not suppress its crossing
+            // merely because pointer navigation starts before velocity settles.
+            if (navigationAccepted && !hasHeldExplorationMovementInput()) {
+              this.waitForMovementRelease = false;
+              this.arrivalQuietFrames = 0;
+              // A held-key arrival can already have placed the feet inside
+              // this exact real doorway. An explicit new tap on that same
+              // reachable door is a deliberate in-place arrival. Never
+              // accept a remote target or an intent with a held key.
+              if (selectWalkThroughInteractionTarget(currentPlayer, [currentTarget])) {
+                state.pendingOccupiedDoorId = currentTarget.id;
+              }
+            }
             return;
           }
 

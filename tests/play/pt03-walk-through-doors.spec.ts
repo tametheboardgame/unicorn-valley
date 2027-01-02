@@ -168,8 +168,8 @@ test('Sunbeam bakery works from the normal village spawn using touchscreen door 
   // The bakery is partly above the first view, so walk along the high street to
   // its approach, then tap the visible painted doorstep itself.
   await groundWalk(page, VILLAGE, { x: doorstep.x, y: 890 });
-  // The bakery's south approach is clear at the road. Nudge north with
-  // a bounded real key press rather than tapping through Maple's roaming target.
+  // Walk north towards the bakery, then touch the painted doorstep.
+  // Maple's nearby route must no longer obstruct this shared path.
   await page.keyboard.press('ArrowUp', { delay: 140 });
   await tapWorldPoint(page, VILLAGE, { x: doorstep.x, y: doorstep.y + 20 }, true);
   await waitForNamedObject(page, INTERIOR, 'village-interior:bakery:room-shell');
@@ -188,6 +188,23 @@ test('Sunbeam bakery works from the normal village spawn using touchscreen door 
   // A physical door must not silently change shopping / NPC interaction into automatic activation.
   await walk(page, 'ArrowDown', VILLAGE);
   await assertStableScene(page, VILLAGE);
+  // Maple is still physically nearby and able to begin the established quest.
+  const resident = 'supporting-resident:resident:maple';
+  await waitForNamedObject(page, VILLAGE, resident);
+  const maple = (await getDiagnosticSnapshot(page)).scenes
+    .find(({ key }) => key === VILLAGE)
+    ?.objects.find(({ name }) => name === resident);
+  if (!maple) throw new Error('Missing nearby Maple');
+  await tapWorldPoint(page, VILLAGE, { x: maple.x, y: maple.y }, true);
+  await waitForNamedObject(page, VILLAGE, 'dialogue-production-panel');
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === VILLAGE)
+          ?.objects.find(({ name }) => name === 'dialogue-production-speaker-name')?.text,
+    )
+    .toBe('Maple');
 });
 
 for (const route of [

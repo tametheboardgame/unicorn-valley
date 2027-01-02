@@ -774,13 +774,14 @@ export const R6_AMBIENT_RESIDENT_PLACEMENTS = [
     waypoints: [
       {
         id: 'maple-village-a',
-        x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x - 20,
+        // Keep Maple visibly beside the bakery, not in the only door approach.
+        x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x + 160,
         y: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.approach.y + 75,
         pauseMs: 2600,
       },
       {
         id: 'maple-village-b',
-        x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x + 120,
+        x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x + 220,
         y: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.approach.y + 75,
         pauseMs: 1500,
       },

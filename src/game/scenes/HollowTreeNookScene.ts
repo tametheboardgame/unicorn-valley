@@ -50,6 +50,7 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
     this.initialiseMicroLocation({
       playerTextureKey: PLAYER_TEXTURE_KEY,
       worldBounds: { x: 76, y: 95, width: GAME_WIDTH - 152, height: GAME_HEIGHT - 142 },
+      playerSpawn: { x: GAME_WIDTH / 2, y: 550 },
       walkableEllipse: NOOK_FLOOR,
       colliders: FURNITURE,
     });
@@ -71,11 +72,14 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
     return [
       {
         id: 'interaction:hollow-tree-nook-exit',
-        directArea: { width: 232, height: 126 },
+        directArea: { width: 232, height: 126, offsetY: 24 },
         label: 'Moonflower Glade',
         actionLabel: 'Go outside',
-        position: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 88 },
-        interactionRadius: 120,
+        position: { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 112 },
+        actionKind: 'enter',
+        activationMode: 'walk-through',
+        interactionRadius: 34,
+        worldAffordance: false,
         priority: 30,
         result: { type: 'message', title: 'Exit', message: '' },
       },

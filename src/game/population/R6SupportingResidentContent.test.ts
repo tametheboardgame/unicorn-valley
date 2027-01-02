@@ -85,14 +85,18 @@ describe('R6.5 functional resident placements', () => {
     expect(fern.waypoints.length).toBeGreaterThanOrEqual(2);
   });
 
-  it('puts Maple on the bakery approach rather than the remote south-east village route', () => {
+  it('keeps Maple beside the bakery and the full door approach clear', () => {
     const maple = requirePlacement('resident:maple', 'SunbeamVillageScene');
 
     expect(maple.waypoints[0]).toMatchObject({
-      x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x - 20,
+      x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x + 160,
       y: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.approach.y + 75,
     });
-    expect(maple.waypoints.every(({ x, y }) => x >= 680 && x <= 1000 && y <= 1050)).toBe(true);
+    expect(maple.waypoints.every(({ x, y }) => x >= 860 && x <= 1000 && y <= 1050)).toBe(true);
+    const doorX = SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.doorstep.x;
+    // Each segment lies entirely east of the player's approach corridor, even
+    // when Maple pauses because the unicorn is nearby.
+    for (const point of maple.waypoints) expect(point.x - doorX).toBeGreaterThanOrEqual(160);
     expect(
       maple.waypoints.every((point) => !isPointBlocked(point, SUNBEAM_VILLAGE_MAP.colliders, 46)),
     ).toBe(true);
