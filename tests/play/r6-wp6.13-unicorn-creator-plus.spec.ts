@@ -12,7 +12,11 @@ import {
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
 import { expect, test, type Page } from '@playwright/test';
-import { tapWorldPoint, type BrowserDiagnosticsApi } from '../support/starlightWorld';
+import {
+  pointerWorldPoint,
+  tapWorldPoint,
+  type BrowserDiagnosticsApi,
+} from '../support/starlightWorld';
 
 const SAVE_KEY = 'unicorn-valley.save';
 
@@ -469,7 +473,14 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       expect(speech.objects.some((o) => o.name === 'hornsmith-door-open')).toBe(false);
       await page.keyboard.press('Enter', { delay: 350 });
       await waitForNamedObject(page, scene, 'hornsmith-door-open');
-      await page.keyboard.press('ArrowLeft', { delay: 350 });
+      // Restart places the player on the eastern return approach. Moving left
+      // merely passes the new north-facing threshold; deliberately tap the
+      // painted open workshop and let native navigation walk into it.
+      await waitForNamedObject(page, scene, 'interaction-direct-zone:interaction:hornsmith');
+      await pointerWorldPoint(page, scene, {
+        x: GROTTO_WORKSHOP.position.x,
+        y: GROTTO_WORKSHOP.position.y - 60,
+      });
     }
     const room = await waitForReadySceneSnapshot(page, 'VillageInteriorScene', 'service-interior');
     const player = room.objects.find((o) => o.name === 'world-player-unicorn');
