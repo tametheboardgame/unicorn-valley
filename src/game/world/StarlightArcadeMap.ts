@@ -352,9 +352,11 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
     {
       id: 'lower-stairwell',
       x: STARLIGHT_ARCADE_STAIRS.ground.x,
-      y: 267,
+      // Close the gap behind the stairs right up to the backing wall.
+      // Keep the front face and the genuine walk-up threshold unchanged.
+      y: 245,
       width: 198,
-      height: 66,
+      height: 110,
     },
     ...STARLIGHT_ARCADE_CABINETS.map(({ id, display }) => ({ id, ...display })),
     ...STARLIGHT_ARCADE_BENCHES,

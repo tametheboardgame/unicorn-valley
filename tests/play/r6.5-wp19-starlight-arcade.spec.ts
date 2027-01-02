@@ -338,7 +338,7 @@ test.describe('Starlight Arcade touch play', () => {
   test('opens mini golf by touch, charges the group once and returns downstairs with Luma', async ({
     page,
   }) => {
-    test.setTimeout(65_000);
+    test.setTimeout(90_000);
     const arcade = 'StarlightArcadeScene';
     const overlay = 'ExplorationHudOverlayScene';
     const save = createDefaultSave();
@@ -362,7 +362,37 @@ test.describe('Starlight Arcade touch play', () => {
     const shimmer = await visibleObject(page, overlay, 'exploration-hud-overlay-shimmer-label');
     expect(balance?.y).toBeGreaterThan(shimmer?.y ?? Infinity);
     const ground = STARLIGHT_ARCADE_STAIRS.ground;
-    await movePlayer(page, arcade, ground.x, ground.y + 100);
+    // The old arcade allowed the unicorn through the back of the stairs.
+    // Start on the actual adjacent floor, then hold a real arrow through that
+    // former opening; verify the body stops before the stairwell.
+    await movePlayer(page, arcade, ground.x - 292, 214);
+    await page.keyboard.press('ArrowRight', { delay: 1100 });
+    const stopped = await page.evaluate((scene) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+    }, arcade);
+    expect(stopped?.x).toBeGreaterThan(ground.x - 280);
+    expect(stopped?.x).toBeLessThan(ground.x - 99);
+    await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
+    // Walk around the blocked stairwell to its actual front with the native
+    // touchscreen, not a diagnostic reposition after the collision.
+    const front = { x: ground.x, y: ground.y + 100 };
+    await tapArcadePoint(page, front);
+    await page.waitForFunction(
+      ({ scene, front }) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const motion = api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+        return (
+          !!motion && Math.hypot(motion.x - front.x, motion.y - front.y) < 35 && motion.speed < 5
+        );
+      },
+      { scene: arcade, front },
+      { timeout: 12000, polling: 100 },
+    );
     await tapArcadePoint(page, { x: ground.x, y: ground.y - 5 });
     await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
     await waitForNamedObject(page, arcade, 'moonbeam-start-guide');
