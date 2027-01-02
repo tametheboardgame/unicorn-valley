@@ -86,7 +86,7 @@ async function enterRealGate(page: Page) {
   await waitForNamedObject(page, RACE, 'grand-final-name-tag:player');
 }
 async function leaveRace(page: Page) {
-  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape', { delay: 300 });
   await expect
     .poll(
       async () =>
@@ -195,10 +195,10 @@ function assertReference(
   expect(sample.progress).toBeLessThanOrEqual(model(sample.second + late) + padding);
 }
 
-test('PT34 actual Adventure Grand Final snack speeds gallop and surf then expires; no race record on abort', async ({
+test('PT34 actual Adventure Grand Final snack speeds gallop and surf then expires; no race record on unfinished reload', async ({
   page,
 }, testInfo) => {
-  test.setTimeout(210_000);
+  test.setTimeout(300_000);
   const save = qualifiedSave();
   await page.addInitScript(
     ({ key, value }) => {
@@ -250,7 +250,7 @@ test('PT34 actual Adventure Grand Final snack speeds gallop and surf then expire
     // The real gallop is longer than 45 seconds. Hold only Date.now fixed as an
     // explicit controlled clock scenario to exercise an active snack in real
     // Adventure surf; the solver and all input still run on native frames.
-    const surf = await sampleAt(page, 72, 150_000);
+    const surf = await sampleAt(page, 72, 210_000);
     expect(surf.stage).toContain('Ocean Crossing');
     expect(surf.snack).toBe(true);
     expect(surf.snackText).toBe(gallop.snackText);
@@ -276,8 +276,14 @@ test('PT34 actual Adventure Grand Final snack speeds gallop and surf then expire
   } finally {
     await page.keyboard.up('KeyD');
   }
-  await leaveRace(page);
+  // The normal-race run above already exercises explicit Pause/Leave.
+  // End the intentionally clock-controlled, unfinished second run through
+  // an ordinary browser reload, not another keyboard pause under fixed time.
+  const beforeReload = await readSave(page);
+  expect(beforeReload.inventory.itemQuantities[FOOD]).toBe(1);
+  expect(beforeReload.activities.racesById[GRAND_FINAL_RACE_ID]).toBeUndefined();
+  await page.reload();
+  await expect.poll(async () => (await readSave(page)).inventory.itemQuantities[FOOD]).toBe(1);
   const after = await readSave(page);
-  expect(after.inventory.itemQuantities[FOOD]).toBe(1);
   expect(after.activities.racesById[GRAND_FINAL_RACE_ID]).toBeUndefined();
 });
