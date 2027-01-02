@@ -9,18 +9,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [repro, flank, floor, golf, residents]
+        group: [flank, floor, golf, residents]
         include:
-          - group: repro
-            ref: fc50d82df98e9527d12c1c05e492d59f39b2f80b
           - group: flank
-            ref: 8e3c523122a0743ab78d2bd7032d96a947859532
+            ref: ca93068c1cd0f65b05a4cfdcfb68de6ddf5b6f4f
           - group: floor
-            ref: 8e3c523122a0743ab78d2bd7032d96a947859532
+            ref: ca93068c1cd0f65b05a4cfdcfb68de6ddf5b6f4f
           - group: golf
-            ref: 8e3c523122a0743ab78d2bd7032d96a947859532
+            ref: ca93068c1cd0f65b05a4cfdcfb68de6ddf5b6f4f
           - group: residents
-            ref: 8e3c523122a0743ab78d2bd7032d96a947859532
+            ref: ca93068c1cd0f65b05a4cfdcfb68de6ddf5b6f4f
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -39,7 +37,7 @@ jobs:
         run: npm run typecheck && npm run architecture:check && npx vitest run src/game/world/StarlightArcadeMap.test.ts
       - run: npx playwright install chromium
       - name: Before and after actual movement along flanks and front stair tap
-        if: matrix.group == 'repro' || matrix.group == 'flank'
+        if: matrix.group == 'flank'
         run: npx playwright test tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'arcade stair flanks'
       - name: Actual floor reentry, reload, adult visitors
         if: matrix.group == 'floor'
