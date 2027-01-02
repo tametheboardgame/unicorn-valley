@@ -5,6 +5,7 @@ import {
   CRYSTAL_GROTTO_MAP,
   CRYSTALARIUM_TABLE_APPROACH,
   FIREFLY_GROVE_MAP,
+  FIREFLY_GROVE_EXIT_THRESHOLD,
   GROVE_STOPS,
   GROTTO_ECHO,
   GROTTO_ECHO_FOOTPRINT,
@@ -80,6 +81,17 @@ it('keeps Echo body solid without blocking the close bank behind or below her', 
 it('connects the Grove steps, tree, flower and pool within tap arrival tolerance', () => {
   const map = FIREFLY_GROVE_MAP;
   const stops = Object.values(GROVE_STOPS);
+  expect(
+    Math.hypot(
+      map.playerSpawn.x - FIREFLY_GROVE_EXIT_THRESHOLD.x,
+      map.playerSpawn.y - FIREFLY_GROVE_EXIT_THRESHOLD.y,
+    ),
+  ).toBeGreaterThan(34);
+  for (const from of [map.playerSpawn, ...stops.map((stop) => stop.approachPosition)]) {
+    expect(findClickNavigationPath(map, from, FIREFLY_GROVE_EXIT_THRESHOLD).at(-1)).toEqual(
+      FIREFLY_GROVE_EXIT_THRESHOLD,
+    );
+  }
   for (const { approachPosition: to, position, interactionRadius } of stops) {
     expect(Math.hypot(to.x - position.x, to.y - position.y) + 22).toBeLessThan(interactionRadius);
     for (const from of [map.playerSpawn, ...stops.map((stop) => stop.approachPosition)]) {

@@ -11,6 +11,7 @@ import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { InventoryService } from '../inventory/InventoryService';
@@ -351,18 +352,15 @@ export class StarlightBeachScene extends Phaser.Scene {
             ),
         },
       },
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:beach-cup-door',
         label: BEACH_CUP_HUB_TITLE,
         actionLabel: 'Enter Race Hub',
-        actionKind: 'enter',
-        position: BEACH_CUP_DOOR.position,
-        approachPosition: BEACH_CUP_DOOR.approach,
-        interactionRadius: 145,
+        position: BEACH_CUP_DOOR.walkThrough,
         priority: 25,
-        directArea: { width: 136, height: 146, offsetY: -54 },
+        directArea: { width: 136, height: 146, offsetY: -95 },
         result: { type: 'callback', activate: () => void this.enterRaceHub() },
-      },
+      }),
       ...createWalkInDoorTargets(
         'interaction:starlight-arcade-door',
         BEACH_TRANSPORT.arcade.label,

@@ -5,6 +5,7 @@ import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
@@ -17,7 +18,11 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { getLumaCompanionMode } from '../story/LumaCompanionState';
 import { WoodsDepthStoryService } from '../story/WoodsDepthStoryService';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
-import { FIREFLY_GROVE_MAP, GROVE_STOPS } from '../world/MicroLocationTraversalMaps';
+import {
+  FIREFLY_GROVE_EXIT_THRESHOLD,
+  FIREFLY_GROVE_MAP,
+  GROVE_STOPS,
+} from '../world/MicroLocationTraversalMaps';
 import { FIREFLY_GROVE_STEPS, setWhisperingWoodsPlayerSpawn } from '../world/WhisperingWoodsMap';
 
 const PLAYER_TEXTURE_KEY = 'player-unicorn-firefly-grove';
@@ -116,14 +121,15 @@ export class FireflyGroveScene extends Phaser.Scene {
 
   private interactions(): readonly InteractionTarget[] {
     return [
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:firefly-grove-exit',
         label: 'Whispering Woods',
         actionLabel: 'Go outside',
-        ...GROVE_STOPS['exit'],
+        position: FIREFLY_GROVE_EXIT_THRESHOLD,
+        directArea: { width: 272, height: 90, offsetY: 23 },
         priority: 30,
         result: { type: 'message', title: 'Exit', message: '' },
-      },
+      }),
       {
         id: 'interaction:firefly-grove-friendly-tree',
         label: 'Ancient Friendly Tree',

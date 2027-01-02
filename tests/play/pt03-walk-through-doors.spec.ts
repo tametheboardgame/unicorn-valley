@@ -2,6 +2,8 @@ import { expect, type Page, test } from '@playwright/test';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { MOONFLOWER_COTTAGE_WALK_THROUGH } from '../../src/game/world/MoonflowerGladeMap';
+import { WOODS_CUP_DOOR } from '../../src/game/world/WhisperingWoodsMap';
+import { BEACH_CUP_DOOR } from '../../src/game/world/StarlightBeachLocation';
 import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
 import {
   clickNamedObject,
@@ -23,7 +25,9 @@ async function resume(
     | 'location:moonflower-glade'
     | 'location:sunbeam-village'
     | 'location:rainbow-run-hub'
-    | 'location:crystal-cup-hub',
+    | 'location:crystal-cup-hub'
+    | 'location:woods-cup-hub'
+    | 'location:beach-cup-hub',
 ) {
   const save = createDefaultSave();
   save.profile.name = 'Door explorer';
@@ -44,6 +48,8 @@ async function resume(
       'location:sunbeam-village': VILLAGE,
       'location:rainbow-run-hub': 'RainbowRunEntryScene',
       'location:crystal-cup-hub': 'CrystalCupEntryScene',
+      'location:woods-cup-hub': 'WoodsCupEntryScene',
+      'location:beach-cup-hub': 'BeachCupEntryScene',
     }[locationId],
     PLAYER,
   );
@@ -57,7 +63,15 @@ async function assertNoDoorPrompt(page: Page, scene: string) {
       ({ name, visible, text }) =>
         name === 'exploration-interaction-prompt-label' &&
         visible &&
-        ['Go inside', 'Go outside', 'Enter', 'Leave'].includes(text ?? ''),
+        [
+          'Go inside',
+          'Go outside',
+          'Enter',
+          'Leave',
+          'Enter Race Hub',
+          'Return to Woods',
+          'Return to Beach',
+        ].includes(text ?? ''),
     ),
   ).toBe(false);
 }
@@ -254,6 +268,46 @@ for (const route of [
       await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
       await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
       await waitForNamedObject(page, route.hub, route.plaza);
+      await walk(page, 'ArrowDown', route.outside);
+      await assertStableScene(page, route.outside);
+    },
+  );
+}
+
+for (const route of [
+  {
+    location: 'location:woods-cup-hub',
+    hub: 'WoodsCupEntryScene',
+    outside: 'WhisperingWoodsScene',
+    entrance: WOODS_CUP_DOOR.position,
+    sign: 'woods-cup-door',
+  },
+  {
+    location: 'location:beach-cup-hub',
+    hub: 'BeachCupEntryScene',
+    outside: 'StarlightBeachScene',
+    entrance: BEACH_CUP_DOOR.position,
+    sign: 'beach-landmark:Starlight Beach Cup',
+  },
+] as const) {
+  test(
+    route.hub + ' physical exterior exit and touchscreen reentry from normal Continue',
+    async ({ page }) => {
+      test.setTimeout(90_000);
+      await resume(page, route.location);
+      // From the actual normal hub spawn, walk out. No setup position or scene injection.
+      await walk(page, 'ArrowDown', route.outside);
+      await assertStableScene(page, route.outside);
+      await waitForNamedObject(page, route.outside, route.sign);
+      await tapWorldPoint(page, route.outside, route.entrance, true);
+      await waitForNamedObject(page, route.hub, PLAYER);
+      await assertStableScene(page, route.hub);
+      // Continue must resume the hub and not a threshold or outdoor transient route.
+      await page.reload();
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await waitForNamedObject(page, route.hub, PLAYER);
+      await assertStableScene(page, route.hub);
       await walk(page, 'ArrowDown', route.outside);
       await assertStableScene(page, route.outside);
     },

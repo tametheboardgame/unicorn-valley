@@ -1,6 +1,7 @@
 import { LegacyNpcSpeech, npcFeedbackDuration } from '../audio/LegacyNpcSpeech';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
-import { FIREFLY_GROVE_STEPS } from './WhisperingWoodsMap';
+import { FIREFLY_GROVE_STEPS, FIREFLY_GROVE_WALK_THROUGH } from './WhisperingWoodsMap';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { woodPiece, lamp, mushroom, sprig, groveArch } from './WoodsArt';
 import Phaser from 'phaser';
 import {
@@ -62,8 +63,8 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
   {
     id: 'firefly-grove',
     label: 'Firefly Grove',
-    actionLabel: 'Go inside',
-    actionKind: 'enter',
+    actionLabel: 'Check gate',
+    actionKind: 'inspect',
     position: { x: 3130, y: 780 },
     radius: 160,
   },
@@ -200,7 +201,6 @@ export class WoodsDepthWorldManager {
     );
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     this.state = state;
-    this.publishTargets(state);
     this.syncPersistent(state, true);
     return state;
   }
@@ -280,30 +280,45 @@ export class WoodsDepthWorldManager {
   }
 
   private publishTargets(state: WoodsDepthState): void {
-    const targets: InteractionTarget[] = state.interactions.map(({ definition, container }) => ({
-      id: `interaction:woods-depth:${definition.id}`,
-      label: definition.label,
-      actionLabel: definition.actionLabel,
-      actionKind: definition.actionKind,
-      position: definition.position,
-      // This is a lantern in the ferns. Fern herself keeps her separate Talk target.
-      ...(definition.id === 'fern-firefly-clue' ? { blocksMovement: false } : {}),
-      ...(definition.id === 'firefly-grove' ? { approachPosition: FIREFLY_GROVE_STEPS } : {}),
-      interactionRadius: definition.radius,
-      directArea:
-        definition.id === 'firefly-grove'
-          ? { width: 205, height: 210, offsetY: -60 }
-          : definition.id === 'mooncap-sequence'
-            ? { width: 226, height: 120 }
-            : definition.id === 'mushroom-ring'
-              ? { width: 247, height: 140 }
-              : definition.id === 'hollow-log'
-                ? { width: 191, height: 113 }
-                : { width: 141, height: 112 },
-      priority: definition.actionKind === 'talk' ? 30 : definition.actionKind === 'enter' ? 20 : 12,
-      visible: () => container.active,
-      result: { type: 'callback', activate: () => this.activate(state, definition) },
-    }));
+    const targets: InteractionTarget[] = state.interactions.map(({ definition, container }) => {
+      if (definition.id === 'firefly-grove' && this.story.isGroveOpen()) {
+        return createWalkThroughDoorTarget({
+          id: `interaction:woods-depth:${definition.id}`,
+          label: definition.label,
+          actionLabel: 'Go inside',
+          position: FIREFLY_GROVE_WALK_THROUGH,
+          directArea: { width: 205, height: 210, offsetY: -130 },
+          priority: 20,
+          visible: () => container.active,
+          result: { type: 'callback', activate: () => this.activate(state, definition) },
+        });
+      }
+      return {
+        id: `interaction:woods-depth:${definition.id}`,
+        label: definition.label,
+        actionLabel: definition.actionLabel,
+        actionKind: definition.actionKind,
+        position: definition.position,
+        // This is a lantern in the ferns. Fern herself keeps her separate Talk target.
+        ...(definition.id === 'fern-firefly-clue' ? { blocksMovement: false } : {}),
+        ...(definition.id === 'firefly-grove' ? { approachPosition: FIREFLY_GROVE_STEPS } : {}),
+        interactionRadius: definition.radius,
+        directArea:
+          definition.id === 'firefly-grove'
+            ? { width: 205, height: 210, offsetY: -60 }
+            : definition.id === 'mooncap-sequence'
+              ? { width: 226, height: 120 }
+              : definition.id === 'mushroom-ring'
+                ? { width: 247, height: 140 }
+                : definition.id === 'hollow-log'
+                  ? { width: 191, height: 113 }
+                  : { width: 141, height: 112 },
+        priority:
+          definition.actionKind === 'talk' ? 30 : definition.actionKind === 'enter' ? 20 : 12,
+        visible: () => container.active,
+        result: { type: 'callback', activate: () => this.activate(state, definition) },
+      };
+    });
     getSceneInteractionRegistry(state.scene).replaceOwnerTargets(REGISTRY_OWNER, targets);
   }
 
@@ -590,6 +605,7 @@ export class WoodsDepthWorldManager {
       return;
     }
     state.signature = signature;
+    this.publishTargets(state);
     state.persistent?.destroy(true);
     const objects: Phaser.GameObjects.GameObject[] = [];
     this.addGroveEntrance(state.scene, objects, groveOpen);

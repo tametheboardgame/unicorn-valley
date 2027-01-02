@@ -4,7 +4,16 @@ import {
   isPointBlocked,
   isPointInsideWalkableBounds,
 } from './MapTraversal';
-import { WHISPERING_WOODS_MAP, WOODS_BEACH_PASSAGE } from './WhisperingWoodsMap';
+import { findClickNavigationPath } from '../input/ClickNavigationPath';
+import {
+  FIREFLY_GROVE_STEPS,
+  FIREFLY_GROVE_WALK_THROUGH,
+  WHISPERING_WOODS_MAP,
+  WOODS_BEACH_PASSAGE,
+  WOODS_CUP_DOOR,
+  WOODS_CUP_HUB_MAP,
+  WOODS_CUP_LAYOUT,
+} from './WhisperingWoodsMap';
 
 describe('Whispering Woods map', () => {
   it('keeps the spawn, landmarks and discoveries reachable through safe walkable space', () => {
@@ -44,6 +53,29 @@ describe('Whispering Woods map', () => {
     for (const tree of trees) {
       expect(isPointBlocked({ x: tree.x, y: tree.y - 40 }, map.colliders, 42)).toBe(true);
     }
+  });
+
+  it('keeps real cup and open Grove thresholds reachable and all return points clear', () => {
+    for (const [threshold, outside] of [
+      [WOODS_CUP_DOOR.walkThrough, WOODS_CUP_DOOR.returnPoint],
+      [FIREFLY_GROVE_WALK_THROUGH, FIREFLY_GROVE_STEPS],
+    ]) {
+      expect(Math.hypot(threshold.x - outside.x, threshold.y - outside.y)).toBeGreaterThan(34);
+      expect(isPointBlocked(threshold, WHISPERING_WOODS_MAP.colliders, 38)).toBe(false);
+      expect(findClickNavigationPath(WHISPERING_WOODS_MAP, outside, threshold).at(-1)).toEqual(
+        threshold,
+      );
+    }
+    const exit = WOODS_CUP_LAYOUT.exitWalkThrough;
+    expect(
+      findClickNavigationPath(WOODS_CUP_HUB_MAP, WOODS_CUP_HUB_MAP.playerSpawn, exit).at(-1),
+    ).toEqual(exit);
+    expect(
+      Math.hypot(
+        exit.x - WOODS_CUP_HUB_MAP.playerSpawn.x,
+        exit.y - WOODS_CUP_HUB_MAP.playerSpawn.y,
+      ),
+    ).toBeGreaterThan(34);
   });
 
   it('contains the visual identity and navigation anchors required for the region', () => {

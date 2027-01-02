@@ -21,10 +21,12 @@ export const WOODS_BEACH_PASSAGE = {
 
 // Approach from below so Fern can still stop on the trail at (2980,820).
 export const FIREFLY_GROVE_STEPS = { x: 3110, y: 902 } as const;
+export const FIREFLY_GROVE_WALK_THROUGH = { x: 3130, y: 850 } as const;
 
 export const WOODS_CUP_DOOR = {
   position: { x: 1180, y: 470 },
-  returnPoint: { x: 1180, y: 525 },
+  walkThrough: { x: 1180, y: 511 },
+  returnPoint: { x: 1180, y: 570 },
   // A centred camera keeps the door sign just below the HUD at the approach.
   signHeight: 171,
 } as const;
@@ -166,6 +168,7 @@ export const WOODS_CUP_LAYOUT = {
   glowfern: { x: 792, y: 344 },
   lantern: { x: 1095, y: 344 },
   exit: { x: 640, y: 672 },
+  exitWalkThrough: { x: 640, y: 635 },
 } as const;
 
 const defaultSpawn = { x: 640, y: 585 };

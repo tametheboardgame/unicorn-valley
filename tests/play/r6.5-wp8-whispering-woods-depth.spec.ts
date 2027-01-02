@@ -1,4 +1,4 @@
-import { tapWorldPoint } from '../support/starlightWorld';
+import { pointerWorldPoint, tapWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import {
   ANCIENT_FRIENDLY_TREE_DISCOVERY_ID,
@@ -274,7 +274,7 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
         },
       );
 
-    await interactAt(page, woods, 3130, 780, 'Go inside');
+    await interactAt(page, woods, 3130, 780, 'Check gate');
     await expectWorldMessage(page, woods, 'Fern keeps watching');
     expect((await readJourney()).status).toBe('not-started');
 
@@ -317,7 +317,8 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
     }
     await interactAt(page, woods, 2860, 970, 'Follow');
     await expectWorldMessage(page, woods, 'Go inside and touch the bark');
-    await interactAt(page, woods, 3130, 780, 'Go inside');
+    await setArcadeSpritePosition(page, woods, 'world-player-unicorn', 3130, 925);
+    await pointerWorldPoint(page, woods, { x: 3130, y: 741 });
     await waitForScene(page, grove);
     await waitForNamedObject(page, grove, 'firefly-grove:lantern-plant');
     const glow = 'firefly-grove:completed-glow';
@@ -347,11 +348,13 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
     await waitForNamedObject(page, grove, 'firefly-grove:open-flower');
     expect(await isNamedObjectVisible(page, grove, 'firefly-grove:lantern-plant')).toBe(false);
 
-    await interactAt(page, grove, 640, 632, 'Go outside');
+    await setArcadeSpritePosition(page, grove, 'world-player-unicorn', 640, 565);
+    await pointerWorldPoint(page, grove, { x: 640, y: 632 });
     await waitForScene(page, woods);
     await page.reload();
     await waitForScene(page, woods);
-    await interactAt(page, woods, 3130, 780, 'Go inside');
+    await setArcadeSpritePosition(page, woods, 'world-player-unicorn', 3130, 925);
+    await pointerWorldPoint(page, woods, { x: 3130, y: 741 });
     await waitForScene(page, grove);
     await waitForNamedObject(page, grove, glow);
     await waitForNamedObject(page, grove, 'firefly-grove:open-flower');

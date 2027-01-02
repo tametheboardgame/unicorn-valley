@@ -51,12 +51,12 @@ export async function movePlayer(
   );
 }
 
-export async function tapWorldPoint(
+async function worldCanvasPoint(
   page: Page,
   sceneKey: string,
   point: { x: number; y: number },
-  waitForCamera = false,
-): Promise<void> {
+  waitForCamera: boolean,
+): Promise<{ x: number; y: number }> {
   const target = await page.evaluate(
     async ({ key, x, y, settle }) => {
       const api = (
@@ -100,5 +100,29 @@ export async function tapWorldPoint(
     { key: sceneKey, ...point, settle: waitForCamera },
   );
   if (!target) throw new Error('Missing world camera view');
+  return target;
+}
+
+export async function tapWorldPoint(
+  page: Page,
+  sceneKey: string,
+  point: { x: number; y: number },
+  waitForCamera = false,
+): Promise<void> {
+  const target = await worldCanvasPoint(page, sceneKey, point, waitForCamera);
   await page.touchscreen.tap(target.x, target.y);
+}
+
+// Same painted target and real native pointer path, desktop or touch.
+export async function pointerWorldPoint(
+  page: Page,
+  sceneKey: string,
+  point: { x: number; y: number },
+): Promise<void> {
+  const target = await worldCanvasPoint(page, sceneKey, point, true);
+  if (await page.evaluate(() => navigator.maxTouchPoints > 0)) {
+    await page.touchscreen.tap(target.x, target.y);
+  } else {
+    await page.mouse.click(target.x, target.y);
+  }
 }

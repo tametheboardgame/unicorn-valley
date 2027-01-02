@@ -27,6 +27,7 @@ import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
 import { followExplorationPlayer } from '../world/ExplorationCamera';
@@ -232,18 +233,15 @@ export class WhisperingWoodsScene extends Phaser.Scene {
 
   private registerRaceHubDoor(): void {
     getSceneInteractionRegistry(this).replaceOwnerTargets('woods-cup-door', [
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:woods-cup-door',
         label: WOODS_CUP_HUB_TITLE,
         actionLabel: 'Enter Race Hub',
-        actionKind: 'enter',
-        position: WOODS_CUP_DOOR.position,
-        approachPosition: WOODS_CUP_DOOR.returnPoint,
-        interactionRadius: 122,
+        position: WOODS_CUP_DOOR.walkThrough,
         priority: 25,
-        directArea: { width: 184, height: 150, offsetY: -58 },
+        directArea: { width: 184, height: 150, offsetY: -99 },
         result: { type: 'callback', activate: () => void this.enterRaceHub() },
-      },
+      }),
     ]);
   }
 

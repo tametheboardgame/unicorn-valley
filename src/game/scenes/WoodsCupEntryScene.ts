@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -40,18 +41,15 @@ export class WoodsCupEntryScene extends Phaser.Scene {
     this.runtime.create();
 
     getSceneInteractionRegistry(this).replaceOwnerTargets(INTERACTION_OWNER, [
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:woods-cup-hub-exit',
         label: 'Whispering Woods',
         actionLabel: 'Return to Woods',
-        actionKind: 'enter',
-        position: WOODS_CUP_LAYOUT.exit,
-        directArea: { width: 232, height: 84, offsetY: -29 },
-        approachPosition: { x: 640, y: 610 },
-        interactionRadius: 100,
+        position: WOODS_CUP_LAYOUT.exitWalkThrough,
+        directArea: { width: 232, height: 84, offsetY: 8 },
         priority: 35,
         result: { type: 'callback', activate: () => this.leaveHub() },
-      },
+      }),
     ]);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

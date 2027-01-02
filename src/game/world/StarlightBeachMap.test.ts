@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { findClickNavigationPath } from '../input/ClickNavigationPath';
 import {
   MOON_SPECKLE_SHELL_ITEM_ID,
   SUNRISE_SPIRAL_SHELL_ITEM_ID,
@@ -86,6 +87,17 @@ describe('Starlight Beach map', () => {
     expect(isPointBlocked({ x: coast.pierLeft - 50, y: 2090 }, colliders, 42)).toBe(true);
     expect(isPointBlocked({ x: coast.pierRight + 50, y: 2090 }, colliders, 42)).toBe(true);
     expect(isPointBlocked({ x: coast.pierX, y: coast.deckEnd + 10 }, colliders, 42)).toBe(true);
+  });
+
+  it('keeps the cup doorstep reachable and the return spawn outside its physical crossing', () => {
+    const { walkThrough, returnPoint } = BEACH_CUP_DOOR;
+    expect(isPointBlocked(walkThrough, STARLIGHT_BEACH_MAP.colliders, 38)).toBe(false);
+    expect(findClickNavigationPath(STARLIGHT_BEACH_MAP, returnPoint, walkThrough).at(-1)).toEqual(
+      walkThrough,
+    );
+    expect(
+      Math.hypot(walkThrough.x - returnPoint.x, walkThrough.y - returnPoint.y),
+    ).toBeGreaterThan(34);
   });
 
   it('seals the land perimeter except for the existing Woods passage', () => {

@@ -30,7 +30,11 @@ import {
   waitForNamedObject,
 } from '../support/browserDiagnostics';
 
-import { type BrowserDiagnosticsApi, movePlayer } from '../support/starlightWorld';
+import {
+  type BrowserDiagnosticsApi,
+  movePlayer,
+  pointerWorldPoint,
+} from '../support/starlightWorld';
 
 async function waitForDiagnostics(page: Page): Promise<void> {
   await page.waitForFunction(() =>
@@ -461,10 +465,11 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
       await page.keyboard.up('KeyE');
     }
   };
-  const enterHub = () =>
-    interact(beach, BEACH_CUP_DOOR.approach.x, BEACH_CUP_DOOR.approach.y, 'Enter Race Hub', () =>
-      waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:shoreline-surge'),
-    );
+  const enterHub = async () => {
+    await movePlayer(page, beach, BEACH_CUP_DOOR.returnPoint.x, BEACH_CUP_DOOR.returnPoint.y);
+    await pointerWorldPoint(page, beach, BEACH_CUP_DOOR.position);
+    await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:shoreline-surge');
+  };
   const gate = BEACH_CUP_LAYOUT.shoreline;
   expect(
     (await observe(beach)).some(({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge'),
@@ -473,9 +478,9 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
   await interact(hub, gate.x, gate.y + 95, 'Check unlock', () =>
     expectGuidance(hub, /Help Skipper finish Follow the Wind/),
   );
-  await interact(hub, BEACH_CUP_LAYOUT.exit.x, BEACH_CUP_LAYOUT.exit.y, 'Return to Beach', () =>
-    waitForNamedObject(page, beach, 'world-player-unicorn'),
-  );
+  await movePlayer(page, hub, BEACH_CUP_LAYOUT.exit.x, BEACH_CUP_LAYOUT.exit.y - 80);
+  await pointerWorldPoint(page, hub, BEACH_CUP_LAYOUT.exit);
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
   await interact(beach, 2400, 940, 'Talk to Skipper', () =>
     expectGuidance(beach, /Help me test a shoreline route/),
   );
@@ -566,9 +571,9 @@ test('Skipper unlocks Shoreline Surge inside the separate Beach Cup hub', async 
   expect(restored.activities.racesById[SHORELINE_SURGE_RACE_ID]).toEqual(
     saved.activities.racesById[SHORELINE_SURGE_RACE_ID],
   );
-  await interact(hub, BEACH_CUP_LAYOUT.exit.x, BEACH_CUP_LAYOUT.exit.y, 'Return to Beach', () =>
-    waitForNamedObject(page, beach, 'world-player-unicorn'),
-  );
+  await movePlayer(page, hub, BEACH_CUP_LAYOUT.exit.x, BEACH_CUP_LAYOUT.exit.y - 80);
+  await pointerWorldPoint(page, hub, BEACH_CUP_LAYOUT.exit);
+  await waitForNamedObject(page, beach, 'world-player-unicorn');
   const outdoor = (await observe(beach)).find(({ name }) => name === 'world-player-unicorn');
   expect(outdoor?.x).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.x, 0);
   expect(outdoor?.y).toBeCloseTo(BEACH_CUP_DOOR.returnPoint.y, 0);
@@ -592,24 +597,9 @@ test('Beach Cup physical board, host and Star Dunes race preserve standings and 
   );
   await page.goto('/?scene=beach&diagnostics=1');
   await waitForNamedObject(page, beach, 'world-player-unicorn');
-  await movePlayer(page, beach, BEACH_CUP_DOOR.approach.x, BEACH_CUP_DOOR.approach.y);
-  await expect
-    .poll(
-      async () =>
-        (await getDiagnosticSnapshot(page)).scenes
-          .find(({ key }) => key === beach)
-          ?.objects.find(
-            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
-          )?.text,
-      { timeout: 12_000 },
-    )
-    .toBe('Enter Race Hub');
-  await page.keyboard.down('KeyE');
-  try {
-    await waitForNamedObject(page, hub, 'beach-cup-hub:host');
-  } finally {
-    await page.keyboard.up('KeyE');
-  }
+  await movePlayer(page, beach, BEACH_CUP_DOOR.returnPoint.x, BEACH_CUP_DOOR.returnPoint.y);
+  await pointerWorldPoint(page, beach, BEACH_CUP_DOOR.position);
+  await waitForNamedObject(page, hub, 'beach-cup-hub:host');
   await waitForNamedObject(page, hub, 'beach-cup-hub:trophy');
   await waitForNamedObject(page, hub, 'beach-cup-hub:trophy-plaque');
   await waitForNamedObject(page, hub, 'beach-cup-hub:records-board-title');
@@ -744,8 +734,8 @@ for (const event of [
     await movePlayer(
       page,
       'StarlightBeachScene',
-      BEACH_CUP_DOOR.approach.x,
-      BEACH_CUP_DOOR.approach.y,
+      BEACH_CUP_DOOR.returnPoint.x,
+      BEACH_CUP_DOOR.returnPoint.y,
     );
     const objects = async (scene: string) =>
       (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === scene)?.objects ?? [];
@@ -766,9 +756,8 @@ for (const event of [
         await page.keyboard.up('KeyE');
       }
     };
-    await interact('StarlightBeachScene', 'Enter Race Hub', () =>
-      waitForNamedObject(page, hub, `r6.5-wp12-race-entry:${event.gateId}`),
-    );
+    await pointerWorldPoint(page, 'StarlightBeachScene', BEACH_CUP_DOOR.position);
+    await waitForNamedObject(page, hub, `r6.5-wp12-race-entry:${event.gateId}`);
     for (const id of [
       'shoreline-surge',
       'star-dunes-dash',
@@ -1005,8 +994,8 @@ test.describe('Beach Cup tablet surf controls', () => {
     await movePlayer(
       page,
       'StarlightBeachScene',
-      BEACH_CUP_DOOR.approach.x,
-      BEACH_CUP_DOOR.approach.y,
+      BEACH_CUP_DOOR.returnPoint.x,
+      BEACH_CUP_DOOR.returnPoint.y,
     );
     const objects = async (scene: string) =>
       (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === scene)?.objects ?? [];
@@ -1027,9 +1016,8 @@ test.describe('Beach Cup tablet surf controls', () => {
         await page.keyboard.up('KeyE');
       }
     };
-    await interact('StarlightBeachScene', 'Enter Race Hub', () =>
-      waitForNamedObject(page, hub, `r6.5-wp12-race-entry:tide-pool-surf`),
-    );
+    await pointerWorldPoint(page, 'StarlightBeachScene', BEACH_CUP_DOOR.position);
+    await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:tide-pool-surf');
     for (const id of [
       'shoreline-surge',
       'star-dunes-dash',
