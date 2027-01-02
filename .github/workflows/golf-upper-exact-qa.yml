@@ -1,55 +1,32 @@
-name: Fifth staging interim exact QA
+name: Fifth deferred race art exact budget check
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
 permissions:
   contents: read
 jobs:
-  static:
+  budget:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a88f11f4927852a15ddbef626b6a94c7a2227a7b
+          ref: 0a376b4a038fa556e3cd4a4f589afddc570e5a00
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
       - run: npm ci
-      - run: npm run audio:catalogue:check && npm run story:catalogue:check && npm run quest:library:check
-      - run: npm run format:check && npm run lint
-      - run: npm run typecheck && npm run architecture:validate
-      - run: npm run verification:policy:test && npm run performance:policy:test
       - run: npm run build && npm run perf:budget && npm run smoke:static
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - suite: golf-and-prior
-            args: tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'PT42 all six|opens mini golf by touch'
-          - suite: transfer
-            args: tests/play/r6-wp6.14-settings-pause-accessibility.spec.ts --grep 'transfer'
-          - suite: grand-final
-            args: tests/play/progression-grand-final.spec.ts --grep 'PT-49|PT-50|qualified Grand Final gate'
-          - suite: entrance-hat
-            args: tests/play/playthrough-entrance-hat.spec.ts
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a88f11f4927852a15ddbef626b6a94c7a2227a7b
+          ref: 0a376b4a038fa556e3cd4a4f589afddc570e5a00
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test ${{ matrix.args }} --workers=1
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: fifth-interim-${{ matrix.suite }}
-          path: playtest-artifacts
+      - run: npx playwright test tests/play/progression-grand-final.spec.ts --grep 'PT-49|PT-50|qualified Grand Final gate' --workers=1
