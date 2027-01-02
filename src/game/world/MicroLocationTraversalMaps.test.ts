@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { findClickNavigationPath } from '../input/ClickNavigationPath';
+import { isPointBlocked } from './MapTraversal';
 import {
   CRYSTAL_GROTTO_MAP,
   CRYSTALARIUM_TABLE_APPROACH,
   FIREFLY_GROVE_MAP,
   GROVE_STOPS,
   GROTTO_ECHO,
+  GROTTO_ECHO_FOOTPRINT,
   GROTTO_EXIT,
   GROTTO_NOTES,
   GROTTO_POOL,
@@ -40,6 +42,7 @@ it('connects every grotto approach and the floor directly below the aqua crystal
     { x: 640, y: 337 },
     // Keep routes behind, below and to the left of Echo as well as the pool side.
     { x: 264, y: 335 },
+    { x: 264, y: 420 },
     { x: 264, y: 623 },
     { x: 108, y: 470 },
     ...Object.values(GROTTO_NOTES).map((note) => note.approachPosition),
@@ -59,6 +62,21 @@ it('connects every grotto approach and the floor directly below the aqua crystal
   }
 });
 
+it('keeps Echo body solid without blocking the close bank behind or below her', () => {
+  const map = CRYSTAL_GROTTO_MAP;
+  expect(isPointBlocked(GROTTO_ECHO.position, [GROTTO_ECHO_FOOTPRINT])).toBe(true);
+  for (const y of [420, 570]) {
+    const start = { x: 108, y };
+    const target = { x: 395, y };
+    for (const x of [108, 160, 220, 262, 310, 395]) {
+      expect(isPointBlocked({ x, y }, map.colliders, 38), `floor ${x},${y}`).toBe(false);
+    }
+    const path = findClickNavigationPath(map, start, target);
+    expect(path.at(-1)).toEqual(target);
+    expect(path.every((point) => Math.abs(point.y - y) <= 20)).toBe(true);
+  }
+  expect(isPointBlocked(GROTTO_ECHO.approachPosition, map.colliders, 38)).toBe(false);
+});
 it('connects the Grove steps, tree, flower and pool within tap arrival tolerance', () => {
   const map = FIREFLY_GROVE_MAP;
   const stops = Object.values(GROVE_STOPS);

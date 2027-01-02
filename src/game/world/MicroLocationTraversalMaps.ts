@@ -29,7 +29,16 @@ export const GROTTO_WORKSHOP = {
 } as const;
 export const GROTTO_ECHO = {
   position: { x: 262, y: 500 },
-  approachPosition: { x: 396, y: 518 },
+  approachPosition: { x: 350, y: 518 },
+} as const;
+// Echo's rendered painted body/hooves occupy the near-bank floor here.
+// The nameplate, transparent texture margin, horn and tail are not solid.
+export const GROTTO_ECHO_FOOTPRINT = {
+  id: 'grotto-echo',
+  x: GROTTO_ECHO.position.x,
+  y: GROTTO_ECHO.position.y,
+  width: 76,
+  height: 38,
 } as const;
 export const GROTTO_POOL = {
   position: { x: 640, y: 460 },
@@ -58,15 +67,7 @@ export const CRYSTAL_GROTTO_MAP = {
     { id: 'grotto-pool-rim', ...GROTTO_POOL.position, width: 294, height: 86 },
     { id: 'grotto-pool-centre', ...GROTTO_POOL.position, width: 184, height: 104 },
     { id: 'grotto-hornsmith', x: GROTTO_WORKSHOP.position.x, y: 226, width: 158, height: 78 },
-    // Leave room for both name tags as well as the painted unicorns. The
-    // 36-unit tap grid still has clear lanes above (335) and below (623).
-    {
-      id: 'grotto-echo',
-      x: GROTTO_ECHO.position.x,
-      y: GROTTO_ECHO.position.y - 21,
-      width: 180,
-      height: 210,
-    },
+    GROTTO_ECHO_FOOTPRINT,
     CRYSTALARIUM_TABLE,
   ],
 } satisfies TraversalMapDefinition;
