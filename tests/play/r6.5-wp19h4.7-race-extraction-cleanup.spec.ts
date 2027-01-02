@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 // ENG-WP1.3 replacement owner: current off-map Rainbow Run hub topology and reachability.
 
 const PLAYER_NAME = 'world-player-unicorn';
-const RACE_HUB_GATE = { x: 2950, y: 90 } as const;
+const RACE_HUB_APPROACH = { x: 2950, y: 300 } as const;
 
 interface DiagnosticObject {
   type: string;
@@ -76,6 +76,19 @@ async function positionPlayer(page: Page, sceneKey: string, x: number, y: number
   );
 }
 
+async function walkNorthToHub(page: Page): Promise<void> {
+  // Start at the authored approach and actually hold the normal movement key.
+  // Diagnostic placement alone must not activate a directional boundary.
+  await positionPlayer(page, 'RainbowMeadowScene', RACE_HUB_APPROACH.x, RACE_HUB_APPROACH.y);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForScene(page, 'RainbowRunEntryScene');
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
+}
+
 test('H4.7 makes Rainbow Run an off-map destination instead of a Meadow race venue', async ({
   page,
 }) => {
@@ -133,8 +146,7 @@ test('H4.7 makes Rainbow Run an off-map destination instead of a Meadow race ven
   expect(meadow.objects.some(({ name }) => name.includes('finish-line'))).toBe(false);
   expect(meadow.objects.some(({ name }) => name.includes('podium'))).toBe(false);
 
-  await positionPlayer(page, 'RainbowMeadowScene', RACE_HUB_GATE.x, RACE_HUB_GATE.y);
-  await waitForScene(page, 'RainbowRunEntryScene');
+  await walkNorthToHub(page);
 });
 
 for (const viewport of [
@@ -148,7 +160,6 @@ for (const viewport of [
     await waitForDiagnostics(page);
     await waitForScene(page, 'RainbowMeadowScene');
 
-    await positionPlayer(page, 'RainbowMeadowScene', RACE_HUB_GATE.x, RACE_HUB_GATE.y);
-    await waitForScene(page, 'RainbowRunEntryScene');
+    await walkNorthToHub(page);
   });
 }

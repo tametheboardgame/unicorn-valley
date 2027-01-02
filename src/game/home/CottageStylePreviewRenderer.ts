@@ -5,7 +5,7 @@ import type {
   HomeStyleState,
   HomeWallStyleState,
 } from '../save/saveSchema';
-import { getCottageFurniturePalette } from './CottageFurnitureVariantCatalogue';
+import { cottageFrames, cottagePicture } from './CottageArt';
 import {
   COTTAGE_WALL_KEYS,
   getCottageFloorStyle,
@@ -77,6 +77,7 @@ function drawWall(
 
 export function drawCottageStylePreview(
   graphics: Phaser.GameObjects.Graphics,
+  pieces: Phaser.GameObjects.Image[],
   persistedStyle: HomeStyleState,
   bounds: PreviewBounds,
   selectedWall: CottageWallKey | null = null,
@@ -153,70 +154,44 @@ export function drawCottageStylePreview(
   graphics.lineStyle(5, 0xb98b72, 0.88);
   graphics.strokeRoundedRect(left, top, bounds.width, bounds.height, 20);
 
-  const sofaPalette = getCottageFurniturePalette('sofa', style.furnitureVariants.sofa);
-  const sofaX = bounds.x + bounds.width * 0.25;
-  const sofaY = bounds.y + bounds.height * 0.2;
-  graphics.fillStyle(sofaPalette[0], 0.98);
-  graphics.fillRoundedRect(sofaX - 65, sofaY - 31, 130, 65, 16);
-  graphics.fillStyle(sofaPalette[1], 1);
-  graphics.fillRoundedRect(sofaX - 52, sofaY - 22, 104, 43, 12);
-  graphics.fillStyle(0xffe7a3, 1);
-  graphics.fillRoundedRect(sofaX - 35, sofaY - 16, 25, 25, 6);
-  graphics.fillStyle(0xc8a4d9, 1);
-  graphics.fillRoundedRect(sofaX + 10, sofaY - 16, 25, 25, 6);
-  if (selectedFurniture === 'sofa') {
-    graphics.lineStyle(4, 0xd3a84d, 0.96);
-    graphics.strokeRoundedRect(sofaX - 70, sofaY - 36, 140, 75, 18);
+  // Use the actual room plates, with a larger outline round the current choice.
+  const f = cottageFrames(style);
+  function add(frame: string, x: number, y: number, scale: number) {
+    pieces.push(
+      cottagePicture(
+        graphics.scene,
+        frame,
+        bounds.x + x,
+        top + y,
+        5.1,
+        `cottage-style-art:${frame}`,
+      ).setScale(scale),
+    );
   }
-
-  const teaPalette = getCottageFurniturePalette('teaSet', style.furnitureVariants.teaSet);
-  const tableX = bounds.x - bounds.width * 0.04;
-  const tableY = bounds.y + bounds.height * 0.1;
-  graphics.fillStyle(teaPalette[0], 1);
-  graphics.fillEllipse(tableX, tableY + 5, 112, 50);
-  graphics.fillStyle(teaPalette[1], 1);
-  graphics.fillEllipse(tableX, tableY, 104, 43);
-  graphics.fillStyle(0xc8a4d9, 1);
-  graphics.fillCircle(tableX, tableY - 6, 10);
-  graphics.fillStyle(teaPalette[0], 1);
-  graphics.fillRect(tableX - 7, tableY + 20, 14, 35);
-  if (selectedFurniture === 'teaSet') {
-    graphics.lineStyle(4, 0xd3a84d, 0.96);
-    graphics.strokeRoundedRect(tableX - 64, tableY - 34, 128, 96, 15);
+  const highlights: Record<CottageFurnitureStyleKey, [number, number, number, number]> = {
+    bed: [-123, 228, 123, 118],
+    sofa: [119, 234, 124, 84],
+    teaSet: [0, 179, 126, 79],
+    fireplace: [-151, 94, 108, 93],
+  };
+  if (selectedFurniture) {
+    const [x, y, width, height] = highlights[selectedFurniture];
+    graphics
+      .lineStyle(6, 0x7c4065)
+      .strokeRoundedRect(bounds.x + x - width / 2, top + y - height / 2, width, height, 12);
+    graphics
+      .lineStyle(3, 0xffd977)
+      .strokeRoundedRect(bounds.x + x - width / 2, top + y - height / 2, width, height, 12);
   }
-
-  const bedPalette = getCottageFurniturePalette('bed', style.furnitureVariants.bed);
-  const bedX = bounds.x - bounds.width * 0.29;
-  const bedY = bounds.y + bounds.height * 0.22;
-  graphics.fillStyle(bedPalette[0], 1);
-  graphics.fillRoundedRect(bedX - 70, bedY - 48, 140, 96, 14);
-  graphics.fillStyle(0xfff4e5, 1);
-  graphics.fillRoundedRect(bedX - 59, bedY - 38, 118, 70, 11);
-  graphics.fillStyle(0xe9bfd4, 1);
-  graphics.fillRoundedRect(bedX - 55, bedY + 2, 110, 30, 9);
-  graphics.fillStyle(bedPalette[1], 0.98);
-  graphics.fillRoundedRect(bedX - 52, bedY + 17, 104, 24, 8);
-  if (selectedFurniture === 'bed') {
-    graphics.lineStyle(4, 0xd3a84d, 0.96);
-    graphics.strokeRoundedRect(bedX - 76, bedY - 54, 152, 108, 17);
-  }
-
-  const fireplacePalette = getCottageFurniturePalette(
-    'fireplace',
-    style.furnitureVariants.fireplace,
-  );
-  const fireX = bounds.x - bounds.width * 0.29;
-  const fireY = top + backHeight * 0.62;
-  graphics.fillStyle(fireplacePalette[0], 1);
-  graphics.fillRoundedRect(fireX - 48, fireY - 34, 96, 72, 12);
-  graphics.fillStyle(fireplacePalette[1], 1);
-  graphics.fillRoundedRect(fireX - 40, fireY - 27, 80, 58, 10);
-  graphics.fillStyle(0x4d3940, 1);
-  graphics.fillRoundedRect(fireX - 22, fireY - 3, 44, 36, 13);
-  graphics.fillStyle(0xffb45a, 0.96);
-  graphics.fillEllipse(fireX, fireY + 13, 21, 34);
-  if (selectedFurniture === 'fireplace') {
-    graphics.lineStyle(4, 0xd3a84d, 0.96);
-    graphics.strokeRoundedRect(fireX - 55, fireY - 41, 110, 86, 15);
-  }
+  add(f.fire, -151, 94, 0.325);
+  add('view-day', -36, 81, 0.34);
+  add('view-day', 75, 81, 0.34);
+  add('shelf', 164, 92, 0.32);
+  add(f.bed, -123, 218, 0.35);
+  add(f.quilt, -123, 251.6, 0.35);
+  add(f.sofa, 119, 234, 0.35);
+  for (const d of [-1, 1]) add(f.chair, 42 * d, 176, 0.345);
+  add('pedestal', 0, 196, 0.34);
+  add(f.table, 0, 173, 0.34);
+  add('threshold', 0, 304, 0.36);
 }

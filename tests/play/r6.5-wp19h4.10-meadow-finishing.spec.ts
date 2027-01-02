@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 // ENG-WP1.3 replacement owner: current Meadow authored boundary/opening coverage.
 
 interface DiagnosticObject {
+  textureKey?: string | null;
   name: string;
   effectiveVisible: boolean;
   x: number;
@@ -55,6 +56,19 @@ test('H4.10 Meadow renders distinct authored boundary treatments', async ({ page
   const visibleNames = meadow.objects
     .filter(({ effectiveVisible }) => effectiveVisible)
     .map(({ name }) => name);
+
+  // All placements should use the same few locally painted variants.
+  // A new texture per bush or a return to separate petal objects breaks this.
+  for (const [prefix, variants] of [
+    ['rainbow-meadow:boundary:hedge:', 4],
+    ['rainbow-meadow:tree:', 2],
+    ['rainbow-meadow:wildflower-clump:', 3],
+  ] as const) {
+    const plants = meadow.objects.filter((o) => o.name.startsWith(prefix));
+    expect(plants.length).toBeGreaterThan(variants);
+    expect(plants.every((o) => o.textureKey?.startsWith('meadow-art:'))).toBe(true);
+    expect(new Set(plants.map((o) => o.textureKey)).size).toBe(variants);
+  }
 
   expect(
     visibleNames.filter((name) => name.startsWith('rainbow-meadow:boundary:hedge:')).length,

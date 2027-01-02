@@ -2,6 +2,7 @@ import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBroo
 import {
   CRYSTAL_GROTTO_MAP,
   GROTTO_ECHO,
+  GROTTO_ECHO_FOOTPRINT,
   GROTTO_WORKSHOP,
 } from '../../src/game/world/MicroLocationTraversalMaps';
 import {
@@ -11,6 +12,7 @@ import {
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
 import { expect, test, type Page } from '@playwright/test';
+import { tapWorldPoint, type BrowserDiagnosticsApi } from '../support/starlightWorld';
 
 const SAVE_KEY = 'unicorn-valley.save';
 
@@ -278,6 +280,33 @@ test('new WP19C styles survive save, reload and Continue', async ({ page }) => {
   });
 });
 
+test('salon mirrors follow the unicorn across the wall and shrink with distance', async ({
+  page,
+}) => {
+  const room = 'VillageInteriorScene';
+  const reflection = 'salon-reflection';
+  await seedSave(page);
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  await startScene(page, room, { service: 'salon' });
+  await waitForNamedObject(page, room, reflection);
+  async function widthAt(x: number, y: number) {
+    await setArcadeSpritePosition(page, room, 'world-player-unicorn', x, y);
+    const read = async () => {
+      const scene = await waitForReadySceneSnapshot(page, room, reflection);
+      return scene.objects.find((o) => o.name === reflection);
+    };
+    await expect.poll(async () => (await read())?.x).toBeCloseTo(x, 0);
+    const width = (await read())?.displayWidth;
+    if (!width) throw new Error('Missing reflected player width');
+    return width;
+  }
+  const near = await widthAt(950, 410);
+  const far = await widthAt(330, 600);
+  expect(near).toBeGreaterThan(far * 1.5);
+  expect(await widthAt(640, 410)).toBeCloseTo(near, 0);
+});
+
 test('salon Reset, Surprise and Back never change an existing identity or spend Shimmers', async ({
   page,
 }) => {
@@ -319,8 +348,8 @@ test('Echo stays clear of the player on all sides and can still be tapped', asyn
   await waitForScene(page, 'TitleScene');
   await startScene(page, scene);
   await waitForNamedObject(page, scene, 'supporting-resident:resident:echo');
-  const { x, y } = GROTTO_ECHO.position;
-  const centreY = y - 21;
+  const { x } = GROTTO_ECHO.position;
+  const centreY = GROTTO_ECHO_FOOTPRINT.y;
   for (const [key, dx, dy] of [
     ['ArrowRight', -1, 0],
     ['ArrowLeft', 1, 0],
@@ -333,8 +362,11 @@ test('Echo stays clear of the player on all sides and can still be tapped', asyn
     const rider = room.objects.find((o) => o.name === player);
     if (!rider) throw new Error('Missing player after walking towards Echo.');
     const separation = (rider.x - x) * dx + (rider.y - centreY) * dy;
-    expect(separation, key).toBeLessThan(130);
-    expect(separation, key).toBeGreaterThan(dx ? 95 : 108);
+    // Hoof contact is solid; neither transparent frame nor nameplate can stop
+    // a player before they've approached the visibly grounded character.
+    const halfExtent = dx ? GROTTO_ECHO_FOOTPRINT.width / 2 : GROTTO_ECHO_FOOTPRINT.height / 2;
+    expect(separation, key).toBeGreaterThan(halfExtent);
+    expect(separation, key).toBeLessThan(halfExtent + (dx ? 45 : 32));
   }
 
   const spawn = CRYSTAL_GROTTO_MAP.playerSpawn;
@@ -343,8 +375,74 @@ test('Echo stays clear of the player on all sides and can still be tapped', asyn
   await waitForNamedObject(page, scene, 'dialogue-production-portrait-resident:echo');
 });
 
+test.describe('PT27 Echo close-floor touch route', () => {
+  test.use({ hasTouch: true, viewport: { width: 1180, height: 760 } });
+  test('walks around Echo on her real near bank and talks after the previously invisible wall', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(90_000);
+    const scene = 'CrystalGrottoScene';
+    await seedSave(page, true);
+    await page.goto('/?diagnostics=1');
+    await waitForScene(page, 'TitleScene');
+    await startScene(page, scene);
+    await waitForNamedObject(page, scene, 'supporting-resident:resident:echo');
+    // Only normal world taps after this room is opened. The unobstructed floor
+    // should be traversable directly at y420, not via a long detour around a tag.
+    const ground = async (point: { x: number; y: number }) => {
+      await tapWorldPoint(page, scene, point, true);
+      await page.waitForFunction(
+        ({ scene, point }) => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          const motion = api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+          return (
+            !!motion && Math.hypot(motion.x - point.x, motion.y - point.y) < 28 && motion.speed < 5
+          );
+        },
+        { scene, point },
+        { timeout: 12_000, polling: 100 },
+      );
+    };
+    await ground({ x: 410, y: 570 });
+    // The lower-left floor is covered by the native tablet movement pad.
+    // Approach from above it, then cross behind Echo on visible ground.
+    await ground({ x: 130, y: 365 });
+    await ground({ x: 130, y: 420 });
+    await tapWorldPoint(page, scene, { x: 395, y: 420 }, true);
+    await page.waitForFunction(
+      (scene) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const motion = api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+        return !!motion && motion.x > 220 && motion.x < 310 && Math.abs(motion.y - 420) < 25;
+      },
+      scene,
+      { timeout: 12_000, polling: 50 },
+    );
+    await page.screenshot({ path: testInfo.outputPath('echo-close-behind.png') });
+    await page.waitForFunction(
+      (scene) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const motion = api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+        return !!motion && Math.hypot(motion.x - 395, motion.y - 420) < 28 && motion.speed < 5;
+      },
+      scene,
+      { timeout: 12_000, polling: 100 },
+    );
+    await tapWorldPoint(page, scene, GROTTO_ECHO.position, true);
+    await waitForNamedObject(page, scene, 'dialogue-production-portrait-resident:echo');
+    expect((await getSnapshot(page)).activeScenes).toContain(scene);
+  });
+});
+
 for (const shop of ['salon', 'hornsmith'] as const) {
   test(`the ${shop} only saves its own styles and returns to the world`, async ({ page }) => {
+    test.setTimeout(90_000);
     const salon = shop === 'salon';
     const scene = salon ? 'RainbowMeadowScene' : 'CrystalGrottoScene';
     await seedSave(page, !salon);
@@ -359,9 +457,9 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       scene,
       'world-player-unicorn',
       salon ? 425 : 155,
-      salon ? 669 : 334,
+      salon ? 745 : 334,
     );
-    await page.keyboard.press('e', { delay: 350 });
+    await page.keyboard.press(salon ? 'ArrowUp' : 'e', { delay: 350 });
     if (!salon) {
       const portrait = 'dialogue-production-portrait-hornsmith';
       const speech = await waitForReadySceneSnapshot(page, scene, portrait);
@@ -371,7 +469,7 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       expect(speech.objects.some((o) => o.name === 'hornsmith-door-open')).toBe(false);
       await page.keyboard.press('Enter', { delay: 350 });
       await waitForNamedObject(page, scene, 'hornsmith-door-open');
-      await page.keyboard.press('e', { delay: 350 });
+      await page.keyboard.press('ArrowLeft', { delay: 350 });
     }
     const room = await waitForReadySceneSnapshot(page, 'VillageInteriorScene', 'service-interior');
     const player = room.objects.find((o) => o.name === 'world-player-unicorn');
@@ -390,8 +488,16 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     }
     await page.keyboard.press('e', { delay: 350 });
     const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
-    await dialog.getByText('Maybe later').click();
+    const roomKey = 'VillageInteriorScene';
+    const insidePortrait = salon
+      ? 'dialogue-production-portrait-resident:rosie'
+      : 'dialogue-production-portrait-hornsmith';
+    await waitForNamedObject(page, roomKey, 'dialogue-production-panel');
+    await waitForNamedObject(page, roomKey, insidePortrait);
+    await expect(dialog).toHaveCount(0);
+    // Enter defaults to the explicit decline; neither service nor a spend opens.
+    await page.keyboard.press('Enter', { delay: 120 });
+    await expect(dialog).toHaveCount(0);
     const balance = () =>
       page.evaluate(
         (key) =>
@@ -408,6 +514,16 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     };
     await afterDismissal();
     await page.keyboard.press('e', { delay: 350 });
+    await waitForNamedObject(page, roomKey, 'dialogue-production-choice-2');
+    await tapObject(page, roomKey, 'dialogue-production-choice-2');
+    await expect(dialog).toBeVisible();
+    await dialog.getByText('Maybe later').click();
+    expect(await balance()).toBe(12);
+    await afterDismissal();
+    await page.keyboard.press('e', { delay: 350 });
+    await waitForNamedObject(page, roomKey, 'dialogue-production-choice-2');
+    await page.keyboard.press('2');
+    await expect(dialog).toBeVisible();
     if (salon) {
       await dialog.getByText('Try hairstyles').click();
       await waitForScene(page, 'UnicornCreatorScene');
@@ -421,9 +537,29 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       await tapObject(page, 'UnicornCreatorScene', 'creator-action-save-changes');
       await waitForScene(page, 'VillageInteriorScene');
     } else {
+      const mirror = dialog.getByRole('img', { name: /close-up/ });
+      // Compare the magnifier in the browser, without sending pixel buffers through the trace.
+      const detail = () =>
+        mirror.evaluateHandle((canvas: HTMLCanvasElement) => {
+          const c = canvas.getContext('2d');
+          if (!c) throw new Error('Missing mirror context');
+          return c.getImageData(50, 32, 104, 138).data;
+        });
+      let last = await detail();
       for (const name of ['Next Enamel', 'Next Bands', 'Next Jewel']) {
-        await dialog.getByRole('button', { name }).click();
+        const option = dialog.getByRole('button', { name });
+        const box = await option.boundingBox();
+        expect(box?.width).toBeGreaterThanOrEqual(44);
+        expect(box?.height).toBeGreaterThanOrEqual(44);
+        await option.click();
+        const next = await detail();
+        expect(
+          await next.evaluate((pixels, before) => pixels.some((v, i) => v !== before[i]), last),
+        ).toBe(true);
+        await last.dispose();
+        last = next;
       }
+      await last.dispose();
       await dialog.getByText('Forge for 5 Shimmers').click();
       await expect(dialog).toHaveCount(0);
       await afterDismissal();
@@ -467,7 +603,7 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     } else {
       const outside = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
       expect(outside.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
-        GROTTO_WORKSHOP.approachPosition,
+        GROTTO_WORKSHOP.returnPosition,
       );
 
       // Re-enter through the real Brook arch without reloading or resetting Phaser's scene data.
@@ -477,18 +613,16 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       const brook = 'CrystalBrookScene';
       await waitForNamedObject(page, brook, 'brook-depth:crystal-grotto-entrance');
       const { x, y } = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
-      await setArcadeSpritePosition(page, brook, 'world-player-unicorn', x, y - 65);
-      await expect
-        .poll(async () => {
-          const area = (await getSnapshot(page)).scenes.find((s) => s.key === brook);
-          return area?.objects.find((o) => o.name === 'exploration-interaction-prompt-label')?.text;
-        })
-        .toBe('Go inside');
-      await page.keyboard.press('e', { delay: 350 });
+      await setArcadeSpritePosition(page, brook, 'world-player-unicorn', x, y - 150);
+      await page.keyboard.press('ArrowDown', { delay: 450 });
+      await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
+      // The release may follow the transition by a frame. The player must stay in the
+      // Grotto even after residual motion settles, and never reuse the workshop arrival.
+      await page.waitForTimeout(700);
       const back = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
-      expect(back.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
-        CRYSTAL_GROTTO_MAP.playerSpawn,
-      );
+      const rider = back.objects.find((o) => o.name === 'world-player-unicorn');
+      expect(rider?.x).toBeCloseTo(CRYSTAL_GROTTO_MAP.playerSpawn.x, 0);
+      expect(rider?.y).toBeGreaterThanOrEqual(CRYSTAL_GROTTO_MAP.playerSpawn.y - 5);
     }
   });
 }

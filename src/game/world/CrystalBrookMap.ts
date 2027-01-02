@@ -83,6 +83,7 @@ export const CRYSTAL_BROOK_MEADOW_THRESHOLD = {
   approach: { x: 340, y: 1090 },
   direction: 'west',
 } as const;
+export const CRYSTAL_BROOK_WOODS_SIGN = { x: 2975, y: 1490 } as const;
 export const CRYSTAL_BROOK_WOODS_THRESHOLD = {
   position: { x: 3400, y: 1580 },
   approach: { x: 3200, y: 1500 },
@@ -94,6 +95,7 @@ export const CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD = {
 export const CRYSTAL_BROOK_GROTTO_THRESHOLD = {
   position: { x: 2440, y: 2070 },
   approach: { x: 2440, y: 1880 },
+  walkThrough: { x: 2440, y: 1990 },
   returnPosition: { x: 2440, y: 1830 },
 } as const;
 
@@ -1284,6 +1286,24 @@ export function resetCrystalBrookPlayerSpawn(): void {
   setCrystalBrookPlayerSpawn(DEFAULT_PLAYER_SPAWN);
 }
 
+// The stone waymarks sit on broad plinths. Leave their shadows, the shell
+// beside the Woods path and Echo's route south of the Grotto sign clear.
+export const BROOK_WAYMARKS = {
+  meadow: CRYSTAL_BROOK_MEADOW_GORGE.sign,
+  woods: CRYSTAL_BROOK_WOODS_SIGN,
+  grotto: CRYSTAL_BROOK_GROTTO_CUE,
+} as const;
+
+// Approach the props from outside the solid part, still inside their action radius.
+export const BROOK_POOL_APPROACH = {
+  x: CRYSTAL_BROOK_REFLECTION_POOL.x + 82,
+  y: CRYSTAL_BROOK_REFLECTION_POOL.y + 78,
+};
+export const BROOK_NURSERY_APPROACH = {
+  x: CRYSTAL_BROOK_CRYSTALARIUM_NURSERY.x,
+  y: CRYSTAL_BROOK_CRYSTALARIUM_NURSERY.y + 106,
+};
+
 export const CRYSTAL_BROOK_MAP = {
   width: 3500,
   height: 2200,
@@ -1349,13 +1369,53 @@ export const CRYSTAL_BROOK_MAP = {
       id: 'prism-grotto-route',
       label: 'Prism Grotto',
       discoveryId: 'discovery:prism-grotto',
-      position: CRYSTAL_BROOK_GROTTO_THRESHOLD.position,
+      position: CRYSTAL_BROOK_GROTTO_THRESHOLD.walkThrough,
       discoveryRadius: 105,
       trail: CRYSTAL_BROOK_GROTTO_ROUTE,
     },
   ] satisfies readonly CrystalBrookSecretRoute[],
   colliders: [
     { id: 'collision:wiggle-den', x: wiggle.den.x, y: wiggle.den.y - 34, width: 135, height: 62 },
+    ...Object.entries(BROOK_WAYMARKS).map(([id, { x, y }]) => ({
+      id: 'collision:brook-waymark:' + id,
+      x,
+      y: y + 7,
+      width: 254,
+      height: 48,
+    })),
+    ...[-1, 1].flatMap((side) => [
+      {
+        id: 'collision:brook-cup-column:' + side,
+        x: CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.position.x + side * 141,
+        y: CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.position.y + 110,
+        width: 62,
+        height: 40,
+      },
+      {
+        id: 'collision:brook-grotto-pier:' + side,
+        x: CRYSTAL_BROOK_GROTTO_THRESHOLD.position.x + side * 122,
+        y: CRYSTAL_BROOK_GROTTO_THRESHOLD.position.y - 41,
+        width: 72,
+        height: 96,
+      },
+    ]),
+    // The portal is a destination, not a shortcut behind the painted cliff.
+    // Crossing in front of the arch happens before this rear wall.
+    { id: 'collision:brook-grotto-rear', x: 2440, y: 2075, width: 180, height: 80 },
+    {
+      id: 'collision:brook-nursery',
+      x: CRYSTAL_BROOK_CRYSTALARIUM_NURSERY.x,
+      y: CRYSTAL_BROOK_CRYSTALARIUM_NURSERY.y - 5,
+      width: 218,
+      height: 78,
+    },
+    // Only the deep bowl blocks. The stream, stone crossing and shoals are wadable.
+    {
+      id: 'collision:brook-reflection-bowl',
+      ...CRYSTAL_BROOK_REFLECTION_POOL,
+      width: 158,
+      height: 54,
+    },
     { id: 'collision:brook-upper-deep-water', x: 1370, y: 540, width: 230, height: 82 },
     { id: 'collision:brook-lower-deep-water', x: 2740, y: 1280, width: 180, height: 76 },
     { id: 'collision:brook-upstream-cascade', x: 3320, y: 790, width: 120, height: 170 },

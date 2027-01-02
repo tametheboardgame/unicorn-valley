@@ -27,6 +27,8 @@ export interface TraversalMapDefinition {
   margin: number;
   playerSpawn: MapPoint;
   colliders: readonly CollisionRectangle[];
+  /** Avoid these on auto-walk. Their owners handle actual collisions. */
+  clickObstacles?: readonly CollisionRectangle[];
   walkableBounds?: WalkableBounds;
   walkableEllipse?: WalkableEllipse;
 }

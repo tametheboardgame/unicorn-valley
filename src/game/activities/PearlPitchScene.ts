@@ -1,3 +1,5 @@
+import { playActivitySfx } from '../audio/ActivityAudio';
+import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import Phaser from 'phaser';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import {
@@ -192,6 +194,8 @@ export class PearlPitchScene extends ArcadeChallengeScene {
         const points = scorePearlPitch(this.aim, this.target);
         this.splash = 370;
         this.score += points;
+        if (points > 0) playActivitySfx('table-score');
+        else getVerticalSliceAudio().playOptionalActivitySfx('surf-splash');
         this.pitches++;
         this.results.push(points);
         this.updateShots();

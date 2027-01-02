@@ -4,24 +4,30 @@ import { NOVA_FIRST_RACE_QUEST_ID } from '../../content/r3Quests';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
+import { getBrowserSaveService } from '../save/browserSaveService';
+import { isSunriseSprintUnlocked } from '../racing/RaceProgression';
 import { createRacePlate } from '../racing/RaceInterface';
 import { launchRainbowRunRace } from '../racing/RaceMiniGameAdapter';
 import { resolveRaceEntryPrompt } from '../racing/RacePlaytestRecoveryManager';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { createUiText } from '../ui/UiPrimitives';
-import { getNovaFirstRacePhase } from './NovaFirstRaceStory';
+import { getNovaFirstRacePhase, hasFinishedSunriseSprint } from './NovaFirstRaceStory';
 
 export const NOVA_RACE_DECISION_NAME = 'nova-race-decision';
 export const NOVA_RACE_DECISION_YES_NAME = 'nova-race-decision-yes';
 export const NOVA_RACE_DECISION_NO_NAME = 'nova-race-decision-no';
 
 /**
- * Keeps Nova's post-conversation race choice in the active meadow after the
+ * Keeps Nova's post-conversation race choice in the active race hub after the
  * conversation-only NovaStoryScene was retired by WP19E.
  */
 export function openNovaRaceDecision(scene: Phaser.Scene): boolean {
+  if (scene.scene.key !== 'RainbowRunEntryScene') return false;
+  const saveService = getBrowserSaveService();
+  const save = saveService.load() ?? saveService.createNewGame();
+  if (hasFinishedSunriseSprint(save)) return false;
   const progress = getBrowserQuestEngine().getProgress(NOVA_FIRST_RACE_QUEST_ID);
-  const phase = getNovaFirstRacePhase(progress);
+  const phase = isSunriseSprintUnlocked(save) ? 'complete' : getNovaFirstRacePhase(progress);
   if (phase !== 'ready-to-race' && phase !== 'complete') {
     return false;
   }

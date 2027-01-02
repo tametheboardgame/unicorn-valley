@@ -1,3 +1,4 @@
+import { SceneryDrawing } from './WorldScenery';
 import Phaser from 'phaser';
 import { crystalShard } from './CrystalBrookDistrictPresentation';
 import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from './CrystalBrookMap';
@@ -31,7 +32,7 @@ export function createCrystalBrookGrottoPresentation(
 ): Phaser.GameObjects.Graphics {
   const { x, y } = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
   const rock = scene.add
-    .graphics()
+    .existing(new SceneryDrawing(scene, [-300, -330, 300, 144]))
     .setPosition(x, y)
     .setName('crystal-brook:grotto:authored-arch')
     .setDepth(worldDepthForY(y, -0.68));

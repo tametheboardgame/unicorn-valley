@@ -1,3 +1,4 @@
+import { showWorldTour } from './SunbeamHomeTour';
 import { isPagesPreviewHost } from '../config/pagesPreviewHost';
 import Phaser from 'phaser';
 import {
@@ -126,6 +127,11 @@ export interface BrowserDiagnosticSnapshot {
 export interface BrowserDiagnosticsApi {
   snapshot(): BrowserDiagnosticSnapshot;
   sceneState(sceneKey: string): DiagnosticSceneState | null;
+  namedVisibleObjectPositions(sceneKey: string, objectName: string): { x: number; y: number }[];
+  namedObjects(
+    sceneKey: string,
+    objectName: string,
+  ): { width: number; height: number; objects: DiagnosticObjectSnapshot[] };
   performance(): FramePerformanceSnapshot;
   events(): readonly BrowserDiagnosticEvent[];
   resetPerformance(): void;
@@ -626,6 +632,43 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
       }
       return scene.getDiagnosticMatchState();
     },
+    // Position-only observation retains the snapshot's matching-object count and
+    // own visible flag, including nested containers, without allocating bounds,
+    // texture/facing, health or other snapshots on each animation frame.
+    namedVisibleObjectPositions: (sceneKey, objectName) => {
+      const scene = game.scene.getScene(sceneKey);
+      if (!scene?.scene.isActive()) return [];
+      const result: { x: number; y: number }[] = [];
+      const visit = (object: Phaser.GameObjects.GameObject): void => {
+        const inspectable = object as InspectableGameObject;
+        if (object.name === objectName && (inspectable.visible ?? true)) {
+          result.push({ x: finite(inspectable.x), y: finite(inspectable.y) });
+        }
+        if (object.type === 'Container') {
+          for (const child of (object as InspectableContainer).list ?? []) visit(child);
+        }
+      };
+      for (const object of scene.children.list) visit(object);
+      return result;
+    },
+    // Same traversal and object snapshot semantics as snapshot(), restricted to
+    // one name so polling and click projection don't serialize every tree/plant.
+    namedObjects: (sceneKey, objectName) => {
+      const scene = game.scene.getScene(sceneKey);
+      const objects: DiagnosticObjectSnapshot[] = [];
+      const visit = (gameObject: Phaser.GameObjects.GameObject, ancestorsVisible = true): void => {
+        const object = gameObject as InspectableGameObject;
+        if (gameObject.name === objectName)
+          objects.push(snapshotObject(gameObject, ancestorsVisible));
+        if (gameObject.type !== 'Container') return;
+        const effectiveVisible =
+          ancestorsVisible && (object.visible ?? true) && finite(object.alpha, 1) > 0;
+        for (const child of (gameObject as InspectableContainer).list ?? [])
+          visit(child, effectiveVisible);
+      };
+      if (scene?.scene.isActive()) for (const object of scene.children.list) visit(object);
+      return { width: Number(game.config.width), height: Number(game.config.height), objects };
+    },
     // Read a single rendered sprite without traversing every object in the scene.
     arcadeSpriteMotion: (sceneKey, objectName) => {
       const scene = game.scene.getScene(sceneKey);
@@ -714,6 +757,10 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
       if (!game.scene.isActive(sceneKey)) return;
       game.events.off(Phaser.Core.Events.POST_STEP, visitField);
       api.setArcadeSpritePosition(sceneKey, 'world-player-unicorn', x, y);
+      if (garden && query.get('tour') === 'village') showWorldTour(game, api, 'village');
+      if (visit === 'moonflowers' && query.get('tour') === 'cottage')
+        showWorldTour(game, api, 'cottage');
+      if (visit === 'moonflowers' && query.get('tour') === '1') showWorldTour(game, api, 'glade');
     };
     game.events.on(Phaser.Core.Events.POST_STEP, visitField);
     game.events.once(Phaser.Core.Events.DESTROY, () =>
@@ -723,7 +770,13 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   if (
     (import.meta.env.DEV || previewHost) &&
     !query.has('scene') &&
-    (((visit === 'finale' || visit === 'bakery' || visit === 'coral') &&
+    (((visit === 'homes' ||
+      visit === 'woods' ||
+      visit === 'brook' ||
+      visit === 'meadow' ||
+      visit === 'finale' ||
+      visit === 'bakery' ||
+      visit === 'coral') &&
       query.get('diagnostics') === '1') ||
       visit === 'salon' ||
       visit === 'hornsmith' ||
@@ -732,7 +785,9 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
     const enterPreview = () => {
       if (!game.scene.isActive('TitleScene')) return;
       game.events.off(Phaser.Core.Events.POST_STEP, enterPreview);
-      if (visit === 'finale') {
+      if (visit === 'homes' || visit === 'woods' || visit === 'brook' || visit === 'meadow') {
+        showWorldTour(game, api, visit);
+      } else if (visit === 'finale') {
         const place = Number(query.get('place') ?? 1);
         if ([1, 2, 3, 4].includes(place))
           void api.startScene('GrandFinalRaceScene', { previewPlace: place });
@@ -744,6 +799,8 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
             true,
           ),
         );
+      } else if (visit === 'bakery' && query.get('tour') === 'shops') {
+        showWorldTour(game, api, 'shops');
       } else if (visit === 'bakery') {
         api.startScene('VillageInteriorScene', { interiorId: 'bakery', previewSale: true }, true);
       } else if (visit === 'grotto') {

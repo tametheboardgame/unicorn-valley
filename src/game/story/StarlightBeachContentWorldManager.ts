@@ -1,23 +1,19 @@
 import Phaser from 'phaser';
-import { sunriseSpiral } from '../visual/SunriseSpiralArt';
 import {
   BEACH_RACE_ROUTE_READY_FLAG,
   BEACHCOMBING_BASICS_DISCOVERY_ID,
   BEACHCOMBING_READY_FLAG,
   CORAL_CHARACTER_ID,
+  CORAL_STORY_SHELL_ITEM_IDS,
   CORAL_SHELL_STORIES_ACTIVE_FLAG,
   CORAL_SHELL_STORIES_COMPLETE_FLAG,
   CORAL_SHELL_STORIES_QUEST_ID,
   DUNE_WIND_MARKER_DISCOVERY_ID,
   MOONLIT_BREEZE_DISCOVERY_ID,
-  MOON_SPECKLE_SHELL_ITEM_ID,
   SHELL_STORY_CIRCLE_DISCOVERY_ID,
-  SKIPPER_CHARACTER_ID,
-  SKIPPER_FOLLOW_THE_WIND_QUEST_ID,
   SKIPPER_WIND_STORY_ACTIVE_FLAG,
-  SUNRISE_SPIRAL_SHELL_ITEM_ID,
-  WAVE_FAN_SHELL_ITEM_ID,
 } from '../../content/r65StarlightBeach';
+import { LegacyNpcSpeech, npcFeedbackDuration } from '../audio/LegacyNpcSpeech';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { DiscoveryService } from '../discovery/DiscoveryService';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
@@ -27,7 +23,11 @@ import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveGame } from '../save/saveSchema';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { sunriseSpiral } from '../visual/SunriseSpiralArt';
+import { createBeachcombingSupplyProp } from '../world/BeachcombingWorldProps';
+import { BEACHCOMBING_BASKET } from '../world/StarlightBeachMap';
 import { worldDepthForY } from '../world/WorldDepth';
+import { SKIPPER_WIND_LINES, talkToSkipperWind } from './SkipperWindStory';
 
 interface BeachContentPoint {
   id: string;
@@ -56,12 +56,6 @@ interface BeachContentState {
 
 const SCENE_KEY = 'StarlightBeachScene';
 const REGISTRY_OWNER = 'starlight-beach-content';
-const SHELL_IDS = [
-  SUNRISE_SPIRAL_SHELL_ITEM_ID,
-  MOON_SPECKLE_SHELL_ITEM_ID,
-  WAVE_FAN_SHELL_ITEM_ID,
-] as const;
-
 const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
   {
     id: 'coral-story-table',
@@ -140,9 +134,7 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     actionLabel: 'Beachcomb',
     actionKind: 'start',
     icon: '🔎',
-    x: 1210,
-    y: 1320,
-    radius: 128,
+    ...BEACHCOMBING_BASKET,
     isAvailable: (save) => save.world.flags[BEACHCOMBING_READY_FLAG] === true,
   },
   {
@@ -164,6 +156,7 @@ export class StarlightBeachContentWorldManager {
   private readonly inventory = new InventoryService(this.saveService);
   private readonly quests = getBrowserQuestEngine();
   private state: BeachContentState | null = null;
+  private readonly speech = new LegacyNpcSpeech();
 
   public constructor(private readonly game: Phaser.Game) {
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
@@ -181,6 +174,7 @@ export class StarlightBeachContentWorldManager {
     }
 
     const state = this.ensureState(scene);
+    this.speech.update(scene);
     const save = this.saveService.load() ?? this.saveService.createNewGame();
     for (const runtime of state.points) {
       runtime.container.setVisible(runtime.definition.isAvailable(save));
@@ -219,6 +213,16 @@ export class StarlightBeachContentWorldManager {
     };
 
     for (const definition of BEACH_CONTENT_POINTS) {
+      if (definition.id === 'beachcombing-basket') {
+        const container = createBeachcombingSupplyProp(
+          scene,
+          definition,
+          `beach-content:${definition.id}`,
+          false,
+        );
+        state.points.push({ definition, container });
+        continue;
+      }
       const plate = scene.add.circle(0, 0, 30, 0xfff3bd, 0.18).setStrokeStyle(2, 0xffffff, 0.28);
       const icon =
         definition.id === 'coral-story-table' || definition.id === 'shell-story-display'
@@ -281,17 +285,17 @@ export class StarlightBeachContentWorldManager {
     }
     if (definition.id === 'dune-wind-marker') {
       this.discoveries.unlockDiscovery(DUNE_WIND_MARKER_DISCOVERY_ID);
-      this.showFeedback(
-        state,
-        '🌬️ The striped marker whistles and leans towards the sea. Skipper’s clue points all the way to Moonlit Point.',
+      getWorldFeedbackPresenter(state.scene).showGuidance(
+        '🌬️ 1 of 2 wind clues! The marker points towards the sea. Follow it south to Moonlit Point and feel the cross-breeze.',
+        6500,
       );
       return;
     }
     if (definition.id === 'moonlit-cross-breeze') {
       this.discoveries.unlockDiscovery(MOONLIT_BREEZE_DISCOVERY_ID);
-      this.showFeedback(
-        state,
-        '🌙 Two breezes cross here. That’s both clues! Look for Skipper’s route sketch in Star Dunes to hand them in.',
+      getWorldFeedbackPresenter(state.scene).showGuidance(
+        '🌙 2 of 2 wind clues! Return to Skipper or his route sketch in Star Dunes to unlock Shoreline Surge.',
+        6500,
       );
       return;
     }
@@ -311,24 +315,29 @@ export class StarlightBeachContentWorldManager {
     if (progress.status === 'not-started') {
       this.quests.startQuest(CORAL_SHELL_STORIES_QUEST_ID);
       this.quests.notifyCharacterTalked(CORAL_CHARACTER_ID);
-      this.showFeedback(
+      this.showNpcFeedback(
+        'resident:coral',
         state,
         '🐚 Coral: “Three unusual shells keep turning up around the beach. Find the Sunrise Spiral, Moon-speckle and Wave-fan, then bring all three to my shell circle.”',
       );
       return;
     }
     if (progress.status === 'active') {
-      const hasAllShells = SHELL_IDS.every((itemId) => this.inventory.getQuantity(itemId) > 0);
+      const hasAllShells = CORAL_STORY_SHELL_ITEM_IDS.every(
+        (itemId) => this.inventory.getQuantity(itemId) > 0,
+      );
       const circleFound = this.discoveries.hasDiscovery(SHELL_STORY_CIRCLE_DISCOVERY_ID);
       if (circleFound) {
         this.quests.notifyCharacterTalked(CORAL_CHARACTER_ID);
-        this.showFeedback(
+        this.showNpcFeedback(
+          'resident:coral',
           state,
           '🐚 Coral: “That arrangement is perfect. Keep the shells, they are yours. I have left the story circle here, and my beachcombing basket is ready whenever you want it.”',
         );
         return;
       }
-      this.showFeedback(
+      this.showNpcFeedback(
+        'resident:coral',
         state,
         hasAllShells
           ? '🐚 Coral: “You found all three! Try arranging them in the glowing circle just above Shell Cove.”'
@@ -336,14 +345,17 @@ export class StarlightBeachContentWorldManager {
       );
       return;
     }
-    this.showFeedback(
+    this.showNpcFeedback(
+      'resident:coral',
       state,
       '🐚 Coral: “The three-shell story is still at the Cove, and Twinkle & Thread has copied its pattern onto a new ribbon.”',
     );
   }
 
   private arrangeShellStory(state: BeachContentState): void {
-    const missing = SHELL_IDS.filter((itemId) => this.inventory.getQuantity(itemId) === 0);
+    const missing = CORAL_STORY_SHELL_ITEM_IDS.filter(
+      (itemId) => this.inventory.getQuantity(itemId) === 0,
+    );
     if (missing.length > 0) {
       this.showFeedback(
         state,
@@ -361,38 +373,15 @@ export class StarlightBeachContentWorldManager {
   }
 
   private talkToSkipper(state: BeachContentState): void {
-    const progress = this.quests.getProgress(SKIPPER_FOLLOW_THE_WIND_QUEST_ID);
-    if (progress.status === 'not-started') {
-      this.quests.startQuest(SKIPPER_FOLLOW_THE_WIND_QUEST_ID);
-      this.quests.notifyCharacterTalked(SKIPPER_CHARACTER_ID);
-      this.showFeedback(
-        state,
-        '🪁 Skipper: “Help me test a shoreline route! Start with the striped marker in Star Dunes. If it whistles, follow the breeze to Moonlit Point.”',
-      );
-      return;
-    }
-    if (progress.status === 'active') {
-      const firstFound = this.discoveries.hasDiscovery(DUNE_WIND_MARKER_DISCOVERY_ID);
-      const secondFound = this.discoveries.hasDiscovery(MOONLIT_BREEZE_DISCOVERY_ID);
-      if (secondFound) {
-        this.quests.notifyCharacterTalked(SKIPPER_CHARACTER_ID);
-        this.showFeedback(
-          state,
-          '🪁 Skipper: “Shoreline Surge is ready! Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race.”',
-        );
-        return;
-      }
-      this.showFeedback(
-        state,
-        firstFound
-          ? '🪁 Skipper: “The marker chose the sea breeze. Follow it to Moonlit Point and look for the place where two breezes meet.”'
-          : '🪁 Skipper: “The striped wind marker is high in Star Dunes. Listen for the one that whistles.”',
-      );
-      return;
-    }
-    this.showFeedback(
-      state,
-      '🪁 Skipper: “Fancy another go at Shoreline Surge? Enter the Starlight Beach Cup clubhouse beside Star Dunes.”',
+    const line = talkToSkipperWind(this.saveService, this.quests);
+    const message =
+      line === SKIPPER_WIND_LINES.followup
+        ? '🪁 Skipper: “Fancy another go at Shoreline Surge? Enter the Starlight Beach Cup clubhouse beside Star Dunes.”'
+        : `🪁 Skipper: “${line}”`;
+    getWorldFeedbackPresenter(state.scene).showGuidance(
+      message,
+      npcFeedbackDuration(message, 'resident:skipper'),
+      'resident:skipper',
     );
   }
 
@@ -413,21 +402,32 @@ export class StarlightBeachContentWorldManager {
     this.showFeedback(state, message);
   }
 
-  private showFeedback(state: BeachContentState, message: string): void {
+  private showNpcFeedback(speakerId: string, state: BeachContentState, message: string): void {
+    this.showFeedback(state, message, speakerId);
+  }
+
+  private showFeedback(state: BeachContentState, message: string, speakerId?: string): void {
+    if (speakerId) this.speech.show(state.scene, speakerId, message);
+    else this.speech.cancel();
     state.feedbackTimer?.destroy();
     state.feedback.setText(message).setVisible(true);
-    state.feedbackTimer = state.scene.time.delayedCall(3900, () => {
-      if (state.feedback.active) {
-        state.feedback.setVisible(false);
-      }
-      state.feedbackTimer = null;
-    });
+    state.feedbackTimer = state.scene.time.delayedCall(
+      npcFeedbackDuration(message, speakerId),
+      () => {
+        this.speech.cancel();
+        if (state.feedback.active) {
+          state.feedback.setVisible(false);
+        }
+        state.feedbackTimer = null;
+      },
+    );
   }
 
   private destroyState(): void {
     if (!this.state) {
       return;
     }
+    this.speech.cancel();
     this.state.feedbackTimer?.destroy();
     getSceneInteractionRegistry(this.state.scene).clearOwner(REGISTRY_OWNER);
     for (const runtime of this.state.points) {

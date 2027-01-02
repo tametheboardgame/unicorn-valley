@@ -18,6 +18,7 @@ import type {
   SmallWorldInteractionDefinition,
   SupportingResidentDefinition,
 } from './AmbientPopulationTypes';
+import { MOONBEAM_GOLF_RESIDENTS } from './MoonbeamGolfResidents';
 import { R6_CRYSTAL_BROOK_RESIDENT_PLACEMENTS } from './R6CrystalBrookPopulationContent';
 import { R6_MEADOW_RESIDENT_PLACEMENTS } from './R6MeadowPopulationContent';
 import { BEACH_CUP_HOST, R6_RACE_HUB_RESIDENTS } from './R6RaceHubResidents';
@@ -46,8 +47,57 @@ export const STARLING: SupportingResidentDefinition = {
   },
 };
 
+export const SAGE: SupportingResidentDefinition = {
+  id: 'resident:sage',
+  name: 'Sage',
+  role: 'Sunbeam Chess Academy’s wise elder coach',
+  appearance: {
+    bodyColour: 'pearl',
+    eyeColour: 'green',
+    maneStyle: 'swept',
+    maneColour: '#b5b5be',
+    tailStyle: 'plume',
+    tailColour: '#c9c4cf',
+    hornStyle: 'classic',
+    marking: 'moon',
+    accessory: 'scarf',
+  },
+  talk: {
+    lines: [
+      'A little patience is worth a thousand clever moves. Shall we play chess together?',
+      'We can learn one little idea, try a puzzle, or play a whole game. You choose.',
+    ],
+  },
+};
+
+export const CARDAMOM: SupportingResidentDefinition = {
+  id: 'resident:cardamom',
+  name: 'Cardamom',
+  role: 'Victory Café baker and Cinnamon’s cousin',
+  appearance: {
+    bodyColour: 'mint',
+    eyeColour: 'amber',
+    maneStyle: 'fluffy',
+    maneColour: 'coral',
+    tailStyle: 'puff',
+    tailColour: 'gold',
+    hornStyle: 'spiral',
+    marking: 'freckles',
+    accessory: 'none',
+  },
+  talk: {
+    lines: [
+      'Hello, racer! I am Cardamom, Cinnamon’s cousin. Would you like a little race-day treat?',
+      'Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?',
+    ],
+  },
+};
+
 export const R6_SUPPORTING_RESIDENTS = [
   STARLING,
+  SAGE,
+  CARDAMOM,
+  ...MOONBEAM_GOLF_RESIDENTS,
   {
     id: 'resident:clover',
     name: 'Clover',
@@ -724,13 +774,14 @@ export const R6_AMBIENT_RESIDENT_PLACEMENTS = [
     waypoints: [
       {
         id: 'maple-village-a',
-        x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x - 20,
+        // Keep Maple visibly beside the bakery, not in the only door approach.
+        x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x + 160,
         y: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.approach.y + 75,
         pauseMs: 2600,
       },
       {
         id: 'maple-village-b',
-        x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x + 120,
+        x: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.x + 220,
         y: SUNBEAM_VILLAGE_LAYOUT.buildings.bakery.approach.y + 75,
         pauseMs: 1500,
       },
@@ -815,7 +866,9 @@ export const R6_AMBIENT_RESIDENT_PLACEMENTS = [
     priority: 60,
     waypoints: [
       { id: 'fern-woods-a', x: 2550, y: 850, pauseMs: 2200 },
-      { id: 'fern-woods-b', x: 2980, y: 820, pauseMs: 1900 },
+      // Keep Fern on the north side of Lantern Clearing instead of
+      // pausing across the direct patient-light-to-Grove walking route.
+      { id: 'fern-woods-b', x: 2850, y: 800, pauseMs: 1900 },
     ],
   },
   ...R6_MEADOW_RESIDENT_PLACEMENTS,

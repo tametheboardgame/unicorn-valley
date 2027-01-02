@@ -25,10 +25,20 @@ export const GROTTO_NOTES = {
 export const GROTTO_WORKSHOP = {
   position: { x: 155, y: 258 },
   approachPosition: { x: 205, y: 335 },
+  returnPosition: { x: 270, y: 335 },
 } as const;
 export const GROTTO_ECHO = {
   position: { x: 262, y: 500 },
-  approachPosition: { x: 396, y: 518 },
+  approachPosition: { x: 350, y: 518 },
+} as const;
+// Echo's rendered painted body/hooves occupy the near-bank floor here.
+// The nameplate, transparent texture margin, horn and tail are not solid.
+export const GROTTO_ECHO_FOOTPRINT = {
+  id: 'grotto-echo',
+  x: GROTTO_ECHO.position.x,
+  y: GROTTO_ECHO.position.y,
+  width: 76,
+  height: 38,
 } as const;
 export const GROTTO_POOL = {
   position: { x: 640, y: 460 },
@@ -57,19 +67,33 @@ export const CRYSTAL_GROTTO_MAP = {
     { id: 'grotto-pool-rim', ...GROTTO_POOL.position, width: 294, height: 86 },
     { id: 'grotto-pool-centre', ...GROTTO_POOL.position, width: 184, height: 104 },
     { id: 'grotto-hornsmith', x: GROTTO_WORKSHOP.position.x, y: 226, width: 158, height: 78 },
-    // Leave room for both name tags as well as the painted unicorns. The
-    // 36-unit tap grid still has clear lanes above (335) and below (623).
-    {
-      id: 'grotto-echo',
-      x: GROTTO_ECHO.position.x,
-      y: GROTTO_ECHO.position.y - 21,
-      width: 180,
-      height: 210,
-    },
+    GROTTO_ECHO_FOOTPRINT,
     CRYSTALARIUM_TABLE,
   ],
 } satisfies TraversalMapDefinition;
 
+// Touch the painted landmark, then walk to the clear bank beside it.
+export const FIREFLY_GROVE_EXIT_THRESHOLD = { x: GAME_WIDTH / 2, y: 610 } as const;
+export const GROVE_STOPS = {
+  'friendly-tree': {
+    directArea: { width: 176, height: 247, offsetY: -28 },
+    approachPosition: { x: 211, y: 336 },
+    position: { x: 335, y: 330 },
+    interactionRadius: 150,
+  },
+  heart: {
+    directArea: { width: 192, height: 185, offsetY: -12 },
+    approachPosition: { x: 951, y: 315 },
+    position: { x: 825, y: 315 },
+    interactionRadius: 150,
+  },
+  pool: {
+    directArea: { width: 484, height: 127, offsetY: 0 },
+    approachPosition: { x: 620, y: 578 },
+    position: { x: 620, y: 470 },
+    interactionRadius: 145,
+  },
+} as const;
 export const FIREFLY_GROVE_MAP = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,

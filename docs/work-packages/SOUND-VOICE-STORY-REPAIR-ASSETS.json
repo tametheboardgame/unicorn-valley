@@ -1,0 +1,1798 @@
+{
+  "source_commit": "860d122d2eade70fd8501a298ef942d7014b99a3",
+  "generation_workflow_runs": [53302445533, 53303036680],
+  "failed_run": 53301911216,
+  "history_recovery_run": 53302275071,
+  "history_recovery_status": "Provider HTTP status 401; no prior stored clips retrieved.",
+  "planned": [
+    {
+      "speaker": "nova",
+      "spoken": "What a lovely picnic! Fancy learning to race? Shall we meet at Rainbow Run Race Hub?",
+      "name": "nova-repair-a14529d19ac0.mp3",
+      "bindings": [
+        {
+          "kind": "choice",
+          "speakerId": "character:nova",
+          "text": "What a lovely picnic! Fancy learning to race? Shall we meet at Rainbow Run Race Hub?"
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicPrompt"],
+      "estimate": 84,
+      "path": "public/audio/voice/nova/nova-repair-a14529d19ac0.mp3"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "Brilliant! I’ll head to the race hub. Follow whenever you’re ready, and I’ll teach you there.",
+      "name": "nova-repair-23c3a0087067.mp3",
+      "bindings": [
+        {
+          "kind": "choice-follow-up",
+          "speakerId": "character:nova",
+          "text": "Brilliant! I’ll head to the race hub. Follow whenever you’re ready, and I’ll teach you there."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicYes"],
+      "estimate": 93,
+      "path": "public/audio/voice/nova/nova-repair-23c3a0087067.mp3"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "No rush. Let’s enjoy the picnic a bit longer. Just ask me when you’re ready.",
+      "name": "nova-repair-5cfa13bc4c86.mp3",
+      "bindings": [
+        {
+          "kind": "choice-follow-up",
+          "speakerId": "character:nova",
+          "text": "No rush. Let’s enjoy the picnic a bit longer. Just ask me when you’re ready."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicNo"],
+      "estimate": 76,
+      "path": "public/audio/voice/nova/nova-repair-5cfa13bc4c86.mp3"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "You finished Sunrise Sprint! Crystal Cascade is open at Crystal Cup Raceway in Crystal Brook. Or stay and try the other Meadow races.",
+      "name": "nova-repair-5af4f2956b78.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "You finished Sunrise Sprint! Crystal Cascade is open at Crystal Cup Raceway in Crystal Brook. Or stay and try the other Meadow races."
+        }
+      ],
+      "sources": ["NovaStoryCopy.sunriseComplete"],
+      "estimate": 133,
+      "path": "public/audio/voice/nova/nova-repair-5af4f2956b78.mp3"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "Ah, Clover’s map! A race with no finish line sounds lovely. Start with the flag beside Rainbow Pond, then head to Picnic Hill and Windmill Lookout.",
+      "name": "nova-repair-8af0c8f883ac.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "Ah, Clover’s map! A race with no finish line sounds lovely. Start with the flag beside Rainbow Pond, then head to Picnic Hill and Windmill Lookout."
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[0]"],
+      "estimate": 147,
+      "path": "public/audio/voice/nova/nova-repair-8af0c8f883ac.mp3"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "Find the first untimed flag beside Rainbow Pond. Take your time!",
+      "name": "nova-repair-ce354a7b721f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "Find the first untimed flag beside Rainbow Pond. Take your time!"
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[1]"],
+      "estimate": 64,
+      "path": "public/audio/voice/nova/nova-repair-ce354a7b721f.mp3"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "The next flag is on Picnic Hill, near our picnic spot.",
+      "name": "nova-repair-b03e30e72ddd.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "The next flag is on Picnic Hill, near our picnic spot."
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[2]"],
+      "estimate": 54,
+      "path": "public/audio/voice/nova/nova-repair-b03e30e72ddd.mp3"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "The last flag is beneath Windmill Lookout. Come and tell me what you noticed afterwards.",
+      "name": "nova-repair-17ed131cd522.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "The last flag is beneath Windmill Lookout. Come and tell me what you noticed afterwards."
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[3]"],
+      "estimate": 88,
+      "path": "public/audio/voice/nova/nova-repair-17ed131cd522.mp3"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "You followed the whole route, just for fun! Here’s a Friendship Route Pennant from Clover and me. I hope you noticed something wonderful.",
+      "name": "nova-repair-c2170fda898c.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "You followed the whole route, just for fun! Here’s a Friendship Route Pennant from Clover and me. I hope you noticed something wonderful."
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[4]"],
+      "estimate": 137,
+      "path": "public/audio/voice/nova/nova-repair-c2170fda898c.mp3"
+    },
+    {
+      "speaker": "sunny",
+      "spoken": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.",
+      "name": "sunny-repair-4798e681e523.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:sunny",
+          "text": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicHostHint"],
+      "estimate": 104,
+      "path": "public/audio/voice/sunny/sunny-repair-4798e681e523.mp3"
+    },
+    {
+      "speaker": "sunny",
+      "spoken": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.",
+      "name": "sunny-repair-e66ce32f79d5.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:sunny",
+          "text": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards."
+        }
+      ],
+      "sources": ["NovaStoryCopy.cottageHostHint"],
+      "estimate": 108,
+      "path": "public/audio/voice/sunny/sunny-repair-e66ce32f79d5.mp3"
+    },
+    {
+      "speaker": "daisy",
+      "spoken": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.",
+      "name": "daisy-repair-5c8ed8145384.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:daisy",
+          "text": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicHostHint"],
+      "estimate": 104,
+      "path": "public/audio/voice/daisy/daisy-repair-5c8ed8145384.mp3"
+    },
+    {
+      "speaker": "daisy",
+      "spoken": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.",
+      "name": "daisy-repair-5e5618be43d5.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:daisy",
+          "text": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards."
+        }
+      ],
+      "sources": ["NovaStoryCopy.cottageHostHint"],
+      "estimate": 108,
+      "path": "public/audio/voice/daisy/daisy-repair-5e5618be43d5.mp3"
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "The fountain needs three odd parts! Look south-west of Little Bridge in the Glade, just east of Bluebell Cottage in Sunbeam, and on the south-east edge of Picnic Hill in the Meadow. Bring all three to me.",
+      "name": "pebble-repair-9c34dfc21db3.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "The fountain needs three odd parts! Look south-west of Little Bridge in the Glade, just east of Bluebell Cottage in Sunbeam, and on the south-east edge of Picnic Hill in the Meadow. Bring all three to me."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_INTRO"],
+      "estimate": 204,
+      "path": "public/audio/voice/pebble/pebble-repair-9c34dfc21db3.mp3"
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "Hello! I am Ripple. The Brook has lost part of its song. Find two Singing Shells: one above and to the right of my overlook, and one on the grass south of the lower pool. Walk right up to each shell to collect it, then come back to me.",
+      "name": "ripple-repair-c97bf4b23951.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "Hello! I am Ripple. The Brook has lost part of its song. Find two Singing Shells: one above and to the right of my overlook, and one on the grass south of the lower pool. Walk right up to each shell to collect it, then come back to me."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_INTRO"],
+      "estimate": 235,
+      "path": "public/audio/voice/ripple/ripple-repair-c97bf4b23951.mp3"
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "Still looking for the Moon-glass Washer? Follow the west bank of the Glade stream south from Little Bridge. Look for a little round glint in the grass.",
+      "name": "pebble-repair-643892b8ad7f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "Still looking for the Moon-glass Washer? Follow the west bank of the Glade stream south from Little Bridge. Look for a little round glint in the grass."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.washer"],
+      "estimate": 151,
+      "path": "public/audio/voice/pebble/pebble-repair-643892b8ad7f.mp3"
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "The Star-headed Screw is just east of Bluebell Cottage, well south of the Story House. Look between the cottages and the playground.",
+      "name": "pebble-repair-9cab3716bd9d.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "The Star-headed Screw is just east of Bluebell Cottage, well south of the Story House. Look between the cottages and the playground."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.screw"],
+      "estimate": 132,
+      "path": "public/audio/voice/pebble/pebble-repair-9cab3716bd9d.mp3"
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "The Rainbow Spring is on the south-east edge of Picnic Hill in Rainbow Meadow, just below the picnic spot.",
+      "name": "pebble-repair-3d26de7dd569.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "The Rainbow Spring is on the south-east edge of Picnic Hill in Rainbow Meadow, just below the picnic spot."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.spring"],
+      "estimate": 106,
+      "path": "public/audio/voice/pebble/pebble-repair-3d26de7dd569.mp3"
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "You have all three peculiar pieces! Bring them to me by the Sunbeam Fountain.",
+      "name": "pebble-repair-d201d0915b8f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "You have all three peculiar pieces! Bring them to me by the Sunbeam Fountain."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.ready"],
+      "estimate": 77,
+      "path": "public/audio/voice/pebble/pebble-repair-d201d0915b8f.mp3"
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "Look above and to the right of my overlook for the Singing Shell by the reeds. Walk right up to the little pearly shell.",
+      "name": "ripple-repair-4af0a34edc80.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "Look above and to the right of my overlook for the Singing Shell by the reeds. Walk right up to the little pearly shell."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_HINTS.reedBank"],
+      "estimate": 120,
+      "path": "public/audio/voice/ripple/ripple-repair-4af0a34edc80.mp3"
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "Look on the grassy bank south and a little east of the lower pool, not in the water. Walk right up to the Singing Shell.",
+      "name": "ripple-repair-ecd24503fe38.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "Look on the grassy bank south and a little east of the lower pool, not in the water. Walk right up to the Singing Shell."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_HINTS.lowerPool"],
+      "estimate": 120,
+      "path": "public/audio/voice/ripple/ripple-repair-ecd24503fe38.mp3"
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "You already have both Singing Shells in your bag! Talk to me so we can restore the Brook song.",
+      "name": "ripple-repair-c534c40217d0.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "You already have both Singing Shells in your bag! Talk to me so we can restore the Brook song."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_HINTS.ready"],
+      "estimate": 94,
+      "path": "public/audio/voice/ripple/ripple-repair-c534c40217d0.mp3"
+    },
+    {
+      "speaker": "tansy",
+      "spoken": "0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square.",
+      "name": "tansy-repair-6df5b0d04c92.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:tansy",
+          "text": "0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square."
+        },
+        {
+          "kind": "short",
+          "speakerId": "resident:tansy",
+          "text": "0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square."
+        }
+      ],
+      "sources": ["TANSY_MAP_HINTS.notice"],
+      "estimate": 108,
+      "path": "public/audio/voice/tansy/tansy-repair-6df5b0d04c92.mp3"
+    },
+    {
+      "speaker": "tansy",
+      "spoken": "1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark.",
+      "name": "tansy-repair-4ee39eadf4b8.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:tansy",
+          "text": "1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark."
+        },
+        {
+          "kind": "short",
+          "speakerId": "resident:tansy",
+          "text": "1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark."
+        }
+      ],
+      "sources": ["TANSY_MAP_HINTS.bakery"],
+      "estimate": 103,
+      "path": "public/audio/voice/tansy/tansy-repair-4ee39eadf4b8.mp3"
+    },
+    {
+      "speaker": "tansy",
+      "spoken": "2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square.",
+      "name": "tansy-repair-a0eeac46bf21.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:tansy",
+          "text": "2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square."
+        },
+        {
+          "kind": "short",
+          "speakerId": "resident:tansy",
+          "text": "2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square."
+        }
+      ],
+      "sources": ["TANSY_MAP_HINTS.sundial"],
+      "estimate": 88,
+      "path": "public/audio/voice/tansy/tansy-repair-a0eeac46bf21.mp3"
+    },
+    {
+      "speaker": "skipper",
+      "spoken": "Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge.",
+      "name": "skipper-repair-dc132b976f25.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.intro", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 178,
+      "path": "public/audio/voice/skipper/skipper-repair-dc132b976f25.mp3"
+    },
+    {
+      "speaker": "skipper",
+      "spoken": "0 of 2 wind clues. Listen to the striped marker high in Star Dunes. It tells you which way the sea breeze is blowing.",
+      "name": "skipper-repair-5e23ca641e5f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "0 of 2 wind clues. Listen to the striped marker high in Star Dunes. It tells you which way the sea breeze is blowing."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “0 of 2 wind clues. Listen to the striped marker high in Star Dunes. It tells you which way the sea breeze is blowing.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.first", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 117,
+      "path": "public/audio/voice/skipper/skipper-repair-5e23ca641e5f.mp3"
+    },
+    {
+      "speaker": "skipper",
+      "spoken": "1 of 2 wind clues. Follow the sea breeze south to Moonlit Point and feel where the two breezes cross.",
+      "name": "skipper-repair-142147c8b074.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "1 of 2 wind clues. Follow the sea breeze south to Moonlit Point and feel where the two breezes cross."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “1 of 2 wind clues. Follow the sea breeze south to Moonlit Point and feel where the two breezes cross.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.second", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 101,
+      "path": "public/audio/voice/skipper/skipper-repair-142147c8b074.mp3"
+    },
+    {
+      "speaker": "skipper",
+      "spoken": "2 of 2 wind clues! Bring them back to me or my route sketch in Star Dunes.",
+      "name": "skipper-repair-ebf438146c4a.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "2 of 2 wind clues! Bring them back to me or my route sketch in Star Dunes."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “2 of 2 wind clues! Bring them back to me or my route sketch in Star Dunes.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.return", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 74,
+      "path": "public/audio/voice/skipper/skipper-repair-ebf438146c4a.mp3"
+    },
+    {
+      "speaker": "skipper",
+      "spoken": "Shoreline Surge is ready! Your two clues gave us a safe shoreline route. Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race. Your route card is in your bag.",
+      "name": "skipper-repair-3c1661be6996.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "Shoreline Surge is ready! Your two clues gave us a safe shoreline route. Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race. Your route card is in your bag."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “Shoreline Surge is ready! Your two clues gave us a safe shoreline route. Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race. Your route card is in your bag.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.complete", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 181,
+      "path": "public/audio/voice/skipper/skipper-repair-3c1661be6996.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Look for a green glimmer below Moonlit Point at Starlight Beach. Choose Look closely.",
+      "name": "pip-repair-9fccdbe38bb7.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Look for a green glimmer below Moonlit Point at Starlight Beach. Choose Look closely."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[0]"],
+      "estimate": 85,
+      "path": "public/audio/voice/pip/pip-repair-9fccdbe38bb7.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Show the shell-glimmer to Coral at Shell Cove. Choose Ask Coral.",
+      "name": "pip-repair-743686a80d69.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Show the shell-glimmer to Coral at Shell Cove. Choose Ask Coral."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[1]"],
+      "estimate": 64,
+      "path": "public/audio/voice/pip/pip-repair-743686a80d69.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Take Coral’s clue to Lumi by the Starwell in Whispering Woods. Choose Ask Lumi.",
+      "name": "pip-repair-cab5068c969b.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Take Coral’s clue to Lumi by the Starwell in Whispering Woods. Choose Ask Lumi."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[2]"],
+      "estimate": 79,
+      "path": "public/audio/voice/pip/pip-repair-cab5068c969b.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Compare the glimmer with the reflection in the Starwell.",
+      "name": "pip-repair-59acf2899047.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Compare the glimmer with the reflection in the Starwell."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[3]"],
+      "estimate": 56,
+      "path": "public/audio/voice/pip/pip-repair-59acf2899047.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Tell Coral what the Starwell showed you at Shell Cove. Choose Tell Coral.",
+      "name": "pip-repair-ebc4be35ffa3.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Tell Coral what the Starwell showed you at Shell Cove. Choose Tell Coral."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[4]"],
+      "estimate": 73,
+      "path": "public/audio/voice/pip/pip-repair-ebc4be35ffa3.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Visit Coral’s shell table at Shell Cove on Starlight Beach. Help her finish the three-shell story.",
+      "name": "pip-repair-95f46707db0d.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Visit Coral’s shell table at Shell Cove on Starlight Beach. Help her finish the three-shell story."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getShorePrerequisiteHint"],
+      "estimate": 98,
+      "path": "public/audio/voice/pip/pip-repair-95f46707db0d.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Follow Lumi’s lights in Whispering Woods to find the Starwell.",
+      "name": "pip-repair-239c6a1e5f5c.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Follow Lumi’s lights in Whispering Woods to find the Starwell."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getShorePrerequisiteHint"],
+      "estimate": 62,
+      "path": "public/audio/voice/pip/pip-repair-239c6a1e5f5c.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Talk to Lumi in Whispering Woods and finish the whole conversation about the Starwell.",
+      "name": "pip-repair-93e10889adb8.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Talk to Lumi in Whispering Woods and finish the whole conversation about the Starwell."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getShorePrerequisiteHint"],
+      "estimate": 86,
+      "path": "public/audio/voice/pip/pip-repair-93e10889adb8.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Follow the Patient light trail at Lantern Clearing, just west of Firefly Grove.",
+      "name": "pip-repair-88e61f78737b.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Follow the Patient light trail at Lantern Clearing, just west of Firefly Grove."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getFernNextHint"],
+      "estimate": 79,
+      "path": "public/audio/voice/pip/pip-repair-88e61f78737b.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Enter Firefly Grove and touch the bark of the Ancient Friendly Tree.",
+      "name": "pip-repair-d395ce08c25b.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Enter Firefly Grove and touch the bark of the Ancient Friendly Tree."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getFernNextHint"],
+      "estimate": 68,
+      "path": "public/audio/voice/pip/pip-repair-d395ce08c25b.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Inside Firefly Grove, find the lantern plant and choose Watch the lights.",
+      "name": "pip-repair-86adf778cb87.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Inside Firefly Grove, find the lantern plant and choose Watch the lights."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getFernNextHint"],
+      "estimate": 73,
+      "path": "public/audio/voice/pip/pip-repair-86adf778cb87.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Talk to Fern at Lantern Clearing in Whispering Woods to start Fireflies Know the Way.",
+      "name": "pip-repair-e147938bb930.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Talk to Fern at Lantern Clearing in Whispering Woods to start Fireflies Know the Way."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getFernNextHint"],
+      "estimate": 85,
+      "path": "public/audio/voice/pip/pip-repair-e147938bb930.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Find Echo in Crystal Brook and finish the Crystal Song.",
+      "name": "pip-repair-a7b9fad20eb1.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Find Echo in Crystal Brook and finish the Crystal Song."
+        }
+      ],
+      "sources": ["ValleyLightsProgress legacy hatched-save chapter 2 fallback"],
+      "estimate": 55,
+      "path": "public/audio/voice/pip/pip-repair-a7b9fad20eb1.mp3"
+    },
+    {
+      "speaker": "echo",
+      "spoken": "See the arch with the golden notes? Go inside and play Crystalarium at the table. Grow and merge matching crystals, then make your first offering. I’ll meet you by the singing pool.",
+      "name": "echo-repair-bfe8305a8e87.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:echo",
+          "text": "See the arch with the golden notes? Go inside and play Crystalarium at the table. Grow and merge matching crystals, then make your first offering. I’ll meet you by the singing pool."
+        }
+      ],
+      "sources": ["CrystalGrottoStoryService.talkToEcho"],
+      "estimate": 181,
+      "path": "public/audio/voice/echo/echo-repair-bfe8305a8e87.mp3"
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Go inside the Crystal Grotto in Crystal Brook. Make your first Crystalarium offering at the table, then play the song with Echo.",
+      "name": "pip-repair-8319358301b5.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Go inside the Crystal Grotto in Crystal Brook. Make your first Crystalarium offering at the table, then play the song with Echo."
+        }
+      ],
+      "sources": ["PipEggArc.getValleyLightsEggClue via SunbeamVillageScene"],
+      "estimate": 128,
+      "path": "public/audio/voice/pip/pip-repair-8319358301b5.mp3"
+    }
+  ],
+  "shipped": [
+    {
+      "speaker": "skipper",
+      "spoken": "Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge.",
+      "name": "skipper-repair-dc132b976f25.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.intro", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 178,
+      "path": "public/audio/voice/skipper/skipper-repair-dc132b976f25.mp3",
+      "original_sha256": "a8462ac305d4795f0df6f0bf8a6057bddb347283067e886bea81ad701c272034",
+      "sha256": "4033972ef232fd35a58175b8c363d9a1c3d87536c87c357b806a5c05d499b1aa",
+      "seconds": 11.688,
+      "lufs": -21.44,
+      "dbtp": -5.05,
+      "bytes": 140589,
+      "post_pitch": 1.04,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746",
+      "provider_cost": 78
+    },
+    {
+      "speaker": "skipper",
+      "spoken": "0 of 2 wind clues. Listen to the striped marker high in Star Dunes. It tells you which way the sea breeze is blowing.",
+      "name": "skipper-repair-5e23ca641e5f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "0 of 2 wind clues. Listen to the striped marker high in Star Dunes. It tells you which way the sea breeze is blowing."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “0 of 2 wind clues. Listen to the striped marker high in Star Dunes. It tells you which way the sea breeze is blowing.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.first", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 117,
+      "path": "public/audio/voice/skipper/skipper-repair-5e23ca641e5f.mp3",
+      "original_sha256": "f2fb16e5a0b23dbbe654fddd3201b0c00478b8e1db6de9558ff390df5c5c7cc5",
+      "sha256": "c7b7e71e09e4c715a3eb0cf92727db689543567e56ca6346c74925dd0d9a57d0",
+      "seconds": 7.464,
+      "lufs": -21.43,
+      "dbtp": -4.65,
+      "bytes": 89901,
+      "post_pitch": 1.04,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746",
+      "provider_cost": 51
+    },
+    {
+      "speaker": "skipper",
+      "spoken": "1 of 2 wind clues. Follow the sea breeze south to Moonlit Point and feel where the two breezes cross.",
+      "name": "skipper-repair-142147c8b074.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "1 of 2 wind clues. Follow the sea breeze south to Moonlit Point and feel where the two breezes cross."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “1 of 2 wind clues. Follow the sea breeze south to Moonlit Point and feel where the two breezes cross.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.second", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 101,
+      "path": "public/audio/voice/skipper/skipper-repair-142147c8b074.mp3",
+      "original_sha256": "96283c139b2504d0af1a49d437f211d4ff7f2778b0e1dd809e6d64ae56935435",
+      "sha256": "ca4c50a068d26926a80778595f82df16ca224769857b1e35a4754ceabcbee8b6",
+      "seconds": 6.024,
+      "lufs": -21.42,
+      "dbtp": -4.83,
+      "bytes": 72621,
+      "post_pitch": 1.04,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746",
+      "provider_cost": 44
+    },
+    {
+      "speaker": "skipper",
+      "spoken": "2 of 2 wind clues! Bring them back to me or my route sketch in Star Dunes.",
+      "name": "skipper-repair-ebf438146c4a.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "2 of 2 wind clues! Bring them back to me or my route sketch in Star Dunes."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “2 of 2 wind clues! Bring them back to me or my route sketch in Star Dunes.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.return", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 74,
+      "path": "public/audio/voice/skipper/skipper-repair-ebf438146c4a.mp3",
+      "original_sha256": "470a8aa3479d9d08731e878fef6a0357ac03f30f3e57fc714494a117d1d0f8d2",
+      "sha256": "0da8058685ce77c4c3cad1bcb4ea49841eb59c4da7892e087704dec8ca58efc2",
+      "seconds": 4.392,
+      "lufs": -21.44,
+      "dbtp": -6.47,
+      "bytes": 53037,
+      "post_pitch": 1.04,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746",
+      "provider_cost": 33
+    },
+    {
+      "speaker": "skipper",
+      "spoken": "Shoreline Surge is ready! Your two clues gave us a safe shoreline route. Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race. Your route card is in your bag.",
+      "name": "skipper-repair-3c1661be6996.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:skipper",
+          "text": "Shoreline Surge is ready! Your two clues gave us a safe shoreline route. Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race. Your route card is in your bag."
+        },
+        {
+          "kind": "legacy-npc-feedback",
+          "speakerId": "resident:skipper",
+          "text": "🪁 Skipper: “Shoreline Surge is ready! Your two clues gave us a safe shoreline route. Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race. Your route card is in your bag.”"
+        }
+      ],
+      "sources": ["SKIPPER_WIND_LINES.complete", "StarlightBeachContentWorldManager.talkToSkipper"],
+      "estimate": 181,
+      "path": "public/audio/voice/skipper/skipper-repair-3c1661be6996.mp3",
+      "original_sha256": "35a4bda47b2e5934d990bcf089832ba85f9d5660b2221230acc016e7baf10174",
+      "sha256": "e9ff4b4bd65a237856037f29577f7f3d9d9b4a81d03ac2a5441f622876dcb8c2",
+      "seconds": 12.528,
+      "lufs": -21.44,
+      "dbtp": -5.67,
+      "bytes": 150669,
+      "post_pitch": 1.04,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746",
+      "provider_cost": 80
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Look for a green glimmer below Moonlit Point at Starlight Beach. Choose Look closely.",
+      "name": "pip-repair-9fccdbe38bb7.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Look for a green glimmer below Moonlit Point at Starlight Beach. Choose Look closely."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[0]"],
+      "estimate": 85,
+      "path": "public/audio/voice/pip/pip-repair-9fccdbe38bb7.mp3",
+      "original_sha256": "14b68f8bb8144072d668d269592fe83b02582d56b3cd792b164dc8a962731940",
+      "sha256": "283c3aa946a60e481c02b0e63169035e70c1f9e1e49f26e630466f70b3bab8ba",
+      "seconds": 5.688,
+      "lufs": -21.74,
+      "dbtp": -3.29,
+      "bytes": 68589,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 37
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Show the shell-glimmer to Coral at Shell Cove. Choose Ask Coral.",
+      "name": "pip-repair-743686a80d69.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Show the shell-glimmer to Coral at Shell Cove. Choose Ask Coral."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[1]"],
+      "estimate": 64,
+      "path": "public/audio/voice/pip/pip-repair-743686a80d69.mp3",
+      "original_sha256": "169079c23fd4374f03ed00686db5e1d81b46d63a84f37f2c81e2e00dc7d2abc8",
+      "sha256": "23beae822a2ac97403493c1f416ddcf0ceb0e0cf4966042e39dc77fb384d9bbe",
+      "seconds": 4.416,
+      "lufs": -21.81,
+      "dbtp": -3.42,
+      "bytes": 53325,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 28
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Take Coral’s clue to Lumi by the Starwell in Whispering Woods. Choose Ask Lumi.",
+      "name": "pip-repair-cab5068c969b.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Take Coral’s clue to Lumi by the Starwell in Whispering Woods. Choose Ask Lumi."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[2]"],
+      "estimate": 79,
+      "path": "public/audio/voice/pip/pip-repair-cab5068c969b.mp3",
+      "original_sha256": "ee4da84a3e2e0cedd7d08e1d0124a58b05c7756730328596e000496dd527efd5",
+      "sha256": "088c8a7e7f12ac75661976d886613cf5e83fbe335cde000745971fa5020fd9c2",
+      "seconds": 5.256,
+      "lufs": -21.38,
+      "dbtp": -3.56,
+      "bytes": 63405,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 35
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Compare the glimmer with the reflection in the Starwell.",
+      "name": "pip-repair-59acf2899047.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Compare the glimmer with the reflection in the Starwell."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[3]"],
+      "estimate": 56,
+      "path": "public/audio/voice/pip/pip-repair-59acf2899047.mp3",
+      "original_sha256": "12d466baef3368b14e6551c909c6563ae024b1bdb61a2c7218fff1b36650f0a0",
+      "sha256": "6357c39f16badd551e5c1703b268b09e717fbc190ef866cc4af64a4992497632",
+      "seconds": 3.168,
+      "lufs": -21.44,
+      "dbtp": -3.87,
+      "bytes": 38349,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 25
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Tell Coral what the Starwell showed you at Shell Cove. Choose Tell Coral.",
+      "name": "pip-repair-ebc4be35ffa3.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Tell Coral what the Starwell showed you at Shell Cove. Choose Tell Coral."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.SHORE_CLUES[4]"],
+      "estimate": 73,
+      "path": "public/audio/voice/pip/pip-repair-ebc4be35ffa3.mp3",
+      "original_sha256": "df818a885cd136f37b40fc845500fc8c3fb1e2f6c83da241580fe7860b564bd4",
+      "sha256": "b9edc6c8145b1fc14fc79c10131cd6a85614753f3a31f64cc65848daa06524fb",
+      "seconds": 4.512,
+      "lufs": -21.74,
+      "dbtp": -3.37,
+      "bytes": 54477,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 32
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Visit Coral’s shell table at Shell Cove on Starlight Beach. Help her finish the three-shell story.",
+      "name": "pip-repair-95f46707db0d.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Visit Coral’s shell table at Shell Cove on Starlight Beach. Help her finish the three-shell story."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getShorePrerequisiteHint"],
+      "estimate": 98,
+      "path": "public/audio/voice/pip/pip-repair-95f46707db0d.mp3",
+      "original_sha256": "1d12d09f2413d7888bd1933834e0028ac492ceec9c6ea36e8419b56367b33fd0",
+      "sha256": "2aa99e80e542d925edecbffa8ff697fffdc60c9a8517f3c0a13a37e09c9ee178",
+      "seconds": 5.784,
+      "lufs": -21.78,
+      "dbtp": -3.4,
+      "bytes": 69741,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 43
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Follow Lumi’s lights in Whispering Woods to find the Starwell.",
+      "name": "pip-repair-239c6a1e5f5c.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Follow Lumi’s lights in Whispering Woods to find the Starwell."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getShorePrerequisiteHint"],
+      "estimate": 62,
+      "path": "public/audio/voice/pip/pip-repair-239c6a1e5f5c.mp3",
+      "original_sha256": "9e32fab470e1feaaacf3f0a946fcc6c3af2f67d94f3c2f322a0c56a8c2391948",
+      "sha256": "c81c8215f38898cabfc80febab5b93a106e4f7bfd049f30a1c4fe1a3954f39af",
+      "seconds": 3.312,
+      "lufs": -21.37,
+      "dbtp": -5.29,
+      "bytes": 40077,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 27
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Talk to Lumi in Whispering Woods and finish the whole conversation about the Starwell.",
+      "name": "pip-repair-93e10889adb8.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Talk to Lumi in Whispering Woods and finish the whole conversation about the Starwell."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getShorePrerequisiteHint"],
+      "estimate": 86,
+      "path": "public/audio/voice/pip/pip-repair-93e10889adb8.mp3",
+      "original_sha256": "3e7bf68cbe2fe986eff204b2b4187f445893e152b18c261b11bccee84f88241d",
+      "sha256": "ff7ab612ea5f21c5d6bf2b112b383b3b55560e652525d952c4a080925422c0dd",
+      "seconds": 4.824,
+      "lufs": -21.4,
+      "dbtp": -3.9,
+      "bytes": 58221,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 38
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Follow the Patient light trail at Lantern Clearing, just west of Firefly Grove.",
+      "name": "pip-repair-88e61f78737b.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Follow the Patient light trail at Lantern Clearing, just west of Firefly Grove."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getFernNextHint"],
+      "estimate": 79,
+      "path": "public/audio/voice/pip/pip-repair-88e61f78737b.mp3",
+      "original_sha256": "2b6ebbae7fd17c63d17b0b49070a5aa216d00ddd6145f215afcc3a869bd78b36",
+      "sha256": "453de4512f4cbf554713b2432ba759b4fb3b066c8c28d10e69a89b49b798440e",
+      "seconds": 4.824,
+      "lufs": -21.69,
+      "dbtp": -3.32,
+      "bytes": 58221,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 35
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Enter Firefly Grove and touch the bark of the Ancient Friendly Tree.",
+      "name": "pip-repair-d395ce08c25b.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Enter Firefly Grove and touch the bark of the Ancient Friendly Tree."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getFernNextHint"],
+      "estimate": 68,
+      "path": "public/audio/voice/pip/pip-repair-d395ce08c25b.mp3",
+      "original_sha256": "d45c66d44f4d24036b0296c3ebdd51861d9c671b1d824061eb11b1aa2fd79bd2",
+      "sha256": "603f4cb43975b3affb25a141ba7c090f4bf90f75af313fb38cfbc1e6935b6127",
+      "seconds": 3.984,
+      "lufs": -21.78,
+      "dbtp": -3.37,
+      "bytes": 48141,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 30
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Inside Firefly Grove, find the lantern plant and choose Watch the lights.",
+      "name": "pip-repair-86adf778cb87.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Inside Firefly Grove, find the lantern plant and choose Watch the lights."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getFernNextHint"],
+      "estimate": 73,
+      "path": "public/audio/voice/pip/pip-repair-86adf778cb87.mp3",
+      "original_sha256": "d309f4bd220bd5244376c84ef0ac8c677136d3bb88f23d0dfac7e4aa1811e559",
+      "sha256": "c440e0f25082b2a642b3ca8d0785f6a930c9c7e08385b56c1f6af7d4287d0843",
+      "seconds": 4.536,
+      "lufs": -21.89,
+      "dbtp": -3.51,
+      "bytes": 54765,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 32
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Talk to Fern at Lantern Clearing in Whispering Woods to start Fireflies Know the Way.",
+      "name": "pip-repair-e147938bb930.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Talk to Fern at Lantern Clearing in Whispering Woods to start Fireflies Know the Way."
+        }
+      ],
+      "sources": ["ValleyLightsProgress.getFernNextHint"],
+      "estimate": 85,
+      "path": "public/audio/voice/pip/pip-repair-e147938bb930.mp3",
+      "original_sha256": "362765ead7de964a183f68e9bb3210aca0acf7bdcd9ab1e1867f6a3cda78b5bc",
+      "sha256": "633daa8162f7ef5352217646846c3bf96fecabbb5bed33884451772eac53d3eb",
+      "seconds": 4.848,
+      "lufs": -21.41,
+      "dbtp": -4.36,
+      "bytes": 58509,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 37
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Find Echo in Crystal Brook and finish the Crystal Song.",
+      "name": "pip-repair-a7b9fad20eb1.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Find Echo in Crystal Brook and finish the Crystal Song."
+        }
+      ],
+      "sources": ["ValleyLightsProgress legacy hatched-save chapter 2 fallback"],
+      "estimate": 55,
+      "path": "public/audio/voice/pip/pip-repair-a7b9fad20eb1.mp3",
+      "original_sha256": "4c3ad900ae85d639a3f5c6d9c4829fba5675d5ff0a0bee5fc19d54a3b82cd19b",
+      "sha256": "48be0b383ab34f89886cdfe1aeaf8e24f6a1f72d2c41b48934878373b6e0dfed",
+      "seconds": 3.432,
+      "lufs": -21.73,
+      "dbtp": -3.28,
+      "bytes": 41517,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 24
+    },
+    {
+      "speaker": "echo",
+      "spoken": "See the arch with the golden notes? Go inside and play Crystalarium at the table. Grow and merge matching crystals, then make your first offering. I’ll meet you by the singing pool.",
+      "name": "echo-repair-bfe8305a8e87.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:echo",
+          "text": "See the arch with the golden notes? Go inside and play Crystalarium at the table. Grow and merge matching crystals, then make your first offering. I’ll meet you by the singing pool."
+        }
+      ],
+      "sources": ["CrystalGrottoStoryService.talkToEcho"],
+      "estimate": 181,
+      "path": "public/audio/voice/echo/echo-repair-bfe8305a8e87.mp3",
+      "original_sha256": "d9dbf9e530a7d0dd80876cb5802c6ee1ba082bc63153ea638d8f82f5560de64e",
+      "sha256": "891c1b89d7dfab9e4538f90794140e68a986753b32e588b8c7a6356f11c15b79",
+      "seconds": 11.424,
+      "lufs": -21.69,
+      "dbtp": -3.43,
+      "bytes": 137421,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0",
+      "provider_cost": 80
+    },
+    {
+      "speaker": "pip",
+      "spoken": "Go inside the Crystal Grotto in Crystal Brook. Make your first Crystalarium offering at the table, then play the song with Echo.",
+      "name": "pip-repair-8319358301b5.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pip",
+          "text": "Go inside the Crystal Grotto in Crystal Brook. Make your first Crystalarium offering at the table, then play the song with Echo."
+        }
+      ],
+      "sources": ["PipEggArc.getValleyLightsEggClue via SunbeamVillageScene"],
+      "estimate": 128,
+      "path": "public/audio/voice/pip/pip-repair-8319358301b5.mp3",
+      "original_sha256": "f5f500b6519c21a2087939cbbde0849ad9c02a14ca4d94c0d1e94d617e0c6b5c",
+      "sha256": "9d157e3e49d9b2f84cdabc13e221374c18e65b1e27fb615c3b68b1cd32aa42e7",
+      "seconds": 7.728,
+      "lufs": -21.41,
+      "dbtp": -4.51,
+      "bytes": 93069,
+      "post_pitch": 1.38,
+      "post_tempo": 1.05,
+      "sample_rate": 48000,
+      "voice_fingerprint": "c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e",
+      "provider_cost": 56
+    },
+    {
+      "speaker": "sunny",
+      "spoken": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.",
+      "name": "sunny-repair-4798e681e523.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:sunny",
+          "text": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicHostHint"],
+      "estimate": 104,
+      "path": "public/audio/voice/sunny/sunny-repair-4798e681e523.mp3",
+      "original_sha256": "307503b1a1c779229dba40b73a1a345856398da57b5007132b756231085f559d",
+      "sha256": "26548922ddbad7e06d50cb31e9e3ac9222368d9228ff58c3c35f7bc58976c85c",
+      "seconds": 5.28,
+      "lufs": -21.44,
+      "dbtp": -5.1,
+      "bytes": 63693,
+      "post_pitch": 1.19,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9",
+      "provider_cost": 46
+    },
+    {
+      "speaker": "sunny",
+      "spoken": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.",
+      "name": "sunny-repair-e66ce32f79d5.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:sunny",
+          "text": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards."
+        }
+      ],
+      "sources": ["NovaStoryCopy.cottageHostHint"],
+      "estimate": 108,
+      "path": "public/audio/voice/sunny/sunny-repair-e66ce32f79d5.mp3",
+      "original_sha256": "09fd5ae222f8c3161ee50e4f50681f20d91977b2e4eba3d0ec5d3881061e5d34",
+      "sha256": "f3a0f31900f69d044ed814e2a3048b876ce690b13f15523a21fe85c040342e0d",
+      "seconds": 5.016,
+      "lufs": -21.44,
+      "dbtp": -5.97,
+      "bytes": 60525,
+      "post_pitch": 1.19,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9",
+      "provider_cost": 48
+    },
+    {
+      "speaker": "daisy",
+      "spoken": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.",
+      "name": "daisy-repair-5c8ed8145384.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:daisy",
+          "text": "Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicHostHint"],
+      "estimate": 104,
+      "path": "public/audio/voice/daisy/daisy-repair-5c8ed8145384.mp3",
+      "original_sha256": "df0325a4dac775a168a4befd67011162d3ec675e9f98e4374b2ebb2d4257c7cf",
+      "sha256": "ff708706f4f7570ee13904f4b0943c9aa8554108090961160b92888a0a3817ce",
+      "seconds": 7.896,
+      "lufs": -21.69,
+      "dbtp": -3.4,
+      "bytes": 95085,
+      "post_pitch": 1.28,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3",
+      "provider_cost": 46
+    },
+    {
+      "speaker": "daisy",
+      "spoken": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.",
+      "name": "daisy-repair-5e5618be43d5.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "resident:daisy",
+          "text": "Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards."
+        }
+      ],
+      "sources": ["NovaStoryCopy.cottageHostHint"],
+      "estimate": 108,
+      "path": "public/audio/voice/daisy/daisy-repair-5e5618be43d5.mp3",
+      "original_sha256": "588f843b3ee440310982b2502afbed231acec150775baa49b1f5352fb1f2ccda",
+      "sha256": "4b71ebcf35bb318f43fed26ebd6a6f7b49dc347f3b13aca9cc4ac2982ffcc755",
+      "seconds": 8.856,
+      "lufs": -21.45,
+      "dbtp": -3.67,
+      "bytes": 106605,
+      "post_pitch": 1.28,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3",
+      "provider_cost": 48
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "The fountain needs three odd parts! Look south-west of Little Bridge in the Glade, just east of Bluebell Cottage in Sunbeam, and on the south-east edge of Picnic Hill in the Meadow. Bring all three to me.",
+      "name": "pebble-repair-9c34dfc21db3.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "The fountain needs three odd parts! Look south-west of Little Bridge in the Glade, just east of Bluebell Cottage in Sunbeam, and on the south-east edge of Picnic Hill in the Meadow. Bring all three to me."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_INTRO"],
+      "estimate": 204,
+      "path": "public/audio/voice/pebble/pebble-repair-9c34dfc21db3.mp3",
+      "original_sha256": "5a2eb2661a63ba5dfafacf5ba06a472418f8b51f8a5b3bf86a28f8cc8e0e3b7f",
+      "sha256": "8807c518a30d2dd83464b0c8c678598c8bd11e830796a348c333d2d4f79902f7",
+      "seconds": 10.944,
+      "lufs": -21.45,
+      "dbtp": -3.37,
+      "bytes": 131661,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 90
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "Hello! I am Ripple. The Brook has lost part of its song. Find two Singing Shells: one above and to the right of my overlook, and one on the grass south of the lower pool. Walk right up to each shell to collect it, then come back to me.",
+      "name": "ripple-repair-c97bf4b23951.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "Hello! I am Ripple. The Brook has lost part of its song. Find two Singing Shells: one above and to the right of my overlook, and one on the grass south of the lower pool. Walk right up to each shell to collect it, then come back to me."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_INTRO"],
+      "estimate": 235,
+      "path": "public/audio/voice/ripple/ripple-repair-c97bf4b23951.mp3",
+      "original_sha256": "9a5bd13beddabf99f7022fb758496f97aa1584c69247c2b83c7df0ce4b7e72df",
+      "sha256": "196714f4922454e116867ebda4c3224df263dfd6a234698466735bf8ec96bd2c",
+      "seconds": 16.44,
+      "lufs": -21.59,
+      "dbtp": -3.33,
+      "bytes": 197613,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276",
+      "provider_cost": 103
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "Still looking for the Moon-glass Washer? Follow the west bank of the Glade stream south from Little Bridge. Look for a little round glint in the grass.",
+      "name": "pebble-repair-643892b8ad7f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "Still looking for the Moon-glass Washer? Follow the west bank of the Glade stream south from Little Bridge. Look for a little round glint in the grass."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.washer"],
+      "estimate": 151,
+      "path": "public/audio/voice/pebble/pebble-repair-643892b8ad7f.mp3",
+      "original_sha256": "269df8b0f0268c700bbe54de168451f7f1fdda2fec10576380f66562f9e6578a",
+      "sha256": "f69e0ddf7d4ea34f4f357fb2b3b3aa229552b97508fcf961e4b01d25ff54063c",
+      "seconds": 8.712,
+      "lufs": -21.43,
+      "dbtp": -3.68,
+      "bytes": 104877,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 66
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "The Star-headed Screw is just east of Bluebell Cottage, well south of the Story House. Look between the cottages and the playground.",
+      "name": "pebble-repair-9cab3716bd9d.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "The Star-headed Screw is just east of Bluebell Cottage, well south of the Story House. Look between the cottages and the playground."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.screw"],
+      "estimate": 132,
+      "path": "public/audio/voice/pebble/pebble-repair-9cab3716bd9d.mp3",
+      "original_sha256": "d0943e2e19a58b9b793867d8482f41dbaa98503d1e4edd9aa7ede3a56a5ae607",
+      "sha256": "0dff23c0447487303d8d6913d65de1c992b0a4a1c052b6af555b50c8e2832b48",
+      "seconds": 6.72,
+      "lufs": -21.72,
+      "dbtp": -3.27,
+      "bytes": 80973,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 58
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "The Rainbow Spring is on the south-east edge of Picnic Hill in Rainbow Meadow, just below the picnic spot.",
+      "name": "pebble-repair-3d26de7dd569.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "The Rainbow Spring is on the south-east edge of Picnic Hill in Rainbow Meadow, just below the picnic spot."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.spring"],
+      "estimate": 106,
+      "path": "public/audio/voice/pebble/pebble-repair-3d26de7dd569.mp3",
+      "original_sha256": "8066129bc4df08ad2323052f755882451476a98234427cb043ee5b0a964ba10a",
+      "sha256": "8d343d58b41d6bef26140b9f294b363382e822dafef971a3cb14dc304d82abc7",
+      "seconds": 5.832,
+      "lufs": -21.43,
+      "dbtp": -3.24,
+      "bytes": 70317,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 47
+    },
+    {
+      "speaker": "pebble",
+      "spoken": "You have all three peculiar pieces! Bring them to me by the Sunbeam Fountain.",
+      "name": "pebble-repair-d201d0915b8f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:pebble",
+          "text": "You have all three peculiar pieces! Bring them to me by the Sunbeam Fountain."
+        }
+      ],
+      "sources": ["PEBBLE_COLLECTION_HINTS.ready"],
+      "estimate": 77,
+      "path": "public/audio/voice/pebble/pebble-repair-d201d0915b8f.mp3",
+      "original_sha256": "650e684f8529392f3f10c58fa6b8372b5cd0a807c403facd55399fd8af2b1e21",
+      "sha256": "3d83bc4fdccc7ebabf5e034a70103952099d988e93c32d2b2994d05d6e943efa",
+      "seconds": 4.488,
+      "lufs": -21.95,
+      "dbtp": -3.3,
+      "bytes": 54189,
+      "post_pitch": 1.1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 34
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "Look above and to the right of my overlook for the Singing Shell by the reeds. Walk right up to the little pearly shell.",
+      "name": "ripple-repair-4af0a34edc80.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "Look above and to the right of my overlook for the Singing Shell by the reeds. Walk right up to the little pearly shell."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_HINTS.reedBank"],
+      "estimate": 120,
+      "path": "public/audio/voice/ripple/ripple-repair-4af0a34edc80.mp3",
+      "original_sha256": "b552a91feca612ce80a2bfead4ce56d5db981801c2dfa0bfaab430c2f6e264c6",
+      "sha256": "3b9878287ec0836b5e6097bd7540733e17178a4dde25d8ad8fa3147efa0cf11f",
+      "seconds": 7.104,
+      "lufs": -21.43,
+      "dbtp": -3.82,
+      "bytes": 85581,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276",
+      "provider_cost": 53
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "Look on the grassy bank south and a little east of the lower pool, not in the water. Walk right up to the Singing Shell.",
+      "name": "ripple-repair-ecd24503fe38.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "Look on the grassy bank south and a little east of the lower pool, not in the water. Walk right up to the Singing Shell."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_HINTS.lowerPool"],
+      "estimate": 120,
+      "path": "public/audio/voice/ripple/ripple-repair-ecd24503fe38.mp3",
+      "original_sha256": "dcd5e4f252b704c69bc9abfcc3b24c3ffe0a4f19dfa96421a2c5fce959412a80",
+      "sha256": "6a31f1ca01e3328a811d3bdee57bd6c33a140784efdf0520f8545da398428410",
+      "seconds": 7.224,
+      "lufs": -21.45,
+      "dbtp": -3.89,
+      "bytes": 87021,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276",
+      "provider_cost": 53
+    },
+    {
+      "speaker": "ripple",
+      "spoken": "You already have both Singing Shells in your bag! Talk to me so we can restore the Brook song.",
+      "name": "ripple-repair-c534c40217d0.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:ripple",
+          "text": "You already have both Singing Shells in your bag! Talk to me so we can restore the Brook song."
+        }
+      ],
+      "sources": ["RIPPLE_SHELL_HINTS.ready"],
+      "estimate": 94,
+      "path": "public/audio/voice/ripple/ripple-repair-c534c40217d0.mp3",
+      "original_sha256": "7163888a6a31b93edd73d9a5cd75fbb2e428a8e60a3ac722c58a85302a650fb3",
+      "sha256": "7891ea37377841177815d00d822273e836bad96fae2f3947cda9ed2872e97fbc",
+      "seconds": 5.928,
+      "lufs": -21.41,
+      "dbtp": -5.4,
+      "bytes": 71469,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276",
+      "provider_cost": 41
+    },
+    {
+      "speaker": "tansy",
+      "spoken": "0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square.",
+      "name": "tansy-repair-6df5b0d04c92.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:tansy",
+          "text": "0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square."
+        },
+        {
+          "kind": "short",
+          "speakerId": "resident:tansy",
+          "text": "0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square."
+        }
+      ],
+      "sources": ["TANSY_MAP_HINTS.notice"],
+      "estimate": 108,
+      "path": "public/audio/voice/tansy/tansy-repair-6df5b0d04c92.mp3",
+      "original_sha256": "c414887235c6f2f3ee5c0cac5c691537b601e80a8900d794a83af684a9def803",
+      "sha256": "267ef61b44ca61af167822ca9b19c65a1da79b5944341ac08f66f8e15ca1b0e7",
+      "seconds": 7.131,
+      "lufs": -21.43,
+      "dbtp": -6.59,
+      "bytes": 85935,
+      "post_pitch": 1.02,
+      "post_tempo": 1,
+      "sample_rate": 44100,
+      "voice_fingerprint": "c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5",
+      "provider_cost": 48
+    },
+    {
+      "speaker": "tansy",
+      "spoken": "1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark.",
+      "name": "tansy-repair-4ee39eadf4b8.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:tansy",
+          "text": "1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark."
+        },
+        {
+          "kind": "short",
+          "speakerId": "resident:tansy",
+          "text": "1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark."
+        }
+      ],
+      "sources": ["TANSY_MAP_HINTS.bakery"],
+      "estimate": 103,
+      "path": "public/audio/voice/tansy/tansy-repair-4ee39eadf4b8.mp3",
+      "original_sha256": "f65d7b94434d27785eb15391e2ff60e10f1d598d7474d724308f9fe5254fb589",
+      "sha256": "181b2116380b0213aa1b072aa5eb0ce95d2c8107c48c202bc3364bb92f78c197",
+      "seconds": 7.001,
+      "lufs": -21.43,
+      "dbtp": -6.22,
+      "bytes": 84368,
+      "post_pitch": 1.02,
+      "post_tempo": 1,
+      "sample_rate": 44100,
+      "voice_fingerprint": "c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5",
+      "provider_cost": 45
+    },
+    {
+      "speaker": "tansy",
+      "spoken": "2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square.",
+      "name": "tansy-repair-a0eeac46bf21.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:tansy",
+          "text": "2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square."
+        },
+        {
+          "kind": "short",
+          "speakerId": "resident:tansy",
+          "text": "2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square."
+        }
+      ],
+      "sources": ["TANSY_MAP_HINTS.sundial"],
+      "estimate": 88,
+      "path": "public/audio/voice/tansy/tansy-repair-a0eeac46bf21.mp3",
+      "original_sha256": "67a4ad62d9501b187cd90a95f508e109502471917d8673f80d4a67fe85760aae",
+      "sha256": "20752f8d964a8e8f5a93cf630e7e7fc5dba67d34902de2b462efcd3d4b26f905",
+      "seconds": 5.851,
+      "lufs": -21.44,
+      "dbtp": -6.05,
+      "bytes": 70575,
+      "post_pitch": 1.02,
+      "post_tempo": 1,
+      "sample_rate": 44100,
+      "voice_fingerprint": "c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5",
+      "provider_cost": 39
+    }
+  ],
+  "deferred_actors": ["nova"],
+  "failed_original_masters": [
+    {
+      "utc": "2027-01-02T13:10:36.1402450Z",
+      "name": "sunny-repair-4798e681e523.mp3",
+      "seconds": 5.424,
+      "lufs": -21.58
+    },
+    {
+      "utc": "2027-01-02T13:10:38.2560450Z",
+      "name": "sunny-repair-e66ce32f79d5.mp3",
+      "seconds": 5.832,
+      "lufs": -21.43
+    },
+    {
+      "utc": "2027-01-02T13:10:40.9138999Z",
+      "name": "daisy-repair-5c8ed8145384.mp3",
+      "seconds": 7.56,
+      "lufs": -21.4
+    },
+    {
+      "utc": "2027-01-02T13:10:43.3155998Z",
+      "name": "daisy-repair-5e5618be43d5.mp3",
+      "seconds": 7.32,
+      "lufs": -21.42
+    },
+    {
+      "utc": "2027-01-02T13:10:46.2574789Z",
+      "name": "pebble-repair-9c34dfc21db3.mp3",
+      "seconds": 11.424,
+      "lufs": -21.48
+    },
+    {
+      "utc": "2027-01-02T13:10:49.6530561Z",
+      "name": "ripple-repair-c97bf4b23951.mp3",
+      "seconds": 16.704,
+      "lufs": -21.69
+    },
+    {
+      "utc": "2027-01-02T13:10:52.2887803Z",
+      "name": "pebble-repair-643892b8ad7f.mp3",
+      "seconds": 8.808,
+      "lufs": -21.79
+    },
+    {
+      "utc": "2027-01-02T13:10:54.8276491Z",
+      "name": "pebble-repair-9cab3716bd9d.mp3",
+      "seconds": 7.176,
+      "lufs": -21.71
+    },
+    {
+      "utc": "2027-01-02T13:10:57.1042435Z",
+      "name": "pebble-repair-3d26de7dd569.mp3",
+      "seconds": 5.784,
+      "lufs": -21.51
+    },
+    {
+      "utc": "2027-01-02T13:10:59.2024764Z",
+      "name": "pebble-repair-d201d0915b8f.mp3",
+      "seconds": 4.584,
+      "lufs": -22.1
+    },
+    {
+      "utc": "2027-01-02T13:11:01.6171477Z",
+      "name": "ripple-repair-4af0a34edc80.mp3",
+      "seconds": 7.656,
+      "lufs": -21.44
+    },
+    {
+      "utc": "2027-01-02T13:11:04.0867270Z",
+      "name": "ripple-repair-ecd24503fe38.mp3",
+      "seconds": 8.304,
+      "lufs": -21.44
+    },
+    {
+      "utc": "2027-01-02T13:11:06.1755299Z",
+      "name": "ripple-repair-c534c40217d0.mp3",
+      "seconds": 4.872,
+      "lufs": -21.42
+    },
+    {
+      "utc": "2027-01-02T13:11:08.9573433Z",
+      "name": "tansy-repair-6df5b0d04c92.mp3",
+      "seconds": 7.34,
+      "lufs": -21.44
+    },
+    {
+      "utc": "2027-01-02T13:11:11.7084672Z",
+      "name": "tansy-repair-4ee39eadf4b8.mp3",
+      "seconds": 7.602,
+      "lufs": -21.43
+    }
+  ],
+  "generation_guards": [3846, 3924],
+  "reported_provider_character_cost": 1710,
+  "errors": []
+}

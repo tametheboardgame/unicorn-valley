@@ -47,6 +47,30 @@ export function resetSunbeamVillagePlayerSpawn(): void {
   playerSpawn.y = DEFAULT_PLAYER_SPAWN.y;
 }
 
+function gateFeet(id: string, position: MapPoint, direction: 1 | -1) {
+  const gate = SUNBEAM_VILLAGE_LAYOUT.gate;
+  const x = position.x + direction * gate.inset;
+  const board = x + direction * gate.boardX;
+  const prefix = `collision:gateway:${id}`;
+  // Block the uprights, leaving the sign's upper panel and walking lane clear.
+  return [
+    ...([-1, 1] as const).map((side) => ({
+      id: `${prefix}:post:${side < 0 ? 'north' : 'south'}`,
+      x: x + direction * gate.postX,
+      y: position.y + side * gate.postY,
+      width: 32,
+      height: 58,
+    })),
+    ...([-1, 1] as const).map((side) => ({
+      id: `${prefix}:sign:${side < 0 ? 'left' : 'right'}`,
+      x: board + side * gate.footX,
+      y: position.y + gate.footY,
+      width: 28,
+      height: 22,
+    })),
+  ];
+}
+
 export const SUNBEAM_VILLAGE_MAP = {
   width: SUNBEAM_VILLAGE_LAYOUT.map.width,
   height: SUNBEAM_VILLAGE_LAYOUT.map.height,
@@ -187,6 +211,10 @@ export const SUNBEAM_VILLAGE_MAP = {
       ...SUNBEAM_VILLAGE_LAYOUT.villageLife.sundial.collision,
     },
     {
+      id: 'collision:chess-plaza:coach',
+      ...SUNBEAM_VILLAGE_LAYOUT.chessPlaza.coach.collision,
+    },
+    {
       id: 'collision:chess-plaza:table',
       ...SUNBEAM_VILLAGE_LAYOUT.chessPlaza.table.collision,
     },
@@ -248,6 +276,8 @@ export const SUNBEAM_VILLAGE_MAP = {
       width: SUNBEAM_VILLAGE_LAYOUT.boundaryFence.lockedSouthGate.width,
       height: SUNBEAM_VILLAGE_LAYOUT.boundaryFence.lockedSouthGate.height,
     },
+    ...gateFeet('west', SUNBEAM_VILLAGE_LAYOUT.entrances.moonflowerGlade.position, 1),
+    ...gateFeet('east', SUNBEAM_VILLAGE_LAYOUT.entrances.rainbowMeadow.position, -1),
   ] satisfies readonly CollisionRectangle[],
 } as const;
 

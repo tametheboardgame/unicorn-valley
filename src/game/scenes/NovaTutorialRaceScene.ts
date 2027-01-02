@@ -1,19 +1,24 @@
-import { createR65RacePresentation, loadRaceKit, raceSparkle } from '../racing/R65RacePresentation';
-import { earningsLabel } from '../racing/RaceEarnings';
 import Phaser from 'phaser';
-import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { gameEventBus } from '../events/GameEventBus';
+import {
+  getExplorationSnackBoostRemainingSeconds,
+  raceSnackSpeedMultiplier,
+} from '../input/ExplorationGallop';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { normaliseUnicornName, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import type { UnicornProductionPose } from '../player/UnicornProductionArt';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
+import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
+import { competitivePodiumAnnouncement } from '../racing/PodiumAnnouncer';
 import { applyPaintedRacePlayerPose } from '../racing/PaintedRaceRacers';
+import { createR65RacePresentation, loadRaceKit, raceSparkle } from '../racing/R65RacePresentation';
 import {
   createRaceAssistanceControl,
   type RaceAssistanceControl,
@@ -30,11 +35,11 @@ import {
 } from '../racing/RaceCompetition';
 import { NOVA_TUTORIAL_RAINBOW_RUN_COURSE } from '../racing/RaceCourse';
 import { EARLY_RACE_DIFFICULTY, resolveRacePlayerTuning } from '../racing/RaceDifficulty';
+import { earningsLabel } from '../racing/RaceEarnings';
 import {
   addRaceBackControl,
   addRaceJumpControl,
   createRaceHud,
-  raceResult,
   createRaceNameTag,
   createRacePlate,
   loadRaceView,
@@ -42,13 +47,14 @@ import {
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
   raceRacerDepth,
+  raceResult,
 } from '../racing/RaceInterface';
 import {
   createLayeredRaceBackdrop,
-  raceLandscape,
   createRaceSpeedStreaks,
   playRaceFinishBurst,
   type RaceSpeedStreak,
+  raceLandscape,
   resolveRaceCountdown,
   updateRaceSpeedStreaks,
 } from '../racing/RacePresentation';
@@ -57,7 +63,6 @@ import {
   RAINBOW_RUN_FINISHER_RIBBON_ID,
   type RaceRewardSummary,
 } from '../racing/RaceResults';
-import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import {
   createRaceRunState,
@@ -67,15 +72,9 @@ import {
 } from '../racing/RaceRun';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
+import { commitNovaRaceHub, recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { ensureNovaRaceTexture, NOVA_RACE_TINT } from '../visual/NovaPresentation';
-import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
-import {
-  RAINBOW_MEADOW_LAYOUT,
-  RAINBOW_MEADOW_LOCATION_ID,
-  setRainbowMeadowPlayerSpawn,
-} from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
 const COURSE = NOVA_TUTORIAL_RAINBOW_RUN_COURSE;
@@ -191,7 +190,10 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     this.novaTag.label.setName('nova-race-name');
 
     this.pointerInput = new PointerTouchInputAdapter();
-    this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
+    this.inputController = new InputController([
+      new KeyboardInputAdapter(this, { raceJumpAliases: true }),
+      this.pointerInput,
+    ]);
 
     this.cameras.main.setBackgroundColor('#9bdff2');
     this.cameras.main.setBounds(0, 0, COURSE_WORLD_WIDTH, GAME_HEIGHT);
@@ -240,6 +242,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     }
 
     this.inputController.update();
+    const adventureSnack = true;
+    this.hud?.setSnackBoost(adventureSnack ? getExplorationSnackBoostRemainingSeconds() : 0, true);
 
     if (this.inputController.justPressed('BACK')) {
       this.exitRace();
@@ -254,6 +258,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     }
 
     const wasFinished = this.runState.movement.finished;
+    const wasGrounded = this.runState.movement.grounded;
+    const jumpRequested = this.inputController.justPressed('RACE_JUMP');
     const tuning = resolveRacePlayerTuning(
       EARLY_RACE_DIFFICULTY,
       this.assistanceControl?.getMode() ?? 'standard',
@@ -262,11 +268,14 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       this.runState,
       COURSE,
       delta / 1000,
-      this.inputController.justPressed('RACE_JUMP'),
+      jumpRequested,
       tuning.forwardSpeedMultiplier,
-      tuning,
+      { ...tuning, snackPaceMultiplier: raceSnackSpeedMultiplier(adventureSnack) },
     );
     this.runState = result.state;
+    if (jumpRequested && wasGrounded && !this.runState.movement.grounded) {
+      this.audio.playSfx('race-jump');
+    }
     this.competitionState = stepRaceCompetition(
       this.competitionState,
       TUTORIAL_RACERS,
@@ -297,12 +306,12 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     if (justFinished) {
       this.data.set(RACE_MUSIC_ACTIVE, false);
       this.finishTimeMs = this.elapsedMs;
-      this.playerFinishPlace =
-        this.getCurrentStandings().find((standing) => standing.isPlayer)?.place ?? 1;
+      const finishedPlace = this.getCurrentStandings().find((standing) => standing.isPlayer)?.place;
+      this.playerFinishPlace = finishedPlace ?? 1;
       this.rewardSummary = this.saveRaceResult();
       updateRaceSpeedStreaks(this.speedStreaks, delta, false);
       playRaceFinishBurst(this);
-      this.audio.playSfx('race-finish');
+      this.audio.playRaceFinish(finishedPlace);
       this.cameras.main.flash(280, 255, 245, 173, false);
       this.cameras.main.shake(150, 0.0035);
       this.time.delayedCall(260, () => this.showFinishPanel());
@@ -511,11 +520,11 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     for (const event of events) {
       if (event.type === 'obstacle-hit') {
         this.cameras.main.shake(110, 0.006);
-        this.audio.playSfx('ui');
+        this.audio.playSfx('race-impact');
         this.showRaceStatus('Small bump. You are still racing, keep going!');
       } else if (event.type === 'boost-entered') {
         this.speedBurstRemainingMs = 720;
-        this.audio.playSfx('collect');
+        this.audio.playSfx('race-boost');
         this.cameras.main.flash(150, 255, 239, 160, false);
         this.showRaceStatus(`${event.boost.label}! Faster! ✦`);
       } else if (event.type === 'collectable-collected') {
@@ -568,9 +577,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createExitButton(): void {
-    addRaceBackControl(this, this.isNovaAtPicnic() ? 'Picnic Hill' : 'Race Hub', () =>
-      this.exitRace(),
-    );
+    addRaceBackControl(this, 'Race Hub', () => this.exitRace());
   }
 
   private showRaceStatus(message: string): void {
@@ -605,29 +612,17 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       [ribbonText, reward ? earningsLabel(reward.shimmersEarned, reward.firstWin) : '']
         .filter(Boolean)
         .join('\n'),
-      [{ label: this.isNovaAtPicnic() ? 'Back to Picnic Hill' : 'Back to Race Hub' }],
+      [{ label: 'Back to Race Hub' }],
+      competitivePodiumAnnouncement(this.getCurrentStandings()),
     );
   }
 
   public exitRace(): void {
     const saveService = getBrowserSaveService();
-    if (this.isNovaAtPicnic()) {
-      const { x, y } = RAINBOW_MEADOW_LAYOUT.picnicHill.nova;
-      setRainbowMeadowPlayerSpawn({ x: x + 100, y: y - 70 });
-      saveLocationCheckpoint(saveService, RAINBOW_MEADOW_LOCATION_ID);
-      this.scene.start('RainbowMeadowScene');
-      return;
-    }
+    commitNovaRaceHub(saveService);
 
     setRaceGateReturnSpawn(COURSE.id, 'RainbowRunEntryScene');
     saveLocationCheckpoint(saveService, RAINBOW_RUN_HUB_LOCATION_ID);
     this.scene.start('RainbowRunEntryScene', {});
-  }
-
-  private isNovaAtPicnic(): boolean {
-    return (
-      new CoreNpcPresenceService(getBrowserSaveService()).resolve(NOVA_CHARACTER_ID)?.area ===
-      'picnic-hill'
-    );
   }
 }

@@ -221,7 +221,7 @@ const ROSEHIP_COTTAGE: VillageInteriorDefinition = {
   anchors: sharedAnchors(
     anchor('counter', 'Tea dresser', { x: 1115, y: 500 }, { x: 1040, y: 610 }),
     anchor('npc-work', 'Rosehip reading chair', { x: 535, y: 805 }, { x: 690, y: 805 }),
-    anchor('primary-feature', 'Garden journal', { x: 270, y: 535 }, { x: 390, y: 585 }),
+    anchor('primary-feature', 'Garden journal', { x: 250, y: 650 }, { x: 395, y: 655 }),
     anchor('secondary-feature', 'Tea table', { x: 1030, y: 760 }, { x: 860, y: 805 }),
   ),
   colliders: [
@@ -244,8 +244,8 @@ const BLUEBELL_COTTAGE: VillageInteriorDefinition = {
   playerSpawn: PLAYER_SPAWN,
   roomShell: ROOM_SHELL,
   anchors: sharedAnchors(
-    anchor('counter', 'Listening bell cabinet', { x: 285, y: 485 }, { x: 470, y: 575 }),
-    anchor('npc-work', 'Bluebell window bench', { x: 1185, y: 790 }, { x: 1010, y: 825 }),
+    anchor('counter', 'Listening bell cabinet', { x: 285, y: 485 }, { x: 476, y: 519 }),
+    anchor('npc-work', 'Bluebell window bench', { x: 1185, y: 738 }, { x: 1010, y: 783 }),
     anchor('primary-feature', 'Sky chart desk', { x: 310, y: 690 }, { x: 480, y: 720 }),
     anchor('secondary-feature', 'Wind-chime worktable', { x: 770, y: 630 }, { x: 770, y: 790 }),
   ),
@@ -255,7 +255,7 @@ const BLUEBELL_COTTAGE: VillageInteriorDefinition = {
     { id: 'bluebell-daybed', x: 1180, y: 490, width: 280, height: 180 },
     { id: 'bluebell-sky-desk', x: 310, y: 690, width: 230, height: 110 },
     { id: 'bluebell-chime-table', x: 770, y: 630, width: 300, height: 145 },
-    { id: 'bluebell-window-bench', x: 1185, y: 790, width: 230, height: 120 },
+    { id: 'bluebell-window-bench', x: 1185, y: 752, width: 230, height: 120 },
   ],
 };
 
@@ -268,15 +268,15 @@ const SUNPETAL_COTTAGE: VillageInteriorDefinition = {
   playerSpawn: PLAYER_SPAWN,
   roomShell: ROOM_SHELL,
   anchors: sharedAnchors(
-    anchor('counter', 'Seed shelf', { x: 1165, y: 485 }, { x: 1000, y: 590 }),
-    anchor('npc-work', 'Breakfast nook', { x: 295, y: 770 }, { x: 470, y: 815 }),
+    anchor('counter', 'Seed shelf', { x: 1165, y: 485 }, { x: 974, y: 519 }),
+    anchor('npc-work', 'Breakfast nook', { x: 330, y: 719 }, { x: 517, y: 764 }),
     anchor('primary-feature', 'Potting bench', { x: 1165, y: 700 }, { x: 985, y: 735 }),
     anchor('secondary-feature', 'Sunny table', { x: 620, y: 560 }, { x: 620, y: 710 }),
   ),
   colliders: [
     ...ROOM_COLLIDERS,
     { id: 'sunpetal-seed-shelf', x: 1165, y: 485, width: 250, height: 150 },
-    { id: 'sunpetal-breakfast-nook', x: 295, y: 770, width: 250, height: 160 },
+    { id: 'sunpetal-breakfast-nook', x: 330, y: 733, width: 250, height: 160 },
     { id: 'sunpetal-potting-bench', x: 1165, y: 700, width: 270, height: 120 },
     { id: 'sunpetal-sun-table', x: 620, y: 560, width: 250, height: 150 },
     { id: 'sunpetal-boot-bench', x: 1220, y: 855, width: 220, height: 100 },

@@ -107,12 +107,12 @@ function moveBall(ball: PoolBall): boolean {
   return false;
 }
 
-function resolveBallContact(a: PoolBall, b: PoolBall): void {
+function resolveBallContact(a: PoolBall, b: PoolBall): boolean {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const distance = Math.hypot(dx, dy);
   const gap = a.radius + b.radius - distance;
-  if (gap <= 0) return;
+  if (gap <= 0) return false;
   const nx = distance ? dx / distance : 1;
   const ny = distance ? dy / distance : 0;
   a.x -= (nx * gap) / 2;
@@ -120,12 +120,13 @@ function resolveBallContact(a: PoolBall, b: PoolBall): void {
   b.x += (nx * gap) / 2;
   b.y += (ny * gap) / 2;
   const closing = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
-  if (closing <= 0) return;
+  if (closing <= 0) return false;
   const impulse = closing * 0.97;
   a.vx -= impulse * nx;
   a.vy -= impulse * ny;
   b.vx += impulse * nx;
   b.vy += impulse * ny;
+  return closing > 30;
 }
 
 function restoreCue(round: BilliardRound): void {
@@ -137,25 +138,37 @@ function restoreCue(round: BilliardRound): void {
   if (spot) Object.assign(round.balls[0], spot, { sunk: false });
 }
 
-export function advanceBilliardRound(round: BilliardRound, seconds: number): void {
+export function advanceBilliardRound(round: BilliardRound, seconds: number): boolean {
+  let contact = false;
   round.remainder += Math.min(seconds, 0.075);
   while (round.moving && round.remainder >= STEP) {
     round.remainder -= STEP;
     const { balls } = round;
     for (let index = 0; index < balls.length; index++) {
-      if (balls[index].sunk || !moveBall(balls[index])) continue;
+      const ball = balls[index];
+      if (ball.sunk) continue;
+      const vx = ball.vx;
+      const vy = ball.vy;
+      if (!moveBall(ball)) {
+        contact =
+          contact ||
+          (Math.abs(vx) > 30 && vx * ball.vx < 0) ||
+          (Math.abs(vy) > 30 && vy * ball.vy < 0);
+        continue;
+      }
       if (index === 0) round.scratched = true;
       else round.remaining--;
     }
     for (let a = 0; a < balls.length; a++) {
       if (balls[a].sunk) continue;
       for (let b = a + 1; b < balls.length; b++) {
-        if (!balls[b].sunk) resolveBallContact(balls[a], balls[b]);
+        if (!balls[b].sunk) contact = resolveBallContact(balls[a], balls[b]) || contact;
       }
     }
     round.moving = balls.some(({ vx, vy }) => vx !== 0 || vy !== 0);
     if (!round.moving && round.scratched) restoreCue(round);
   }
+  return contact;
 }
 
 export function billiardGuideEnd(round: BilliardRound, angle: number): TablePoint {

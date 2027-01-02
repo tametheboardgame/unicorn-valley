@@ -3,6 +3,7 @@ import {
   GRAND_FINAL_TROPHY_ITEM_ID,
 } from '../../content/r65RaceExpansion';
 import { ownsChampionUnicart } from '../economy/ChampionshipVillageShopService';
+import { CARDAMOM } from '../population/R6SupportingResidentContent';
 import type { SaveGame } from '../save/saveSchema';
 import { GRAND_FINAL_BUILDING_FOOTPRINTS } from './GrandFinalLocation';
 import type { TraversalMapDefinition } from './MapTraversal';
@@ -26,7 +27,7 @@ export const GRAND_FINAL_ROOMS = {
     title: 'Victory Café',
     entrance: { x: GRAND_FINAL_BUILDING_FOOTPRINTS.cafe.x, y: 1010 },
     outside: { x: GRAND_FINAL_BUILDING_FOOTPRINTS.cafe.x, y: 1066 },
-    residentId: 'resident:cinnamon',
+    residentId: CARDAMOM.id,
     exhibit: 'Festival treats',
   },
   showroom: {
@@ -99,10 +100,8 @@ export function getGrandFinalRoomContent(room: GrandFinalRoomId, save: SaveGame)
       };
     case 'cafe':
       return {
-        inspect:
-          'Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?',
-        greet:
-          'Hello, racer! I brought berry buns from Sunbeam Bakery. Take a breather before the next race.',
+        inspect: CARDAMOM.talk.lines[1],
+        greet: CARDAMOM.talk.lines[0],
         hasChampionUnicart,
       };
     case 'showroom':

@@ -1,10 +1,5 @@
 import type { DiscoveryId } from '../../content/contentTypes';
 import {
-  LUMI_CHARACTER_ID,
-  LUMI_INTRO_RELATIONSHIP_FLAG,
-  STARWELL_REVEALED_FLAG,
-} from '../../content/r5LumiWoodsStory';
-import {
   CORAL_SEA_LIGHT_THEORY_DISCOVERY_ID,
   LIGHT_FOUND_SEA_QUEST_ID,
   LUMI_STARWELL_LIGHT_CLUE_DISCOVERY_ID,
@@ -12,13 +7,15 @@ import {
   SHORE_STARWELL_LANTERN_MEMORY_DISCOVERY_ID,
   STARWELL_SEA_REFLECTION_DISCOVERY_ID,
 } from '../../content/r65CrossRegionFollowUp';
-import { CORAL_SHELL_STORIES_QUEST_ID } from '../../content/r65StarlightBeach';
 import { DiscoveryService } from '../discovery/DiscoveryService';
 import { type GameEventMap, type TypedEventBus, gameEventBus } from '../events/GameEventBus';
 import { getQuestStepId, type QuestEngine } from '../quests/QuestEngine';
-import { RelationshipService } from '../relationships/RelationshipService';
 import type { SaveService } from '../save/SaveService';
-import { getValleyLightsProgress } from './ValleyLightsProgress';
+import {
+  getShoreClue,
+  getShorePrerequisiteHint,
+  getValleyLightsProgress,
+} from './ValleyLightsProgress';
 
 export interface CrossRegionFollowUpResult {
   changed: boolean;
@@ -27,7 +24,6 @@ export interface CrossRegionFollowUpResult {
 
 export class CrossRegionFollowUpStoryService {
   private readonly discoveries: DiscoveryService;
-  private readonly relationships: RelationshipService;
 
   public constructor(
     private readonly saveService: SaveService,
@@ -35,15 +31,13 @@ export class CrossRegionFollowUpStoryService {
     events: TypedEventBus<GameEventMap> = gameEventBus,
   ) {
     this.discoveries = new DiscoveryService(saveService, events);
-    this.relationships = new RelationshipService(saveService, events);
   }
 
   public canStart(): boolean {
     const save = this.saveService.load();
     return (
-      this.quests.getProgress(CORAL_SHELL_STORIES_QUEST_ID).status === 'completed' &&
-      save?.world.flags[STARWELL_REVEALED_FLAG] === true &&
-      this.relationships.hasFlag(LUMI_CHARACTER_ID, LUMI_INTRO_RELATIONSHIP_FLAG) &&
+      save !== null &&
+      getShorePrerequisiteHint(save) === null &&
       this.quests.getProgress(LIGHT_FOUND_SEA_QUEST_ID).status === 'not-started'
     );
   }
@@ -61,8 +55,7 @@ export class CrossRegionFollowUpStoryService {
       if (!this.canStart()) {
         return {
           changed: false,
-          message:
-            'Moonlit Point is full of ordinary sea sparkle. Perhaps there will be something new after more Beach and Woods adventures.',
+          message: this.currentHint(),
         };
       }
       this.quests.startQuest(LIGHT_FOUND_SEA_QUEST_ID);
@@ -130,21 +123,8 @@ export class CrossRegionFollowUpStoryService {
     if (progress.status === 'completed') {
       return 'Coral and Lumi’s Shore and Starwell Lantern now links the Beach and Woods.';
     }
-    if (progress.status === 'not-started') {
-      return this.canStart()
-        ? 'A strange green glimmer is waiting below Moonlit Point.'
-        : 'More Beach and Woods friendship adventures need to happen first.';
-    }
-    if (this.isStep(1)) {
-      return 'Take the strange Moonlit shell-glimmer to Coral at Shell Cove.';
-    }
-    if (this.isStep(2)) {
-      return 'Coral thinks Lumi may recognise the wandering green light. Return to the Starwell in Whispering Woods.';
-    }
-    if (this.isStep(3)) {
-      return 'Lumi wants you to compare the beach glimmer with the Starwell water.';
-    }
-    return 'The Starwell answered with the same light. Return to Coral at Starlight Beach.';
+    const save = this.saveService.load();
+    return save ? getShoreClue(save) : 'Visit Coral at Shell Cove to begin.';
   }
 
   public isStep(index: number): boolean {

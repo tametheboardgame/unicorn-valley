@@ -25,7 +25,12 @@ import {
   InventoryService,
   type OwnedInventoryItem,
 } from '../inventory/InventoryService';
+import type { SaveGame } from '../save/saveSchema';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { getActiveQuestItemIds, getQuestItemPurpose } from '../quests/QuestTrackerModel';
+import { CanvasDomOverlayBridge } from '../ui/CanvasDomOverlayBridge';
+import { PortraitModalCompanion } from '../ui/PortraitModalCompanion';
+import { ensureSceneRegistered } from './SceneManifest';
 import { mountBagProfile } from '../ui/BagProfilePanel';
 import { playBagSummon } from '../ui/BagSummon';
 import { drawEnamel } from '../ui/UiEnamel';
@@ -62,6 +67,9 @@ export class InventoryScene extends Phaser.Scene {
   private closing = false;
   private escapeRequested = false;
   private profile?: ReturnType<typeof mountBagProfile>;
+  private questBridge: CanvasDomOverlayBridge | null = null;
+  private questCompanion: PortraitModalCompanion | null = null;
+  private openingQuestBook = false;
   private activeView: InventoryView = 'items';
   private activePocket: BagPocketId = 'food';
   private selectedItemId: ItemId | null = null;
@@ -84,6 +92,7 @@ export class InventoryScene extends Phaser.Scene {
   public create(data: InventorySceneData = {}): void {
     this.returnScene = data.returnScene ?? 'SunbeamVillageScene';
     this.closing = false;
+    this.openingQuestBook = false;
     this.escapeRequested = false;
     this.activeView = data.initialTab ?? 'items';
     this.activePocket = 'food';
@@ -155,14 +164,23 @@ export class InventoryScene extends Phaser.Scene {
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
     this.input.keyboard?.on('keydown-ESC', this.requestEscapeClose, this);
+    this.input.keyboard?.on('keydown-Q', this.requestQuestBook, this);
     this.input.on('wheel', this.handleBagWheel, this);
     this.input.on('pointerup', this.handleBagSwipe, this);
 
     this.renderView();
-    if (this.activeView === 'items') this.profile = mountBagProfile(this, this.returnScene);
+    if (this.activeView === 'items') {
+      this.profile = mountBagProfile(this, this.returnScene);
+      this.mountQuestButton();
+    }
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.keyboard?.off('keydown-ESC', this.requestEscapeClose, this);
+      this.input.keyboard?.off('keydown-Q', this.requestQuestBook, this);
+      this.questBridge?.destroy();
+      this.questBridge = null;
+      this.questCompanion?.destroy();
+      this.questCompanion = null;
       this.escapeRequested = false;
       this.input.off('wheel', this.handleBagWheel, this);
       this.input.off('pointerup', this.handleBagSwipe, this);
@@ -209,10 +227,12 @@ export class InventoryScene extends Phaser.Scene {
 
   private renderBag(): void {
     const saveService = getBrowserSaveService();
+    const save = saveService.load() ?? saveService.createNewGame();
+    const activeQuestItems = getActiveQuestItemIds(save);
     const economy = new ShimmerEconomyService(saveService);
     const inventory = new InventoryService(saveService);
     const ownedItems = inventory.listOwnedItems();
-    const grouped = groupBagItems(ownedItems);
+    const grouped = groupBagItems(ownedItems, activeQuestItems);
 
     if (!this.bagInitialised) {
       this.activePocket = getFirstPopulatedBagPocket(grouped);
@@ -351,7 +371,8 @@ export class InventoryScene extends Phaser.Scene {
     }
 
     const selected = ownedItems.find(({ definition }) => definition.id === this.selectedItemId);
-    this.renderBagDetail(selected ?? null, inventory);
+    this.renderBagDetail(selected ?? null, inventory, save, activeQuestItems);
+    this.renderQuestPortrait(pocketItems, save);
 
     this.track(this.add.container(0, 0).setName('bag-items-content'));
   }
@@ -435,7 +456,7 @@ export class InventoryScene extends Phaser.Scene {
     if (itemCount <= BAG_VISIBLE_ITEMS) {
       this.track(
         this.add
-          .text(495, 563, `${itemCount} item${itemCount === 1 ? '' : 's'} tucked in this pocket`, {
+          .text(410, 563, `${itemCount} item${itemCount === 1 ? '' : 's'} tucked in this pocket`, {
             color: '#8a6674',
             fontFamily: 'system-ui, sans-serif',
             fontSize: '13px',
@@ -491,7 +512,7 @@ export class InventoryScene extends Phaser.Scene {
       .rectangle(810, thumbY, 20, thumbHeight, 0x98667d, 1)
       .setName('bag-scroll-thumb');
     const hint = this.add
-      .text(495, 563, `↕ Drag or scroll to see all ${itemCount} items`, {
+      .text(410, 563, `↕ Drag or scroll to see all ${itemCount} items`, {
         color: '#7b687f',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '13px',
@@ -504,7 +525,12 @@ export class InventoryScene extends Phaser.Scene {
     this.track(scrollTrack, scrollThumb, up, upLabel, down, downLabel, hint);
   }
 
-  private renderBagDetail(selected: OwnedInventoryItem | null, inventory: InventoryService): void {
+  private renderBagDetail(
+    selected: OwnedInventoryItem | null,
+    inventory: InventoryService,
+    save: SaveGame,
+    activeQuestItems: ReadonlySet<ItemId>,
+  ): void {
     if (!selected) {
       this.track(
         this.add
@@ -562,7 +588,8 @@ export class InventoryScene extends Phaser.Scene {
         .setOrigin(0.5),
     );
 
-    if (isUsableFood(selected.definition)) {
+    const purpose = getQuestItemPurpose(save, selected.definition);
+    if (isUsableFood(selected.definition) && !activeQuestItems.has(selected.definition.id)) {
       const eatButton = this.add
         .rectangle(1005, 522, 218, 52, 0xffd98f, 1)
         .setStrokeStyle(4, 0xd2a95c, 1)
@@ -584,9 +611,10 @@ export class InventoryScene extends Phaser.Scene {
           .text(
             1005,
             522,
-            selected.definition.questCritical
-              ? 'Kept safe for your adventure'
-              : 'A treasure to keep',
+            purpose ??
+              (selected.definition.questCritical
+                ? 'Kept safe for your adventure'
+                : 'A treasure to keep'),
             {
               color: '#7d5668',
               fontFamily: 'system-ui, sans-serif',
@@ -594,9 +622,12 @@ export class InventoryScene extends Phaser.Scene {
               fontStyle: 'bold',
               backgroundColor: '#ead0d7',
               padding: { x: 10, y: 7 },
+              wordWrap: { width: 213 },
+              align: 'center',
             },
           )
-          .setOrigin(0.5),
+          .setOrigin(0.5)
+          .setName('bag-quest-item-purpose'),
       );
     }
 
@@ -615,6 +646,129 @@ export class InventoryScene extends Phaser.Scene {
           .setName('bag-action-feedback'),
       );
     }
+  }
+
+  private mountQuestButton(): void {
+    const host = this.game.canvas.parentElement;
+    if (!host) return;
+    this.questBridge?.destroy();
+    this.questBridge = new CanvasDomOverlayBridge(this.game, host);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = '📜 My Quests (Q)';
+    button.setAttribute('aria-label', 'Open My Quests in Wonderbook');
+    button.dataset.bagQuestBook = 'true';
+    Object.assign(button.style, {
+      font: 'bold 14px system-ui, sans-serif',
+      background: '#79536f',
+      color: '#fff6df',
+      border: '2px solid #d9a86a',
+      borderRadius: '12px',
+      cursor: 'pointer',
+    });
+    button.onkeydown = button.onkeyup = (event) => {
+      if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+    };
+    button.onclick = () => this.requestQuestBook();
+    this.questBridge.register(button, () => ({
+      x: 590,
+      y: globalThis.innerWidth <= 700 && globalThis.innerHeight > globalThis.innerWidth ? 760 : 520,
+      width: 150,
+      height: 44,
+      minCssWidth: 120,
+      minCssHeight: 44,
+      visible: !this.closing && !this.profile?.isOpen() && !this.questCompanion,
+    }));
+  }
+
+  private requestQuestBook(): void {
+    void this.openQuestBook();
+  }
+
+  private async openQuestBook(): Promise<void> {
+    if (
+      this.activeView !== 'items' ||
+      this.closing ||
+      this.openingQuestBook ||
+      this.profile?.isOpen()
+    )
+      return;
+    this.openingQuestBook = true;
+    try {
+      await ensureSceneRegistered(this.game, 'WonderbookScene');
+      if (!this.scene.isActive() || this.closing) return;
+      // Transfer the modal ownership without resuming and re-pausing the world.
+      // The original exploration scene remains paused and is the Book's return target.
+      this.scene.launch('WonderbookScene', {
+        returnScene: this.returnScene,
+        initialSection: 'quests',
+      });
+      this.scene.bringToTop('WonderbookScene');
+      this.closing = true;
+      this.scene.stop();
+    } catch {
+      if (this.scene.isActive() && !this.closing) {
+        this.bagFeedback = 'Could not open My Quests. Please try again.';
+        this.renderView();
+      }
+    } finally {
+      this.openingQuestBook = false;
+    }
+  }
+
+  private renderQuestPortrait(items: readonly OwnedInventoryItem[], save: SaveGame): void {
+    this.questCompanion?.destroy();
+    this.questCompanion = null;
+    if (this.activePocket !== 'quest') return;
+    const companion = PortraitModalCompanion.create(
+      'bag-quest-items',
+      'Quest items in My Magical Bag',
+      true,
+    );
+    if (!companion) return;
+    this.questCompanion = companion;
+    companion.setHeader(
+      '📜 Quest items',
+      items.length
+        ? 'These items are safely tucked in your bag. Open My Quests to see the next task.'
+        : 'No quest items in your bag yet.',
+    );
+    companion.setCards(
+      items.map(({ definition, quantity }) => ({
+        id: definition.id,
+        title: definition.name,
+        icon: getItemPresentation(definition).icon,
+        description: [
+          getItemPresentation(definition).description,
+          getQuestItemPurpose(save, definition),
+        ]
+          .filter(Boolean)
+          .join(' '),
+        badge: `In your bag: ×${quantity}`,
+      })),
+    );
+    companion.setActionGroups([
+      {
+        id: 'quests',
+        actions: [
+          { id: 'open-quest-book', label: '📜 My Quests', onPress: () => this.requestQuestBook() },
+        ],
+      },
+      {
+        id: 'pockets',
+        label: 'Bag pockets',
+        actions: BAG_POCKETS.map((pocket) => ({
+          id: `pocket-${pocket.id}`,
+          label: pocket.label,
+          selected: this.activePocket === pocket.id,
+          onPress: () => this.selectPocket(pocket.id),
+        })),
+      },
+      {
+        id: 'close',
+        actions: [{ id: 'close', label: 'Close bag', onPress: () => this.closeBag() }],
+      },
+    ]);
   }
 
   private renderMap(): void {
@@ -993,7 +1147,11 @@ export class InventoryScene extends Phaser.Scene {
       return;
     }
     const inventory = new InventoryService(getBrowserSaveService());
-    const grouped = groupBagItems(inventory.listOwnedItems());
+    const saves = getBrowserSaveService();
+    const grouped = groupBagItems(
+      inventory.listOwnedItems(),
+      getActiveQuestItemIds(saves.load() ?? saves.createNewGame()),
+    );
     const maxOffset = Math.max(0, grouped[this.activePocket].length - BAG_VISIBLE_ITEMS);
     const nextOffset = Phaser.Math.Clamp(this.bagScrollOffset + delta, 0, maxOffset);
     if (nextOffset === this.bagScrollOffset) {
@@ -1056,6 +1214,10 @@ export class InventoryScene extends Phaser.Scene {
     }
 
     this.closing = true;
+    this.questCompanion?.destroy();
+    this.questCompanion = null;
+    this.questBridge?.destroy();
+    this.questBridge = null;
     const finish = () => closeExplorationModal(this, this.returnScene);
     if (this.activeView === 'items') {
       this.input.enabled = false;

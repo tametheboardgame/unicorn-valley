@@ -6,7 +6,13 @@ vi.mock('../story/WorldStoryConversations', () => ({
   startWillowConversation: vi.fn(),
 }));
 
-import { createSunbeamVillageInteractions } from './SunbeamVillageInteractions';
+import { isPointBlocked } from '../world/MapTraversal';
+import { SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
+import { SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
+import {
+  createSunbeamVillageInteractions,
+  villageDoorThreshold,
+} from './SunbeamVillageInteractions';
 
 describe('Sunbeam Village interaction ownership', () => {
   it('publishes the complete canonical village target set with unique IDs', () => {
@@ -43,6 +49,29 @@ describe('Sunbeam Village interaction ownership', () => {
     expect(exits.every(({ actionKind }) => actionKind === 'enter')).toBe(true);
     expect(exits.every(({ activationMode }) => activationMode === 'automatic')).toBe(true);
     expect(exits.every(({ result }) => result.type === 'callback')).toBe(true);
+  });
+
+  it('uses a clear physical doorstep for all shops and residences, away from their return spawns', () => {
+    const targets = createSunbeamVillageInteractions({} as Phaser.Scene);
+    const doors = targets.filter(({ activationMode }) => activationMode === 'walk-through');
+    expect(doors).toHaveLength(6);
+    for (const building of [
+      ...Object.values(SUNBEAM_VILLAGE_LAYOUT.buildings),
+      ...SUNBEAM_VILLAGE_LAYOUT.residences,
+    ]) {
+      const point = villageDoorThreshold(building.doorstep);
+      const target = doors.find(
+        (door) =>
+          typeof door.position !== 'function' &&
+          door.position.x === point.x &&
+          door.position.y === point.y,
+      );
+      expect(target?.directArea).toBeTruthy();
+      expect(isPointBlocked(point, SUNBEAM_VILLAGE_MAP.colliders, 30)).toBe(false);
+      expect(
+        Math.hypot(point.x - building.approach.x, point.y - building.approach.y),
+      ).toBeGreaterThan(target?.interactionRadius ?? Infinity);
+    }
   });
 
   it('keeps every player-facing village verb on the shared semantic action contract', () => {

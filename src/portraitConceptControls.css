@@ -71,6 +71,14 @@
     white-space: normal;
   }
 
+  .mobile-exploration-snack {
+    grid-column: 1 / -1;
+    border-color: rgb(213 178 90 / 88%);
+    background: #fff2ca;
+    color: #654b2d;
+  }
+
+  .mobile-exploration-snack[hidden],
   .mobile-exploration-tickets[hidden] {
     display: none;
   }

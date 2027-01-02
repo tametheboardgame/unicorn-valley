@@ -9,6 +9,7 @@ import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
@@ -26,7 +27,8 @@ import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
-import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
+import { commitNovaRaceHub, getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
+import { NOVA_STORY_COPY } from '../story/NovaStoryCopy';
 import { startNovaConversation } from '../story/WorldStoryConversations';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { createNovaPresentationSprite, NOVA_RACE_TINT } from '../visual/NovaPresentation';
@@ -205,16 +207,6 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     this.player.updatePresentation(time);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
 
-    const meadowExit = RAINBOW_RUN_HUB_LAYOUT.meadowExit.walkThroughPosition;
-    if (
-      !this.inClubhouse &&
-      Math.abs(this.player.sprite.x - meadowExit.x) <= 105 &&
-      this.player.sprite.y >= meadowExit.y
-    ) {
-      this.exitToMeadow();
-      return;
-    }
-
     if (this.inputController.justPressed('BACK')) {
       if (this.inClubhouse) this.leaveClubhouse();
       else this.exitToMeadow();
@@ -224,16 +216,19 @@ export class RainbowRunEntryScene extends Phaser.Scene {
   private createInteractions(): readonly InteractionTarget[] {
     const presence = new CoreNpcPresenceService(getBrowserSaveService());
     return [
-      {
-        id: 'interaction:race-hub-exit',
-        label: 'Rainbow Meadow',
-        actionLabel: 'Return to Meadow',
-        actionKind: 'enter',
-        position: RAINBOW_RUN_HUB_LAYOUT.meadowExit.approach,
-        interactionRadius: 108,
-        priority: 25,
-        result: { type: 'callback', activate: () => this.exitToMeadow() },
-      },
+      createWalkThroughDoorTarget(
+        {
+          id: 'interaction:race-hub-exit',
+          doorDirection: 'down',
+          label: 'Rainbow Meadow',
+          actionLabel: 'Return to Meadow',
+          position: RAINBOW_RUN_HUB_LAYOUT.meadowExit.walkThroughPosition,
+          directArea: { width: 220, height: 160, offsetY: 80 },
+          priority: 25,
+          result: { type: 'callback', activate: () => this.exitToMeadow() },
+        },
+        70,
+      ),
       {
         id: 'interaction:race-hub-nova',
         label: 'Nova',
@@ -245,24 +240,21 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         visible: () => presence.resolve(NOVA_CHARACTER_ID)?.area === 'rainbow-run-hub',
         result: { type: 'callback', activate: () => startNovaConversation(this) },
       },
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:race-hub-clubhouse',
         label: 'Rainbow Run Clubhouse',
         actionLabel: 'Enter Clubhouse',
-        actionKind: 'enter',
-        position: RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach,
-        interactionRadius: 110,
+        position: RAINBOW_RUN_HUB_LAYOUT.clubhouse.walkThrough,
+        directArea: { width: 180, height: 230, offsetY: -90 },
         priority: 20,
         result: { type: 'callback', activate: () => this.scene.restart({ clubhouse: true }) },
-      },
+      }),
       this.createHostInteraction('plaza'),
     ] satisfies readonly InteractionTarget[];
   }
 
   private createRaceGateInteraction(save: SaveGame, tutorial: boolean): InteractionTarget {
-    const canRace = tutorial
-      ? getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]) === 'ready-to-race'
-      : isSunriseSprintUnlocked(save);
+    const canRace = tutorial ? this.canStartTutorial(save) : isSunriseSprintUnlocked(save);
     return {
       id: tutorial ? 'interaction:race-hub-nova-start' : 'interaction:race-hub-start',
       label: tutorial ? 'Nova’s First Run' : 'Sunrise Sprint',
@@ -279,8 +271,6 @@ export class RainbowRunEntryScene extends Phaser.Scene {
   private startRace(tutorial: boolean): void {
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
-    const phase = getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]);
-
     if (!tutorial && isSunriseSprintUnlocked(save)) {
       void launchRainbowRunRace(this, {
         courseId: SUNRISE_SPRINT_RACE_ID,
@@ -293,7 +283,8 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       return;
     }
 
-    if (tutorial && phase === 'ready-to-race') {
+    if (tutorial && this.canStartTutorial(save)) {
+      commitNovaRaceHub(saveService);
       this.scene.start('NovaTutorialRaceScene');
       return;
     }
@@ -305,18 +296,27 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     getWorldFeedbackPresenter(this).showGuidance(hint);
   }
 
+  private canStartTutorial(save: SaveGame): boolean {
+    return (
+      !isSunriseSprintUnlocked(save) &&
+      getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]) === 'ready-to-race' &&
+      new CoreNpcPresenceService(getBrowserSaveService()).resolve(NOVA_CHARACTER_ID)?.area ===
+        'rainbow-run-hub'
+    );
+  }
+
   private createClubhouseInteractions(): readonly InteractionTarget[] {
     return [
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:race-hub-clubhouse-exit',
+        doorDirection: 'down',
         label: 'Race plaza',
         actionLabel: 'Leave Clubhouse',
-        actionKind: 'enter',
         position: RAINBOW_RUN_CLUBHOUSE.entrance,
-        interactionRadius: 85,
+        directArea: { width: 180, height: 90 },
         priority: 20,
         result: { type: 'callback', activate: () => this.leaveClubhouse() },
-      },
+      }),
       this.createHostInteraction('clubhouse'),
     ];
   }
@@ -350,10 +350,20 @@ export class RainbowRunEntryScene extends Phaser.Scene {
 
   private talkToHost(host: (typeof HUB_HOSTS)[HubHostArea]): void {
     const saveService = getBrowserSaveService();
-    const scorecard = getRainbowCupPoints(
-      saveService.load() ?? saveService.createNewGame(),
-      'meadow',
-    );
+    const save = saveService.load() ?? saveService.createNewGame();
+    const novaArea = new CoreNpcPresenceService(saveService).resolve(NOVA_CHARACTER_ID)?.area;
+    if (novaArea === 'picnic-hill' || novaArea === 'moonflower-cottage') {
+      getWorldConversationPresenter().startShort(
+        this,
+        host.resident.id,
+        host.resident.name,
+        novaArea === 'picnic-hill'
+          ? NOVA_STORY_COPY.picnicHostHint
+          : NOVA_STORY_COPY.cottageHostHint,
+      );
+      return;
+    }
+    const scorecard = getRainbowCupPoints(save, 'meadow');
     const [first, second] = scorecard.standings;
     let current = 'The Cup standings will start once you finish your first event.';
     if (first && scorecard.stageCount > 0) {

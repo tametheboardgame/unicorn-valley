@@ -4,6 +4,7 @@ import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { PICNIC_READY_FLAG, PICNIC_SUNSHINE_FLAG } from '../../content/r4PicnicEvent';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { MAPLE_CAKE_QUEST_ID } from '../../content/r6VillageContent';
+import { NOVA_RACE_HUB_COMMITTED_FLAG } from '../story/NovaFirstRaceStory';
 import { getQuestStepId } from '../quests/QuestEngine';
 import { createDefaultSave } from '../save/createDefaultSave';
 import {
@@ -70,13 +71,15 @@ describe('Nova and Sunrise Sprint wayfinding', () => {
       completedAt: '2026-11-30T00:00:00Z',
     };
     expect(getNovaRaceClue(save)).toBe(
-      'Talk to Nova on Picnic Hill in Rainbow Meadow to start your first race.',
+      'Talk to Nova on Picnic Hill in Rainbow Meadow and ask her to meet you at the race hub.',
     );
     save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID] = {
       status: 'active',
       currentStepId: getQuestStepId(NOVA_FIRST_RACE_QUEST_ID, 1),
       completedAt: null,
     };
+    expect(getNovaRaceClue(save)).toContain('Picnic Hill');
+    save.world.flags[NOVA_RACE_HUB_COMMITTED_FLAG] = true;
     expect(getNovaRaceClue(save)).toBe(
       'Finish your first race at Nova’s purple gate at Rainbow Run Race Hub.',
     );
@@ -85,7 +88,7 @@ describe('Nova and Sunrise Sprint wayfinding', () => {
       2,
     );
     expect(getNovaRaceClue(save)).toBe(
-      'Tell Nova how your first race went. Find her on Picnic Hill in Rainbow Meadow.',
+      'Tell Nova how your first race went. Find her left of the clubhouse at Rainbow Run Race Hub.',
     );
   });
 
@@ -104,5 +107,6 @@ describe('Nova and Sunrise Sprint wayfinding', () => {
     delete save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG];
     save.activities.racesById[SUNRISE_SPRINT_RACE_ID] = { bestTimeMs: 15_420, ribbonIds: [] };
     expect(isSunriseSprintUnlocked(save)).toBe(true);
+    expect(getNovaRaceClue(save)).toContain('Sunrise Sprint is complete');
   });
 });

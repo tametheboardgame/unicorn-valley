@@ -1,3 +1,9 @@
+import {
+  expectWinnerVoice,
+  expectNoWinnerVoice,
+  expectWinnerVoiceStopped,
+  traceWinnerVoice,
+} from '../support/winnerVoice';
 import { expect, test, type Page } from '@playwright/test';
 
 interface DiagnosticObjectSnapshot {
@@ -71,6 +77,7 @@ test('Sunrise Sprint finish controls remain clickable after the result panel app
   page,
 }) => {
   test.setTimeout(75_000);
+  await traceWinnerVoice(page);
   await page.goto('/?scene=race&diagnostics=1');
   await waitForScene(page, 'RaceScene');
 
@@ -120,6 +127,23 @@ test('Sunrise Sprint finish controls remain clickable after the result panel app
   );
 
   const finished = await getSnapshot(page);
+  const captions =
+    finished.scenes
+      .find(({ key }) => key === 'RaceScene')
+      ?.objects.filter(({ name, visible }) => name === 'race-announcer-caption' && visible) ?? [];
+  const position = finished.scenes
+    .find(({ key }) => key === 'RaceScene')
+    ?.objects.find(({ text }) => text?.startsWith('You finished '))?.text;
+  expect(position).toBeTruthy();
+  let voice: string | null = null;
+  if (position?.includes('1st')) {
+    expect(captions).toHaveLength(1);
+    expect(captions[0].text).toMatch(/Announcer: WINNER!.*Winner: You.*Your place: 1st/s);
+    voice = await expectWinnerVoice(page);
+  } else {
+    expect(captions).toHaveLength(0);
+    await expectNoWinnerVoice(page);
+  }
   const exit = finished.scenes
     .find(({ key }) => key === 'RaceScene')
     ?.objects.find(({ name }) => name === 'race-finish-exit-zone');
@@ -127,6 +151,7 @@ test('Sunrise Sprint finish controls remain clickable after the result panel app
   await logicalClick(page, exit.x, exit.y);
 
   await waitForScene(page, 'RainbowRunEntryScene');
+  await expectWinnerVoiceStopped(page, voice);
 
   const returned = await getSnapshot(page);
   expect(returned.activeScenes).toContain('RainbowRunEntryScene');

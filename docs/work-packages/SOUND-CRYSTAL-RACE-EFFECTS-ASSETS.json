@@ -1,0 +1,164 @@
+[
+  {
+    "name": "crystal-grow.mp3",
+    "path": "public/audio/sfx/activities/crystal-grow.mp3",
+    "payload": {
+      "text": "Tiny crystalline mineral shard grows into place, gentle granular sparkle and soft glassy settling click, not a pitched chime or musical note. Original isolated game sound effect, no music, no melody, no background ambience.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.9,
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "estimate": 36,
+    "sha256": "b012ad2b55a76ac8db6f37846602d7298907dc61558df93dd648d4f04139c196",
+    "original_sha256": "97f78bbb354b96be2c13c7ffcb39de5af6fd7b5ff53cedd301ae04996dd13547",
+    "seconds": 0.912,
+    "lufs": "-22.27",
+    "dbtp": "-3.51",
+    "bytes": 11276
+  },
+  {
+    "name": "crystal-refill.mp3",
+    "path": "public/audio/sfx/activities/crystal-refill.mp3",
+    "payload": {
+      "text": "A small magical glass vial receives a short bubbling stream of spring water, gentle liquid glug and clean tiny splash. Original isolated game sound effect, no music, no melody, no background ambience.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1.4,
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "estimate": 56,
+    "sha256": "054d2528a6bc54e14a859ffbe0e5b0ed784ed4861ad3c8e899eea4c0f80b03df",
+    "original_sha256": "e8aea98f827f6e236d3a1918975e0f75b3ddc77024cdd9816cd987a12a1c457d",
+    "seconds": 1.392,
+    "lufs": "-20.86",
+    "dbtp": "-3.16",
+    "bytes": 17036
+  },
+  {
+    "name": "crystal-wash.mp3",
+    "path": "public/audio/sfx/activities/crystal-wash.mp3",
+    "payload": {
+      "text": "A little crystal dissolves into a shallow stream, delicate water swirl with a soft bubble pop and fizz. Original isolated game sound effect, no music, no melody, no background ambience.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 1,
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "estimate": 40,
+    "sha256": "cac51b6b48a09e1e664743be0d0daeac4696fe19fd56323b48aaabf4261e4b29",
+    "original_sha256": "481b7d569914fc2d5682ece8f6e90d9464fecd052e969ac56fedb674532202d0",
+    "seconds": 1.032,
+    "lufs": "-20.69",
+    "dbtp": "-3.35",
+    "bytes": 12716
+  },
+  {
+    "name": "crystal-polish.mp3",
+    "path": "public/audio/sfx/activities/crystal-polish.mp3",
+    "payload": {
+      "text": "Single short soft polish of a smooth gemstone with a cloth, light brushing texture and clean subtle glass tick. Original isolated game sound effect, no music, no melody, no background ambience.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.8,
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "estimate": 32,
+    "sha256": "d74baa2ee7e2b3da50ec55193210c9d2f700aac498cf1b763e9773f9b689c566",
+    "original_sha256": "4ce228280eabf5e721a8b1d4ddd246372eaf091fe20003a3a67c7d49dc5e9b6b",
+    "seconds": 0.84,
+    "lufs": "-19.42",
+    "dbtp": "-4.30",
+    "bytes": 10412
+  },
+  {
+    "name": "crystal-shelf.mp3",
+    "path": "public/audio/sfx/activities/crystal-shelf.mp3",
+    "payload": {
+      "text": "One tiny gemstone gently set on a padded wooden shelf, rounded quiet solid tap with faint glass texture. Original isolated game sound effect, no music, no melody, no background ambience.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.5,
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "estimate": 20,
+    "sha256": "36f9f006a863333f3baeaefe9adefba985e6dea20a7515ccd8a3d99d9a77662f",
+    "original_sha256": "60ae55aed9b7ba9312b211b303d7f236afa11dc7436cb6287e76d34594a655d3",
+    "seconds": 0.504,
+    "lufs": "-29.95",
+    "dbtp": "-3.37",
+    "bytes": 6380
+  },
+  {
+    "name": "crystal-merge.mp3",
+    "path": "public/audio/sfx/activities/crystal-merge.mp3",
+    "payload": {
+      "text": "Two small crystals settle and fuse together, gentle granular glass clicks and a soft airy shimmer texture, no resonant pitched note. Original isolated game sound effect, no music, no melody, no background ambience.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.7,
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "estimate": 28,
+    "sha256": "42101c432b57fc4584dbb0170c64002f00fee54bdb23300286fd4b63336175df",
+    "original_sha256": "04b9b8e6c810aecccccc51a208be547b2678e0005434e1bb6217615724a14656",
+    "seconds": 0.72,
+    "lufs": "-21.72",
+    "dbtp": "-3.35",
+    "bytes": 8972
+  },
+  {
+    "name": "surf-splash.mp3",
+    "path": "public/audio/sfx/activities/surf-splash.mp3",
+    "payload": {
+      "text": "A small surfboard drops back onto a little ocean wave, satisfying close soft splash with brief spray and water fizz. Original isolated game sound effect, no music, no melody, no background ambience.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.8,
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "estimate": 32,
+    "sha256": "52a17e558bc885d58c41a0534b3dd5b81a427e5ba5a820ff77ab178d3ea8b2d9",
+    "original_sha256": "8f1f66452593581a33fe8b06296b893b4c0bb66a8a4626647eafc08070210844",
+    "seconds": 0.84,
+    "lufs": "-24.68",
+    "dbtp": "-2.64",
+    "bytes": 10412
+  },
+  {
+    "name": "kart-skid.mp3",
+    "path": "public/audio/sfx/activities/kart-skid.mp3",
+    "payload": {
+      "text": "A playful small go-kart tyre slides across a wet puddle, brief rounded rubber skid and damp splash, not screeching or alarming. Original isolated game sound effect, no music, no melody, no background ambience.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.65,
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "estimate": 26,
+    "sha256": "52b334cdea0404c96105234c90b51b6d2d6a832218a71e80d73b89e97273af9e",
+    "original_sha256": "8ffa64a6e48ad7dc7a15377b87ec088f76c53e27021da6cd1790546f040ecee4",
+    "seconds": 0.672,
+    "lufs": "-20.22",
+    "dbtp": "-3.48",
+    "bytes": 8396
+  },
+  {
+    "name": "luma-chirp.mp3",
+    "path": "public/audio/sfx/activities/luma-chirp.mp3",
+    "payload": {
+      "text": "An adorable tiny imaginary magical pony companion makes a curious friendly two-part squeaky coo and chirrup, baby creature, natural and expressive, not human words. Original isolated game sound effect, no music, no melody, no background ambience.",
+      "model_id": "eleven_text_to_sound_v2",
+      "duration_seconds": 0.9,
+      "prompt_influence": 0.65,
+      "loop": false
+    },
+    "estimate": 36,
+    "sha256": "34f8d99744ef477b2d4f9360a5bb243ae24d90c28543040e736f362fe3782fc5",
+    "original_sha256": "24a5d4c4c23e1cf4365b5d656385c3be2158a28eadecb2705d83a48edf991bb7",
+    "seconds": 0.912,
+    "lufs": "-19.42",
+    "dbtp": "-7.51",
+    "bytes": 11276
+  }
+]

@@ -1,5 +1,5 @@
 import { WORLD } from '../../content/everhorn';
-import { MUSIC_CATALOGUE } from '../../generated/audioCatalogue';
+import { MUSIC_CATALOGUE } from '../../generated/worldAudioCatalogue';
 import type { AudioSettings } from '../audio/AudioSettings';
 import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 

@@ -91,6 +91,7 @@ export class GrandFinalRoomScene extends Phaser.Scene {
     createVillageInteriorResidentPresentation(this, resident, {
       ...GRAND_FINAL_ROOM_RESIDENT,
       displaySize: { width: 140, height: 106 },
+      ...(roomId === 'cafe' ? { accessories: ['chef-hat', 'apron'] as const } : {}),
     });
 
     this.runtime = new WalkableInteriorRuntime(this, {
@@ -117,6 +118,7 @@ export class GrandFinalRoomScene extends Phaser.Scene {
         GRAND_FINAL_ROOM_EXIT,
         { width: 146, height: 66, offsetY: -16 },
         leave,
+        'down',
       ),
       {
         id: 'interaction:grand-final-room-exhibit',
@@ -141,8 +143,8 @@ export class GrandFinalRoomScene extends Phaser.Scene {
       {
         id: 'interaction:grand-final-room-resident',
         label: resident.name,
-        actionKind: shopId === 'cafe' ? 'buy' : shopId === 'showroom' ? 'decorate' : 'talk',
-        actionLabel: shopId === 'cafe' ? 'Browse' : shopId === 'showroom' ? 'Customise' : 'Talk',
+        actionKind: shopId === 'showroom' ? 'decorate' : 'talk',
+        actionLabel: shopId === 'showroom' ? 'Customise' : 'Talk',
         position: GRAND_FINAL_ROOM_RESIDENT,
         approachPosition: { x: GRAND_FINAL_ROOM_RESIDENT.x, y: GRAND_FINAL_ROOM_RESIDENT.y + 69 },
         ...(shopId ? { directArea: { width: 184, height: 153, offsetY: -49 } } : {}),
@@ -150,7 +152,23 @@ export class GrandFinalRoomScene extends Phaser.Scene {
         result: {
           type: 'callback',
           activate: () => {
-            if (shopId && shop) shop.open(shopId);
+            if (shopId === 'cafe' && shop) {
+              getWorldConversationPresenter().startChoice(
+                this,
+                resident.id,
+                resident.name,
+                content.greet,
+                [
+                  { id: 'later', label: 'Maybe later' },
+                  { id: 'browse', label: 'Browse treats' },
+                ],
+                {
+                  onChoice: (choice) => {
+                    if (choice === 'browse' && this.scene.isActive()) shop.open('cafe');
+                  },
+                },
+              );
+            } else if (shopId && shop) shop.open(shopId);
             else
               getWorldConversationPresenter().startShort(
                 this,

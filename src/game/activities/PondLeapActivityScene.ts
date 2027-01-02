@@ -1,3 +1,5 @@
+import { playActivitySfx } from '../audio/ActivityAudio';
+import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
@@ -341,6 +343,7 @@ export class PondLeapActivityScene extends Phaser.Scene {
     if (this.flight || this.finished || this.paused || this.leaving) return;
     const hit = isPondLeapTimingSuccessful(this.value, this.timing);
     this.flight = { hit, elapsed: 0 };
+    if (hit) getVerticalSliceAudio().playSfx('race-jump');
     this.fit(
       this.status,
       hit
@@ -387,13 +390,18 @@ export class PondLeapActivityScene extends Phaser.Scene {
     const { hit } = this.flight;
     this.flight = null;
     this.run = recordPondLeapModeAttempt(this.run, hit);
+    if (hit) playActivitySfx('table-tap');
+    else getVerticalSliceAudio().playOptionalActivitySfx('surf-splash');
     this.best = Math.max(this.best, this.run.streak);
     if (hit) this.hop++;
     const crossed = isPondLeapCourseComplete(this.hop, this.courseId);
     this.finished = this.mode === 'classic' ? crossed : isPondLeapModeFinished(this.mode, this.run);
     if (crossed && !this.finished) this.hop = 0;
     this.sync();
-    if (this.finished) this.panel();
+    if (this.finished) {
+      if (crossed) playActivitySfx('activity-success');
+      this.panel();
+    }
   }
   private pause() {
     if (this.paused || this.finished || this.leaving) return;

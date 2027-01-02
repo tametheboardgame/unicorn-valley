@@ -15,7 +15,7 @@ import {
 import { getNpcPaceMultiplier, RAINBOW_RUN_NPC_RACERS } from './RaceCompetition';
 import type { RaceCourseDefinition } from './RaceCourse';
 import { createRaceRunState, type RaceRunState, stepRaceRun } from './RaceRun';
-import { surfRaceMovement, type SurfMotionState } from './SurfRacePhysics';
+import { type SurfMotionState, surfRaceMovement } from './SurfRacePhysics';
 import { sampleSurfSurface } from './SurfWave';
 
 export const GRAND_FINAL_LAND_LENGTH = 27_000;
@@ -63,6 +63,8 @@ export interface GrandFinalInput {
   trick: boolean;
   steer: number;
   duck?: boolean;
+  /** Adventure player pace only. Kart motors and NPCs remain unaffected. */
+  snackPaceMultiplier?: number;
 }
 
 export const NEUTRAL_GRAND_FINAL_INPUT: GrandFinalInput = {
@@ -93,6 +95,50 @@ export interface GrandFinalRun {
   elapsedSeconds: number;
   racers: readonly GrandFinalRacer[];
   practiceKartOnly: boolean;
+}
+
+export type GrandFinalSoundCue =
+  | 'race-jump'
+  | 'race-impact'
+  | 'race-boost'
+  | 'surf-splash'
+  | 'kart-skid';
+
+/** Observe the already accepted player step without changing simulation or scoring. */
+export function grandFinalPlayerSoundCues(
+  previous: GrandFinalRacer,
+  next: GrandFinalRacer,
+): GrandFinalSoundCue[] {
+  if (previous.discipline !== next.discipline || previous.finishTimeSeconds !== null) return [];
+  const cues: GrandFinalSoundCue[] = [];
+  if (next.discipline === 'kart') {
+    if (next.kart.usedBoosts.length > previous.kart.usedBoosts.length) cues.push('race-boost');
+    if (!previous.kart.slippery && next.kart.slippery) cues.push('kart-skid');
+    return cues;
+  }
+  if (previous.run.movement.grounded && !next.run.movement.grounded) cues.push('race-jump');
+  if (next.discipline === 'gallop') {
+    if (
+      next.run.hitObstacleIds.length > previous.run.hitObstacleIds.length ||
+      (next.hitDuckGates?.length ?? 0) > (previous.hitDuckGates?.length ?? 0)
+    )
+      cues.push('race-impact');
+  } else if (
+    previous.run.surf &&
+    next.run.surf &&
+    !previous.run.surf.grounded &&
+    next.run.surf.grounded
+  ) {
+    cues.push('surf-splash');
+    if (
+      next.run.surf.trickCount > previous.run.surf.trickCount ||
+      (next.surfCrestLandings ?? 0) > (previous.surfCrestLandings ?? 0)
+    )
+      cues.push('race-boost');
+  }
+  if (next.run.activeBoostZoneId && previous.run.activeBoostZoneId !== next.run.activeBoostZoneId)
+    cues.push('race-boost');
+  return [...new Set(cues)];
 }
 
 export function createGrandFinalRun(
@@ -255,7 +301,10 @@ export function stepGrandFinal(
       dt,
       !ducking && (isPlayer ? input.jump : autoJump),
       pace * landPace * (ducking ? 0.94 : 1),
-      { surfTrickRequested: isPlayer ? input.trick : autoTrick },
+      {
+        surfTrickRequested: isPlayer ? input.trick : autoTrick,
+        snackPaceMultiplier: isPlayer ? input.snackPaceMultiplier : 1,
+      },
     );
     let nextRun = result.state;
     let surfCrestJumpStart = racer.surfCrestJumpStart;

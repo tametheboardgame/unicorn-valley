@@ -1,6 +1,23 @@
+import { pointerWorldPoint } from '../support/starlightWorld';
+import { NOVA_STORY_COPY } from '../../src/game/story/NovaStoryCopy';
+import { tapWorldPoint } from '../support/starlightWorld';
+import { GAME_HEIGHT, GAME_WIDTH } from '../../src/game/config/gameConstants';
+import {
+  expectStoryRepairVoice,
+  expectStoryRepairVoiceStopped,
+  traceStoryRepairVoice,
+} from '../support/storyRepairVoice';
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_FIRST_RACE_QUEST_ID, SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../src/content/r3Quests';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
+import { NOVA_COTTAGE_VISIT_SEEN_FLAG } from '../../src/content/r4FriendVisits';
+import {
+  NOVA_NO_FINISH_LINE_QUEST_ID,
+  FRIENDSHIP_ROUTE_PENNANT_ITEM_ID,
+  NOVA_NO_FINISH_LINE_COMPLETE_FLAG,
+} from '../../src/content/r6ExistingValleyQuestPack';
+import { NOVA_RACE_HUB_COMMITTED_FLAG } from '../../src/game/story/NovaFirstRaceStory';
+import { getQuestStepId } from '../../src/game/quests/QuestEngine';
 import { PICNIC_READY_FLAG, PICNIC_SUNSHINE_FLAG } from '../../src/content/r4PicnicEvent';
 import { CRYSTAL_CASCADE_FINISHER_RIBBON_ITEM_ID } from '../../src/content/r5RaceContent';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../src/content/r5RaceIds';
@@ -27,6 +44,7 @@ import {
 } from '../../src/game/world/RainbowRunHubMap';
 import {
   clickNamedObject,
+  getDiagnosticSnapshot,
   waitForNamedObject,
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
@@ -42,6 +60,10 @@ interface DiagnosticObject {
   y: number;
   depth: number;
   displayHeight: number;
+  boundsX: number;
+  boundsY: number;
+  boundsWidth: number;
+  boundsHeight: number;
   bodyWidth: number | null;
   bodyHeight: number | null;
   textureKey: string | null;
@@ -61,6 +83,7 @@ interface DiagnosticSnapshot {
 
 interface DiagnosticsApi {
   snapshot(): DiagnosticSnapshot;
+  namedObjects(sceneKey: string, objectName: string): { objects: DiagnosticObject[] };
   sceneState(
     sceneKey: string,
   ): { raceStarted: boolean | null; raceFinished: boolean | null } | null;
@@ -72,7 +95,7 @@ async function waitForScene(page: Page, sceneKey: string): Promise<void> {
   await page.waitForFunction((expected) => {
     const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: DiagnosticsApi })
       .__UNICORN_VALLEY_DIAGNOSTICS__;
-    return api?.snapshot().activeScenes.includes(expected) === true;
+    return api?.sceneState(expected) != null;
   }, sceneKey);
 }
 
@@ -110,6 +133,99 @@ async function positionPlayer(page: Page, sceneKey: string, x: number, y: number
     },
     { key: sceneKey, targetX: x, targetY: y },
   );
+}
+
+async function assertSharedSpeechFrame(page: Page) {
+  const scene = await readScene(page, HUB);
+  const frame = scene.objects.find(
+    (object) => object.name === 'dialogue-production-portrait-frame' && object.visible,
+  );
+  if (!frame) throw new Error('Missing actual shared dialogue frame');
+  const zoom = scene.camera.height / scene.camera.worldHeight;
+  const cx = GAME_WIDTH / 2;
+  const cy = GAME_HEIGHT / 2;
+  expect(frame.boundsWidth * zoom).toBeCloseTo(144, 0);
+  expect(frame.boundsHeight * zoom).toBeCloseTo(144, 0);
+  expect(cx + (frame.boundsX + frame.boundsWidth / 2 - cx) * zoom).toBeCloseTo(124, 0);
+  expect(cy + (frame.boundsY + frame.boundsHeight / 2 - cy) * zoom).toBeCloseTo(550, 0);
+  const control = scene.objects.find(
+    (object) =>
+      object.visible &&
+      (object.name === 'dialogue-production-choice-1' ||
+        object.name === 'dialogue-production-continue'),
+  );
+  if (!control) throw new Error('Missing shared dialogue action');
+  expect(control.boundsHeight * zoom).toBeCloseTo(58, 0);
+}
+
+async function expectActualHubVoice(page: Page, path: string) {
+  await page.waitForFunction((expected) => {
+    const clips =
+      (window as typeof window & { __storyRepairClips?: HTMLAudioElement[] }).__storyRepairClips ??
+      [];
+    return clips.some(
+      (clip) => clip.src.endsWith(expected) && !clip.paused && clip.currentTime > 0,
+    );
+  }, path);
+}
+
+for (const viewport of [
+  { name: 'landscape tablet', width: 1280, height: 800 },
+  { name: 'portrait phone', width: 390, height: 844 },
+]) {
+  test.describe(`shared race hub speech on ${viewport.name}`, () => {
+    test.use({ viewport: { width: viewport.width, height: viewport.height }, hasTouch: true });
+    test('Sunny choice and follow-up use the exact same screen size with actual touch and voice', async ({
+      page,
+    }) => {
+      test.setTimeout(60_000);
+      await traceStoryRepairVoice(page);
+      await page.goto('/?scene=race-hub&diagnostics=1');
+      await waitForNamedObject(page, HUB, PLAYER_NAME);
+      const host = RAINBOW_RUN_HUB_LAYOUT.host;
+      await positionPlayer(page, HUB, host.x, host.y + 52);
+      await tapWorldPoint(page, HUB, { x: host.x, y: host.y - 22 }, true);
+      await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:sunny');
+      await assertSharedSpeechFrame(page);
+      const hello = '/audio/voice/sunny/sunny-short-fa8937ae8d33.mp3';
+      await expectActualHubVoice(page, hello);
+      await page.screenshot({ path: test.info().outputPath('sunny-choice-standard.png') });
+      const snapshot = await getDiagnosticSnapshot(page);
+      const box = await page.locator('canvas').boundingBox();
+      if (!box) throw new Error('Missing game canvas');
+      // Screen-space coordinates from the canonical expanded choice layout,
+      // not camera/world coordinates. Exercise the actual native touchscreen.
+      await page.touchscreen.tap(
+        box.x + (430 / snapshot.width) * box.width,
+        box.y + (636 / snapshot.height) * box.height,
+      );
+      await expectStoryRepairVoiceStopped(page, hello);
+      await expect
+        .poll(async () =>
+          (await sceneObjects(page, HUB)).some(
+            (o) =>
+              o.visible && o.text === 'At Sunrise Sprint, jump a little before you reach a log.',
+          ),
+        )
+        .toBe(true);
+      await assertSharedSpeechFrame(page);
+      const tip = '/audio/voice/sunny/sunny-choice-follow-up-1a24d4e85142.mp3';
+      await expectActualHubVoice(page, tip);
+      await page.screenshot({ path: test.info().outputPath('sunny-line-standard.png') });
+      await page.touchscreen.tap(
+        box.x + (1080 / snapshot.width) * box.width,
+        box.y + (636 / snapshot.height) * box.height,
+      );
+      await expectStoryRepairVoiceStopped(page, tip);
+      await expect
+        .poll(async () =>
+          (await sceneObjects(page, HUB)).some(
+            (o) => o.visible && o.name === 'dialogue-production-panel',
+          ),
+        )
+        .toBe(false);
+    });
+  });
 }
 
 test('Rainbow Run has its clubhouse, promenade and individually signed race entrances', async ({
@@ -163,6 +279,8 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
   await positionPlayer(page, HUB, x, y + 52);
   await interact(page, HUB, 'Sunny');
   await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:sunny');
+  await assertSharedSpeechFrame(page);
+  await page.screenshot({ path: test.info().outputPath('sunny-native-shared.png') });
   const portrait = (await sceneObjects(page, HUB)).find(
     ({ name }) => name === 'dialogue-production-portrait-resident:sunny',
   );
@@ -174,6 +292,15 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
       (await sceneObjects(page, HUB)).some(({ text }) => text?.includes('jump a little before')),
     )
     .toBe(true);
+  await assertSharedSpeechFrame(page);
+  await page.keyboard.press('Enter', { delay: 120 });
+  const nova = RAINBOW_RUN_HUB_LAYOUT.nova;
+  await positionPlayer(page, HUB, nova.x, nova.y + 60);
+  await interact(page, HUB, 'Nova');
+  await waitForNamedObject(page, HUB, 'dialogue-production-portrait-nova');
+  await assertSharedSpeechFrame(page);
+  await page.screenshot({ path: test.info().outputPath('nova-native-shared.png') });
+  await page.keyboard.press('Escape', { delay: 120 });
 });
 
 test('H4.4A walks through the Meadow/Hub gateway in both directions', async ({ page }) => {
@@ -185,12 +312,18 @@ test('H4.4A walks through the Meadow/Hub gateway in both directions', async ({ p
   // Walk through the authored north boundary. This is independent of the nearby
   // explicit Enter Race Hub prompt and is preserved by the H4.7 replacement owner.
   const gate = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance;
-  await positionPlayer(page, 'RainbowMeadowScene', gate.position.x, gate.position.y);
-  await waitForScene(page, 'RainbowRunEntryScene');
+  await positionPlayer(page, 'RainbowMeadowScene', gate.approach.x, gate.approach.y);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForScene(page, 'RainbowRunEntryScene');
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
   await waitForNamedObject(page, 'RainbowRunEntryScene', PLAYER_NAME);
 
   const exit = RAINBOW_RUN_HUB_LAYOUT.meadowExit.walkThroughPosition;
-  await positionPlayer(page, 'RainbowRunEntryScene', exit.x, exit.y);
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
+  await pointerWorldPoint(page, 'RainbowRunEntryScene', exit);
   await waitForScene(page, 'RainbowMeadowScene');
   await waitForNamedObject(page, 'RainbowMeadowScene', PLAYER_NAME);
 
@@ -224,7 +357,7 @@ test('the Rainbow Run clubhouse has Daisy and a Cup display, and a Cup race exit
   } finally {
     await page.keyboard.up('ArrowUp');
   }
-  await interact(page, HUB, 'Rainbow Run Clubhouse');
+  await page.keyboard.press('ArrowUp', { delay: 500 });
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:interior');
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:daisy');
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:trophy');
@@ -238,6 +371,8 @@ test('the Rainbow Run clubhouse has Daisy and a Cup display, and a Cup race exit
   await positionPlayer(page, HUB, daisy.x, daisy.y + 60);
   await interact(page, HUB, 'Daisy');
   await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:daisy');
+  await assertSharedSpeechFrame(page);
+  await page.screenshot({ path: test.info().outputPath('daisy-native-shared.png') });
   await clickNamedObject(page, HUB, 'dialogue-production-choice-2');
   await expect
     .poll(async () =>
@@ -299,6 +434,300 @@ test('H4.4A race exits return to the Race Hub rather than Rainbow Meadow', async
   });
   expect(snapshot?.activeScenes).toContain('RainbowRunEntryScene');
   expect(snapshot?.activeScenes).not.toContain('RainbowMeadowScene');
+});
+
+test('PT03 legacy Brook gateway cannot chain a held Up into the Crystal Cup clubhouse', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  const save = createDefaultSave();
+  save.profile.name = 'Legacy gateway tester';
+  save.profile.currentLocationId = CRYSTAL_BROOK_LOCATION_ID;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
+  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
+  await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
+  const hub = 'CrystalCupEntryScene';
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+    // Sample light named-object state throughout the held key and retreat,
+    // not just a final screenshot that could miss a quick chained transition.
+    await page.evaluate((hub) => {
+      const win = window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__?: {
+          namedVisibleObjectPositions(scene: string, name: string): unknown[];
+        };
+        __pt03ArriveProbe?: { timer: number; stayedExterior: boolean };
+      };
+      const probe = { timer: 0, stayedExterior: true };
+      probe.timer = window.setInterval(() => {
+        const api = win.__UNICORN_VALLEY_DIAGNOSTICS__;
+        if (
+          api &&
+          (!api.namedVisibleObjectPositions(hub, 'crystal-cup-hub:clubhouse').length ||
+            api.namedVisibleObjectPositions(hub, 'crystal-cup-clubhouse:interior').length)
+        ) {
+          probe.stayedExterior = false;
+        }
+      }, 50);
+      win.__pt03ArriveProbe = probe;
+    }, hub);
+    // Keep the SAME physical key down long enough to reach another doorway.
+    await page.waitForTimeout(900);
+    expect(
+      (await sceneObjects(page, hub)).some(({ name }) => name === 'crystal-cup-clubhouse:interior'),
+    ).toBe(false);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await page.waitForTimeout(550);
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+  // Move away from the clubhouse threshold then deliberately walk into it
+  // again. A fresh crossing, unlike inherited arrival movement, works.
+  const retreat = {
+    x: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.returnPoint.x,
+    y: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.returnPoint.y + 20,
+  };
+  // Use actual click-to-walk on the plaza; a held Down with slow browser
+  // polling can overshoot into the entirely legitimate southern Brook exit.
+  const screen = await page.evaluate(
+    ({ hub, retreat }) => {
+      const api = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            arcadeSpriteMotion(
+              scene: string,
+              name: string,
+            ): {
+              camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
+            } | null;
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const camera = api?.arcadeSpriteMotion(hub, 'world-player-unicorn')?.camera;
+      const canvas = document.querySelector<HTMLCanvasElement>('#game-container canvas');
+      const bounds = canvas?.getBoundingClientRect();
+      if (!camera || !bounds) throw new Error('Missing plaza camera');
+      return {
+        x: bounds.x + ((retreat.x - camera.worldX) / camera.worldWidth) * bounds.width,
+        y: bounds.y + ((retreat.y - camera.worldY) / camera.worldHeight) * bounds.height,
+      };
+    },
+    { hub, retreat },
+  );
+  await page.mouse.click(screen.x, screen.y);
+  await page.waitForFunction(
+    ({ hub, retreat }) => {
+      const api = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            arcadeSpriteMotion(
+              scene: string,
+              name: string,
+            ): { x: number; y: number; speed: number } | null;
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const motion = api?.arcadeSpriteMotion(hub, 'world-player-unicorn');
+      return (
+        !!motion && Math.hypot(motion.x - retreat.x, motion.y - retreat.y) < 25 && motion.speed < 5
+      );
+    },
+    { hub, retreat },
+    { timeout: 12_000, polling: 100 },
+  );
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+  expect(
+    await page.evaluate(() => {
+      const probe = (
+        window as typeof window & {
+          __pt03ArriveProbe?: { timer: number; stayedExterior: boolean };
+        }
+      ).__pt03ArriveProbe;
+      if (!probe) return false;
+      window.clearInterval(probe.timer);
+      return probe.stayedExterior;
+    }),
+  ).toBe(true);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:host:resident:glint');
+});
+
+test('PT03 a released legacy gateway key allows an intentional fresh clubhouse click', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  const save = createDefaultSave();
+  save.profile.name = 'Fresh doorway tester';
+  save.profile.currentLocationId = CRYSTAL_BROOK_LOCATION_ID;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
+  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
+  await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
+  const hub = 'CrystalCupEntryScene';
+  const cdp = await page.context().newCDPSession(page);
+  const key = { key: 'ArrowUp', code: 'ArrowUp', windowsVirtualKeyCode: 38 };
+  const doorway = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.walkThrough;
+  try {
+    // Native CDP key and mouse events are used here to avoid the Playwright
+    // trace's multiple serialized handles and before/after snapshots between
+    // key release and a new click. No movement or scene state is injected.
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', ...key });
+    const captured = await cdp.send('Runtime.evaluate', {
+      expression: `new Promise((resolve) => {
+        const deadline = performance.now() + 12000;
+        const observe = () => {
+          const motion = window.__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(
+            ${JSON.stringify(hub)}, 'world-player-unicorn');
+          const bounds = document.querySelector('#game-container canvas')?.getBoundingClientRect();
+          if (!motion || !bounds || document.querySelector('.world-door-transition')) {
+            if (performance.now() >= deadline) return resolve(null);
+            requestAnimationFrame(observe);
+            return;
+          }
+          const camera = motion.camera;
+          resolve({
+            x: bounds.x + ((${doorway.x} - camera.worldX) / camera.worldWidth) * bounds.width,
+            y: bounds.y + ((${doorway.y - 35} - camera.worldY) / camera.worldHeight) * bounds.height,
+            distance: Math.hypot(motion.x - ${doorway.x}, motion.y - ${doorway.y})
+          });
+        };
+        observe();
+      })`,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    const target = captured.result.value as { x: number; y: number; distance: number } | null;
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
+    expect(target).not.toBeNull();
+    expect(target?.distance).toBeGreaterThan(70);
+    if (!target) throw new Error('Missing fresh door position');
+    await cdp.send('Input.dispatchMouseEvent', {
+      type: 'mousePressed',
+      x: target.x,
+      y: target.y,
+      button: 'left',
+      clickCount: 1,
+    });
+    await cdp.send('Input.dispatchMouseEvent', {
+      type: 'mouseReleased',
+      x: target.x,
+      y: target.y,
+      button: 'left',
+      clickCount: 1,
+    });
+  } finally {
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
+    await cdp.detach();
+  }
+  await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:host:resident:glint');
+});
+
+test('PT03 an occupied doorway only accepts a deliberate released-key tap', async ({ page }) => {
+  test.setTimeout(60_000);
+  const save = createDefaultSave();
+  save.profile.name = 'Occupied doorway tester';
+  save.profile.currentLocationId = CRYSTAL_BROOK_LOCATION_ID;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
+  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
+  await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
+  const hub = 'CrystalCupEntryScene';
+  const doorway = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.walkThrough;
+  await page.keyboard.down('ArrowUp');
+  try {
+    await page.waitForFunction(
+      ({ hub, doorway }) => {
+        const api = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: {
+              arcadeSpriteMotion(scene: string, name: string): { x: number; y: number } | null;
+            };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const motion = api?.arcadeSpriteMotion(hub, 'world-player-unicorn');
+        return !!motion && Math.hypot(motion.x - doorway.x, motion.y - doorway.y) <= 32;
+      },
+      { hub, doorway },
+      { timeout: 12000, polling: 50 },
+    );
+    await page.waitForTimeout(700);
+    await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  // An occupied real threshold must not enter automatically just because the
+  // carried key is released. Only a new explicit tap on that exact door does.
+  await page.waitForTimeout(500);
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+  const target = await page.evaluate(
+    ({ hub, doorway }) => {
+      const api = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            arcadeSpriteMotion(
+              scene: string,
+              name: string,
+            ): {
+              x: number;
+              y: number;
+              speed: number;
+              camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
+            } | null;
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const motion = api?.arcadeSpriteMotion(hub, 'world-player-unicorn');
+      const bounds = document
+        .querySelector<HTMLCanvasElement>('#game-container canvas')
+        ?.getBoundingClientRect();
+      if (!motion || !bounds) throw new Error('Missing occupied plaza player');
+      const camera = motion.camera;
+      return {
+        distance: Math.hypot(motion.x - doorway.x, motion.y - doorway.y),
+        speed: motion.speed,
+        x: bounds.x + ((doorway.x - camera.worldX) / camera.worldWidth) * bounds.width,
+        y: bounds.y + ((doorway.y - 60 - camera.worldY) / camera.worldHeight) * bounds.height,
+      };
+    },
+    { hub, doorway },
+  );
+  expect(target.distance).toBeLessThanOrEqual(34);
+  expect(target.speed).toBeLessThan(5);
+  await page.mouse.click(target.x, target.y);
+  await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:host:resident:glint');
 });
 
 test('Crystal Cup Raceway explains a locked course and resumes at the saved hub', async ({
@@ -468,11 +897,20 @@ async function continueInMeadow(page: Page, picnicReady: boolean): Promise<void>
   await waitForNamedObject(page, MEADOW, PLAYER_NAME);
 }
 
+async function walkFromMeadowApproachToHub(page: Page): Promise<void> {
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForNamedObject(page, HUB, PLAYER_NAME);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+}
+
 async function enterHubFromMeadow(page: Page, picnicReady: boolean): Promise<void> {
   await continueInMeadow(page, picnicReady);
   const entrance = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.approach;
   await positionPlayer(page, MEADOW, entrance.x, entrance.y);
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await walkFromMeadowApproachToHub(page);
   await waitForNamedObject(page, HUB, PLAYER_NAME);
 }
 
@@ -566,6 +1004,40 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   // Bound setup, hand-in, return and cold Continue independently of racing.
   test.setTimeout(190_000);
   const { nova, tutorialGate, expandedRaceEntries } = RAINBOW_RUN_HUB_LAYOUT;
+  // Observe native sound output from the real tutorial route (not direct cue injection).
+  await page.addInitScript(() => {
+    const tones: { frequency: number; running: boolean }[] = [];
+    const played: { name: string; volume: number }[] = [];
+    const nativeOsc = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      const osc = nativeOsc.call(this);
+      const start = osc.start;
+      osc.start = (when = 0) => {
+        tones.push({ frequency: osc.frequency.value, running: this.state === 'running' });
+        return start.call(osc, when);
+      };
+      return osc;
+    };
+    const NativeAudio = window.Audio;
+    window.Audio = new Proxy(NativeAudio, {
+      construct(target, args) {
+        const element = Reflect.construct(target, args) as HTMLAudioElement;
+        if (
+          element.src.includes('/audio/sfx/world/race-') ||
+          element.src.includes('/audio/music/rainbow-run/')
+        ) {
+          element.addEventListener('playing', () =>
+            played.push({
+              name: decodeURIComponent(element.src.split('/').at(-1) ?? ''),
+              volume: element.volume,
+            }),
+          );
+        }
+        return element;
+      },
+    });
+    Object.assign(window, { novaSoundProbe: { tones, played } });
+  });
   await test.step(
     'Discover the locked gates and start Nova’s First Run',
     async () => {
@@ -597,7 +1069,69 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   await test.step(
     'Complete Nova’s First Run and verify the result',
     async () => {
-      await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');
+      await waitForRaceState(page, TUTORIAL, 'raceStarted');
+      await page.keyboard.down('ArrowRight');
+      try {
+        await page.keyboard.press('Space', { delay: 120 });
+        await waitForRaceState(page, TUTORIAL, 'raceFinished');
+        await waitForNamedObject(page, TUTORIAL, 'race-return-to-nova-touch-zone', {
+          polling: 150,
+        });
+      } finally {
+        await page.keyboard.up('ArrowRight');
+      }
+      const sound = () =>
+        page.evaluate(() => {
+          const w = window as unknown as {
+            novaSoundProbe: {
+              tones: { frequency: number; running: boolean }[];
+              played: { name: string; volume: number }[];
+            };
+            __UNICORN_VALLEY_DIAGNOSTICS__: {
+              sceneState(key: string): { racePlayerFinishPlace: number | null };
+            };
+          };
+          return {
+            ...w.novaSoundProbe,
+            place:
+              w.__UNICORN_VALLEY_DIAGNOSTICS__.sceneState('NovaTutorialRaceScene')
+                .racePlayerFinishPlace,
+          };
+        });
+      await expect
+        .poll(async () => {
+          const data = await sound();
+          const frequencies = data.tones
+            .filter((tone) => tone.running)
+            .map((tone) => tone.frequency);
+          const effects = data.played.filter((clip) => clip.volume > 0);
+          return {
+            countdown: frequencies.filter((f) => Math.abs(f - 740) < 0.01).length,
+            go: frequencies.filter((f) => Math.abs(f - 1040) < 0.01).length,
+            jump: effects.filter((clip) => clip.name === 'race-jump.mp3').length,
+            impact: effects.filter((clip) => clip.name === 'race-impact.mp3').length,
+            boost: effects.filter((clip) => clip.name === 'race-boost.mp3').length,
+            correctFinish:
+              effects.filter((clip) => clip.name === 'race-finish.mp3').length ===
+                (data.place === 1 ? 0 : 1) &&
+              frequencies.filter((f) => Math.abs(f - 1174.66) < 0.01).length ===
+                (data.place === 1 ? 1 : 0),
+            rankKnown: data.place !== null && data.place >= 1,
+            music: effects.some((clip) => clip.name === '08 - Speedy Sprints.mp3'),
+          };
+        })
+        .toEqual(
+          expect.objectContaining({
+            countdown: 3,
+            go: 1,
+            jump: 1,
+            impact: 1,
+            boost: 1,
+            rankKnown: true,
+            correctFinish: true,
+            music: true,
+          }),
+        );
       const tutorialSave = await readSave(page);
       expect(tutorialSave.activities.racesById[NOVA_TUTORIAL_RACE_ID]?.bestTimeMs).toBeGreaterThan(
         0,
@@ -689,35 +1223,238 @@ test('a fresh racing save unlocks Sunrise Sprint through Nova and resumes at Rai
   );
 });
 
-test('Nova’s gate points returning players to Picnic Hill and the route leads back to Meadow', async ({
-  page,
-}) => {
+async function expectDialogue(page: Page, scene: string, text: string): Promise<void> {
+  await expect
+    .poll(
+      async () =>
+        (await sceneObjects(page, scene)).find(
+          ({ name, visible }) => name === 'dialogue-production-body' && visible,
+        )?.text,
+    )
+    .toContain(text);
+}
+
+test('Nova’s gate and Sunny point returning players to Picnic Hill', async ({ page }) => {
+  await traceStoryRepairVoice(page);
   await enterHubFromMeadow(page, true);
   await expectNovaGateClue(page, 'Picnic Hill in Rainbow Meadow');
+  expect(
+    (await sceneObjects(page, HUB)).some(({ name }) => name === 'core-npc:nova:race-hub'),
+  ).toBe(false);
+  const host = RAINBOW_RUN_HUB_LAYOUT.host;
+  await positionPlayer(page, HUB, host.x, host.y);
+  await interact(page, HUB, 'Sunny', 'Talk');
+  await expectDialogue(page, HUB, 'Ask her to meet you here');
+  const hostPath = await expectStoryRepairVoice(
+    page,
+    'resident:sunny',
+    NOVA_STORY_COPY.picnicHostHint,
+  );
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, hostPath);
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, MEADOW, 'core-npc:nova:picnic');
 });
 
-test('a returning save hands in Nova’s race on Picnic Hill', async ({ page }) => {
-  // The full, real-time tutorial and the two picnic conversations share this journey budget.
-  test.setTimeout(60_000);
+test('Nova walks out of the picnic on invitation, persists the handoff and returns from her tutorial to the hub', async ({
+  page,
+}) => {
+  test.setTimeout(110_000);
+  await traceStoryRepairVoice(page);
   await continueInMeadow(page, true);
   await waitForNamedObject(page, MEADOW, 'core-npc:nova:picnic');
   const { x, y } = RAINBOW_MEADOW_LAYOUT.picnicHill.nova;
+  const picnic = () =>
+    sceneObjects(page, MEADOW).then((objects) =>
+      objects.find(({ name }) => name === 'core-npc:nova:picnic'),
+    );
+  expect((await picnic())?.y).toBeCloseTo(y + 4, 0);
+  await page.waitForTimeout(600);
+  expect((await picnic())?.y).toBeCloseTo(y + 4, 0);
   await positionPlayer(page, MEADOW, x + 100, y - 70);
-  await talkToNova(page, MEADOW, 3);
+  await interact(page, MEADOW, 'Nova');
+  await expectDialogue(page, MEADOW, 'lovely picnic');
+  const choicePath = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.picnicPrompt,
+    'choice',
+  );
+  await page.keyboard.press('2', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, choicePath);
+  await expectDialogue(page, MEADOW, 'No rush');
+  const noPath = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.picnicNo,
+    'choice-follow-up',
+  );
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, noPath);
+  expect((await readSave(page)).world.flags[NOVA_RACE_HUB_COMMITTED_FLAG]).not.toBe(true);
+  expect((await picnic())?.visible).toBe(true);
+  await interact(page, MEADOW, 'Nova');
+  await clickNamedObject(page, MEADOW, 'dialogue-production-choice-1');
+  await expectDialogue(page, MEADOW, 'Follow whenever');
+  const yesPath = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.picnicYes,
+    'choice-follow-up',
+  );
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, yesPath);
+  const departure = 'core-npc:nova:departing';
+  await waitForNamedObject(page, MEADOW, departure);
+  const moving = () =>
+    sceneObjects(page, MEADOW).then((objects) => objects.find(({ name }) => name === departure));
+  const initialX = (await moving())?.x ?? x;
+  await expect
+    .poll(async () => Math.abs(((await moving())?.x ?? initialX) - initialX))
+    .toBeGreaterThan(10);
+  expect((await readSave(page)).world.flags[NOVA_RACE_HUB_COMMITTED_FLAG]).toBe(true);
+  expect(await picnic()).toBeUndefined();
+  expect((await readSave(page)).quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]?.status).not.toBe(
+    'active',
+  );
+
+  // Cold Continue midway through the authored walk must retain the destination and one Nova.
+  await page.reload();
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, MEADOW, PLAYER_NAME);
+  expect(await picnic()).toBeUndefined();
+  const entrance = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.approach;
+  await positionPlayer(page, MEADOW, entrance.x, entrance.y);
+  await walkFromMeadowApproachToHub(page);
+  await waitForNamedObject(page, HUB, 'core-npc:nova:race-hub');
+  const nova = RAINBOW_RUN_HUB_LAYOUT.nova;
+  expect(
+    (await sceneObjects(page, HUB)).filter(({ name }) => name === 'core-npc:nova:race-hub'),
+  ).toHaveLength(1);
+  await positionPlayer(page, HUB, nova.x - 100, nova.y);
+  await talkToNova(page, HUB, 3);
   await page.keyboard.press('Enter', { delay: 120 });
   await waitForNamedObject(page, TUTORIAL, 'race-assistance-control');
   await runToFinish(page, TUTORIAL, 'race-return-to-nova-touch-zone');
   await clickNamedObject(page, TUTORIAL, 'race-return-to-nova-touch-zone');
-  await waitForNamedObject(page, MEADOW, 'core-npc:nova:picnic');
-  expect((await readSave(page)).profile.currentLocationId).toBe(RAINBOW_MEADOW_LOCATION_ID);
-  await talkToNova(page, MEADOW, 2);
+  await waitForNamedObject(page, HUB, 'core-npc:nova:race-hub');
+  const returned = await readSave(page);
+  expect(returned.profile.currentLocationId).toBe(RAINBOW_RUN_HUB_LOCATION_ID);
+  expect(returned.activities.racesById[NOVA_TUTORIAL_RACE_ID]?.bestTimeMs).toBeGreaterThan(0);
+  await positionPlayer(page, HUB, nova.x - 100, nova.y);
+  await talkToNova(page, HUB, 2);
   expect((await readSave(page)).world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG]).toBe(true);
-  await clickNamedObject(page, MEADOW, 'nova-race-decision-no');
+  await clickNamedObject(page, HUB, 'nova-race-decision-no');
   await expect
     .poll(async () =>
-      (await sceneObjects(page, MEADOW)).some(({ name }) => name === 'nova-race-decision'),
+      (await sceneObjects(page, HUB)).some(({ name }) => name === 'nova-race-decision'),
     )
     .toBe(false);
+});
+
+test('Clover’s real route card unlocks the untimed route and exactly one pennant, then Nova offers onward racing guidance', async ({
+  page,
+}) => {
+  test.setTimeout(130_000);
+  await traceStoryRepairVoice(page);
+  const save = createDefaultSave();
+  save.profile.name = 'Returning racer';
+  save.profile.currentLocationId = RAINBOW_MEADOW_LOCATION_ID;
+  save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
+  save.relationships.byCharacterId['character:nova'] = {
+    friendshipPoints: 5,
+    flags: [NOVA_COTTAGE_VISIT_SEEN_FLAG],
+  };
+  save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID] = {
+    status: 'completed',
+    currentStepId: null,
+    completedAt: save.lastSavedAt,
+  };
+  save.activities.racesById[SUNRISE_SPRINT_RACE_ID] = { bestTimeMs: 15420, ribbonIds: [] };
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, MEADOW, PLAYER_NAME);
+  await positionPlayer(page, MEADOW, 2200, 870);
+  await interact(page, MEADOW, 'Clover’s no-finish-line route card', 'Read');
+  const checkStep = (index: number) =>
+    expect
+      .poll(
+        async () =>
+          (await readSave(page)).quests.byQuestId[NOVA_NO_FINISH_LINE_QUEST_ID]?.currentStepId,
+      )
+      .toBe(getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, index));
+  await checkStep(0);
+  const entrance = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.approach;
+  const nova = RAINBOW_RUN_HUB_LAYOUT.nova;
+  const goToNova = async () => {
+    await positionPlayer(page, MEADOW, entrance.x, entrance.y);
+    await walkFromMeadowApproachToHub(page);
+    await waitForNamedObject(page, HUB, 'core-npc:nova:race-hub');
+    await positionPlayer(page, HUB, nova.x - 100, nova.y);
+    await interact(page, HUB, 'Nova');
+  };
+  await goToNova();
+  await expectDialogue(page, HUB, 'Clover’s map');
+  const cloverStart = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.clover[0],
+  );
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, cloverStart);
+  await checkStep(1);
+  expect((await sceneObjects(page, HUB)).some(({ name }) => name === 'nova-race-decision')).toBe(
+    false,
+  );
+  await page.keyboard.press('Escape', { delay: 120 });
+  await waitForNamedObject(page, MEADOW, PLAYER_NAME);
+  const route = [
+    { position: { x: 1770, y: 770 }, label: 'First untimed route flag', action: 'Loop around' },
+    {
+      position: RAINBOW_MEADOW_LAYOUT.picnicHill.noFinishLineLandmark,
+      label: 'Second untimed route flag',
+      action: 'Climb slowly',
+    },
+    {
+      position: { x: 1580, y: 565 },
+      label: 'Final untimed route flag',
+      action: 'Follow the curve',
+    },
+  ];
+  for (let i = 0; i < route.length; i++) {
+    const { position, label, action } = route[i];
+    await positionPlayer(page, MEADOW, position.x, position.y);
+    await interact(page, MEADOW, label, action);
+    await checkStep(i + 2);
+  }
+  await goToNova();
+  await expectDialogue(page, HUB, 'Friendship Route Pennant');
+  const cloverEnd = await expectStoryRepairVoice(page, 'character:nova', NOVA_STORY_COPY.clover[4]);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, cloverEnd);
+  const complete = await readSave(page);
+  expect(complete.quests.byQuestId[NOVA_NO_FINISH_LINE_QUEST_ID]?.status).toBe('completed');
+  expect(complete.world.flags[NOVA_NO_FINISH_LINE_COMPLETE_FLAG]).toBe(true);
+  expect(complete.inventory.itemQuantities[FRIENDSHIP_ROUTE_PENNANT_ITEM_ID]).toBe(1);
+  await interact(page, HUB, 'Nova');
+  await expectDialogue(page, HUB, 'Crystal Cascade is open');
+  const sunrisePath = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.sunriseComplete,
+  );
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, sunrisePath);
+  expect((await sceneObjects(page, HUB)).some(({ name }) => name === 'nova-race-decision')).toBe(
+    false,
+  );
+  expect((await readSave(page)).inventory.itemQuantities[FRIENDSHIP_ROUTE_PENNANT_ITEM_ID]).toBe(1);
 });

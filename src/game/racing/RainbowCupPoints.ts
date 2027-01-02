@@ -79,6 +79,25 @@ export function hasCupRaceWin(save: SaveGame, series: RaceHubCup, courseId: stri
   return readStage(save, series, courseId)?.[0] === POINTS_BY_PLACE[0];
 }
 
+/** Best recorded Cup-race placement. Trail scores and the legacy synthetic tutorial
+ * standing are not race placements and are intentionally excluded. */
+export function getCupRaceBestPlace(
+  save: SaveGame,
+  series: RaceHubCup,
+  courseId: string,
+): number | null {
+  if (
+    courseId === NOVA_TUTORIAL_RACE_ID ||
+    Object.values(RIDER_CUP_EVENT_IDS).some((id) => id === courseId) ||
+    !(RACE_HUB_CUPS[series].courseIds as readonly string[]).includes(courseId)
+  ) {
+    return null;
+  }
+  const points = readStage(save, series, courseId)?.[0];
+  const place = POINTS_BY_PLACE.findIndex((value) => value === points);
+  return place < 0 ? null : place + 1;
+}
+
 export function trailPlace(trail: RiderTrailKey, collected: number): number {
   return 1 + TRAIL_RIVAL_POINTS[trail].filter((score) => score > collected).length;
 }

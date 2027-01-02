@@ -1,3 +1,8 @@
+import {
+  residentLayers,
+  residentTouchArea,
+  RIPPLE_IDLE_TEXTURE,
+} from '../population/ResidentPresentation';
 import Phaser from 'phaser';
 import type { SecretDiscoveryDefinition } from '../../content/r4Secrets';
 import {
@@ -7,12 +12,12 @@ import {
   RIPPLE_CHARACTER_ID,
 } from '../../content/r5CrystalBrookStory';
 import { SecretDiscoveryService } from '../discovery/SecretDiscoveryService';
+import { getWalkableWorldPlayer } from '../player/PlayerEntity';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { createResidentAppearanceSprite } from '../population/SupportingResidentArt';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { createResidentNameTag } from '../ui/CharacterNameTag';
-import { CRYSTAL_BROOK_MAP } from '../world/CrystalBrookMap';
+import { CRYSTAL_BROOK_RIPPLE_OVERLOOK as overlook } from '../world/CrystalBrookMap';
 import { worldDepthForY } from '../world/WorldDepth';
 import { startRippleConversation } from './WorldStoryConversations';
 
@@ -27,18 +32,13 @@ interface SecretMarker {
 
 interface BrookStoryState {
   scene: Phaser.Scene;
-  ripple: Phaser.GameObjects.Container | null;
+  ripple: Phaser.GameObjects.Container;
+  sprite: Phaser.GameObjects.Sprite;
+  player: Phaser.GameObjects.Sprite | undefined;
+  targetsDirty: boolean;
   markers: Map<SecretDiscoveryDefinition['id'], SecretMarker>;
   revealedPath: Phaser.GameObjects.Container | null;
   restoredSong: Phaser.GameObjects.Container | null;
-}
-
-function getRipplePosition(): { x: number; y: number } {
-  const point = CRYSTAL_BROOK_MAP.npcVisitPoints.find(({ id }) => id === 'brook-overlook');
-  if (!point) {
-    throw new Error('Ripple requires the Crystal Brook overlook visit point.');
-  }
-  return point.position;
 }
 
 export class CrystalBrookStoryWorldManager {
@@ -60,33 +60,20 @@ export class CrystalBrookStoryWorldManager {
     const state = this.ensureState(scene);
     this.refreshSecrets(state);
     this.refreshWorldState(state);
-    this.syncInteractionTargets(state);
+    if (state.targetsDirty) this.syncInteractionTargets(state);
+    const dx = (state.player?.x ?? 0) - overlook.x;
+    if (Math.abs(dx) > 25) state.sprite.setFlipX(dx < 0);
   }
 
   private ensureState(scene: Phaser.Scene): BrookStoryState {
-    if (this.state?.scene === scene) {
+    if (this.state?.scene === scene && this.state.ripple.active) {
       return this.state;
     }
 
     this.clearState();
-    this.state = {
+    const sprite = createResidentAppearanceSprite(
       scene,
-      ripple: null,
-      markers: new Map(),
-      revealedPath: null,
-      restoredSong: null,
-    };
-    this.createRipple(this.state);
-    return this.state;
-  }
-
-  private createRipple(state: BrookStoryState): void {
-    const position = getRipplePosition();
-    // Ripple now uses the same production unicorn anatomy, pose and texture
-    // pipeline as all supporting residents. No separate ellipse-body NPC.
-    const ripple = createResidentAppearanceSprite(
-      state.scene,
-      'crystal-brook:ripple:idle',
+      RIPPLE_IDLE_TEXTURE,
       'crystal-brook:ripple:unicorn',
       {
         bodyColour: 'sky',
@@ -100,27 +87,21 @@ export class CrystalBrookStoryWorldManager {
         accessory: 'none',
       },
     );
-    const shadow = state.scene.add.ellipse(0, 19, 125, 24, 0x486f65, 0.28);
-    const shimmer = state.scene.add.ellipse(12, -20, 77, 62, 0xb5f8e9, 0.08);
-    state.ripple = state.scene.add
-      .container(position.x, position.y, [
-        shadow,
-        shimmer,
-        ripple,
-        createResidentNameTag(state.scene, 'Ripple', -ripple.displayHeight / 2 - 3, 0x91dde6),
-      ])
+    const ripple = scene.add
+      .container(overlook.x, overlook.y, residentLayers(sprite, 'Ripple', 0x91dde6))
       .setName(PRESENTATION_NAME)
-      .setDepth(worldDepthForY(position.y, 0.46));
-
-    state.scene.tweens.add({
-      targets: shimmer,
-      alpha: { from: 0.05, to: 0.2 },
-      scale: { from: 0.96, to: 1.08 },
-      duration: 1850,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.InOut',
-    });
+      .setDepth(worldDepthForY(overlook.y, 0.46));
+    this.state = {
+      scene,
+      sprite,
+      ripple,
+      player: getWalkableWorldPlayer(scene)?.sprite,
+      targetsDirty: true,
+      markers: new Map(),
+      revealedPath: null,
+      restoredSong: null,
+    };
+    return this.state;
   }
 
   private refreshSecrets(state: BrookStoryState): void {
@@ -134,12 +115,14 @@ export class CrystalBrookStoryWorldManager {
       if (!availableIds.has(id) || !marker.container.active) {
         marker.container.destroy(true);
         state.markers.delete(id);
+        state.targetsDirty = true;
       }
     }
 
     for (const definition of available) {
       if (!state.markers.has(definition.id)) {
         state.markers.set(definition.id, this.createSecretMarker(state.scene, definition));
+        state.targetsDirty = true;
       }
     }
   }
@@ -177,21 +160,27 @@ export class CrystalBrookStoryWorldManager {
   }
 
   private syncInteractionTargets(state: BrookStoryState): void {
-    const targets: InteractionTarget[] = [];
-    const ripplePosition = getRipplePosition();
-    if (state.ripple?.active) {
-      targets.push({
+    state.targetsDirty = false;
+    const targets: InteractionTarget[] = [
+      {
         id: 'interaction:crystal-brook-ripple',
         label: 'Ripple',
         actionLabel: 'Talk',
         actionKind: 'talk',
-        position: ripplePosition,
+        position: overlook,
+        // At tap time, come alongside on the nearer bank. A head-on
+        // approach put the player's name across her legs in conversation.
+        approachPosition: () => ({
+          x: overlook.x + ((state.player?.x ?? 0) > overlook.x ? 119 : -119),
+          y: overlook.y - 18,
+        }),
+        directArea: residentTouchArea(state.sprite),
         interactionRadius: 150,
         priority: 30,
-        visible: () => state.ripple?.active === true,
+        visible: () => state.ripple.active,
         result: { type: 'callback', activate: () => this.openRippleStory(state.scene) },
-      });
-    }
+      },
+    ];
 
     for (const marker of state.markers.values()) {
       const { definition } = marker;
@@ -318,7 +307,7 @@ export class CrystalBrookStoryWorldManager {
       return;
     }
     getSceneInteractionRegistry(this.state.scene).clearOwner(REGISTRY_OWNER);
-    this.state.ripple?.destroy(true);
+    this.state.ripple.destroy(true);
     for (const marker of this.state.markers.values()) {
       marker.container.destroy(true);
     }

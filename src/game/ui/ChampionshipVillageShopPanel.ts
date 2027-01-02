@@ -91,7 +91,7 @@ export class ChampionshipVillageShopPanel {
     this.text(
       centre,
       107,
-      this.openShop === 'cafe' ? 'Victory Café' : 'Customise your Unicart',
+      this.openShop === 'cafe' ? 'Cardamom’s treats' : 'Customise your Unicart',
       36,
       'championship-shop-title',
     );

@@ -1,3 +1,4 @@
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { nextStep, practiceRow, type PracticeStep } from './TablePractice';
 import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import { type Brush, dartBoard } from './ArcadeArt';
@@ -195,6 +196,7 @@ export class LanternDartsScene extends ArcadeChallengeScene {
     this.tosses.push(target);
     const gained = scoreLanternDart(target, DART_ROUNDS[this.step], this.tosses.length - 1);
     this.score += gained;
+    playActivitySfx(gained > 0 ? 'table-score' : 'table-tap');
     if (this.tosses.length >= LANTERN_TOSSES) {
       this.finish(
         this.score,

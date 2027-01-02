@@ -1,7 +1,23 @@
 import { REEL_CABINETS } from '../minigames/StarlightReelsRules';
+import type { SaveGame } from '../save/saveSchema';
 import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './MapTraversal';
 
 export type ArcadeFloor = 'ground' | 'upper';
+
+export const STARLIGHT_ARCADE_UPPER_FLOOR_FLAG = 'flag:starlight-arcade-last-floor-upper';
+
+export function rememberedArcadeFloor(save: SaveGame): ArcadeFloor {
+  return save.world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG] ? 'upper' : 'ground';
+}
+
+/** A new/old adventure starts downstairs; only an actual stair transition changes the memory. */
+export function withRememberedArcadeFloor(save: SaveGame, floor: ArcadeFloor): SaveGame {
+  if (rememberedArcadeFloor(save) === floor) return save;
+  const flags = { ...save.world.flags };
+  if (floor === 'upper') flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG] = true;
+  else delete flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG];
+  return { ...save, world: { ...save.world, flags } };
+}
 
 export interface ArcadeBay extends MapPoint {
   id: string;
@@ -218,19 +234,27 @@ export const STARLIGHT_ARCADE_VISITORS = [
     id: 'resident:poppy',
     x: 622,
     y: 1329,
+    approach: { x: 718, y: 1329 },
     line: 'I like watching the pearl go splash when I miss.',
   },
-  { id: 'resident:milo', x: 1832, y: 644, line: 'I saw three matching moons on the reels!' },
+  {
+    id: 'resident:milo',
+    x: 1832,
+    y: 644,
+    approach: { x: 1736, y: 644 },
+    line: 'I saw three matching moons on the reels!',
+  },
   {
     id: 'resident:sandy',
     x: 2428,
     y: 1166,
+    approach: { x: 2428, y: 1262 },
     line: 'Try bouncing your puck off the side rail to get around the Harbour Keeper!',
   },
 ] as const;
 export const STARLIGHT_ARCADE_BENCHES = [
   { id: 'skill-seat', x: 354, y: 1306, width: 178, height: 61 },
-  { id: 'maze-seat', x: 410, y: 467, width: 152, height: 59 },
+  { id: 'maze-seat', x: 410, y: 492, width: 152, height: 59 },
   { id: 'foyer-seat', x: 2260, y: 1490, width: 212, height: 61 },
 ] as const;
 
@@ -260,14 +284,6 @@ export function arcadeVendingApproach(
 ): MapPoint {
   return { x: machine.x, y: machine.y + machine.height / 2 + 40 };
 }
-
-export const STARLIGHT_MAZE_CHART = {
-  id: 'moonlight-chart',
-  x: 400,
-  y: 282,
-  width: 152,
-  height: 84,
-} as const;
 
 export const STARLIGHT_ARCADE_GAME_BAYS = [
   {
@@ -314,8 +330,10 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
 export const CROSSING_CABINET = {
   id: 'critter-crossing',
   title: 'Critter Crossing',
-  display: { x: 1140, y: 920, width: 190, height: 112 },
-  approach: { x: 1140, y: 1076 },
+  // The former decorative Moon Map stood here in the Maze Nook. The cabinet
+  // fills that bay, not the central circulation aisle; its foot stays below the wall.
+  display: { x: 400, y: 320, width: 190, height: 112 },
+  approach: { x: 400, y: 420 },
 } as const;
 export const STARLIGHT_ARCADE_CABINETS = [
   CROSSING_CABINET,
@@ -350,17 +368,35 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
     {
       id: 'lower-stairwell',
       x: STARLIGHT_ARCADE_STAIRS.ground.x,
-      y: 267,
-      width: 198,
-      height: 66,
+      // The painted lower stair shell is 264px wide. Fill its entire back
+      // against the wall, not just the old narrower central tread.
+      y: 245,
+      width: 264,
+      height: 110,
     },
+    // Both painted rails block side approaches, while the centre remains an
+    // open walk-through threshold reached from the lobby in front.
+    ...[-1, 1].map((side) => ({
+      id: `lower-stair-rail:${side}`,
+      x: STARLIGHT_ARCADE_STAIRS.ground.x + side * 118,
+      y: 325,
+      width: 28,
+      height: 58,
+    })),
     ...STARLIGHT_ARCADE_CABINETS.map(({ id, display }) => ({ id, ...display })),
     ...STARLIGHT_ARCADE_BENCHES,
     ...STARLIGHT_ARCADE_VENDING,
-    STARLIGHT_MAZE_CHART,
     { id: STARLIGHT_PRIZE_COUNTER.id, ...STARLIGHT_PRIZE_COUNTER.display },
   ],
 };
+
+// Exclusive upstairs visitors stand in the central aisle between the tee
+// approaches. Their dedicated clear standing spots remain away from the stairs.
+export const STARLIGHT_GOLF_VISITORS = [
+  { id: 'resident:birdie', x: 1190, y: 580, approach: { x: 1286, y: 580 } },
+  { id: 'resident:dimple', x: 1530, y: 960, approach: { x: 1434, y: 960 } },
+  { id: 'resident:caddie', x: 1530, y: 250, approach: { x: 1434, y: 250 } },
+] as const;
 
 export const STARLIGHT_ARCADE_UPPER_MAP: TraversalMapDefinition = {
   ...BUILDING,
@@ -369,7 +405,21 @@ export const STARLIGHT_ARCADE_UPPER_MAP: TraversalMapDefinition = {
     ...OUTER_WALLS,
     { id: 'front-wall', x: CENTRE, y: 1594, width: 2516, height: 66 },
     ...STARLIGHT_ARCADE_BAYS.upper.flatMap(arcadeBayWalls),
-    { id: 'upper-stairwell', x: STARLIGHT_ARCADE_STAIRS.upper.x, y: 1556, width: 198, height: 52 },
+    { id: 'upper-stairwell', x: STARLIGHT_ARCADE_STAIRS.upper.x, y: 1556, width: 246, height: 52 },
+    ...[-1, 1].map((side) => ({
+      id: `upper-stair-rail:${side}`,
+      x: STARLIGHT_ARCADE_STAIRS.upper.x + side * 110,
+      y: 1510,
+      width: 26,
+      height: 56,
+    })),
     ...STARLIGHT_GOLF_HOLES,
+    ...STARLIGHT_GOLF_VISITORS.map(({ id, x, y }) => ({
+      id: `golf-visitor:${id}`,
+      x,
+      y,
+      width: 70,
+      height: 52,
+    })),
   ],
 };

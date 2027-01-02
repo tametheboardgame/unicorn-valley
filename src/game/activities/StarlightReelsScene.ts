@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import {
   getReelCabinet,
@@ -9,9 +10,9 @@ import {
   reelFrame,
   reelWindow,
 } from '../minigames/StarlightReelsRules';
+import { type Brush, box, dot, gradient, line, night } from './ArcadeArt';
 import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
-import { type Brush, box, dot, night, gradient, line } from './ArcadeArt';
-import { border, reelSymbol, highlightReelRows } from './CabinetArt';
+import { border, highlightReelRows, reelSymbol } from './CabinetArt';
 export const STARLIGHT_REELS_CONTRACT = arcadeChallengeContract('StarlightReelsScene');
 type Cell = { mark: Phaser.GameObjects.Image; name: Phaser.GameObjects.Text };
 export class StarlightReelsScene extends ArcadeChallengeScene {
@@ -27,6 +28,7 @@ export class StarlightReelsScene extends ArcadeChallengeScene {
       primaryDirection: 'down',
       startLabel: 'Spin reels',
       inlineResult: true,
+      gameplayAudio: true,
       accent: 0xec79b1,
       introduction: 'Match three across. Each matching row scores 2.',
       instructions: 'Tap Stop or press S to match three across.',
@@ -116,10 +118,12 @@ export class StarlightReelsScene extends ArcadeChallengeScene {
   protected onAction() {
     this.stopped.push(reelWindow(this.elapsed, this.stopped.length, this.difficulty.stepMs));
     if (this.stopped.length < REEL_COUNT) {
+      playActivitySfx('mechanical-spin');
       this.next();
       return;
     }
     const n = matchingReelRows(this.stopped).length;
+    if (!n) playActivitySfx('mechanical-spin');
     this.finish(
       n * 2,
       n ? `Matched ${n} of 3 rows!` : 'No rows matched. Line up three across.',

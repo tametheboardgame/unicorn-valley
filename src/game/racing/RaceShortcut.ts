@@ -28,7 +28,10 @@ export const MOONCAP_TRAIL_ROOT_HOP_SHORTCUT: RaceShortcutDefinition = {
   entryStartProgress: 1450,
   entryEndProgress: 1580,
   minimumAirborneHeight: 30,
-  progressSkip: 340,
+  // The original 340-unit hop deposited most valid jumps too near the
+  // Twisting root to land and jump again. Keep the shortcut worthwhile,
+  // but leave an actual run-up to the next unchanged obstacle.
+  progressSkip: 200,
 };
 
 export function getRaceShortcut(courseId: string): RaceShortcutDefinition | null {

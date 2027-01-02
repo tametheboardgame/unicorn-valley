@@ -1,29 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { kartOpponentSteering, GRAND_PRIX_LENGTH } from './GrandFinalKart';
-import {
-  blendRaceColour,
-  grandFinalThemeBlend,
-  LAND_DUCK_GATES,
-  sampleGrandFinalLand,
-  grandFinalLandPace,
-} from './GrandFinalTerrain';
-import { sampleSurfSurface } from './SurfWave';
-import { createRaceRunState } from './RaceRun';
-import { surfRaceMovement } from './SurfRacePhysics';
+import { grandFinalDiagnosticRun } from '../testing/GrandFinalPreview';
+import { GRAND_PRIX_LENGTH, kartOpponentSteering } from './GrandFinalKart';
 import {
   canGrandFinalCrestJump,
   createGrandFinalRun,
-  getGrandFinalStandings,
   GRAND_FINAL_LAND,
   GRAND_FINAL_LAND_LENGTH,
   GRAND_FINAL_LENGTH,
-  GRAND_FINAL_SURF,
   GRAND_FINAL_STEP,
+  GRAND_FINAL_SURF,
+  getGrandFinalStandings,
+  grandFinalPlayerSoundCues,
   grandFinalProgress,
   NEUTRAL_GRAND_FINAL_INPUT,
   settleGrandFinalAtFinish,
   stepGrandFinal,
 } from './GrandFinalRun';
+import {
+  blendRaceColour,
+  grandFinalLandPace,
+  grandFinalThemeBlend,
+  LAND_DUCK_GATES,
+  sampleGrandFinalLand,
+} from './GrandFinalTerrain';
+import { createRaceRunState } from './RaceRun';
+import { surfRaceMovement } from './SurfRacePhysics';
+import { sampleSurfSurface } from './SurfWave';
 
 /** Equal-start surf fixtures at different phases of the continuously rolling waves. */
 function simulateSurf(startSeconds: number, crestStrategy: boolean) {
@@ -232,5 +234,122 @@ describe('Continuous Grand Final', () => {
     const times = standings.map(({ racer }) => racer.finishTimeSeconds);
     expect(times).toEqual([...times].sort((a, b) => (a ?? 0) - (b ?? 0)));
     expect(stepGrandFinal(run, NEUTRAL_GRAND_FINAL_INPUT)).toBe(run);
+  });
+});
+
+describe('Grand Final actual player sound transitions', () => {
+  it('fires a jump, obstacle and boost only on the corresponding accepted movement changes', () => {
+    const prior = createGrandFinalRun().racers[0];
+    const jumped = {
+      ...prior,
+      run: { ...prior.run, movement: { ...prior.run.movement, grounded: false } },
+    };
+    expect(grandFinalPlayerSoundCues(prior, jumped)).toEqual(['race-jump']);
+    expect(grandFinalPlayerSoundCues(jumped, jumped)).toEqual([]);
+    const hit = {
+      ...jumped,
+      run: {
+        ...jumped.run,
+        hitObstacleIds: ['obstacle:example'],
+        activeBoostZoneId: 'boost:example',
+      },
+    };
+    expect(grandFinalPlayerSoundCues(jumped, hit)).toEqual(['race-impact', 'race-boost']);
+    expect(grandFinalPlayerSoundCues(hit, hit)).toEqual([]);
+    const duck = { ...prior, hitDuckGates: ['gate:example'] };
+    expect(grandFinalPlayerSoundCues(prior, duck)).toEqual(['race-impact']);
+  });
+  it('plays a surf landing and trick boost once, and a wet kart skid/boost only on new events', () => {
+    const prior = createGrandFinalRun().racers[0];
+    const water = createRaceRunState(GRAND_FINAL_SURF);
+    if (!water.surf) throw new Error('Expected surf state');
+    const flying = {
+      ...prior,
+      discipline: 'surf' as const,
+      run: { ...water, surf: { ...water.surf, grounded: false } },
+    };
+    const landed = {
+      ...flying,
+      run: { ...water, surf: { ...water.surf, grounded: true, trickCount: 1 } },
+    };
+    expect(grandFinalPlayerSoundCues(flying, landed)).toEqual(['surf-splash', 'race-boost']);
+    expect(grandFinalPlayerSoundCues(landed, landed)).toEqual([]);
+    const kart = { ...prior, discipline: 'kart' as const };
+    const wet = { ...kart, kart: { ...kart.kart, slippery: true, usedBoosts: [1] } };
+    expect(grandFinalPlayerSoundCues(kart, wet)).toEqual(['race-boost', 'kart-skid']);
+    expect(grandFinalPlayerSoundCues(wet, wet)).toEqual([]);
+    expect(grandFinalPlayerSoundCues(landed, kart)).toEqual([]);
+    expect(grandFinalPlayerSoundCues({ ...prior, finishTimeSeconds: 1 }, prior)).toEqual([]);
+  });
+});
+
+describe('Adventure snack pace in the Grand Final', () => {
+  it('speeds only the player gallop, with no change to jump height, NPCs or the kart', () => {
+    const base = createGrandFinalRun();
+    const controls = { ...NEUTRAL_GRAND_FINAL_INPUT, throttle: 1 };
+    const plain = stepGrandFinal(base, controls);
+    const boosted = stepGrandFinal(base, { ...controls, snackPaceMultiplier: 1.18 });
+    expect(boosted.racers[0].run.movement.progress).toBeCloseTo(
+      plain.racers[0].run.movement.progress * 1.18,
+    );
+    expect(boosted.racers[0].run.movement.jumpOffset).toBe(plain.racers[0].run.movement.jumpOffset);
+    const jumping = { ...controls, jump: true };
+    expect(stepGrandFinal(base, jumping)).toEqual(
+      stepGrandFinal(base, { ...jumping, snackPaceMultiplier: 1.18 }),
+    );
+    expect(boosted.racers.slice(1)).toEqual(plain.racers.slice(1));
+    const kart = {
+      ...base,
+      racers: base.racers.map((racer) => ({ ...racer, discipline: 'kart' as const })),
+    };
+    expect(stepGrandFinal(kart, controls)).toEqual(
+      stepGrandFinal(kart, { ...controls, snackPaceMultiplier: 1.18 }),
+    );
+  });
+  it('increases actual surf progress without altering NPC steps', () => {
+    const base = createGrandFinalRun();
+    const surf = {
+      ...base,
+      racers: base.racers.map((racer) => ({
+        ...racer,
+        discipline: 'surf' as const,
+        run: createRaceRunState(GRAND_FINAL_SURF),
+      })),
+    };
+    const controls = { ...NEUTRAL_GRAND_FINAL_INPUT, throttle: 1 };
+    let plain = surf,
+      boosted = surf;
+    for (let i = 0; i < 60; i++) {
+      plain = stepGrandFinal(plain, controls) as typeof surf;
+      boosted = stepGrandFinal(boosted, { ...controls, snackPaceMultiplier: 1.18 }) as typeof surf;
+    }
+    expect(boosted.racers[0].run.movement.progress).toBeGreaterThan(
+      plain.racers[0].run.movement.progress,
+    );
+    expect(boosted.racers.slice(1)).toEqual(plain.racers.slice(1));
+  });
+});
+
+describe('PT49/50 diagnostic race starts use the actual solver', () => {
+  it('normal gallop and kart starts remain unchanged, only compatible explicit fixtures move the start', () => {
+    const gallop = createGrandFinalRun();
+    const kart = createGrandFinalRun('You', 0xbc8ad0, true);
+    expect(grandFinalDiagnosticRun(gallop, undefined)).toBe(gallop);
+    expect(grandFinalDiagnosticRun(gallop, 'near-kart-pad')).toBe(gallop);
+    expect(grandFinalDiagnosticRun(kart, 'near-surf-changeover')).toBe(kart);
+    let near = grandFinalDiagnosticRun(gallop, 'near-surf-changeover');
+    expect(near.racers.every((r) => r.discipline === 'gallop')).toBe(true);
+    for (let i = 0; i < 60; i++)
+      near = stepGrandFinal(near, { ...NEUTRAL_GRAND_FINAL_INPUT, throttle: 1 });
+    expect(near.racers.every((r) => r.discipline === 'surf' && r.run.surf)).toBe(true);
+    expect(near.racers.every((r) => r.splitSeconds.length === 1)).toBe(true);
+    let hit = grandFinalDiagnosticRun(kart, 'near-kart-pad'),
+      miss = grandFinalDiagnosticRun(kart, 'near-kart-pad-miss');
+    for (let i = 0; i < 120; i++) {
+      hit = stepGrandFinal(hit, NEUTRAL_GRAND_FINAL_INPUT);
+      miss = stepGrandFinal(miss, NEUTRAL_GRAND_FINAL_INPUT);
+    }
+    expect(hit.racers[0].kart.usedBoosts).toEqual([0]);
+    expect(miss.racers[0].kart.usedBoosts).toEqual([]);
   });
 });

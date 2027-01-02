@@ -11,6 +11,7 @@ import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { drawUiPanel, drawUiPanelShadow } from '../ui/UiPrimitives';
 import { UI_COLOURS, UI_FONT } from '../ui/uiTheme';
 import { fitDialoguePortrait } from './DialoguePortraitArt';
+import { DialogueVoicePlayback } from './DialogueVoicePlayback';
 
 type CoreNpcId = 'nova' | 'willow' | 'pip' | 'pebble' | 'lumi' | 'marigold';
 type DialogueLayout = 'compact' | 'expanded';
@@ -122,6 +123,7 @@ function drawRoundedControlShadow(
 }
 
 export class DialogueCard {
+  private readonly voicePlayback = new DialogueVoicePlayback(getVerticalSliceAudio());
   private readonly dimmer: Phaser.GameObjects.Rectangle;
   private readonly panelShadow: Phaser.GameObjects.Graphics;
   private readonly panel: Phaser.GameObjects.Graphics;
@@ -138,6 +140,7 @@ export class DialogueCard {
   private readonly continueLabel: Phaser.GameObjects.Text;
   private readonly advanceIndicator: Phaser.GameObjects.Text;
   private readonly unsubscribeAccessibility: () => void;
+  private readonly fixedScreenLayer: Phaser.GameObjects.Container | null;
   private portraitSprite: Phaser.GameObjects.Sprite | null = null;
   private portraitSpeakerId: string | null = null;
   private requestedPortraitSpeakerId: string | null = null;
@@ -320,6 +323,42 @@ export class DialogueCard {
       onAdvance?.();
     });
 
+    // The expanded card uses logical screen pixels. A wider world camera
+    // (e.g. the Rainbow Run plaza at 0.8) must not shrink or move speech,
+    // portraits or hit areas. The single inverse transform preserves the
+    // existing layout and native child input; the world camera stays intact.
+    const camera = scene.cameras.main;
+    const inverseZoom = 1 / camera.zoom;
+    this.fixedScreenLayer =
+      camera.zoom === 1
+        ? null
+        : scene.add
+            .container(
+              camera.width * camera.originX * (1 - inverseZoom),
+              camera.height * camera.originY * (1 - inverseZoom),
+            )
+            .setName('dialogue-production-screen-layer')
+            .setScrollFactor(0)
+            .setScale(inverseZoom)
+            .setDepth(131);
+    this.attachToFixedScreen(
+      this.dimmer,
+      this.panelShadow,
+      this.panel,
+      this.speakerRibbon,
+      this.portraitHalo,
+      this.portrait,
+      this.portraitLetter,
+      this.speakerName,
+      this.modeHint,
+      this.body,
+      this.continueShadow,
+      this.continueSurface,
+      this.continueButton,
+      this.continueLabel,
+      this.advanceIndicator,
+    );
+
     this.unsubscribeAccessibility = getBrowserAccessibilitySettingsStore().subscribe(
       ({ reducedMotion }) => {
         if (!reducedMotion) {
@@ -340,14 +379,12 @@ export class DialogueCard {
     node: DialogueNode,
     speakerName: string,
     onChoice: (choice: DialogueChoice) => void,
-    voicePath: string | null = null,
+    voicePath: string | null | Promise<string | null> = null,
   ): void {
     this.clearChoices();
     this.setBaseVisible(true);
     this.speakerName.setText(speakerName);
-    const audio = getVerticalSliceAudio();
-    audio.stopVoice();
-    if (!voicePath || !audio.playVoice(voicePath)) audio.playNpcReaction(node.speakerId, 'talk');
+    this.voicePlayback.show(node.speakerId, voicePath);
 
     // Ordinary conversations now keep one stable geometry from first line to final Done state.
     // Short copy intentionally leaves breathing room instead of shrinking the panel mid-conversation.
@@ -383,7 +420,7 @@ export class DialogueCard {
   }
 
   public hide(): void {
-    getVerticalSliceAudio().stopVoice();
+    this.voicePlayback.cancel();
     this.portraitRequestId += 1;
     this.requestedPortraitSpeakerId = null;
     this.stopAdvanceMotion();
@@ -394,7 +431,7 @@ export class DialogueCard {
   }
 
   public destroy(): void {
-    getVerticalSliceAudio().stopVoice();
+    this.voicePlayback.cancel();
     this.unsubscribeAccessibility();
     this.portraitRequestId += 1;
     this.requestedPortraitSpeakerId = null;
@@ -419,6 +456,13 @@ export class DialogueCard {
     this.continueButton.destroy();
     this.continueLabel.destroy();
     this.advanceIndicator.destroy();
+    this.fixedScreenLayer?.destroy();
+  }
+
+  private attachToFixedScreen(...objects: Phaser.GameObjects.GameObject[]): void {
+    if (!this.fixedScreenLayer) return;
+    this.fixedScreenLayer.add(objects);
+    this.fixedScreenLayer.sort('depth');
   }
 
   private applyLayout(layout: DialogueLayout): void {
@@ -549,6 +593,7 @@ export class DialogueCard {
         }
         this.portraitSpeakerId = speakerId;
         this.layoutPortraitSprite(coreNpcId);
+        this.attachToFixedScreen(this.portraitSprite);
       })
       .catch(() => {
         // The readable fallback portrait remains in place if optional production art cannot load.
@@ -674,6 +719,7 @@ export class DialogueCard {
       });
       button.on('pointerup', () => surface.setAlpha(1));
       this.choiceObjects.push(shadow, surface, button, label);
+      this.attachToFixedScreen(shadow, surface, button, label);
     });
   }
 

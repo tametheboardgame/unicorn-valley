@@ -652,7 +652,8 @@ export function isInteractionTargetEligible(
   target: InteractionTarget,
 ): boolean {
   return (
-    target.activationMode !== 'automatic' && isInteractionTargetInRange(playerPosition, target)
+    (target.activationMode === undefined || target.activationMode === 'explicit') &&
+    isInteractionTargetInRange(playerPosition, target)
   );
 }
 
@@ -662,6 +663,15 @@ export function isAutomaticInteractionTargetEligible(
 ): boolean {
   return (
     target.activationMode === 'automatic' && isInteractionTargetInRange(playerPosition, target)
+  );
+}
+
+export function isWalkThroughInteractionTargetEligible(
+  playerPosition: MapPoint,
+  target: InteractionTarget,
+): boolean {
+  return (
+    target.activationMode === 'walk-through' && isInteractionTargetInRange(playerPosition, target)
   );
 }
 
@@ -743,6 +753,17 @@ export function selectAutomaticInteractionTarget(
 ): InteractionTarget | null {
   return (
     scoreEligibleTargets(playerPosition, targets, isAutomaticInteractionTargetEligible)[0]
+      ?.target ?? null
+  );
+}
+
+/** Only a crossing tracker may supply candidates here; no explicit prompt can fire a door. */
+export function selectWalkThroughInteractionTarget(
+  playerPosition: MapPoint,
+  targets: readonly InteractionTarget[],
+): InteractionTarget | null {
+  return (
+    scoreEligibleTargets(playerPosition, targets, isWalkThroughInteractionTargetEligible)[0]
       ?.target ?? null
   );
 }

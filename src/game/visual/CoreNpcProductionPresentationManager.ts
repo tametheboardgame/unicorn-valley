@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { MARIGOLD_CHARACTER_ID } from '../../content/r4PicnicEvent';
 import { isPipIntroduced, PIP_POSITION } from '../intro/PipIntro';
 import { isJustGamesOpen } from '../minigames/MiniGameSession';
+import { isInteractionModalActive } from '../interaction/InteractionModalState';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { SUPPORTING_RESIDENT_ART_LAYOUT } from '../population/SupportingResidentArt';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -17,7 +18,7 @@ import { RAINBOW_MEADOW_LAYOUT } from '../world/RainbowMeadowMap';
 import { SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
 import { worldDepthForY } from '../world/WorldDepth';
 import { addCoreNpcIdleTween, createCoreNpcSprite } from './CoreNpcProductionArt';
-import { createNovaPresentationSprite } from './NovaPresentation';
+import { createNovaPresentationSprite, ensureNovaPresentationTexture } from './NovaPresentation';
 import {
   createVillageCoreResidentSprite,
   type VillageCoreResidentId,
@@ -67,6 +68,7 @@ export class CoreNpcProductionPresentationManager {
   private readonly presenceService = new CoreNpcPresenceService(getBrowserSaveService());
   private readonly presenceRefresh = new RefreshThrottle(NOVA_PRESENCE_REFRESH_MS);
   private novaArea: NovaPresenceArea = 'rainbow-run-hub';
+  private travellingNova: Phaser.GameObjects.Sprite | null = null;
   private marigoldArea: MarigoldPresenceArea = 'sunbeam-village';
 
   public constructor(private readonly game: Phaser.Game) {
@@ -202,8 +204,61 @@ export class CoreNpcProductionPresentationManager {
       return;
     }
 
-    destroyNamedObject(scene, 'core-npc:nova:picnic');
+    const picnicNova = scene.children.getByName('core-npc:nova:picnic');
+    if (picnicNova instanceof Phaser.GameObjects.Sprite) {
+      if (this.travellingNova !== picnicNova && !isInteractionModalActive(scene)) {
+        this.travelPicnicNova(scene, picnicNova);
+      }
+    }
     destroyNamedObject(scene, 'core-npc:nova:world');
+  }
+
+  // Presence is committed in the save before this presentation begins. If the
+  // player leaves, closes or reloads mid-walk, the next hub entry still has Nova.
+  // Only the current Meadow scene retains a temporary, non-interactive sprite.
+  private travelPicnicNova(scene: Phaser.Scene, nova: Phaser.GameObjects.Sprite): void {
+    this.travellingNova = nova;
+    const hub = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance;
+    const spur = RAINBOW_MEADOW_LAYOUT.structuralPaths.find(
+      ({ id }) => id === 'rainbow-run-hub-spur',
+    );
+    const waypoints = [
+      { x: 2070, y: 1690 },
+      { x: 2100, y: 1480 },
+      { x: 2030, y: 1060 },
+      ...(spur?.points.slice(0, -1) ?? [hub.approach, hub.position]),
+    ];
+    nova.setName('core-npc:nova:departing');
+    nova.once('destroy', () => {
+      if (this.travellingNova === nova) this.travellingNova = null;
+    });
+    const walkA = ensureNovaPresentationTexture(scene, 'walk-a');
+    const walkB = ensureNovaPresentationTexture(scene, 'walk-b');
+    let leg = 0;
+    const advance = () => {
+      if (!nova.active || !scene.scene.isActive()) return;
+      const point = waypoints[leg++];
+      if (!point) {
+        nova.destroy();
+        return;
+      }
+      const distance = Phaser.Math.Distance.Between(nova.x, nova.y, point.x, point.y);
+      nova.setFlipX(point.x < nova.x);
+      scene.tweens.add({
+        targets: nova,
+        x: point.x,
+        y: point.y,
+        duration: Math.max(80, (distance / 320) * 1000),
+        ease: 'Linear',
+        onUpdate: () => {
+          const texture = Math.floor(scene.time.now / 165) % 2 === 0 ? walkA : walkB;
+          if (nova.texture.key !== texture) nova.setTexture(texture);
+          nova.setDepth(worldDepthForY(nova.y + 56, 0.32));
+        },
+        onComplete: advance,
+      });
+    };
+    advance();
   }
 
   private ensurePicnicNova(scene: Phaser.Scene): void {
@@ -218,7 +273,7 @@ export class CoreNpcProductionPresentationManager {
       )
       .setDepth(worldDepthForY(RAINBOW_MEADOW_LAYOUT.picnicHill.nova.y + 56, 0.32));
     followUnicornNameTag(nova, 'Nova', 0xf1a7d3);
-    addCoreNpcIdleTween(scene, nova, 'nova', 5);
+    // Nova stands on the picnic ground; no floating idle or body-angle tween.
   }
 
   private refreshLumiWorld(): void {

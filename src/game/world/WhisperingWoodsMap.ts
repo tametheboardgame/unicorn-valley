@@ -1,3 +1,4 @@
+import { beachGatewayPosts } from './StarlightBeachLocation';
 import { pipkin } from '../../content/valleyCritters';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { DiscoveryId } from '../../content/contentTypes';
@@ -5,6 +6,7 @@ import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './Map
 
 export const WHISPERING_WOODS_LOCATION_ID = 'location:whispering-woods';
 
+export const LANTERN_SIGN = { x: 2310, y: 880 } as const;
 export const WOODS_BEACH_PASSAGE = {
   threshold: { x: 3180, y: 1690 },
   returnPoint: { x: 2940, y: 1690 },
@@ -17,9 +19,14 @@ export const WOODS_BEACH_PASSAGE = {
   ],
 } as const;
 
+// Approach from below; Fern patrols the north-west edge of Lantern Clearing.
+export const FIREFLY_GROVE_STEPS = { x: 3110, y: 902 } as const;
+export const FIREFLY_GROVE_WALK_THROUGH = { x: 3130, y: 850 } as const;
+
 export const WOODS_CUP_DOOR = {
   position: { x: 1180, y: 470 },
-  returnPoint: { x: 1180, y: 525 },
+  walkThrough: { x: 1180, y: 511 },
+  returnPoint: { x: 1180, y: 570 },
   // A centred camera keeps the door sign just below the HUD at the approach.
   signHeight: 171,
 } as const;
@@ -100,6 +107,14 @@ export const WHISPERING_WOODS_MAP = {
     },
   ] satisfies readonly WoodsDiscoverySpot[],
   colliders: [
+    {
+      id: 'collision:lantern-sign',
+      x: LANTERN_SIGN.x,
+      y: LANTERN_SIGN.y + 33,
+      width: 16,
+      height: 40,
+    },
+    ...beachGatewayPosts(WOODS_BEACH_PASSAGE.threshold, -1),
     { id: 'collision:pipkin-den', x: pipkin.den.x, y: pipkin.den.y - 34, width: 135, height: 62 },
     {
       id: 'collision:mooncap-race-hub-door',
@@ -153,6 +168,7 @@ export const WOODS_CUP_LAYOUT = {
   glowfern: { x: 792, y: 344 },
   lantern: { x: 1095, y: 344 },
   exit: { x: 640, y: 672 },
+  exitWalkThrough: { x: 640, y: 635 },
 } as const;
 
 const defaultSpawn = { x: 640, y: 585 };

@@ -25,12 +25,12 @@ export function moveTableDisc(
   disc.y += disc.vy * dt;
 }
 
-export function bounceTableDisc(puck: TableDisc, mallet: TableDisc, speedLimit: number): void {
+export function bounceTableDisc(puck: TableDisc, mallet: TableDisc, speedLimit: number): boolean {
   const dx = puck.x - mallet.x;
   const dy = puck.y - mallet.y;
   const distance = Math.hypot(dx, dy);
   const gap = puck.radius + mallet.radius;
-  if (distance >= gap) return;
+  if (distance >= gap) return false;
 
   const malletSpeed = Math.hypot(mallet.vx, mallet.vy);
   const nx = distance ? dx / distance : malletSpeed ? mallet.vx / malletSpeed : 0;
@@ -38,7 +38,7 @@ export function bounceTableDisc(puck: TableDisc, mallet: TableDisc, speedLimit: 
   puck.x = mallet.x + nx * gap;
   puck.y = mallet.y + ny * gap;
   const closingSpeed = (puck.vx - mallet.vx) * nx + (puck.vy - mallet.vy) * ny;
-  if (closingSpeed >= 0) return;
+  if (closingSpeed >= 0) return false;
 
   puck.vx -= 1.82 * closingSpeed * nx;
   puck.vy -= 1.82 * closingSpeed * ny;
@@ -47,4 +47,5 @@ export function bounceTableDisc(puck: TableDisc, mallet: TableDisc, speedLimit: 
     puck.vx *= speedLimit / speed;
     puck.vy *= speedLimit / speed;
   }
+  return closingSpeed < -30;
 }

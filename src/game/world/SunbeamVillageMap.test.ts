@@ -98,6 +98,7 @@ describe('Sunbeam Village map', () => {
       'collision:landscaping:flower-bed:east-green',
       'collision:village-life:notice-board',
       'collision:village-life:sundial',
+      'collision:chess-plaza:coach',
       'collision:chess-plaza:table',
       'collision:chess-plaza:sign',
       'collision:chess-plaza:seat:west-chair',
@@ -116,7 +117,30 @@ describe('Sunbeam Village map', () => {
       'collision:village-boundary:east-north',
       'collision:village-boundary:east-south',
       'collision:village-boundary:locked-south-gate',
+      'collision:gateway:west:post:north',
+      'collision:gateway:west:post:south',
+      'collision:gateway:west:sign:left',
+      'collision:gateway:west:sign:right',
+      'collision:gateway:east:post:north',
+      'collision:gateway:east:post:south',
+      'collision:gateway:east:sign:left',
+      'collision:gateway:east:sign:right',
     ]);
+  });
+
+  it('blocks both pairs of sign feet and gateposts without obstructing either road', () => {
+    const { colliders } = SUNBEAM_VILLAGE_MAP;
+    for (const x of [292, 528, 2472, 2708])
+      expect(isPointBlocked({ x, y: 878 }, colliders)).toBe(true);
+    for (const x of [180, 2820]) {
+      for (const y of [852, 1048]) expect(isPointBlocked({ x, y }, colliders)).toBe(true);
+    }
+    for (let x = 120; x <= 550; x += 5) {
+      for (const y of [940, 950, 970])
+        for (const u of [x, 3000 - x]) {
+          expect(isPointBlocked({ x: u, y }, colliders, PLAYER_CLEARANCE)).toBe(false);
+        }
+    }
   });
 
   it('keeps the fountain interaction reachable outside its physical collider', () => {
@@ -578,6 +602,25 @@ describe('Sunbeam Village map', () => {
       y: southBench?.y,
       collision: southBench?.collision,
     });
+  });
+
+  it('locates Sage beside the board without blocking its original approach', () => {
+    const { coach, table } = SUNBEAM_VILLAGE_LAYOUT.chessPlaza;
+    expect(isPointBlocked(coach.approach, SUNBEAM_VILLAGE_MAP.colliders, PLAYER_CLEARANCE)).toBe(
+      false,
+    );
+    expect(
+      findUnreachableTargets(
+        SUNBEAM_VILLAGE_MAP,
+        [
+          { id: 'sage', position: coach.approach },
+          { id: 'board', position: table.interaction },
+        ],
+        40,
+        PLAYER_CLEARANCE,
+      ),
+    ).toEqual([]);
+    expect(isPointBlocked(coach, SUNBEAM_VILLAGE_MAP.colliders, 0)).toBe(true);
   });
 
   it('keeps the chess table interaction reachable from the path-facing side', () => {

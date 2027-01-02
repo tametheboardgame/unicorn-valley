@@ -37,10 +37,10 @@ function createHarness() {
     gameId: 'crystalarium',
     variantId: 'opening-melody',
     source: 'world',
-    returnTarget: { sceneKey: 'CrystalBrookScene', mode: 'resume' },
+    returnTarget: { sceneKey: 'CrystalGrottoScene', mode: 'start' },
     worldContext: {
-      locationId: 'crystal-brook',
-      interactionId: 'crystal-grotto',
+      locationId: 'crystal-grotto',
+      interactionId: 'crystalarium-altar',
       questContext: ECHO_CRYSTAL_SONG_QUEST_ID,
     },
   });
@@ -107,6 +107,16 @@ describe('H6.9B Crystalarium world outcome boundary', () => {
       { ...session, worldContext: { ...session.worldContext, interactionId: 'other' } },
       { ...session, worldContext: { ...session.worldContext, questContext: 'other' } },
       { ...session, returnTarget: { sceneKey: 'TitleScene', mode: 'start' } },
+      { ...session, returnTarget: { sceneKey: 'CrystalGrottoScene', mode: 'resume' } },
+      {
+        ...session,
+        returnTarget: { sceneKey: 'CrystalBrookScene', mode: 'resume' },
+        worldContext: {
+          locationId: 'crystal-brook',
+          interactionId: 'crystal-grotto',
+          questContext: ECHO_CRYSTAL_SONG_QUEST_ID,
+        },
+      },
     ] as Array<MiniGameSession | null>) {
       const before = JSON.stringify(save.load());
       expect(win(value)).toBe(false);

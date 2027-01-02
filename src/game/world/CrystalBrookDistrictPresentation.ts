@@ -1,23 +1,16 @@
+import { SceneryDrawing } from './WorldScenery';
+import { brookArt, jewelGarden } from './CrystalBrookArt';
 import Phaser from 'phaser';
 import { CRYSTAL_BROOK_CRYSTAL_SITES, CRYSTAL_BROOK_REFLECTION_POOL } from './CrystalBrookMap';
 import { worldDepthForY } from './WorldDepth';
 
 // H6.5A: crystals share area-owned positions with their base collision footprints.
-type CrystalDistrict = 'gorge' | 'opal' | 'mirror' | 'prism' | 'upstream';
 interface CrystalPalette {
   face: number;
   light: number;
   shadow: number;
   glimmer: number;
 }
-const PALETTES: Record<CrystalDistrict, CrystalPalette> = {
-  gorge: { face: 0xa6ddf1, light: 0xe5faff, shadow: 0x628fae, glimmer: 0xb5f0f4 },
-  opal: { face: 0xb9c6f6, light: 0xf2ecff, shadow: 0x8475b7, glimmer: 0xe9d5ff },
-  mirror: { face: 0x88d7d9, light: 0xe3ffff, shadow: 0x5899a8, glimmer: 0xc5ffff },
-  prism: { face: 0xd2a5f1, light: 0xffedff, shadow: 0x9473c2, glimmer: 0xffd4ed },
-  upstream: { face: 0x8bdac8, light: 0xeaffeb, shadow: 0x529995, glimmer: 0xc4f7d9 },
-};
-
 function polygon(
   graphics: Phaser.GameObjects.Graphics,
   points: readonly (readonly [number, number])[],
@@ -77,40 +70,20 @@ function createCrystalGrove(
   scene: Phaser.Scene,
   site: (typeof CRYSTAL_BROOK_CRYSTAL_SITES)[number],
 ): void {
-  const graphics = scene.add
-    .graphics()
-    .setPosition(site.x, site.y)
-    .setName('crystal-brook:crystal-grove:' + site.id)
-    .setDepth(worldDepthForY(site.y, 0.16));
-  const palette = PALETTES[site.district];
-  const scale = site.scale;
-  graphics.fillStyle(0x435f68, 0.2);
-  graphics.fillEllipse(0, 13 * scale, 180 * scale, 44 * scale);
-  graphics.fillStyle(0x697f82, 0.96);
-  polygon(graphics, [
-    [-102 * scale, 11 * scale],
-    [-72 * scale, -13 * scale],
-    [-10 * scale, -23 * scale],
-    [60 * scale, -16 * scale],
-    [105 * scale, 8 * scale],
-    [70 * scale, 27 * scale],
-    [-79 * scale, 25 * scale],
-  ]);
-  graphics.fillStyle(0xa5b8ad, 0.46);
-  polygon(graphics, [
-    [-72 * scale, -13 * scale],
-    [-10 * scale, -23 * scale],
-    [60 * scale, -16 * scale],
-    [16 * scale, -5 * scale],
-    [-35 * scale, -7 * scale],
-  ]);
-  crystalShard(graphics, -56 * scale, 3 * scale, 42 * scale, 84 * scale, -7 * scale, palette);
-  crystalShard(graphics, 24 * scale, 1 * scale, 54 * scale, 139 * scale, 9 * scale, palette);
-  crystalShard(graphics, -9 * scale, -4 * scale, 58 * scale, 113 * scale, -12 * scale, palette);
-  crystalShard(graphics, 65 * scale, 10 * scale, 31 * scale, 61 * scale, 4 * scale, palette);
-  graphics.fillStyle(palette.glimmer, 0.55);
-  graphics.fillCircle(-88 * scale, -32 * scale, 3.5 * scale);
-  graphics.fillCircle(86 * scale, -67 * scale, 3 * scale);
+  const variant = ['gorge', 'opal', 'mirror', 'prism', 'upstream'].indexOf(site.district);
+  brookArt(scene)(
+    'garden-' + site.district,
+    site.x,
+    site.y,
+    264,
+    222,
+    (p) => jewelGarden(p, variant),
+    worldDepthForY(site.y, 0.16),
+  )
+    .setOrigin(0.5, 178 / 222)
+    .setScale(site.scale)
+    .setFlipX(site.x % 3 === 0)
+    .setName('crystal-brook:crystal-grove:' + site.id);
 }
 
 function createCrystalDistrictFloors(scene: Phaser.Scene): void {
@@ -174,42 +147,30 @@ export function createCrystalBrookDistrictPresentation(scene: Phaser.Scene): voi
 export function createCrystalBrookReflectionPoolPresentation(scene: Phaser.Scene): void {
   const { x, y } = CRYSTAL_BROOK_REFLECTION_POOL;
   const outer = scene.add
-    .graphics()
+    .existing(new SceneryDrawing(scene, [-196, -110, 196, 110]))
     .setPosition(x, y)
     .setName('crystal-brook:reflection-pool-outer')
     .setDepth(3);
-  outer.fillStyle(0x5c9299, 0.78);
-  polygon(outer, [
-    [-158, 0],
-    [-125, -53],
-    [-68, -76],
-    [28, -70],
-    [115, -48],
-    [162, -9],
-    [128, 41],
-    [56, 69],
-    [-61, 65],
-    [-135, 38],
-  ]);
+  // One undulating shoreline for both bands. The shallow layer of the
+  // feeder flows over this lip, leaving an open inlet on the north-east.
+  const trace = (inset: number) =>
+    Array.from({ length: 56 }, (_, i) => {
+      const a = (i * Math.PI) / 28;
+      const ripple = 1 + 0.042 * Math.sin(a * 4) + 0.045 * Math.cos(a * 3);
+      return new Phaser.Math.Vector2(
+        (157 - inset) * Math.cos(a) * ripple - 7,
+        (79 - inset) * Math.sin(a) * ripple + 5 * Math.sin(2 * a),
+      );
+    });
+  outer.fillStyle(0x227584, 1).fillPoints(trace(0), true);
   const inner = scene.add
-    .graphics()
+    .existing(new SceneryDrawing(scene, [-196, -110, 196, 110]))
     .setPosition(x, y)
     .setName('crystal-brook:reflection-pool-inner')
     .setDepth(3.03);
-  inner.fillStyle(0x9ce1e1, 0.79);
-  polygon(inner, [
-    [-134, -3],
-    [-100, -42],
-    [-42, -58],
-    [35, -54],
-    [125, -26],
-    [130, 1],
-    [89, 43],
-    [12, 53],
-    [-75, 46],
-  ]);
+  inner.fillStyle(0x52d6ce, 1).fillPoints(trace(9), true);
   const deep = scene.add
-    .graphics()
+    .existing(new SceneryDrawing(scene, [-196, -110, 196, 110]))
     .setPosition(x, y)
     .setName('crystal-brook:reflection-pool-deep')
     .setDepth(3.06);

@@ -11,12 +11,15 @@ export interface RiderTrailAction {
 export class RiderTrailTouchControls {
   private readonly shell = document.querySelector('#game-shell') ?? document.body;
   private readonly root = document.createElement('section');
+  private readonly snack = document.createElement('span');
   private releaseHeldAction: (() => void) | null = null;
 
   public constructor() {
     this.root.className = 'race-mobile-controls rider-trail-controls';
     this.root.setAttribute('aria-label', 'Trail controls');
     this.root.hidden = true;
+    this.snack.className = 'race-mobile-snack rider-trail-snack';
+    this.snack.hidden = true;
     preventPhaserPointerInput(this.root);
     this.shell.append(this.root);
     globalThis.addEventListener('blur', this.release);
@@ -48,10 +51,16 @@ export class RiderTrailTouchControls {
 
   private render(controls: readonly HTMLElement[], riding: boolean): void {
     this.release();
-    this.root.replaceChildren(...controls);
+    this.root.replaceChildren(...controls, this.snack);
     this.root.classList.toggle('is-riding', riding);
     this.root.hidden = controls.length === 0;
     this.shell.classList.toggle('rider-trail-controls-active', controls.length > 0);
+  }
+
+  public setSnackSeconds(seconds: number): void {
+    this.snack.hidden = !seconds;
+    const label = `Snack ${seconds}s · No speed boost`;
+    if (this.snack.textContent !== label) this.snack.textContent = label;
   }
 
   private createPad(label: string, actions: readonly RiderTrailAction[]): HTMLElement {

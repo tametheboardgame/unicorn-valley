@@ -170,6 +170,8 @@ export interface KartProjection {
 export const KART_HORIZON_Y = 188;
 export const KART_NEAR_Y = 631;
 export const KART_VIEW_DISTANCE = 3100;
+/** Keep the pad's sampled contour on the same world stations as the road. */
+export const KART_ROAD_SEGMENT_LENGTH = 70;
 const NEAR = 245;
 const ROAD_HALF_WIDTH = 480;
 
@@ -191,4 +193,40 @@ export function projectKartRoad(
     halfWidth,
     scale,
   };
+}
+
+/** Render-only projection of the exact gameplay footprint; no movement or score writes.
+ * Clip to the visible camera range and sample at the same world stations as pavement. */
+export function projectKartBoostStrip(camera: KartMotion, strip: KartBoostStrip) {
+  const near = Math.max(camera.progress, strip.start);
+  const far = Math.min(camera.progress + KART_VIEW_DISTANCE, strip.end);
+  if (near >= far) return null;
+  const stations = [near];
+  for (
+    let p = Math.floor(near / KART_ROAD_SEGMENT_LENGTH + 1) * KART_ROAD_SEGMENT_LENGTH;
+    p < far;
+    p += KART_ROAD_SEGMENT_LENGTH
+  ) {
+    stations.push(p);
+  }
+  stations.push(far);
+  const sections = stations.map((progress) => ({
+    progress,
+    left: projectKartRoad(camera, progress, strip.lane - strip.halfWidth),
+    right: projectKartRoad(camera, progress, strip.lane + strip.halfWidth),
+  }));
+  const arrows = [];
+  const halfArrow = Math.min(0.15, strip.halfWidth);
+  for (let p = strip.start; p < far - 20; p += 72) {
+    if (p < near) continue;
+    const tipProgress = Math.min(p + 52, far);
+    arrows.push({
+      start: p,
+      end: tipProgress,
+      left: projectKartRoad(camera, p, strip.lane - halfArrow),
+      right: projectKartRoad(camera, p, strip.lane + halfArrow),
+      tip: projectKartRoad(camera, tipProgress, strip.lane),
+    });
+  }
+  return { sections, arrows };
 }

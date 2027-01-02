@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, test, type Page } from '@playwright/test';
 
 interface DiagnosticObject {
@@ -196,7 +197,7 @@ test('Twinkle & Thread opens the real shop and interiors return safely to the vi
     ).__UNICORN_VALLEY_DIAGNOSTICS__;
     diagnostics?.setArcadeSpritePosition('VillageInteriorScene', 'world-player-unicorn', 750, 900);
   });
-  await page.keyboard.press('Enter');
+  await walkThroughDoor(page, 'ArrowDown', 'SunbeamVillageScene');
   await waitForScene(page, 'SunbeamVillageScene');
   expect((await snapshot(page)).activeScenes).toContain('SunbeamVillageScene');
 });

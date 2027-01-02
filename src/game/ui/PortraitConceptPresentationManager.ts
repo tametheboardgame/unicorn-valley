@@ -1,9 +1,10 @@
-import { shimmerCoinElement } from '../visual/ShimmerArt';
-import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
+import { formatShimmers } from '../economy/formatShimmers';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
+import { getExplorationSnackBoostRemainingSeconds } from '../input/ExplorationGallop';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { shimmerCoinElement } from '../visual/ShimmerArt';
 import { WOODS_CUP_HUB_TITLE } from '../world/WhisperingWoodsMap';
 import { resolveArcadeTicketBalance, resolveLocationTitle } from './ExplorationShellConfig';
 
@@ -52,6 +53,7 @@ interface PortraitDock {
   shimmer: HTMLDivElement;
   amountLabel: HTMLSpanElement;
   tickets: HTMLDivElement;
+  snack: HTMLDivElement;
 }
 
 function usesPortraitConceptPresentation(): boolean {
@@ -157,7 +159,10 @@ export class PortraitConceptPresentationManager {
     tickets.className = 'mobile-exploration-pill mobile-exploration-tickets';
     tickets.setAttribute('aria-label', 'Arcade ticket balance');
     tickets.hidden = true;
-    meta.append(location, shimmer, tickets);
+    const snack = globalThis.document.createElement('div');
+    snack.className = 'mobile-exploration-pill mobile-exploration-snack';
+    snack.hidden = true;
+    meta.append(location, shimmer, tickets, snack);
 
     const nav = globalThis.document.createElement('div');
     nav.className = 'mobile-exploration-nav';
@@ -174,7 +179,7 @@ export class PortraitConceptPresentationManager {
       '--portrait-exploration-dock-offset',
       '142px',
     );
-    return { scene, root, location, shimmer, amountLabel, tickets };
+    return { scene, root, location, shimmer, amountLabel, tickets, snack };
   }
 
   private createButton(icon: string, label: string, action: () => void): HTMLButtonElement {
@@ -217,13 +222,19 @@ export class PortraitConceptPresentationManager {
     this.dock.shimmer.setAttribute('aria-label', `Balance: ${amount}`);
     const tickets = resolveArcadeTicketBalance(scene);
     const hideTickets = tickets === null;
-    if (this.dock.tickets.hidden !== hideTickets) {
+    const seconds = getExplorationSnackBoostRemainingSeconds();
+    const hideSnack = seconds === 0;
+    if (this.dock.tickets.hidden !== hideTickets || this.dock.snack.hidden !== hideSnack) {
       this.dock.tickets.hidden = hideTickets;
+      this.dock.snack.hidden = hideSnack;
       globalThis.document.documentElement.style.setProperty(
         '--portrait-exploration-dock-offset',
-        hideTickets ? '142px' : '183px',
+        `${142 + (hideTickets ? 0 : 41) + (hideSnack ? 0 : 41)}px`,
       );
     }
+    const snackText = `⚡ Speed snack: ${seconds}s`;
+    if (!hideSnack && this.dock.snack.textContent !== snackText)
+      this.dock.snack.textContent = snackText;
     if (tickets !== null && this.dock.tickets.textContent !== tickets) {
       this.dock.tickets.textContent = tickets;
     }

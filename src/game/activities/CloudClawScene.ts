@@ -1,27 +1,27 @@
-import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import Phaser from 'phaser';
+import { playActivitySfx } from '../audio/ActivityAudio';
+import type { ArcadeDirection } from '../minigames/ArcadeKeyboardControls';
 import {
+  CLAW_MODES,
   CLAW_RAIL,
   CLAW_TOYS,
   CLAW_TRIES,
-  type ClawMotion,
-  clawGripX,
-  clawAttempt,
-  CLAW_MODES,
-  trioTarget,
   type ClawMode,
+  type ClawMotion,
+  clawAttempt,
+  clawGripX,
   driveClaw,
+  trioTarget,
 } from '../minigames/CloudClawRules';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
-
-import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
 import type { Brush } from './ArcadeArt';
+import { ArcadeChallengeScene, arcadeChallengeContract } from './ArcadeChallengeScene';
 import {
   clawBackdrop,
-  plush,
   drawClaw,
   drawLever,
   dropMarker,
+  plush,
   practiceChoices,
   practiceStrip,
 } from './CabinetArt';
@@ -59,6 +59,7 @@ export class CloudClawScene extends ArcadeChallengeScene {
       instructions: 'Slide the lever or hold A / D to move.',
       startLabel: 'Start grabbing',
       accent: 0x7748aa,
+      gameplayAudio: true,
       primaryDirection: 'down',
       inlineResult: true,
     });
@@ -263,6 +264,7 @@ export class CloudClawScene extends ArcadeChallengeScene {
     const reachY = plush ? plush.y - 29 : 441;
     this.moveClaw(this.claw.x, reachY, 460, () => {
       this.jawsClosed = true;
+      playActivitySfx('claw-grab');
       if (plush) this.heldToy = plush;
       this.moveClaw(this.claw.x, REST_Y, 370, () => {
         if (!plush) {
@@ -299,6 +301,7 @@ export class CloudClawScene extends ArcadeChallengeScene {
       onComplete: () => {
         if (inChute) {
           this.caught.add(index);
+          if (this.tries + 1 < CLAW_TRIES) playActivitySfx('table-score');
         }
         this.afterGrab(inChute ? 'Plush caught! +2' : 'It slipped back into the pile!');
       },

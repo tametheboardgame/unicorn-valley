@@ -1,4 +1,11 @@
-import { raceRise } from '../../src/game/racing/RaceTerrain';
+import { walkThroughDoor } from '../support/walkThroughDoor';
+import {
+  expectWinnerVoice,
+  expectNoWinnerVoice,
+  expectWinnerVoiceStopped,
+  traceWinnerVoice,
+} from '../support/winnerVoice';
+import { pointerWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import {
@@ -17,9 +24,11 @@ import {
   RAINBOW_CUP_PENNANT_ITEM_ID,
   RAINBOW_LEAGUE_TROPHY_ITEM_ID,
 } from '../../src/content/r65RaceExpansion';
+import { MOONCAP_TRAIL_RACE_COURSE } from '../../src/game/racing/R65RaceCourses';
 import { RAINBOW_RUN_NPC_RACERS } from '../../src/game/racing/RaceCompetition';
 import { REGULAR_RACE_COURSES } from '../../src/game/racing/RaceCourse';
 import { RIDER_CUP_EVENT_IDS } from '../../src/game/racing/RaceHubCups';
+import { raceRise } from '../../src/game/racing/RaceTerrain';
 import { recordCupRace, recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
@@ -38,7 +47,6 @@ import { BEACH_CUP_DOOR } from '../../src/game/world/StarlightBeachMap';
 import {
   WOODS_CUP_DOOR,
   WOODS_CUP_HUB_LOCATION_ID,
-  WOODS_CUP_HUB_TITLE,
   WOODS_CUP_LAYOUT,
   WOODS_CUP_PATH,
 } from '../../src/game/world/WhisperingWoodsMap';
@@ -214,32 +222,11 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   await movePlayer(page, WOODS, junction.x, junction.y);
   await page.keyboard.down('ArrowUp');
   try {
-    // Read only the player while walking. Serialising the Woods scene on every poll
-    // can compete with simulation on a loaded browser runner.
-    await page.waitForFunction(
-      ({ sceneKey, arrivalY }) => {
-        const diagnostics = (
-          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        const player = diagnostics?.arcadeSpriteMotion(sceneKey, 'world-player-unicorn');
-        return Boolean(player && player.y <= arrivalY);
-      },
-      { sceneKey: WOODS, arrivalY: WOODS_CUP_DOOR.returnPoint.y },
-      { polling: 150, timeout: 18_000 },
-    );
+    // Walk the entire physical cup approach, without an entrance prompt.
+    await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
   } finally {
     await page.keyboard.up('ArrowUp');
   }
-  await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, WOODS)).objects.find(
-          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
-        )?.text,
-    )
-    .toBe(WOODS_CUP_HUB_TITLE);
-  await page.keyboard.press('Enter', { delay: 90 });
-  await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
   for (const entry of [
     'mooncap-trail',
@@ -268,7 +255,8 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   }
 
   const exit = WOODS_CUP_LAYOUT.exit;
-  await activateAt(page, WOODS_HUB, { x: exit.x, y: exit.y - 85 }, 'Whispering Woods');
+  await movePlayer(page, WOODS_HUB, exit.x, exit.y - 85);
+  await pointerWorldPoint(page, WOODS_HUB, exit);
   await waitForNamedObject(page, WOODS, 'world-player-unicorn');
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
   const returned = (await sceneSnapshot(page, WOODS)).objects;
@@ -279,7 +267,8 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   expect(returned.some(({ name }) => name.startsWith('r6.5-wp12-race-entry:'))).toBe(false);
 
   // Exercise the physical Woods gateway into the lazy Beach scene.
-  await movePlayer(page, 'WhisperingWoodsScene', 3180, 1690);
+  await movePlayer(page, 'WhisperingWoodsScene', 2940, 1690);
+  await walkThroughDoor(page, 'ArrowRight', 'StarlightBeachScene');
   await waitForScene(page, 'StarlightBeachScene');
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
   await mute.click();
@@ -291,7 +280,8 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
       ({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge',
     ),
   ).toBe(false);
-  await activateAt(page, beach, BEACH_CUP_DOOR.approach, 'Starlight Beach Cup');
+  await movePlayer(page, beach, BEACH_CUP_DOOR.returnPoint.x, BEACH_CUP_DOOR.returnPoint.y);
+  await pointerWorldPoint(page, beach, BEACH_CUP_DOOR.position);
   await waitForNamedObject(page, 'BeachCupEntryScene', 'r6.5-wp12-race-entry:shoreline-surge');
 });
 
@@ -407,7 +397,8 @@ test.describe('the Meadow Cup on a touch tablet', () => {
   test('the Meadow board only shows its Cup and the win returns to the event gate', async ({
     page,
   }) => {
-    test.setTimeout(75_000);
+    test.setTimeout(90_000);
+    await traceWinnerVoice(page);
     const hub = 'RainbowRunEntryScene';
     const board = 'r6.5-wp12-rainbow-cup-overlay';
     let save = createDefaultSave();
@@ -448,9 +439,8 @@ test.describe('the Meadow Cup on a touch tablet', () => {
     const openCup = async (): Promise<void> => {
       await waitForNamedObject(page, hub, 'world-player-unicorn');
       const entrance = RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach;
-      await movePlayer(page, hub, entrance.x, entrance.y);
-      await expect.poll(hubHint).toBe('Rainbow Run Clubhouse');
-      await page.keyboard.press('KeyE', { delay: 120 });
+      await movePlayer(page, hub, entrance.x, entrance.y + 90);
+      await page.keyboard.press('ArrowUp', { delay: 400 });
       await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:meadow-cup');
       const { x, y } = RAINBOW_RUN_CLUBHOUSE.records;
       await movePlayer(page, hub, x, y + 30);
@@ -460,6 +450,7 @@ test.describe('the Meadow Cup on a touch tablet', () => {
     };
     await openCup();
     const before = await sceneSnapshot(page, hub);
+    expect(before.objects.some(({ name }) => name === 'race-announcer-caption')).toBe(false);
     expect(before.objects.some(({ text }) => text === '3 of 4 events scored')).toBe(true);
     expect(before.objects.some(({ name }) => name === 'rainbow-cup-switch')).toBe(false);
     expect(before.objects.some(({ text }) => text?.includes('League'))).toBe(false);
@@ -473,11 +464,20 @@ test.describe('the Meadow Cup on a touch tablet', () => {
     await expect(pause).toBeVisible();
     await runRegularRaceToFinish(page, 'race-cup-victory');
     await waitForNamedObject(page, 'RaceScene', 'race-cup-victory-medallist:You');
+    const announcement = (await sceneSnapshot(page, 'RaceScene')).objects.filter(
+      ({ name, visible }) => name === 'race-announcer-caption' && visible,
+    );
+    expect(announcement).toHaveLength(1);
+    expect(announcement[0].text).toContain('WINNER!');
+    const voice = await expectWinnerVoice(page);
+    expect(announcement[0].text).toMatch(/Cup winner(s)?: You/);
     await expect(page.locator('[data-race-mobile-controls]')).toBeHidden();
     await expect(pause).toBeHidden();
     // An input queued before the deck was hidden must not pause the ceremony.
     await pause.dispatchEvent('click');
     await waitForNamedObject(page, hub, 'world-player-unicorn');
+    await expectWinnerVoiceStopped(page, voice);
+    await expectNoWinnerVoice(page, voice ? 1 : 0);
     const player = (await sceneSnapshot(page, hub)).objects.find(
       ({ name }) => name === 'world-player-unicorn',
     );
@@ -540,7 +540,8 @@ async function activateAt(
 
 async function enterWoodsRaceHub(page: Page): Promise<void> {
   await waitForNamedObject(page, WOODS, 'woods-cup-door');
-  await activateAt(page, WOODS, WOODS_CUP_DOOR.returnPoint, WOODS_CUP_HUB_TITLE);
+  await movePlayer(page, WOODS, WOODS_CUP_DOOR.returnPoint.x, WOODS_CUP_DOOR.returnPoint.y);
+  await pointerWorldPoint(page, WOODS, WOODS_CUP_DOOR.position);
   await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
 }
 
@@ -569,6 +570,7 @@ test('the Woods Cup launches Mooncap Trail and shows the result after returning'
   await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.boardApproach, 'Whispering Woods Cup');
   await waitForNamedObject(page, WOODS_HUB, 'r6.5-wp12-rainbow-cup-overlay');
   const records = (await sceneSnapshot(page, WOODS_HUB)).objects;
+  expect(records.some(({ name }) => name === 'race-announcer-caption')).toBe(false);
   expect(records.some(({ text }) => text?.includes('1 of 4 events scored'))).toBe(true);
 });
 
@@ -657,9 +659,8 @@ test('Crystal Raceway gives each host one spot and shows their portrait when the
   await talkTo('Facet', CRYSTAL_CUP_HUB_LAYOUT.host);
 
   const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach;
-  await movePlayer(page, hub, x, y);
-  await waitForNamedObject(page, hub, 'exploration-interaction-prompt');
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await movePlayer(page, hub, x, y + 90);
+  await page.keyboard.press('ArrowUp', { delay: 400 });
   await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
   await expect.poll(hostNames).toEqual(['crystal-cup-hub:host:resident:glint']);
   await talkTo('Glint', CRYSTAL_CUP_CLUBHOUSE.host);
@@ -672,16 +673,8 @@ test('Crystal Raceway gives each host one spot and shows their portrait when the
 async function enterCrystalClubhouse(page: Page): Promise<void> {
   const hub = 'CrystalCupEntryScene';
   const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach;
-  await movePlayer(page, hub, x, y);
-  await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, hub)).objects.find(
-          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
-        )?.text,
-    )
-    .toBe('Crystal Cup Clubhouse');
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await movePlayer(page, hub, x, y + 90);
+  await page.keyboard.press('ArrowUp', { delay: 400 });
   await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
   await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:trophy');
   expect(
@@ -1159,3 +1152,217 @@ test('WP07B desktop Extra help tracks the camera and leaves the finish card clea
   expect(actions[0]?.x).toBe(actions[1]?.x);
   expect(actions[0]?.y).toBeLessThan(actions[1]?.y ?? 0);
 });
+
+interface MooncapPlaythroughState {
+  raceStarted: boolean;
+  raceProgress: number;
+  raceGrounded: boolean;
+  raceFinished: boolean;
+  raceUsedShortcutCount: number;
+  raceHitObstacleCount: number;
+}
+
+async function mooncapState(page: Page) {
+  return page.evaluate(() => {
+    const api = (
+      window as unknown as {
+        __UNICORN_VALLEY_DIAGNOSTICS__: { sceneState(key: string): MooncapPlaythroughState };
+      }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    return api.sceneState('RaceScene');
+  });
+}
+
+async function prepareMooncapRoute(page: Page) {
+  await page.clock.install();
+  await openDiagnostics(page);
+  await page.evaluate((id) => {
+    const api = (
+      window as unknown as {
+        __UNICORN_VALLEY_DIAGNOSTICS__: {
+          selectRaceCourse(id: string): void;
+          startScene(key: string): void;
+        };
+      }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    api.selectRaceCourse(id);
+    api.startScene('RaceScene');
+  }, MOONCAP_TRAIL_RACE_ID);
+  await waitForNamedObject(page, 'RaceScene', 'race-player-unicorn');
+  await page.waitForFunction(
+    () =>
+      (
+        window as unknown as {
+          __UNICORN_VALLEY_DIAGNOSTICS__: { sceneState(key: string): MooncapPlaythroughState };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__.sceneState('RaceScene')?.raceStarted,
+  );
+  // Freeze after the race countdown (no fake positions or movement state).
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 200);
+}
+
+async function runMooncapRoute(page: Page, jump: () => Promise<void>, hop: boolean) {
+  await page.keyboard.down('ArrowRight');
+  let previousHop = false;
+  const jumps: { target: string; progress: number; leadingEdge?: number }[] = [];
+  const crossings: { progress: number; shortcutCount: number; hitCount: number }[] = [];
+  let lastShortcutCount = 0;
+  let lastHitCount = 0;
+  try {
+    for (let frame = 0; frame < 600; frame++) {
+      const run = await mooncapState(page);
+      if (
+        run.raceUsedShortcutCount !== lastShortcutCount ||
+        run.raceHitObstacleCount !== lastHitCount ||
+        run.raceFinished
+      ) {
+        crossings.push({
+          progress: run.raceProgress,
+          shortcutCount: run.raceUsedShortcutCount,
+          hitCount: run.raceHitObstacleCount,
+        });
+        lastShortcutCount = run.raceUsedShortcutCount;
+        lastHitCount = run.raceHitObstacleCount;
+      }
+      if (run.raceFinished) return run;
+      const progress = run.raceProgress;
+      const next = MOONCAP_TRAIL_RACE_COURSE.obstacles.find(({ progress: x }) => x > progress);
+      // Give a legitimate jump its run-up before the leading edge, not the
+      // centre. The taller Moonfern gate begins 59 units before its centre:
+      // a 118-unit centre trigger can miss on the next 32ms sample while rising.
+      const leadingEdge = next ? next.progress - next.width / 2 : Infinity;
+      const jumpProgress = leadingEdge - 85;
+      const doHop = hop && !previousHop && progress >= 1440 && progress <= 1510;
+      if (run.raceGrounded && (doHop || progress >= jumpProgress)) {
+        if (doHop) previousHop = true;
+        jumps.push({
+          target: doHop ? 'Root Hop' : (next?.id ?? ''),
+          progress,
+          ...(!doHop && { leadingEdge }),
+        });
+        await jump();
+        await page.clock.runFor(32);
+      } else {
+        const distance = Math.min(
+          jumpProgress - progress,
+          hop && !previousHop && progress < 1440 ? 1440 - progress : Infinity,
+        );
+        await page.clock.runFor(distance > 85 || !run.raceGrounded ? 96 : 32);
+      }
+    }
+    throw new Error('Mooncap failed to finish within bounded virtual steps');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+    await test.info().attach('mooncap-native-jump-timing', {
+      body: JSON.stringify({ jumps, crossings }),
+      contentType: 'application/json',
+    });
+  }
+}
+
+test('PT-43 Mooncap Root Hop leaves room for the next deliberate keyboard jump', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await prepareMooncapRoute(page);
+  const result = await runMooncapRoute(
+    page,
+    async () => {
+      await page.keyboard.down('Space');
+      await page.clock.runFor(32);
+      await page.keyboard.up('Space');
+    },
+    true,
+  );
+  expect(result.raceUsedShortcutCount).toBe(1);
+  expect(result.raceHitObstacleCount).toBe(0);
+});
+
+test.describe('Mooncap tablet jump', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('PT-43 real touch Jump clears the Root Hop landing and subsequent hurdle', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await prepareMooncapRoute(page);
+    const control = page.locator('[data-race-action="jump"]');
+    const box = await control.boundingBox();
+    if (!box) throw new Error('Missing native tablet Jump control');
+    const result = await runMooncapRoute(
+      page,
+      async () => {
+        await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      },
+      true,
+    );
+    expect(result.raceUsedShortcutCount).toBe(1);
+    expect(result.raceHitObstacleCount).toBe(0);
+  });
+});
+
+interface RaceKeyParityState {
+  raceStarted: boolean;
+  raceGrounded: boolean;
+  raceProgress: number;
+  forwardControlMultiplier: number;
+}
+
+async function parityRaceState(page: Page, scene: string) {
+  return page.evaluate(
+    (key) =>
+      (
+        window as unknown as {
+          __UNICORN_VALLEY_DIAGNOSTICS__: { sceneState(key: string): RaceKeyParityState };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__.sceneState(key),
+    scene,
+  );
+}
+
+for (const course of [
+  { name: "Nova's First Run", scene: 'NovaTutorialRaceScene', course: null },
+  { name: 'Sunrise Sprint', scene: 'RaceScene', course: SUNRISE_SPRINT_RACE_ID },
+  { name: 'Shoreline Surge surf', scene: 'RaceScene', course: SHORELINE_SURGE_RACE_ID },
+]) {
+  test(`PT-20 ${course.name} accepts W, Up and Space jumps plus D and Right run`, async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await waitForDiagnostics(page);
+    if (course.course) await startRace(page, course.course);
+    else await startScene(page, course.scene);
+    await waitForNamedObject(page, course.scene, 'race-player-unicorn');
+    await expect
+      .poll(async () => (await parityRaceState(page, course.scene))?.raceStarted)
+      .toBe(true);
+    const read = () => parityRaceState(page, course.scene);
+    for (const key of ['KeyW', 'ArrowUp', 'Space']) {
+      await expect.poll(async () => (await read()).raceGrounded).toBe(true);
+      await page.keyboard.press(key, { delay: 60 });
+      await expect
+        .poll(async () => (await read()).raceGrounded, { intervals: [25, 50, 75] })
+        .toBe(false);
+      await expect.poll(async () => (await read()).raceGrounded).toBe(true);
+    }
+    for (const key of ['KeyD', 'ArrowRight']) {
+      const before = (await read()).raceProgress;
+      await page.keyboard.down(key);
+      try {
+        await expect.poll(async () => (await read()).forwardControlMultiplier).toBe(1);
+        await expect.poll(async () => (await read()).raceProgress).toBeGreaterThan(before + 10);
+      } finally {
+        await page.keyboard.up(key);
+      }
+      await expect.poll(async () => (await read()).forwardControlMultiplier).toBe(0);
+    }
+    for (const key of ['KeyA', 'ArrowLeft', 'KeyS', 'ArrowDown']) {
+      await page.keyboard.down(key);
+      try {
+        await page.waitForTimeout(100);
+        expect((await read()).forwardControlMultiplier).toBe(0);
+      } finally {
+        await page.keyboard.up(key);
+      }
+    }
+  });
+}

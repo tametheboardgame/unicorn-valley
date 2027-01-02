@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { findClickNavigationPath } from '../input/ClickNavigationPath';
 import {
   RAINBOW_RUN_HUB_LAYOUT as hub,
   RAINBOW_RUN_CLUBHOUSE,
@@ -7,6 +8,17 @@ import {
 } from './RainbowRunHubMap';
 
 describe('Rainbow Run Race Hub map', () => {
+  it('covers the reachable solid clubhouse face while leaving the return outside', () => {
+    const { walkThrough, returnPoint } = hub.clubhouse;
+    expect(walkThrough.y - 900).toBeGreaterThan(38);
+    expect(Math.abs(walkThrough.y - 910)).toBeLessThanOrEqual(34);
+    expect(
+      Math.hypot(walkThrough.x - returnPoint.x, walkThrough.y - returnPoint.y),
+    ).toBeGreaterThan(34);
+    expect(findClickNavigationPath(RAINBOW_RUN_HUB_MAP, returnPoint, walkThrough).at(-1)).toEqual(
+      walkThrough,
+    );
+  });
   it('keeps a walk-through route south to Meadow', () => {
     expect(RAINBOW_RUN_HUB_MAP.playerSpawn).toEqual(hub.playerSpawn);
     expect(hub.meadowExit.walkThroughPosition.y).toBeGreaterThan(hub.meadowExit.approach.y);

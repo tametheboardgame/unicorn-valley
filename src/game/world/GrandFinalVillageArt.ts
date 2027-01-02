@@ -285,14 +285,35 @@ export function createGrandFinalVillageArt(scene: Phaser.Scene): void {
     stadium.fillStyle(REGION_COLOURS[i % 4]).fillTriangle(x, 202, x + 43, 202, x + 21, 246);
   }
   sign(scene, 960, 128, 'VALLEY GRAND FINAL', 490, stadium.depth + 0.1);
-  createUiText(scene, 960, 260, 'GALLOP   •   SURF   •   GRAND PRIX', {
+  createUiText(scene, L.startGate.x, 174, 'GALLOP   •   SURF   •   GRAND PRIX', {
     color: '#fff0cd',
     fontSize: '19px',
     fontStyle: 'bold',
   })
     .setOrigin(0.5)
+    .setDepth(stadium.depth + 0.1);
+  // A clear, static doorway marker and matching path cue point to the existing
+  // deliberate Start race interaction. They are painted floor/arch details only.
+  createUiText(scene, L.startGate.x, 258, 'RACE ENTRANCE', {
+    color: '#fff0cd',
+    fontSize: '28px',
+    fontStyle: 'bold',
+  })
+    .setOrigin(0.5)
     .setDepth(stadium.depth + 0.1)
     .setName('grand-final-start-gate');
+  const approach = scene.add
+    .graphics({ x: L.startGate.x, y: L.startGate.y })
+    .setName('grand-final-race-approach')
+    .setDepth(0.1);
+  approach.fillStyle(0xa47756).fillRoundedRect(-150, -25, 300, 78, 16);
+  approach.fillStyle(0xe3bb71).fillRoundedRect(-144, -20, 288, 66, 13);
+  approach.fillStyle(0xffefb6).fillRoundedRect(-134, -11, 268, 48, 9);
+  approach.lineStyle(9, 0x80603f, 0.94);
+  for (const offset of [20, 90, 145]) {
+    approach.lineBetween(-24, offset + 14, 0, offset - 7);
+    approach.lineBetween(0, offset - 7, 24, offset + 14);
+  }
 
   // Southern platform and protected track. The train is visible on arrival and departure.
   floor.fillStyle(0xb6a69b).fillRect(0, 1250, L.width, 100);
@@ -515,21 +536,22 @@ export function createGrandFinalVillageTargets(scene: Phaser.Scene): Interaction
       actionLabel: 'Talk',
       actionKind: 'talk',
       position: () => ({ x: sprite.x, y: sprite.y }),
-      interactionRadius: 86,
+      // Talk outside the resident collision radius, including direct touch on the visible sprite.
+      interactionRadius: 120,
+      directArea: { width: 126, height: 130, offsetY: -30 },
       priority: 12,
       result: {
         type: 'callback',
         activate: () => {
-          if (visitor.residentId) {
-            getWorldConversationPresenter().startShort(
-              scene,
-              visitor.residentId,
-              visitor.name,
-              visitor.line,
-            );
-          } else {
-            getWorldFeedbackPresenter(scene).showGuidance(`${visitor.name}: ${visitor.line}`, 7000);
-          }
+          // Visiting champions were originally voiced as exact prefixed feedback
+          // lines. Keep that exact caption/approved clip while presenting it in the
+          // same shared speaker card as everybody else.
+          getWorldConversationPresenter().startShort(
+            scene,
+            visitor.residentId ?? `resident:${visitor.id}`,
+            visitor.name,
+            visitor.residentId ? visitor.line : `${visitor.name}: ${visitor.line}`,
+          );
         },
       },
     };

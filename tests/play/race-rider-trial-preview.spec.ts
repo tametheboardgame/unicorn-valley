@@ -1,3 +1,4 @@
+import { tapWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../src/content/r3Quests';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
@@ -6,8 +7,8 @@ import {
   MEADOW_CUP_TROPHY_ITEM_ID,
   MOONCAP_TRAIL_RACE_ID,
   MOSSY_HOLLOW_DASH_RACE_ID,
-  WOODS_CUP_TROPHY_ITEM_ID,
   PETAL_PARADE_RACE_ID,
+  WOODS_CUP_TROPHY_ITEM_ID,
 } from '../../src/content/r65RaceExpansion';
 import { RAINBOW_RUN_NPC_RACERS } from '../../src/game/racing/RaceCompetition';
 import { RIDER_CUP_EVENT_IDS } from '../../src/game/racing/RaceHubCups';
@@ -26,7 +27,6 @@ import {
 import {
   WOODS_CUP_DOOR,
   WOODS_CUP_HUB_LOCATION_ID,
-  WOODS_CUP_HUB_TITLE,
   WOODS_CUP_LAYOUT,
 } from '../../src/game/world/WhisperingWoodsMap';
 import {
@@ -91,7 +91,15 @@ async function openMeadowCup(page: Page): Promise<void> {
     await page.keyboard.press('KeyE', { delay: 120 });
   };
   await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
-  await activateAt(RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach, 'Rainbow Run Clubhouse');
+  const entrance = RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach;
+  await setArcadeSpritePosition(
+    page,
+    MEADOW_HUB,
+    'world-player-unicorn',
+    entrance.x,
+    entrance.y + 90,
+  );
+  await page.keyboard.press('ArrowUp', { delay: 400 });
   await waitForNamedObject(page, MEADOW_HUB, 'rainbow-run-clubhouse:interior');
   const { x, y } = RAINBOW_RUN_CLUBHOUSE.records;
   await activateAt({ x, y: y + 30 }, 'Rainbow Meadow Cup');
@@ -277,7 +285,7 @@ for (const trail of ['meadow', 'crystal']) {
         { intervals: [25, 50] },
       )
       .toBe(true);
-    await page.keyboard.press('Space');
+    await page.keyboard.press(trail === 'crystal' ? 'ArrowUp' : 'Space');
     // Measure all three parts together near the peak of the 900 ms jump.
     await page.clock.runFor(28 * 16);
     const air = await snapshot();
@@ -371,6 +379,13 @@ test('a Meadow trail Cup win from the clubhouse board returns automatically to t
   await waitForNamedObject(page, RIDER, 'race-cup-victory');
   await waitForNamedObject(page, RIDER, 'race-cup-victory-trophy');
   await waitForNamedObject(page, RIDER, 'race-cup-victory-medallist:You');
+  const ceremony = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  expect(
+    ceremony?.objects.filter(({ name, visible }) => name === 'race-announcer-caption' && visible),
+  ).toHaveLength(1);
+  expect(ceremony?.objects.find(({ name }) => name === 'race-announcer-caption')?.text).toMatch(
+    /Cup winner(s)?: You/,
+  );
   await expect
     .poll(async () => {
       const race = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
@@ -400,6 +415,7 @@ test('a Meadow trail Cup win from the clubhouse board returns automatically to t
   await openMeadowCup(page);
   await waitForNamedObject(page, MEADOW_HUB, 'rainbow-cup-podium:You');
   const hub = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === MEADOW_HUB);
+  expect(hub?.objects.some(({ name }) => name === 'race-announcer-caption')).toBe(false);
   expect(hub?.objects.find(({ name }) => name === 'rainbow-cup-points:You')?.text).toBe('1.  You');
   expect(hub?.objects.find(({ name }) => name === 'rainbow-cup-score:You')?.text).toBe('19 pts');
 });
@@ -498,16 +514,7 @@ test.describe('Woods Cup on a tablet', () => {
     await waitForNamedObject(page, woods, 'woods-cup-door');
     const approach = WOODS_CUP_DOOR.returnPoint;
     await setArcadeSpritePosition(page, woods, 'world-player-unicorn', approach.x, approach.y);
-    await expect
-      .poll(
-        async () =>
-          (await getDiagnosticSnapshot(page)).scenes
-            .find(({ key }) => key === woods)
-            ?.objects.find(({ name, visible }) => name === 'exploration-tablet-hint' && visible)
-            ?.text,
-      )
-      .toBe(WOODS_CUP_HUB_TITLE);
-    await page.keyboard.press('KeyE', { delay: 90 });
+    await tapWorldPoint(page, woods, WOODS_CUP_DOOR.position, true);
 
     const openWoodsBoard = async () => {
       await waitForNamedObject(page, hub, 'world-player-unicorn');
@@ -706,4 +713,40 @@ test.describe('forward trail touch controls', () => {
     await page.clock.runFor(384);
     await expect(page.getByRole('region', { name: 'Trail controls' })).toHaveCount(0);
   });
+});
+
+test('PT-20 Rider Trail clears the full course with WASD and overlapping duck aliases', async ({
+  page,
+}) => {
+  test.setTimeout(75_000);
+  await launchMeadowTrial(page);
+  await page.keyboard.press('Enter', { delay: 60 });
+  await reachProgress(page, 14);
+  await page.keyboard.press('KeyD');
+  await reachProgress(page, 33);
+  await page.keyboard.press('KeyA');
+  await page.keyboard.press('KeyA');
+  await reachProgress(page, 42);
+  await page.keyboard.press('KeyW', { delay: 60 });
+  await reachProgress(page, 53);
+  await page.keyboard.down('KeyS');
+  try {
+    await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
+    await page.keyboard.down('ArrowDown');
+    await page.keyboard.up('KeyS');
+    // Releasing S cannot cancel a still-held Down alias.
+    await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
+    await reachProgress(page, 59);
+    await page.keyboard.press('KeyD');
+    await page.keyboard.press('KeyD');
+    await reachProgress(page, 71);
+  } finally {
+    await page.keyboard.up('KeyS');
+    await page.keyboard.up('ArrowDown');
+  }
+  await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(false);
+  await waitForNamedObject(page, RIDER, 'rider-clear');
+  expect(await progress(page)).toBe(100);
+  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  expect(scene?.objects.find(({ name }) => name === 'rider-sparkles')?.text).toBe('✦ 4 / 4');
 });

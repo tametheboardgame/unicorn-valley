@@ -13,6 +13,7 @@ import { QuestEngine, getQuestStepId } from '../quests/QuestEngine';
 import type { SaveRepository } from '../save/SaveRepository';
 import { SaveService } from '../save/SaveService';
 import { createDefaultSave } from '../save/createDefaultSave';
+import { getFernNextHint } from './ValleyLightsProgress';
 import { WoodsDepthStoryService } from './WoodsDepthStoryService';
 
 class MemorySaveRepository implements SaveRepository {
@@ -41,13 +42,19 @@ describe('Woods depth story service', () => {
   it('keeps Fern’s exploration clues ordered and leaves a permanent lit route', () => {
     const { saveService, quests, story } = createHarness();
 
+    const hint = () => getFernNextHint(saveService.load()!);
+    expect(hint()).toContain('Talk to Fern');
     expect(story.talkToFern().state).toBe('started');
+    expect(hint()).toContain('Patient light trail');
+    expect(story.talkToFern().state).toBe('follow-light-trail');
     expect(quests.getProgress(FERN_FIREFLY_WAY_QUEST_ID).currentStepId).toBe(
       getQuestStepId(FERN_FIREFLY_WAY_QUEST_ID, 3),
     );
     expect(story.greetAncientTree()).toBe(false);
     expect(story.followFernLightTrail()).toBe(true);
+    expect(hint()).toContain('Ancient Friendly Tree');
     expect(story.greetAncientTree()).toBe(true);
+    expect(hint()).toContain('Watch the lights');
     expect(story.discoverGroveHeart()).toBe(true);
 
     expect(quests.getProgress(FERN_FIREFLY_WAY_QUEST_ID).status).toBe('completed');

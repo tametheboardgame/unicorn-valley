@@ -1,6 +1,9 @@
+import { followSalonPlayer } from '../world/SalonArt';
 import { shimmerCoinElement } from '../visual/ShimmerArt';
 import { formatShimmers } from '../economy/formatShimmers';
 import type Phaser from 'phaser';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
+import { HORNSMITH_SPEAKER } from '../world/UnicornServiceArt';
 import { HORNSMITH_COST, SALON_COST } from '../economy/ServicePrices';
 import { getShimmerBalanceFromSave } from '../economy/ShimmerEconomyService';
 import { saveUnicornTreatment, WORKSHOP_LOCKED } from '../economy/UnicornTreatment';
@@ -52,6 +55,7 @@ export function createServiceRoom(
   furnishServiceRoom(scene, salon);
   setWorldArrivalFacing(scene.scene.key, 'left');
   runtime.create();
+  if (salon) followSalonPlayer(scene);
   const host = salon ? 'Rosie' : 'The Hornsmith';
   createCharacterNameTag(scene, resident.x, resident.y - (salon ? 92 : 74), host, 0xffdb84, 99);
   const registry = getSceneInteractionRegistry(scene);
@@ -62,7 +66,7 @@ export function createServiceRoom(
     dialog = undefined;
     setInteractionModalActive(scene, false);
   };
-  const talk = () => {
+  const openTreatment = () => {
     const store = getBrowserSaveService();
     const save = store.load();
     if (!save || dialog) return;
@@ -98,6 +102,7 @@ export function createServiceRoom(
       control.textContent = label;
       control.style.cssText =
         'background:#fff1da;color:#432344;font:inherit;border:2px solid #ffce71;border-radius:14px;min-height:44px;padding:5px 14px;margin:3px;cursor:pointer';
+      if (!salon) control.style.minWidth = '46px';
       control.onclick = action;
       parent.append(control);
       return control;
@@ -117,25 +122,24 @@ export function createServiceRoom(
         'display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1vw';
       const preview = document.createElement('canvas');
       preview.style.cssText =
-        'width:min(32vw,260px);background:radial-gradient(#fff6dc,#c9a6e8);border-radius:45%';
+        'width:min(60vw,295px,36dvh);background:radial-gradient(#fff6dc,#dfbdf3);border:3px solid #ffda86;border-radius:22% 48% 40% 40%;box-shadow:0 4px 0 #120f31';
       const tools = document.createElement('div');
+      preview.setAttribute('aria-label', 'Your unicorn and a close-up of the chosen horn');
+      preview.setAttribute('role', 'img');
+      tools.style.cssText = 'max-width:100%;flex:1 1 230px';
       bench.append(preview, tools);
       const paint = () => {
-        const art = getPaintedUnicornArt(scene);
-        if (!art) return;
-        const key = 'forge-preview';
-        art.paintUnicornTexture(scene, key, { ...look, ...design() }, 'idle', 2);
-        const source = (scene.textures.get(key) as Phaser.Textures.CanvasTexture).getCanvas();
-        preview.width = source.width;
-        preview.height = source.height;
-        preview.getContext('2d')?.drawImage(source, 0, 0);
+        getPaintedUnicornArt(scene)?.paintWorkshopMirror(scene, preview, { ...look, ...design() });
       };
       const groups = [HORN_STYLES.map((s) => s.label), FINISHES, BANDS, JEWELS];
       groups.forEach((items, i) => {
         const row = document.createElement('div');
         const label = ['Shape', 'Enamel', 'Bands', 'Jewel'][i];
         const value = document.createElement('span');
-        value.style.cssText = 'display:inline-block;min-width:9em;font-size:.9em';
+        row.style.cssText =
+          'display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;background:#120e333d;border-radius:16px;margin:3px 0';
+        value.style.fontSize = '.9em';
+        value.setAttribute('aria-live', 'polite');
         const cycle = (step: number) => {
           indices[i] = (indices[i] + items.length + step) % items.length;
           value.textContent = `${label} · ${items[indices[i]]}`;
@@ -176,6 +180,39 @@ export function createServiceRoom(
     (document.fullscreenElement ?? document.body).append(panel);
     panel.showModal();
   };
+  const talk = () => {
+    const save = getBrowserSaveService().load();
+    if (!save || dialog) return;
+    const conversations = getWorldConversationPresenter();
+    const speaker = salon ? 'resident:rosie' : HORNSMITH_SPEAKER;
+    if (!salon && !canUseWorkshop(save)) {
+      conversations.startShort(
+        scene,
+        speaker,
+        host,
+        'My tools are asleep! Play all three notes with Echo to wake them.',
+      );
+      return;
+    }
+    conversations.startChoice(
+      scene,
+      speaker,
+      host,
+      salon
+        ? 'Rosie here! Shall we try a new mane and tail?'
+        : 'Pick a shape, then layer on colour, metal and a jewel. Would you like to try a design?',
+      [
+        // Advancing with Enter/E/Space alone should decline, not start a service.
+        { id: 'later', label: 'Maybe later' },
+        { id: 'browse', label: salon ? 'Try hairstyles' : 'Browse designs' },
+      ],
+      {
+        onChoice: (choice) => {
+          if (choice === 'browse' && scene.scene.isActive()) openTreatment();
+        },
+      },
+    );
+  };
   registry.replaceOwnerTargets('services', [
     {
       id: 'interaction:service-host',
@@ -191,10 +228,13 @@ export function createServiceRoom(
     },
     {
       id: 'interaction:service-exit',
+      doorDirection: 'down',
       label: 'Outside',
       position: { x: 640, y: 610 },
       directArea: { width: 162, height: 58 },
-      interactionRadius: 80,
+      activationMode: 'walk-through',
+      interactionRadius: 34,
+      worldAffordance: false,
       priority: 30,
       actionKind: 'enter',
       actionLabel: 'Leave',

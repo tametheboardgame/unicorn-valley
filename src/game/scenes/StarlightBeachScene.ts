@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 import type { DiscoveryId } from '../../content/contentTypes';
-import { preloadSunriseSpiral, sunriseSpiral } from '../visual/SunriseSpiralArt';
 import {
   STARLIGHT_BEACH_REGION_DISCOVERY_ID,
   SUNRISE_SPIRAL_SHELL_ITEM_ID,
@@ -13,11 +12,11 @@ import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { InventoryService } from '../inventory/InventoryService';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
-import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { DEFAULT_PLAYER_SPEED, resolvePlayerMovement } from '../player/PlayerMovement';
 import { parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
@@ -29,6 +28,9 @@ import {
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { preloadSunriseSpiral, sunriseSpiral } from '../visual/SunriseSpiralArt';
+import { loadRaceKit } from '../visual/VisualTighteningManager';
+import { createGroundedBeachShell } from '../world/BeachcombingWorldProps';
 import {
   beachSurfaceSpeedAt,
   createBeachBoardwalkArt,
@@ -37,6 +39,7 @@ import {
   createBeachTransportArt,
   isInBeachStationPassage,
 } from '../world/BeachTransportArt';
+import { followExplorationPlayer } from '../world/ExplorationCamera';
 import { createGrandFinalRacerTargets, createGrandFinalTrain } from '../world/GrandFinalRailArt';
 import { GRAND_FINAL_PLATFORM_BOARD_POINT } from '../world/GrandFinalRailTravel';
 import { STARLIGHT_PLAYER_TEXTURE_KEY } from '../world/StarlightBeachLocation';
@@ -79,6 +82,7 @@ export class StarlightBeachScene extends Phaser.Scene {
   public preload(): void {
     preloadPaintedUnicornArt(this);
     preloadSunriseSpiral(this);
+    loadRaceKit(this);
   }
 
   public create(): void {
@@ -348,25 +352,22 @@ export class StarlightBeachScene extends Phaser.Scene {
             ),
         },
       },
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:beach-cup-door',
         label: BEACH_CUP_HUB_TITLE,
         actionLabel: 'Enter Race Hub',
-        actionKind: 'enter',
-        position: BEACH_CUP_DOOR.position,
-        approachPosition: BEACH_CUP_DOOR.approach,
-        interactionRadius: 145,
+        position: BEACH_CUP_DOOR.walkThrough,
         priority: 25,
-        directArea: { width: 136, height: 146, offsetY: -54 },
-        result: { type: 'callback', activate: () => void this.enterRaceHub() },
-      },
+        directArea: { width: 136, height: 146, offsetY: -95 },
+        result: { type: 'callback', activate: () => this.enterRaceHub() },
+      }),
       ...createWalkInDoorTargets(
         'interaction:starlight-arcade-door',
         BEACH_TRANSPORT.arcade.label,
         'Enter Arcade',
         BEACH_ARCADE_DOOR.position,
         BEACH_ARCADE_DOOR.hitArea,
-        () => void this.enterArcade(),
+        () => this.enterArcade(),
       ),
       ...(this.grandFinalReady
         ? [
@@ -438,7 +439,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.openingArcade = true;
     try {
       await ensureSceneRegistered(this.game, 'StarlightArcadeScene');
-      if (this.scene.isActive()) this.scene.start('StarlightArcadeScene');
+      if (this.scene.isActive()) this.scene.start('StarlightArcadeScene', { fromBeach: true });
     } catch {
       if (this.scene.isActive()) {
         getWorldFeedbackPresenter(this).showGuidance(
@@ -487,10 +488,20 @@ export class StarlightBeachScene extends Phaser.Scene {
         continue;
       }
       const spiral = spot.itemId === SUNRISE_SPIRAL_SHELL_ITEM_ID;
-      const glow = this.add.circle(0, 0, 38, 0xfff2ad, spiral ? 0.48 : 0.2);
-      const icon = spiral
-        ? sunriseSpiral(this, 0, 0, 72)
-        : spot.id === 'shell-cove'
+      if (spot.itemId) {
+        const marker = createGroundedBeachShell(
+          this,
+          spot.position,
+          spiral ? 'shell-cove:sunrise-spiral' : `beach-shell:${spot.id}`,
+          spot.icon,
+          spiral,
+        );
+        this.discoveryMarkers.set(spot.discoveryId, marker);
+        continue;
+      }
+      const glow = this.add.circle(0, 0, 38, 0xfff2ad, 0.2);
+      const icon =
+        spot.id === 'shell-cove'
           ? sunriseSpiral(this, 0, 0, 44)
           : this.add
               .text(0, 0, spot.icon, { fontFamily: 'system-ui, sans-serif', fontSize: '34px' })
@@ -498,13 +509,6 @@ export class StarlightBeachScene extends Phaser.Scene {
       const marker = this.add
         .container(spot.position.x, spot.position.y, [glow, icon])
         .setDepth(worldDepthForY(spot.position.y, 0.5));
-      if (spiral) {
-        marker.setName('shell-cove:sunrise-spiral');
-        marker.add([
-          this.add.star(-29, -17, 4, 3, 10, 0xfffcea).setStrokeStyle(1.5, 0xffb82e),
-          this.add.star(28, -26, 4, 2, 7, 0xffffff).setStrokeStyle(1.5, 0xffc03d),
-        ]);
-      }
       this.tweens.add({
         targets: marker,
         scale: { from: 0.94, to: 1.08 },

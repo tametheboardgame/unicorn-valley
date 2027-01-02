@@ -12,6 +12,7 @@ import type { SaveGame } from '../save/saveSchema';
 import { hasHollowTreeLight } from '../story/PipEggArc';
 import { getValleyLightsProgress } from '../story/ValleyLightsProgress';
 import { isMarigoldPicnicReady } from '../story/MarigoldPicnicStory';
+import { isNovaRaceHubCommitted } from '../story/NovaFirstRaceStory';
 
 export const PIP_CHARACTER_ID = 'character:pip' as const;
 export const NOVA_CHARACTER_ID = 'character:nova' as const;
@@ -84,7 +85,7 @@ export function resolveNovaPresence(
     return NOVA_COTTAGE_PRESENCE;
   }
 
-  if (isMarigoldPicnicReady(save)) {
+  if (isMarigoldPicnicReady(save) && !isNovaRaceHubCommitted(save)) {
     return NOVA_PICNIC_PRESENCE;
   }
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { findClickNavigationPath } from '../input/ClickNavigationPath';
 import {
   MOON_SPECKLE_SHELL_ITEM_ID,
   SUNRISE_SPIRAL_SHELL_ITEM_ID,
@@ -17,9 +18,9 @@ import {
 import {
   consumeBeachCupHubPlayerSpawn,
   resetStarlightBeachPlayerSpawn,
+  STARLIGHT_BEACH_ENTRANCE,
   setBeachCupHubPlayerSpawn,
   setStarlightBeachPlayerSpawn,
-  STARLIGHT_BEACH_ENTRANCE,
 } from './StarlightBeachLocation';
 import {
   BEACH_COAST,
@@ -27,6 +28,8 @@ import {
   BEACH_FERRY_GATE,
   BEACH_STATION,
   BEACH_TRANSPORT,
+  BEACHCOMBING_BASKET,
+  BEACHCOMBING_NOTEBOOK,
   STARLIGHT_BEACH_MAP,
 } from './StarlightBeachMap';
 
@@ -84,6 +87,17 @@ describe('Starlight Beach map', () => {
     expect(isPointBlocked({ x: coast.pierLeft - 50, y: 2090 }, colliders, 42)).toBe(true);
     expect(isPointBlocked({ x: coast.pierRight + 50, y: 2090 }, colliders, 42)).toBe(true);
     expect(isPointBlocked({ x: coast.pierX, y: coast.deckEnd + 10 }, colliders, 42)).toBe(true);
+  });
+
+  it('keeps the cup doorstep reachable and the return spawn outside its physical crossing', () => {
+    const { walkThrough, returnPoint } = BEACH_CUP_DOOR;
+    expect(isPointBlocked(walkThrough, STARLIGHT_BEACH_MAP.colliders, 38)).toBe(false);
+    expect(findClickNavigationPath(STARLIGHT_BEACH_MAP, returnPoint, walkThrough).at(-1)).toEqual(
+      walkThrough,
+    );
+    expect(
+      Math.hypot(walkThrough.x - returnPoint.x, walkThrough.y - returnPoint.y),
+    ).toBeGreaterThan(34);
   });
 
   it('seals the land perimeter except for the existing Woods passage', () => {
@@ -196,6 +210,32 @@ describe('Starlight Beach map', () => {
     expect(STARLIGHT_BEACH_MAP.landmarks.map(({ id }) => id)).toEqual(
       expect.arrayContaining(['shell-cove', 'tide-pools', 'star-dunes', 'moonlit-point']),
     );
+  });
+
+  it('puts both independent beachcombing supplies and all collectible shells on reachable sand, not boardwalk', () => {
+    const points = [
+      { id: 'basket', position: BEACHCOMBING_BASKET },
+      { id: 'notebook', position: BEACHCOMBING_NOTEBOOK },
+      ...STARLIGHT_BEACH_MAP.discoverySpots.filter((spot) => 'itemId' in spot),
+    ];
+    for (const { id, position } of points) {
+      expect(beachSurfaceSpeedAt(position), id).toBeLessThan(1);
+      expect(
+        isPointBlocked(
+          position,
+          STARLIGHT_BEACH_MAP.colliders,
+          id === 'basket' || id === 'notebook' ? 42 : 0,
+        ),
+        id,
+      ).toBe(false);
+    }
+    expect(findUnreachableTargets(STARLIGHT_BEACH_MAP, points, 40, 42)).toEqual([]);
+    expect(
+      Math.hypot(
+        BEACHCOMBING_NOTEBOOK.x - BEACHCOMBING_BASKET.x,
+        BEACHCOMBING_NOTEBOOK.y - BEACHCOMBING_BASKET.y,
+      ),
+    ).toBeGreaterThan(200);
   });
 
   it('ships a finite three-shell Starlight Shell collection in the core region', () => {

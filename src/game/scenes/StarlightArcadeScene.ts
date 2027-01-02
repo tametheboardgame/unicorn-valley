@@ -13,6 +13,7 @@ import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegi
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { R6_SUPPORTING_RESIDENTS, STARLING } from '../population/R6SupportingResidentContent';
+import { resolveSupportingResidentDisplaySize } from '../population/SupportingResidentArt';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import {
   EXPLORATION_ARCADE_TICKET_BALANCE_DATA,
@@ -26,6 +27,7 @@ import {
   type ArcadeFloor,
   arcadeLanding,
   arcadeVendingApproach,
+  rememberedArcadeFloor,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_MAP,
@@ -34,7 +36,9 @@ import {
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_GOLF_HOLES,
+  STARLIGHT_GOLF_VISITORS,
   STARLIGHT_PRIZE_COUNTER,
+  withRememberedArcadeFloor,
 } from '../world/StarlightArcadeMap';
 import {
   STARLIGHT_PLAYER_TEXTURE_KEY,
@@ -60,7 +64,7 @@ export const STARLIGHT_ARCADE_CONTRACT = defineSceneContract({
   category: 'interior',
   loadBoundary: 'on-demand',
   audioContext: 'world',
-  persistence: 'none',
+  persistence: 'profile',
   spawnReturn: 'return-payload',
   shell: 'exploration',
   interaction: 'world-coordinator',
@@ -84,7 +88,9 @@ export class StarlightArcadeScene extends Phaser.Scene {
     loadCrossingArt(this);
   }
 
-  public create(data: { floor?: ArcadeFloor; throughStairs?: boolean } = {}): void {
+  public create(
+    data: { floor?: ArcadeFloor; throughStairs?: boolean; fromBeach?: boolean } = {},
+  ): void {
     const saveService = getBrowserSaveService();
     const loaded = saveService.loadWithResult({ repairStorage: false });
     if (
@@ -98,13 +104,23 @@ export class StarlightArcadeScene extends Phaser.Scene {
     const scope = bindSceneLifecycle(this.events);
     const registry = getSceneInteractionRegistry(this);
     const audio = getVerticalSliceAudio();
-    const floor = data.floor === 'upper' ? 'upper' : 'ground';
+    const floor = data.fromBeach
+      ? rememberedArcadeFloor(loaded.save)
+      : (data.floor ?? rememberedArcadeFloor(loaded.save));
     const map = floor === 'upper' ? STARLIGHT_ARCADE_UPPER_MAP : STARLIGHT_ARCADE_MAP;
-    const takeStairs = () =>
-      this.scene.restart({
-        floor: floor === 'upper' ? 'ground' : 'upper',
-        throughStairs: true,
-      });
+    const takeStairs = () => {
+      const nextFloor = floor === 'upper' ? 'ground' : 'upper';
+      const current = saveService.loadWithResult({ repairStorage: false });
+      if (current.status !== 'loaded') return;
+      const next = withRememberedArcadeFloor(current.save, nextFloor);
+      if (next !== current.save && saveService.saveWithResult(next).status !== 'saved') {
+        getWorldFeedbackPresenter(this).showGuidance(
+          'Your floor could not be saved. Please try the stairs again.',
+        );
+        return;
+      }
+      this.scene.restart({ floor: nextFloor, throughStairs: true });
+    };
     this.data.set(
       EXPLORATION_LOCATION_TITLE_DATA,
       floor === 'upper' ? 'Moonbeam Mini Golf' : 'Starlight Arcade',
@@ -126,6 +142,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         ? { width: 246, height: 100, offsetY: 35 }
         : { width: 264, height: 166, offsetY: -67 },
       takeStairs,
+      floor === 'upper' ? 'down' : 'up',
     );
     const leave = () => {
       // Phaser retains scene data across starts. Use the same arrival point as other Beach routes.
@@ -136,7 +153,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
       playerTextureKey: STARLIGHT_PLAYER_TEXTURE_KEY,
       map: data.throughStairs ? { ...map, playerSpawn: arcadeLanding(floor) } : map,
       colliderNamePrefix: OWNER,
-      onBack: floor === 'upper' ? takeStairs : leave,
+      onBack: leave,
     });
     this.runtime.create();
     audio.enterScene(this.scene.key);
@@ -147,57 +164,32 @@ export class StarlightArcadeScene extends Phaser.Scene {
       this.runtime = null;
       audio.leaveScene(this.scene.key);
     });
-    if (floor === 'upper') {
-      createStarlightGolfArt(this);
-      registry.replaceOwnerTargets(OWNER, [
-        ...stairs,
-        ...STARLIGHT_GOLF_HOLES.map((hole) => {
-          const direction = hole.side === 'left' ? 1 : -1;
-          const position = { x: hole.x + direction * 342, y: hole.y };
-          return {
-            id: 'interaction:golf:' + hole.id,
-            label: hole.title,
-            actionLabel: 'Mini Golf',
-            actionKind: 'start' as const,
-            position,
-            approachPosition: position,
-            interactionRadius: 80,
-            priority: 24,
-            directArea: { width: 240, height: 165, offsetX: -direction * 115 },
-            result: {
-              type: 'callback' as const,
-              activate: () => void this.play({ id: 'moonbeam-golf' }),
-            },
-          };
-        }),
-      ]);
-      return;
-    }
-    const arcade = new StarlightArcadeService(saveService);
-    createStarlightArcadeArt(this);
-    const rescue = crossingProgress(loaded.save);
-    drawCrossingCabinet(this, rescue.remaining);
-    const counter = new StarlightPrizeCounter(this, arcade, refreshTickets);
-    const vending = new StarlightVending(this, arcade, refreshTickets);
     const conversations = getWorldConversationPresenter();
-    const visitors = STARLIGHT_ARCADE_VISITORS.map((visitor) => {
-      const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === visitor.id);
-      if (!resident) throw new Error(`Arcade visitor is missing: ${visitor.id}`);
-      return { visitor, resident };
-    });
-    const pendingResidents = [
-      {
-        resident: STARLING,
-        ...STARLIGHT_PRIZE_COUNTER.attendant,
-        displaySize: { width: 154, height: 113 },
+    const visitors = (floor === 'upper' ? STARLIGHT_GOLF_VISITORS : STARLIGHT_ARCADE_VISITORS).map(
+      (visitor) => {
+        const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === visitor.id);
+        if (!resident) throw new Error(`Arcade visitor is missing: ${visitor.id}`);
+        return { visitor, resident };
       },
+    );
+    const pendingResidents = [
+      ...(floor === 'ground'
+        ? [
+            {
+              resident: STARLING,
+              ...STARLIGHT_PRIZE_COUNTER.attendant,
+              displaySize: { width: 154, height: 113 },
+            },
+          ]
+        : []),
       ...visitors.map(({ visitor, resident }) => ({
         resident,
         ...visitor,
-        displaySize: { width: 104, height: 76 },
+        displaySize:
+          floor === 'upper' ? resolveSupportingResidentDisplaySize() : { width: 104, height: 76 },
       })),
     ];
-    // Compose each painted resident only as the camera approaches their bay.
+    // Compose only nearby residents, one per tick, on either floor.
     const residentLoading = this.time.addEvent({
       delay: 100,
       loop: true,
@@ -217,9 +209,69 @@ export class StarlightArcadeScene extends Phaser.Scene {
         if (pendingResidents.length === 0) residentLoading.remove();
       },
     });
+    scope.own(() => residentLoading.remove());
+    const talkCounts = new Map<string, number>();
+    const visitorTargets = visitors.map(({ visitor, resident }) => ({
+      id: `interaction:${floor === 'upper' ? 'starlight-golf' : 'starlight-arcade'}:${visitor.id}`,
+      label: resident.name,
+      actionLabel: 'Talk',
+      actionKind: 'talk' as const,
+      position: visitor,
+      approachPosition: visitor.approach,
+      interactionRadius: 120,
+      directArea:
+        floor === 'upper'
+          ? { width: 166, height: 148, offsetY: -48 }
+          : { width: 126, height: 112, offsetY: -32 },
+      priority: 18,
+      result: {
+        type: 'callback' as const,
+        activate: () => {
+          const count = talkCounts.get(resident.id) ?? 0;
+          const line =
+            'line' in visitor
+              ? visitor.line
+              : resident.talk.lines[count % resident.talk.lines.length];
+          talkCounts.set(resident.id, count + 1);
+          conversations.startShort(this, resident.id, resident.name, line);
+        },
+      },
+    }));
+    if (floor === 'upper') {
+      createStarlightGolfArt(this);
+      registry.replaceOwnerTargets(OWNER, [
+        ...stairs,
+        ...STARLIGHT_GOLF_HOLES.map((hole) => {
+          const direction = hole.side === 'left' ? 1 : -1;
+          const position = { x: hole.x + direction * 342, y: hole.y };
+          return {
+            id: 'interaction:golf:' + hole.id,
+            label: hole.title,
+            actionLabel: 'Mini Golf',
+            actionKind: 'start' as const,
+            position,
+            approachPosition: position,
+            interactionRadius: 80,
+            priority: 24,
+            directArea: { width: 240, height: 165, offsetX: -direction * 115 },
+            result: {
+              type: 'callback' as const,
+              activate: () => void this.play({ id: 'moonbeam-golf' }, floor),
+            },
+          };
+        }),
+        ...visitorTargets,
+      ]);
+      return;
+    }
+    const arcade = new StarlightArcadeService(saveService);
+    createStarlightArcadeArt(this);
+    const rescue = crossingProgress(loaded.save);
+    drawCrossingCabinet(this, rescue.remaining);
+    const counter = new StarlightPrizeCounter(this, arcade, refreshTickets);
+    const vending = new StarlightVending(this, arcade, refreshTickets);
     scope.own(() => counter.close());
     scope.own(() => vending.close());
-    scope.own(() => residentLoading.remove());
     const talkToStarling = () =>
       conversations.startChoice(
         this,
@@ -250,6 +302,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         STARLIGHT_ARCADE_EXIT,
         { width: 144, height: 66, offsetY: -15 },
         leave,
+        'down',
       ),
       ...STARLIGHT_ARCADE_CABINETS.map((cabinet) => ({
         id: `interaction:starlight-cabinet:${cabinet.id}`,
@@ -305,19 +358,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         directArea: { width: 344, height: 187, offsetY: -125 },
         result: { type: 'callback', activate: talkToStarling },
       },
-      ...visitors.map(({ visitor, resident }) => ({
-        id: `interaction:starlight-arcade:${visitor.id}`,
-        label: resident.name,
-        actionLabel: 'Talk',
-        actionKind: 'talk' as const,
-        position: visitor,
-        interactionRadius: 62,
-        priority: 18,
-        result: {
-          type: 'callback' as const,
-          activate: () => conversations.startShort(this, resident.id, resident.name, visitor.line),
-        },
-      })),
+      ...visitorTargets,
     ]);
   }
 
@@ -327,6 +368,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
 
   private async play(
     cabinet: (typeof STARLIGHT_ARCADE_CABINETS)[number] | { id: 'moonbeam-golf' },
+    floor: ArcadeFloor = 'ground',
   ): Promise<void> {
     if (this.launching) return;
     if (cabinet.id === 'critter-crossing') {
@@ -344,6 +386,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         gameId: 'gameId' in cabinet ? cabinet.gameId : cabinet.id,
         variantId: 'variantId' in cabinet ? cabinet.variantId : undefined,
         source: 'world',
+        returnTarget: { sceneKey: 'StarlightArcadeScene', mode: 'resume', payload: { floor } },
         worldContext: { locationId: STARLIGHT_BEACH_LOCATION_ID },
       });
     } catch {

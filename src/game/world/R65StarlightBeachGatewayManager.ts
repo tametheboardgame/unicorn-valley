@@ -1,3 +1,10 @@
+import { matchesDoorDirection } from '../interaction/DoorMovementIntent';
+import { WalkThroughCrossingTracker } from '../interaction/WalkThroughCrossingTracker';
+import {
+  isWorldDoorTransitionActive,
+  runWorldDoorTransition,
+} from '../interaction/WorldDoorTransition';
+import { isInteractionActivationSuppressed } from '../interaction/InteractionModalState';
 import Phaser from 'phaser';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import type { PlayerFacing } from '../player/PlayerMovement';
@@ -36,7 +43,7 @@ interface BeachGatewayState {
   definition: BeachGatewayDefinition;
   container: Phaser.GameObjects.Container;
   prompt: Phaser.GameObjects.Text;
-  insideWalkThrough: boolean;
+  crossing: WalkThroughCrossingTracker;
 }
 
 const BEACH_GATEWAYS: readonly BeachGatewayDefinition[] = [
@@ -109,12 +116,23 @@ export class R65StarlightBeachGatewayManager {
       );
       state.prompt.setVisible(distance <= 245);
       const inside = shouldActivateWalkThroughGateway(distance, false);
-      if (inside && !state.insideWalkThrough) {
-        state.insideWalkThrough = true;
-        void this.activateGateway(state);
+      const crossed = state.crossing.observe(
+        [
+          {
+            id: definition.id,
+            inside,
+            directed: matchesDoorDirection(
+              definition.destinationFacing,
+              player.getData('world-movement-intent'),
+            ),
+          },
+        ],
+        !isInteractionActivationSuppressed() && !isWorldDoorTransitionActive(scene),
+      );
+      if (crossed.size) {
+        runWorldDoorTransition(scene, definition.label, () => this.activateGateway(state));
         return;
       }
-      state.insideWalkThrough = inside;
     }
   }
 
@@ -192,7 +210,7 @@ export class R65StarlightBeachGatewayManager {
       definition,
       container,
       prompt,
-      insideWalkThrough: false,
+      crossing: new WalkThroughCrossingTracker(),
     };
     this.states.set(definition.id, state);
     return state;

@@ -170,6 +170,25 @@ test.describe('R6.5-WP19E1 contextual feedback placement', () => {
     ).toBe(true);
   });
 
+  test('from upstream the Splash clue clears the unicorn and stays on the Brook', async ({
+    page,
+  }) => {
+    const { x, y } = CRYSTAL_BROOK_SHALLOW_RIPPLE;
+    await positionPlayer(page, 'CrystalBrookScene', x, y - 26);
+    await waitForInteraction(page, 'CrystalBrookScene', 'Shallow Brook');
+    await page.keyboard.press('KeyE');
+    const clue = await visibleObject(page, 'CrystalBrookScene', 'world-feedback-reaction-text');
+    const scene = await getScene(page, 'CrystalBrookScene');
+    const player = scene.objects.find((object) => object.name === WORLD_PLAYER_NAME);
+    if (!player) throw new Error('Missing Brook player');
+    expect(clue.text).toContain('pale stones');
+    expect(clue.scrollFactorX).toBe(1);
+    expect(clue.y - clue.displayHeight / 2 - 12).toBeGreaterThan(player.y + 12);
+    expect(clue.y + clue.displayHeight / 2 + 12).toBeLessThan(
+      scene.camera.worldY + scene.camera.worldHeight - 92,
+    );
+  });
+
   test('small brook reactions stay world-anchored, viewport-safe and replace rapid repeats', async ({
     page,
   }) => {
@@ -187,6 +206,12 @@ test.describe('R6.5-WP19E1 contextual feedback placement', () => {
     expect(reaction.scrollFactorX).toBe(1);
 
     let scene = await getScene(page, 'CrystalBrookScene');
+    // From downstream, the whole panel must clear the name above the horn.
+    const player = scene.objects.find((object) => object.name === WORLD_PLAYER_NAME);
+    if (!player) throw new Error('Missing Brook player');
+    expect(reaction.y + reaction.displayHeight / 2 + 12).toBeLessThan(
+      player.y - player.displayHeight,
+    );
     expect(reaction.y).toBeGreaterThan(scene.camera.worldY + 126);
     expect(reaction.y).toBeLessThan(scene.camera.worldY + scene.camera.worldHeight - 92);
     expect(

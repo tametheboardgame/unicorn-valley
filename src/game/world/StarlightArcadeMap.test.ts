@@ -6,14 +6,21 @@ import {
   miniGameSceneData,
   readMiniGameSession,
 } from '../minigames/MiniGameSession';
+import { greens } from '../minigames/MoonbeamCourse';
+import { MOONBEAM_GOLF_RESIDENTS } from '../population/MoonbeamGolfResidents';
+import { R6_AMBIENT_RESIDENT_PLACEMENTS } from '../population/R6SupportingResidentContent';
+import { createDefaultSave } from '../save/createDefaultSave';
 import { isPointBlocked } from './MapTraversal';
+import { moonbeamPreviewCourse } from './MoonbeamCoursePreview';
 import {
   arcadeBayEntrance,
   arcadeBayWalls,
   arcadeLanding,
   CLOUD_CLAW_CABINET,
+  CROSSING_CABINET,
   PEARL_PITCH_CABINET,
   PIER_PUCK_CABINET,
+  rememberedArcadeFloor,
   STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
@@ -24,9 +31,10 @@ import {
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_GOLF_HOLES,
-  STARLIGHT_MAZE_CHART,
+  STARLIGHT_GOLF_VISITORS,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINETS,
+  withRememberedArcadeFloor,
 } from './StarlightArcadeMap';
 import { BEACH_ARCADE_DOOR, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
 
@@ -74,6 +82,34 @@ describe('Starlight Arcade', () => {
         destination,
       );
     }
+    // The upper end of the physical lower stairwell joins the back wall:
+    // no path behind the stairs, and the actual front remains reachable.
+    for (let y = 192; y <= 300; y += 4) {
+      for (const dx of [-130, -100, 0, 100, 130]) {
+        expect(
+          isPointBlocked(
+            { x: STARLIGHT_ARCADE_STAIRS.ground.x + dx, y },
+            STARLIGHT_ARCADE_MAP.colliders,
+          ),
+        ).toBe(true);
+      }
+    }
+    for (const dx of [-118, 118]) {
+      expect(
+        isPointBlocked(
+          { x: STARLIGHT_ARCADE_STAIRS.ground.x + dx, y: 342 },
+          STARLIGHT_ARCADE_MAP.colliders,
+        ),
+      ).toBe(true);
+    }
+    for (const dx of [-110, 110]) {
+      expect(
+        isPointBlocked(
+          { x: STARLIGHT_ARCADE_STAIRS.upper.x + dx, y: 1515 },
+          STARLIGHT_ARCADE_UPPER_MAP.colliders,
+        ),
+      ).toBe(true);
+    }
     expect(
       STARLIGHT_ARCADE_GAME_BAYS.every((bay) =>
         isPointBlocked(bay, STARLIGHT_ARCADE_MAP.colliders),
@@ -90,6 +126,20 @@ describe('Starlight Arcade', () => {
         isPointBlocked(hole, STARLIGHT_ARCADE_UPPER_MAP.colliders),
       ),
     ).toBe(true);
+  });
+
+  it('remembers only a real stair floor change without changing other progress', () => {
+    const save = createDefaultSave();
+    save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 12;
+    save.activities.starlightArcade = { tickets: 10 };
+    expect(rememberedArcadeFloor(save)).toBe('ground');
+    expect(withRememberedArcadeFloor(save, 'ground')).toBe(save);
+    const upstairs = withRememberedArcadeFloor(save, 'upper');
+    expect(rememberedArcadeFloor(upstairs)).toBe('upper');
+    expect(upstairs.inventory).toBe(save.inventory);
+    expect(upstairs.activities).toBe(save.activities);
+    expect(withRememberedArcadeFloor(upstairs, 'upper')).toBe(upstairs);
+    expect(withRememberedArcadeFloor(upstairs, 'ground')).toEqual(save);
   });
 
   it('has wide open entrances and space to walk inside every bay', () => {
@@ -127,11 +177,91 @@ describe('Starlight Arcade', () => {
         expect(Math.hypot(approach.x - visitor.x, approach.y - visitor.y)).toBeGreaterThan(90);
       }
     }
-    for (const fixture of [...STARLIGHT_ARCADE_VENDING, STARLIGHT_MAZE_CHART]) {
+    for (const fixture of STARLIGHT_ARCADE_VENDING) {
       expect(isPointBlocked(fixture, room.colliders)).toBe(true);
       const approach = { x: fixture.x, y: fixture.y + fixture.height / 2 + 40 };
       expect(findClickNavigationPath(room, room.playerSpawn, approach).at(-1)).toEqual(approach);
     }
+  });
+
+  it('provides a reachable Talk approach outside the resident collision release ring', () => {
+    const map = STARLIGHT_ARCADE_MAP;
+    for (const visitor of STARLIGHT_ARCADE_VISITORS) {
+      const distance = Math.hypot(visitor.approach.x - visitor.x, visitor.approach.y - visitor.y);
+      expect(distance, visitor.id).toBeGreaterThan(82);
+      expect(distance, visitor.id).toBeLessThan(120);
+      expect(isPointBlocked(visitor.approach, map.colliders, 34), visitor.id).toBe(false);
+      expect(
+        findClickNavigationPath(map, map.playerSpawn, visitor.approach).at(-1),
+        visitor.id,
+      ).toEqual(visitor.approach);
+    }
+  });
+
+  it('replaces the Moon Map with a reachable, always physical Crossing cabinet in the Maze Nook', () => {
+    const room = STARLIGHT_ARCADE_MAP;
+    const maze = STARLIGHT_ARCADE_BAYS.ground.find((bay) => bay.id === 'maze')!;
+    const cabinet = CROSSING_CABINET;
+    expect(cabinet.display.x).toBe(400);
+    expect(cabinet.display.y).toBeGreaterThan(maze.y);
+    expect(cabinet.display.x).toBeLessThan(maze.x + maze.width);
+    expect(room.colliders.some((c) => c.id === 'moonlight-chart')).toBe(false);
+    expect(isPointBlocked({ x: 1140, y: 920 }, room.colliders, 38)).toBe(false);
+    expect(isPointBlocked(cabinet.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(cabinet.approach, room.colliders, 38)).toBe(false);
+    expect(findClickNavigationPath(room, room.playerSpawn, cabinet.approach).at(-1)).toEqual(
+      cabinet.approach,
+    );
+    const mazeGame = STARLIGHT_ARCADE_CABINETS.find((c) => c.id === 'moonlight-maze')!;
+    expect(isPointBlocked(mazeGame.approach, room.colliders, 38)).toBe(false);
+    expect(findClickNavigationPath(room, cabinet.approach, mazeGame.approach).at(-1)).toEqual(
+      mazeGame.approach,
+    );
+  });
+
+  it('uses each authoritative playable green in order and distinct visual terrain', () => {
+    for (const hole of STARLIGHT_GOLF_HOLES) {
+      expect(moonbeamPreviewCourse(hole.number), hole.id).toBe(greens[hole.number - 1]);
+    }
+    expect(moonbeamPreviewCourse(1).pins).toHaveLength(0);
+    expect(moonbeamPreviewCourse(2).pins[0].r).toBe(115);
+    expect(moonbeamPreviewCourse(3).pins[0].travel).toBeGreaterThan(0);
+    expect(moonbeamPreviewCourse(4).pins.filter((p) => p.spring)).toHaveLength(5);
+    expect(moonbeamPreviewCourse(5).bridges).toHaveLength(2);
+    expect(moonbeamPreviewCourse(6).portals).toHaveLength(3);
+    expect(() => moonbeamPreviewCourse(7)).toThrow('Unknown Moonbeam hole');
+  });
+
+  it('places exclusive upstairs residents with solid feet and accessible Talk spots without obstructing any tee or stair', () => {
+    const map = STARLIGHT_ARCADE_UPPER_MAP;
+    expect(STARLIGHT_GOLF_VISITORS.map((v) => v.id)).toEqual(
+      MOONBEAM_GOLF_RESIDENTS.map((r) => r.id),
+    );
+    for (const visitor of STARLIGHT_GOLF_VISITORS) {
+      expect(STARLIGHT_ARCADE_VISITORS.some((v) => String(v.id) === visitor.id)).toBe(false);
+      expect(R6_AMBIENT_RESIDENT_PLACEMENTS.some((v) => String(v.residentId) === visitor.id)).toBe(
+        false,
+      );
+      expect(isPointBlocked(visitor, map.colliders)).toBe(true);
+      expect(isPointBlocked(visitor.approach, map.colliders, 38)).toBe(false);
+      expect(findClickNavigationPath(map, map.playerSpawn, visitor.approach).at(-1)).toEqual(
+        visitor.approach,
+      );
+      expect(
+        Math.hypot(visitor.x - visitor.approach.x, visitor.y - visitor.approach.y),
+      ).toBeGreaterThan(82);
+      expect(
+        Math.hypot(visitor.x - visitor.approach.x, visitor.y - visitor.approach.y),
+      ).toBeLessThan(120);
+      for (const hole of STARLIGHT_GOLF_HOLES) {
+        const tee = { x: hole.x + (hole.side === 'left' ? 342 : -342), y: hole.y };
+        expect(Math.hypot(visitor.x - tee.x, visitor.y - tee.y)).toBeGreaterThan(140);
+        expect(findClickNavigationPath(map, visitor.approach, tee).at(-1)).toEqual(tee);
+      }
+    }
+    expect(
+      findClickNavigationPath(map, map.playerSpawn, STARLIGHT_ARCADE_STAIRS.upper).at(-1),
+    ).toEqual(STARLIGHT_ARCADE_STAIRS.upper);
   });
 
   it('sets out exactly three numbered holes on each side of the aisle', () => {

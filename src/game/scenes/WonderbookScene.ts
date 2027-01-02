@@ -2,6 +2,7 @@ import { PROVINCE, WORLD } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { characterRegistry, discoveryRegistry } from '../../content/registries';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { buildQuestTracker, type QuestTrackerEntry } from '../quests/QuestTrackerModel';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -31,9 +32,11 @@ import {
 
 interface WonderbookSceneData {
   returnScene?: string;
+  initialSection?: WonderbookSection;
 }
 
-type WonderbookSection = 'discoveries' | 'friends' | 'places' | 'races' | 'goals';
+type WonderbookSection = 'discoveries' | 'friends' | 'places' | 'races' | 'quests' | 'goals';
+type QuestFilter = 'active' | 'completed';
 type DiscoveryFilter = 'all' | 'secrets';
 
 interface WonderbookCard {
@@ -44,7 +47,9 @@ interface WonderbookCard {
   known: boolean;
   celebrate: boolean;
   badge?: string;
+  groupTitle?: string;
   kind?: WonderbookEntry['kind'];
+  quest?: QuestTrackerEntry;
 }
 
 const SECTION_LABELS: readonly {
@@ -53,6 +58,7 @@ const SECTION_LABELS: readonly {
   heading: string;
 }[] = [
   { id: 'discoveries', label: '✨ Finds', heading: 'Discoveries ✨' },
+  { id: 'quests', label: '📜 Quests', heading: 'My Quests 📜' },
   { id: 'friends', label: '🦄 Friends', heading: 'Friends 💛' },
   { id: 'places', label: '🗺 Places', heading: 'Places 🗺️' },
   { id: 'races', label: '🎀 Races', heading: 'Races & Ribbons 🎀' },
@@ -64,11 +70,18 @@ export class WonderbookScene extends Phaser.Scene {
   private pointerInput: PointerTouchInputAdapter | null = null;
   private returnScene = 'MoonflowerGladeScene';
   private closing = false;
+  private escapeRequested = false;
   private allEntries: readonly WonderbookEntry[] = [];
   private characterEntries: readonly WonderbookCharacterEntry[] = [];
   private regionEntries: readonly WonderbookRegionEntry[] = [];
   private raceEntries: readonly WonderbookRaceEntry[] = [];
   private goalEntries: readonly WonderbookGoalEntry[] = [];
+  private questEntries: readonly QuestTrackerEntry[] = [];
+  private questFilter: QuestFilter = 'active';
+  private questFilterTabs = new Map<
+    QuestFilter,
+    { hit: Phaser.GameObjects.Rectangle; label: Phaser.GameObjects.Text }
+  >();
   private activeSection: WonderbookSection = 'discoveries';
   private discoveryFilter: DiscoveryFilter = 'all';
   private spreads: readonly WonderbookProgressSpread<WonderbookCard>[] = [];
@@ -95,7 +108,9 @@ export class WonderbookScene extends Phaser.Scene {
   public create(data: WonderbookSceneData): void {
     this.returnScene = data.returnScene ?? 'MoonflowerGladeScene';
     this.closing = false;
-    this.activeSection = 'discoveries';
+    this.escapeRequested = false;
+    this.activeSection = data.initialSection ?? 'discoveries';
+    this.questFilter = 'active';
     this.discoveryFilter = 'all';
     this.spreadIndex = 0;
     this.horizontalInputLatched = false;
@@ -117,16 +132,17 @@ export class WonderbookScene extends Phaser.Scene {
     );
     this.regionEntries = buildWonderbookRegionEntries(save);
     this.raceEntries = buildWonderbookRaceEntries(save);
+    this.questEntries = buildQuestTracker(save);
     this.goalEntries = buildWonderbookGoalEntries(save, {
       knownFriends: this.characterEntries.filter(({ known }) => known).length,
       totalFriends: this.characterEntries.length,
       regions: this.regionEntries,
-      races: this.raceEntries,
     });
-    this.portraitCompanion = PortraitModalCompanion.create('wonderbook', 'My Wonderbook');
+    this.portraitCompanion = PortraitModalCompanion.create('wonderbook', 'My Wonderbook', true);
     this.rebuildSpreads();
     this.createSectionTabs();
     this.createDiscoveryFilters();
+    this.createQuestFilters();
     this.createPageControls();
     this.createSummary();
     this.refreshSectionChrome();
@@ -148,6 +164,10 @@ export class WonderbookScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(16);
 
+    this.input.keyboard?.on('keydown-ESC', this.requestEscapeClose, this);
+    this.input.keyboard?.on('keydown-Q', this.openQuestSection, this);
+    this.input.keyboard?.on('keydown-ONE', this.showActiveQuests, this);
+    this.input.keyboard?.on('keydown-TWO', this.showCompletedQuests, this);
     this.pointerInput = new PointerTouchInputAdapter();
     this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
     closeButton.on('pointerdown', () => this.pointerInput?.setButton('INTERACT', true));
@@ -155,6 +175,12 @@ export class WonderbookScene extends Phaser.Scene {
     closeButton.on('pointerout', () => this.pointerInput?.setButton('INTERACT', false));
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.input.keyboard?.off('keydown-ESC', this.requestEscapeClose, this);
+      this.escapeRequested = false;
+      this.input.keyboard?.off('keydown-Q', this.openQuestSection, this);
+      this.input.keyboard?.off('keydown-ONE', this.showActiveQuests, this);
+      this.input.keyboard?.off('keydown-TWO', this.showCompletedQuests, this);
+      this.questFilterTabs.clear();
       this.inputController?.destroy();
       this.inputController = null;
       this.pointerInput = null;
@@ -175,13 +201,22 @@ export class WonderbookScene extends Phaser.Scene {
       this.regionEntries = [];
       this.raceEntries = [];
       this.goalEntries = [];
+      this.questEntries = [];
       this.spreads = [];
     });
   }
 
+  private requestEscapeClose(): void {
+    // A complete press can land between frames; preserve it until the regular update.
+    this.escapeRequested = true;
+  }
+
   public update(): void {
     this.inputController?.update();
+    const escapeRequested = this.escapeRequested;
+    this.escapeRequested = false;
     if (
+      escapeRequested ||
       this.inputController?.justPressed('INTERACT') ||
       this.inputController?.justPressed('BACK') ||
       this.inputController?.justPressed('OPEN_WONDERBOOK')
@@ -330,8 +365,8 @@ export class WonderbookScene extends Phaser.Scene {
 
   private createSectionTabs(): void {
     const tabX = 1154;
-    const startY = 158;
-    const gap = 70;
+    const startY = 149;
+    const gap = 65;
     SECTION_LABELS.forEach((section, index) => {
       const y = startY + index * gap;
       this.add
@@ -377,6 +412,54 @@ export class WonderbookScene extends Phaser.Scene {
 
     this.allTab.on('pointerdown', () => this.setDiscoveryFilter('all'));
     this.secretsTab.on('pointerdown', () => this.setDiscoveryFilter('secrets'));
+  }
+
+  private createQuestFilters(): void {
+    const tabs = [
+      {
+        id: 'active',
+        x: 790,
+        text: `Active · ${this.questEntries.filter((q) => q.status === 'active').length}`,
+      },
+      {
+        id: 'completed',
+        x: 1015,
+        text: `Completed · ${this.questEntries.filter((q) => q.status === 'completed').length}`,
+      },
+    ] as const;
+    for (const tab of tabs) {
+      const label = this.add
+        .text(tab.x, 168, tab.text, this.filterStyle(tab.id === this.questFilter))
+        .setName(`wonderbook-quest-filter-${tab.id}-label`)
+        .setOrigin(0.5)
+        .setDepth(18);
+      const hit = this.add
+        .rectangle(tab.x, 168, 192, 52, 0xffffff, 0.001)
+        .setName(`wonderbook-quest-status-${tab.id}`)
+        .setDepth(19)
+        .setInteractive({ useHandCursor: true });
+      hit.on('pointerdown', () => this.setQuestFilter(tab.id));
+      this.questFilterTabs.set(tab.id, { hit, label });
+    }
+  }
+
+  private openQuestSection(): void {
+    this.setSection('quests');
+  }
+  private showActiveQuests(): void {
+    this.setQuestFilter('active');
+  }
+  private showCompletedQuests(): void {
+    this.setQuestFilter('completed');
+  }
+
+  private setQuestFilter(filter: QuestFilter): void {
+    if (this.activeSection !== 'quests' || this.questFilter === filter) return;
+    this.questFilter = filter;
+    this.spreadIndex = 0;
+    this.rebuildSpreads();
+    this.refreshSectionChrome();
+    this.renderSpread();
   }
 
   private createPageControls(): void {
@@ -432,7 +515,8 @@ export class WonderbookScene extends Phaser.Scene {
       return;
     }
 
-    const yStart = this.activeSection === 'discoveries' ? 218 : 202;
+    const yStart =
+      this.activeSection === 'discoveries' ? 218 : this.activeSection === 'quests' ? 207 : 202;
     const rowGap = this.activeSection === 'discoveries' ? 148 : 156;
     const objects: Phaser.GameObjects.GameObject[] = [];
     spread.left.forEach((entry, index) => {
@@ -475,7 +559,15 @@ export class WonderbookScene extends Phaser.Scene {
     if (hasNext) {
       this.nextButton?.setInteractive({ useHandCursor: true });
     }
+    if (this.activeSection === 'races') {
+      this.sectionHeading?.setText(this.raceSpreadHeading());
+    }
     this.refreshPortraitCompanion();
+  }
+
+  private raceSpreadHeading(): string {
+    // One four-event Cup per spread, followed by the separate Grand Final.
+    return this.spreads[this.spreadIndex]?.left[0]?.groupTitle ?? 'Races & Ribbons 🎀';
   }
 
   private refreshPortraitCompanion(): void {
@@ -491,7 +583,7 @@ export class WonderbookScene extends Phaser.Scene {
     const cards = [...spread.left, ...spread.right];
     const pageLabel = `Pages ${spread.leftPageNumber}–${spread.rightPageNumber}`;
     this.portraitCompanion.setHeader(
-      `📖 ${section?.heading ?? 'My Wonderbook'}`,
+      `📖 ${this.activeSection === 'races' ? this.raceSpreadHeading() : (section?.heading ?? 'My Wonderbook')}`,
       `${this.summaryForSection()} · ${pageLabel}. Scroll this panel to read every card comfortably.`,
     );
     this.portraitCompanion.setCards(
@@ -538,6 +630,27 @@ export class WonderbookScene extends Phaser.Scene {
       });
     }
 
+    if (this.activeSection === 'quests') {
+      groups.push({
+        id: 'quest-filter',
+        label: 'Quest status',
+        actions: [
+          {
+            id: 'quest-active',
+            label: 'Active',
+            selected: this.questFilter === 'active',
+            onPress: () => this.setQuestFilter('active'),
+          },
+          {
+            id: 'quest-completed',
+            label: 'Completed',
+            selected: this.questFilter === 'completed',
+            onPress: () => this.setQuestFilter('completed'),
+          },
+        ],
+      });
+    }
+
     groups.push(
       {
         id: 'pages',
@@ -566,6 +679,7 @@ export class WonderbookScene extends Phaser.Scene {
   }
 
   private createCard(entry: WonderbookCard, x: number, y: number): Phaser.GameObjects.GameObject[] {
+    if (entry.quest) return this.createQuestCard(entry.quest, x, y);
     const paper = this.add.graphics().setName(`wonderbook-card:${entry.id}`);
     paper.fillStyle(0x8d6a75, 0.09);
     paper.fillRoundedRect(x + 3, y + 4, 438, 132, 15);
@@ -657,6 +771,95 @@ export class WonderbookScene extends Phaser.Scene {
     return objects;
   }
 
+  private createQuestCard(
+    entry: QuestTrackerEntry,
+    x: number,
+    y: number,
+  ): Phaser.GameObjects.GameObject[] {
+    const done = entry.status === 'completed';
+    const paper = this.add.graphics().setName(`wonderbook-card:${entry.id}`);
+    paper.fillStyle(done ? 0xfff2ca : 0xfffaf0, 1).fillRoundedRect(x, y, 438, 334, 18);
+    paper.lineStyle(2, done ? 0xcda55f : 0xd0b0c3, 1).strokeRoundedRect(x, y, 438, 334, 18);
+    const sticker = this.add
+      .circle(x + 34, y + 32, 22, done ? 0xffdc8d : 0xe8d4f1, 1)
+      .setName(`wonderbook-sticker:${entry.id}`);
+    const icon = this.add
+      .text(x + 34, y + 32, done ? '✓' : entry.kind === 'main-story' ? '🏮' : '📜', {
+        fontFamily: UI_FONT,
+        fontSize: '23px',
+        color: UI_COLOURS.ink,
+      })
+      .setOrigin(0.5);
+    const title = this.add
+      .text(x + 65, y + 10, entry.title, {
+        fontFamily: UI_FONT,
+        fontSize: '21px',
+        fontStyle: 'bold',
+        color: UI_COLOURS.ink,
+        wordWrap: { width: 356 },
+      })
+      .setName(`wonderbook-quest-title:${entry.id}`);
+    const titleEnd = Math.max(y + 60, title.y + title.height + 5);
+    const badge = this.add.text(
+      x + 20,
+      titleEnd,
+      entry.kind === 'main-story' ? 'Main story' : done ? 'Completed' : 'Active quest',
+      {
+        color: '#765e75',
+        fontFamily: UI_FONT,
+        fontSize: '15px',
+        fontStyle: 'bold',
+        backgroundColor: done ? '#fff0bd' : '#efe1eb',
+        padding: { x: 7, y: 4 },
+      },
+    );
+    const progress = this.add
+      .text(x + 20, badge.y + badge.height + 7, entry.progress, {
+        fontFamily: UI_FONT,
+        fontSize: '17px',
+        fontStyle: 'bold',
+        color: UI_COLOURS.ink,
+        wordWrap: { width: 398 },
+      })
+      .setName(`wonderbook-quest-progress:${entry.id}`);
+    const objective = this.add
+      .text(
+        x + 20,
+        progress.y + progress.height + 10,
+        `${done ? 'Done' : 'Next'}: ${entry.objective}`,
+        {
+          fontFamily: UI_FONT,
+          fontSize: '18px',
+          fontStyle: 'bold',
+          color: UI_COLOURS.ink,
+          wordWrap: { width: 398 },
+        },
+      )
+      .setName(`wonderbook-quest-objective:${entry.id}`);
+    const location = this.add
+      .text(x + 20, objective.y + objective.height + 6, `Where: ${entry.location}`, {
+        fontFamily: UI_FONT,
+        fontSize: '16px',
+        fontStyle: 'bold',
+        color: UI_COLOURS.softInk,
+        wordWrap: { width: 398 },
+      })
+      .setName(`wonderbook-quest-location:${entry.id}`);
+    const hint = this.add
+      .text(x + 20, location.y + location.height + 10, entry.hint, {
+        fontFamily: UI_FONT,
+        fontSize: '17px',
+        color: UI_COLOURS.softInk,
+        lineSpacing: 3,
+        wordWrap: { width: 398 },
+      })
+      .setName(`wonderbook-quest-hint:${entry.id}`);
+    // Fit full guidance inside the existing page; no maxLines truncation.
+    const available = y + 318 - hint.y;
+    if (hint.height > available) hint.setScale(Math.max(0.72, available / hint.height));
+    return [paper, sticker, icon, title, badge, progress, objective, location, hint];
+  }
+
   private createEmptyPageMessage(x: number, y: number): Phaser.GameObjects.Text {
     let message = 'More pages will fill as you explore ✨';
     if (this.activeSection === 'discoveries' && this.discoveryFilter === 'secrets') {
@@ -667,6 +870,11 @@ export class WonderbookScene extends Phaser.Scene {
       message = 'Every part of the valley can leave a memory 🗺️';
     } else if (this.activeSection === 'races') {
       message = 'Race only when a speedy adventure sounds fun 🎀';
+    } else if (this.activeSection === 'quests') {
+      message =
+        this.questFilter === 'active'
+          ? 'No more active quests. Explore and speak to friends when you feel like it.'
+          : 'Finished adventures will be remembered here.';
     } else if (this.activeSection === 'goals') {
       message = 'These are ideas for later, never chores 🌟';
     }
@@ -709,7 +917,29 @@ export class WonderbookScene extends Phaser.Scene {
   }
 
   private rebuildSpreads(): void {
-    this.spreads = paginateWonderbookProgress(this.cardsForSection());
+    if (this.activeSection === 'races') {
+      // Keep a Cup together even if a future canonical event changes the count.
+      const groups = [...new Set(this.raceEntries.map(({ cup }) => cup))];
+      this.spreads = groups
+        .flatMap((cup) =>
+          paginateWonderbookProgress(
+            this.raceEntries
+              .filter((entry) => entry.cup === cup)
+              .map((entry) => this.raceCard(entry)),
+          ),
+        )
+        .map((spread, index) => ({
+          ...spread,
+          index,
+          leftPageNumber: index * 2 + 1,
+          rightPageNumber: index * 2 + 2,
+        }));
+      return;
+    }
+    this.spreads = paginateWonderbookProgress(
+      this.cardsForSection(),
+      this.activeSection === 'quests' ? 1 : undefined,
+    );
   }
 
   private cardsForSection(): readonly WonderbookCard[] {
@@ -722,6 +952,19 @@ export class WonderbookScene extends Phaser.Scene {
         return this.regionEntries.map((entry) => this.regionCard(entry));
       case 'races':
         return this.raceEntries.map((entry) => this.raceCard(entry));
+      case 'quests':
+        return this.questEntries
+          .filter((entry) => entry.status === this.questFilter)
+          .map((entry) => ({
+            id: entry.id,
+            title: entry.title,
+            description: `${entry.status === 'active' ? 'Next' : 'Done'}: ${entry.objective}\nWhere: ${entry.location}\n${entry.hint}`,
+            icon: entry.kind === 'main-story' ? '🏮' : '📜',
+            known: true,
+            celebrate: entry.status === 'completed',
+            badge: entry.progress,
+            quest: entry,
+          }));
       case 'goals':
         return this.goalEntries.map((entry) => this.goalCard(entry));
     }
@@ -780,11 +1023,19 @@ export class WonderbookScene extends Phaser.Scene {
     return {
       id: entry.id,
       title: entry.name,
-      description: entry.finished ? entry.progressText : entry.hint,
+      groupTitle: entry.groupTitle,
+      description: entry.finished
+        ? [
+            entry.progressText,
+            !entry.unlocked && entry.badge === 'Finished · currently locked' ? entry.hint : null,
+          ]
+            .filter(Boolean)
+            .join(' ')
+        : entry.hint,
       icon: entry.icon,
       known: true,
       celebrate: entry.finished,
-      badge: entry.finished ? 'Course finished ✨' : 'Optional · every finish counts',
+      badge: entry.badge,
     };
   }
 
@@ -819,6 +1070,13 @@ export class WonderbookScene extends Phaser.Scene {
       this.secretsTab?.disableInteractive();
     }
 
+    const questsActive = this.activeSection === 'quests';
+    for (const [id, tab] of this.questFilterTabs) {
+      tab.hit.setVisible(questsActive);
+      tab.label.setVisible(questsActive).setStyle(this.filterStyle(this.questFilter === id));
+      if (questsActive) tab.hit.setInteractive({ useHandCursor: true });
+      else tab.hit.disableInteractive();
+    }
     this.sectionHeading?.setText(
       SECTION_LABELS.find(({ id }) => id === this.activeSection)?.heading ?? 'My Wonderbook',
     );
@@ -839,8 +1097,15 @@ export class WonderbookScene extends Phaser.Scene {
         return `${WORLD} · ${PROVINCE} · ${count}`;
       }
       case 'races': {
-        const finished = this.raceEntries.filter(({ finished }) => finished).length;
-        return `${finished} of ${this.raceEntries.length} regular courses finished`;
+        const cupEvents = this.raceEntries.filter(({ cup }) => cup !== 'grand-final');
+        const finished = cupEvents.filter(({ qualifies }) => qualifies).length;
+        const final = this.raceEntries.find(({ cup }) => cup === 'grand-final');
+        return `${finished} of ${cupEvents.length} Cup events finished · Grand Final: ${final?.finished ? 'finished' : final?.unlocked ? 'ready' : 'awaiting'}`;
+      }
+      case 'quests': {
+        const active = this.questEntries.filter((q) => q.status === 'active').length;
+        const completed = this.questEntries.length - active;
+        return `${active} active · ${completed} completed · Q: Quests, 1/2: status`;
       }
       case 'goals': {
         const complete = this.goalEntries.filter(({ complete }) => complete).length;

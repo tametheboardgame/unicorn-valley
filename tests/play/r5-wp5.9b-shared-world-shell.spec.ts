@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test';
 interface DiagnosticObject {
   name: string;
   text: string | null;
+  textureKey: string | null;
   visible: boolean;
 }
 
@@ -100,6 +101,18 @@ test.describe('R5-WP5.9B shared exploration shell', () => {
       await waitForScene(page, sceneKey);
       const scene = sceneFrom(await snapshot(page), sceneKey);
       expect(namedCount(scene, 'region-world-guidance')).toBe(1);
+      const guide = scene.objects.find((o) => o.name === 'region-world-guidance');
+      expect(guide?.visible).toBe(true);
+      expect(guide?.textureKey).toBe(
+        alias === 'brook' ? 'brook-art:bank:shallows' : 'woodland:WhisperingWoodsScene:guides',
+      );
+      expect(
+        scene.objects.some((o) =>
+          /The pale stream is shallow|Follow the green lights|The little green lights/.test(
+            o.text ?? '',
+          ),
+        ),
+      ).toBe(false);
       expect(
         scene.objects.some((object) => object.text?.toLowerCase().includes('hop between')),
       ).toBe(false);

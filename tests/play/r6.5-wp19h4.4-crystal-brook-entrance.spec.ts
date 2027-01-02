@@ -1,3 +1,4 @@
+import { pointerWorldPoint } from '../support/starlightWorld';
 import { expect, test, type Page } from '@playwright/test';
 
 const PLAYER_NAME = 'world-player-unicorn';
@@ -162,6 +163,21 @@ test('H4.4C makes Crystal Brook a blocked deep basin with a four-strand reactive
     ),
   ).toBe(false);
 
+  // Alternate wet and dry to catch a stale ripple at the bank or on a stepping stone.
+  const wading = async () =>
+    (await sceneSnapshot(page, 'RainbowMeadowScene')).objects.find(
+      ({ name }) => name === 'r6-region-gateway-art:meadow-crystal-brook:wading-ripple',
+    )?.visible;
+  for (const [x, y, wet] of [
+    [3060, 1550, true],
+    [2860, 1580, false],
+    [2910, 1240, true],
+    [2965, 1132, false],
+  ] as const) {
+    await positionPlayer(page, 'RainbowMeadowScene', x, y);
+    await expect.poll(wading).toBe(wet);
+  }
+
   const closedCurtains = new Map(
     ['outer-left', 'inner-left', 'inner-right', 'outer-right'].map((id) => [
       id,
@@ -190,16 +206,20 @@ test('H4.4C makes Crystal Brook a blocked deep basin with a four-strand reactive
     }
   }
 
-  await positionPlayer(page, 'RainbowMeadowScene', MEADOW_GATE.x, MEADOW_GATE.y);
+  // The player is already on the visible waterfall approach. A real
+  // eastward click-to-walk crosses it; teleport/idle no longer triggers a door.
+  await pointerWorldPoint(page, 'RainbowMeadowScene', MEADOW_GATE);
   await waitForScene(page, 'CrystalBrookScene');
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
 
   const brook = await sceneSnapshot(page, 'CrystalBrookScene');
   let player = brook.objects.find(({ name }) => name === PLAYER_NAME);
   expect(player?.x).toBeCloseTo(BROOK_ARRIVAL.x, 0);
   expect(player?.y).toBeCloseTo(BROOK_ARRIVAL.y, 0);
 
-  await positionPlayer(page, 'CrystalBrookScene', BROOK_GATE.x, BROOK_GATE.y);
+  await pointerWorldPoint(page, 'CrystalBrookScene', BROOK_GATE);
   await waitForScene(page, 'RainbowMeadowScene');
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
 
   const returnedMeadow = await sceneSnapshot(page, 'RainbowMeadowScene');
   player = returnedMeadow.objects.find(({ name }) => name === PLAYER_NAME);

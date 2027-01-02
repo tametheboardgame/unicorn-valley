@@ -1,3 +1,7 @@
+import { matchesDoorDirection } from '../interaction/DoorMovementIntent';
+import { runWorldDoorTransition } from '../interaction/WorldDoorTransition';
+import { meadowPicture, meadowMotion, preloadMeadow } from '../world/MeadowArt';
+import { meadowFlowers, meadowTree } from '../world/MeadowPlanting';
 import { dottie } from '../../content/valleyCritters';
 import { preloadCritter, visitCritter } from '../world/ValleyCritter';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
@@ -51,40 +55,10 @@ const SAVED_PLAYER_TEXTURE_KEY = 'player-unicorn-rainbow-meadow';
 const MEADOW_DISCOVERY_ID: DiscoveryId = 'discovery:rainbow-meadow';
 const MEADOW_VISITED_FLAG = 'flag:visited-rainbow-meadow';
 
-function entranceApproach(id: string): { x: number; y: number } {
-  const entrance = RAINBOW_MEADOW_MAP.entrances.find((candidate) => candidate.id === id);
-  if (!entrance) {
-    throw new Error(`Rainbow Meadow interaction references missing entrance: ${id}`);
-  }
-
-  return entrance.approach;
-}
-
-function hubApproach(id: string): { x: number; y: number } {
-  const feature = RAINBOW_MEADOW_MAP.hubFeatures.find((candidate) => candidate.id === id);
-  if (!feature) {
-    throw new Error(`Rainbow Meadow interaction references missing hub feature: ${id}`);
-  }
-
-  return feature.approach;
-}
-
 function createMeadowInteractions(scene: Phaser.Scene): readonly InteractionTarget[] {
   const presenceService = new CoreNpcPresenceService(getBrowserSaveService());
 
   return [
-    {
-      id: 'interaction:meadow-village-gate',
-      label: 'Sunbeam Village',
-      actionLabel: 'Go to village',
-      position: entranceApproach('sunbeam-village'),
-      interactionRadius: 170,
-      priority: 20,
-      result: {
-        type: 'scene-transition',
-        sceneKey: 'SunbeamVillageScene',
-      },
-    },
     {
       id: 'interaction:meadow-marigold-picnic',
       label: 'Marigold',
@@ -136,18 +110,6 @@ function createMeadowInteractions(scene: Phaser.Scene): readonly InteractionTarg
           }),
       },
     },
-    {
-      id: 'interaction:meadow-race-entrance',
-      label: 'Rainbow Run Race Hub',
-      actionLabel: 'Enter Race Hub',
-      position: hubApproach('rainbow-run-entrance'),
-      interactionRadius: 175,
-      priority: 25,
-      result: {
-        type: 'scene-transition',
-        sceneKey: 'RainbowRunEntryScene',
-      },
-    },
   ] satisfies readonly InteractionTarget[];
 }
 
@@ -171,6 +133,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   public preload(): void {
+    preloadMeadow(this);
     preloadCritter(this, dottie);
     preloadPaintedUnicornArt(this);
   }
@@ -188,10 +151,12 @@ export class RainbowMeadowScene extends Phaser.Scene {
         label: 'The Mane Attraction',
         actionLabel: 'Enter',
         actionKind: 'enter',
-        position: { x: 425, y: 576 },
-        approachPosition: { x: 425, y: 669 },
-        directArea: { width: 220, height: 160, offsetY: -70 },
-        interactionRadius: 125,
+        position: { x: 425, y: 669 },
+        directArea: { width: 248, height: 246, offsetY: -205 },
+        activationMode: 'walk-through',
+        doorDirection: 'up',
+        interactionRadius: 34,
+        worldAffordance: false,
         priority: 24,
         result: {
           type: 'scene-transition',
@@ -225,7 +190,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
     this.player = new PlayerEntity(
       this,
       data.fromSalon ? 425 : map.playerSpawn.x,
-      data.fromSalon ? 669 : map.playerSpawn.y,
+      data.fromSalon ? 745 : map.playerSpawn.y,
       SAVED_PLAYER_TEXTURE_KEY,
       map,
     );
@@ -370,12 +335,19 @@ export class RainbowMeadowScene extends Phaser.Scene {
       return false;
     }
 
-    this.boundaryTransitionStarted = true;
-    if (destination === 'rainbow-run-hub') {
-      this.transitionToRaceHub();
-    } else {
-      this.transitionToSunbeamVillage();
+    const direction = destination === 'rainbow-run-hub' ? 'up' : 'left';
+    if (!matchesDoorDirection(direction, this.player.sprite.getData('world-movement-intent'))) {
+      return false;
     }
+    this.boundaryTransitionStarted = true;
+    runWorldDoorTransition(
+      this,
+      destination === 'rainbow-run-hub' ? 'Rainbow Run' : 'Sunbeam Village',
+      () => {
+        if (destination === 'rainbow-run-hub') this.transitionToRaceHub();
+        else this.transitionToSunbeamVillage();
+      },
+    );
     return true;
   }
 
@@ -499,26 +471,14 @@ export class RainbowMeadowScene extends Phaser.Scene {
   }
 
   private createEnvironment(): void {
-    const map = RAINBOW_MEADOW_MAP;
-    this.add
-      .rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x9fdf8e)
-      .setName('rainbow-meadow:ground')
-      .setDepth(0);
-
     for (const district of RAINBOW_MEADOW_LAYOUT.districts) {
-      this.add
-        .ellipse(
-          district.centre.x,
-          district.centre.y,
-          district.radiusX * 2,
-          district.radiusY * 2,
-          district.groundColour,
-          district.groundAlpha,
-        )
+      meadowPicture(this, district.centre.x, district.centre.y, 'district')
+        .setDisplaySize(district.radiusX * 2, district.radiusY * 2)
+        .setTint(district.groundColour)
+        .setAlpha(district.groundAlpha)
         .setName(`rainbow-meadow:district:${district.id}`)
         .setDepth(1);
     }
-
     createRainbowMeadowTraversalPresentation(this);
     this.createPond();
     this.createGroves();
@@ -533,69 +493,41 @@ export class RainbowMeadowScene extends Phaser.Scene {
 
   private createPond(): void {
     const pond = RAINBOW_MEADOW_LAYOUT.natureFeatures.pond;
-    this.add
-      .ellipse(
-        pond.position.x,
-        pond.position.y + 8,
-        pond.width + 34,
-        pond.height + 24,
-        0x6aa874,
-        0.28,
-      )
-      .setName('rainbow-meadow:nature:pond-bank')
-      .setDepth(2.9);
-    this.add
-      .ellipse(pond.position.x, pond.position.y, pond.width, pond.height, 0x67c8df, 0.96)
-      .setName('rainbow-meadow:nature:pond')
-      .setDepth(3);
-    this.add
-      .ellipse(
-        pond.position.x - 28,
-        pond.position.y - 20,
-        pond.width - 105,
-        pond.height - 92,
-        0xb9eef0,
-        0.36,
-      )
-      .setName('rainbow-meadow:nature:pond-reflection')
-      .setDepth(4);
+    const { x, y } = pond.position;
+    for (const [frame, depth] of [
+      ['pond-bank', 2.9],
+      ['pond', 3],
+    ] as const) {
+      meadowPicture(this, x, y, frame)
+        .setName('rainbow-meadow:nature:' + frame)
+        .setDepth(depth);
+    }
     for (const { x, y, scale } of pond.lilyPads) {
-      this.add
-        .ellipse(x, y, 52 * scale, 26 * scale, 0x6fa76c, 0.95)
-        .setStrokeStyle(2, 0x4f8653, 0.55)
-        .setDepth(5);
-      this.add.circle(x + 7 * scale, y - 3 * scale, 8 * scale, 0xffd5ef, 0.95).setDepth(6);
+      meadowPicture(this, x, y, 'pad').setScale(scale).setDepth(5);
+      meadowPicture(this, x + 20 * scale, y - 9 * scale, 'lotus')
+        .setScale(scale * 0.8)
+        .setDepth(6);
     }
 
     for (const frog of pond.frogs) {
       const from = pond.lilyPads[frog.padIndex];
       const to = pond.lilyPads[frog.hopToPadIndex];
       if (from && to) {
-        this.createPondFrog(frog.id, from, to, frog.colour, frog.delayMs);
+        this.createPondFrog(frog.id, from, to, frog.delayMs);
       }
     }
 
-    const reedBaseX = pond.position.x - pond.width / 2 + 34;
-    const reedBaseY = pond.position.y + pond.height / 2 - 10;
-    const reeds = this.add
-      .graphics()
-      .setName('rainbow-meadow:nature:pond-reeds')
-      .setDepth(worldDepthForY(reedBaseY, 0.02));
-    reeds.lineStyle(5, 0x5b9362, 0.9);
-    for (const [offsetX, height] of [
-      [0, 54],
-      [16, 72],
-      [34, 48],
-      [52, 66],
-    ] as const) {
-      reeds.lineBetween(
-        reedBaseX + offsetX,
-        reedBaseY,
-        reedBaseX + offsetX + 4,
-        reedBaseY - height,
-      );
-      reeds.fillStyle(0x8d6c45, 0.94);
-      reeds.fillEllipse(reedBaseX + offsetX + 4, reedBaseY - height - 7, 9, 20);
+    for (const [dx, dy, scale] of [
+      [-175, 112, 1],
+      [126, -121, 0.78],
+      [178, 107, 0.68],
+    ]) {
+      meadowPicture(this, x + dx, y + dy, 'pond-reeds')
+        .setOrigin(0.5, 0.85)
+        .setScale(scale)
+        .setFlipX(dx > 0)
+        .setName(dx < 0 ? 'rainbow-meadow:nature:pond-reeds' : 'rainbow-meadow:nature:rushes')
+        .setDepth(worldDepthForY(y + dy, 0.02));
     }
   }
 
@@ -603,17 +535,9 @@ export class RainbowMeadowScene extends Phaser.Scene {
     id: string,
     from: { x: number; y: number },
     to: { x: number; y: number },
-    colour: number,
     delayMs: number,
   ): void {
-    const body = this.add.ellipse(0, 2, 26, 18, colour, 1).setStrokeStyle(2, 0x4f7f4e, 0.8);
-    const head = this.add.ellipse(0, -8, 24, 18, colour, 1).setStrokeStyle(2, 0x4f7f4e, 0.8);
-    const leftEye = this.add.circle(-7, -17, 4.5, 0xf5f5d9, 1);
-    const rightEye = this.add.circle(7, -17, 4.5, 0xf5f5d9, 1);
-    const leftPupil = this.add.circle(-7, -17, 2, 0x3f4044, 1);
-    const rightPupil = this.add.circle(7, -17, 2, 0x3f4044, 1);
-    const frog = this.add
-      .container(from.x, from.y - 13, [body, head, leftEye, rightEye, leftPupil, rightPupil])
+    const frog = meadowPicture(this, from.x, from.y - 13, 'frog-' + id)
       .setName(`rainbow-meadow:nature:frog:${id}`)
       .setDepth(worldDepthForY(from.y, 0.18));
 
@@ -623,7 +547,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
       }
 
       const flight = { progress: 0 };
-      this.tweens.add({
+      const hop = this.tweens.add({
         targets: flight,
         progress: 1,
         duration: 950,
@@ -642,64 +566,30 @@ export class RainbowMeadowScene extends Phaser.Scene {
             .setDepth(worldDepthForY(Phaser.Math.Linear(from.y, to.y, progress), 0.18));
         },
       });
+      meadowMotion(frog, hop);
     });
   }
 
   private createGroves(): void {
-    for (const tree of RAINBOW_MEADOW_LAYOUT.scenery.trees) {
-      this.createMeadowTree(tree.id, tree.x, tree.y, tree.scale);
+    for (const [index, tree] of RAINBOW_MEADOW_LAYOUT.scenery.trees.entries()) {
+      meadowTree(this, tree.id, tree.x, tree.y, tree.scale, index % 2);
     }
-  }
-
-  private createMeadowTree(id: string, x: number, y: number, scale: number): void {
-    const trunk = this.add.rectangle(0, -48, 34, 96, 0x896349, 1);
-    const left = this.add.circle(-38, -116, 68, 0x5e9d64, 1);
-    const right = this.add.circle(42, -110, 76, 0x68aa68, 1);
-    const top = this.add.circle(3, -164, 82, 0x78b970, 1);
-    const blossom = this.add.circle(48, -150, 14, 0xffc7df, 0.78);
-    this.add
-      .container(x, y, [trunk, left, right, top, blossom])
-      .setName(`rainbow-meadow:tree:${id}`)
-      .setScale(scale)
-      .setDepth(worldDepthForY(y, 0.25));
   }
 
   private createSunbeamVillageSign(): void {
     const { x, y } = RAINBOW_MEADOW_LAYOUT.sunbeamGateway.sign;
-    const depth = worldDepthForY(y + 104, 0.28);
+    // Sort at the board's lower edge, keeping the nameplate readable on the path.
+    const depth = worldDepthForY(y + 30, 0.18);
     const sign = this.add
       .container(x, y)
       .setName('rainbow-meadow:sunbeam-village-sign')
       .setDepth(depth);
 
-    const leftPost = this.add
-      .rectangle(-58, 58, 14, 118, 0x79573f, 1)
-      .setStrokeStyle(2, 0x5c4234, 0.88);
-    const rightPost = this.add
-      .rectangle(58, 58, 14, 118, 0x79573f, 1)
-      .setStrokeStyle(2, 0x5c4234, 0.88);
-
-    const board = this.add.graphics();
-    board.fillStyle(0xeadcaf, 1);
-    board.lineStyle(5, 0x765442, 0.98);
-    board.fillRoundedRect(-126, -42, 252, 86, 18);
-    board.strokeRoundedRect(-126, -42, 252, 86, 18);
-    board.fillStyle(0xd8b9e4, 0.82);
-    board.fillRoundedRect(-112, -31, 224, 9, 5);
-
-    const roofMark = this.add.graphics();
-    roofMark.fillStyle(0x8d5963, 1);
-    roofMark.fillTriangle(-101, 3, -82, -15, -63, 3);
-    roofMark.fillStyle(0x8fc9d8, 1);
-    roofMark.fillRect(-94, 3, 24, 19);
-    roofMark.fillStyle(0x624b5d, 1);
-    roofMark.fillRect(-85, 10, 7, 12);
-    roofMark.fillStyle(0xffefb2, 1);
-    roofMark.fillRect(-92, 6, 6, 6);
+    const board = meadowPicture(this, 0, 0, 'waymark').setOrigin(0.5, 65 / 200);
 
     const label = this.add
-      .text(18, -8, 'SUNBEAM VILLAGE', {
-        color: '#5d4968',
+      .text(0, -10, 'SUNBEAM VILLAGE', {
+        color: '#fff3d5',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '15px',
         fontStyle: 'bold',
@@ -708,15 +598,15 @@ export class RainbowMeadowScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     const direction = this.add
-      .text(18, 18, '←  THIS WAY', {
-        color: '#80657f',
+      .text(4, 13, 'THIS WAY', {
+        color: '#ffd782',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '12px',
         fontStyle: 'bold',
       })
       .setOrigin(0.5);
 
-    sign.add([leftPost, rightPost, board, roofMark, label, direction]);
+    sign.add([board, label, direction]);
   }
 
   private createRainbowRunHubGateway(): void {
@@ -730,23 +620,17 @@ export class RainbowMeadowScene extends Phaser.Scene {
     const { x, y } = feature.position;
     const signX = x + 138;
     const signY = y + 48;
-    const postDepth = worldDepthForY(signY + 92, 0.18);
-
-    this.add
-      .rectangle(signX, signY + 72, 18, 150, 0x765442, 1)
+    const postDepth = worldDepthForY(signY + 135);
+    meadowPicture(this, signX, signY + 72, 'upright')
+      .setDisplaySize(44, 150)
       .setName('rainbow-meadow:rainbow-run-wayfinding-post')
-      .setStrokeStyle(3, 0x5f4538, 0.88)
       .setDepth(postDepth);
-
-    this.add
-      .rectangle(signX, signY, 210, 72, 0xf2dfad, 1)
+    meadowPicture(this, signX, signY, 'signboard')
       .setName('rainbow-meadow:rainbow-run-hub-sign')
-      .setStrokeStyle(5, 0x765442, 1)
       .setDepth(postDepth + 0.08);
-
     this.add
       .text(signX, signY, 'RAINBOW RUN\nRace Hub  ↑', {
-        color: '#604f63',
+        color: '#fff7d3',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '16px',
         fontStyle: 'bold',
@@ -756,104 +640,15 @@ export class RainbowMeadowScene extends Phaser.Scene {
       .setName('rainbow-meadow:rainbow-run-wayfinding-text')
       .setOrigin(0.5)
       .setDepth(postDepth + 0.12);
-
-    const verge = this.add
-      .graphics()
+    meadowPicture(this, signX, signY + 139, 'spray')
       .setName('rainbow-meadow:rainbow-run-wayfinding-verge')
-      .setDepth(postDepth - 0.04);
-    for (const [offsetX, colour] of [
-      [-32, 0xf3a2c0],
-      [0, 0xffdd7e],
-      [28, 0x91cde0],
-    ] as const) {
-      verge.fillStyle(0x62955f, 0.76);
-      verge.fillRect(signX + offsetX - 2, signY + 130, 4, 24);
-      verge.fillStyle(colour, 0.92);
-      verge.fillCircle(signX + offsetX, signY + 123, 7);
-    }
+      .setDepth(postDepth + 0.14);
   }
 
   private createMeadowFlowers(): void {
-    const palettes = [
-      [0xd8c4ee, 0x92cfe1, 0xf7f0d0],
-      [0xa9d8ea, 0xe5c7ef, 0xf4d58a],
-      [0xf0d7e8, 0x9bcfbd, 0xc8b4e8],
-    ] as const;
-    const bloomOffsets = [
-      { x: -24, y: 2, scale: 0.86 },
-      { x: -8, y: -12, scale: 1 },
-      { x: 10, y: 4, scale: 0.78 },
-      { x: 26, y: -7, scale: 0.9 },
-      { x: 2, y: -29, scale: 0.68 },
-    ] as const;
-
-    RAINBOW_MEADOW_LAYOUT.scenery.flowerClusters.forEach(({ x, y }, clusterIndex) => {
-      const depth = worldDepthForY(y, -0.2);
-      const stems = this.add.graphics();
-      stems.lineStyle(3, 0x5d9563, 0.88);
-      stems.fillStyle(0x75a66e, 0.78);
-
-      bloomOffsets.forEach((bloom, bloomIndex) => {
-        const stemBaseY = 18 + (bloomIndex % 2) * 3;
-        stems.lineBetween(bloom.x, stemBaseY, bloom.x + 2, bloom.y + 4);
-        stems.fillEllipse(bloom.x - 5, bloom.y + 11, 11, 5);
-        stems.fillEllipse(bloom.x + 7, bloom.y + 15, 10, 5);
-      });
-
-      const children: Phaser.GameObjects.GameObject[] = [stems];
-      const palette = palettes[clusterIndex % palettes.length] ?? palettes[0];
-
-      bloomOffsets.forEach((bloom, bloomIndex) => {
-        const colour = palette[(clusterIndex + bloomIndex) % palette.length] ?? palette[0];
-        const kind = (clusterIndex + bloomIndex) % 3;
-
-        if (kind === 0) {
-          const petals = [0, 72, 144, 216, 288].map((angle) =>
-            this.add
-              .ellipse(
-                bloom.x + Math.cos(Phaser.Math.DegToRad(angle)) * 7 * bloom.scale,
-                bloom.y + Math.sin(Phaser.Math.DegToRad(angle)) * 7 * bloom.scale,
-                8 * bloom.scale,
-                14 * bloom.scale,
-                colour,
-                0.94,
-              )
-              .setAngle(angle + 90),
-          );
-          children.push(...petals);
-          children.push(this.add.circle(bloom.x, bloom.y, 3.5 * bloom.scale, 0xf2cf75, 0.98));
-        } else if (kind === 1) {
-          const bell = this.add
-            .triangle(
-              bloom.x,
-              bloom.y,
-              -8 * bloom.scale,
-              -6 * bloom.scale,
-              8 * bloom.scale,
-              -6 * bloom.scale,
-              0,
-              10 * bloom.scale,
-              colour,
-              0.94,
-            )
-            .setAngle(bloomIndex % 2 === 0 ? -8 : 9);
-          children.push(bell);
-          children.push(
-            this.add.circle(bloom.x, bloom.y - 6 * bloom.scale, 3 * bloom.scale, 0xf4e6b0, 0.92),
-          );
-        } else {
-          children.push(
-            this.add.star(bloom.x, bloom.y, 5, 3.5 * bloom.scale, 9 * bloom.scale, colour, 0.94),
-          );
-          children.push(this.add.circle(bloom.x, bloom.y, 2.5 * bloom.scale, 0xffefb5, 0.96));
-        }
-      });
-
-      this.add
-        .container(x, y, children)
-        .setName(`rainbow-meadow:wildflower-clump:${clusterIndex}`)
-        .setDepth(depth);
-    });
+    for (const [index, { x, y }] of RAINBOW_MEADOW_LAYOUT.scenery.flowerClusters.entries()) {
+      meadowFlowers(this, x, y, index);
+    }
   }
 
   private createCollisionMap(): Phaser.Physics.Arcade.StaticGroup {

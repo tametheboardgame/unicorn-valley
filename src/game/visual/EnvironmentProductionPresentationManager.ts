@@ -1,3 +1,6 @@
+import { villagePicture } from '../world/SunbeamStreet';
+import { gladeArt } from '../world/GladeArt';
+import { woodPiece, mushroom } from '../world/WoodsArt';
 import Phaser from 'phaser';
 import { SUNBEAM_VILLAGE_LAYERS, SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
 import { worldDepthForY } from '../world/WorldDepth';
@@ -99,75 +102,20 @@ function createLeafCluster(
   return container;
 }
 
-function createStorybookTree(
-  scene: Phaser.Scene,
-  environment: ProductionEnvironmentId,
-  x: number,
-  y: number,
-  id: string,
-): void {
-  const shadow = scene.add.ellipse(0, 54, 126, 36, 0x5f6650, 0.18);
-  const trunk = scene.add.rectangle(0, 14, 32, 112, 0x7a5a42, 1).setStrokeStyle(4, 0x5e4637, 0.82);
-
-  scene.add
-    .container(x, y, [shadow, trunk])
-    .setName(`environment-production:${environment}:${id}`)
-    .setDepth(SUNBEAM_VILLAGE_LAYERS.structureShadow - 0.1);
-
-  const lowerLeft = scene.add.circle(-38, -42, 47, 0x6aa96f, 1);
-  const lowerRight = scene.add.circle(38, -42, 50, 0x75b478, 1);
-  const crown = scene.add.circle(0, -82, 62, 0x7dbb78, 1).setStrokeStyle(4, 0x5f9562, 0.58);
-  const front = scene.add.ellipse(0, -42, 132, 78, 0x72ae70, 0.98);
-  const highlight = scene.add.ellipse(-23, -88, 43, 23, 0xb7d894, 0.32);
-
-  scene.add
-    .container(x, y, [lowerLeft, lowerRight, crown, front, highlight])
-    .setName(`environment-production:${environment}:${id}:canopy`)
-    .setDepth(SUNBEAM_VILLAGE_LAYERS.structureShadow + 0.8);
-}
-
-function addStorybookFlower(
-  scene: Phaser.Scene,
-  container: Phaser.GameObjects.Container,
-  x: number,
-  y: number,
-  scale: number,
-  colours: readonly [number, number],
-  centreColour = 0xffed9e,
-): void {
-  const stem = scene.add.rectangle(x, y + 24 * scale, 6 * scale, 52 * scale, 0x5f9568, 0.84);
-  const glow = scene.add.circle(x, y, 36 * scale, colours[1], 0.08);
-  const petals = [0, 1, 2, 3, 4].map((index) => {
-    const angle = (Math.PI * 2 * index) / 5 - Math.PI / 2;
-    return scene.add.ellipse(
-      x + Math.cos(angle) * 16 * scale,
-      y + Math.sin(angle) * 16 * scale,
-      24 * scale,
-      34 * scale,
-      index % 2 === 0 ? colours[0] : colours[1],
-      0.9,
-    );
-  });
-  const centre = scene.add.circle(x, y, 9 * scale, centreColour, 0.96);
-  container.add([stem, glow, ...petals, centre]);
-}
-
 function createMoonflowerGladeProduction(scene: Phaser.Scene): void {
   const environment = 'moonflower-glade';
-  const background = nameObject(scene.add.graphics().setDepth(1.55), environment, 'background');
-  background.fillStyle(0xd8c8ef, 0.24);
-  background.fillEllipse(580, 360, 980, 650);
-  background.fillStyle(0xb9ebcf, 0.24);
-  background.fillEllipse(2050, 1390, 1160, 610);
-  background.fillStyle(0xe9f7d0, 0.2);
-  background.fillEllipse(2250, 430, 820, 470);
-
-  const signature = nameObject(scene.add.container(0, 0), environment, 'signature');
-  addStorybookFlower(scene, signature, 1180, 1285, 1.05, [0xcfa1ef, 0xf2b8df]);
-  addStorybookFlower(scene, signature, 1090, 1320, 0.72, [0xddaaf4, 0xf3c4e7]);
-  signature.setDepth(8.4);
-
-  createLeafCluster(scene, environment, 260, 1660, [0x4f8b67, 0x6ba978, 0x6d5b45]);
+  nameObject(
+    gladeArt(scene, 'sunlight', 580, 360, 1.55).setDisplaySize(980, 650),
+    environment,
+    'background',
+  );
+  nameObject(gladeArt(scene, 'bells', 1180, 1285, 8.4), environment, 'signature');
+  gladeArt(scene, 'bells', 1090, 1320, 8.4).setScale(0.72).setFlipX(true);
+  nameObject(
+    gladeArt(scene, 'bed', 260, 1660, worldDepthForY(1715, 0.7)),
+    environment,
+    'foreground',
+  );
 
   addAmbientMotes(
     scene,
@@ -195,39 +143,13 @@ export function createSunbeamVillageProductionPresentation(scene: Phaser.Scene):
   nameObject(scene.add.zone(-64, -64, 2, 2).setVisible(false), 'sunbeam-village', 'anchor');
   const environment = 'sunbeam-village';
   const layout = SUNBEAM_VILLAGE_LAYOUT;
-  const background = nameObject(scene.add.graphics().setDepth(1.55), environment, 'background');
-
-  const highStreet = layout.districts.find(({ id }) => id === 'high-street');
-  const residential = layout.districts.find(({ id }) => id === 'residential');
-  const willowGarden = layout.districts.find(({ id }) => id === 'willow-garden');
-  if (highStreet) {
-    background.fillStyle(0xffefb3, 0.18);
-    background.fillEllipse(
-      highStreet.centre.x,
-      highStreet.centre.y,
-      highStreet.radiusX * 2,
-      highStreet.radiusY * 2,
-    );
-  }
-  if (residential) {
-    background.fillStyle(0xc8eba2, 0.14);
-    background.fillEllipse(
-      residential.centre.x,
-      residential.centre.y,
-      residential.radiusX * 2,
-      residential.radiusY * 2,
-    );
-  }
-  if (willowGarden) {
-    background.fillStyle(0xffd9b1, 0.11);
-    background.fillEllipse(
-      willowGarden.centre.x,
-      willowGarden.centre.y,
-      willowGarden.radiusX * 2,
-      willowGarden.radiusY * 2,
-    );
-  }
-
+  // The district washes are painted with the terrain. Dress the north verge
+  // with the same small flowers that grow along the square.
+  nameObject(
+    villagePicture(scene, 'clover', 365, 360).setDepth(SUNBEAM_VILLAGE_LAYERS.groundDetail),
+    environment,
+    'background',
+  );
   // H3.8 removes the old free-floating flower baskets. Shopfront micro-detail now belongs to
   // each authored facade, while this production layer keeps only broader environmental accents.
   const signature = nameObject(scene.add.container(0, 0), environment, 'signature');
@@ -259,7 +181,16 @@ export function createSunbeamVillageProductionPresentation(scene: Phaser.Scene):
   });
   nameObject(scene.add.container(0, 0, wisps).setDepth(11), environment, 'ambient');
 
-  createStorybookTree(scene, environment, 185, 1835, 'south-west-tree');
+  const corner = `environment-production:${environment}:south-west-tree`;
+  scene.add
+    .ellipse(185, 1835, 136, 39, 0x325747, 0.23)
+    .setName(corner)
+    .setDepth(SUNBEAM_VILLAGE_LAYERS.structureShadow - 0.1);
+  villagePicture(scene, 'lime', 185, 1835)
+    .setOrigin(0.5, 0.86)
+    .setScale(0.76)
+    .setName(`${corner}:canopy`)
+    .setDepth(worldDepthForY(1835));
 }
 
 function createCrystalBrookProduction(scene: Phaser.Scene): void {
@@ -329,10 +260,12 @@ function createWhisperingWoodsProduction(scene: Phaser.Scene): void {
     [2820, 1510, 0xc6e6ff],
     [2910, 1560, 0xd8c6f4],
   ] as const) {
-    const stem = scene.add.rectangle(x, y, 8, 44, 0x547863, 0.8);
-    const cap = scene.add.ellipse(x, y - 24, 54, 28, colour, 0.82);
-    const glow = scene.add.circle(x, y - 22, 40, colour, 0.08);
-    signature.add([stem, cap, glow]);
+    signature.add(
+      woodPiece(scene, `bank-caps-${colour}`, x, y, 144, 118, (p) => {
+        mushroom(p, 74, 82, 0.98, colour % 4);
+        mushroom(p, 44, 92, 0.51, 1);
+      }),
+    );
   }
   signature.setDepth(6.5);
 

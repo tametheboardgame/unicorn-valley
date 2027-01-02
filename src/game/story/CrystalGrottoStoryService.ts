@@ -88,7 +88,7 @@ export class CrystalGrottoStoryService {
         return {
           state: 'started',
           message:
-            'See the arch with the golden notes? Play Crystalarium there. Grow and merge matching crystals, then make your first offering to open the Grotto. I’ll meet you inside.',
+            'See the arch with the golden notes? Go inside and play Crystalarium at the table. Grow and merge matching crystals, then make your first offering. I’ll meet you by the singing pool.',
         };
       }
       // Some earlier saves already opened the arch before this quest was started.
@@ -155,6 +155,11 @@ export class CrystalGrottoStoryService {
 
   public isGrottoOpen(): boolean {
     return getGrottoGateAccess(this.saveService.load()).unlocked;
+  }
+
+  /** The first conversation opens physical access to the altar, without awarding the resonance. */
+  public canEnterGrotto(): boolean {
+    return this.isGrottoOpen() || this.isOfferingReady();
   }
 
   public isOfferingReady(): boolean {

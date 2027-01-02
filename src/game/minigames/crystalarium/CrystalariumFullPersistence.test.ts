@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ECHO_CRYSTAL_SONG_QUEST_ID } from '../../../content/r6CrystalBrookDepthContent';
 import { createMiniGameSession } from '../MiniGameSession';
 import type { SaveRepository } from '../../save/SaveRepository';
 import { SaveService } from '../../save/SaveService';
@@ -40,10 +41,14 @@ function harness() {
   };
   const world = createMiniGameSession({
     gameId: 'crystalarium',
-    variantId: 'resonance-patterns',
+    variantId: 'opening-melody',
     source: 'world',
-    returnTarget: { sceneKey: 'CrystalBrookScene', mode: 'resume' },
-    worldContext: { locationId: 'crystal-brook', interactionId: 'crystalarium-nursery' },
+    returnTarget: { sceneKey: 'CrystalGrottoScene', mode: 'start' },
+    worldContext: {
+      locationId: 'crystal-grotto',
+      interactionId: 'crystalarium-altar',
+      questContext: ECHO_CRYSTAL_SONG_QUEST_ID,
+    },
   });
   const sandbox = createMiniGameSession({
     gameId: 'crystalarium',
@@ -96,6 +101,11 @@ describe('H6.9C source-isolated Crystalarium persistence', () => {
       },
       { ...altar, worldContext: { locationId: 'crystal-grotto', interactionId: 'crystal-grotto' } },
       { ...altar, sideEffectPolicy: 'sandbox' as const },
+      {
+        ...altar,
+        returnTarget: { sceneKey: 'CrystalBrookScene' as const, mode: 'resume' as const },
+        worldContext: { locationId: 'crystal-brook', interactionId: 'crystalarium-nursery' },
+      },
     ]) {
       expect(saveCrystalariumProgress(forged, progress, saves, storage)).toBe(false);
     }

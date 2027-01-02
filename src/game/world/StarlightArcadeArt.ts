@@ -1,10 +1,12 @@
-import { generateGraphicsTextureOnce } from '../visual/PaintedGraphicsTexture';
+import type Phaser from 'phaser';
 import { formatShimmers } from '../economy/formatShimmers';
 import { golfPrice } from '../economy/MoonbeamRoundService';
-import type Phaser from 'phaser';
 import { ARCADE_ROUND_PRICE } from '../economy/StarlightArcadeService';
 import { createUiText } from '../ui/UiPrimitives';
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
+import { generateGraphicsTextureOnce } from '../visual/PaintedGraphicsTexture';
 import type { CollisionRectangle } from './MapTraversal';
+import { moonbeamPreviewCourse, paintMoonbeamCoursePreview } from './MoonbeamCoursePreview';
 import {
   type ArcadeFloor,
   arcadeBayEntrance,
@@ -21,11 +23,11 @@ import {
   STARLIGHT_ARCADE_UPPER_MAP,
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_GOLF_HOLES,
-  STARLIGHT_MAZE_CHART,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINETS,
 } from './StarlightArcadeMap';
 import { worldDepthForY } from './WorldDepth';
+import { SceneryCopy } from './WorldScenery';
 
 const INK = 0x423351;
 const GOLD = 0xffdb99;
@@ -43,7 +45,6 @@ export function createStarlightArcadeArt(scene: Phaser.Scene): void {
   drawClawCabinet(scene);
   for (const cabinet of STARLIGHT_REELS_CABINETS) drawReelsCabinet(scene, cabinet);
   drawVendingMachines(scene);
-  drawMazeChart(scene);
   drawPrizeCounter(scene);
   drawGameBays(scene);
   drawStairs(scene, 'ground');
@@ -232,30 +233,6 @@ function drawVendingMachines(scene: Phaser.Scene): void {
     art.fillStyle(INK).fillRoundedRect(-27, 38, 54, 9, 4);
     label(scene, x, y + top + 18, title, 14, '#462e3b');
   }
-}
-
-function drawMazeChart(scene: Phaser.Scene): void {
-  const { id, x, y, width, height } = STARLIGHT_MAZE_CHART;
-  const art = scene.add.graphics({ x, y }).setName(`starlight-bay:${id}`).setDepth(1);
-  art.fillStyle(INK).fillRoundedRect(-width / 2, -height / 2, width, height, 11);
-  art.fillStyle(0x47496e).fillRoundedRect(-69, -34, 138, 64, 8);
-  art
-    .lineStyle(2, 0xaeb8df, 0.8)
-    .lineBetween(-51, 6, -28, -15)
-    .lineBetween(-28, -15, 1, 0)
-    .lineBetween(1, 0, 36, -19)
-    .lineBetween(36, -19, 55, 4);
-  for (const [starX, starY] of [
-    [-51, 6],
-    [-28, -15],
-    [1, 0],
-    [36, -19],
-    [55, 4],
-  ]) {
-    sparkle(art, starX, starY, 5, GOLD);
-  }
-  drawSignFace(art, 0, 29, 112, 25);
-  label(scene, x, y + 29, 'Moon Map', 15, '#462e3b');
 }
 
 function drawClawCabinet(scene: Phaser.Scene): void {
@@ -488,69 +465,26 @@ export function createStarlightGolfArt(scene: Phaser.Scene): void {
   guide.lineStyle(3, GOLD).strokeRoundedRect(1150, 1110, 420, 84, 24);
   label(scene, 1360, 1135, 'Tap a numbered tee to play', 22, '#fff6d9');
   label(scene, 1360, 1167, `${formatShimmers(golfPrice)} · 6 holes · 1–10 players`, 18, '#ffdb99');
-  for (const course of STARLIGHT_GOLF_HOLES) {
-    const { id, kind, number, x, y, width, height, side } = course;
-    const trail = scene.add.graphics({ x, y }).setName(`starlight-golf-hole:${id}`);
-    const halfW = width / 2;
-    const halfH = height / 2;
-    trail
-      .fillStyle(0x805b70, 0.24)
-      .fillRoundedRect(-halfW - 5, -halfH + 10, width + 11, height, 50);
-    trail.fillStyle(0x3c545e).fillRoundedRect(-halfW, -halfH, width, height, 46);
-    trail.fillStyle(0xe1b887).fillRoundedRect(-halfW + 6, -halfH + 6, width - 12, height - 12, 42);
-    trail
-      .fillStyle(0x568577)
-      .fillRoundedRect(-halfW + 14, -halfH + 14, width - 28, height - 28, 37);
-    trail
-      .fillStyle(0x7bab87)
-      .fillRoundedRect(-halfW + 23, -halfH + 22, width - 46, height - 44, 34);
-    trail.lineStyle(3, 0xaad0a1, 0.7).lineBetween(-halfW + 55, 0, halfW - 55, 0);
+  for (const { id, title, number, x, y, width, height, side } of STARLIGHT_GOLF_HOLES) {
+    const key = `starlight-golf-preview:${id}`;
+    if (!scene.textures.exists(key)) {
+      // Six small static surfaces, uploaded once and reused on every floor visit.
+      const created = createPaintedCanvasTexture(scene, key, width, height, (context) =>
+        paintMoonbeamCoursePreview(context, number, width, height, side === 'left'),
+      );
+      if (!created) throw new Error(`Cannot paint golf preview ${id}`);
+    }
+    scene.add.existing(new SceneryCopy(scene, x, y, key)).setName(`starlight-golf-hole:${id}`);
+    // Leave the miniature's actual tee, flag and obstacles unobscured. The old
+    // floor interaction area includes both the miniature and its numbered sign.
     const direction = side === 'left' ? 1 : -1;
-    const teeX = (halfW - 62) * direction;
-    const flagX = -teeX;
-    trail.fillStyle(0xe1b887).fillCircle(teeX, 0, 23);
-    trail.fillStyle(0x415b63).fillCircle(teeX, 0, 18);
-    label(scene, x + teeX, y, String(number), 20, '#fff6d9').setName(`starlight-golf-tee:${id}`);
-    const flagY = kind === 'bank' ? -30 : 17;
-    trail.fillStyle(0x394e52).fillEllipse(flagX, flagY, 29, 15);
-    trail.lineStyle(4, 0xffeed0).lineBetween(flagX, flagY, flagX, flagY - 57);
-    trail
-      .fillStyle(kind === 'gate' ? 0xa694d1 : 0xe3a1a8)
-      .fillTriangle(flagX, flagY - 58, flagX + 38, flagY - 47, flagX, flagY - 36);
-    if (kind === 'bank') {
-      trail.lineStyle(12, 0xe1a886).lineBetween(-23, 28, 103, 57);
-      trail.fillStyle(0xead39e).fillEllipse(-64, -26, 82, 48);
-      trail.lineStyle(2, 0xba8d72).lineBetween(-64, -42, -58, -17).lineBetween(-64, -42, -81, -20);
-    }
-    if (kind === 'gate') {
-      trail.fillStyle(0x72a7b8).fillRoundedRect(-38, -halfH + 23, 77, height - 46, 12);
-      trail.fillStyle(0xf2cb93).fillRoundedRect(-39, -12, 79, 24, 6);
-      trail.lineStyle(3, 0xb07782).lineBetween(-32, 0, 33, 0);
-    }
-    if (kind === 'bumpers') {
-      for (const [offset, depth] of [
-        [-64, 22],
-        [0, -22],
-        [64, 22],
-      ]) {
-        trail.fillStyle(0x795b67).fillEllipse(offset, depth + 4, 49, 29);
-        trail.fillStyle(0xd1a681).fillEllipse(offset, depth, 46, 26);
-        trail.lineStyle(2, 0x997285).lineBetween(offset - 10, depth, offset + 11, depth + 3);
-      }
-    }
-    if (kind === 'bridge') {
-      for (const streamX of [-65, 65]) {
-        trail.fillStyle(0x6e9eb6).fillRoundedRect(streamX - 31, -halfH + 23, 62, height - 46, 12);
-        trail.fillStyle(0xe8c598).fillRoundedRect(streamX - 36, -13, 72, 26, 5);
-        trail.lineStyle(2, 0xaf836f).lineBetween(streamX - 23, -9, streamX - 23, 9);
-        trail.lineBetween(streamX + 23, -9, streamX + 23, 9);
-      }
-    }
-    if (kind === 'moon') {
-      trail.fillStyle(0xdfb889).fillCircle(0, -5, 47);
-      trail.fillStyle(0x7bab87).fillCircle(20, -16, 42);
-      sparkle(trail, 7, -21, 9, GOLD);
-    }
+    const teeX = x + (width / 2 + 22) * direction;
+    scene.add.circle(teeX, y, 24, 0x493951).setStrokeStyle(3, GOLD).setDepth(1);
+    label(scene, teeX, y, String(number), 20, '#fff6d9').setName(`starlight-golf-tee:${id}`);
+    const par = moonbeamPreviewCourse(number).par;
+    label(scene, x, y - height / 2 - 31, `${title} · Par ${par}`, 20, '#493951').setName(
+      `starlight-golf-title:${id}`,
+    );
   }
 }
 

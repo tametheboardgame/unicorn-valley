@@ -20,6 +20,7 @@ import { setSunbeamVillagePlayerSpawn, SUNBEAM_VILLAGE_MAP } from '../world/Sunb
 import { SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
 import type { VillageInteriorId } from '../world/VillageInteriorMap';
 import type { InteractionTarget } from './InteractionTarget';
+import { createWalkThroughDoorTarget } from './createWalkThroughDoorTarget';
 import { getSceneInteractionRegistry } from './SceneInteractionRegistry';
 
 export const SUNBEAM_VILLAGE_INTERACTION_OWNER = 'sunbeam-village';
@@ -48,12 +49,51 @@ function npcPosition(id: string): { x: number; y: number } {
   return marker.position;
 }
 
-function residenceApproach(id: string): { x: number; y: number } {
+/** Art doorstep is just in front of the building. The player centre must clear
+ * the solid building collider, so cross 20px south of that visual anchor. */
+export function villageDoorThreshold(doorstep: { x: number; y: number }): { x: number; y: number } {
+  return { x: doorstep.x, y: doorstep.y + 20 };
+}
+
+function residenceDoor(
+  scene: Phaser.Scene,
+  id: Extract<VillageInteriorId, `${string}-cottage`>,
+  label: string,
+): InteractionTarget {
   const residence = SUNBEAM_VILLAGE_LAYOUT.residences.find((candidate) => candidate.id === id);
   if (!residence) {
     throw new Error(`Sunbeam Village interaction references missing residence: ${id}`);
   }
-  return residence.approach;
+  const { doorstep, approach } = residence;
+  return createWalkThroughDoorTarget({
+    id: `interaction:village-residence-${id.replace('-cottage', '')}`,
+    label,
+    actionLabel: 'Enter',
+    actionKind: 'enter',
+    result: { type: 'callback', activate: () => enterInterior(scene, id, approach) },
+    position: villageDoorThreshold(doorstep),
+    directArea: {
+      width: 148,
+      height: 196,
+      offsetY: -46,
+    },
+  });
+}
+
+function shopDoor(
+  scene: Phaser.Scene,
+  id: 'bakery' | 'accessory-shop' | 'library',
+  label: string,
+  building: { doorstep: { x: number; y: number }; approach: { x: number; y: number } },
+): InteractionTarget {
+  return createWalkThroughDoorTarget({
+    id: `interaction:village-${id}`,
+    label,
+    actionLabel: 'Enter',
+    position: villageDoorThreshold(building.doorstep),
+    directArea: { width: 165, height: 200, offsetY: -55 },
+    result: { type: 'callback', activate: () => enterInterior(scene, id, building.approach) },
+  });
 }
 
 function enterInterior(
@@ -96,42 +136,14 @@ function leaveVillage(
 
 export function createSunbeamVillageInteractions(scene: Phaser.Scene): InteractionTarget[] {
   return [
-    {
-      id: 'interaction:village-bakery',
-      label: 'Sunbeam Bakery',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: landmarkApproach('bakery'),
-      interactionRadius: 155,
-      result: {
-        type: 'callback',
-        activate: () => enterInterior(scene, 'bakery', landmarkApproach('bakery')),
-      },
-    },
-    {
-      id: 'interaction:village-accessory-shop',
-      label: 'Twinkle & Thread',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: landmarkApproach('accessory-shop'),
-      interactionRadius: 155,
-      result: {
-        type: 'callback',
-        activate: () => enterInterior(scene, 'accessory-shop', landmarkApproach('accessory-shop')),
-      },
-    },
-    {
-      id: 'interaction:village-library',
-      label: 'Story House',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: landmarkApproach('library'),
-      interactionRadius: 160,
-      result: {
-        type: 'callback',
-        activate: () => enterInterior(scene, 'library', landmarkApproach('library')),
-      },
-    },
+    shopDoor(scene, 'bakery', 'Sunbeam Bakery', SUNBEAM_VILLAGE_LAYOUT.buildings.bakery),
+    shopDoor(
+      scene,
+      'accessory-shop',
+      'Twinkle & Thread',
+      SUNBEAM_VILLAGE_LAYOUT.buildings.accessoryShop,
+    ),
+    shopDoor(scene, 'library', 'Story House', SUNBEAM_VILLAGE_LAYOUT.buildings.library),
     {
       id: 'interaction:village-fountain',
       label: 'Sunbeam Fountain',
@@ -178,45 +190,9 @@ export function createSunbeamVillageInteractions(scene: Phaser.Scene): Interacti
       priority: 30,
       result: { type: 'callback', activate: () => startPebbleConversation(scene) },
     },
-    {
-      id: 'interaction:village-residence-rosehip',
-      label: 'Rosehip Cottage',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: residenceApproach('rosehip-cottage'),
-      interactionRadius: 135,
-      result: {
-        type: 'callback',
-        activate: () =>
-          enterInterior(scene, 'rosehip-cottage', residenceApproach('rosehip-cottage')),
-      },
-    },
-    {
-      id: 'interaction:village-residence-bluebell',
-      label: 'Bluebell Cottage',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: residenceApproach('bluebell-cottage'),
-      interactionRadius: 135,
-      result: {
-        type: 'callback',
-        activate: () =>
-          enterInterior(scene, 'bluebell-cottage', residenceApproach('bluebell-cottage')),
-      },
-    },
-    {
-      id: 'interaction:village-residence-sunpetal',
-      label: 'Sunpetal Cottage',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: residenceApproach('sunpetal-cottage'),
-      interactionRadius: 135,
-      result: {
-        type: 'callback',
-        activate: () =>
-          enterInterior(scene, 'sunpetal-cottage', residenceApproach('sunpetal-cottage')),
-      },
-    },
+    residenceDoor(scene, 'rosehip-cottage', 'Rosehip Cottage'),
+    residenceDoor(scene, 'bluebell-cottage', 'Bluebell Cottage'),
+    residenceDoor(scene, 'sunpetal-cottage', 'Sunpetal Cottage'),
     {
       id: 'interaction:village-south-gate',
       label: `${AREAS.candylane} Gate`,
@@ -236,6 +212,7 @@ export function createSunbeamVillageInteractions(scene: Phaser.Scene): Interacti
       actionLabel: 'Go home',
       actionKind: 'enter',
       activationMode: 'automatic',
+      doorDirection: 'left',
       position: entrancePosition('moonflower-glade'),
       interactionRadius: 130,
       priority: 20,
@@ -250,6 +227,7 @@ export function createSunbeamVillageInteractions(scene: Phaser.Scene): Interacti
       actionLabel: 'Visit meadow',
       actionKind: 'enter',
       activationMode: 'automatic',
+      doorDirection: 'right',
       position: entrancePosition('rainbow-meadow'),
       interactionRadius: 130,
       priority: 20,

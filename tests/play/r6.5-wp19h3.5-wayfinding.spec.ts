@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 interface DiagnosticObject {
+  depth: number;
   type: string;
   name: string;
   visible: boolean;
@@ -72,6 +73,11 @@ test('H3.5 uses physical village signs and gateway objects for wayfinding', asyn
       ({ name }) => name === `sunbeam-composition:gateway:${id}:post:south`,
     );
 
+    const board = objects.find((o) => o.name === `sunbeam-composition:gateway:${id}:waymark`);
+    const player = objects.find((o) => o.name === 'world-player-unicorn');
+    const gateway = objects.find((o) => o.name === `sunbeam-composition:gateway:${id}`);
+    expect(board?.depth).toBeLessThan(player?.depth ?? Number.NEGATIVE_INFINITY);
+    expect(board?.depth).toBeLessThan(gateway?.depth ?? Number.NEGATIVE_INFINITY);
     expect(sign?.type).toBe('Rectangle');
     expect(signText?.type).toBe('Text');
     expect(sign?.y).toBeCloseTo(-145, 0);

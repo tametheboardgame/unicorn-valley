@@ -1,67 +1,73 @@
-import { isPagesPreviewHost } from '../config/pagesPreviewHost';
-import { grandFinalPreview } from '../testing/GrandFinalPreview';
-import { formatShimmers } from '../economy/formatShimmers';
-import { getShimmerBalanceFromSave } from '../economy/ShimmerEconomyService';
-import type { SaveService } from '../save/SaveService';
 import Phaser from 'phaser';
-
 import { GRAND_FINAL_RACE_ID } from '../../content/r65RaceExpansion';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
+import { isPagesPreviewHost } from '../config/pagesPreviewHost';
 import { getChampionUnicartStyle } from '../economy/ChampionshipVillageShopService';
+import { formatShimmers } from '../economy/formatShimmers';
+import { getShimmerBalanceFromSave } from '../economy/ShimmerEconomyService';
+import {
+  getExplorationSnackBoostRemainingSeconds,
+  raceSnackSpeedMultiplier,
+} from '../input/ExplorationGallop';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
-import { loadRaceKit } from '../visual/VisualTighteningManager';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { BODY_COLOURS, colourValue, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getUnicornProductionTextureKey } from '../player/UnicornProductionArt';
 import { showGrandFinalChampionship } from '../racing/GrandFinalChampionship';
-import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import { GRAND_PRIX_LENGTH, KART_VIEW_DISTANCE, projectKartRoad } from '../racing/GrandFinalKart';
+import { competitivePodiumAnnouncement } from '../racing/PodiumAnnouncer';
+import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import {
   createGrandPrixKartTexture,
   drawGrandFinalSideTrack,
   drawGrandPrixKartEffects,
   drawGrandPrixRoad,
+  GRAND_PRIX_KART_ORIGIN_Y,
   GrandFinalCrowd,
   GrandFinalScenery,
-  GRAND_PRIX_KART_ORIGIN_Y,
 } from '../racing/GrandFinalRaceArt';
 import {
-  nextGrandFinalFinish,
   applyGrandFinalResult,
   isGrandFinalChampion,
+  nextGrandFinalFinish,
 } from '../racing/GrandFinalResult';
 import {
   canGrandFinalCrestJump,
   createGrandFinalRun,
-  getGrandFinalStandings,
   GRAND_FINAL_LAND,
-  GRAND_FINAL_LENGTH,
   GRAND_FINAL_LAND_LENGTH,
-  GRAND_FINAL_SURF_LENGTH,
-  settleGrandFinalAtFinish,
+  GRAND_FINAL_LENGTH,
   GRAND_FINAL_STEP,
-  grandFinalProgress,
-  stepGrandFinal,
+  GRAND_FINAL_SURF_LENGTH,
   type GrandFinalDiscipline,
   type GrandFinalRun,
+  getGrandFinalStandings,
+  grandFinalPlayerSoundCues,
+  grandFinalProgress,
+  settleGrandFinalAtFinish,
+  stepGrandFinal,
 } from '../racing/GrandFinalRun';
 import { nextDuckGate, sampleGrandFinalLand } from '../racing/GrandFinalTerrain';
 import { ensurePaintedRacerFrames, getPaintedRacerAppearance } from '../racing/PaintedRaceRacers';
 import { formatRacePlace } from '../racing/RaceCompetition';
 import {
+  createRaceHud,
   createRacePlate,
   loadRaceView,
-  RACE_REGIONS,
-  createRaceHud,
   RACE_PROGRESS_WIDTH,
+  RACE_REGIONS,
   raceResult,
 } from '../racing/RaceInterface';
-import { createCharacterNameTag, positionCharacterNameTag } from '../ui/CharacterNameTag';
+import { createSurfBoard, positionSurfBoard } from '../racing/SurfRaceArt';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import type { SaveService } from '../save/SaveService';
+import { grandFinalDiagnosticRun, grandFinalPreview } from '../testing/GrandFinalPreview';
+import { createCharacterNameTag, positionCharacterNameTag } from '../ui/CharacterNameTag';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
+import { loadRaceKit } from '../visual/VisualTighteningManager';
 import { GRAND_FINAL_VENUE_LOCATION_ID } from '../world/GrandFinalLocation';
 import { defineSceneContract } from './SceneCompositionContract';
 import { bindSceneLifecycle } from './SceneLifecycleScope';
@@ -103,6 +109,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private cars!: Phaser.GameObjects.Graphics;
   private sprites: Phaser.GameObjects.Sprite[] = [];
   private kartSprites: Phaser.GameObjects.Image[] = [];
+  private surfBoards: Phaser.GameObjects.Graphics[] = [];
   private racerLabels: ReturnType<typeof createCharacterNameTag>[] = [];
   private hud!: ReturnType<typeof createRaceHud>;
   private title!: Text;
@@ -131,6 +138,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private deck: Array<Phaser.GameObjects.Container | Phaser.GameObjects.Rectangle | Text> = [];
   private paused = false;
   private countdown = 3;
+  private countdownSoundIndex: number | null = null;
   private accumulator = 0;
   private jumpQueued = false;
   private trickQueued = false;
@@ -161,11 +169,11 @@ export class GrandFinalRaceScene extends Phaser.Scene {
 
   public create(data: unknown): void {
     const place = (data as { previewPlace?: number } | null)?.previewPlace;
-    const preview =
-      place &&
-      [1, 2, 3, 4].includes(place) &&
+    const diagnosticsPreview =
       (import.meta.env.DEV || isPagesPreviewHost(location.hostname)) &&
-      new URLSearchParams(location.search).get('diagnostics') === '1'
+      new URLSearchParams(location.search).get('diagnostics') === '1';
+    const preview =
+      place && [1, 2, 3, 4].includes(place) && diagnosticsPreview
         ? grandFinalPreview(place)
         : undefined;
     const session = readMiniGameSession(preview?.data ?? data);
@@ -198,10 +206,21 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     );
     this.playerName = loaded.status === 'loaded' ? (loaded.save.profile.name ?? 'You') : 'You';
     this.tint = colourValue(BODY_COLOURS, appearance.bodyColour);
-    this.run = preview?.run ?? createGrandFinalRun(this.playerName, this.tint, this.kartOnly);
+    const initialRun = createGrandFinalRun(this.playerName, this.tint, this.kartOnly);
+    // Playwright drives a real built client on loopback. This is a local
+    // diagnostic sandbox only; live Adventure and production never use it.
+    const localDiagnostics =
+      ['127.0.0.1', 'localhost'].includes(location.hostname) &&
+      new URLSearchParams(location.search).get('diagnostics') === '1';
+    const fixture =
+      (diagnosticsPreview || localDiagnostics) && session.sideEffectPolicy === 'sandbox'
+        ? (data as { diagnosticFixture?: string } | null)?.diagnosticFixture
+        : undefined;
+    this.run = preview?.run ?? grandFinalDiagnosticRun(initialRun, fixture);
     this.stage = this.run.racers[0].discipline;
     this.paused = false;
     this.countdown = 3;
+    this.countdownSoundIndex = null;
     this.accumulator = 0;
     this.resultSaved = false;
     this.finishNumber = null;
@@ -217,7 +236,10 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     const scope = bindSceneLifecycle(this.events);
     const audio = getVerticalSliceAudio();
     audio.enterScene('RaceScene', true);
-    scope.own(() => audio.leaveScene('RaceScene'));
+    scope.own(() => {
+      audio.stopOptionalActivitySfx(['surf-splash', 'kart-skid']);
+      audio.leaveScene('RaceScene');
+    });
 
     this.track = this.add.graphics().setDepth(0).setName('grand-final-track');
     this.foreground = this.add.graphics().setDepth(2);
@@ -236,6 +258,13 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         .setDisplaySize(168, 136)
         .setDepth(8 + index)
         .setName(`grand-final-racer:${racer.id}`),
+    );
+    this.surfBoards = this.run.racers.map((racer, index) =>
+      createSurfBoard(
+        this,
+        index === 0 ? 0xffc96b : racer.tint,
+        `grand-final-surf-board:${racer.id}`,
+      ).setVisible(false),
     );
     this.kartSprites = this.run.racers.map((racer, index) => {
       const look =
@@ -489,6 +518,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       return;
     }
     this.paused = !this.paused;
+    if (this.paused) getVerticalSliceAudio().stopOptionalActivitySfx(['surf-splash', 'kart-skid']);
     this.pauseText.setText('Resume');
     this.clearInput();
     this.accumulator = 0;
@@ -581,7 +611,13 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     const elapsed = Math.min(0.12, Math.max(0, delta / 1000));
     if (!this.paused) {
       if (this.countdown > 0) {
+        const index = Math.ceil(this.countdown);
+        if (this.countdownSoundIndex !== index) {
+          this.countdownSoundIndex = index;
+          getVerticalSliceAudio().playSfx('race-countdown');
+        }
         this.countdown = Math.max(0, this.countdown - elapsed);
+        if (this.countdown === 0) getVerticalSliceAudio().playSfx('race-go');
       } else {
         this.accumulator += elapsed;
         const held = [...this.touches.values()];
@@ -591,13 +627,23 @@ export class GrandFinalRaceScene extends Phaser.Scene {
           Number(down('LEFT') || down('A') || held.includes('left'));
         while (this.accumulator >= GRAND_FINAL_STEP) {
           this.accumulator -= GRAND_FINAL_STEP;
+          const previousPlayer = this.run.racers[0];
           this.run = stepGrandFinal(this.run, {
             throttle: down('RIGHT') || down('D') || held.includes('left') ? 1 : 0,
             jump: this.jumpQueued,
             trick: this.trickQueued,
             duck: this.stage === 'gallop' && (down('DOWN') || down('S') || held.includes('trick')),
             steer,
+            snackPaceMultiplier: raceSnackSpeedMultiplier(
+              this.session.sideEffectPolicy === 'world',
+              this.stage !== 'kart',
+            ),
           });
+          for (const cue of grandFinalPlayerSoundCues(previousPlayer, this.run.racers[0])) {
+            const audio = getVerticalSliceAudio();
+            if (cue === 'surf-splash' || cue === 'kart-skid') audio.playOptionalActivitySfx(cue);
+            else audio.playSfx(cue);
+          }
           this.jumpQueued = false;
           this.trickQueued = false;
           if (this.run.racers[0].finishTimeSeconds !== null) {
@@ -672,6 +718,10 @@ export class GrandFinalRaceScene extends Phaser.Scene {
 
   private renderRace(): void {
     const player = this.run.racers[0];
+    this.hud.setSnackBoost(
+      this.session?.sideEffectPolicy === 'world' ? getExplorationSnackBoostRemainingSeconds() : 0,
+      this.stage !== 'kart',
+    );
     const rank =
       getGrandFinalStandings(this.run).find(({ racer }) => racer.id === 'player')?.place ?? 1;
     this.place.setText(`${formatRacePlace(rank)} / 4`);
@@ -687,6 +737,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.crowd.begin();
     this.cars.clear();
     for (const kart of this.kartSprites) kart.setVisible(false);
+    for (const board of this.surfBoards) board.setVisible(false);
     const showStart = this.stage === 'gallop' && player.run.movement.progress < 490;
     this.startLabel.setVisible(showStart);
     if (showStart) this.startLabel.setPosition(300 - player.run.movement.progress, 298);
@@ -793,19 +844,11 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       const dx = Math.cos(incline),
         dy = Math.sin(incline);
       if (this.stage === 'surf') {
-        for (const [offset, width, colour] of [
-          [11, 16, 0x183653],
-          [7, 12, 0xffe5a1],
-          [5, 7, racer.tint],
-        ] as const) {
-          this.cars
-            .lineStyle(width, colour)
-            .beginPath()
-            .moveTo(x - dx * 72, y - dy * 72 + offset)
-            .lineTo(x + dx * 57, y + dy * 57 + offset)
-            .lineTo(x + dx * 76 + dy * 7, y + dy * 76 + offset - dx * 7)
-            .strokePath();
-        }
+        // Use exactly the ordinary Beach Cup board shape, player/NPC tints,
+        // rotation and depth-relative foot contact. Keep the finale spray.
+        const board = this.surfBoards[index];
+        positionSurfBoard(board, sprite);
+        board.setVisible(true);
         if (movement.grounded)
           for (let j = 0; j < 11; j++) {
             const wave = (this.run.elapsedSeconds * 3 + j * 0.39) % 1;
@@ -895,10 +938,14 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   }
 
   private showResults(): void {
+    if (this.resultShown) return;
     this.resultShown = true;
     this.clearInput();
     this.syncCanvasControls();
     getVerticalSliceAudio().enterScene('RaceScene', false);
+    getVerticalSliceAudio().playRaceFinish(
+      getGrandFinalStandings(this.run).find(({ racer }) => racer.id === 'player')?.place,
+    );
     if (isGrandFinalChampion(this.run)) {
       this.resultPanel = showGrandFinalChampionship(
         this,
@@ -909,7 +956,6 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       );
       return;
     }
-    getVerticalSliceAudio().playSfx('race-finish');
     this.showRaceResultsPanel();
   }
 
@@ -942,6 +988,17 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         },
         { name: 'grand-final-results:Race again', label: 'Race again', press: () => this.retry() },
       ],
+      winner
+        ? null
+        : competitivePodiumAnnouncement(
+            standings.map(({ racer, place }) => ({
+              name: racer.name,
+              place,
+              isPlayer: racer.id === 'player',
+              finished: racer.finishTimeSeconds !== null,
+            })),
+            world && !this.kartOnly ? 'grand-final' : 'practice',
+          ),
     ).setName('grand-final-results');
   }
 
@@ -951,6 +1008,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     getVerticalSliceAudio().enterScene('RaceScene', true);
     this.run = createGrandFinalRun(this.playerName, this.tint, this.kartOnly);
     this.countdown = 3;
+    this.countdownSoundIndex = null;
     this.paused = false;
     this.accumulator = 0;
     this.resultSaved = false;

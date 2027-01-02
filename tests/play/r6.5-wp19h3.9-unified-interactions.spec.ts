@@ -1,6 +1,9 @@
+import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, type Page, test } from '@playwright/test';
 import {
   getDiagnosticSnapshot,
+  waitForNamedObject,
   setArcadeSpritePosition,
   waitForDiagnostics,
   waitForScene,
@@ -33,10 +36,26 @@ test('H3.9 activates cottage entrances and Candylane inspection through shared t
   await waitForDiagnostics(page);
   await waitForScene(page, 'SunbeamVillageScene');
 
-  await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 1630, 1630);
+  const rosehip = SUNBEAM_VILLAGE_LAYOUT.residences.find(({ id }) => id === 'rosehip-cottage');
+  if (!rosehip) throw new Error('Missing the actual Rosehip Cottage approach');
+  // Align on the painted entrance from the south. Separate sequential keydown
+  // calls previously sent Left for a full frame burst before Up, missing the
+  // small doorway; the intended cardinal ingress now uses actual Up movement.
+  await setArcadeSpritePosition(
+    page,
+    'SunbeamVillageScene',
+    PLAYER_NAME,
+    rosehip.doorstep.x,
+    rosehip.doorstep.y + 90,
+  );
   await page.waitForTimeout(120);
-  await pressInteraction(page);
+  await walkThroughDoor(page, 'ArrowUp', 'VillageInteriorScene');
   await waitForScene(page, 'VillageInteriorScene');
+  await waitForNamedObject(
+    page,
+    'VillageInteriorScene',
+    'village-interior:rosehip-cottage:room-shell',
+  );
 
   await page.goto('/?scene=village&diagnostics=1');
   await waitForDiagnostics(page);
@@ -52,13 +71,15 @@ test('H3.9 gives both village exits one automatic shared interaction owner', asy
   await waitForDiagnostics(page);
   await waitForScene(page, 'SunbeamVillageScene');
 
-  await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 120, 950);
+  await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 330, 950);
+  await walkThroughDoor(page, 'ArrowLeft', 'MoonflowerGladeScene');
   await waitForScene(page, 'MoonflowerGladeScene');
 
   await page.goto('/?scene=village&diagnostics=1');
   await waitForDiagnostics(page);
   await waitForScene(page, 'SunbeamVillageScene');
-  await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 2880, 950);
+  await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 2640, 950);
+  await walkThroughDoor(page, 'ArrowRight', 'RainbowMeadowScene');
   await waitForScene(page, 'RainbowMeadowScene');
 });
 

@@ -44,6 +44,8 @@ export const R5_CRYSTAL_BROOK_DISCOVERIES = [
     name: 'Singing Shell',
     description: 'Hold one near the water and it answers with a tiny musical hum.',
     icon: '🐚',
+    undiscoveredHint:
+      'Walk up to the shells above-right of Ripple’s overlook and south of the lower pool; two are needed for the Brook song.',
   },
   {
     id: PRISM_GROTTO_DISCOVERY_ID,

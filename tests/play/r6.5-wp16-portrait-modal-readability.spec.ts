@@ -1,4 +1,6 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, type Page, test } from '@playwright/test';
+import { BEACHCOMBING_NOTEBOOK } from '../../src/game/world/StarlightBeachMap';
 import {
   clickNamedObject,
   dragNamedObjectTo,
@@ -166,13 +168,25 @@ test('portrait phone keeps Maple baking readable through the R2 companion flow',
 test('portrait phone can read and complete Coral beachcombing through large companion controls', async ({
   page,
 }) => {
+  // Exact fifth replay 53314069988 completed all four native taps and reached
+  // the rewarded result; its test-wide clock expired on the final Back check.
+  // Budget this multi-scene touch journey like the other portrait journeys.
+  test.setTimeout(75_000);
+
   await seedActivityPrerequisites(page);
   await openDiagnostics(page);
   await startScene(page, 'WhisperingWoodsScene');
-  await setArcadeSpritePosition(page, 'WhisperingWoodsScene', 'world-player-unicorn', 3180, 1690);
+  await setArcadeSpritePosition(page, 'WhisperingWoodsScene', 'world-player-unicorn', 2940, 1690);
+  await walkThroughDoor(page, 'ArrowRight', 'StarlightBeachScene');
   await waitForScene(page, 'StarlightBeachScene');
   await waitForNamedObject(page, 'StarlightBeachScene', 'wp14-activity-entry:coral-beachcombing');
-  await setArcadeSpritePosition(page, 'StarlightBeachScene', 'world-player-unicorn', 1210, 1490);
+  await setArcadeSpritePosition(
+    page,
+    'StarlightBeachScene',
+    'world-player-unicorn',
+    BEACHCOMBING_NOTEBOOK.x,
+    BEACHCOMBING_NOTEBOOK.y,
+  );
   await page.waitForTimeout(120);
   await page.keyboard.press('e');
   await waitForScene(page, 'CoralBeachcombingActivityScene');

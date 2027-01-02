@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "stream": "world",
   "status": "in_progress",
-  "workPackage": "VALLEY-WP07A",
-  "workPackagePath": "docs/work-packages/VALLEY-WP07A-CRYSTALARIUM-COMPLETION.md",
-  "branch": "agent/world-wp07a-crystalarium",
-  "prNumber": 432,
-  "baseMainSha": "379aa18283d65585b1aa90002140b35f774c10dd",
-  "updatedOn": "2026-12-26",
-  "note": "WP07A #432: David accepted corrected preview 26 December and authorised merge/deploy after full green CI. Final cumulative test-impact review complete; native tablet observation and section replay remain open. Qualify exact head, then verify release and hand off to WP07B."
+  "workPackage": "VALLEY-WP08B",
+  "workPackagePath": "docs/work-packages/VALLEY-WP08B-WORLD-ART.md",
+  "branch": "agent/world-wp08b-whispering-woods",
+  "prNumber": 457,
+  "baseMainSha": "cd53762fcba41637513f64201dd704856dd32d91",
+  "updatedOn": "2027-01-02",
+  "note": "WP08A, Woods, Moonflower Glade and Hollow Tree Nook visually approved. Positive Cottage and Sunbeam Village feedback. Draft #457 includes #453 and main #474. Shop draft checks passed on 725e700a after the WebKit retry. Western Meadow and The Mane Attraction received positive feedback. Rainbow Meadow fairways and falls in review, including picnic themes, Disc practice and pitch, race approach and the Brook crossing. On the Everhorn preview use ?diagnostics=1&visit=meadow. Next, Starlight Beach. Continue checking labels, hoof contact, collisions, motion and touch. Physical tablet review, full CI and production approval remain open. Dot owns Story House."
 }

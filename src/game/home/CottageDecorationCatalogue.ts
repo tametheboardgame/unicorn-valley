@@ -65,7 +65,7 @@ function profile(
   return { categories, theme, previewColour };
 }
 
-const COTTAGE_DECORATION_PROFILES: Partial<Record<ItemId, CottageDecorationProfile>> = {
+export const COTTAGE_DECORATION_PROFILES: Partial<Record<ItemId, CottageDecorationProfile>> = {
   'item:starter-moonflower-hoop': {
     categories: ['wall', 'display'],
     theme: 'moonflower',

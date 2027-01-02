@@ -1,3 +1,4 @@
+import { gladeArt } from '../world/GladeArt';
 import Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import {
@@ -24,8 +25,6 @@ const ROOT_NAME = 'h1.6:moonflower-stream-life';
 const REED_ROOT_NAME = 'h1.6a:moonflower-stream-reed-beds';
 const STREAM_X = 1400;
 const STREAM_Y = 900;
-const STREAM_WIDTH = 220;
-const STREAM_HEIGHT = 1800;
 const FISH_START_Y = -90;
 const FISH_END_Y = 1890;
 const REED_BANK_DEPTH = 5.2;
@@ -52,53 +51,6 @@ interface StreamRuntime {
 
 const runtimes = new WeakMap<Phaser.Scene, StreamRuntime>();
 
-function createReedBed(
-  scene: Phaser.Scene,
-  id: string,
-  x: number,
-  y: number,
-  width: number,
-  variant: number,
-): Phaser.GameObjects.Container {
-  const parts: Phaser.GameObjects.GameObject[] = [];
-  const ground = scene.add.ellipse(0, 5, width, 26, 0x659b68, 0.18);
-  parts.push(ground);
-
-  const offsets = [-0.43, -0.34, -0.25, -0.16, -0.06, 0.05, 0.15, 0.24, 0.34, 0.43];
-  const heights = [50, 67, 58, 78, 64, 84, 55, 73, 61, 70];
-  const greens = [0x4f8d5d, 0x5c9a64, 0x467e55, 0x69a56d] as const;
-
-  offsets.forEach((normalised, index) => {
-    const localX = normalised * width;
-    const height = heights[(index + variant) % heights.length];
-    const lean = (((index + variant) % 3) - 1) * 5;
-    const colour = greens[(index + variant) % greens.length];
-    const stalk = scene.add
-      .rectangle(localX, -height / 2 + 5, 4 + ((index + variant) % 2), height, colour, 0.94)
-      .setAngle(lean);
-    parts.push(stalk);
-
-    if ((index + variant) % 3 === 0) {
-      const seedHead = scene.add
-        .ellipse(localX + lean * 0.28, -height + 7, 9, 22, 0x8a6e50, 0.88)
-        .setAngle(lean);
-      parts.push(seedHead);
-    }
-
-    if ((index + variant) % 2 === 0) {
-      const leaf = scene.add
-        .ellipse(localX + 5, -height * 0.38, 8, 28, 0x72aa70, 0.72)
-        .setAngle(24 + lean);
-      parts.push(leaf);
-    }
-  });
-
-  return scene.add
-    .container(x, y, parts)
-    .setName(`${REED_ROOT_NAME}:${id}`)
-    .setDepth(REED_BANK_DEPTH + variant * 0.01);
-}
-
 function ensureReedBeds(scene: Phaser.Scene): void {
   if (scene.children.getByName(REED_ROOT_NAME)) {
     return;
@@ -106,15 +58,15 @@ function ensureReedBeds(scene: Phaser.Scene): void {
 
   scene.add.container(0, 0).setName(REED_ROOT_NAME).setVisible(false);
   MOONFLOWER_STREAM_REED_BEDS.forEach((bed, index) => {
-    createReedBed(scene, bed.id, bed.x, bed.y, bed.width, index);
+    gladeArt(scene, 'reeds', bed.x, bed.y - 50, REED_BANK_DEPTH + index * 0.01)
+      .setFlipX(index === 1)
+      .setDisplaySize(bed.width + 26, 130)
+      .setName(`${REED_ROOT_NAME}:${bed.id}`);
   });
 }
 
 function createSurface(scene: Phaser.Scene, root: Phaser.GameObjects.Container): void {
-  const water = scene.add.rectangle(0, 0, STREAM_WIDTH, STREAM_HEIGHT, 0x72c8df, 0.96);
-  const innerGlow = scene.add.rectangle(-10, 0, 88, STREAM_HEIGHT, 0xb9ecf0, 0.24);
-  root.add([water, innerGlow]);
-
+  // The bed and shallow gradients are on the continuous ground plate.
   for (const [index, mark] of MOONFLOWER_STREAM_SURFACE_MARKS.entries()) {
     const ripple = scene.add
       .ellipse(mark.x - STREAM_X, mark.y - STREAM_Y, mark.width, mark.height, 0xe8ffff, 0.2)

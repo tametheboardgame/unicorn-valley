@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 const PLAYER_NAME = 'world-player-unicorn';
 
@@ -7,6 +7,8 @@ interface DiagnosticObject {
   x: number;
   y: number;
   visible: boolean;
+  textureKey: string | null;
+  type: string;
 }
 
 interface DiagnosticSnapshot {
@@ -66,7 +68,7 @@ async function playerPosition(page: Page, sceneKey: string): Promise<{ x: number
 
 test('Rainbow Meadow and Crystal Brook share one gorge transition without arrival bounce-back', async ({
   page,
-}) => {
+}, testInfo) => {
   // Enter through Boot/Preload; diagnostics must not restart an active
   // world scene and bypass its shared gateway/interaction owners.
   await page.goto('/?scene=meadow&diagnostics=1');
@@ -119,7 +121,30 @@ test('Rainbow Meadow and Crystal Brook share one gorge transition without arriva
     ),
   ).toBe(false);
 
+  // PT28: verify the owner-reported old lilac triangle coordinate in the real
+  // Brook scene. The authored garden is already upstream; no runtime repair.
+  await setPlayerPosition(page, 'CrystalBrookScene', 470, 1230);
+  await expect
+    .poll(async () => {
+      return (await snapshot(page)).scenes
+        .find((scene) => scene.key === 'CrystalBrookScene')
+        ?.objects.find((object) => object.name === 'crystal-brook:meadow-gorge:jewels:1')
+        ?.textureKey;
+    })
+    .toContain('garden-opal');
+  brook = (await snapshot(page)).scenes.find((scene) => scene.key === 'CrystalBrookScene');
+  const jewel = brook?.objects.find(
+    (object) => object.name === 'crystal-brook:meadow-gorge:jewels:1',
+  );
+  expect(jewel).toMatchObject({ x: 214, y: 1266, visible: true });
+  expect(
+    brook?.objects.some(
+      (object) =>
+        Math.abs(object.x - 214) < 1 && Math.abs(object.y - 1266) < 1 && object.type === 'Triangle',
+    ),
+  ).toBe(false);
   await page.waitForTimeout(450);
+  await page.screenshot({ path: testInfo.outputPath('pt28-west-sign-jewel-garden.png') });
   expect((await snapshot(page)).activeScenes).toContain('CrystalBrookScene');
 
   await setPlayerPosition(page, 'CrystalBrookScene', 120, 1090);

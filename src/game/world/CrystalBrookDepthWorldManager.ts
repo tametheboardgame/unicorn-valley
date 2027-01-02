@@ -1,13 +1,16 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { scenery } from './WorldScenery';
 import Phaser from 'phaser';
 import {
   ECHO_CRYSTAL_SONG_COMPLETE_FLAG,
   ECHO_CRYSTAL_SONG_QUEST_ID,
 } from '../../content/r6CrystalBrookDepthContent';
+import { gameEventBus } from '../events/GameEventBus';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
 import { getBrowserMagicalWeatherService } from '../atmosphere/MagicalWeatherService';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
-import { launchMiniGame } from '../minigames/MiniGameLauncher';
+import { getWalkableWorldPlayer } from '../player/PlayerEntity';
 import { getGrottoGateAccess } from '../minigames/crystalarium/CrystalariumGrottoGate';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -17,6 +20,7 @@ import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
   CRYSTAL_BROOK_CRYSTALARIUM_NURSERY,
   CRYSTAL_BROOK_PEBBLE_STACK,
+  BROOK_POOL_APPROACH,
   CRYSTAL_BROOK_REFLECTION_POOL,
   CRYSTAL_BROOK_SHALLOW_RIPPLE,
   CRYSTAL_BROOK_SHELL_SPARKLE,
@@ -41,7 +45,6 @@ interface BrookInteractionDefinition {
   actionKind: InteractionActionKind;
   position: Point;
   radius: number;
-  icon: string;
 }
 
 interface BrookInteractionRuntime {
@@ -56,19 +59,12 @@ interface BrookDepthState {
   entrance: Phaser.GameObjects.Container | null;
   cliff: Phaser.GameObjects.Graphics;
   signature: string;
+  lastPersistentCheck: number;
+  saveDirty: boolean;
 }
 
 const REGISTRY_OWNER = 'crystal-brook-depth';
 const INTERACTIONS: readonly BrookInteractionDefinition[] = [
-  {
-    id: 'crystalarium-nursery',
-    label: 'Crystalarium Nursery',
-    actionLabel: 'Play Crystalarium',
-    actionKind: 'interact',
-    position: CRYSTAL_BROOK_CRYSTALARIUM_NURSERY,
-    radius: 160,
-    icon: '🎼',
-  },
   {
     id: 'crystal-grotto',
     label: 'Crystal Grotto',
@@ -76,7 +72,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'enter',
     position: CRYSTAL_BROOK_GROTTO_THRESHOLD.position,
     radius: 155,
-    icon: '💎',
   },
   {
     id: 'waterfall-mist',
@@ -85,7 +80,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'interact',
     position: CRYSTAL_BROOK_WATERFALL_MIST,
     radius: 145,
-    icon: '🌈',
   },
   {
     id: 'reflection-pool',
@@ -94,7 +88,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'inspect',
     position: CRYSTAL_BROOK_REFLECTION_POOL,
     radius: 120,
-    icon: '💧',
   },
   {
     id: 'shallow-ripple',
@@ -103,7 +96,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'interact',
     position: CRYSTAL_BROOK_SHALLOW_RIPPLE,
     radius: 145,
-    icon: '≈',
   },
   {
     id: 'singing-crystals',
@@ -112,7 +104,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'interact',
     position: CRYSTAL_BROOK_SINGING_CRYSTALS,
     radius: 145,
-    icon: '🔷',
   },
   {
     id: 'shell-sparkle',
@@ -121,7 +112,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'inspect',
     position: CRYSTAL_BROOK_SHELL_SPARKLE,
     radius: 145,
-    icon: '🐚',
   },
   {
     id: 'pebble-stack',
@@ -130,7 +120,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'interact',
     position: CRYSTAL_BROOK_PEBBLE_STACK,
     radius: 145,
-    icon: '🪨',
   },
 ];
 
@@ -143,7 +132,11 @@ export class CrystalBrookDepthWorldManager {
 
   public constructor(private readonly game: Phaser.Game) {
     this.game.events.on(Phaser.Core.Events.POST_STEP, this.update, this);
+    const unsubscribe = gameEventBus.on('SAVE_COMPLETED', () => {
+      if (this.state) this.state.saveDirty = true;
+    });
     this.game.events.once(Phaser.Core.Events.DESTROY, () => {
+      unsubscribe();
       this.game.events.off(Phaser.Core.Events.POST_STEP, this.update, this);
       this.destroyState();
     });
@@ -157,7 +150,17 @@ export class CrystalBrookDepthWorldManager {
     }
 
     const state = this.ensureState(scene);
-    this.syncPersistent(state);
+    // Saved progression is applied on the next step; the bounded fallback also
+    // observes a storage change from another tab without repeatedly decoding
+    // the same persisted Adventure state and quest progress every render frame.
+    const now = this.game.loop.time;
+    if (
+      state.saveDirty ||
+      now - state.lastPersistentCheck >= 100 ||
+      now < state.lastPersistentCheck
+    ) {
+      this.syncPersistent(state);
+    }
   }
 
   private ensureState(scene: Phaser.Scene): BrookDepthState {
@@ -173,10 +176,13 @@ export class CrystalBrookDepthWorldManager {
       entrance: null,
       cliff: createCrystalBrookGrottoPresentation(scene),
       signature: '',
+      lastPersistentCheck: -Infinity,
+      saveDirty: true,
     };
     state.interactions = INTERACTIONS.map((definition) =>
       this.createInteraction(state, definition),
     );
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     this.state = state;
     this.publishTargets(state);
     this.syncPersistent(state, true);
@@ -187,27 +193,34 @@ export class CrystalBrookDepthWorldManager {
     state: BrookDepthState,
     definition: BrookInteractionDefinition,
   ): BrookInteractionRuntime {
-    const glow = state.scene.add.circle(0, 0, 25, 0xb8f3ff, 0.07).setStrokeStyle(2, 0xffffff, 0.15);
-    const icon = state.scene.add
-      .text(0, 0, definition.icon, {
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '24px',
-      })
-      .setOrigin(0.5)
-      .setAlpha(0.75);
+    // Keep the registered action anchored to the actual object. A small in-world
+    // reflection replaces the separate emoji while the prompt still names the action.
+    const spark = scenery(state.scene, 'brook-art:clues')(
+      'glint',
+      0,
+      -5,
+      66,
+      54,
+      (p) => {
+        p.glow(33, 27, 26, '#ffe88d88');
+        p.star(31, 29, 9, '#fffad7');
+        p.star(44, 17, 4, '#c2ffff');
+      },
+      0,
+    );
     const container = state.scene.add
-      .container(definition.position.x, definition.position.y, [glow, icon])
-      .setName(`brook-depth:${definition.id}`)
+      .container(definition.position.x, definition.position.y, [spark])
+      .setName('brook-depth:' + definition.id)
       .setDepth(worldDepthForY(definition.position.y + 15, 0.35));
-
-    state.scene.tweens.add({
-      targets: [glow, icon],
-      alpha: { from: 0.38, to: 0.86 },
-      duration: 1080,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.InOut',
-    });
+    if (!isReducedMotionEnabled())
+      state.scene.tweens.add({
+        targets: spark,
+        alpha: { from: 0.32, to: 0.97 },
+        duration: 1080,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.InOut',
+      });
     return { definition, container };
   }
 
@@ -217,18 +230,44 @@ export class CrystalBrookDepthWorldManager {
       label: definition.label,
       actionLabel:
         definition.id === 'crystal-grotto'
-          ? this.story.isGrottoOpen()
+          ? this.story.canEnterGrotto()
             ? 'Go inside'
-            : this.story.isOfferingReady()
-              ? 'Make an offering'
-              : 'Listen at the sealed arch'
+            : 'Listen at the sealed arch'
           : definition.actionLabel,
       actionKind:
-        definition.id === 'crystal-grotto' && !this.story.isGrottoOpen()
+        definition.id === 'crystal-grotto' && !this.story.canEnterGrotto()
           ? 'interact'
           : definition.actionKind,
       position: definition.position,
+      ...(definition.id === 'crystal-grotto' && {
+        approachPosition: CRYSTAL_BROOK_GROTTO_THRESHOLD.approach,
+        directArea: { width: 220, height: 230, offsetY: -85 },
+      }),
+      ...(definition.id === 'reflection-pool' && {
+        approachPosition: BROOK_POOL_APPROACH,
+        directArea: { width: 286, height: 135 },
+      }),
+      // Tap the painted cascade, but walk to its west bank. A direct route
+      // towards the centre ends inside the existing upstream collider.
+      ...(definition.id === 'waterfall-mist'
+        ? {
+            approachPosition: {
+              x: CRYSTAL_BROOK_WATERFALL_MIST.x - 98,
+              y: CRYSTAL_BROOK_WATERFALL_MIST.y + 30,
+            },
+            directArea: { width: 198, height: 164, offsetY: -55 },
+          }
+        : {}),
       interactionRadius: definition.radius,
+      ...(definition.id === 'crystal-grotto' &&
+        this.story.canEnterGrotto() && {
+          position: CRYSTAL_BROOK_GROTTO_THRESHOLD.walkThrough,
+          directArea: { width: 220, height: 230, offsetY: -20 },
+          activationMode: 'walk-through' as const,
+          doorDirection: 'down' as const,
+          interactionRadius: 34,
+          worldAffordance: false,
+        }),
       priority: definition.actionKind === 'talk' ? 30 : definition.actionKind === 'enter' ? 20 : 12,
       visible: () => container.active,
       result: { type: 'callback', activate: () => this.activate(state, definition) },
@@ -238,39 +277,13 @@ export class CrystalBrookDepthWorldManager {
 
   private activate(state: BrookDepthState, definition: BrookInteractionDefinition): void {
     switch (definition.id) {
-      case 'crystalarium-nursery':
-        void launchMiniGame(state.scene, {
-          gameId: 'crystalarium',
-          variantId: 'resonance-patterns',
-          source: 'world',
-          worldContext: {
-            locationId: 'crystal-brook',
-            interactionId: 'crystalarium-nursery',
-          },
-        }).catch(() => {
-          this.showFeedback(state, 'The crystal nursery is quiet for now. Try again.');
-        });
-        return;
       case 'crystal-grotto':
-        if (this.story.isGrottoOpen()) {
+        if (this.story.canEnterGrotto()) {
           state.scene.scene.start('CrystalGrottoScene');
-        } else if (this.story.isOfferingReady()) {
-          void launchMiniGame(state.scene, {
-            gameId: 'crystalarium',
-            variantId: 'opening-melody',
-            source: 'world',
-            worldContext: {
-              locationId: 'crystal-brook',
-              interactionId: 'crystal-grotto',
-              questContext: ECHO_CRYSTAL_SONG_QUEST_ID,
-            },
-          }).catch(() => {
-            this.showFeedback(state, 'The crystals went quiet for a moment. Try again.');
-          });
         } else {
           this.showFeedback(
             state,
-            'The arch is sealed. Talk to Echo on the nearby path to learn about its crystal offering.',
+            'The arch is sealed. Talk to Echo on the nearby path to enter the Grotto and learn about its crystal offering.',
           );
         }
         return;
@@ -280,13 +293,19 @@ export class CrystalBrookDepthWorldManager {
       case 'reflection-pool':
         this.activateReflectionPool(state);
         return;
-      case 'shallow-ripple':
+      case 'shallow-ripple': {
         state.scene.cameras.main.flash(70, 196, 241, 246, false);
+        // Pick the free bank once. The presenter floats the panel above its
+        // anchor, so allow room for the horn and name on a southern approach.
+        const { x, y } = definition.position;
+        const hooves = getWalkableWorldPlayer(state.scene)?.sprite.y ?? y;
+        const bank = hooves < y + 36 ? y + 180 : y - 72;
         getWorldFeedbackPresenter(state.scene).showReaction(
-          'Splish! The shallow water runs around your hooves and sends bright rings downstream. 💧',
-          definition.position,
+          'Splish! Follow the pale stones through the shallows to find little treasures.',
+          { x, y: bank },
         );
         return;
+      }
       case 'singing-crystals':
         state.scene.cameras.main.flash(75, 211, 248, 255, false);
         this.showFeedback(
@@ -321,13 +340,50 @@ export class CrystalBrookDepthWorldManager {
       return;
     }
     const fresh = this.story.discoverWaterfallRainbow();
+    const scene = state.scene;
+    const key = 'brook-depth:mist-rainbow';
+    if (!scene.children.getByName(key)) {
+      const rainbow = scenery(scene, 'brook-art:clues')(
+        'mist-bow',
+        CRYSTAL_BROOK_WATERFALL_MIST.x - 50,
+        CRYSTAL_BROOK_WATERFALL_MIST.y - 57,
+        192,
+        114,
+        (p) => {
+          const c = p.c;
+          for (const [i, colour] of [
+            '#ff8192',
+            '#ffb868',
+            '#fff6a6',
+            '#7dffd8',
+            '#88ceff',
+            '#d8b2ff',
+          ].entries()) {
+            c.beginPath();
+            c.arc(96, 92, 78 - i * 5, Math.PI, Math.PI * 2);
+            c.lineWidth = 6;
+            c.strokeStyle = colour;
+            c.stroke();
+          }
+          for (const x of [29, 163]) {
+            p.glow(x, 88, 25, '#fbffeebf');
+            p.star(x, 89, 13);
+          }
+          p.star(61, 27, 8);
+        },
+        18,
+      ).setName(key);
+      if (!isReducedMotionEnabled())
+        scene.tweens.add({ targets: rainbow, alpha: 0, delay: 2180, duration: 690 });
+      scene.time.delayedCall(2880, () => rainbow.destroy());
+    }
     this.showFeedback(
       state,
       fresh
         ? 'The mist catches the changed light and a tiny rainbow hangs above the bank without touching the ground. 🌈✨'
         : 'The little mist rainbow appears again, brighter at the edges and gone in a blink.',
     );
-    state.scene.cameras.main.flash(100, 225, 248, 255, false);
+    if (!isReducedMotionEnabled()) state.scene.cameras.main.flash(100, 225, 248, 255, false);
   }
 
   private activateReflectionPool(state: BrookDepthState): void {
@@ -349,6 +405,8 @@ export class CrystalBrookDepthWorldManager {
   }
 
   private syncPersistent(state: BrookDepthState, force = false): void {
+    state.lastPersistentCheck = this.game.loop.time;
+    state.saveDirty = false;
     const save = this.saveService.load() ?? this.saveService.createNewGame();
     const signature = [
       getGrottoGateAccess(save).unlocked ? 'open' : '',
@@ -364,7 +422,8 @@ export class CrystalBrookDepthWorldManager {
     state.persistent?.destroy(true);
     const objects: Phaser.GameObjects.GameObject[] = [];
     state.entrance?.destroy(true);
-    state.entrance = this.createGrottoEntrance(state.scene, this.story.isGrottoOpen());
+    state.entrance = this.createGrottoEntrance(state.scene, this.story.canEnterGrotto());
+    // The former outdoor play point is now a quiet crystal garden whose growth reflects the saved offerings.
     this.addNurseryRestoration(state.scene, objects, save.activities.crystalarium?.completed ?? 0);
     this.publishTargets(state);
     state.persistent = state.scene.add
@@ -408,20 +467,6 @@ export class CrystalBrookDepthWorldManager {
       garden.strokeTriangle(px, py - (grown ? 45 : 18), px - 13, py + 9, px + 13, py + 9);
     }
     objects.push(garden);
-    if (chapters > 0) {
-      objects.push(
-        scene.add
-          .text(x, y - 96, '✦ ' + chapters + ' / 5 restored ✦', {
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '16px',
-            color: '#e5faff',
-            backgroundColor: '#294d70dd',
-            padding: { x: 7, y: 3 },
-          })
-          .setOrigin(0.5)
-          .setName('brook-depth:crystalarium-restoration-label'),
-      );
-    }
   }
 
   private showFeedback(state: BrookDepthState, message: string): void {
@@ -432,6 +477,7 @@ export class CrystalBrookDepthWorldManager {
     if (!this.state) {
       return;
     }
+    this.state.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     getSceneInteractionRegistry(this.state.scene).clearOwner(REGISTRY_OWNER);
     for (const runtime of this.state.interactions) {
       runtime.container.destroy(true);

@@ -22,6 +22,15 @@ import {
 } from './MapTraversal';
 
 describe('Grand Final championship village', () => {
+  it('assigns Cinnamon’s cousin Cardamom as the sole café owner', () => {
+    expect(GRAND_FINAL_ROOMS.cafe.residentId).toBe('resident:cardamom');
+    expect(
+      Object.values(GRAND_FINAL_ROOMS).some((room) => room.residentId === 'resident:cinnamon'),
+    ).toBe(false);
+    expect(getGrandFinalRoomContent('cafe', createDefaultSave()).greet).toContain(
+      'Cinnamon’s cousin',
+    );
+  });
   const targets = [
     { id: 'station', position: layout.returnTrain },
     { id: 'stadium', position: layout.startGate },
@@ -82,6 +91,16 @@ describe('Grand Final championship village', () => {
           // The coordinator's default resident tap zone extends 63px around the sprite.
           expect(isPointBlocked(point, doorAreas, 63)).toBe(false);
         }
+      }
+    }
+  });
+
+  it('keeps Glimmer clear of the narrow showroom-to-Seaglass passage', () => {
+    for (let x = 1340; x <= 1520; x += 10) {
+      const point = { x, y: 278 };
+      expect(isPointBlocked(point, map.colliders, 34)).toBe(false);
+      for (const waypoint of GRAND_FINAL_VISITOR_ROUTES.glimmer) {
+        expect(Math.hypot(waypoint.x - point.x, waypoint.y - point.y)).toBeGreaterThan(82);
       }
     }
   });

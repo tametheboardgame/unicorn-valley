@@ -2,7 +2,7 @@ import type { CottageFurnitureStyleKey } from '../save/saveSchema';
 
 export type CottageFurniturePalette = readonly [primary: number, secondary: number];
 
-const PALETTES: Readonly<
+export const COTTAGE_PALETTES: Readonly<
   Record<CottageFurnitureStyleKey, Readonly<Record<string, CottageFurniturePalette>>>
 > = {
   bed: {
@@ -38,7 +38,13 @@ export function getCottageFurniturePalette(
   furnitureKey: CottageFurnitureStyleKey,
   variantId: string,
 ): CottageFurniturePalette {
-  const variants = PALETTES[furnitureKey];
+  const palette = COTTAGE_PALETTES[furnitureKey][cottageFinish(furnitureKey, variantId)];
+  if (!palette) throw new Error(`Missing default Cottage finish for ${furnitureKey}`);
+  return palette;
+}
+
+export function cottageFinish(furnitureKey: CottageFurnitureStyleKey, variantId: string): string {
+  const variants = COTTAGE_PALETTES[furnitureKey];
   const token = variantId.slice(variantId.lastIndexOf(':') + 1);
-  return variants[token] ?? variants[FALLBACK[furnitureKey]]!;
+  return Object.hasOwn(variants, token) ? token : FALLBACK[furnitureKey];
 }

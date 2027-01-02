@@ -44,6 +44,9 @@ export function findClickNavigationPath(
 ): MapPoint[] {
   const cellSize = options.cellSize ?? DEFAULT_CELL_SIZE;
   const clearance = options.clearance ?? DEFAULT_CLEARANCE;
+  const obstacles = map.clickObstacles?.length
+    ? [...map.colliders, ...map.clickObstacles]
+    : map.colliders;
   const { minX, maxX, minY, maxY } = getTraversalLimits(map, clearance);
 
   if (minX > maxX || minY > maxY) {
@@ -71,7 +74,7 @@ export function findClickNavigationPath(
     const point = toPoint(cell);
     return (
       isPointInsideWalkableBounds(map, point, clearance) &&
-      !isPointBlocked(point, map.colliders, clearance)
+      !isPointBlocked(point, obstacles, clearance)
     );
   };
 
@@ -114,7 +117,7 @@ export function findClickNavigationPath(
   const targetKey = cellKey(targetCell);
   const targetIsWalkable =
     isPointInsideWalkableBounds(map, requestedTarget, clearance) &&
-    !isPointBlocked(requestedTarget, map.colliders, clearance);
+    !isPointBlocked(requestedTarget, obstacles, clearance);
   if (startKey === targetKey) {
     return [targetIsWalkable ? requestedTarget : toPoint(targetCell)];
   }

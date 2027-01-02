@@ -1,3 +1,5 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
+import { tapWorldPoint } from '../support/starlightWorld';
 import { expect, test, type Page } from '@playwright/test';
 import {
   LUMA_COMPANION_HATCHED_FLAG,
@@ -14,6 +16,7 @@ import { setArcadeSpritePosition } from '../support/browserDiagnostics';
 
 interface ObjectSnapshot {
   name: string;
+  depth: number;
   text: string | null;
   textureKey?: string;
   x: number;
@@ -144,8 +147,15 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
     });
 
   await setPlayerPosition(page, 520, 885);
-  await page.waitForTimeout(100);
-  await clickWorldPoint(page, 'CottageInteriorScene', 420, 888);
+  await expect
+    .poll(
+      async () =>
+        scene(await snapshot(page), 'CottageInteriorScene').objects.find(
+          ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+        )?.text,
+    )
+    .toBe('Check egg');
+  await page.keyboard.press('KeyE');
 
   await expect
     .poll(async () =>
@@ -200,6 +210,47 @@ test('H2.9 binds the strange egg and its hatch flow to the canonical cottage nes
   });
   expect(flags['flag:pip-strange-egg-hatch-ready']).toBe(false);
   expect(flags['flag:companion-luma-hatched']).toBe(true);
+});
+
+test.describe('Cottage egg touch approach', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('tap the nest from across the Cottage to approach, then hatch with the same shared target', async ({
+    page,
+  }) => {
+    test.setTimeout(75_000);
+    const save = createDefaultSave('2026-12-01T10:00:00.000Z');
+    save.world.flags[PIP_STRANGE_EGG_FOUND_FLAG] = true;
+    save.world.flags['flag:r6-crystal-grotto-glowing'] = true;
+    save.collections.discoveryIds.push('discovery:hollow-tree-heart-light');
+    await page.addInitScript(
+      (value) => localStorage.setItem('unicorn-valley.save', JSON.stringify(value)),
+      save,
+    );
+    await page.goto('/?diagnostics=1');
+    const cottage = 'CottageInteriorScene';
+    await startScene(page, cottage);
+    await expect
+      .poll(async () =>
+        scene(await snapshot(page), cottage).objects.some(
+          ({ name, visible, interactive }) =>
+            name === 'cottage-story:egg-inspect' && visible && interactive,
+        ),
+      )
+      .toBe(true);
+    await setPlayerPosition(page, 700, 850);
+    await tapWorldPoint(page, cottage, { x: 420, y: 875 }, true);
+    await expect
+      .poll(async () => (await snapshot(page)).activeScenes)
+      .toEqual(['PipEggHatchScene']);
+    expect(
+      await page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}').world.flags[
+            'flag:pip-strange-egg-hatch-ready'
+          ],
+      ),
+    ).toBe(true);
+  });
 });
 
 test('H2.9 uses the smaller detailed strange egg with collision in Moonflower Glade', async ({
@@ -315,8 +366,7 @@ test('Luma follows an older hatched save and remembers the Cottage choice across
     .toBe(true);
 
   await setPlayerPosition(page, 750, 875);
-  await awaitAction('Go outside');
-  await page.keyboard.press('KeyE');
+  await walkThroughDoor(page, 'ArrowDown', 'MoonflowerGladeScene');
   await expect
     .poll(async () => (await snapshot(page)).activeScenes)
     .toContain('MoonflowerGladeScene');
@@ -331,8 +381,7 @@ test('Luma follows an older hatched save and remembers the Cottage choice across
   await expect.poll(async () => (await actor(cottage))?.x).not.toBe(corner.x);
 
   await setPlayerPosition(page, 750, 875);
-  await awaitAction('Go outside');
-  await page.keyboard.press('KeyE');
+  await walkThroughDoor(page, 'ArrowDown', 'MoonflowerGladeScene');
   await expect.poll(async () => Boolean(await actor('MoonflowerGladeScene'))).toBe(true);
 });
 
@@ -365,6 +414,18 @@ test.describe('Luma on the trail', () => {
     const objects = async () => scene(await snapshot(page), lookout).objects;
     const find = async (name: string) => (await objects()).find((item) => item.name === name);
 
+    await page.addInitScript(() => {
+      const clips: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const e = Reflect.construct(target, args) as HTMLAudioElement;
+          clips.push(e);
+          return e;
+        },
+      });
+      (window as typeof window & { __lumaClips?: HTMLAudioElement[] }).__lumaClips = clips;
+    });
     await page.goto('/?diagnostics=1');
     await startScene(page, lookout);
     await expect.poll(async () => Boolean(await find(lumaName))).toBe(true);
@@ -412,6 +473,13 @@ test.describe('Luma on the trail', () => {
     await expect.poll(async () => (await find('exploration-tablet-hint'))?.text).toBe('Luma');
     await page.keyboard.press('KeyE');
     await expect.poll(async () => (await find(dialogueBody))?.text).toBe('Lum… Luma!');
+    await page.waitForFunction(() =>
+      ((window as typeof window & { __lumaClips?: HTMLAudioElement[] }).__lumaClips ?? []).some(
+        (e) =>
+          e.src.endsWith('/audio/voice/luma/luma-choice-5256827b44e9.mp3') && e.currentTime > 0,
+      ),
+    );
+
     await expect
       .poll(async () =>
         (await objects()).some(({ text, visible }) => text === 'Send home' && visible),
@@ -477,5 +545,66 @@ test.describe('Luma on the trail', () => {
         return Boolean(nest && luma && nest.x === luma.x && nest.y === luma.y);
       })
       .toBe(true);
+  });
+});
+
+test.describe('Painted Cottage', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('the mantel and treasure shelf can be tapped on the artwork with a full collection', async ({
+    page,
+  }) => {
+    const key = 'CottageInteriorScene';
+    const save = createDefaultSave();
+    const rewards = [
+      'moonflower-lantern',
+      'rainbow-run-finisher-ribbon',
+      'rainbow-run-podium-rosette',
+      'pebble-curiosity-display',
+      'brook-prism-mobile',
+      'crystal-cascade-finisher-ribbon',
+      'crystal-cascade-podium-rosette',
+      'hollow-tree-star-jar',
+      'butterfly-window-charm',
+      'windmill-sky-pennant',
+      'echo-crystal-chime',
+      'fern-firefly-lantern',
+    ];
+    for (const reward of rewards) save.inventory.itemQuantities[`item:${reward}`] = 1;
+    save.inventory.itemQuantities['item:starter-daisy-vase'] = 1;
+    save.home.furnitureBySlot['cottage-slot:treasure-shelf'] = 'item:starter-daisy-vase';
+    await page.addInitScript((value) => {
+      if (!localStorage.getItem('unicorn-valley.save'))
+        localStorage.setItem('unicorn-valley.save', JSON.stringify(value));
+    }, save);
+    await page.goto('/?diagnostics=1');
+    await startScene(page, key);
+    const objects = async () => scene(await snapshot(page), key).objects;
+    const room = await objects();
+    const shelf = room.find((o) => o.name === 'cottage-furniture:treasure-shelf');
+    expect(shelf?.textureKey).toBe('moonflower:interior');
+    if (!shelf) throw new Error('Cottage treasure shelf is missing');
+    expect(room.filter((o) => o.text === 'Moonflower Cottage').map((o) => o.name)).toEqual([
+      'exploration-location-title',
+    ]);
+    const display = room.filter((o) => o.name.startsWith('cottage-treasure:'));
+    expect(display).toHaveLength(rewards.length);
+    expect(new Set(display.map((o) => [o.x, o.y].join(','))).size).toBe(rewards.length);
+    for (const o of display) {
+      expect(o.textureKey).toBe('moonflower:interior');
+      expect(Math.abs(o.x - 1280)).toBeLessThan(90);
+      expect(o.y).toBeLessThan(313);
+      expect(o.depth).toBeGreaterThan(shelf.depth);
+    }
+    expect(
+      room.find((o) => o.name === 'cottage-decoration-art:item:starter-daisy-vase')?.depth,
+    ).toBeGreaterThan(shelf.depth);
+    const response = async () =>
+      (await objects()).find((o) => o.name === 'world-feedback-reaction-text' && o.visible)?.text;
+    await setPlayerPosition(page, 1120, 470);
+    await tapWorldPoint(page, key, { x: 1280, y: 249 }, true);
+    await expect.poll(response).toContain('Star Jar');
+    await setPlayerPosition(page, 290, 477);
+    await tapWorldPoint(page, key, { x: 270, y: 308 }, true);
+    await expect.poll(response).toContain('Warm hooves');
   });
 });

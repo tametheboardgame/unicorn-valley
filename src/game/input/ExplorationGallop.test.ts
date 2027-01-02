@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  activateExplorationSnackBoost,
+  clearExplorationSnackBoost,
   EXPLORATION_GALLOP_MULTIPLIER,
   EXPLORATION_SNACK_DURATION_MS,
   EXPLORATION_SNACK_MULTIPLIER,
-  activateExplorationSnackBoost,
-  clearExplorationSnackBoost,
   explorationSpeedMultiplier,
   getExplorationSnackBoostRemainingSeconds,
+  raceSnackSpeedMultiplier,
 } from './ExplorationGallop';
 
 describe('explorationSpeedMultiplier', () => {
@@ -51,5 +52,20 @@ describe('explorationSpeedMultiplier', () => {
     expect(explorationSpeedMultiplier('CottageInteriorScene', false, now)).toBe(1);
     expect(explorationSpeedMultiplier('RainbowRunEntryScene', false, now)).toBe(1);
     expect(explorationSpeedMultiplier('MoonflowerGladeScene', false, expiresAt)).toBe(1);
+  });
+});
+
+describe('Adventure race snack pace', () => {
+  it('reads the same expiry and never applies in Just Games or fixed-speed modes', () => {
+    const now = 2_000_000;
+    clearExplorationSnackBoost();
+    expect(raceSnackSpeedMultiplier(true, true, now)).toBe(1);
+    const expiry = activateExplorationSnackBoost(now);
+    expect(raceSnackSpeedMultiplier(true, true, now)).toBe(EXPLORATION_SNACK_MULTIPLIER);
+    expect(raceSnackSpeedMultiplier(false, true, now)).toBe(1);
+    expect(raceSnackSpeedMultiplier(true, false, now)).toBe(1);
+    expect(raceSnackSpeedMultiplier(true, true, expiry - 1)).toBe(EXPLORATION_SNACK_MULTIPLIER);
+    expect(raceSnackSpeedMultiplier(true, true, expiry)).toBe(1);
+    clearExplorationSnackBoost();
   });
 });

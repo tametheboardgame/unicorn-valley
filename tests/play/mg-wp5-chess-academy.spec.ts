@@ -1,3 +1,12 @@
+import { getSunbeamChessLesson } from '../../src/game/activities/SunbeamChessLessons';
+import { getSunbeamChessPuzzle } from '../../src/game/activities/SunbeamChessPuzzles';
+import {
+  expectExtendedVoice,
+  expectExtendedVoiceStopped,
+  traceExtendedVoice,
+  extendedVoicePath,
+  extendedVoiceCount,
+} from '../support/extendedVoice';
 import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
 import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 import { expect, test, type Page } from '@playwright/test';
@@ -9,8 +18,15 @@ import {
   waitForScene,
 } from '../support/browserDiagnostics';
 
-async function openChessAcademy(page: Page): Promise<void> {
-  await page.addInitScript(() => window.localStorage.clear());
+async function openChessAcademy(page: Page, voiceDisabled = false): Promise<void> {
+  await page.addInitScript((disabled) => {
+    window.localStorage.clear();
+    if (disabled)
+      window.localStorage.setItem(
+        'unicorn-valley:audio-settings:v1',
+        JSON.stringify({ voiceEnabled: false }),
+      );
+  }, voiceDisabled);
   await openDiagnostics(page);
   await waitForScene(page, 'TitleScene');
   await clickNamedObject(page, 'TitleScene', 'title-menu-just-games');
@@ -535,3 +551,137 @@ for (const [outcome, pgn, from, to, result] of [
     expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
   });
 }
+
+const academy = 'ChessPlazaActivityScene';
+async function coachCaption(page: Page, object: string, caption: string) {
+  await expect
+    .poll(async () => objectText(await getDiagnosticSnapshot(page), object))
+    .toBe(caption);
+  return expectExtendedVoice(page, 'resident:sage', caption, 'legacy-npc-feedback');
+}
+
+test('PT14 Sage speaks actual lesson events once, capped Hint is silent, reset reopens hints, success cancels on Next', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await traceExtendedVoice(page);
+  await openChessAcademy(page);
+  const lesson = getSunbeamChessLesson('rook-rays');
+  const next = getSunbeamChessLesson('bishop-trails');
+  await clickNamedObject(page, academy, 'sunbeam-chess:mode:lessons');
+  await clickNamedObject(page, academy, 'sunbeam-chess:lesson-card:rook-rays');
+  const intro = await coachCaption(page, 'sunbeam-chess:teacher-message', lesson.intro);
+  let previous = intro;
+  const stages = [
+    lesson.hints.notice,
+    lesson.hints.question,
+    lesson.hints.nudge,
+    lesson.hints.show,
+  ];
+  for (const caption of stages) {
+    await page.keyboard.press('KeyH', { delay: 100 });
+    const path = await coachCaption(page, 'sunbeam-chess:teacher-message', caption);
+    await expectExtendedVoiceStopped(page, previous);
+    previous = path;
+  }
+  const cappedCount = await extendedVoiceCount(page, previous);
+  await page.keyboard.press('KeyH', { delay: 100 });
+  await page.keyboard.press('KeyH', { delay: 100 });
+  await page.waitForTimeout(250);
+  expect(await extendedVoiceCount(page, previous)).toBe(cappedCount);
+  const introCount = await extendedVoiceCount(page, intro);
+  const firstHint = extendedVoicePath('resident:sage', lesson.hints.notice, 'legacy-npc-feedback');
+  const oldHintCount = await extendedVoiceCount(page, firstHint);
+  await page.keyboard.press('KeyR', { delay: 100 });
+  await expect
+    .poll(async () =>
+      objectText(await getDiagnosticSnapshot(page), 'sunbeam-chess:teacher-message'),
+    )
+    .toBe(lesson.intro);
+  await expectExtendedVoiceStopped(page, previous);
+  expect(await extendedVoiceCount(page, intro)).toBe(introCount);
+  await page.keyboard.press('KeyH', { delay: 100 });
+  const repeated = await coachCaption(page, 'sunbeam-chess:teacher-message', lesson.hints.notice);
+  if (repeated) expect(await extendedVoiceCount(page, repeated)).toBe(oldHintCount + 1);
+  await clickNamedObject(page, academy, 'sunbeam-chess:piece:w:r:d4');
+  await expectExtendedVoiceStopped(page, repeated);
+  await clickNamedObject(page, academy, 'sunbeam-chess:square:d7');
+  const success = await coachCaption(page, 'sunbeam-chess:teacher-message', lesson.success);
+  await waitForNamedObject(page, academy, 'sunbeam-chess:completion-card');
+  if (success) expect(await extendedVoiceCount(page, success)).toBe(1);
+  await clickNamedObject(page, academy, 'sunbeam-chess:completion-next');
+  await expectExtendedVoiceStopped(page, success);
+  const nextPath = await coachCaption(page, 'sunbeam-chess:teacher-message', next.intro);
+  await page.keyboard.press('Escape', { delay: 100 });
+  await expectExtendedVoiceStopped(page, nextPath);
+  expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
+});
+
+test('PT14 Sage speaks actual Puzzle Garden intro, four exact requested hints and one solved caption', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await traceExtendedVoice(page);
+  await openChessAcademy(page);
+  const puzzle = getSunbeamChessPuzzle('free-rook');
+  await clickNamedObject(page, academy, 'sunbeam-chess:mode:puzzle-garden');
+  await clickNamedObject(page, academy, 'sunbeam-chess:puzzle-card:free-rook');
+  let previous = await coachCaption(page, 'sunbeam-chess:puzzle-message', puzzle.intro);
+  for (const caption of [
+    puzzle.hints.notice,
+    puzzle.hints.question,
+    puzzle.hints.nudge,
+    puzzle.hints.show,
+  ]) {
+    await page.keyboard.press('KeyH', { delay: 100 });
+    const path = await coachCaption(page, 'sunbeam-chess:puzzle-message', caption);
+    await expectExtendedVoiceStopped(page, previous);
+    previous = path;
+  }
+  const count = await extendedVoiceCount(page, previous);
+  await page.keyboard.press('KeyH', { delay: 100 });
+  await page.waitForTimeout(200);
+  expect(await extendedVoiceCount(page, previous)).toBe(count);
+  // The final hint selects the actual rook, so click its legal goal directly.
+  await clickNamedObject(page, academy, 'sunbeam-chess:square:a8');
+  const success = await coachCaption(page, 'sunbeam-chess:puzzle-message', puzzle.success);
+  await expectExtendedVoiceStopped(page, previous);
+  await waitForNamedObject(page, academy, 'sunbeam-chess:completion-card');
+  if (success) expect(await extendedVoiceCount(page, success)).toBe(1);
+  await page.keyboard.press('Escape', { delay: 100 });
+  await expectExtendedVoiceStopped(page, success);
+});
+
+test('PT14 Sage respects disabled speech without disabling actual lesson progress', async ({
+  page,
+}) => {
+  await traceExtendedVoice(page);
+  await openChessAcademy(page, true);
+  const lesson = getSunbeamChessLesson('rook-rays');
+  await clickNamedObject(page, academy, 'sunbeam-chess:mode:lessons');
+  await clickNamedObject(page, academy, 'sunbeam-chess:lesson-card:rook-rays');
+  await expect
+    .poll(async () =>
+      objectText(await getDiagnosticSnapshot(page), 'sunbeam-chess:teacher-message'),
+    )
+    .toBe(lesson.intro);
+  await page.waitForTimeout(250);
+  expect(
+    await extendedVoiceCount(
+      page,
+      extendedVoicePath('resident:sage', lesson.intro, 'legacy-npc-feedback'),
+    ),
+  ).toBe(0);
+  await clickNamedObject(page, academy, 'sunbeam-chess:piece:w:r:d4');
+  await clickNamedObject(page, academy, 'sunbeam-chess:square:d7');
+  await expect
+    .poll(async () => objectText(await getDiagnosticSnapshot(page), 'sunbeam-chess:lesson-status'))
+    .toContain('Lesson complete');
+  await page.waitForTimeout(250);
+  expect(
+    await extendedVoiceCount(
+      page,
+      extendedVoicePath('resident:sage', lesson.success, 'legacy-npc-feedback'),
+    ),
+  ).toBe(0);
+});

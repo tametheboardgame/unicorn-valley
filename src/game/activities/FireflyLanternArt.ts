@@ -48,10 +48,10 @@ export function drawFirefly(scene: Phaser.Scene, colour: FireflyColour, size: nu
   return g;
 }
 
+import { drawNotificationSurface, NOTIFICATION_PALETTES } from '../ui/NotificationTheme';
 import { drawEnamel, ENAMEL_INK } from '../ui/UiEnamel';
 import { createLabelledUiAction, createUiText } from '../ui/UiPrimitives';
 import type { LanternLayout } from './FireflyLanternLayout';
-import { drawNotificationSurface, NOTIFICATION_PALETTES } from '../ui/NotificationTheme';
 export type LanternChoice = { text: string; name: string; run: () => void };
 
 export class LanternView {
@@ -120,8 +120,8 @@ export class LanternView {
       .setDepth(depth)
       .setName(name);
   }
-  hud(back: LanternChoice, menu: LanternChoice, catchLight: LanternChoice) {
-    const { cx, width: w, height: h, tall, band, button, font, bottom, unit } = this.grid;
+  hud(back: LanternChoice, menu: LanternChoice) {
+    const { cx, width: w, height: h, tall, band, button, font, unit } = this.grid;
     this.scene.cameras.main.setBackgroundColor('#142137');
     if (this.scene.textures.exists(GROVE)) {
       const picture = this.scene.add.image(cx, h / 2, GROVE);
@@ -159,10 +159,9 @@ export class LanternView {
     );
     const cut = band - font * 0.79;
     plate.fillStyle(0x12162c, 0.9).fillRoundedRect(14, cut - font * 0.76, w - 28, font * 1.55, 16);
-    const catchW = Math.min(244, w * 0.43);
-    const statusWidth = tall ? w - 24 : w - catchW - 52;
-    const statusX = tall ? cx : 14 + statusWidth / 2;
-    const statusY = tall ? bottom + font * 1.4 : h - button / 2 - 14;
+    const statusWidth = w - 24;
+    const statusX = cx;
+    const statusY = h - button / 2 - 14;
     drawEnamel(plate, statusX, statusY, statusWidth, tall ? font * 2 : button, 'panel', 21);
     const status = this.label(statusX, statusY, '', statusWidth - 30, font).setName(
       'firefly-status',
@@ -171,14 +170,6 @@ export class LanternView {
     const pauseStart = this.scene.children.length;
     this.action(24 + 1.5 * bw, by, bw, button, menu);
 
-    this.action(
-      tall ? cx : w - catchW / 2 - 16,
-      h - button / 2 - 14,
-      catchW,
-      button,
-      catchLight,
-      true,
-    );
     const actions = this.group(pauseStart, 'lantern-actions', 101);
     return { status, score, instruction, actions };
   }

@@ -7,6 +7,7 @@ import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRende
 import type { SaveGame } from '../save/saveSchema';
 import { createUiText } from '../ui/UiPrimitives';
 import { ensurePaintedRacerFrames } from './PaintedRaceRacers';
+import { cupPodiumAnnouncement, mountPodiumAnnouncement } from './PodiumAnnouncer';
 import { RAINBOW_RUN_NPC_RACERS } from './RaceCompetition';
 import { RACE_HUB_CUPS, type RaceHubCup } from './RaceHubCups';
 import {
@@ -34,8 +35,10 @@ export function showRaceCupVictory(
 ): void {
   const reducedMotion = isReducedMotionEnabled();
   const { title } = RACE_HUB_CUPS[cup];
-  const medalPositions = getRainbowCupPoints(save, cup)
-    .standings.filter(({ rank }) => rank <= 3)
+  const cupResult = getRainbowCupPoints(save, cup);
+  const announcement = cupPodiumAnnouncement(cupResult.standings, cupResult.complete);
+  const medalPositions = cupResult.standings
+    .filter(({ rank }) => rank <= 3)
     .sort((a, b) => [2, 1, 3].indexOf(a.rank) - [2, 1, 3].indexOf(b.rank));
   const titleText = createUiText(scene, CENTRE, 92, `${title} champion!`, {
     color: '#fff4cf',
@@ -86,6 +89,19 @@ export function showRaceCupVictory(
     .setScrollFactor(0)
     .setDepth(MODAL_DEPTH);
   scene.data.set(RACE_CUP_VICTORY_ACTIVE, true);
+  if (announcement) {
+    root.add(
+      createUiText(
+        scene,
+        CENTRE,
+        178,
+        `Announcer: ${announcement.speech} · ${announcement.result}`,
+        { color: '#ffdf9e', fontSize: '16px', align: 'center' },
+      )
+        .setOrigin(0.5)
+        .setName('race-announcer-caption'),
+    );
+  }
 
   createUnicornAppearanceTexture(
     scene,
@@ -252,6 +268,7 @@ export function showRaceCupVictory(
     close,
   );
   getVerticalSliceAudio().playSfx('quest-complete');
+  mountPodiumAnnouncement(scene, root, announcement);
   globalThis.addEventListener('keydown', onKeyDown, true);
   root.once('destroy', () => {
     scene.data.remove(RACE_CUP_VICTORY_ACTIVE);

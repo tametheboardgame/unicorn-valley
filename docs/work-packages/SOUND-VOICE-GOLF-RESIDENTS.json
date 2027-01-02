@@ -1,0 +1,338 @@
+{
+  "source_commit": "3bfb652723f28b015aa018ea8c647e7a03a8ad89",
+  "generation_run": 53315373142,
+  "guard_cap": 956,
+  "attempted": [
+    "birdie-golf-bd846ed250a9.mp3",
+    "birdie-golf-5366ec3ee2d2.mp3",
+    "dimple-golf-2d61ae68ba0b.mp3",
+    "dimple-golf-9e6187e8d791.mp3",
+    "caddie-golf-916ce210633e.mp3",
+    "caddie-golf-f0d887352c29.mp3"
+  ],
+  "errors": [],
+  "selected_actors": {
+    "birdie": {
+      "fingerprint": "62b23d10e7fc47ec8a4a4192ea69f0b8de3d19aa98eb4858c88dcb3b232a1c1b",
+      "stock_name": "Sarah - Mature, Reassuring, Confident",
+      "settings": {
+        "stability": 0.45,
+        "similarity_boost": 0.73,
+        "style": 0.17,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "pitch": 1,
+      "tempo": 1,
+      "previously_used_stock": true
+    },
+    "caddie": {
+      "fingerprint": "588e12dd2f837a5f5404b64477c64fcfa5a69c0862d98444e6f0860675e481a9",
+      "stock_name": "Chris - Charming, Down-to-Earth",
+      "settings": {
+        "stability": 0.48,
+        "similarity_boost": 0.73,
+        "style": 0.17,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "pitch": 1,
+      "tempo": 1,
+      "previously_used_stock": true
+    },
+    "dimple": {
+      "fingerprint": "f5b329fb06fca9f98a0b449c48e3e289f7a7ccbadc60f4b76bbc4cd2898447cf",
+      "stock_name": "Matilda - Knowledgable, Professional",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.69,
+        "style": 0.22,
+        "use_speaker_boost": true,
+        "speed": 0.96
+      },
+      "pitch": 1.07,
+      "tempo": 1,
+      "previously_used_stock": true
+    }
+  },
+  "planned": [
+    {
+      "speaker": "birdie",
+      "speakerId": "resident:birdie",
+      "kind": "short",
+      "text": "A gentle putt is often better than a huge one. Try the Practice Green first!",
+      "spoken": "A gentle putt is often better than a huge one. Try the Practice Green first!",
+      "name": "birdie-golf-bd846ed250a9.mp3",
+      "path": "public/audio/voice/birdie/birdie-golf-bd846ed250a9.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:birdie",
+          "kind": "short",
+          "text": "A gentle putt is often better than a huge one. Try the Practice Green first!"
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts"
+    },
+    {
+      "speaker": "birdie",
+      "speakerId": "resident:birdie",
+      "kind": "short",
+      "text": "If the shell is in your way, try banking a gentle shot off the top rail.",
+      "spoken": "If the shell is in your way, try banking a gentle shot off the top rail.",
+      "name": "birdie-golf-5366ec3ee2d2.mp3",
+      "path": "public/audio/voice/birdie/birdie-golf-5366ec3ee2d2.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:birdie",
+          "kind": "short",
+          "text": "If the shell is in your way, try banking a gentle shot off the top rail."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts"
+    },
+    {
+      "speaker": "dimple",
+      "speakerId": "resident:dimple",
+      "kind": "short",
+      "text": "The spring drums make the ball zoom! I like seeing how many it can bounce off.",
+      "spoken": "The spring drums make the ball zoom! I like seeing how many it can bounce off.",
+      "name": "dimple-golf-2d61ae68ba0b.mp3",
+      "path": "public/audio/voice/dimple/dimple-golf-2d61ae68ba0b.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:dimple",
+          "kind": "short",
+          "text": "The spring drums make the ball zoom! I like seeing how many it can bounce off."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts"
+    },
+    {
+      "speaker": "dimple",
+      "speakerId": "resident:dimple",
+      "kind": "short",
+      "text": "On Star Bridge, aim for both wooden crossings so your ball stays dry.",
+      "spoken": "On Star Bridge, aim for both wooden crossings so your ball stays dry.",
+      "name": "dimple-golf-9e6187e8d791.mp3",
+      "path": "public/audio/voice/dimple/dimple-golf-9e6187e8d791.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:dimple",
+          "kind": "short",
+          "text": "On Star Bridge, aim for both wooden crossings so your ball stays dry."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts"
+    },
+    {
+      "speaker": "caddie",
+      "speakerId": "resident:caddie",
+      "kind": "short",
+      "text": "Look for the matching portal letters on the last hole. The arrow shows which way the ball will come out.",
+      "spoken": "Look for the matching portal letters on the last hole. The arrow shows which way the ball will come out.",
+      "name": "caddie-golf-916ce210633e.mp3",
+      "path": "public/audio/voice/caddie/caddie-golf-916ce210633e.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:caddie",
+          "kind": "short",
+          "text": "Look for the matching portal letters on the last hole. The arrow shows which way the ball will come out."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts"
+    },
+    {
+      "speaker": "caddie",
+      "speakerId": "resident:caddie",
+      "kind": "short",
+      "text": "The moving pearl on Tide Gate leaves a gap. Take your shot when it swings away.",
+      "spoken": "The moving pearl on Tide Gate leaves a gap. Take your shot when it swings away.",
+      "name": "caddie-golf-f0d887352c29.mp3",
+      "path": "public/audio/voice/caddie/caddie-golf-f0d887352c29.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:caddie",
+          "kind": "short",
+          "text": "The moving pearl on Tide Gate leaves a gap. Take your shot when it swings away."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts"
+    }
+  ],
+  "shipped": [
+    {
+      "speaker": "birdie",
+      "speakerId": "resident:birdie",
+      "kind": "short",
+      "text": "A gentle putt is often better than a huge one. Try the Practice Green first!",
+      "spoken": "A gentle putt is often better than a huge one. Try the Practice Green first!",
+      "name": "birdie-golf-bd846ed250a9.mp3",
+      "path": "public/audio/voice/birdie/birdie-golf-bd846ed250a9.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:birdie",
+          "kind": "short",
+          "text": "A gentle putt is often better than a huge one. Try the Practice Green first!"
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts",
+      "original_sha256": "2754efb58d229c7c6d57ca8ed323a908bc9431e4bb11df5eaded641d7f8022b6",
+      "sha256": "ba342fa3a019b0e01d3af43a3ddc86725d300d6f73a8525b2b1382eb0f42479c",
+      "seconds": 5.232,
+      "lufs": -21.43,
+      "dbtp": -6.78,
+      "bytes": 63117,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "62b23d10e7fc47ec8a4a4192ea69f0b8de3d19aa98eb4858c88dcb3b232a1c1b",
+      "provider_cost": 33,
+      "local_mastering_adjustment": null
+    },
+    {
+      "speaker": "birdie",
+      "speakerId": "resident:birdie",
+      "kind": "short",
+      "text": "If the shell is in your way, try banking a gentle shot off the top rail.",
+      "spoken": "If the shell is in your way, try banking a gentle shot off the top rail.",
+      "name": "birdie-golf-5366ec3ee2d2.mp3",
+      "path": "public/audio/voice/birdie/birdie-golf-5366ec3ee2d2.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:birdie",
+          "kind": "short",
+          "text": "If the shell is in your way, try banking a gentle shot off the top rail."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts",
+      "original_sha256": "c4a1bde3d72ca490958efbb18a7eb01a8d97267b6fa5d3f7ad1c5076db152a21",
+      "sha256": "436eb762c6818fc537be724676cda3e93577ba52cff95a99012e1d0678fb2e7f",
+      "seconds": 4.632,
+      "lufs": -21.44,
+      "dbtp": -7.28,
+      "bytes": 55917,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "62b23d10e7fc47ec8a4a4192ea69f0b8de3d19aa98eb4858c88dcb3b232a1c1b",
+      "provider_cost": 32,
+      "local_mastering_adjustment": null
+    },
+    {
+      "speaker": "dimple",
+      "speakerId": "resident:dimple",
+      "kind": "short",
+      "text": "The spring drums make the ball zoom! I like seeing how many it can bounce off.",
+      "spoken": "The spring drums make the ball zoom! I like seeing how many it can bounce off.",
+      "name": "dimple-golf-2d61ae68ba0b.mp3",
+      "path": "public/audio/voice/dimple/dimple-golf-2d61ae68ba0b.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:dimple",
+          "kind": "short",
+          "text": "The spring drums make the ball zoom! I like seeing how many it can bounce off."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts",
+      "original_sha256": "ea1d5280cda2b59433a5b6cd588998a31024ea984f5df0db6b62f7ad6e9f631d",
+      "sha256": "2efdaaa70f7e4e6e86ae71f47dfa7a6b902d4a9d98473ff28a46a2fd214e1117",
+      "seconds": 4.32,
+      "lufs": -21.46,
+      "dbtp": -3.92,
+      "bytes": 52173,
+      "post_pitch": 1.07,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "f5b329fb06fca9f98a0b449c48e3e289f7a7ccbadc60f4b76bbc4cd2898447cf",
+      "provider_cost": 34,
+      "local_mastering_adjustment": null
+    },
+    {
+      "speaker": "dimple",
+      "speakerId": "resident:dimple",
+      "kind": "short",
+      "text": "On Star Bridge, aim for both wooden crossings so your ball stays dry.",
+      "spoken": "On Star Bridge, aim for both wooden crossings so your ball stays dry.",
+      "name": "dimple-golf-9e6187e8d791.mp3",
+      "path": "public/audio/voice/dimple/dimple-golf-9e6187e8d791.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:dimple",
+          "kind": "short",
+          "text": "On Star Bridge, aim for both wooden crossings so your ball stays dry."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts",
+      "original_sha256": "07e23a4c39b812a4329f183b8f7964a2e0c1a6f9ee483f5378e9476326a517a3",
+      "sha256": "81bd622075c1a1bceef6f654699696d837152cbce05edede850fa270404f87cf",
+      "seconds": 3.936,
+      "lufs": -21.77,
+      "dbtp": -3.66,
+      "bytes": 47565,
+      "post_pitch": 1.07,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "f5b329fb06fca9f98a0b449c48e3e289f7a7ccbadc60f4b76bbc4cd2898447cf",
+      "provider_cost": 30,
+      "local_mastering_adjustment": null
+    },
+    {
+      "speaker": "caddie",
+      "speakerId": "resident:caddie",
+      "kind": "short",
+      "text": "Look for the matching portal letters on the last hole. The arrow shows which way the ball will come out.",
+      "spoken": "Look for the matching portal letters on the last hole. The arrow shows which way the ball will come out.",
+      "name": "caddie-golf-916ce210633e.mp3",
+      "path": "public/audio/voice/caddie/caddie-golf-916ce210633e.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:caddie",
+          "kind": "short",
+          "text": "Look for the matching portal letters on the last hole. The arrow shows which way the ball will come out."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts",
+      "original_sha256": "b1e0ac3285b32768a2298ecd094b655452c2d7cfc3977a2fe973d4ce6b8c6aee",
+      "sha256": "5d134914d269f07320488902f17911b3bd503febfbcd39a686beb182ce7bfc28",
+      "seconds": 5.88,
+      "lufs": -21.37,
+      "dbtp": -3.23,
+      "bytes": 70893,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "588e12dd2f837a5f5404b64477c64fcfa5a69c0862d98444e6f0860675e481a9",
+      "provider_cost": 46,
+      "local_mastering_adjustment": null
+    },
+    {
+      "speaker": "caddie",
+      "speakerId": "resident:caddie",
+      "kind": "short",
+      "text": "The moving pearl on Tide Gate leaves a gap. Take your shot when it swings away.",
+      "spoken": "The moving pearl on Tide Gate leaves a gap. Take your shot when it swings away.",
+      "name": "caddie-golf-f0d887352c29.mp3",
+      "path": "public/audio/voice/caddie/caddie-golf-f0d887352c29.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:caddie",
+          "kind": "short",
+          "text": "The moving pearl on Tide Gate leaves a gap. Take your shot when it swings away."
+        }
+      ],
+      "source": "src/game/population/MoonbeamGolfResidents.ts",
+      "original_sha256": "34d163e7a8bb61a4a32d1cf824330d31e7684b52f8f9a0bbeedfdfa57f5232e3",
+      "sha256": "68772490036dfda5eaa2088716e7520ad3832e63c031e3022eff4e070c430197",
+      "seconds": 4.224,
+      "lufs": -22.26,
+      "dbtp": -3.41,
+      "bytes": 51021,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "588e12dd2f837a5f5404b64477c64fcfa5a69c0862d98444e6f0860675e481a9",
+      "provider_cost": 35,
+      "local_mastering_adjustment": null
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+{
+  "source_commit": "dcba15aec0aa9a6285f1a45cc3931e6726c56783",
+  "generation_workflow_run": 53308407822,
+  "planned": [
+    {
+      "speaker": "race-announcer",
+      "spoken": "And the winner is... you! What a spectacular finish!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "And the winner is... you! What a spectacular finish!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.win",
+      "name": "race-announcer-newcast-24bb19d9f712.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-24bb19d9f712.mp3",
+      "estimate": 52
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "A huge cheer for our winner! And you take second place. Brilliant racing!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "A huge cheer for our winner! And you take second place. Brilliant racing!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.second",
+      "name": "race-announcer-newcast-f9b435390e34.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-f9b435390e34.mp3",
+      "estimate": 73
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "A huge cheer for our winner! And you take third place. Wonderful racing!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "A huge cheer for our winner! And you take third place. Wonderful racing!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.third",
+      "name": "race-announcer-newcast-ee0dc8c95e35.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-ee0dc8c95e35.mp3",
+      "estimate": 72
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "A huge cheer for our winner! Well raced, everyone!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "A huge cheer for our winner! Well raced, everyone!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.finish",
+      "name": "race-announcer-newcast-dd31730bdc9b.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-dd31730bdc9b.mp3",
+      "estimate": 50
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "And the Cup winner is... you! What a magnificent championship!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "And the Cup winner is... you! What a magnificent championship!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.cup",
+      "name": "race-announcer-newcast-3800f9a36f8c.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-3800f9a36f8c.mp3",
+      "estimate": 62
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "We have joint Cup champions! A huge cheer for our winners!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "We have joint Cup champions! A huge cheer for our winners!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.cupTie",
+      "name": "race-announcer-newcast-b2e95801962e.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-b2e95801962e.mp3",
+      "estimate": 58
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "And the Grand Final winner is... you! Champion of the Valley!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "And the Grand Final winner is... you! Champion of the Valley!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.grandFinal",
+      "name": "race-announcer-newcast-94aee6d45a25.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-94aee6d45a25.mp3",
+      "estimate": 61
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "And the winner is... you! What a spectacular practice finish!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "And the winner is... you! What a spectacular practice finish!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.practiceWin",
+      "name": "race-announcer-newcast-72ab2992f5c4.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-72ab2992f5c4.mp3",
+      "estimate": 61
+    },
+    {
+      "speaker": "sage",
+      "spoken": "A little patience is worth a thousand clever moves. Shall we play chess together?",
+      "bindings": [
+        {
+          "speakerId": "resident:sage",
+          "kind": "choice",
+          "text": "A little patience is worth a thousand clever moves. Shall we play chess together?"
+        }
+      ],
+      "source": "src/game/population/R6SupportingResidentContent.ts#SAGE.talk.lines[0]",
+      "name": "sage-newcast-c68cbcbee8ee.mp3",
+      "path": "public/audio/voice/sage/sage-newcast-c68cbcbee8ee.mp3",
+      "estimate": 81
+    },
+    {
+      "speaker": "sage",
+      "spoken": "We can learn one little idea, try a puzzle, or play a whole game. You choose.",
+      "bindings": [
+        {
+          "speakerId": "resident:sage",
+          "kind": "legacy-npc-feedback",
+          "text": "We can learn one little idea, try a puzzle, or play a whole game. You choose."
+        }
+      ],
+      "source": "src/game/population/R6SupportingResidentContent.ts#SAGE.talk.lines[1]",
+      "name": "sage-newcast-54ddace8186e.mp3",
+      "path": "public/audio/voice/sage/sage-newcast-54ddace8186e.mp3",
+      "estimate": 77
+    },
+    {
+      "speaker": "cardamom",
+      "spoken": "Hello, racer! I am Cardamom, Cinnamon’s cousin. Would you like a little race-day treat?",
+      "bindings": [
+        {
+          "speakerId": "resident:cardamom",
+          "kind": "choice",
+          "text": "Hello, racer! I am Cardamom, Cinnamon’s cousin. Would you like a little race-day treat?"
+        }
+      ],
+      "source": "src/game/population/R6SupportingResidentContent.ts#CARDAMOM.talk.lines[0]",
+      "name": "cardamom-newcast-6dab5a95d70e.mp3",
+      "path": "public/audio/voice/cardamom/cardamom-newcast-6dab5a95d70e.mp3",
+      "estimate": 87
+    },
+    {
+      "speaker": "cardamom",
+      "spoken": "Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?",
+      "bindings": [
+        {
+          "speakerId": "resident:cardamom",
+          "kind": "short",
+          "text": "Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?"
+        }
+      ],
+      "source": "src/game/population/R6SupportingResidentContent.ts#CARDAMOM.talk.lines[1]",
+      "name": "cardamom-newcast-d1f022d56d35.mp3",
+      "path": "public/audio/voice/cardamom/cardamom-newcast-d1f022d56d35.mp3",
+      "estimate": 88
+    }
+  ],
+  "shipped": [
+    {
+      "speaker": "race-announcer",
+      "spoken": "And the winner is... you! What a spectacular finish!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "And the winner is... you! What a spectacular finish!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.win",
+      "name": "race-announcer-newcast-24bb19d9f712.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-24bb19d9f712.mp3",
+      "estimate": 52,
+      "original_sha256": "4f4f99a7df05207a8b449b8413e2c197be78bd026f2d1a8a7cdcd6f9cbd0e5a1",
+      "sha256": "2973e2c21548e88df2e69a0a02857a3502cfee3d2f734d22d435169e19dc6fae",
+      "seconds": 4.44,
+      "lufs": -21.44,
+      "dbtp": -3.31,
+      "bytes": 53613,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224",
+      "provider_cost": 23
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "A huge cheer for our winner! And you take second place. Brilliant racing!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "A huge cheer for our winner! And you take second place. Brilliant racing!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.second",
+      "name": "race-announcer-newcast-f9b435390e34.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-f9b435390e34.mp3",
+      "estimate": 73,
+      "original_sha256": "903a4dfbdd57bf950fe22c5068867f320045ca0f354971f294d7bc961a5f0bea",
+      "sha256": "3690dd7fc289324e74ada2c47c893b2658027e9256ca58e672b17b7f876d1f47",
+      "seconds": 5.832,
+      "lufs": -21.43,
+      "dbtp": -3.98,
+      "bytes": 70317,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224",
+      "provider_cost": 32
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "A huge cheer for our winner! And you take third place. Wonderful racing!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "A huge cheer for our winner! And you take third place. Wonderful racing!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.third",
+      "name": "race-announcer-newcast-ee0dc8c95e35.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-ee0dc8c95e35.mp3",
+      "estimate": 72,
+      "original_sha256": "ac42226d0ee9df99826f4e1e59e4174a30d6d51d3e34f7d287ded94add68a276",
+      "sha256": "7e52b18773f671cf18641e70f448a4e82a9234958ca53da409ca4636b97b2598",
+      "seconds": 5.712,
+      "lufs": -21.58,
+      "dbtp": -3.67,
+      "bytes": 68877,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224",
+      "provider_cost": 32
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "A huge cheer for our winner! Well raced, everyone!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "A huge cheer for our winner! Well raced, everyone!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.finish",
+      "name": "race-announcer-newcast-dd31730bdc9b.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-dd31730bdc9b.mp3",
+      "estimate": 50,
+      "original_sha256": "805e4768b17ce00733aeacbfe519481fa902eb0c088c28c29e2463a32d5cdaf5",
+      "sha256": "af0e4f9f08471366d201824db7858ed7d346d311586f21435ce2e1d6fbdd3c8b",
+      "seconds": 3.984,
+      "lufs": -21.44,
+      "dbtp": -6.76,
+      "bytes": 48141,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224",
+      "provider_cost": 22
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "And the Cup winner is... you! What a magnificent championship!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "And the Cup winner is... you! What a magnificent championship!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.cup",
+      "name": "race-announcer-newcast-3800f9a36f8c.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-3800f9a36f8c.mp3",
+      "estimate": 62,
+      "original_sha256": "dccbaf67a5ba3921fa099dcfe3f4199f36b90b049dab27a53471c489255403bb",
+      "sha256": "46aae38d26ec2442e315d01fbfe7f05b9f2c070f5298f04aaa000878496200fb",
+      "seconds": 4.968,
+      "lufs": -21.44,
+      "dbtp": -4.46,
+      "bytes": 59949,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224",
+      "provider_cost": 27
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "We have joint Cup champions! A huge cheer for our winners!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "We have joint Cup champions! A huge cheer for our winners!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.cupTie",
+      "name": "race-announcer-newcast-b2e95801962e.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-b2e95801962e.mp3",
+      "estimate": 58,
+      "original_sha256": "5bb5e242ee3dbc0acefc89d7f380c34954198fb847ce7e3464258dcb770d7a39",
+      "sha256": "3de2afe70955f26b9b27dbd888526e3a2282a1a66c46ec93b61efdf536a56028",
+      "seconds": 3.984,
+      "lufs": -21.71,
+      "dbtp": -3.36,
+      "bytes": 48141,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224",
+      "provider_cost": 26
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "And the Grand Final winner is... you! Champion of the Valley!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "And the Grand Final winner is... you! Champion of the Valley!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.grandFinal",
+      "name": "race-announcer-newcast-94aee6d45a25.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-94aee6d45a25.mp3",
+      "estimate": 61,
+      "original_sha256": "fa512eef92cac225996e124c31d10dad9b8ec5f23ef446165a31058e3506b94d",
+      "sha256": "696f4db89dd14d543c5e57f55312cd4ab8e701e32da43be6ee5dad83c86cca8a",
+      "seconds": 4.584,
+      "lufs": -21.45,
+      "dbtp": -3.88,
+      "bytes": 55341,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224",
+      "provider_cost": 27
+    },
+    {
+      "speaker": "race-announcer",
+      "spoken": "And the winner is... you! What a spectacular practice finish!",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "And the winner is... you! What a spectacular practice finish!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.practiceWin",
+      "name": "race-announcer-newcast-72ab2992f5c4.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-newcast-72ab2992f5c4.mp3",
+      "estimate": 61,
+      "original_sha256": "9c4046d72f13ddf8bb2b5d79eeaf6ab74f2227f8e66a655001fd40ee69f3f63a",
+      "sha256": "0426964677c6f100f677184310236fac96f67a634e40e2594a80281d87bbe652",
+      "seconds": 4.536,
+      "lufs": -21.44,
+      "dbtp": -4.17,
+      "bytes": 54765,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224",
+      "provider_cost": 27
+    },
+    {
+      "speaker": "sage",
+      "spoken": "A little patience is worth a thousand clever moves. Shall we play chess together?",
+      "bindings": [
+        {
+          "speakerId": "resident:sage",
+          "kind": "choice",
+          "text": "A little patience is worth a thousand clever moves. Shall we play chess together?"
+        }
+      ],
+      "source": "src/game/population/R6SupportingResidentContent.ts#SAGE.talk.lines[0]",
+      "name": "sage-newcast-c68cbcbee8ee.mp3",
+      "path": "public/audio/voice/sage/sage-newcast-c68cbcbee8ee.mp3",
+      "estimate": 81,
+      "original_sha256": "be57b77e48af3efc9892280eeefe62fdac758d704cab015c6b17113a9d1d2548",
+      "sha256": "4876232616f53d09ef2a767bb2443644cbbcbd7c0f0252d37dc74470419169d9",
+      "seconds": 5.088,
+      "lufs": -21.68,
+      "dbtp": -3.42,
+      "bytes": 61389,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0",
+      "provider_cost": 36
+    },
+    {
+      "speaker": "sage",
+      "spoken": "We can learn one little idea, try a puzzle, or play a whole game. You choose.",
+      "bindings": [
+        {
+          "speakerId": "resident:sage",
+          "kind": "legacy-npc-feedback",
+          "text": "We can learn one little idea, try a puzzle, or play a whole game. You choose."
+        }
+      ],
+      "source": "src/game/population/R6SupportingResidentContent.ts#SAGE.talk.lines[1]",
+      "name": "sage-newcast-54ddace8186e.mp3",
+      "path": "public/audio/voice/sage/sage-newcast-54ddace8186e.mp3",
+      "estimate": 77,
+      "original_sha256": "c77df5eb641ad2d11f9e63dd3579d343ad3913d2669f2456e2c87d27ea8962c2",
+      "sha256": "f4257e9ce0497eb4fda4b6700ccad8124303272591b786382c389984e6c38a27",
+      "seconds": 5.76,
+      "lufs": -21.53,
+      "dbtp": -3.42,
+      "bytes": 69453,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0",
+      "provider_cost": 34
+    },
+    {
+      "speaker": "cardamom",
+      "spoken": "Hello, racer! I am Cardamom, Cinnamon’s cousin. Would you like a little race-day treat?",
+      "bindings": [
+        {
+          "speakerId": "resident:cardamom",
+          "kind": "choice",
+          "text": "Hello, racer! I am Cardamom, Cinnamon’s cousin. Would you like a little race-day treat?"
+        }
+      ],
+      "source": "src/game/population/R6SupportingResidentContent.ts#CARDAMOM.talk.lines[0]",
+      "name": "cardamom-newcast-6dab5a95d70e.mp3",
+      "path": "public/audio/voice/cardamom/cardamom-newcast-6dab5a95d70e.mp3",
+      "estimate": 87,
+      "original_sha256": "a42af8368e4ba8d698bd5f9a617d34dd6f236208b64a7fd16d19096ee65a7249",
+      "sha256": "75c149f72d18a39bc67c2b205626db98c413456e6adc059a33547ab40101fa09",
+      "seconds": 5.184,
+      "lufs": -22.18,
+      "dbtp": -3.36,
+      "bytes": 62541,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 38
+    },
+    {
+      "speaker": "cardamom",
+      "spoken": "Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?",
+      "bindings": [
+        {
+          "speakerId": "resident:cardamom",
+          "kind": "short",
+          "text": "Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?"
+        }
+      ],
+      "source": "src/game/population/R6SupportingResidentContent.ts#CARDAMOM.talk.lines[1]",
+      "name": "cardamom-newcast-d1f022d56d35.mp3",
+      "path": "public/audio/voice/cardamom/cardamom-newcast-d1f022d56d35.mp3",
+      "estimate": 88,
+      "original_sha256": "01960d8877c2bff3833928791da8c4409019e229e2a658ada2390270e952ee45",
+      "sha256": "a83daa5f59df78507f607ed0bb436dc2dbdc91b69d60e133a7c97fc8abe5ef80",
+      "seconds": 5.568,
+      "lufs": -21.32,
+      "dbtp": -3.28,
+      "bytes": 67149,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "provider_cost": 39
+    }
+  ],
+  "deferred_actors": [],
+  "selected_actors": {
+    "sage": {
+      "fingerprint": "49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0",
+      "age": "middle_aged",
+      "gender": "male",
+      "stock_name": "George - Warm, Captivating Storyteller",
+      "previously_used_stock": true,
+      "metadata_match_score": 11,
+      "settings": {
+        "stability": 0.48,
+        "similarity_boost": 0.73,
+        "style": 0.15,
+        "use_speaker_boost": true,
+        "speed": 0.9
+      },
+      "post_pitch": 1,
+      "post_tempo": 1
+    },
+    "cardamom": {
+      "fingerprint": "2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab",
+      "age": "young",
+      "gender": "female",
+      "stock_name": "Jessica - Playful, Bright, Warm",
+      "previously_used_stock": true,
+      "metadata_match_score": 17,
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.68,
+        "style": 0.25,
+        "use_speaker_boost": true,
+        "speed": 0.97
+      },
+      "post_pitch": 1,
+      "post_tempo": 1
+    },
+    "race-announcer": {
+      "fingerprint": "8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224",
+      "age": "middle_aged",
+      "gender": "male",
+      "stock_name": "Daniel - Steady Broadcaster",
+      "previously_used_stock": true,
+      "metadata_match_score": 9,
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.69,
+        "style": 0.34,
+        "use_speaker_boost": true,
+        "speed": 0.99
+      },
+      "post_pitch": 1,
+      "post_tempo": 1
+    }
+  },
+  "guard_cap": 2000,
+  "generation_guard": 1644,
+  "reported_provider_character_cost": 363,
+  "errors": []
+}

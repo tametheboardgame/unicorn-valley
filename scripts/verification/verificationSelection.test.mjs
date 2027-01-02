@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { buildContractInventory, inspectContractInventory } from './contractInventory.mjs';
 import { matchesGlob, selectVerificationOwnership } from './verificationOwnership.mjs';
 import { buildVerificationSelection } from './verificationSelection.mjs';
-import { buildContractInventory, inspectContractInventory } from './contractInventory.mjs';
 
 test('ownership glob matching is path-aware and supports recursive globs', () => {
   assert.equal(matchesGlob('src/game/audio/AudioSettings.ts', 'src/game/audio/**'), true);
@@ -53,6 +53,44 @@ test('Just Games scene changes select both world-navigation and mini-game contra
   assert.deepEqual(plan.owners, ['mini-games', 'world-navigation']);
   assert.ok(plan.browserGroups.includes('mini-games'));
   assert.ok(plan.browserTests.includes('tests/play/mg-wp3-just-games.spec.ts'));
+});
+
+test('playthrough repair browser contracts are selected from their runtime owners', () => {
+  const projections = [
+    [
+      'src/game/world/GladeDepthWorldManager.ts',
+      ['playthrough-declutter', 'visual-playthrough-polish'],
+    ],
+    [
+      'src/game/dialogue/SupportingDialoguePortrait.ts',
+      ['playthrough-npc-dialogue', 'pt03-walk-through-doors', 'sidequest-repair'],
+    ],
+    [
+      'src/game/quests/QuestTrackerModel.ts',
+      ['pt54-quest-tracker', 'sidequest-repair', 'story-repair-pip-voice'],
+    ],
+    [
+      'src/game/inventory/BagLookDeformation.ts',
+      ['pt54-quest-tracker', 'visual-playthrough-polish'],
+    ],
+    ['src/game/input/KeyboardInputAdapter.ts', ['pt03-walk-through-doors']],
+    ['src/game/player/PaintedUnicornArt.ts', ['playthrough-entrance-hat']],
+    ['src/game/activities/ChessPlazaActivityScene.ts', ['playthrough-character-roles']],
+    [
+      'src/game/audio/LegacyNpcSpeech.ts',
+      ['story-repair-pip-voice', 'sidequest-repair', 'podium-grand-final-preview'],
+    ],
+    ['src/game/racing/PodiumAnnouncer.ts', ['podium-grand-final-preview']],
+    ['src/game/scenes/GrandFinalRaceScene.ts', ['playthrough-grand-final-active-food']],
+    ['src/game/scenes/InventoryScene.ts', ['playthrough-grand-final-active-food']],
+  ];
+  for (const [source, specs] of projections) {
+    const plan = buildVerificationSelection([source]);
+    for (const spec of specs) {
+      assert.ok(plan.browserTests.includes(`tests/play/${spec}.spec.ts`), `${source} owns ${spec}`);
+    }
+    assert.equal(new Set(plan.browserTests).size, plan.browserTests.length);
+  }
 });
 
 test('direct Playwright changes select the changed contract rather than a hard-coded WP bucket', () => {

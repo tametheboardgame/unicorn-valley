@@ -1,8 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { dottie, DOTTIE_QUEST, wiggle, pipkin } from '../../src/content/valleyCritters';
+import { DOTTIE_QUEST, dottie, pipkin, wiggle } from '../../src/content/valleyCritters';
 
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
-import { getDiagnosticSnapshot, waitForNamedObject } from '../support/browserDiagnostics';
+import {
+  getDiagnosticSnapshot,
+  startScene,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
 import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 
 test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
@@ -82,14 +86,31 @@ for (const [scene, key, c] of [
     await waitForNamedObject(page, key, c.id);
     await visit(c.den);
     await expect.poll(progress).toMatchObject({ status: 'completed' });
-    await expect
-      .poll(async () =>
-        (await getDiagnosticSnapshot(page)).scenes
-          .find((s) => s.key === key)
-          ?.objects.filter((o) => o.name === c.id && o.visible)
-          .map((o) => Math.round(o.x)),
-      )
-      .toEqual([c.den.x + 89]);
+    // Observe the trip home in the page. Serialising the whole Brook or Woods
+    // for every position check can consume the animation's observation window.
+    const homeX = c.den.x + 89;
+    const arrived = await page.waitForFunction(
+      ({ key, id, homeX }) => {
+        const api = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: {
+              namedVisibleObjectPositions(
+                sceneKey: string,
+                objectName: string,
+              ): { x: number; y: number }[];
+            };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const positions = api?.namedVisibleObjectPositions(key, id).map((o) => Math.round(o.x));
+        // Wiggle's authored idle sway is ±6 px even when the underlying home position is exact.
+        return positions?.length === 1 && Math.abs(positions[0] - homeX) <= 6 ? positions : false;
+      },
+      { key, id: c.id, homeX },
+      { timeout: 15_000 },
+    );
+    const homePositions = await arrived.jsonValue();
+    expect(homePositions).toHaveLength(1);
+    expect(Math.abs(homePositions[0] - homeX)).toBeLessThanOrEqual(6);
   });
 }
 
@@ -101,8 +122,8 @@ import {
   BEACH_ARCADE_DOOR,
   STARLIGHT_BEACH_LOCATION_ID,
 } from '../../src/game/world/StarlightBeachMap';
-import { clickNamedObject } from '../support/browserDiagnostics';
 import { arcadeCanvas } from '../support/arcadeCanvas';
+import { clickNamedObject } from '../support/browserDiagnostics';
 
 test('a returning rescuer can play six crossings for one Shimmer and collect one reward', async ({
   page,
@@ -180,4 +201,129 @@ test('a returning rescuer can play six crossings for one Shimmer and collect one
   expect(paid.inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(4);
   expect(paid.activities.starlightArcade.tickets).toBe(12);
   expect(paid.activities.starlightArcade.crossingCleared).toBe(1);
+});
+
+test.describe('PT-40 Crossing cabinet location and lock', () => {
+  test.use({ hasTouch: false, viewport: { width: 1280, height: 720 } });
+  test('shows the cabinet before rescue is complete and opens the same cabinet after the last real return', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(110000);
+    const save = createDefaultSave();
+    save.profile.name = 'River';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 5;
+    for (const c of [dottie, wiggle]) {
+      save.quests.byQuestId[c.quest] = {
+        status: 'completed',
+        completedAt: '2026-12-21T12:00:00.000Z',
+        currentStepId: null,
+      };
+    }
+    save.quests.byQuestId[pipkin.quest] = {
+      status: 'active',
+      currentStepId: 'quest-step:pipkin-home:1',
+      completedAt: null,
+    };
+    save.collections.discoveryIds.push(pipkin.found);
+    await page.addInitScript(
+      ({ key, seed }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(seed));
+      },
+      { key: SAVE_STORAGE_KEY, seed: save },
+    );
+    const hall = 'StarlightArcadeScene',
+      beach = 'StarlightBeachScene';
+    const read = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    const scene = async () =>
+      (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === hall);
+    const enter = async () => {
+      await movePlayer(page, beach, BEACH_ARCADE_DOOR.outside.x, BEACH_ARCADE_DOOR.outside.y);
+      await page.keyboard.down('ArrowUp');
+      try {
+        await waitForNamedObject(page, hall, 'crossing-cabinet');
+      } finally {
+        await page.keyboard.up('ArrowUp');
+      }
+    };
+    const approach = async () => {
+      await movePlayer(page, hall, CROSSING_CABINET.approach.x, CROSSING_CABINET.approach.y);
+    };
+    await page.goto('/?diagnostics=1');
+    await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+    await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    await enter();
+    expect((await scene())?.objects.find((o) => o.name === 'crossing-cabinet')).toMatchObject({
+      x: CROSSING_CABINET.display.x,
+      y: CROSSING_CABINET.display.y,
+      visible: true,
+    });
+    expect((await scene())?.objects.some((o) => o.name === 'starlight-bay:moonlight-chart')).toBe(
+      false,
+    );
+    await waitForNamedObject(page, hall, 'crossing-cabinet-status');
+    expect((await scene())?.objects.find((o) => o.name === 'crossing-cabinet-status')?.text).toBe(
+      'Locked · 2/3 home',
+    );
+
+    await approach();
+    const balanceBeforeLook = (await read()).inventory.itemQuantities[SHIMMER_ITEM_ID];
+    await expect
+      .poll(
+        async () =>
+          (await scene())?.objects.find(
+            (o) => o.name === 'exploration-interaction-prompt-label' && o.visible,
+          )?.text,
+      )
+      .toBe('Look');
+    await page.screenshot({ path: testInfo.outputPath('crossing-locked.png') });
+    await page.keyboard.press('KeyE');
+    await expect
+      .poll(
+        async () =>
+          (await scene())?.objects.find(
+            (o) => o.name === 'world-feedback-guidance-text' && o.visible,
+          )?.text ?? '',
+      )
+      .toContain('Pipkin');
+    expect((await getDiagnosticSnapshot(page)).activeScenes).not.toContain('CritterCrossingScene');
+    expect((await read()).inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(balanceBeforeLook);
+    // Resume a genuine in-progress rescue via its existing den interaction, not a save write.
+    const woods = 'WhisperingWoodsScene';
+    await startScene(page, woods);
+    await waitForNamedObject(page, woods, pipkin.id);
+    await movePlayer(page, woods, pipkin.den.x, pipkin.den.y + 84);
+    await expect
+      .poll(
+        async () =>
+          (await getDiagnosticSnapshot(page)).scenes
+            .find((s) => s.key === woods)
+            ?.objects.find((o) => o.name === 'exploration-interaction-prompt-label' && o.visible)
+            ?.text,
+      )
+      .toBe('Help home');
+    await page.keyboard.press('KeyE');
+    await expect
+      .poll(async () => (await read()).quests.byQuestId[pipkin.quest].status)
+      .toBe('completed');
+    await startScene(page, beach);
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    await enter();
+    await approach();
+    await expect
+      .poll(
+        async () =>
+          (await scene())?.objects.find(
+            (o) => o.name === 'exploration-interaction-prompt-label' && o.visible,
+          )?.text,
+      )
+      .toBe('Play');
+    await page.screenshot({ path: testInfo.outputPath('crossing-open.png') });
+    const balanceBeforePlay = (await read()).inventory.itemQuantities[SHIMMER_ITEM_ID];
+    await page.keyboard.press('KeyE');
+    await waitForNamedObject(page, 'CritterCrossingScene', 'critter-crossing-action-label');
+    expect((await read()).inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(balanceBeforePlay);
+  });
 });

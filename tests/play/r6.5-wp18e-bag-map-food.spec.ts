@@ -1,4 +1,7 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
+import { MINI_GAME_IDS } from '../../src/game/minigames/MiniGameCatalogue';
+import { createMiniGameSession, miniGameSceneData } from '../../src/game/minigames/MiniGameSession';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 
 interface DiagnosticObject {
@@ -32,6 +35,7 @@ test.use({ viewport: { width: 1280, height: 720 }, hasTouch: true });
 
 async function seedLargeInventory(page: Page): Promise<void> {
   await page.addInitScript(() => {
+    if (localStorage.getItem('unicorn-valley.save')) return;
     const timestamp = '2026-09-06T09:30:00.000Z';
     localStorage.setItem(
       'unicorn-valley.save',
@@ -493,4 +497,194 @@ test('landscape Creator progressively reveals one approved category at a time', 
   expect(await objectVisible(page, 'UnicornCreatorScene', 'creator-card-accessory-none')).toBe(
     false,
   );
+});
+
+async function eatSpeedSnack(page: Page) {
+  await startScene(page, 'InventoryScene', { returnScene: 'TitleScene', initialTab: 'items' });
+  await waitForObject(page, 'InventoryScene', 'bag-pocket:food');
+  await clickNamedObject(page, 'InventoryScene', 'bag-pocket:food');
+  await waitForObject(page, 'InventoryScene', 'bag-item-tile:item:berry-bun');
+  await clickNamedObject(page, 'InventoryScene', 'bag-item-tile:item:berry-bun');
+  await waitForObject(page, 'InventoryScene', 'bag-eat-button:item:berry-bun');
+  await clickNamedObject(page, 'InventoryScene', 'bag-eat-button:item:berry-bun');
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}').inventory
+            ?.itemQuantities?.['item:berry-bun'],
+      ),
+    )
+    .toBe(1);
+}
+
+async function raceMotion(page: Page, scene: string) {
+  return page.evaluate(
+    (key) =>
+      (
+        window as unknown as {
+          __UNICORN_VALLEY_DIAGNOSTICS__: {
+            sceneState(key: string): {
+              raceStarted: boolean;
+              raceProgress: number;
+              raceElapsedMs: number;
+              forwardControlMultiplier: number;
+            };
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__.sceneState(key),
+    scene,
+  );
+}
+
+async function racePace(page: Page, scene: string) {
+  await page.keyboard.down('KeyD');
+  try {
+    await expect.poll(async () => (await raceMotion(page, scene)).forwardControlMultiplier).toBe(1);
+    const before = await raceMotion(page, scene);
+    // Sample actual game time, not a wall-clock sleep that can fall between
+    // rendered frames on a loaded runner (especially after changing fixed time).
+    const handle = await page.waitForFunction(
+      ({ scene, elapsed }) => {
+        const api = (
+          window as unknown as {
+            __UNICORN_VALLEY_DIAGNOSTICS__: {
+              sceneState(key: string): { raceElapsedMs: number; raceProgress: number };
+            };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const live = api.sceneState(scene);
+        return live.raceElapsedMs - elapsed >= 120 ? live : false;
+      },
+      { scene, elapsed: before.raceElapsedMs },
+      { polling: 'raf', timeout: 10_000 },
+    );
+    const after = await handle.jsonValue();
+    await handle.dispose();
+    if (!after) throw new Error('Race measurement did not advance');
+    expect(after.raceElapsedMs).toBeGreaterThanOrEqual(before.raceElapsedMs + 120);
+    return (
+      (after.raceProgress - before.raceProgress) /
+      ((after.raceElapsedMs - before.raceElapsedMs) / 1000)
+    );
+  } finally {
+    await page.keyboard.up('KeyD');
+    await expect.poll(async () => (await raceMotion(page, scene)).forwardControlMultiplier).toBe(0);
+  }
+}
+
+for (const race of [
+  { scene: 'RaceScene', title: 'world Sunrise Sprint' },
+  { scene: 'NovaTutorialRaceScene', title: "Nova's First Run" },
+]) {
+  test(`PT-34 actual food boosts ${race.title}, expires and leaves no stale HUD`, async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const now = new Date('2027-01-02T12:00:00Z');
+    await page.clock.setFixedTime(now);
+    await seedLargeInventory(page);
+    await diagnostics(page);
+    await eatSpeedSnack(page);
+    if (race.scene === 'RaceScene') {
+      const session = (source: 'world' | 'just-games') =>
+        miniGameSceneData(
+          createMiniGameSession({
+            gameId: MINI_GAME_IDS.rainbowRunRacing,
+            source,
+            variantId: SUNRISE_SPRINT_RACE_ID,
+            returnTarget: {
+              sceneKey: source === 'world' ? 'RainbowRunEntryScene' : 'JustGamesScene',
+              mode: 'start',
+            },
+          }),
+        );
+      await startScene(page, 'RaceScene', session('just-games'));
+      await expect
+        .poll(async () => (await raceMotion(page, 'RaceScene'))?.raceStarted, { timeout: 25_000 })
+        .toBe(true);
+      expect(await objectVisible(page, 'RaceScene', 'race-hud-snack-plate')).toBe(false);
+      await racePace(page, 'RaceScene');
+      await startScene(page, 'TitleScene');
+      await startScene(page, 'RaceScene', session('world'));
+    } else await startScene(page, race.scene);
+    await expect
+      .poll(async () => (await raceMotion(page, race.scene))?.raceStarted, { timeout: 25_000 })
+      .toBe(true);
+    await waitForObject(page, race.scene, 'race-hud-snack-plate');
+    const boostPace = await racePace(page, race.scene);
+    await page.clock.setFixedTime(new Date(now.getTime() + 46_000));
+    await expect.poll(() => objectVisible(page, race.scene, 'race-hud-snack-plate')).toBe(false);
+    const normalPace = await racePace(page, race.scene);
+    expect(boostPace / normalPace).toBeGreaterThan(1.14);
+    expect(boostPace / normalPace).toBeLessThan(1.22);
+  });
+}
+
+test('PT-34 real food timer remains readable in portrait and expires without restarting', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const now = new Date('2027-01-02T12:00:00Z');
+  await page.clock.setFixedTime(now);
+  await seedLargeInventory(page);
+  await diagnostics(page);
+  await eatSpeedSnack(page);
+  await startScene(page, 'MoonflowerGladeScene');
+  await expect
+    .poll(async () =>
+      page.evaluate(
+        () =>
+          (
+            window as unknown as { __UNICORN_VALLEY_DIAGNOSTICS__: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__
+            .snapshot()
+            .scenes.find((s) => s.key === 'MoonflowerGladeScene')
+            ?.objects.find((o) => o.name === 'exploration-shell-shimmer-label')?.text ?? '',
+      ),
+    )
+    .toContain('45s');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const snack = page.locator('.mobile-exploration-snack');
+  await expect(snack).toBeVisible();
+  await expect(snack).toContainText('45s');
+  const bounds = await snack.boundingBox();
+  expect(bounds?.width).toBeGreaterThan(200);
+  expect(bounds?.height).toBeGreaterThan(25);
+  await page.clock.setFixedTime(new Date(now.getTime() + 12_000));
+  await expect(snack).toContainText('33s');
+  await startScene(
+    page,
+    'RaceScene',
+    miniGameSceneData(
+      createMiniGameSession({
+        gameId: MINI_GAME_IDS.rainbowRunRacing,
+        source: 'world',
+        variantId: SUNRISE_SPRINT_RACE_ID,
+        returnTarget: { sceneKey: 'RainbowRunEntryScene', mode: 'start' },
+      }),
+    ),
+  );
+  const raceSnack = page.locator('.race-mobile-copy .race-mobile-snack');
+  await expect(raceSnack).toBeVisible();
+  await expect(raceSnack).toContainText('33s');
+  expect(
+    await raceSnack.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+  ).toBeGreaterThanOrEqual(14);
+  await page.clock.setFixedTime(new Date(now.getTime() + 46_000));
+  await expect(raceSnack).toBeHidden();
+  await startScene(page, 'MoonflowerGladeScene');
+  await expect(snack).toBeHidden();
+  await page.reload();
+  await diagnostics(page);
+  await startScene(page, 'MoonflowerGladeScene');
+  await expect(snack).toBeHidden();
+  expect(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}').inventory?.itemQuantities?.[
+          'item:berry-bun'
+        ],
+    ),
+  ).toBe(1);
 });

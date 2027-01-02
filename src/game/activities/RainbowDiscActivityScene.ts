@@ -1,3 +1,4 @@
+import { playActivitySfx } from '../audio/ActivityAudio';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import Phaser from 'phaser';
@@ -1695,6 +1696,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
     }
 
     this.possession += 1;
+    playActivitySfx(this.possession >= PASS_COUNT ? 'table-score' : 'table-tap');
     if (this.possession >= PASS_COUNT) {
       this.playerScore += 1;
       this.attackSequence += 1;
@@ -1722,6 +1724,7 @@ export class RainbowDiscActivityScene extends Phaser.Scene {
   private handlePracticeAttempt(success: boolean, receiverIndex: number): void {
     if (this.practiceDrill === 'passing-drill') {
       if (success) {
+        playActivitySfx('table-tap');
         this.practiceScore += 1;
         this.practiceStreak += 1;
         this.bestPassingStreak = Math.max(this.bestPassingStreak, this.practiceStreak);

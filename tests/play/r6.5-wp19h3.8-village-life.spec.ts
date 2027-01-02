@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { setArcadeSpritePosition } from '../support/browserDiagnostics';
 
 interface DiagnosticObject {
   type: string;
@@ -48,16 +49,18 @@ test('H3.8 recomposes village-life detail and grounds static core residents', as
     );
   });
 
-  const objects = await page.evaluate(() => {
-    const api = (
-      window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-    ).__UNICORN_VALLEY_DIAGNOSTICS__;
-    const village = api?.snapshot().scenes.find(({ key }) => key === 'SunbeamVillageScene');
-    if (!village) {
-      throw new Error('Missing Sunbeam Village diagnostics.');
-    }
-    return village.objects;
-  });
+  const readVillage = () =>
+    page.evaluate(() => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const village = api?.snapshot().scenes.find(({ key }) => key === 'SunbeamVillageScene');
+      if (!village) {
+        throw new Error('Missing Sunbeam Village diagnostics.');
+      }
+      return village.objects;
+    });
+  const objects = await readVillage();
 
   const bunting = objects.find(({ name }) => name === 'sunbeam-composition:bunting');
   const windowDisplay = objects.find(
@@ -107,4 +110,17 @@ test('H3.8 recomposes village-life detail and grounds static core residents', as
     expect(npc?.displayWidth).toBeCloseTo(165, 0);
     expect(npc?.displayHeight).toBeCloseTo(109, 0);
   }
+  // At the Twinkle & Thread stop the first pennant used to cross Starlight's name.
+  const village = 'SunbeamVillageScene';
+  await setArcadeSpritePosition(page, village, 'world-player-unicorn', 1720, 422);
+  await expect
+    .poll(async () => {
+      const frame = await readVillage();
+      const tag = frame.find(
+        (o) => o.name === 'unicorn-name-tag' && o.visible && Math.abs(o.x - 1720) < 1,
+      );
+      const flags = frame.find((o) => o.name === 'sunbeam-composition:bunting');
+      return !!(tag && flags && tag.depth > flags.depth);
+    })
+    .toBe(true);
 });

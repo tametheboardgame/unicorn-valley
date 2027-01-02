@@ -8,6 +8,8 @@ import {
   GRAND_FINAL_UNICART_ITEM_ID,
 } from '../../src/content/r65RaceExpansion';
 import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
+import { MINI_GAME_IDS } from '../../src/game/minigames/MiniGameCatalogue';
+import { createMiniGameSession, miniGameSceneData } from '../../src/game/minigames/MiniGameSession';
 import { applyGrandFinalInvitation } from '../../src/game/racing/GrandFinalProgression';
 import { getRiderTrailKey, RACE_HUB_CUPS } from '../../src/game/racing/RaceHubCups';
 import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
@@ -69,6 +71,18 @@ test('Grand Final Express grants a return ticket and preserves both travel check
     },
     { key: SAVE_STORAGE_KEY, value: save },
   );
+  await page.addInitScript(() => {
+    const clips: HTMLAudioElement[] = [];
+    const native = window.Audio;
+    window.Audio = new Proxy(native, {
+      construct(target, args) {
+        const e = Reflect.construct(target, args) as HTMLAudioElement;
+        clips.push(e);
+        return e;
+      },
+    });
+    (window as typeof window & { __expressAudio?: HTMLAudioElement[] }).__expressAudio = clips;
+  });
   await page.goto('/?scene=beach&diagnostics=1');
   await waitForNamedObject(page, beach, 'world-player-unicorn');
   const objects = async (scene: string) =>
@@ -107,6 +121,19 @@ test('Grand Final Express grants a return ticket and preserves both travel check
   expect(departure).toMatchObject({ location: STARLIGHT_BEACH_LOCATION_ID, tickets: 1 });
   await interactAt(beach, GRAND_FINAL_PLATFORM_BOARD_POINT, 'Grand Final Express');
   await waitForNamedObject(page, express, 'grand-final-train-luma');
+  await page.waitForFunction(() =>
+    ((window as typeof window & { __expressAudio?: HTMLAudioElement[] }).__expressAudio ?? []).some(
+      (e) => e.src.endsWith('/audio/sfx/activities/train-departure.mp3') && e.currentTime > 0,
+    ),
+  );
+  expect(
+    await page.evaluate(
+      () =>
+        (
+          (window as typeof window & { __expressAudio?: HTMLAudioElement[] }).__expressAudio ?? []
+        ).filter((e) => e.src.endsWith('/audio/sfx/activities/train-departure.mp3')).length,
+    ),
+  ).toBe(1);
   expect(await readTravel()).toEqual(departure);
   await waitForNamedObject(page, venue, 'world-player-unicorn');
   expect(await readTravel()).toEqual({
@@ -343,6 +370,10 @@ test.describe('Championship Village Café and Showroom', () => {
       await tapWorldPoint(page, venue, GRAND_FINAL_ROOMS[id].entrance);
       await waitForNamedObject(page, room, `grand-final-room:${id}`);
       await tapWorldPoint(page, room, GRAND_FINAL_ROOM_RESIDENT);
+      if (id === 'cafe') {
+        await waitForNamedObject(page, room, 'dialogue-production-choice-2');
+        await clickNamedObject(page, room, 'dialogue-production-choice-2');
+      }
       await waitForNamedObject(page, room, 'championship-shop-title');
     };
     const textFor = async (name: string) =>
@@ -663,4 +694,368 @@ test.describe('Grand Final tablet pause layout', () => {
     test.setTimeout(90_000);
     await exerciseGrandFinalPause(page, true);
   });
+});
+
+test('SOUND-08 Grand Final accepts a real player jump and plays one jump cue', async ({ page }) => {
+  test.setTimeout(90_000);
+  const venue = 'GrandFinalVenueScene',
+    race = 'GrandFinalRaceScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Audio finalist');
+  await page.addInitScript(
+    ({ key, value }) => {
+      localStorage.setItem(key, JSON.stringify(value));
+      const clips: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const e = Reflect.construct(target, args) as HTMLAudioElement;
+          clips.push(e);
+          return e;
+        },
+      });
+      (window as typeof window & { __raceSoundClips?: HTMLAudioElement[] }).__raceSoundClips =
+        clips;
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, venue, 'world-player-unicorn');
+  const gate = GRAND_FINAL_VENUE_LAYOUT.startGate;
+  await movePlayer(page, venue, gate.x, gate.y);
+  await expect
+    .poll(async () =>
+      (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === venue)
+        ?.objects.some(
+          ({ name, visible, text }) =>
+            visible &&
+            (name === 'exploration-tablet-hint' ||
+              name === 'exploration-interaction-prompt-label') &&
+            text === 'Valley Grand Final',
+        ),
+    )
+    .toBe(true);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await waitForReadySceneSnapshot(page, race, 'grand-final-name-tag:player');
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === race)
+          ?.objects.find(({ name }) => name === 'grand-final-time')?.text,
+      { timeout: 15_000 },
+    )
+    .not.toBe('0:00');
+  const jumpCount = () =>
+    page.evaluate(
+      () =>
+        (
+          (window as typeof window & { __raceSoundClips?: HTMLAudioElement[] }).__raceSoundClips ??
+          []
+        ).filter((e) => e.src.endsWith('/audio/sfx/world/race-jump.mp3')).length,
+    );
+  expect(await jumpCount()).toBe(0);
+  await page.keyboard.press('w');
+  await page.waitForFunction(() =>
+    (
+      (window as typeof window & { __raceSoundClips?: HTMLAudioElement[] }).__raceSoundClips ?? []
+    ).some((e) => e.src.endsWith('/audio/sfx/world/race-jump.mp3') && e.currentTime > 0),
+  );
+  expect(await jumpCount()).toBe(1);
+  await page.keyboard.press('Escape');
+});
+
+test('SOUND-04 Grand Final visiting champion actual standard conversation speaks once with its portrait', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const venue = 'GrandFinalVenueScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Visitor audio');
+  await page.addInitScript(
+    ({ key, value }) => {
+      localStorage.setItem(key, JSON.stringify(value));
+      const clips: HTMLAudioElement[] = [];
+      const native = window.Audio;
+      window.Audio = new Proxy(native, {
+        construct(target, args) {
+          const e = Reflect.construct(target, args) as HTMLAudioElement;
+          clips.push(e);
+          return e;
+        },
+      });
+      (window as typeof window & { __visitorAudio?: HTMLAudioElement[] }).__visitorAudio = clips;
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await startDiagnosticScene(page, venue);
+  await waitForNamedObject(page, venue, 'grand-final-visitor:aurora');
+  // Physical resident patrol: use the current actual sprite location in one frame.
+  await expect
+    .poll(
+      async () => {
+        const frame = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === venue);
+        const actor = frame?.objects.find((o) => o.name === 'grand-final-visitor:aurora');
+        if (!actor) return false;
+        await movePlayer(page, venue, actor.x + 40, actor.y + 30);
+        return (
+          (await getDiagnosticSnapshot(page)).scenes
+            .find((s) => s.key === venue)
+            ?.objects.some(
+              (o) => o.visible && o.name === 'exploration-tablet-hint' && o.text === 'Aurora',
+            ) ?? false
+        );
+      },
+      { timeout: 12000 },
+    )
+    .toBe(true);
+  await page.keyboard.press('KeyE', { delay: 120 });
+  const path = '/audio/voice/aurora/aurora-visitor-05cbd747d2f8.mp3';
+  await page.waitForFunction(
+    (path) =>
+      (
+        (window as typeof window & { __visitorAudio?: HTMLAudioElement[] }).__visitorAudio ?? []
+      ).some((e) => e.src.endsWith(path) && e.currentTime > 0),
+    path,
+  );
+  const frame = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === venue);
+  expect(
+    frame?.objects.some(
+      (o) =>
+        o.visible &&
+        o.text ===
+          'Aurora: I travelled from the Blossom Highlands after winning my mountain Cup. The Valley is beautiful!',
+    ),
+  ).toBe(true);
+  expect(frame?.objects.some((o) => o.visible && o.name === 'dialogue-production-panel')).toBe(
+    true,
+  );
+  await waitForNamedObject(page, venue, 'dialogue-production-portrait-resident:aurora');
+  await startDiagnosticScene(page, 'TitleScene');
+  await expect
+    .poll(() =>
+      page.evaluate(
+        (path) =>
+          ((window as typeof window & { __visitorAudio?: HTMLAudioElement[] }).__visitorAudio ?? [])
+            .filter((e) => e.src.endsWith(path))
+            .every((e) => e.paused),
+        path,
+      ),
+    )
+    .toBe(true);
+});
+
+test('PT-20 Grand Final kart practice steers with A/D and arrow keys without jump', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const race = 'GrandFinalRaceScene';
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  await startDiagnosticScene(
+    page,
+    race,
+    miniGameSceneData(
+      createMiniGameSession({
+        gameId: MINI_GAME_IDS.rainbowRunRacing,
+        variantId: GRAND_FINAL_RACE_ID,
+        source: 'just-games',
+        returnTarget: { sceneKey: 'TitleScene', mode: 'start' },
+      }),
+      { kartOnly: true },
+    ),
+  );
+  const getObjects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === race)?.objects ?? [];
+  const instruction = async () =>
+    (await getObjects()).find(({ name }) => name === 'grand-final-instruction')?.text;
+  await waitForNamedObject(page, race, 'grand-final-kart:player');
+  await expect
+    .poll(async () => (await getObjects()).find(({ name }) => name === 'grand-final-time')?.text)
+    .not.toBe('0:00');
+  // The kart auto-accelerates; only lateral steering is meaningful here.
+  for (const [out, back] of [
+    ['KeyA', 'KeyD'],
+    ['ArrowRight', 'ArrowLeft'],
+  ]) {
+    await page.keyboard.down(out);
+    try {
+      await expect
+        .poll(instruction, { timeout: 12000, intervals: [50, 100] })
+        .toContain('Steer back onto the road');
+    } finally {
+      await page.keyboard.up(out);
+    }
+    await page.keyboard.down(back);
+    try {
+      await expect
+        .poll(instruction, { timeout: 12000, intervals: [50, 100] })
+        .not.toContain('Steer back onto the road');
+    } finally {
+      await page.keyboard.up(back);
+    }
+  }
+  for (const key of ['KeyW', 'ArrowUp', 'Space', 'KeyS', 'ArrowDown'])
+    await page.keyboard.press(key);
+  expect(
+    (await getObjects()).some(({ name, visible }) => name === 'grand-final-kart:player' && visible),
+  ).toBe(true);
+  expect(
+    (await getObjects()).some(
+      ({ name, visible }) => name === 'grand-final-racer:player' && visible,
+    ),
+  ).toBe(false);
+  await page.keyboard.press('Escape');
+  await expect.poll(instruction).toBe('Paused');
+});
+
+async function startFinalRenderingFixture(page: Page, fixture: string, kartOnly = false) {
+  await startDiagnosticScene(
+    page,
+    'GrandFinalRaceScene',
+    miniGameSceneData(
+      createMiniGameSession({
+        gameId: MINI_GAME_IDS.rainbowRunRacing,
+        variantId: GRAND_FINAL_RACE_ID,
+        source: 'just-games',
+        returnTarget: { sceneKey: 'TitleScene', mode: 'start' },
+      }),
+      { kartOnly, diagnosticFixture: fixture },
+    ),
+  );
+}
+
+test('PT-49 native changeover uses the same board contact for every Final surfer', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(100_000);
+  const race = 'GrandFinalRaceScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Board reviewer');
+  await page.addInitScript(
+    ({ key, seed }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(seed));
+    },
+    { key: SAVE_STORAGE_KEY, seed: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+  await startFinalRenderingFixture(page, 'near-surf-changeover');
+  const read = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === race)?.objects ?? [];
+  const instruction = async () =>
+    (await read()).find((o) => o.name === 'grand-final-instruction')?.text ?? '';
+  await waitForNamedObject(page, race, 'grand-final-racer:player');
+  expect(
+    (await read()).filter((o) => o.name.startsWith('grand-final-surf-board:') && o.visible),
+  ).toHaveLength(0);
+  await page.keyboard.down('KeyD');
+  try {
+    await expect
+      .poll(async () => (await read()).find((o) => o.name === 'grand-final-discipline')?.text, {
+        timeout: 25_000,
+      })
+      .toContain('Ocean Crossing');
+    await expect
+      .poll(
+        async () =>
+          (await read()).filter((o) => o.name.startsWith('grand-final-surf-board:') && o.visible)
+            .length,
+        { timeout: 10_000 },
+      )
+      .toBe(4);
+    const verifyContact = async () => {
+      const objects = await read();
+      for (const board of objects.filter((o) => o.name.startsWith('grand-final-surf-board:'))) {
+        const id = board.name.slice('grand-final-surf-board:'.length);
+        const rider = objects.find((o) => o.name === `grand-final-racer:${id}`)!;
+        expect(board.visible, id).toBe(rider.visible);
+        if (!board.visible) continue;
+        expect(Math.hypot(board.x - rider.x, board.y - rider.y), id).toBeCloseTo(7, 4);
+        expect(
+          (rider as typeof rider & { depth: number }).depth -
+            (board as typeof board & { depth: number }).depth,
+          id,
+        ).toBeCloseTo(0.1, 4);
+      }
+    };
+    await verifyContact();
+    await page.screenshot({ path: testInfo.outputPath('grand-final-shared-surf-boards.png') });
+    // Native W from a real wave-crest window uses the actual surfing solver. If a
+    // software-rendered frame misses the exact timing, observe the next crest.
+    let jumped = false;
+    for (let attempt = 0; attempt < 3 && !jumped; attempt++) {
+      await expect
+        .poll(instruction, { timeout: 20_000, intervals: [50, 75, 100] })
+        .toContain('Wave crest');
+      await page.keyboard.press('KeyW', { delay: 35 });
+      try {
+        await expect
+          .poll(instruction, { timeout: 2500, intervals: [25, 50] })
+          .toMatch(/Land smoothly|airborne trick|Smooth crest landing/);
+        jumped = true;
+      } catch {
+        /* wait for the next genuine crest */
+      }
+    }
+    expect(jumped).toBe(true);
+    await verifyContact();
+    await page.screenshot({ path: testInfo.outputPath('grand-final-native-surf-jump.png') });
+  } finally {
+    await page.keyboard.up('KeyD');
+  }
+  await page.keyboard.press('Escape');
+  await expect.poll(instruction).toBe('Paused');
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
+});
+
+test('PT-50 real Grand Prix pad follows the lane, boosts on hit and not on miss', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(100_000);
+  const race = 'GrandFinalRaceScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Pad reviewer');
+  await page.addInitScript(
+    ({ key, seed }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(seed));
+    },
+    { key: SAVE_STORAGE_KEY, seed: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+  const read = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === race)?.objects ?? [];
+  const instruction = async () =>
+    (await read()).find((o) => o.name === 'grand-final-instruction')?.text ?? '';
+  await startFinalRenderingFixture(page, 'near-kart-pad', true);
+  await waitForNamedObject(page, race, 'grand-final-kart:player');
+  expect(
+    (await read()).filter((o) => o.name.startsWith('grand-final-surf-board:') && o.visible),
+  ).toHaveLength(0);
+  await page.screenshot({ path: testInfo.outputPath('grand-final-curved-boost-pad.png') });
+  // Kart auto-accelerates onto the existing strip, with no injected boost flag.
+  await expect.poll(instruction, { timeout: 20_000, intervals: [50, 100] }).toBe('BOOST!');
+  await page.screenshot({ path: testInfo.outputPath('grand-final-real-boost-hit.png') });
+  await expect.poll(instruction, { timeout: 12_000 }).not.toBe('BOOST!');
+  await startDiagnosticScene(page, 'TitleScene');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  await startFinalRenderingFixture(page, 'near-kart-pad-miss', true);
+  await waitForNamedObject(page, race, 'grand-final-kart:player');
+  await expect
+    .poll(
+      async () => {
+        const objects = await read();
+        expect(objects.find((o) => o.name === 'grand-final-instruction')?.text).not.toBe('BOOST!');
+        const time = objects.find((o) => o.name === 'grand-final-time')?.text ?? '0:00';
+        const [minutes, seconds] = time.split(':').map(Number);
+        return minutes * 60 + seconds;
+      },
+      { timeout: 20_000, intervals: [50, 100] },
+    )
+    .toBeGreaterThanOrEqual(3);
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
 });

@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { chooseTalkLine } from '../population/AmbientResidentRoutine';
@@ -64,16 +65,16 @@ export class BeachCupEntryScene extends Phaser.Scene {
     });
     this.runtime.create();
     getSceneInteractionRegistry(this).replaceOwnerTargets(OWNER, [
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:beach-cup-hub-exit',
+        doorDirection: 'down',
         label: 'Starlight Beach',
         actionLabel: 'Return to Beach',
-        actionKind: 'enter',
         position: BEACH_CUP_LAYOUT.exit,
-        interactionRadius: 85,
+        directArea: { width: 126, height: 126 },
         priority: 25,
-        result: { type: 'callback', activate: () => void this.leaveHub() },
-      },
+        result: { type: 'callback', activate: () => this.leaveHub() },
+      }),
       this.createHostInteraction(),
     ]);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {

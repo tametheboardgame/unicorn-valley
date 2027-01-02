@@ -1,4 +1,4 @@
-import type { ItemCategory, ItemDefinition } from '../../content/contentTypes';
+import type { ItemCategory, ItemDefinition, ItemId } from '../../content/contentTypes';
 import type { OwnedInventoryItem } from './InventoryService';
 
 export type BagPocketId = 'food' | 'quest' | 'decor' | 'keepsakes';
@@ -25,12 +25,17 @@ const CATEGORY_TO_POCKET: Readonly<Record<ItemCategory, BagPocketId>> = {
   reward: 'keepsakes',
 };
 
-export function getBagPocketForItem(item: ItemDefinition): BagPocketId {
+export function getBagPocketForItem(
+  item: ItemDefinition,
+  activeQuestItems?: ReadonlySet<ItemId>,
+): BagPocketId {
+  if (item.questCritical || activeQuestItems?.has(item.id)) return 'quest';
   return CATEGORY_TO_POCKET[item.category ?? 'collectable'];
 }
 
 export function groupBagItems(
   items: readonly OwnedInventoryItem[],
+  activeQuestItems?: ReadonlySet<ItemId>,
 ): Readonly<Record<BagPocketId, readonly OwnedInventoryItem[]>> {
   const grouped: Record<BagPocketId, OwnedInventoryItem[]> = {
     food: [],
@@ -40,7 +45,7 @@ export function groupBagItems(
   };
 
   for (const item of items) {
-    grouped[getBagPocketForItem(item.definition)].push(item);
+    grouped[getBagPocketForItem(item.definition, activeQuestItems)].push(item);
   }
 
   return grouped;

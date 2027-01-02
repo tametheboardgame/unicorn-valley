@@ -22,6 +22,7 @@ import { DiscoveryService } from '../discovery/DiscoveryService';
 import { type GameEventMap, type TypedEventBus, gameEventBus } from '../events/GameEventBus';
 import { getQuestStepId, type QuestEngine } from '../quests/QuestEngine';
 import type { SaveService } from '../save/SaveService';
+import type { QuestProgress } from '../save/saveSchema';
 
 export type NoFinishLandmark = 'pond' | 'picnic' | 'windmill';
 
@@ -41,6 +42,26 @@ const NO_FINISH_STEP_BY_LANDMARK = {
   picnic: 2,
   windmill: 3,
 } as const satisfies Record<NoFinishLandmark, number>;
+
+export function getNoFinishLineHint(progress: QuestProgress): string {
+  if (progress.status === 'completed') {
+    return 'The untimed friendship route is always open now.';
+  }
+  const step = progress.currentStepId;
+  if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 0)) {
+    return 'Show Clover’s card to Nova at Rainbow Run Race Hub before following the markers. If she is visiting your cottage, say hello there first.';
+  }
+  if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 1)) {
+    return 'The first untimed marker curls around Rainbow Pond.';
+  }
+  if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 2)) {
+    return 'The second marker waits high on Picnic Hill.';
+  }
+  if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 3)) {
+    return 'The last marker waits beneath Windmill Lookout.';
+  }
+  return 'The route is complete. Tell Nova at Rainbow Run Race Hub what you noticed. If she is visiting your cottage, say hello there first.';
+}
 
 export class ExistingValleyQuestPackService {
   private readonly discoveries: DiscoveryService;
@@ -113,7 +134,7 @@ export class ExistingValleyQuestPackService {
       return {
         changed: true,
         message:
-          'Clover has doodled a route around the Pond, Picnic Hill and Windmill with one rule: no timing and no finish line. Nova will know how to start it. 🗺️',
+          'Clover has doodled a route around the Pond, Picnic Hill and Windmill with one rule: no timing and no finish line. Ask Nova at Rainbow Run Race Hub how to start it. If she is visiting your cottage, say hello there first. 🗺️',
       };
     }
 
@@ -139,7 +160,7 @@ export class ExistingValleyQuestPackService {
       picnic:
         'The route climbs Picnic Hill instead of cutting across it. From the top, the Meadow looks much bigger when nobody is counting seconds. 🧺✨',
       windmill:
-        'The last marker curls beneath Windmill Lookout and points back into the Meadow. No finish gate, just a route worth doing. Nova should hear how it went. 🌬️🚩',
+        'The last marker curls beneath Windmill Lookout and points back into the Meadow. No finish gate, just a route worth doing. Tell Nova at Rainbow Run Race Hub how it went. If she is visiting your cottage, say hello there first. 🌬️🚩',
     };
     return { changed, message: messages[landmark] };
   }
@@ -262,24 +283,7 @@ export class ExistingValleyQuestPackService {
   }
 
   private noFinishHint(): string {
-    const progress = this.quests.getProgress(NOVA_NO_FINISH_LINE_QUEST_ID);
-    if (progress.status === 'completed') {
-      return 'The untimed friendship route is always open now.';
-    }
-    const step = progress.currentStepId;
-    if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 0)) {
-      return 'Clover’s card says to show the idea to Nova before following the markers.';
-    }
-    if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 1)) {
-      return 'The first untimed marker curls around Rainbow Pond.';
-    }
-    if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 2)) {
-      return 'The second marker waits high on Picnic Hill.';
-    }
-    if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 3)) {
-      return 'The last marker waits beneath Windmill Lookout.';
-    }
-    return 'The route is complete. Nova is waiting to hear what you noticed.';
+    return getNoFinishLineHint(this.quests.getProgress(NOVA_NO_FINISH_LINE_QUEST_ID));
   }
 
   private oddStoneHint(): string {
