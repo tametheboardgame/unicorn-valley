@@ -1,0 +1,280 @@
+name: Everhorn final thirteen exact Sage and service captions
+on:
+  push:
+    branches: [agent/playthrough-final-sage-service-20270102]
+    paths: [.github/workflows/everhorn-final-sage-service.yml]
+permissions:
+  contents: read
+jobs:
+  bounded-shards:
+    if: github.ref == 'refs/heads/agent/playthrough-final-sage-service-20270102' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d7ca120cd1ec017173d8c181d8fcf994b5a09c8d
+          persist-credentials: false
+          sparse-checkout: |
+            src/game/activities/SunbeamChessLessons.ts
+            src/game/activities/SunbeamChessPuzzles.ts
+            src/game/scenes/UnicornServiceRoom.ts
+            src/content/voiceBindings.ts
+          sparse-checkout-cone-mode: false
+      - name: Verify source and bounded mastering setup before any provider calls
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = d7ca120cd1ec017173d8c181d8fcf994b5a09c8d
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            timeout 90s sudo apt-get update -qq -o Acquire::Retries=0 -o Acquire::http::Timeout=20
+            timeout 180s sudo apt-get install -y -qq -o Acquire::Retries=0 -o Acquire::http::Timeout=20 ffmpeg
+          fi
+          filters="$(ffmpeg -hide_banner -filters 2>&1)"
+          printf '%s\n' "$filters" | grep rubberband >/dev/null
+          printf '%s\n' "$filters" | grep loudnorm >/dev/null
+          ffprobe -version >/dev/null
+          umask 077
+          cat > "$RUNNER_TEMP/voice-recipient.pem" <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIELTCCApWgAwIBAgIUTC3upIgCChbkyTzSLjAHtDdLaKkwDQYJKoZIhvcNAQEL
+          BQAwJjEkMCIGA1UEAwwbRXZlcmhvcm4gcGxheXRocm91Z2ggcmVjYXN0MB4XDTI3
+          MDEwMjExMDUwNFoXDTI3MDEwNDExMDUwNFowJjEkMCIGA1UEAwwbRXZlcmhvcm4g
+          cGxheXRocm91Z2ggcmVjYXN0MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKC
+          AYEAzOPSkRss6hknECRsWDt93KuUillBBSXhCW8fflhogVcd47iD/lI3v+fMSX5c
+          Ky1xOyFNzC7T9BhIZSg6znMU5Zq1WLt7BEnd0f0Rg3Kf2zUOdxs2XtI/V48f75JX
+          Ps9YdAtR07ales8nLfkVHxqTQUHVS6y9vJiCaGTNYUGjWsfafJG4mn5anLT+MLBr
+          BvfJu6LkBxh4Th/PQrFb6lvu7flzfyeD1fXiz+a8GVmRJNCg1kqBn2UlwjhzrbCe
+          8M2b8QsUM68IeRpytVDhYysdwJvBpQ7E5Tj2eFTnirXGFF5VsVlKok2UFlvKhmlJ
+          2hdyyhA0lVi5ng0nyscABmS0O0ymTXPNzqxIctf03RNI4pS0a40j6pVLnpYJoUxX
+          pr57cSzylFzDarv9StBsobz0GkNPRlSB0KwZ3dJmzZUH3tlotA2tGJBAGYIpTkrO
+          27M/kfWWSaPlTGpwTvnx6xtjdsmobMui+0/zZUiqvhyxGwMsXh30nwanTifW4oV+
+          wmzDAgMBAAGjUzBRMB0GA1UdDgQWBBTODFiwalf2TaQeCCpnJ/S2wpuZADAfBgNV
+          HSMEGDAWgBTODFiwalf2TaQeCCpnJ/S2wpuZADAPBgNVHRMBAf8EBTADAQH/MA0G
+          CSqGSIb3DQEBCwUAA4IBgQC0QRmeft5ZeYmJK9hoNxl0jprh+j/UM8/oDIZbGE1L
+          WKlpdZBRLV3Ilzyijgy7k7vbJGne/k0FIKxxTmoKQWRsWNZ1mZmEABgMvia31vOV
+          ullyLirHOpuKoKzjhnJdEDuDpjHi8YYVEo1Q1mfWsvDqpNW2035ouT82I+ABRw2O
+          YrOvbdoKEdIEme+phncaNkOpPkeVlfyp5caXfk8wDL0eTZ+ebEAvbBMUTkcPbpx2
+          MZWYpWhiiOHvTO7ROYnAXVqBtMtMlk3DFAMTU1s+T/PINmLgUNCPQZch79Yb+9rY
+          0QMu1HXXwk/afGxyl1KBccUKrCEu8D4D089PIHSWS6wNbcGrewZfv99wNWhlM9H3
+          sy2FK9NU+26070FfDi77YG3xv5WKhYqe27l9y5fF58v++CKH9vVlX8PCkn69Y0kq
+          8iTVIh5wIHwJcd0I1tSeOzxYfjznd+sWLAWQtT5v6Eaabgk8zdA8L9up21UyTl7D
+          bnI5qPMjGi99iFbdEUW52Q4=
+          -----END CERTIFICATE-----
+          PEM
+          cat > "$RUNNER_TEMP/render-sage-service.py" <<'PY'
+          import hashlib, json, math, os, re, subprocess, urllib.parse, urllib.request, urllib.error, time
+          from pathlib import Path
+          batches=json.loads(r'''[[{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Look all the way from A1 to A8.","spoken":"Look all the way from A1 to A8.","name":"sage-legacy-9bb80c35d5f3.mp3","path":"public/audio/voice/sage/sage-legacy-9bb80c35d5f3.mp3","characters":31,"guard":100,"events":[{"category":"puzzle","challenge":"free-rook","event":"nudge","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[free-rook].hints.nudge"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Look all the way from A1 to A8."}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[free-rook].hints.nudge","estimate":31},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Rooks attack in straight lines.","spoken":"Rooks attack in straight lines.","name":"sage-legacy-488ef1ebd63f.mp3","path":"public/audio/voice/sage/sage-legacy-488ef1ebd63f.mp3","characters":31,"guard":100,"events":[{"category":"puzzle","challenge":"give-check","event":"notice","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[give-check].hints.notice"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Rooks attack in straight lines."}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[give-check].hints.notice","estimate":31},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Where could your rook move to see the king across a row?","spoken":"Where could your rook move to see the king across a row?","name":"sage-legacy-64ff2567d764.mp3","path":"public/audio/voice/sage/sage-legacy-64ff2567d764.mp3","characters":56,"guard":112,"events":[{"category":"puzzle","challenge":"give-check","event":"question","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[give-check].hints.question"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Where could your rook move to see the king across a row?"}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[give-check].hints.question","estimate":56},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Try reaching the eighth rank.","spoken":"Try reaching the eighth rank.","name":"sage-legacy-e472d379d741.mp3","path":"public/audio/voice/sage/sage-legacy-e472d379d741.mp3","characters":29,"guard":100,"events":[{"category":"puzzle","challenge":"give-check","event":"nudge","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[give-check].hints.nudge"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Try reaching the eighth rank."}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[give-check].hints.nudge","estimate":29},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"The black rook attacks straight down the E-file.","spoken":"The black rook attacks straight down the E-file.","name":"sage-legacy-fa0add24443d.mp3","path":"public/audio/voice/sage/sage-legacy-fa0add24443d.mp3","characters":48,"guard":100,"events":[{"category":"puzzle","challenge":"escape-check","event":"notice","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[escape-check].hints.notice"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"The black rook attacks straight down the E-file."}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[escape-check].hints.notice","estimate":48},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Which nearby square gets your king off that file?","spoken":"Which nearby square gets your king off that file?","name":"sage-legacy-852887563dcb.mp3","path":"public/audio/voice/sage/sage-legacy-852887563dcb.mp3","characters":49,"guard":100,"events":[{"category":"puzzle","challenge":"escape-check","event":"question","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[escape-check].hints.question"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Which nearby square gets your king off that file?"}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[escape-check].hints.question","estimate":49},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Look one square diagonally up and left.","spoken":"Look one square diagonally up and left.","name":"sage-legacy-9f2bc1e2e084.mp3","path":"public/audio/voice/sage/sage-legacy-9f2bc1e2e084.mp3","characters":39,"guard":100,"events":[{"category":"puzzle","challenge":"escape-check","event":"nudge","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[escape-check].hints.nudge"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Look one square diagonally up and left."}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[escape-check].hints.nudge","estimate":39},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Move the king from E1 to D2.","spoken":"Move the king from E1 to D2.","name":"sage-legacy-07a3d9837fe7.mp3","path":"public/audio/voice/sage/sage-legacy-07a3d9837fe7.mp3","characters":28,"guard":100,"events":[{"category":"puzzle","challenge":"escape-check","event":"show","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[escape-check].hints.show"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Move the king from E1 to D2."}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[escape-check].hints.show","estimate":28},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Your king already guards the squares near the black king.","spoken":"Your king already guards the squares near the black king.","name":"sage-legacy-31a2afcc68e3.mp3","path":"public/audio/voice/sage/sage-legacy-31a2afcc68e3.mp3","characters":57,"guard":114,"events":[{"category":"puzzle","challenge":"mate-in-one","event":"notice","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[mate-in-one].hints.notice"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Your king already guards the squares near the black king."}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[mate-in-one].hints.notice","estimate":57},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Can the queen give a protected check from the seventh rank?","spoken":"Can the queen give a protected check from the seventh rank?","name":"sage-legacy-74a3625c62fb.mp3","path":"public/audio/voice/sage/sage-legacy-74a3625c62fb.mp3","characters":59,"guard":118,"events":[{"category":"puzzle","challenge":"mate-in-one","event":"question","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[mate-in-one].hints.question"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Can the queen give a protected check from the seventh rank?"}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[mate-in-one].hints.question","estimate":59},{"speaker":"sage","speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Look at G7.","spoken":"Look at G7.","name":"sage-legacy-b8a8cbf228c9.mp3","path":"public/audio/voice/sage/sage-legacy-b8a8cbf228c9.mp3","characters":11,"guard":100,"events":[{"category":"puzzle","challenge":"mate-in-one","event":"nudge","source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[mate-in-one].hints.nudge"}],"bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"Look at G7."}],"source":"src/game/activities/SunbeamChessPuzzles.ts#SUNBEAM_CHESS_PUZZLES[mate-in-one].hints.nudge","estimate":11},{"speaker":"rosie","spoken":"Rosie here! Shall we try a new mane and tail?","name":"rosie-service-choice-35c1f288f369.mp3","path":"public/audio/voice/rosie/rosie-service-choice-35c1f288f369.mp3","bindings":[{"speakerId":"resident:rosie","kind":"choice","text":"Rosie here! Shall we try a new mane and tail?"}],"source":"src/game/scenes/UnicornServiceRoom.ts#startChoice","estimate":45,"guard":100},{"speaker":"hornsmith","spoken":"Pick a shape, then layer on colour, metal and a jewel. Would you like to try a design?","name":"hornsmith-service-choice-1908af9a5009.mp3","path":"public/audio/voice/hornsmith/hornsmith-service-choice-1908af9a5009.mp3","bindings":[{"speakerId":"resident:hornsmith","kind":"choice","text":"Pick a shape, then layer on colour, metal and a jewel. Would you like to try a design?"}],"source":"src/game/scenes/UnicornServiceRoom.ts#startChoice","estimate":86,"guard":172}]]''')
+          prior_attempted=set(json.loads(r'''["sage-legacy-eb563de97c8e.mp3","sage-legacy-b0e0876cb4ef.mp3","sage-legacy-f5609929e51e.mp3","sage-legacy-4e541d5ca2c8.mp3","sage-legacy-17b8677a759d.mp3","sage-legacy-9fa9c5546401.mp3","sage-legacy-9a3709f2edbf.mp3","sage-legacy-1b5566e5d965.mp3","sage-legacy-d467bf3a082b.mp3","sage-legacy-a5f01107348e.mp3","sage-legacy-15173ce65ead.mp3","sage-legacy-6ef73a0b7bd5.mp3","sage-legacy-ebeec653d32a.mp3","sage-legacy-4c9ea05d587d.mp3","sage-legacy-8197c944a294.mp3","sage-legacy-e150de8623fb.mp3","sage-legacy-ebd486a1e60d.mp3","sage-legacy-a695a4448f0e.mp3","sage-legacy-89158326b885.mp3","sage-legacy-3e9a49831aea.mp3","sage-legacy-8f99e7c82c42.mp3","sage-legacy-53ffac892cc3.mp3","sage-legacy-1c963c919757.mp3","sage-legacy-a7a28412f97d.mp3","sage-legacy-d4c8068eb245.mp3","sage-legacy-d86923f506b4.mp3","sage-legacy-52928b4f58a6.mp3","sage-legacy-abd0e7301923.mp3","sage-legacy-c41e45123435.mp3","sage-legacy-a02256e6133a.mp3","sage-legacy-3597fad00185.mp3","sage-legacy-8ac72da37203.mp3","sage-legacy-abd077f76ebb.mp3","sage-legacy-ba008e9c74b0.mp3","sage-legacy-4b628de8e181.mp3"]'''))
+          profiles=json.loads(r'''{"sage":{"settings":{"stability":0.48,"similarity_boost":0.73,"style":0.15,"use_speaker_boost":true,"speed":0.9},"pitch":1,"tempo":1,"sampleRate":48000,"age":["old","middle_aged"],"gender":"male","role":"wise elder, calm warm, gently playful and measured","fp":"49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0"},"hornsmith":{"settings":{"stability":0.45,"similarity_boost":0.72,"style":0.18,"use_speaker_boost":true,"speed":0.93},"pitch":0.92,"tempo":1,"sampleRate":48000,"fp":"ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3"},"rosie":{"settings":{"stability":0.41,"similarity_boost":0.68,"style":0.24,"use_speaker_boost":true,"speed":0.97},"pitch":1.04,"tempo":1,"sampleRate":48000}}''')
+          known=set(json.loads(r'''["ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3","f5b329fb06fca9f98a0b449c48e3e289f7a7ccbadc60f4b76bbc4cd2898447cf","91cc41cb39f8fd64324b641c27257db192f66dc7c3fc83ad3c7e17cf13146a32","41ceeceb352c56d5fd945d9050cd44abb712405409bb4cbef67d14140ceba0eb","21d370a4c53dd9bbf57129b556361793ec4fb427eb7ff0b8c535f6fdee2bcf9a","588e12dd2f837a5f5404b64477c64fcfa5a69c0862d98444e6f0860675e481a9","1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9","109c4ca3bd6e18cedd3675ed3e690de60b6bd8c00bebd004d3c7305c3c24c6e4","d40b9107f907392e0c9ce4e8c6da27d431591b1449acec54b9f5f620d16c8017","284a555efc11ca5f2159c90be4465943f5408fa37d4548189b0f357c7f9edb62","e029c0d67044a87620036d611b8373ce79f8c7ce8d7943a968b9dbc36a8a1c55","1ab4aa5359f4438b53724c8a48e7154306b74432929bdb7d57f6242956d05e3c","2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab","8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224","c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5","62b23d10e7fc47ec8a4a4192ea69f0b8de3d19aa98eb4858c88dcb3b232a1c1b","f27e9906585f23db64e52cdce51eadbbc31c1285a5db721a77d3cbd93cd94342","76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746","49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e","479e9cc27943ca375db2462d2eeb553307a0e384899bdd595d77094eb80cafdd","41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276"]'''))
+          rosie_excluded=set(json.loads(r'''["f5b329fb06fca9f98a0b449c48e3e289f7a7ccbadc60f4b76bbc4cd2898447cf","91cc41cb39f8fd64324b641c27257db192f66dc7c3fc83ad3c7e17cf13146a32","2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab","ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3"]'''))
+          batch=int(os.environ["SHARD_NUM"])
+          assert 1<=batch<=4
+          all_rows=[r for shard in batches for r in shard]
+          assert len(all_rows)==36 and len({r["name"] for r in all_rows})==36 and sum(max(100,len(r["spoken"])*2) for r in all_rows)==3790
+          assert not (prior_attempted & {r['name'] for r in all_rows})
+          rows=batches[batch-1]
+          keys=set()
+          old_bindings=Path("src/content/voiceBindings.ts").read_text(encoding="utf8")
+          for r in all_rows:
+              source=Path(r["source"].split("#")[0]).read_text(encoding="utf8")
+              assert r["spoken"] in source,"Frozen authored caption changed"
+              for b in r["bindings"]:
+                  k=(b["speakerId"],b["kind"],b["text"]);assert k not in keys;keys.add(k)
+                  for block in re.split(r"(?=speakerId:\s*['\"])",old_bindings):
+                      if re.match(r"speakerId:\s*['\"]"+re.escape(b["speakerId"])+r"['\"]",block):
+                          assert b["text"] not in block,"Exact speaker and text already have bound speech; no duplicate requests."
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path,payload=None):
+              assert path.startswith(("/v1/","/v2/"))
+              hdr={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+              data=None if payload is None else json.dumps(payload).encode()
+              if data is not None: hdr["Content-Type"]="application/json"
+              try:
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,data=data,headers=hdr)
+                  with opener.open(req,timeout=70) as resp:
+                      body=resp.read(10_000_001)
+                      if len(body)>10_000_000: raise RuntimeError("Response exceeded the bounded size.")
+                      if payload is None: return json.loads(body)
+                      mime=resp.headers.get("Content-Type","")
+                      if not mime.startswith("audio/"): raise RuntimeError("Unexpected non-audio response.")
+                      cost=resp.headers.get("character-cost")
+                      return body, int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError("Provider HTTP status "+str(e.code)) from None
+              except urllib.error.URLError:
+                  raise RuntimeError("Provider transport failed.") from None
+          def remaining():
+              sub=api("/v1/user/subscription")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if type(count) is not int or type(limit) is not int or limit<=0 or count<0:
+                  raise RuntimeError("Included credit balance could not be verified.")
+              return max(0,limit-count)
+          def fp(voice_id): return hashlib.sha256(voice_id.encode()).hexdigest()
+          def valid(v): return isinstance(v,dict) and v.get("category")=="premade" and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(v.get("voice_id","")))
+          
+          
+          
+          tmp=Path(os.environ["RUNNER_TEMP"])/("sage-service-shard-"+str(batch))
+          raw=tmp/"raw"; final=tmp/"final"; raw.mkdir(parents=True,exist_ok=True); final.mkdir(parents=True,exist_ok=True)
+          rendered=[];attempted=[];errors=[];voices={};selected={};used=0
+          guard_map={r["name"]:max(100,len(r["spoken"])*2) for r in rows}; cap=sum(guard_map.values())
+          def persist():
+              manifest={"source_commit":os.environ["FROZEN_SOURCE_COMMIT"],"shard":batch,"guard_cap":cap,"charged_upper_estimate":used,"selected_actors":selected,"planned_names":[r["name"] for r in rows],"attempted":attempted,"errors":errors,"rendered":rendered}
+              f=final/"manifest.json.tmp";f.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf8");f.replace(final/"manifest.json")
+          persist()
+          def ff(*args):
+              p=subprocess.run(["ffmpeg","-hide_banner","-nostdin","-y",*args],capture_output=True)
+              if p.returncode: raise RuntimeError("FFmpeg mastering or decode failed.")
+              return p.stderr.decode(errors="replace")
+          def measure(path):
+              log=ff("-i",str(path),"-af","loudnorm=I=-21:TP=-3:LRA=7:print_format=json","-f","null","-")
+              m=re.findall(r"\{[^{}]+\}",log)
+              values=json.loads(m[-1])
+              for k in ("input_i","input_tp","input_lra","input_thresh","target_offset"):
+                  if not math.isfinite(float(values[k])): raise RuntimeError("Non-finite measured audio.")
+              return values
+          def duration(path):
+              p=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(path)],capture_output=True,check=True)
+              return float(p.stdout)
+          def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+          def master(r,body,cost):
+              cfg=profiles[r["speaker"]]
+              original=raw/r["name"]; original.write_bytes(body)
+              pre=raw/(r["name"]+".wav")
+              filt=[]
+              if cfg["pitch"]!=1 or cfg["tempo"]!=1:
+                  filt.append("rubberband=pitch="+str(cfg["pitch"])+":tempo="+str(cfg["tempo"])+":formant=shifted")
+              if cfg.get("compressor"): filt.append(cfg["compressor"])
+              a=["-i",str(original)]
+              if filt: a+=["-af",",".join(filt)]
+              ff(*a,"-ar",str(cfg["sampleRate"]),"-ac","1",str(pre))
+              m=measure(pre)
+              norm="loudnorm=I=-21:TP=-3:LRA=7:measured_I="+m["input_i"]+":measured_TP="+m["input_tp"]+":measured_LRA="+m["input_lra"]+":measured_thresh="+m["input_thresh"]+":offset="+m["target_offset"]+":linear=true"
+              out=final/r["name"]
+              ff("-i",str(pre),"-af",norm,"-ar",str(cfg["sampleRate"]),"-ac","1","-codec:a","libmp3lame","-b:a","96k",str(out))
+              a=measure(out); sec=duration(out); adjustment=None
+              def bounded(values,seconds):
+                  return 0.25<seconds<35 and -25<float(values["input_i"])<-17 and float(values["input_tp"])<=-1.5
+              if not bounded(a,sec):
+                  first={"seconds":round(sec,3),"lufs":float(a["input_i"]),"dbtp":float(a["input_tp"])}
+                  print("Initial local master requires technical review "+r["name"]+" "+json.dumps(first),flush=True)
+                  # A single transparent, bounded linear-gain remaster of the very same
+                  # provider recording. No pitch/style changes, no additional provider
+                  # request. Pick gain that targets speech loudness with conservative
+                  # true-peak headroom and reject if both cannot be achieved linearly.
+                  original_seconds=duration(pre)
+                  gain=min(-21-float(m["input_i"]),-3.5-float(m["input_tp"]))
+                  predicted=float(m["input_i"])+gain
+                  if not (0.25<original_seconds<35 and -24.5<predicted<-17.5 and math.isfinite(gain)):
+                      out.unlink(missing_ok=True)
+                      raise RuntimeError("Master outside bounded signal range; same-source transparent remaster cannot meet bounds.")
+                  ff("-i",str(pre),"-af","volume="+str(gain)+"dB","-ar",str(cfg["sampleRate"]),"-ac","1","-codec:a","libmp3lame","-b:a","96k",str(out))
+                  a=measure(out);sec=duration(out)
+                  adjustment={"method":"same-source linear gain only","gain_db":round(gain,3),"initial_master":first}
+                  if not bounded(a,sec):
+                      print("Local remaster rejected "+r["name"]+" "+json.dumps({"seconds":sec,"lufs":a["input_i"],"dbtp":a["input_tp"]}),flush=True)
+                      out.unlink(missing_ok=True)
+                      raise RuntimeError("Master outside bounded signal range after local transparent remaster.")
+              return dict(r,original_sha256=digest(original),sha256=digest(out),seconds=round(sec,3),lufs=float(a["input_i"]),dbtp=float(a["input_tp"]),bytes=out.stat().st_size,post_pitch=cfg["pitch"],post_tempo=cfg["tempo"],sample_rate=cfg["sampleRate"],voice_fingerprint=cfg["fp"],provider_cost=cost,local_mastering_adjustment=adjustment)
+          
+          
+          
+          def rosie_rank(v):
+              finger=fp(v["voice_id"]);labels=v.get("labels") or {}; age=str(labels.get("age","")).lower().replace(" ","_"); gender=str(labels.get("gender","")).lower()
+              words=" ".join([str(v.get("name","")),str(v.get("description","")),*[str(x) for x in labels.values()]]).lower()
+              if finger in rosie_excluded or gender!="female" or age not in ("young","middle_aged"): return None
+              if any(x in words for x in ("child voice","aggressive","shouting","creepy")): return None
+              score=sum(w for t,w in [("playful",7),("warm",6),("friendly",6),("upbeat",5),("lively",5),("cheerful",5),("bright",4),("engaging",3),("natural",3),("conversational",3)] if t in words)
+              if score<6: return None
+              return (0 if finger in known else 1,score,finger)
+          try:
+              if not key: raise RuntimeError("Scoped provider key unavailable")
+              # Single included balance check per shard; reserve ALL not-yet-called shards
+              # and retain 2,900 credits even if pessimistic guards are realized.
+              remaining_guard=sum(max(100,len(r["spoken"])*2) for shard in batches[batch-1:] for r in shard)
+              remain=remaining()
+              if remain<remaining_guard+2900: raise RuntimeError("Included allowance guard blocked this and all later shards.")
+              print("Verified included remaining "+str(remain)+" vs remaining conservative floor "+str(remaining_guard+2900)+".",flush=True)
+              stock=[];token=None
+              for _ in range(5):
+                  time.sleep(2)
+                  q={"voice_type":"default","category":"premade","include_custom_rates":"false","page_size":"100"}
+                  if token: q["next_page_token"]=token
+                  page=api("/v2/voices?"+urllib.parse.urlencode(q))
+                  stock.extend(v for v in page.get("voices",[]) if valid(v))
+                  next_token=page.get("next_page_token")
+                  if not next_token or next_token==token: break
+                  token=next_token
+              for actor in sorted({r["speaker"] for r in rows}):
+                  cfg=profiles[actor]
+                  if actor=="rosie":
+                      options=[(rosie_rank(v),v) for v in stock];options=[(score,v) for score,v in options if score is not None]
+                      if not options: raise RuntimeError("No suitable distinct Rosie stock; do not substitute.")
+                      _,chosen=max(options,key=lambda t:t[0]);ident=chosen["voice_id"];cfg["fp"]=fp(ident)
+                  else:
+                      matches={v["voice_id"] for v in stock if fp(v["voice_id"])==cfg["fp"]}
+                      if len(matches)!=1: raise RuntimeError("Exact locked licensed stock unavailable for "+actor)
+                      ident=next(iter(matches))
+                      chosen=next(v for v in stock if v["voice_id"]==ident)
+                  voices[actor]=ident
+                  selected[actor]={"fingerprint":cfg["fp"],"stock_name":str(chosen.get("name",""))[:80],"settings":cfg["settings"],"pitch":cfg["pitch"],"tempo":cfg["tempo"],"previously_used_stock":cfg["fp"] in known}
+                  print("Verified "+actor+" fingerprint "+cfg["fp"][:12]+".",flush=True)
+              persist()
+              for r in rows:
+                  guard=guard_map[r["name"]]
+                  if used+guard>cap: raise RuntimeError("Shard hard cap reached.")
+                  time.sleep(3)
+                  attempted.append(r["name"]);used+=guard;persist()
+                  cfg=profiles[r["speaker"]]
+                  body,cost=api("/v1/text-to-speech/"+voices[r["speaker"]]+"?output_format=mp3_44100_128",{"text":r["spoken"],"model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":cfg["settings"]})
+                  if cost is not None and cost>guard: raise RuntimeError("Unexpected provider cost; no additional requests.")
+                  try:
+                      asset=master(r,body,cost)
+                  except RuntimeError as exc:
+                      if not str(exc).startswith("Master outside bounded signal range"): raise
+                      errors.append(r["name"]+": "+str(exc));persist()
+                      if sum("Master outside bounded signal range" in e for e in errors)>1: raise RuntimeError("Repeated mastering rejection; stop.")
+                      continue
+                  rendered.append(asset);persist()
+                  print("Recorded "+r["name"]+" "+str(asset["seconds"])+"s, "+str(asset["lufs"])+" LUFS",flush=True)
+          except Exception as exc:
+              errors.append(str(exc) if isinstance(exc,RuntimeError) else "Shard stopped without revealing provider data.")
+          finally:
+              names={r["name"] for r in rendered}
+              for f in final.glob("*.mp3"):
+                  if f.name not in names: f.unlink()
+              persist()
+              complete=len(rendered)==len(rows) and not errors
+              with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("complete="+("true" if complete else "false")+"\n")
+              print("Shard "+str(batch)+": "+str(len(rendered))+" / "+str(len(rows))+" exact masters, complete="+str(complete)+".",flush=True)
+          PY
+      - name: Render wholly unattempted shard 1
+        id: render1
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FROZEN_SOURCE_COMMIT: d7ca120cd1ec017173d8c181d8fcf994b5a09c8d
+          SHARD_NUM: '1'
+        run: |
+          umask 077
+          python3 "$RUNNER_TEMP/render-sage-service.py"
+      - name: Encrypt continuation shard 1
+        if: always() && steps.render1.outcome != 'skipped'
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          tar -C sage-service-shard-1/final -cf sage-service-shard-1.tar .
+          openssl cms -encrypt -aes-256-cbc -binary -in sage-service-shard-1.tar -outform DER -out sage-service-shard-1.der voice-recipient.pem
+          rm -f sage-service-shard-1.tar
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.render1.outcome != 'skipped'
+        with:
+          name: sage-service-final-1-encrypted
+          path: ${{ runner.temp }}/sage-service-shard-1.der
+          if-no-files-found: error
+          retention-days: 2
