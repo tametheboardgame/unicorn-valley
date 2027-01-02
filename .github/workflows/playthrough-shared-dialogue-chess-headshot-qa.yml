@@ -9,8 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e8cabfe6cb42a09535cda21d926fecd016d56af3
-      - run: test "$(git rev-parse HEAD)" = "e8cabfe6cb42a09535cda21d926fecd016d56af3"
+          ref: 54f79d1151b0413e808c8c03bf52d1f28867f8d3
+      - run: test "$(git rev-parse HEAD)" = "54f79d1151b0413e808c8c03bf52d1f28867f8d3"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -18,15 +18,15 @@ jobs:
       - run: npm ci
       - run: npx biome format src/game/dialogue/DialogueCard.ts src/game/dialogue/SupportingDialoguePortrait.ts src/game/activities/ChessPlazaActivityScene.ts tests/play/playthrough-character-roles.spec.ts tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts
       - run: npm run typecheck
-      - run: npx vitest run src/game/activities/StaticChessCoachCueGate.test.ts
+      - run: npx vitest run src/game/activities/StaticChessCoachCueGate.test.ts src/game/dialogue/DialogueVoicePlayback.test.ts src/game/dialogue/DialogueSession.test.ts
   native:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e8cabfe6cb42a09535cda21d926fecd016d56af3
-      - run: test "$(git rev-parse HEAD)" = "e8cabfe6cb42a09535cda21d926fecd016d56af3"
+          ref: 54f79d1151b0413e808c8c03bf52d1f28867f8d3
+      - run: test "$(git rev-parse HEAD)" = "54f79d1151b0413e808c8c03bf52d1f28867f8d3"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
