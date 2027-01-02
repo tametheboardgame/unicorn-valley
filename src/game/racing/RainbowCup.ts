@@ -47,7 +47,7 @@ export interface RainbowCupCompletionResult {
   rewardItemId: ItemId | null;
 }
 
-const VALLEY_RACING_PENNANT_EVENTS = [
+export const VALLEY_RACING_PENNANT_EVENTS = [
   { courseId: SUNRISE_SPRINT_RACE_ID, name: 'Sunrise Sprint', icon: '🌅' },
   { courseId: PETAL_PARADE_RACE_ID, name: 'Petal Parade', icon: '🌸' },
   { courseId: CRYSTAL_CASCADE_RACE_ID, name: 'Crystal Cascade', icon: '💎' },
