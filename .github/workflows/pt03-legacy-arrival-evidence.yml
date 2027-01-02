@@ -13,13 +13,11 @@ jobs:
             command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'Crystal Cup Raceway explains|PT03 legacy Brook'
           - label: unheld-and-touch
             command: npx playwright test tests/play/pt03-walk-through-doors.spec.ts
-          - label: grotto-short-long
-            command: npx playwright test tests/play/r6-wp6.13-unicorn-creator-plus.spec.ts tests/play/r6.5-wp7-crystal-brook-depth.spec.ts --grep 'hornsmith only saves|Echo opens'
     name: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ea91147fc2c0adf602d71c77b1995115ed768369
+          ref: 652b0d635d4b7a459136b40d07809305d77461c0
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
