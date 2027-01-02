@@ -1,4 +1,4 @@
-name: Mooncap leading-edge native jump timing exact qualification
+name: Seventh feedback private integration exact QA
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
@@ -7,37 +7,85 @@ permissions:
 jobs:
   static:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 21efb794cad214e49769eeef5ed860275ae0989c
+          ref: 28557d0df71c1778b21d94d08229c555424ae2c8
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
       - run: npm ci
-      - run: npm run typecheck && npx biome lint tests/play/cup-race-expansion.spec.ts && npx biome format tests/play/cup-race-expansion.spec.ts
-      - run: npx vitest run src/game/racing/RaceRun.test.ts src/game/racing/RaceMovement.test.ts src/game/racing/RaceShortcut.test.ts
+      - run: npm run validate
   native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        suite: ['PT-43 real touch Jump', 'PT-43 Mooncap Root Hop']
+        include:
+          - name: 'directional'
+            specs: 'tests/play/pt03-walk-through-doors.spec.ts'
+            grep: ''
+          - name: 'directional-legacy-ui'
+            specs: 'tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts'
+            grep: 'shared race hub speech|H4.4A walks|PT03 |Nova walks out|Clover'
+          - name: 'arcade'
+            specs: 'tests/play/r6.5-wp19-starlight-arcade.spec.ts'
+            grep: 'Arcade return|arcade stair flanks|arcade remembers upstairs|PT42 all six|PT42 six exact|opens mini golf'
+          - name: 'crystalarium'
+            specs: 'tests/play/h6.9c-crystalarium-full-game.spec.ts'
+            grep: 'H6.9C6 Crystal Grotto|former nursery|offered pattern survives|changes presentation on rotation'
+          - name: 'winner-cup-mooncap'
+            specs: 'tests/play/cup-race-expansion.spec.ts'
+            grep: 'Meadow board only|PT-43 '
+          - name: 'winner-grandfinal'
+            specs: 'tests/play/podium-grand-final-preview.spec.ts'
+            grep: ''
+          - name: 'winner-sunrise'
+            specs: 'tests/play/r3-wp3.9h-race-flow.spec.ts'
+            grep: ''
+          - name: 'roles'
+            specs: 'tests/play/playthrough-character-roles.spec.ts'
+            grep: ''
+          - name: 'nook'
+            specs: 'tests/play/r6.5-wp18b-freeze-stability.spec.ts'
+            grep: 'Hollow Tree Nook'
+          - name: 'hud'
+            specs: 'tests/play/r6.5-wp18i-concept-ui.spec.ts'
+            grep: ''
+          - name: 'legacy-other'
+            specs: 'tests/play/r6.5-wp19h3.9-unified-interactions.spec.ts tests/play/r6.5-wp19h4.4-crystal-brook-entrance.spec.ts tests/play/r6.5-wp19h4.7-race-extraction-cleanup.spec.ts'
+            grep: ''
+          - name: 'garden-story'
+            specs: 'tests/play/story-repair-pip-voice.spec.ts tests/play/r6.5-wp13-cross-region-followups.spec.ts'
+            grep: ''
+          - name: 'coral'
+            specs: 'tests/play/r6.5-wp14-repeatable-activities.spec.ts tests/play/r6.5-wp16-portrait-modal-readability.spec.ts'
+            grep: 'Coral'
+    name: native (${{ matrix.name }})
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 21efb794cad214e49769eeef5ed860275ae0989c
+          ref: 28557d0df71c1778b21d94d08229c555424ae2c8
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/play/cup-race-expansion.spec.ts --grep '${{ matrix.suite }}' --repeat-each=3 --workers=1
+      - run: |
+          if [ -n "$SUITE_GREP" ]; then
+            npx playwright test $SUITE_SPECS --grep "$SUITE_GREP" --workers=1
+          else
+            npx playwright test $SUITE_SPECS --workers=1
+          fi
+        env:
+          SUITE_SPECS: ${{ matrix.specs }}
+          SUITE_GREP: ${{ matrix.grep }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mooncap-safe-runup-${{ strategy.job-index }}
+          name: seventh-${{ matrix.name }}
           path: playtest-artifacts
