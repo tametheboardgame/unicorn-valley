@@ -55,6 +55,25 @@ async function expectGrottoPlayerNear(
     .toBeLessThan(tolerance);
 }
 
+async function expectOrdinaryGrottoEntrance(page: Page) {
+  // The legacy held ArrowDown may move the new scene's player towards the
+  // steps before the browser observes the scene and releases the key.
+  const { playerSpawn, walkableBounds } = CRYSTAL_GROTTO_MAP;
+  await expect
+    .poll(async () => {
+      const player = (await getDiagnosticSnapshot(page)).scenes
+        .find(({ key }) => key === 'CrystalGrottoScene')
+        ?.objects.find(({ name, visible }) => name === 'world-player-unicorn' && visible);
+      return (
+        !!player &&
+        Math.abs(player.x - playerSpawn.x) < 35 &&
+        player.y >= playerSpawn.y - 35 &&
+        player.y <= walkableBounds.y + walkableBounds.height
+      );
+    })
+    .toBe(true);
+}
+
 test.describe('H6.9C first complete playable Crystalarium visual evidence', () => {
   test('desktop board, source, shelf and controls remain visible', async ({ page }, testInfo) => {
     await enterResonanceGarden(page);
@@ -512,7 +531,7 @@ test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the so
   } finally {
     await page.keyboard.up('ArrowDown');
   }
-  await expectGrottoPlayerNear(page, CRYSTAL_GROTTO_MAP.playerSpawn, 35);
+  await expectOrdinaryGrottoEntrance(page);
   const table = CRYSTALARIUM_TABLE_APPROACH;
   await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', table.x, table.y);
   await expect
@@ -577,7 +596,7 @@ test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the so
   } finally {
     await page.keyboard.up('ArrowDown');
   }
-  await expectGrottoPlayerNear(page, CRYSTAL_GROTTO_MAP.playerSpawn, 35);
+  await expectOrdinaryGrottoEntrance(page);
   await setArcadeSpritePosition(
     page,
     grotto,
