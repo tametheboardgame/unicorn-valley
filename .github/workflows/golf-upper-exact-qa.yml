@@ -1,82 +1,46 @@
-name: Seventh private integration final static and cross-feature qualification
+name: Seventh immutable deployed startup persistence and Continue
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
 permissions:
   contents: read
+  checks: read
 jobs:
-  static:
+  immutable-smoke:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: a4cf8c12f9806b0f1627946afde93d3148095d2e
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
-      - run: npm ci
-      - run: npm run validate
-  native:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: 'arcade'
-            specs: 'tests/play/r6.5-wp19-starlight-arcade.spec.ts'
-            grep: 'Arcade return|arcade stair flanks|arcade remembers upstairs|PT42 all six|PT42 six exact|opens mini golf'
-          - name: 'crystalarium'
-            specs: 'tests/play/h6.9c-crystalarium-full-game.spec.ts'
-            grep: 'H6.9C6 Crystal Grotto|former nursery|offered pattern survives|changes presentation on rotation'
-          - name: 'shared-speech-routes'
-            specs: 'tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts'
-            grep: 'shared race hub speech|H4.4A walks|PT03 |Nova walks out|Clover'
-    name: native (${{ matrix.name }})
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: a4cf8c12f9806b0f1627946afde93d3148095d2e
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.23.2'
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: npx playwright test $SUITE_SPECS --grep "$SUITE_GREP" --workers=1
+      - run: node --test scripts/verification/resolveDeploymentSmoke.test.mjs
+      - name: Resolve exact immutable candidate
+        id: candidate
         env:
-          SUITE_SPECS: ${{ matrix.specs }}
-          SUITE_GREP: ${{ matrix.grep }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: seventh-final-${{ matrix.name }}
-          path: playtest-artifacts
-  grand-final-dev:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: a4cf8c12f9806b0f1627946afde93d3148095d2e
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.23.2'
-          cache: npm
-      - run: npm ci
+          GITHUB_TOKEN: ${{ github.token }}
+          CANDIDATE_SHA: a4cf8c12f9806b0f1627946afde93d3148095d2e
+          MANUAL_DEPLOYMENT_URL: https://fdd8bef3.everhorn.pages.dev/
+          PAGES_PROJECT: everhorn
+        run: node scripts/verification/resolveDeploymentSmoke.mjs
+      - run: test "$(git rev-parse HEAD)" = "a4cf8c12f9806b0f1627946afde93d3148095d2e"
+      - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - run: |
-          npm run dev -- --host 127.0.0.1 --port 4173 > /tmp/seventh-podium-vite.log 2>&1 &
-          for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then break; fi
-            sleep 1
-          done
-          curl -fsS http://127.0.0.1:4173/ >/dev/null
-          PODIUM_DEV_PREVIEW=1 npx playwright test tests/play/podium-grand-final-preview.spec.ts --workers=1
+      - name: Actual deployed startup and persistence
+        env:
+          DEPLOYMENT_URL: ${{ steps.candidate.outputs.url }}
+        run: npx playwright test --config=playwright.deployment.config.ts
+      - name: Record candidate identity
+        if: always()
+        run: |
+          mkdir -p deployment-smoke-artifacts
+          printf '%s\n' '{"sha":"a4cf8c12f9806b0f1627946afde93d3148095d2e","url":"https://fdd8bef3.everhorn.pages.dev/","pagesProject":"everhorn"}' > deployment-smoke-artifacts/candidate.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: seventh-grand-final-dev
-          path: playtest-artifacts
+          name: seventh-immutable-smoke
+          path: deployment-smoke-artifacts
