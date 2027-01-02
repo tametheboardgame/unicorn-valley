@@ -92,6 +92,14 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/breeze/breeze-short-d1b36871631b.mp3"
   },
   {
+    "id": "voice:cardamom/cardamom-newcast-6dab5a95d70e",
+    "path": "/audio/voice/cardamom/cardamom-newcast-6dab5a95d70e.mp3"
+  },
+  {
+    "id": "voice:cardamom/cardamom-newcast-d1f022d56d35",
+    "path": "/audio/voice/cardamom/cardamom-newcast-d1f022d56d35.mp3"
+  },
+  {
     "id": "voice:cinnamon/cinnamon-choice-c2acfc0def91",
     "path": "/audio/voice/cinnamon/cinnamon-choice-c2acfc0def91.mp3"
   },
@@ -1012,6 +1020,38 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/quill/quill-short-d38f2d9d864c.mp3"
   },
   {
+    "id": "voice:race-announcer/race-announcer-newcast-24bb19d9f712",
+    "path": "/audio/voice/race-announcer/race-announcer-newcast-24bb19d9f712.mp3"
+  },
+  {
+    "id": "voice:race-announcer/race-announcer-newcast-3800f9a36f8c",
+    "path": "/audio/voice/race-announcer/race-announcer-newcast-3800f9a36f8c.mp3"
+  },
+  {
+    "id": "voice:race-announcer/race-announcer-newcast-72ab2992f5c4",
+    "path": "/audio/voice/race-announcer/race-announcer-newcast-72ab2992f5c4.mp3"
+  },
+  {
+    "id": "voice:race-announcer/race-announcer-newcast-94aee6d45a25",
+    "path": "/audio/voice/race-announcer/race-announcer-newcast-94aee6d45a25.mp3"
+  },
+  {
+    "id": "voice:race-announcer/race-announcer-newcast-b2e95801962e",
+    "path": "/audio/voice/race-announcer/race-announcer-newcast-b2e95801962e.mp3"
+  },
+  {
+    "id": "voice:race-announcer/race-announcer-newcast-dd31730bdc9b",
+    "path": "/audio/voice/race-announcer/race-announcer-newcast-dd31730bdc9b.mp3"
+  },
+  {
+    "id": "voice:race-announcer/race-announcer-newcast-ee0dc8c95e35",
+    "path": "/audio/voice/race-announcer/race-announcer-newcast-ee0dc8c95e35.mp3"
+  },
+  {
+    "id": "voice:race-announcer/race-announcer-newcast-f9b435390e34",
+    "path": "/audio/voice/race-announcer/race-announcer-newcast-f9b435390e34.mp3"
+  },
+  {
     "id": "voice:ripple/ripple-brook-song-followup-1",
     "path": "/audio/voice/ripple/ripple-brook-song-followup-1.mp3"
   },
@@ -1062,6 +1102,14 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:rosehip/rosehip-short-558cc7454f2a",
     "path": "/audio/voice/rosehip/rosehip-short-558cc7454f2a.mp3"
+  },
+  {
+    "id": "voice:sage/sage-newcast-54ddace8186e",
+    "path": "/audio/voice/sage/sage-newcast-54ddace8186e.mp3"
+  },
+  {
+    "id": "voice:sage/sage-newcast-c68cbcbee8ee",
+    "path": "/audio/voice/sage/sage-newcast-c68cbcbee8ee.mp3"
   },
   {
     "id": "voice:sandy/sandy-short-1e34e7bf17b3",

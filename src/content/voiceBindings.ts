@@ -22,6 +22,11 @@ const WILLOW_OPENING: VoiceBinding = {
 // Frozen recording amount, intentionally independent of future live ferry prices.
 const RECORDED_MARINA_FARE = 5;
 export const SHORT_VOICE_BINDINGS: readonly VoiceBinding[] = [
+  {
+    speakerId: 'resident:cardamom',
+    text: 'Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?',
+    path: '/audio/voice/cardamom/cardamom-newcast-d1f022d56d35.mp3',
+  },
   // Exact approved legacy champion captions now play in standard dialogue cards.
   {
     speakerId: 'resident:aurora',
@@ -1386,6 +1391,18 @@ export const CHOICE_VOICE_BINDINGS: readonly (VoiceBinding & {
   kind: 'choice' | 'choice-follow-up';
 })[] = [
   {
+    speakerId: 'resident:sage',
+    text: 'A little patience is worth a thousand clever moves. Shall we play chess together?',
+    path: '/audio/voice/sage/sage-newcast-c68cbcbee8ee.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:cardamom',
+    text: 'Hello, racer! I am Cardamom, Cinnamon’s cousin. Would you like a little race-day treat?',
+    path: '/audio/voice/cardamom/cardamom-newcast-6dab5a95d70e.mp3',
+    kind: 'choice',
+  },
+  {
     speakerId: 'resident:daisy',
     text: 'The Cup standings will start once you finish your first event.',
     path: '/audio/voice/daisy/daisy-choice-follow-up-040271f929eb.mp3',
@@ -1532,6 +1549,51 @@ export const CHOICE_VOICE_BINDINGS: readonly (VoiceBinding & {
 ];
 
 export const LEGACY_NPC_VOICE_BINDINGS: readonly VoiceBinding[] = [
+  {
+    speakerId: 'resident:race-announcer',
+    text: 'And the winner is... you! What a spectacular finish!',
+    path: '/audio/voice/race-announcer/race-announcer-newcast-24bb19d9f712.mp3',
+  },
+  {
+    speakerId: 'resident:race-announcer',
+    text: 'A huge cheer for our winner! And you take second place. Brilliant racing!',
+    path: '/audio/voice/race-announcer/race-announcer-newcast-f9b435390e34.mp3',
+  },
+  {
+    speakerId: 'resident:race-announcer',
+    text: 'A huge cheer for our winner! And you take third place. Wonderful racing!',
+    path: '/audio/voice/race-announcer/race-announcer-newcast-ee0dc8c95e35.mp3',
+  },
+  {
+    speakerId: 'resident:race-announcer',
+    text: 'A huge cheer for our winner! Well raced, everyone!',
+    path: '/audio/voice/race-announcer/race-announcer-newcast-dd31730bdc9b.mp3',
+  },
+  {
+    speakerId: 'resident:race-announcer',
+    text: 'And the Cup winner is... you! What a magnificent championship!',
+    path: '/audio/voice/race-announcer/race-announcer-newcast-3800f9a36f8c.mp3',
+  },
+  {
+    speakerId: 'resident:race-announcer',
+    text: 'We have joint Cup champions! A huge cheer for our winners!',
+    path: '/audio/voice/race-announcer/race-announcer-newcast-b2e95801962e.mp3',
+  },
+  {
+    speakerId: 'resident:race-announcer',
+    text: 'And the Grand Final winner is... you! Champion of the Valley!',
+    path: '/audio/voice/race-announcer/race-announcer-newcast-94aee6d45a25.mp3',
+  },
+  {
+    speakerId: 'resident:race-announcer',
+    text: 'And the winner is... you! What a spectacular practice finish!',
+    path: '/audio/voice/race-announcer/race-announcer-newcast-72ab2992f5c4.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'We can learn one little idea, try a puzzle, or play a whole game. You choose.',
+    path: '/audio/voice/sage/sage-newcast-54ddace8186e.mp3',
+  },
   {
     speakerId: 'resident:skipper',
     text: '🪁 Skipper: “Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge.”',

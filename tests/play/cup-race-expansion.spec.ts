@@ -1,3 +1,9 @@
+import { PODIUM_LINES, PODIUM_ANNOUNCER_ID } from '../../src/game/racing/PodiumAnnouncer';
+import {
+  expectNewCastVoice,
+  expectNewCastVoiceStopped,
+  traceNewCastVoice,
+} from '../support/newCastVoice';
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import {
@@ -408,7 +414,8 @@ test.describe('the Meadow Cup on a touch tablet', () => {
   test('the Meadow board only shows its Cup and the win returns to the event gate', async ({
     page,
   }) => {
-    test.setTimeout(75_000);
+    test.setTimeout(90_000);
+    await traceNewCastVoice(page);
     const hub = 'RainbowRunEntryScene';
     const board = 'r6.5-wp12-rainbow-cup-overlay';
     let save = createDefaultSave();
@@ -478,12 +485,21 @@ test.describe('the Meadow Cup on a touch tablet', () => {
       ({ name, visible }) => name === 'race-announcer-caption' && visible,
     );
     expect(announcement).toHaveLength(1);
+    const spoken = Object.values(PODIUM_LINES).find((line) => announcement[0].text?.includes(line));
+    if (!spoken) throw Error('Expected exact Cup announcer caption');
+    const voice = await expectNewCastVoice(
+      page,
+      PODIUM_ANNOUNCER_ID,
+      spoken,
+      'legacy-npc-feedback',
+    );
     expect(announcement[0].text).toMatch(/Cup winner(s)?: You/);
     await expect(page.locator('[data-race-mobile-controls]')).toBeHidden();
     await expect(pause).toBeHidden();
     // An input queued before the deck was hidden must not pause the ceremony.
     await pause.dispatchEvent('click');
     await waitForNamedObject(page, hub, 'world-player-unicorn');
+    await expectNewCastVoiceStopped(page, voice);
     const player = (await sceneSnapshot(page, hub)).objects.find(
       ({ name }) => name === 'world-player-unicorn',
     );

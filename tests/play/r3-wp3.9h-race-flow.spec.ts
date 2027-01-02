@@ -1,3 +1,9 @@
+import { PODIUM_LINES, PODIUM_ANNOUNCER_ID } from '../../src/game/racing/PodiumAnnouncer';
+import {
+  expectNewCastVoice,
+  expectNewCastVoiceStopped,
+  traceNewCastVoice,
+} from '../support/newCastVoice';
 import { expect, test, type Page } from '@playwright/test';
 
 interface DiagnosticObjectSnapshot {
@@ -71,6 +77,7 @@ test('Sunrise Sprint finish controls remain clickable after the result panel app
   page,
 }) => {
   test.setTimeout(75_000);
+  await traceNewCastVoice(page);
   await page.goto('/?scene=race&diagnostics=1');
   await waitForScene(page, 'RaceScene');
 
@@ -125,6 +132,9 @@ test('Sunrise Sprint finish controls remain clickable after the result panel app
       .find(({ key }) => key === 'RaceScene')
       ?.objects.filter(({ name, visible }) => name === 'race-announcer-caption' && visible) ?? [];
   expect(captions).toHaveLength(1);
+  const spoken = Object.values(PODIUM_LINES).find((line) => captions[0].text?.includes(line));
+  if (!spoken) throw Error('Expected exact announcer caption');
+  const voice = await expectNewCastVoice(page, PODIUM_ANNOUNCER_ID, spoken, 'legacy-npc-feedback');
   expect(captions[0].text).toMatch(/Announcer: .*Winner: .* · Your place: [1-4](st|nd|rd|th)/s);
   const position = finished.scenes
     .find(({ key }) => key === 'RaceScene')
@@ -139,6 +149,7 @@ test('Sunrise Sprint finish controls remain clickable after the result panel app
   await logicalClick(page, exit.x, exit.y);
 
   await waitForScene(page, 'RainbowRunEntryScene');
+  await expectNewCastVoiceStopped(page, voice);
 
   const returned = await getSnapshot(page);
   expect(returned.activeScenes).toContain('RainbowRunEntryScene');

@@ -8,7 +8,10 @@ import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { GRAND_FINAL_VENUE_LOCATION_ID } from '../../src/content/r65RaceExpansion';
 import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
 import { SUNBEAM_VILLAGE_LOCATION_ID } from '../../src/game/world/SunbeamVillageMap';
-import { GRAND_FINAL_ROOM_RESIDENT } from '../../src/game/world/GrandFinalRooms';
+import {
+  GRAND_FINAL_ROOM_EXHIBIT,
+  GRAND_FINAL_ROOM_RESIDENT,
+} from '../../src/game/world/GrandFinalRooms';
 import { SAGE, CARDAMOM } from '../../src/game/population/R6SupportingResidentContent';
 import {
   clickNamedObject,
@@ -19,6 +22,11 @@ import {
   waitForNamedObject,
 } from '../support/browserDiagnostics';
 import { tapWorldPoint } from '../support/starlightWorld';
+import {
+  expectNewCastVoice,
+  expectNewCastVoiceStopped,
+  traceNewCastVoice,
+} from '../support/newCastVoice';
 
 async function seed(page: Page, save: SaveGame) {
   save.profile.name = 'Star';
@@ -82,6 +90,7 @@ for (const touch of [false, true])
     test('PT-14 Sage is physically beside the board, offers a choice and opens working Chess Academy', async ({
       page,
     }) => {
+      await traceNewCastVoice(page);
       const save = createDefaultSave();
       save.profile.currentLocationId = SUNBEAM_VILLAGE_LOCATION_ID;
       await seed(page, save);
@@ -110,8 +119,10 @@ for (const touch of [false, true])
         .poll(() => text(page, world, 'dialogue-production-body'))
         .toBe(SAGE.talk.lines[0]);
       await waitForNamedObject(page, world, 'dialogue-production-portrait-resident:sage');
+      const sageChoice = await expectNewCastVoice(page, SAGE.id, SAGE.talk.lines[0], 'choice');
       await page.screenshot({ path: test.info().outputPath('sage-world.png') });
       await choose(page, world, touch, 1);
+      await expectNewCastVoiceStopped(page, sageChoice);
       await expect
         .poll(async () => (await getDiagnosticSnapshot(page)).activeScenes.includes(world))
         .toBe(true);
@@ -131,8 +142,15 @@ for (const touch of [false, true])
       await expect
         .poll(() => text(page, chess, 'sunbeam-chess:coach-intro'))
         .toBe(SAGE.talk.lines[1]);
+      const sageIntro = await expectNewCastVoice(
+        page,
+        SAGE.id,
+        SAGE.talk.lines[1],
+        'legacy-npc-feedback',
+      );
       await page.screenshot({ path: test.info().outputPath('sage-academy.png') });
       await clickNamedObject(page, chess, 'sunbeam-chess:mode:lessons');
+      await expectNewCastVoiceStopped(page, sageIntro);
       await waitForNamedObject(page, chess, 'sunbeam-chess:lesson-card:rook-rays');
       await clickNamedObject(page, chess, 'sunbeam-chess:lesson-card:rook-rays');
       await clickNamedObject(page, chess, 'sunbeam-chess:piece:w:r:d4');
@@ -145,6 +163,7 @@ for (const touch of [false, true])
     test('PT-51 Cardamom is the unique cafe vendor, decline does not spend and purchase survives save', async ({
       page,
     }) => {
+      await traceNewCastVoice(page);
       await seed(page, qualified());
       const room = 'GrandFinalRoomScene';
       await startScene(page, room, { roomId: 'cafe' });
@@ -183,8 +202,15 @@ for (const touch of [false, true])
         .poll(() => text(page, room, 'dialogue-production-body'))
         .toBe(CARDAMOM.talk.lines[0]);
       await waitForNamedObject(page, room, 'dialogue-production-portrait-resident:cardamom');
+      const cardamomChoice = await expectNewCastVoice(
+        page,
+        CARDAMOM.id,
+        CARDAMOM.talk.lines[0],
+        'choice',
+      );
       await page.screenshot({ path: test.info().outputPath('cardamom.png') });
       await choose(page, room, touch, 1);
+      await expectNewCastVoiceStopped(page, cardamomChoice);
       expect((await readSave(page)).inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(12);
       await page.waitForTimeout(220);
       await talk();
@@ -210,3 +236,29 @@ for (const touch of [false, true])
       expect((await readSave(page)).profile.currentLocationId).toBe(GRAND_FINAL_VENUE_LOCATION_ID);
     });
   });
+
+test('New cast Cardamom actual Café display speaks exact second line and cancels on continue', async ({
+  page,
+}) => {
+  await traceNewCastVoice(page);
+  await seed(page, qualified());
+  const room = 'GrandFinalRoomScene';
+  await startScene(page, room, { roomId: 'cafe' });
+  await waitForNamedObject(page, room, 'village-interior-resident:resident:cardamom');
+  await setArcadeSpritePosition(
+    page,
+    room,
+    'world-player-unicorn',
+    GRAND_FINAL_ROOM_EXHIBIT.x,
+    GRAND_FINAL_ROOM_EXHIBIT.y + 40,
+  );
+  await expect.poll(() => text(page, room, 'exploration-interaction-prompt-label')).toBe('Look');
+  await page.keyboard.press('KeyE', { delay: 110 });
+  await expect
+    .poll(() => text(page, room, 'dialogue-production-body'))
+    .toBe(CARDAMOM.talk.lines[1]);
+  const path = await expectNewCastVoice(page, CARDAMOM.id, CARDAMOM.talk.lines[1], 'short');
+  await page.keyboard.press('KeyE', { delay: 110 });
+  await expectNewCastVoiceStopped(page, path);
+  expect((await readSave(page)).inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(12);
+});
