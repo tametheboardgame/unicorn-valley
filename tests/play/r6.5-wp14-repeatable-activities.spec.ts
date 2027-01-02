@@ -1,6 +1,4 @@
 import { expect, type Page, test } from '@playwright/test';
-import { SAVE_SCHEMA_CHECKPOINT_STORAGE_KEY_PREFIX } from '../../src/game/save/SaveRepository';
-import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import {
   CORAL_SHELL_STORIES_QUEST_ID,
   MOON_SPECKLE_SHELL_ITEM_ID,
@@ -8,6 +6,13 @@ import {
   SUNRISE_SPIRAL_SHELL_ITEM_ID,
   WAVE_FAN_SHELL_ITEM_ID,
 } from '../../src/content/r65StarlightBeach';
+import { SAVE_SCHEMA_CHECKPOINT_STORAGE_KEY_PREFIX } from '../../src/game/save/SaveRepository';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import {
+  BEACHCOMBING_BASKET,
+  BEACHCOMBING_NOTEBOOK,
+  STARLIGHT_BEACH_MAP,
+} from '../../src/game/world/StarlightBeachMap';
 import {
   clickNamedObject,
   dragNamedObjectTo,
@@ -18,6 +23,7 @@ import {
   waitForNamedObject,
   waitForScene,
 } from '../support/browserDiagnostics';
+import { tapWorldPoint } from '../support/starlightWorld';
 
 interface SavedActivityState {
   inventory: {
@@ -243,7 +249,13 @@ test('WP14 Coral beachcombing records a notebook page and returns safely to the 
       .poll(async () => (await readSave(page)).collections.discoveryIds)
       .toContain('discovery:beach-' + id);
   }
-  await setArcadeSpritePosition(page, 'StarlightBeachScene', 'world-player-unicorn', 1210, 1490);
+  await setArcadeSpritePosition(
+    page,
+    'StarlightBeachScene',
+    'world-player-unicorn',
+    BEACHCOMBING_NOTEBOOK.x,
+    BEACHCOMBING_NOTEBOOK.y,
+  );
   await page.waitForTimeout(120);
   await page.keyboard.press('e');
   await waitForScene(page, 'CoralBeachcombingActivityScene');
@@ -289,7 +301,7 @@ test('WP14 Coral beachcombing records a notebook page and returns safely to the 
 
 test('Coral’s three-shell story unlocks Adventure beachcombing and keeps the collected shells', async ({
   page,
-}) => {
+}, testInfo) => {
   const beach = 'StarlightBeachScene';
   const activityEntry = 'wp14-activity-entry:coral-beachcombing';
   await openDiagnostics(page, '/?scene=beach&diagnostics=1');
@@ -329,16 +341,41 @@ test('Coral’s three-shell story unlocks Adventure beachcombing and keeps the c
     { x: 2080, y: 1710, id: MOON_SPECKLE_SHELL_ITEM_ID },
     { x: 2970, y: 1640, id: WAVE_FAN_SHELL_ITEM_ID },
   ];
-  for (const { x, y, id } of shells) {
+  const markerNames = [
+    'shell-cove:sunrise-spiral',
+    'beach-shell:moon-speckle-shell',
+    'beach-shell:wave-fan-shell',
+  ];
+  for (const [index, { x, y, id }] of shells.entries()) {
+    await waitForNamedObject(page, beach, markerNames[index]);
     await move(x, y);
     await expect.poll(async () => (await readSave(page)).inventory.itemQuantities[id]).toBe(1);
+    await expect
+      .poll(async () => (await objects()).some((o) => o.name === markerNames[index] && o.visible))
+      .toBe(false);
   }
 
   await interact(900, 820, 'Arrange');
   await interact(900, 1050, 'Talk to Coral');
   await expect.poll(questStatus).toBe('completed');
   await waitForNamedObject(page, beach, activityEntry);
-  await interact(1210, 1490, 'Start beachcombing');
+  await waitForNamedObject(page, beach, 'beach-content:beachcombing-basket');
+  expect((await objects()).find((o) => o.name === activityEntry)).toMatchObject({
+    x: BEACHCOMBING_NOTEBOOK.x,
+    y: BEACHCOMBING_NOTEBOOK.y,
+    visible: true,
+  });
+  expect(
+    (await objects()).find((o) => o.name === 'beach-content:beachcombing-basket'),
+  ).toMatchObject({ x: BEACHCOMBING_BASKET.x, y: BEACHCOMBING_BASKET.y, visible: true });
+  await move(BEACHCOMBING_BASKET.x + 100, BEACHCOMBING_BASKET.y + 100);
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: testInfo.outputPath('coral-grounded-supplies.png') });
+  await interact(BEACHCOMBING_BASKET.x, BEACHCOMBING_BASKET.y, 'Beachcomb');
+  await expect
+    .poll(async () => (await readSave(page)).collections.discoveryIds)
+    .toContain('discovery:beachcombing-basics');
+  await interact(BEACHCOMBING_NOTEBOOK.x, BEACHCOMBING_NOTEBOOK.y, 'Start beachcombing');
   await waitForScene(page, 'CoralBeachcombingActivityScene');
   await waitForNamedObject(
     page,
@@ -595,4 +632,43 @@ test('WP07B an old baking tab cannot refund a different Adventure', async ({ pag
   await waitForScene(page, 'TitleScene');
   expect(await readSave(page)).toMatchObject({ createdAt });
   expect(await balance()).toBe(before - 1);
+});
+
+test.describe('PT-38 shell props on sand', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('walking to the visible physical shells with real touch collects each identity once', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const beach = 'StarlightBeachScene';
+    await openDiagnostics(page, '/?scene=beach&diagnostics=1');
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    const shells = STARLIGHT_BEACH_MAP.discoverySpots.filter((spot) => 'itemId' in spot);
+    for (const [index, spot] of shells.entries()) {
+      const names = [
+        'shell-cove:sunrise-spiral',
+        'beach-shell:moon-speckle-shell',
+        'beach-shell:wave-fan-shell',
+      ];
+      await waitForNamedObject(page, beach, names[index]);
+      const before = { x: spot.position.x, y: spot.position.y + 145 };
+      await setArcadeSpritePosition(page, beach, 'world-player-unicorn', before.x, before.y);
+      expect((await readSave(page)).inventory.itemQuantities[spot.itemId] ?? 0).toBe(0);
+      await tapWorldPoint(page, beach, spot.position, true);
+      await expect
+        .poll(async () => (await readSave(page)).inventory.itemQuantities[spot.itemId], {
+          timeout: 15_000,
+        })
+        .toBe(1);
+      await expect
+        .poll(async () =>
+          (await getDiagnosticSnapshot(page)).scenes
+            .find((s) => s.key === beach)
+            ?.objects.some((o) => o.name === names[index] && o.visible),
+        )
+        .toBe(false);
+      await tapWorldPoint(page, beach, spot.position, true);
+      expect((await readSave(page)).inventory.itemQuantities[spot.itemId]).toBe(1);
+    }
+  });
 });

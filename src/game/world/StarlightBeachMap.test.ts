@@ -17,9 +17,9 @@ import {
 import {
   consumeBeachCupHubPlayerSpawn,
   resetStarlightBeachPlayerSpawn,
+  STARLIGHT_BEACH_ENTRANCE,
   setBeachCupHubPlayerSpawn,
   setStarlightBeachPlayerSpawn,
-  STARLIGHT_BEACH_ENTRANCE,
 } from './StarlightBeachLocation';
 import {
   BEACH_COAST,
@@ -27,6 +27,8 @@ import {
   BEACH_FERRY_GATE,
   BEACH_STATION,
   BEACH_TRANSPORT,
+  BEACHCOMBING_BASKET,
+  BEACHCOMBING_NOTEBOOK,
   STARLIGHT_BEACH_MAP,
 } from './StarlightBeachMap';
 
@@ -196,6 +198,32 @@ describe('Starlight Beach map', () => {
     expect(STARLIGHT_BEACH_MAP.landmarks.map(({ id }) => id)).toEqual(
       expect.arrayContaining(['shell-cove', 'tide-pools', 'star-dunes', 'moonlit-point']),
     );
+  });
+
+  it('puts both independent beachcombing supplies and all collectible shells on reachable sand, not boardwalk', () => {
+    const points = [
+      { id: 'basket', position: BEACHCOMBING_BASKET },
+      { id: 'notebook', position: BEACHCOMBING_NOTEBOOK },
+      ...STARLIGHT_BEACH_MAP.discoverySpots.filter((spot) => 'itemId' in spot),
+    ];
+    for (const { id, position } of points) {
+      expect(beachSurfaceSpeedAt(position), id).toBeLessThan(1);
+      expect(
+        isPointBlocked(
+          position,
+          STARLIGHT_BEACH_MAP.colliders,
+          id === 'basket' || id === 'notebook' ? 42 : 0,
+        ),
+        id,
+      ).toBe(false);
+    }
+    expect(findUnreachableTargets(STARLIGHT_BEACH_MAP, points, 40, 42)).toEqual([]);
+    expect(
+      Math.hypot(
+        BEACHCOMBING_NOTEBOOK.x - BEACHCOMBING_BASKET.x,
+        BEACHCOMBING_NOTEBOOK.y - BEACHCOMBING_BASKET.y,
+      ),
+    ).toBeGreaterThan(200);
   });
 
   it('ships a finite three-shell Starlight Shell collection in the core region', () => {

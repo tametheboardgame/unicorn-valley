@@ -1,7 +1,7 @@
-import { formatShimmers } from '../economy/formatShimmers';
-import { ARCADE_ROUND_PRICE } from '../economy/StarlightArcadeService';
 import type Phaser from 'phaser';
 import { critters } from '../../content/valleyCritters';
+import { formatShimmers } from '../economy/formatShimmers';
+import { ARCADE_ROUND_PRICE } from '../economy/StarlightArcadeService';
 import type { ArcadeLayout } from '../minigames/ArcadeLayout';
 import { CROSSING_CABINET } from '../world/StarlightArcadeMap';
 import { worldDepthForY } from '../world/WorldDepth';
@@ -54,7 +54,7 @@ export function drawCrossingCabinet(scene: Phaser.Scene, remaining: number) {
     for (let i = 0; i < 3; i++) g.fillStyle(border).fillCircle(offset, -40 + i * 21, 3);
   for (const [label, top, size] of [
     [title, -77, 20],
-    [remaining ? 3 - remaining + ' / 3 home' : formatShimmers(ARCADE_ROUND_PRICE), 35, 17],
+    [remaining ? `Locked · ${3 - remaining}/3 home` : formatShimmers(ARCADE_ROUND_PRICE), 35, 15],
   ] as const)
     face.add(
       scene.add
@@ -64,7 +64,8 @@ export function drawCrossingCabinet(scene: Phaser.Scene, remaining: number) {
           fontStyle: 'bold',
           color: '#fff3ca',
         })
-        .setOrigin(0.5),
+        .setOrigin(0.5)
+        .setName(top === 35 ? 'crossing-cabinet-status' : 'crossing-cabinet-title'),
     );
 }
 

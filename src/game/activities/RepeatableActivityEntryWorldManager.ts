@@ -9,15 +9,15 @@ import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
-import { UI_FONT } from '../ui/uiTheme';
-import { worldDepthForY } from '../world/WorldDepth';
+import { createBeachcombingSupplyProp } from '../world/BeachcombingWorldProps';
+import { BEACHCOMBING_NOTEBOOK } from '../world/StarlightBeachMap';
 
 interface SceneRuntime {
   scene: Phaser.Scene;
   objects: Phaser.GameObjects.GameObject[];
 }
 
-const BEACH_ENTRY = { x: 1210, y: 1490, radius: 116 } as const;
+const BEACH_ENTRY = BEACHCOMBING_NOTEBOOK;
 const REGISTRY_OWNER = 'repeatable-activity-entry';
 
 export class RepeatableActivityEntryWorldManager {
@@ -67,14 +67,12 @@ export class RepeatableActivityEntryWorldManager {
       return;
     }
 
-    const plate = scene.add.circle(0, 0, 31, 0xccefeb, 0.22).setStrokeStyle(3, 0xffffff, 0.38);
-    const icon = scene.add
-      .text(0, 0, '📓', { fontFamily: UI_FONT, fontSize: '29px' })
-      .setOrigin(0.5);
-    const container = scene.add
-      .container(BEACH_ENTRY.x, BEACH_ENTRY.y, [plate, icon])
-      .setDepth(worldDepthForY(BEACH_ENTRY.y + 20, 0.5))
-      .setName('wp14-activity-entry:coral-beachcombing');
+    const container = createBeachcombingSupplyProp(
+      scene,
+      BEACH_ENTRY,
+      'wp14-activity-entry:coral-beachcombing',
+      true,
+    );
     this.runtime?.objects.push(container);
 
     getSceneInteractionRegistry(scene).replaceOwnerTargets(REGISTRY_OWNER, [

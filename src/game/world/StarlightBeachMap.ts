@@ -1,8 +1,8 @@
 import type { DiscoveryId, ItemId } from '../../content/contentTypes';
 import {
-  MOONLIT_POINT_DISCOVERY_ID,
   MOON_SPECKLE_SHELL_DISCOVERY_ID,
   MOON_SPECKLE_SHELL_ITEM_ID,
+  MOONLIT_POINT_DISCOVERY_ID,
   SHELL_COVE_DISCOVERY_ID,
   STAR_DUNES_DISCOVERY_ID,
   SUNRISE_SPIRAL_SHELL_DISCOVERY_ID,
@@ -26,9 +26,9 @@ export {
   BEACH_CUP_LAYOUT,
   consumeBeachCupHubPlayerSpawn,
   resetStarlightBeachPlayerSpawn,
+  STARLIGHT_BEACH_LOCATION_ID,
   setBeachCupHubPlayerSpawn,
   setStarlightBeachPlayerSpawn,
-  STARLIGHT_BEACH_LOCATION_ID,
 } from './StarlightBeachLocation';
 
 export interface BeachEntrance {
@@ -96,6 +96,11 @@ export const BEACH_ARCADE_DOOR = {
   outside: { x: 980, y: 2584 },
   hitArea: { width: 156, height: 170, offsetY: -76 },
 } as const;
+
+// Coral's supplies belong together on the sand south of Shell Cove, clear of the
+// main boardwalk and pier branch. Both existing activities keep their own IDs.
+export const BEACHCOMBING_BASKET = { x: 830, y: 1290, radius: 128 } as const;
+export const BEACHCOMBING_NOTEBOOK = { x: 1045, y: 1290, radius: 116 } as const;
 
 export const BEACH_TRANSPORT = {
   station: { position: { x: 1770, y: 365 }, label: 'Starlight Station' },

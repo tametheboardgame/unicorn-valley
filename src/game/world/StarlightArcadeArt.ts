@@ -1,9 +1,9 @@
-import { generateGraphicsTextureOnce } from '../visual/PaintedGraphicsTexture';
+import type Phaser from 'phaser';
 import { formatShimmers } from '../economy/formatShimmers';
 import { golfPrice } from '../economy/MoonbeamRoundService';
-import type Phaser from 'phaser';
 import { ARCADE_ROUND_PRICE } from '../economy/StarlightArcadeService';
 import { createUiText } from '../ui/UiPrimitives';
+import { generateGraphicsTextureOnce } from '../visual/PaintedGraphicsTexture';
 import type { CollisionRectangle } from './MapTraversal';
 import {
   type ArcadeFloor,
@@ -21,7 +21,6 @@ import {
   STARLIGHT_ARCADE_UPPER_MAP,
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_GOLF_HOLES,
-  STARLIGHT_MAZE_CHART,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINETS,
 } from './StarlightArcadeMap';
@@ -43,7 +42,6 @@ export function createStarlightArcadeArt(scene: Phaser.Scene): void {
   drawClawCabinet(scene);
   for (const cabinet of STARLIGHT_REELS_CABINETS) drawReelsCabinet(scene, cabinet);
   drawVendingMachines(scene);
-  drawMazeChart(scene);
   drawPrizeCounter(scene);
   drawGameBays(scene);
   drawStairs(scene, 'ground');
@@ -232,30 +230,6 @@ function drawVendingMachines(scene: Phaser.Scene): void {
     art.fillStyle(INK).fillRoundedRect(-27, 38, 54, 9, 4);
     label(scene, x, y + top + 18, title, 14, '#462e3b');
   }
-}
-
-function drawMazeChart(scene: Phaser.Scene): void {
-  const { id, x, y, width, height } = STARLIGHT_MAZE_CHART;
-  const art = scene.add.graphics({ x, y }).setName(`starlight-bay:${id}`).setDepth(1);
-  art.fillStyle(INK).fillRoundedRect(-width / 2, -height / 2, width, height, 11);
-  art.fillStyle(0x47496e).fillRoundedRect(-69, -34, 138, 64, 8);
-  art
-    .lineStyle(2, 0xaeb8df, 0.8)
-    .lineBetween(-51, 6, -28, -15)
-    .lineBetween(-28, -15, 1, 0)
-    .lineBetween(1, 0, 36, -19)
-    .lineBetween(36, -19, 55, 4);
-  for (const [starX, starY] of [
-    [-51, 6],
-    [-28, -15],
-    [1, 0],
-    [36, -19],
-    [55, 4],
-  ]) {
-    sparkle(art, starX, starY, 5, GOLD);
-  }
-  drawSignFace(art, 0, 29, 112, 25);
-  label(scene, x, y + 29, 'Moon Map', 15, '#462e3b');
 }
 
 function drawClawCabinet(scene: Phaser.Scene): void {
