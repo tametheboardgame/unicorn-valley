@@ -1,4 +1,4 @@
-name: Combined sound + graphics preview qualification
+name: Firefly and Mooncap real-input qualification
 on:
   push:
     branches: [agent/playthrough-sound-browser-qa-20270102]
@@ -11,25 +11,25 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 844527721089ee21bf2e465ae3d53df5e4e31cd4
+          ref: 64551641391d2dbceda38190caf60d68634adc36
       - name: Confirm exact reviewed candidate
-        run: test "$(git rev-parse HEAD)" = "844527721089ee21bf2e465ae3d53df5e4e31cd4"
+        run: test "$(git rev-parse HEAD)" = "64551641391d2dbceda38190caf60d68634adc36"
       - uses: actions/setup-node@v6
         with:
           node-version: 22.23.2
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
-      - name: Check integrated audio catalogue and runtime types
-        run: npm run audio:catalogue:check && npm run typecheck && npm run architecture:check
-      - name: Check audio and affected world unit contracts
-        run: npx vitest run src/game/audio src/game/world/RainbowMeadowMap.test.ts src/game/world/SunbeamShopArt.test.ts src/game/save/browserSaveService.test.ts
+      - name: Check runtime types and architecture
+        run: npm run typecheck && npm run architecture:check
+      - name: Check lantern and shortcut unit contracts
+        run: npx vitest run src/game/activities/FireflyLanternActivity.test.ts src/game/activities/FireflyLanternRules.test.ts src/game/activities/FireflyLanternLayout.test.ts src/game/racing/RaceShortcut.test.ts src/game/racing/RaceRun.test.ts src/game/racing/R65RaceExpansion.test.ts
       - run: npx playwright install --with-deps chromium
-      - name: Run actual interaction, movement and ambience contracts
-        run: npx playwright test tests/play/sound-06-world-movement-environment.spec.ts tests/play/sound-02-ambience.spec.ts tests/play/r6.5-wp19h4.4-crystal-brook-entrance.spec.ts
+      - name: Run native mouse, touch and keyboard input regressions
+        run: npx playwright test tests/play/r5-wp5.5-firefly-lantern.spec.ts tests/play/r5-wp5.10-final-tightening.spec.ts tests/play/cup-race-expansion.spec.ts --grep 'Firefly Lantern|active Normal|perfect first Normal|WP07B Choose game|PT-36 Endless touch play|WP07B the Woods lantern|Firefly mode buttons|PT-43|WP12 Mooncap Trail'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: exact-audio-candidate-browser-evidence
+          name: exact-firefly-mooncap-browser-evidence
           path: playtest-artifacts
           if-no-files-found: warn
           retention-days: 14
