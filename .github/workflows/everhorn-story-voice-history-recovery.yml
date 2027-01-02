@@ -1,0 +1,247 @@
+name: Everhorn exact prior voice history recovery (read only)
+on:
+  push:
+    branches: [agent/playthrough-prior-voice-history-recovery-20270102]
+    paths: [.github/workflows/everhorn-story-voice-history-recovery.yml]
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/agent/playthrough-prior-voice-history-recovery-20270102' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 860d122d2eade70fd8501a298ef942d7014b99a3
+          persist-credentials: false
+          sparse-checkout: |
+            src/game/story
+            src/content/voiceBindings.ts
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact source
+        run: test "$(git rev-parse HEAD)" = 860d122d2eade70fd8501a298ef942d7014b99a3
+      - name: Check mastering tools before any provider generation
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          filters="$(ffmpeg -hide_banner -filters 2>&1)"
+          printf '%s\n' "$filters" | grep rubberband >/dev/null
+          printf '%s\n' "$filters" | grep loudnorm >/dev/null
+          printf '%s\n' "$filters" | grep acompressor >/dev/null
+          ffprobe -version >/dev/null
+      - name: Recover stored exact prior speech; zero generation requests
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FROZEN_SOURCE_COMMIT: 860d122d2eade70fd8501a298ef942d7014b99a3
+        run: |
+          set -eu
+          umask 077
+          python3 - <<'PY'
+          import hashlib, json, math, os, pathlib, re, subprocess, sys, urllib.parse, urllib.request, urllib.error, time, datetime
+          from pathlib import Path
+          
+          # Only current frozen original game speech; never select a different stock voice.
+          rows=json.loads(r'''[{"speaker":"nova","spoken":"What a lovely picnic! Fancy learning to race? Shall we meet at Rainbow Run Race Hub?","name":"nova-repair-a14529d19ac0.mp3","bindings":[{"kind":"choice","speakerId":"character:nova","text":"What a lovely picnic! Fancy learning to race? Shall we meet at Rainbow Run Race Hub?"}],"sources":["NovaStoryCopy.picnicPrompt"],"estimate":84,"path":"public/audio/voice/nova/nova-repair-a14529d19ac0.mp3"},{"speaker":"nova","spoken":"Brilliant! I’ll head to the race hub. Follow whenever you’re ready, and I’ll teach you there.","name":"nova-repair-23c3a0087067.mp3","bindings":[{"kind":"choice-follow-up","speakerId":"character:nova","text":"Brilliant! I’ll head to the race hub. Follow whenever you’re ready, and I’ll teach you there."}],"sources":["NovaStoryCopy.picnicYes"],"estimate":93,"path":"public/audio/voice/nova/nova-repair-23c3a0087067.mp3"},{"speaker":"nova","spoken":"No rush. Let’s enjoy the picnic a bit longer. Just ask me when you’re ready.","name":"nova-repair-5cfa13bc4c86.mp3","bindings":[{"kind":"choice-follow-up","speakerId":"character:nova","text":"No rush. Let’s enjoy the picnic a bit longer. Just ask me when you’re ready."}],"sources":["NovaStoryCopy.picnicNo"],"estimate":76,"path":"public/audio/voice/nova/nova-repair-5cfa13bc4c86.mp3"},{"speaker":"nova","spoken":"You finished Sunrise Sprint! Crystal Cascade is open at Crystal Cup Raceway in Crystal Brook. Or stay and try the other Meadow races.","name":"nova-repair-5af4f2956b78.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"You finished Sunrise Sprint! Crystal Cascade is open at Crystal Cup Raceway in Crystal Brook. Or stay and try the other Meadow races."}],"sources":["NovaStoryCopy.sunriseComplete"],"estimate":133,"path":"public/audio/voice/nova/nova-repair-5af4f2956b78.mp3"},{"speaker":"nova","spoken":"Ah, Clover’s map! A race with no finish line sounds lovely. Start with the flag beside Rainbow Pond, then head to Picnic Hill and Windmill Lookout.","name":"nova-repair-8af0c8f883ac.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"Ah, Clover’s map! A race with no finish line sounds lovely. Start with the flag beside Rainbow Pond, then head to Picnic Hill and Windmill Lookout."}],"sources":["NovaStoryCopy.clover[0]"],"estimate":147,"path":"public/audio/voice/nova/nova-repair-8af0c8f883ac.mp3"},{"speaker":"nova","spoken":"Find the first untimed flag beside Rainbow Pond. Take your time!","name":"nova-repair-ce354a7b721f.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"Find the first untimed flag beside Rainbow Pond. Take your time!"}],"sources":["NovaStoryCopy.clover[1]"],"estimate":64,"path":"public/audio/voice/nova/nova-repair-ce354a7b721f.mp3"},{"speaker":"nova","spoken":"The next flag is on Picnic Hill, near our picnic spot.","name":"nova-repair-b03e30e72ddd.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"The next flag is on Picnic Hill, near our picnic spot."}],"sources":["NovaStoryCopy.clover[2]"],"estimate":54,"path":"public/audio/voice/nova/nova-repair-b03e30e72ddd.mp3"},{"speaker":"nova","spoken":"The last flag is beneath Windmill Lookout. Come and tell me what you noticed afterwards.","name":"nova-repair-17ed131cd522.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"The last flag is beneath Windmill Lookout. Come and tell me what you noticed afterwards."}],"sources":["NovaStoryCopy.clover[3]"],"estimate":88,"path":"public/audio/voice/nova/nova-repair-17ed131cd522.mp3"},{"speaker":"nova","spoken":"You followed the whole route, just for fun! Here’s a Friendship Route Pennant from Clover and me. I hope you noticed something wonderful.","name":"nova-repair-c2170fda898c.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"You followed the whole route, just for fun! Here’s a Friendship Route Pennant from Clover and me. I hope you noticed something wonderful."}],"sources":["NovaStoryCopy.clover[4]"],"estimate":137,"path":"public/audio/voice/nova/nova-repair-c2170fda898c.mp3"},{"speaker":"sunny","spoken":"Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.","name":"sunny-repair-4798e681e523.mp3","bindings":[{"kind":"short","speakerId":"resident:sunny","text":"Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run."}],"sources":["NovaStoryCopy.picnicHostHint"],"estimate":104,"path":"public/audio/voice/sunny/sunny-repair-4798e681e523.mp3"},{"speaker":"sunny","spoken":"Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.","name":"sunny-repair-e66ce32f79d5.mp3","bindings":[{"kind":"short","speakerId":"resident:sunny","text":"Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards."}],"sources":["NovaStoryCopy.cottageHostHint"],"estimate":108,"path":"public/audio/voice/sunny/sunny-repair-e66ce32f79d5.mp3"},{"speaker":"daisy","spoken":"Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run.","name":"daisy-repair-5c8ed8145384.mp3","bindings":[{"kind":"short","speakerId":"resident:daisy","text":"Nova is enjoying a picnic on Picnic Hill in Rainbow Meadow. Ask her to meet you here for your first run."}],"sources":["NovaStoryCopy.picnicHostHint"],"estimate":104,"path":"public/audio/voice/daisy/daisy-repair-5c8ed8145384.mp3"},{"speaker":"daisy","spoken":"Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards.","name":"daisy-repair-5e5618be43d5.mp3","bindings":[{"kind":"short","speakerId":"resident:daisy","text":"Nova is visiting your Moonflower Cottage. Go and say hello, and she’ll come back to the race hub afterwards."}],"sources":["NovaStoryCopy.cottageHostHint"],"estimate":108,"path":"public/audio/voice/daisy/daisy-repair-5e5618be43d5.mp3"},{"speaker":"pebble","spoken":"The fountain needs three odd parts! Look south-west of Little Bridge in the Glade, just east of Bluebell Cottage in Sunbeam, and on the south-east edge of Picnic Hill in the Meadow. Bring all three to me.","name":"pebble-repair-9c34dfc21db3.mp3","bindings":[{"kind":"short","speakerId":"character:pebble","text":"The fountain needs three odd parts! Look south-west of Little Bridge in the Glade, just east of Bluebell Cottage in Sunbeam, and on the south-east edge of Picnic Hill in the Meadow. Bring all three to me."}],"sources":["PEBBLE_COLLECTION_INTRO"],"estimate":204,"path":"public/audio/voice/pebble/pebble-repair-9c34dfc21db3.mp3"},{"speaker":"ripple","spoken":"Hello! I am Ripple. The Brook has lost part of its song. Find two Singing Shells: one above and to the right of my overlook, and one on the grass south of the lower pool. Walk right up to each shell to collect it, then come back to me.","name":"ripple-repair-c97bf4b23951.mp3","bindings":[{"kind":"short","speakerId":"character:ripple","text":"Hello! I am Ripple. The Brook has lost part of its song. Find two Singing Shells: one above and to the right of my overlook, and one on the grass south of the lower pool. Walk right up to each shell to collect it, then come back to me."}],"sources":["RIPPLE_SHELL_INTRO"],"estimate":235,"path":"public/audio/voice/ripple/ripple-repair-c97bf4b23951.mp3"},{"speaker":"pebble","spoken":"Still looking for the Moon-glass Washer? Follow the west bank of the Glade stream south from Little Bridge. Look for a little round glint in the grass.","name":"pebble-repair-643892b8ad7f.mp3","bindings":[{"kind":"short","speakerId":"character:pebble","text":"Still looking for the Moon-glass Washer? Follow the west bank of the Glade stream south from Little Bridge. Look for a little round glint in the grass."}],"sources":["PEBBLE_COLLECTION_HINTS.washer"],"estimate":151,"path":"public/audio/voice/pebble/pebble-repair-643892b8ad7f.mp3"},{"speaker":"pebble","spoken":"The Star-headed Screw is just east of Bluebell Cottage, well south of the Story House. Look between the cottages and the playground.","name":"pebble-repair-9cab3716bd9d.mp3","bindings":[{"kind":"short","speakerId":"character:pebble","text":"The Star-headed Screw is just east of Bluebell Cottage, well south of the Story House. Look between the cottages and the playground."}],"sources":["PEBBLE_COLLECTION_HINTS.screw"],"estimate":132,"path":"public/audio/voice/pebble/pebble-repair-9cab3716bd9d.mp3"},{"speaker":"pebble","spoken":"The Rainbow Spring is on the south-east edge of Picnic Hill in Rainbow Meadow, just below the picnic spot.","name":"pebble-repair-3d26de7dd569.mp3","bindings":[{"kind":"short","speakerId":"character:pebble","text":"The Rainbow Spring is on the south-east edge of Picnic Hill in Rainbow Meadow, just below the picnic spot."}],"sources":["PEBBLE_COLLECTION_HINTS.spring"],"estimate":106,"path":"public/audio/voice/pebble/pebble-repair-3d26de7dd569.mp3"},{"speaker":"pebble","spoken":"You have all three peculiar pieces! Bring them to me by the Sunbeam Fountain.","name":"pebble-repair-d201d0915b8f.mp3","bindings":[{"kind":"short","speakerId":"character:pebble","text":"You have all three peculiar pieces! Bring them to me by the Sunbeam Fountain."}],"sources":["PEBBLE_COLLECTION_HINTS.ready"],"estimate":77,"path":"public/audio/voice/pebble/pebble-repair-d201d0915b8f.mp3"},{"speaker":"ripple","spoken":"Look above and to the right of my overlook for the Singing Shell by the reeds. Walk right up to the little pearly shell.","name":"ripple-repair-4af0a34edc80.mp3","bindings":[{"kind":"short","speakerId":"character:ripple","text":"Look above and to the right of my overlook for the Singing Shell by the reeds. Walk right up to the little pearly shell."}],"sources":["RIPPLE_SHELL_HINTS.reedBank"],"estimate":120,"path":"public/audio/voice/ripple/ripple-repair-4af0a34edc80.mp3"},{"speaker":"ripple","spoken":"Look on the grassy bank south and a little east of the lower pool, not in the water. Walk right up to the Singing Shell.","name":"ripple-repair-ecd24503fe38.mp3","bindings":[{"kind":"short","speakerId":"character:ripple","text":"Look on the grassy bank south and a little east of the lower pool, not in the water. Walk right up to the Singing Shell."}],"sources":["RIPPLE_SHELL_HINTS.lowerPool"],"estimate":120,"path":"public/audio/voice/ripple/ripple-repair-ecd24503fe38.mp3"},{"speaker":"ripple","spoken":"You already have both Singing Shells in your bag! Talk to me so we can restore the Brook song.","name":"ripple-repair-c534c40217d0.mp3","bindings":[{"kind":"short","speakerId":"character:ripple","text":"You already have both Singing Shells in your bag! Talk to me so we can restore the Brook song."}],"sources":["RIPPLE_SHELL_HINTS.ready"],"estimate":94,"path":"public/audio/voice/ripple/ripple-repair-c534c40217d0.mp3"},{"speaker":"tansy","spoken":"0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square.","name":"tansy-repair-6df5b0d04c92.mp3","bindings":[{"kind":"short","speakerId":"character:tansy","text":"0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square."},{"kind":"short","speakerId":"resident:tansy","text":"0 of 3 corners found. First clue: read the Village notice board, where the notices are pinned in the square."}],"sources":["TANSY_MAP_HINTS.notice"],"estimate":108,"path":"public/audio/voice/tansy/tansy-repair-6df5b0d04c92.mp3"},{"speaker":"tansy","spoken":"1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark.","name":"tansy-repair-4ee39eadf4b8.mp3","bindings":[{"kind":"short","speakerId":"character:tansy","text":"1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark."},{"kind":"short","speakerId":"resident:tansy","text":"1 of 3 corners found. Next: go inside Sunbeam Bakery and search the recipe shelf for a papery bookmark."}],"sources":["TANSY_MAP_HINTS.bakery"],"estimate":103,"path":"public/audio/voice/tansy/tansy-repair-4ee39eadf4b8.mp3"},{"speaker":"tansy","spoken":"2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square.","name":"tansy-repair-a0eeac46bf21.mp3","bindings":[{"kind":"short","speakerId":"character:tansy","text":"2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square."},{"kind":"short","speakerId":"resident:tansy","text":"2 of 3 corners found. Last clue: inspect the sunny little sundial in the Village square."}],"sources":["TANSY_MAP_HINTS.sundial"],"estimate":88,"path":"public/audio/voice/tansy/tansy-repair-a0eeac46bf21.mp3"},{"speaker":"skipper","spoken":"Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge.","name":"skipper-repair-dc132b976f25.mp3","bindings":[{"kind":"short","speakerId":"resident:skipper","text":"Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge."},{"kind":"legacy-npc-feedback","speakerId":"resident:skipper","text":"🪁 Skipper: “Help me test a shoreline route! First listen to the striped wind marker in Star Dunes, then feel the breeze at Moonlit Point. Bring both clues back to me to open Shoreline Surge.”"}],"sources":["SKIPPER_WIND_LINES.intro","StarlightBeachContentWorldManager.talkToSkipper"],"estimate":178,"path":"public/audio/voice/skipper/skipper-repair-dc132b976f25.mp3"},{"speaker":"skipper","spoken":"0 of 2 wind clues. Listen to the striped marker high in Star Dunes. It tells you which way the sea breeze is blowing.","name":"skipper-repair-5e23ca641e5f.mp3","bindings":[{"kind":"short","speakerId":"resident:skipper","text":"0 of 2 wind clues. Listen to the striped marker high in Star Dunes. It tells you which way the sea breeze is blowing."},{"kind":"legacy-npc-feedback","speakerId":"resident:skipper","text":"🪁 Skipper: “0 of 2 wind clues. Listen to the striped marker high in Star Dunes. It tells you which way the sea breeze is blowing.”"}],"sources":["SKIPPER_WIND_LINES.first","StarlightBeachContentWorldManager.talkToSkipper"],"estimate":117,"path":"public/audio/voice/skipper/skipper-repair-5e23ca641e5f.mp3"},{"speaker":"skipper","spoken":"1 of 2 wind clues. Follow the sea breeze south to Moonlit Point and feel where the two breezes cross.","name":"skipper-repair-142147c8b074.mp3","bindings":[{"kind":"short","speakerId":"resident:skipper","text":"1 of 2 wind clues. Follow the sea breeze south to Moonlit Point and feel where the two breezes cross."},{"kind":"legacy-npc-feedback","speakerId":"resident:skipper","text":"🪁 Skipper: “1 of 2 wind clues. Follow the sea breeze south to Moonlit Point and feel where the two breezes cross.”"}],"sources":["SKIPPER_WIND_LINES.second","StarlightBeachContentWorldManager.talkToSkipper"],"estimate":101,"path":"public/audio/voice/skipper/skipper-repair-142147c8b074.mp3"},{"speaker":"skipper","spoken":"2 of 2 wind clues! Bring them back to me or my route sketch in Star Dunes.","name":"skipper-repair-ebf438146c4a.mp3","bindings":[{"kind":"short","speakerId":"resident:skipper","text":"2 of 2 wind clues! Bring them back to me or my route sketch in Star Dunes."},{"kind":"legacy-npc-feedback","speakerId":"resident:skipper","text":"🪁 Skipper: “2 of 2 wind clues! Bring them back to me or my route sketch in Star Dunes.”"}],"sources":["SKIPPER_WIND_LINES.return","StarlightBeachContentWorldManager.talkToSkipper"],"estimate":74,"path":"public/audio/voice/skipper/skipper-repair-ebf438146c4a.mp3"},{"speaker":"skipper","spoken":"Shoreline Surge is ready! Your two clues gave us a safe shoreline route. Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race. Your route card is in your bag.","name":"skipper-repair-3c1661be6996.mp3","bindings":[{"kind":"short","speakerId":"resident:skipper","text":"Shoreline Surge is ready! Your two clues gave us a safe shoreline route. Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race. Your route card is in your bag."},{"kind":"legacy-npc-feedback","speakerId":"resident:skipper","text":"🪁 Skipper: “Shoreline Surge is ready! Your two clues gave us a safe shoreline route. Enter the Starlight Beach Cup clubhouse beside Star Dunes to start the race. Your route card is in your bag.”"}],"sources":["SKIPPER_WIND_LINES.complete","StarlightBeachContentWorldManager.talkToSkipper"],"estimate":181,"path":"public/audio/voice/skipper/skipper-repair-3c1661be6996.mp3"},{"speaker":"pip","spoken":"Look for a green glimmer below Moonlit Point at Starlight Beach. Choose Look closely.","name":"pip-repair-9fccdbe38bb7.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Look for a green glimmer below Moonlit Point at Starlight Beach. Choose Look closely."}],"sources":["ValleyLightsProgress.SHORE_CLUES[0]"],"estimate":85,"path":"public/audio/voice/pip/pip-repair-9fccdbe38bb7.mp3"},{"speaker":"pip","spoken":"Show the shell-glimmer to Coral at Shell Cove. Choose Ask Coral.","name":"pip-repair-743686a80d69.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Show the shell-glimmer to Coral at Shell Cove. Choose Ask Coral."}],"sources":["ValleyLightsProgress.SHORE_CLUES[1]"],"estimate":64,"path":"public/audio/voice/pip/pip-repair-743686a80d69.mp3"},{"speaker":"pip","spoken":"Take Coral’s clue to Lumi by the Starwell in Whispering Woods. Choose Ask Lumi.","name":"pip-repair-cab5068c969b.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Take Coral’s clue to Lumi by the Starwell in Whispering Woods. Choose Ask Lumi."}],"sources":["ValleyLightsProgress.SHORE_CLUES[2]"],"estimate":79,"path":"public/audio/voice/pip/pip-repair-cab5068c969b.mp3"},{"speaker":"pip","spoken":"Compare the glimmer with the reflection in the Starwell.","name":"pip-repair-59acf2899047.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Compare the glimmer with the reflection in the Starwell."}],"sources":["ValleyLightsProgress.SHORE_CLUES[3]"],"estimate":56,"path":"public/audio/voice/pip/pip-repair-59acf2899047.mp3"},{"speaker":"pip","spoken":"Tell Coral what the Starwell showed you at Shell Cove. Choose Tell Coral.","name":"pip-repair-ebc4be35ffa3.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Tell Coral what the Starwell showed you at Shell Cove. Choose Tell Coral."}],"sources":["ValleyLightsProgress.SHORE_CLUES[4]"],"estimate":73,"path":"public/audio/voice/pip/pip-repair-ebc4be35ffa3.mp3"},{"speaker":"pip","spoken":"Visit Coral’s shell table at Shell Cove on Starlight Beach. Help her finish the three-shell story.","name":"pip-repair-95f46707db0d.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Visit Coral’s shell table at Shell Cove on Starlight Beach. Help her finish the three-shell story."}],"sources":["ValleyLightsProgress.getShorePrerequisiteHint"],"estimate":98,"path":"public/audio/voice/pip/pip-repair-95f46707db0d.mp3"},{"speaker":"pip","spoken":"Follow Lumi’s lights in Whispering Woods to find the Starwell.","name":"pip-repair-239c6a1e5f5c.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Follow Lumi’s lights in Whispering Woods to find the Starwell."}],"sources":["ValleyLightsProgress.getShorePrerequisiteHint"],"estimate":62,"path":"public/audio/voice/pip/pip-repair-239c6a1e5f5c.mp3"},{"speaker":"pip","spoken":"Talk to Lumi in Whispering Woods and finish the whole conversation about the Starwell.","name":"pip-repair-93e10889adb8.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Talk to Lumi in Whispering Woods and finish the whole conversation about the Starwell."}],"sources":["ValleyLightsProgress.getShorePrerequisiteHint"],"estimate":86,"path":"public/audio/voice/pip/pip-repair-93e10889adb8.mp3"},{"speaker":"pip","spoken":"Follow the Patient light trail at Lantern Clearing, just west of Firefly Grove.","name":"pip-repair-88e61f78737b.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Follow the Patient light trail at Lantern Clearing, just west of Firefly Grove."}],"sources":["ValleyLightsProgress.getFernNextHint"],"estimate":79,"path":"public/audio/voice/pip/pip-repair-88e61f78737b.mp3"},{"speaker":"pip","spoken":"Enter Firefly Grove and touch the bark of the Ancient Friendly Tree.","name":"pip-repair-d395ce08c25b.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Enter Firefly Grove and touch the bark of the Ancient Friendly Tree."}],"sources":["ValleyLightsProgress.getFernNextHint"],"estimate":68,"path":"public/audio/voice/pip/pip-repair-d395ce08c25b.mp3"},{"speaker":"pip","spoken":"Inside Firefly Grove, find the lantern plant and choose Watch the lights.","name":"pip-repair-86adf778cb87.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Inside Firefly Grove, find the lantern plant and choose Watch the lights."}],"sources":["ValleyLightsProgress.getFernNextHint"],"estimate":73,"path":"public/audio/voice/pip/pip-repair-86adf778cb87.mp3"},{"speaker":"pip","spoken":"Talk to Fern at Lantern Clearing in Whispering Woods to start Fireflies Know the Way.","name":"pip-repair-e147938bb930.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Talk to Fern at Lantern Clearing in Whispering Woods to start Fireflies Know the Way."}],"sources":["ValleyLightsProgress.getFernNextHint"],"estimate":85,"path":"public/audio/voice/pip/pip-repair-e147938bb930.mp3"},{"speaker":"pip","spoken":"Find Echo in Crystal Brook and finish the Crystal Song.","name":"pip-repair-a7b9fad20eb1.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Find Echo in Crystal Brook and finish the Crystal Song."}],"sources":["ValleyLightsProgress legacy hatched-save chapter 2 fallback"],"estimate":55,"path":"public/audio/voice/pip/pip-repair-a7b9fad20eb1.mp3"},{"speaker":"echo","spoken":"See the arch with the golden notes? Go inside and play Crystalarium at the table. Grow and merge matching crystals, then make your first offering. I’ll meet you by the singing pool.","name":"echo-repair-bfe8305a8e87.mp3","bindings":[{"kind":"short","speakerId":"resident:echo","text":"See the arch with the golden notes? Go inside and play Crystalarium at the table. Grow and merge matching crystals, then make your first offering. I’ll meet you by the singing pool."}],"sources":["CrystalGrottoStoryService.talkToEcho"],"estimate":181,"path":"public/audio/voice/echo/echo-repair-bfe8305a8e87.mp3"},{"speaker":"pip","spoken":"Go inside the Crystal Grotto in Crystal Brook. Make your first Crystalarium offering at the table, then play the song with Echo.","name":"pip-repair-8319358301b5.mp3","bindings":[{"kind":"short","speakerId":"character:pip","text":"Go inside the Crystal Grotto in Crystal Brook. Make your first Crystalarium offering at the table, then play the song with Echo."}],"sources":["PipEggArc.getValleyLightsEggClue via SunbeamVillageScene"],"estimate":128,"path":"public/audio/voice/pip/pip-repair-8319358301b5.mp3"}]''')
+          profiles=json.loads(r'''{"pip":{"fp":"c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e","settings":{"stability":0.42,"similarity_boost":0.65,"style":0.12,"use_speaker_boost":true},"pitch":1.38,"tempo":1.05,"sampleRate":48000,"evidence":"53272345578"},"nova":{"fp":"479e9cc27943ca375db2462d2eeb553307a0e384899bdd595d77094eb80cafdd","settings":{"stability":0.31,"similarity_boost":0.66,"style":0.28,"use_speaker_boost":true},"pitch":1.12,"tempo":1.13,"sampleRate":48000,"evidence":"53176839887; 53193403486 skipped missing list, direct exact stock identifier from successful run permitted read-only verify"},"ripple":{"fp":"41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276","settings":{"stability":0.46,"similarity_boost":0.75,"style":0.12,"use_speaker_boost":true,"speed":0.94},"pitch":1,"tempo":1,"sampleRate":48000,"evidence":"53176839887 natural provider read"},"pebble":{"fp":"2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab","settings":{"stability":0.38,"similarity_boost":0.68,"style":0.24,"use_speaker_boost":true,"speed":0.97},"pitch":1.1,"tempo":1,"sampleRate":48000,"evidence":"53187695012"},"echo":{"fp":"49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","settings":{"stability":0.46,"similarity_boost":0.72,"style":0.18,"use_speaker_boost":true,"speed":0.92},"pitch":1,"tempo":1,"sampleRate":48000,"evidence":"53187695012, 53193403486"},"skipper":{"fp":"76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746","settings":{"stability":0.39,"similarity_boost":0.7,"style":0.25,"use_speaker_boost":true,"speed":0.98},"pitch":1.04,"tempo":1,"sampleRate":48000,"evidence":"53189068178, 53193403486"},"daisy":{"fp":"ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":0.98},"pitch":1.28,"tempo":1,"sampleRate":48000,"evidence":"53191969340, 53193403486"},"sunny":{"fp":"1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9","settings":{"stability":0.41,"similarity_boost":0.68,"style":0.14,"use_speaker_boost":true,"speed":0.98},"pitch":1.19,"tempo":1,"sampleRate":48000,"evidence":"53191969340, 53193403486"},"tansy":{"fp":"c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5","settings":{"stability":0.42,"similarity_boost":0.68,"style":0.2,"use_speaker_boost":true,"speed":0.98},"pitch":1.02,"tempo":1,"sampleRate":44100,"compressor":"acompressor=threshold=0.11:ratio=3:attack=8:release=90","evidence":"53288573266 approved female recast and corrected mastering; not older male cast"}}''')
+          source_files=[
+            "src/game/story/NovaStoryCopy.ts","src/game/story/SidequestGuidance.ts",
+            "src/game/story/SkipperWindStory.ts","src/game/story/ValleyLightsProgress.ts",
+            "src/game/story/PipEggArc.ts","src/game/story/CrystalGrottoStoryService.ts",
+          ]
+          source="\n".join(Path(p).read_text(encoding="utf8") for p in source_files)
+          old_bindings=Path("src/content/voiceBindings.ts").read_text(encoding="utf8")
+          keys=set()
+          for r in rows:
+              assert r["spoken"] in source, "Frozen caption missing from checked-out source."
+              assert r["name"] == r["speaker"]+"-repair-"+hashlib.sha256((r["speaker"]+"|"+r["spoken"]).encode()).hexdigest()[:12]+".mp3"
+              for binding in r["bindings"]:
+                  k=(binding["speakerId"], binding["kind"], binding["text"])
+                  assert k not in keys, "Duplicate binding in ledger."
+                  keys.add(k)
+                  assert ("speakerId: '"+binding["speakerId"]+"',\n    text: '"+binding["text"]+"',") not in old_bindings, "Caption already bound; abort rather than duplicate old media."
+          assert len(rows)==45 and len(keys)==53 and sum(len(r["spoken"]) for r in rows)==4761
+          print("Exact source freeze verified: 45 recordings, 53 binding keys, 4761 spoken characters.", flush=True)
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path,payload=None):
+              assert path.startswith(("/v1/","/v2/"))
+              hdr={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+              data=None if payload is None else json.dumps(payload).encode()
+              if data is not None: hdr["Content-Type"]="application/json"
+              try:
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,data=data,headers=hdr)
+                  with opener.open(req,timeout=70) as resp:
+                      body=resp.read(10_000_001)
+                      if len(body)>10_000_000: raise RuntimeError("Response exceeded the bounded size.")
+                      if payload is None: return json.loads(body)
+                      mime=resp.headers.get("Content-Type","")
+                      if not mime.startswith("audio/"): raise RuntimeError("Unexpected non-audio response.")
+                      cost=resp.headers.get("character-cost")
+                      return body, int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError("Provider HTTP status "+str(e.code)) from None
+              except urllib.error.URLError:
+                  raise RuntimeError("Provider transport failed.") from None
+          def remaining():
+              sub=api("/v1/user/subscription")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if type(count) is not int or type(limit) is not int or limit<=0 or count<0:
+                  raise RuntimeError("Included credit balance could not be verified.")
+              return max(0,limit-count)
+          def fp(voice_id): return hashlib.sha256(voice_id.encode()).hexdigest()
+          def valid(v): return isinstance(v,dict) and v.get("category")=="premade" and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(v.get("voice_id","")))
+          
+          # Restore only exact generation events from the failed workflow, with no POST calls.
+          evidence=json.loads(r'''[{"utc":"2027-01-02T13:10:36.1402450Z","name":"sunny-repair-4798e681e523.mp3","seconds":5.424,"lufs":-21.58},{"utc":"2027-01-02T13:10:38.2560450Z","name":"sunny-repair-e66ce32f79d5.mp3","seconds":5.832,"lufs":-21.43},{"utc":"2027-01-02T13:10:40.9138999Z","name":"daisy-repair-5c8ed8145384.mp3","seconds":7.56,"lufs":-21.4},{"utc":"2027-01-02T13:10:43.3155998Z","name":"daisy-repair-5e5618be43d5.mp3","seconds":7.32,"lufs":-21.42},{"utc":"2027-01-02T13:10:46.2574789Z","name":"pebble-repair-9c34dfc21db3.mp3","seconds":11.424,"lufs":-21.48},{"utc":"2027-01-02T13:10:49.6530561Z","name":"ripple-repair-c97bf4b23951.mp3","seconds":16.704,"lufs":-21.69},{"utc":"2027-01-02T13:10:52.2887803Z","name":"pebble-repair-643892b8ad7f.mp3","seconds":8.808,"lufs":-21.79},{"utc":"2027-01-02T13:10:54.8276491Z","name":"pebble-repair-9cab3716bd9d.mp3","seconds":7.176,"lufs":-21.71},{"utc":"2027-01-02T13:10:57.1042435Z","name":"pebble-repair-3d26de7dd569.mp3","seconds":5.784,"lufs":-21.51},{"utc":"2027-01-02T13:10:59.2024764Z","name":"pebble-repair-d201d0915b8f.mp3","seconds":4.584,"lufs":-22.1},{"utc":"2027-01-02T13:11:01.6171477Z","name":"ripple-repair-4af0a34edc80.mp3","seconds":7.656,"lufs":-21.44},{"utc":"2027-01-02T13:11:04.0867270Z","name":"ripple-repair-ecd24503fe38.mp3","seconds":8.304,"lufs":-21.44},{"utc":"2027-01-02T13:11:06.1755299Z","name":"ripple-repair-c534c40217d0.mp3","seconds":4.872,"lufs":-21.42},{"utc":"2027-01-02T13:11:08.9573433Z","name":"tansy-repair-6df5b0d04c92.mp3","seconds":7.34,"lufs":-21.44},{"utc":"2027-01-02T13:11:11.7084672Z","name":"tansy-repair-4ee39eadf4b8.mp3","seconds":7.602,"lufs":-21.43}]''')
+          expected={e["name"]:e for e in evidence}
+          tasks=[r for r in rows if r["name"] in expected]
+          assert len(tasks)==15
+          tmp=Path(os.environ["RUNNER_TEMP"])/"story-voice-refresh"
+          raw=tmp/"raw"; final=tmp/"final"; raw.mkdir(parents=True,exist_ok=True); final.mkdir(parents=True,exist_ok=True)
+          rendered=[]; errors=[]; attempted=[]
+          def persist():
+              m={"source_commit":os.environ["FROZEN_SOURCE_COMMIT"],"mode":"read-only history recovery", "previous_run":53301911216, "planned_names":[r["name"] for r in tasks], "rendered":rendered,"attempted":attempted,"errors":errors,"no_new_generation":True}
+              p=final/"manifest.json.tmp";p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf8");p.replace(final/"manifest.json")
+          persist()
+          def ff(*args):
+              p=subprocess.run(["ffmpeg","-hide_banner","-nostdin","-y",*args],capture_output=True)
+              if p.returncode: raise RuntimeError("FFmpeg mastering or decode failed.")
+              return p.stderr.decode(errors="replace")
+          def measure(path):
+              log=ff("-i",str(path),"-af","loudnorm=I=-21:TP=-3:LRA=7:print_format=json","-f","null","-")
+              m=re.findall(r"\{[^{}]+\}",log)
+              values=json.loads(m[-1])
+              for k in ("input_i","input_tp","input_lra","input_thresh","target_offset"):
+                  if not math.isfinite(float(values[k])): raise RuntimeError("Non-finite measured audio.")
+              return values
+          def duration(path):
+              p=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(path)],capture_output=True,check=True)
+              return float(p.stdout)
+          def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+          def master(r,body,cost):
+              cfg=profiles[r["speaker"]]
+              original=raw/r["name"]; original.write_bytes(body)
+              pre=raw/(r["name"]+".wav")
+              filt=[]
+              if cfg["pitch"]!=1 or cfg["tempo"]!=1:
+                  filt.append("rubberband=pitch="+str(cfg["pitch"])+":tempo="+str(cfg["tempo"])+":formant=shifted")
+              if cfg.get("compressor"): filt.append(cfg["compressor"])
+              a=["-i",str(original)]
+              if filt: a+=["-af",",".join(filt)]
+              ff(*a,"-ar",str(cfg["sampleRate"]),"-ac","1",str(pre))
+              m=measure(pre)
+              norm="loudnorm=I=-21:TP=-3:LRA=7:measured_I="+m["input_i"]+":measured_TP="+m["input_tp"]+":measured_LRA="+m["input_lra"]+":measured_thresh="+m["input_thresh"]+":offset="+m["target_offset"]+":linear=true"
+              out=final/r["name"]
+              ff("-i",str(pre),"-af",norm,"-ar",str(cfg["sampleRate"]),"-ac","1","-codec:a","libmp3lame","-b:a","96k",str(out))
+              a=measure(out); sec=duration(out)
+              if not (0.25<sec<35 and -25<float(a["input_i"])<-17 and float(a["input_tp"])<=-1.5):
+                  out.unlink(missing_ok=True)
+                  raise RuntimeError("Master outside bounded signal range.")
+              # Final mono MP3 was independently decoded to loudness/peak and duration.
+              return dict(r,original_sha256=digest(original),sha256=digest(out),seconds=round(sec,3),lufs=float(a["input_i"]),dbtp=float(a["input_tp"]),bytes=out.stat().st_size,post_pitch=cfg["pitch"],post_tempo=cfg["tempo"],sample_rate=cfg["sampleRate"],voice_fingerprint=cfg["fp"],provider_cost=cost)
+          
+          def epoch(s): return datetime.datetime.fromisoformat(s.replace("Z","+00:00")).timestamp()
+          def fetch_audio(hist_id):
+              if not re.fullmatch(r"[A-Za-z0-9_-]{8,100}",hist_id): raise RuntimeError("Unexpected history item ID shape.")
+              req=urllib.request.Request("https://api.elevenlabs.io/v1/history/"+urllib.parse.quote(hist_id,safe="")+"/audio",headers={"xi-api-key":key,"Accept":"audio/mpeg"})
+              try:
+                  with opener.open(req,timeout=50) as resp:
+                      if not resp.headers.get("Content-Type","").startswith("audio/"): raise RuntimeError("Unexpected non-audio history response.")
+                      body=resp.read(10_000_001)
+                      if len(body)>10_000_000: raise RuntimeError("Stored audio exceeded bounded size.")
+                      return body
+              except urllib.error.HTTPError as e: raise RuntimeError("Provider HTTP status "+str(e.code)) from None
+              except urllib.error.URLError: raise RuntimeError("Provider transport failed.") from None
+          
+          try:
+              if not key: raise RuntimeError("Scoped provider key unavailable; no calls made.")
+              low=int(epoch("2027-01-02T13:10:33Z"))
+              high=int(epoch("2027-01-02T13:11:13Z"))
+              # Only the original failed run's exact TTS model and 40-second session window.
+              q={"source":"TTS","model_id":"eleven_multilingual_v2","date_after_unix":str(low),"date_before_unix":str(high),"page_size":"30"}
+              page=api("/v1/history?"+urllib.parse.urlencode(q))
+              if page.get("has_more"): raise RuntimeError("History window not uniquely bounded; no audio fetched.")
+              selected={}
+              for r in tasks:
+                  e=expected[r["name"]]; end=epoch(e["utc"])
+                  cfg=profiles[r["speaker"]]
+                  matches=[item for item in page.get("history",[]) if item.get("text")==r["spoken"] and item.get("model_id")=="eleven_multilingual_v2" and item.get("source")=="TTS" and item.get("voice_category")=="premade" and fp(str(item.get("voice_id","")))==cfg["fp"] and low<=item.get("date_unix",0)<=end+1 and end-item.get("date_unix",0)<12]
+                  if len(matches)!=1: raise RuntimeError("Exact prior history identity unavailable for "+r["name"]+". No audio fetched.")
+                  item=matches[0]
+                  settings=item.get("settings")
+                  if isinstance(settings,dict):
+                      for k,v in cfg["settings"].items():
+                          if k in settings and settings[k]!=v: raise RuntimeError("Stored voice settings differ for "+r["name"]+".")
+                  selected[r["name"]]=item
+              if len({v["history_item_id"] for v in selected.values()})!=len(tasks): raise RuntimeError("History identifiers not unique; no audio fetched.")
+              print("Verified 15 exact prior history entries without reading or logging unrelated text.",flush=True)
+              for r in tasks:
+                  item=selected[r["name"]];attempted.append(r["name"]);persist()
+                  time.sleep(2)
+                  body=fetch_audio(item["history_item_id"])
+                  cost=item.get("character_count_change_to",0)-item.get("character_count_change_from",0)
+                  asset=master(r,body,cost)
+                  source=expected[r["name"]]
+                  if abs(asset["seconds"]-source["seconds"])>0.1 or abs(asset["lufs"]-source["lufs"])>0.25:
+                      (final/r["name"]).unlink(missing_ok=True)
+                      raise RuntimeError("Recovered master differs from original measured signal; stop.")
+                  asset["history_recovery"]=True
+                  rendered.append(asset);persist()
+                  print("Recovered "+r["name"]+" "+str(asset["seconds"])+"s, "+str(asset["lufs"])+" LUFS.",flush=True)
+          except Exception as exc:
+              errors.append(str(exc) if isinstance(exc,RuntimeError) else "Recovery stopped without disclosing provider response.")
+          finally:
+              names={r["name"] for r in rendered}
+              for f in final.glob("*.mp3"):
+                  if f.name not in names: f.unlink()
+              persist()
+              print("Recovered "+str(len(rendered))+" of 15 exact prior assets; no new provider speech requests.",flush=True)
+          PY
+      - name: Encrypt final masters and manifest for transfer
+        if: always()
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          if test ! -f story-voice-refresh/final/manifest.json; then echo "No manifest, no transfer."; exit 1; fi
+          cat > voice-recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIELTCCApWgAwIBAgIUTC3upIgCChbkyTzSLjAHtDdLaKkwDQYJKoZIhvcNAQEL
+          BQAwJjEkMCIGA1UEAwwbRXZlcmhvcm4gcGxheXRocm91Z2ggcmVjYXN0MB4XDTI3
+          MDEwMjExMDUwNFoXDTI3MDEwNDExMDUwNFowJjEkMCIGA1UEAwwbRXZlcmhvcm4g
+          cGxheXRocm91Z2ggcmVjYXN0MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKC
+          AYEAzOPSkRss6hknECRsWDt93KuUillBBSXhCW8fflhogVcd47iD/lI3v+fMSX5c
+          Ky1xOyFNzC7T9BhIZSg6znMU5Zq1WLt7BEnd0f0Rg3Kf2zUOdxs2XtI/V48f75JX
+          Ps9YdAtR07ales8nLfkVHxqTQUHVS6y9vJiCaGTNYUGjWsfafJG4mn5anLT+MLBr
+          BvfJu6LkBxh4Th/PQrFb6lvu7flzfyeD1fXiz+a8GVmRJNCg1kqBn2UlwjhzrbCe
+          8M2b8QsUM68IeRpytVDhYysdwJvBpQ7E5Tj2eFTnirXGFF5VsVlKok2UFlvKhmlJ
+          2hdyyhA0lVi5ng0nyscABmS0O0ymTXPNzqxIctf03RNI4pS0a40j6pVLnpYJoUxX
+          pr57cSzylFzDarv9StBsobz0GkNPRlSB0KwZ3dJmzZUH3tlotA2tGJBAGYIpTkrO
+          27M/kfWWSaPlTGpwTvnx6xtjdsmobMui+0/zZUiqvhyxGwMsXh30nwanTifW4oV+
+          wmzDAgMBAAGjUzBRMB0GA1UdDgQWBBTODFiwalf2TaQeCCpnJ/S2wpuZADAfBgNV
+          HSMEGDAWgBTODFiwalf2TaQeCCpnJ/S2wpuZADAPBgNVHRMBAf8EBTADAQH/MA0G
+          CSqGSIb3DQEBCwUAA4IBgQC0QRmeft5ZeYmJK9hoNxl0jprh+j/UM8/oDIZbGE1L
+          WKlpdZBRLV3Ilzyijgy7k7vbJGne/k0FIKxxTmoKQWRsWNZ1mZmEABgMvia31vOV
+          ullyLirHOpuKoKzjhnJdEDuDpjHi8YYVEo1Q1mfWsvDqpNW2035ouT82I+ABRw2O
+          YrOvbdoKEdIEme+phncaNkOpPkeVlfyp5caXfk8wDL0eTZ+ebEAvbBMUTkcPbpx2
+          MZWYpWhiiOHvTO7ROYnAXVqBtMtMlk3DFAMTU1s+T/PINmLgUNCPQZch79Yb+9rY
+          0QMu1HXXwk/afGxyl1KBccUKrCEu8D4D089PIHSWS6wNbcGrewZfv99wNWhlM9H3
+          sy2FK9NU+26070FfDi77YG3xv5WKhYqe27l9y5fF58v++CKH9vVlX8PCkn69Y0kq
+          8iTVIh5wIHwJcd0I1tSeOzxYfjznd+sWLAWQtT5v6Eaabgk8zdA8L9up21UyTl7D
+          bnI5qPMjGi99iFbdEUW52Q4=
+          -----END CERTIFICATE-----
+          PEM
+          tar -C story-voice-refresh/final -cf story-voice-refresh-final.tar .
+          openssl cms -encrypt -aes-256-cbc -binary -in story-voice-refresh-final.tar -outform DER -out story-voice-refresh-final.der voice-recipient.pem
+          rm -f story-voice-refresh-final.tar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: story-voice-history-recovery-encrypted
+          path: ${{ runner.temp }}/story-voice-refresh-final.der
+          if-no-files-found: error
+          retention-days: 1
