@@ -7,6 +7,6 @@
   "branch": "agent/world-wp08b-whispering-woods",
   "prNumber": 457,
   "baseMainSha": "cd53762fcba41637513f64201dd704856dd32d91",
-  "updatedOn": "2027-01-01",
-  "note": "WP08A, Woods, Moonflower Glade and Hollow Tree Nook visually approved. Positive Cottage and Sunbeam Village feedback. Draft #457 includes #453 and main #474. Shop draft checks passed on 725e700a in run 53128030348 after the WebKit retry. Western Rainbow Meadow, the windmill approach, Rainbow Pond and The Mane Attraction in review. Use ?diagnostics=1&visit=salon&tour=salon on the Everhorn preview. Next, the remaining Meadow routes, den, picnic hill, disc lawns, race approach and Brook connection. Continue checking labels, hoof contact, collisions, motion and touch. Physical tablet review, full CI and production approval remain open. Dot owns Story House."
+  "updatedOn": "2027-01-02",
+  "note": "WP08A, Woods, Moonflower Glade and Hollow Tree Nook visually approved. Positive Cottage and Sunbeam Village feedback. Draft #457 includes #453 and main #474. Shop draft checks passed on 725e700a after the WebKit retry. Western Meadow and The Mane Attraction received positive feedback. Rainbow Meadow fairways and falls in review, including picnic themes, Disc practice and pitch, race approach and the Brook crossing. On the Everhorn preview use ?diagnostics=1&visit=meadow. Next, Starlight Beach. Continue checking labels, hoof contact, collisions, motion and touch. Physical tablet review, full CI and production approval remain open. Dot owns Story House."
 }

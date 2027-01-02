@@ -31,6 +31,24 @@ describe('Rainbow Meadow paintings', () => {
     }
   });
 
+  it('covers all picnic themes, boundary spans and gorge formations in the Meadow texture', () => {
+    const { boundaries, crystalBrookGatewayArea: gorge } = RAINBOW_MEADOW_LAYOUT;
+    for (const prop of ['bun', 'card', 'trail-flag', 'butterfly-1', 'glint'])
+      expect(meadow).toHaveProperty(prop);
+    for (const theme of ['sunshine', 'moonflower', 'rainbow']) {
+      for (const prop of ['blanket', 'bunting', 'pillow', 'bouquet'])
+        expect(meadow).toHaveProperty(prop + '-' + theme);
+    }
+    for (const rock of [...boundaries.crystalRocks, ...gorge.rocks])
+      expect(meadow).toHaveProperty('crag-' + rock.kind);
+    for (const rail of boundaries.raceFence)
+      expect(meadow).toHaveProperty('rail-' + (rail.x2 - rail.x1 + 28));
+    expect(meadow['spray-light'].sourceSize.h).toEqual(gorge.waterfall.height + 72);
+    expect(meadow.basin.sourceSize.h * 2 + 880).toBeGreaterThanOrEqual(
+      RAINBOW_MEADOW_LAYOUT.bounds.height,
+    );
+  });
+
   it('keeps the salon wall aligned with the walkable room and the mirrors behind it', () => {
     expect(salon.salon.sourceSize).toEqual({ w: 1280, h: 720 });
     expect(salon.glass.sourceSize.w).toBeLessThan(310);

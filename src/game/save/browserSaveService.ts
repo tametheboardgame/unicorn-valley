@@ -14,6 +14,10 @@ class BrowserSaveService extends SaveService {
 let browserSaveService: SaveService | null = null;
 
 // This reference is set only inside the page-local repository branch below.
+let meadowPreview: SaveService | null = null;
+export function getMeadowPreviewService() {
+  return meadowPreview;
+}
 let flowerPreview: SaveService | null = null;
 export function getFlowerPreviewService() {
   return flowerPreview;
@@ -31,6 +35,7 @@ function createService(): SaveService {
   const location = globalThis.location;
   if (location && (import.meta.env.DEV || isPagesPreviewHost(location.hostname))) {
     const query = new URLSearchParams(location.search);
+    const meadow = query.get('visit') === 'meadow' && !query.has('scene');
     const tour =
       (query.get('visit') === 'homes' ||
         query.get('visit') === 'woods' ||
@@ -49,7 +54,17 @@ function createService(): SaveService {
       query.get('visit') === 'bag' && (!query.has('scene') || query.get('scene') === 'meadow');
     if (
       query.get('diagnostics') === '1' &&
-      (tour || coral || bakery || salon || earnings || grotto || bag || flowers || garden || cove)
+      (tour ||
+        meadow ||
+        coral ||
+        bakery ||
+        salon ||
+        earnings ||
+        grotto ||
+        bag ||
+        flowers ||
+        garden ||
+        cove)
     ) {
       let data: string | null = null;
       const service = new BrowserSaveService({
@@ -61,6 +76,7 @@ function createService(): SaveService {
           data = null;
         },
       });
+      if (meadow) meadowPreview = service;
       if (flowers) flowerPreview = service;
       const save = service.createNewGame();
       if (earnings) {
@@ -82,7 +98,7 @@ function createService(): SaveService {
           'memory:economy-reward:completed:quest:coral-shells-with-stories',
         );
       }
-      if (salon) save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 6;
+      if (salon || meadow) save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 6;
       if (bakery) {
         save.inventory.itemQuantities['item:honey-oat-loaf'] = 3;
         save.inventory.itemQuantities['item:moonrise-baguette'] = 1;

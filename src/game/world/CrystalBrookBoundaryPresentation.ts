@@ -58,15 +58,24 @@ function ledge(p: InteriorBrush, kind: CrystalBrookBoundaryRockKind) {
   }
 }
 
+export function brookLedge(
+  scene: Phaser.Scene,
+  kind: CrystalBrookBoundaryRockKind,
+  rock: { x: number; y: number; width: number; height: number; angle: number },
+  depth: number,
+) {
+  return brookArt(scene)('ledge-' + kind, rock.x, rock.y, 210, 138, (p) => ledge(p, kind), depth)
+    .setDisplaySize(rock.width, rock.height)
+    .setAngle(rock.angle);
+}
+
 export function createCrystalBrookBoundaryPresentation(scene: Phaser.Scene): void {
-  const place = brookArt(scene);
   for (const rock of CRYSTAL_BROOK_BOUNDARY_ROCKS) {
     // Keep the east rock layer between the trunks and overhead crowns.
     const depth =
       rock.x >= 3310 && rock.y >= 250 ? 6.05 : worldDepthForY(rock.y + rock.height * 0.42, 0.18);
-    place('ledge-' + rock.kind, rock.x, rock.y, 210, 138, (p) => ledge(p, rock.kind), depth)
-      .setDisplaySize(rock.width, rock.height)
-      .setAngle(rock.angle)
-      .setName('crystal-brook:boundary:rock:' + rock.kind + ':' + rock.id);
+    brookLedge(scene, rock.kind, rock, depth).setName(
+      'crystal-brook:boundary:rock:' + rock.kind + ':' + rock.id,
+    );
   }
 }

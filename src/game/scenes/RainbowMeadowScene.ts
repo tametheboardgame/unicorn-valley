@@ -651,23 +651,17 @@ export class RainbowMeadowScene extends Phaser.Scene {
     const { x, y } = feature.position;
     const signX = x + 138;
     const signY = y + 48;
-    const postDepth = worldDepthForY(signY + 92, 0.18);
-
-    this.add
-      .rectangle(signX, signY + 72, 18, 150, 0x765442, 1)
+    const postDepth = worldDepthForY(signY + 135);
+    meadowPicture(this, signX, signY + 72, 'upright')
+      .setDisplaySize(44, 150)
       .setName('rainbow-meadow:rainbow-run-wayfinding-post')
-      .setStrokeStyle(3, 0x5f4538, 0.88)
       .setDepth(postDepth);
-
-    this.add
-      .rectangle(signX, signY, 210, 72, 0xf2dfad, 1)
+    meadowPicture(this, signX, signY, 'signboard')
       .setName('rainbow-meadow:rainbow-run-hub-sign')
-      .setStrokeStyle(5, 0x765442, 1)
       .setDepth(postDepth + 0.08);
-
     this.add
       .text(signX, signY, 'RAINBOW RUN\nRace Hub  ↑', {
-        color: '#604f63',
+        color: '#fff7d3',
         fontFamily: 'system-ui, sans-serif',
         fontSize: '16px',
         fontStyle: 'bold',
@@ -677,21 +671,9 @@ export class RainbowMeadowScene extends Phaser.Scene {
       .setName('rainbow-meadow:rainbow-run-wayfinding-text')
       .setOrigin(0.5)
       .setDepth(postDepth + 0.12);
-
-    const verge = this.add
-      .graphics()
+    meadowPicture(this, signX, signY + 139, 'spray')
       .setName('rainbow-meadow:rainbow-run-wayfinding-verge')
-      .setDepth(postDepth - 0.04);
-    for (const [offsetX, colour] of [
-      [-32, 0xf3a2c0],
-      [0, 0xffdd7e],
-      [28, 0x91cde0],
-    ] as const) {
-      verge.fillStyle(0x62955f, 0.76);
-      verge.fillRect(signX + offsetX - 2, signY + 130, 4, 24);
-      verge.fillStyle(colour, 0.92);
-      verge.fillCircle(signX + offsetX, signY + 123, 7);
-    }
+      .setDepth(postDepth + 0.14);
   }
 
   private createMeadowFlowers(): void {

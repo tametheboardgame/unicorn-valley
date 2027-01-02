@@ -9,6 +9,14 @@ import { RAINBOW_MEADOW_LAYOUT, RAINBOW_MEADOW_MAP } from './RainbowMeadowMap';
 const PLAYER_CLEARANCE = 42;
 
 describe('Rainbow Meadow map', () => {
+  it('keeps Maple and her name between the two picnic hosts along the whole walk', () => {
+    const { mapleWaypoints, marigold, nova } = RAINBOW_MEADOW_LAYOUT.picnicHill;
+    for (const stop of mapleWaypoints) {
+      expect(stop.x - marigold.x).toBeGreaterThanOrEqual(100);
+      expect(nova.x - stop.x).toBeGreaterThanOrEqual(100);
+    }
+  });
+
   it('keeps the village, Race Hub gateway, Crystal Brook and discoveries reachable', () => {
     expect(
       isPointInsideWalkableBounds(
@@ -87,4 +95,16 @@ describe('Rainbow Meadow map', () => {
       expect(spot.position.x).toBeLessThan(raceHubGateway.position.x - 300);
     }
   });
+});
+
+it('blocks all four Disc sign legs but leaves the gap and both approaches open', () => {
+  const { sign, approach, practice } = RAINBOW_MEADOW_LAYOUT.rainbowDisc;
+  const blocked = (x: number, y: number, clearance = PLAYER_CLEARANCE) =>
+    isPointBlocked({ x, y }, RAINBOW_MEADOW_MAP.colliders, clearance);
+  for (const post of [sign, practice.sign]) {
+    for (const direction of [-1, 1])
+      expect(blocked(post.x + post.legOffset * direction, post.y + 108, 0)).toBe(true);
+    for (let dy = 52; dy <= 165; dy += 4) expect(blocked(post.x, post.y + dy)).toBe(false);
+  }
+  for (const p of [approach, practice.approach]) expect(blocked(p.x, p.y)).toBe(false);
 });

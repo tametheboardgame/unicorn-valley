@@ -1,3 +1,6 @@
+import { fairwayPlates, verges } from './fairways.mjs';
+import { picnicPlates } from './picnic.mjs';
+import { gorgePlates } from './gorge.mjs';
 import { avenues } from './sunpaths.mjs';
 import { bow } from './atelier.mjs';
 import { scissors } from './salon.mjs';
@@ -305,12 +308,17 @@ function butterfly(b, c) {
 
 export function plates(_, __, layout) {
   return [
+    ...fairwayPlates(),
+    ...picnicPlates(),
+    ...gorgePlates(layout.gorge),
     [
       'paths',
       1700,
       1050,
-      (b) =>
-        avenues(b, { map: layout.bounds, districts: [], structuralPaths: layout.structuralPaths }),
+      (b) => {
+        avenues(b, { map: layout.bounds, districts: [], structuralPaths: layout.structuralPaths });
+        verges(b, layout);
+      },
     ],
     ['district', 160, 160, (b) => b.glow(80, 80, 80, '#fff6ac78')],
     ['salon-front', 368, 332, salon],
