@@ -1,0 +1,217 @@
+{
+  "source_commit": "bb8599594e305c0743cefc230468e8879f3a4cdd",
+  "generation_workflow_runs": [53326326329, 53326647555],
+  "planned": [
+    {
+      "speaker": "race-announcer",
+      "spoken": "WINNER!",
+      "name": "race-announcer-winner-stinger-take2-20270102.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-winner-stinger-take2-20270102.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "WINNER!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "What a lovely picnic! Fancy learning to race? Shall we meet at Rainbow Run Race Hub?",
+      "name": "nova-repair-a14529d19ac0.mp3",
+      "bindings": [
+        {
+          "kind": "choice",
+          "speakerId": "character:nova",
+          "text": "What a lovely picnic! Fancy learning to race? Shall we meet at Rainbow Run Race Hub?"
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicPrompt"],
+      "estimate": 84,
+      "path": "public/audio/voice/nova/nova-repair-a14529d19ac0.mp3",
+      "source": "src/game/story/NovaStoryCopy.ts"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "Brilliant! I’ll head to the race hub. Follow whenever you’re ready, and I’ll teach you there.",
+      "name": "nova-repair-23c3a0087067.mp3",
+      "bindings": [
+        {
+          "kind": "choice-follow-up",
+          "speakerId": "character:nova",
+          "text": "Brilliant! I’ll head to the race hub. Follow whenever you’re ready, and I’ll teach you there."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicYes"],
+      "estimate": 93,
+      "path": "public/audio/voice/nova/nova-repair-23c3a0087067.mp3",
+      "source": "src/game/story/NovaStoryCopy.ts"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "No rush. Let’s enjoy the picnic a bit longer. Just ask me when you’re ready.",
+      "name": "nova-repair-5cfa13bc4c86.mp3",
+      "bindings": [
+        {
+          "kind": "choice-follow-up",
+          "speakerId": "character:nova",
+          "text": "No rush. Let’s enjoy the picnic a bit longer. Just ask me when you’re ready."
+        }
+      ],
+      "sources": ["NovaStoryCopy.picnicNo"],
+      "estimate": 76,
+      "path": "public/audio/voice/nova/nova-repair-5cfa13bc4c86.mp3",
+      "source": "src/game/story/NovaStoryCopy.ts"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "You finished Sunrise Sprint! Crystal Cascade is open at Crystal Cup Raceway in Crystal Brook. Or stay and try the other Meadow races.",
+      "name": "nova-repair-5af4f2956b78.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "You finished Sunrise Sprint! Crystal Cascade is open at Crystal Cup Raceway in Crystal Brook. Or stay and try the other Meadow races."
+        }
+      ],
+      "sources": ["NovaStoryCopy.sunriseComplete"],
+      "estimate": 133,
+      "path": "public/audio/voice/nova/nova-repair-5af4f2956b78.mp3",
+      "source": "src/game/story/NovaStoryCopy.ts"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "Ah, Clover’s map! A race with no finish line sounds lovely. Start with the flag beside Rainbow Pond, then head to Picnic Hill and Windmill Lookout.",
+      "name": "nova-repair-8af0c8f883ac.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "Ah, Clover’s map! A race with no finish line sounds lovely. Start with the flag beside Rainbow Pond, then head to Picnic Hill and Windmill Lookout."
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[0]"],
+      "estimate": 147,
+      "path": "public/audio/voice/nova/nova-repair-8af0c8f883ac.mp3",
+      "source": "src/game/story/NovaStoryCopy.ts"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "Find the first untimed flag beside Rainbow Pond. Take your time!",
+      "name": "nova-repair-ce354a7b721f.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "Find the first untimed flag beside Rainbow Pond. Take your time!"
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[1]"],
+      "estimate": 64,
+      "path": "public/audio/voice/nova/nova-repair-ce354a7b721f.mp3",
+      "source": "src/game/story/NovaStoryCopy.ts"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "The next flag is on Picnic Hill, near our picnic spot.",
+      "name": "nova-repair-b03e30e72ddd.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "The next flag is on Picnic Hill, near our picnic spot."
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[2]"],
+      "estimate": 54,
+      "path": "public/audio/voice/nova/nova-repair-b03e30e72ddd.mp3",
+      "source": "src/game/story/NovaStoryCopy.ts"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "The last flag is beneath Windmill Lookout. Come and tell me what you noticed afterwards.",
+      "name": "nova-repair-17ed131cd522.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "The last flag is beneath Windmill Lookout. Come and tell me what you noticed afterwards."
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[3]"],
+      "estimate": 88,
+      "path": "public/audio/voice/nova/nova-repair-17ed131cd522.mp3",
+      "source": "src/game/story/NovaStoryCopy.ts"
+    },
+    {
+      "speaker": "nova",
+      "spoken": "You followed the whole route, just for fun! Here’s a Friendship Route Pennant from Clover and me. I hope you noticed something wonderful.",
+      "name": "nova-repair-c2170fda898c.mp3",
+      "bindings": [
+        {
+          "kind": "short",
+          "speakerId": "character:nova",
+          "text": "You followed the whole route, just for fun! Here’s a Friendship Route Pennant from Clover and me. I hope you noticed something wonderful."
+        }
+      ],
+      "sources": ["NovaStoryCopy.clover[4]"],
+      "estimate": 137,
+      "path": "public/audio/voice/nova/nova-repair-c2170fda898c.mp3",
+      "source": "src/game/story/NovaStoryCopy.ts"
+    }
+  ],
+  "shipped": [
+    {
+      "speaker": "race-announcer",
+      "spoken": "WINNER!",
+      "name": "race-announcer-winner-stinger-take2-20270102.mp3",
+      "path": "public/audio/voice/race-announcer/race-announcer-winner-stinger-take2-20270102.mp3",
+      "bindings": [
+        {
+          "speakerId": "resident:race-announcer",
+          "kind": "legacy-npc-feedback",
+          "text": "WINNER!"
+        }
+      ],
+      "source": "src/game/racing/PodiumAnnouncer.ts",
+      "original_sha256": "0481367e66300246c661fdd08cf1ec2e6fe2a5e6ab5651d8d68501a2e28291c3",
+      "sha256": "e45aba0bd4b7092abf47a54d3e2be526122a4dbfabf3b172d1c3cc0d2be2d114",
+      "seconds": 1.008,
+      "lufs": -21.47,
+      "dbtp": -6.41,
+      "bytes": 12429,
+      "post_pitch": 1,
+      "post_tempo": 1,
+      "sample_rate": 48000,
+      "voice_fingerprint": "41ceeceb352c56d5fd945d9050cd44abb712405409bb4cbef67d14140ceba0eb",
+      "provider_cost": 3,
+      "local_mastering_adjustment": null
+    }
+  ],
+  "selected_actors": {
+    "race-announcer": {
+      "fingerprint": "41ceeceb352c56d5fd945d9050cd44abb712405409bb4cbef67d14140ceba0eb",
+      "stock_name": "Brian - Deep, Resonant and Comforting",
+      "settings": {
+        "stability": 0.26,
+        "similarity_boost": 0.73,
+        "style": 0.86,
+        "use_speaker_boost": true,
+        "speed": 0.99
+      },
+      "pitch": 1,
+      "tempo": 1,
+      "previously_used_stock": true,
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "guard_cap": 100,
+  "original_technical_lost": {
+    "seconds": 0.768,
+    "lufs": -21.48,
+    "reason": "Previous recipient private key lost during cloud executor reset before encrypted transfer; no repeated accepted take. Distinct final stock and expression used."
+  },
+  "deferred_actors": ["nova"],
+  "nova_exact_stock_status": "Original locked fingerprint not available in stock list or direct exact metadata; nine captions are text-only. No Nova provider calls."
+}

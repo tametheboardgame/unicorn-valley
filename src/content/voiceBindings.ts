@@ -1592,6 +1592,11 @@ export const CHOICE_VOICE_BINDINGS: readonly (VoiceBinding & {
 
 export const LEGACY_NPC_VOICE_BINDINGS: readonly VoiceBinding[] = [
   {
+    speakerId: 'resident:race-announcer',
+    text: 'WINNER!',
+    path: '/audio/voice/race-announcer/race-announcer-winner-stinger-take2-20270102.mp3',
+  },
+  {
     speakerId: 'resident:sage',
     text: 'Rooks travel in straight lines: up, down, left or right.',
     path: '/audio/voice/sage/sage-legacy-eb563de97c8e.mp3',

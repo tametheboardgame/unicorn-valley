@@ -1,10 +1,10 @@
 import { walkThroughDoor } from '../support/walkThroughDoor';
-import { PODIUM_LINES, PODIUM_ANNOUNCER_ID } from '../../src/game/racing/PodiumAnnouncer';
 import {
-  expectNewCastVoice,
-  expectNewCastVoiceStopped,
-  traceNewCastVoice,
-} from '../support/newCastVoice';
+  expectWinnerVoice,
+  expectNoWinnerVoice,
+  expectWinnerVoiceStopped,
+  traceWinnerVoice,
+} from '../support/winnerVoice';
 import { pointerWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
@@ -398,7 +398,7 @@ test.describe('the Meadow Cup on a touch tablet', () => {
     page,
   }) => {
     test.setTimeout(90_000);
-    await traceNewCastVoice(page);
+    await traceWinnerVoice(page);
     const hub = 'RainbowRunEntryScene';
     const board = 'r6.5-wp12-rainbow-cup-overlay';
     let save = createDefaultSave();
@@ -468,21 +468,16 @@ test.describe('the Meadow Cup on a touch tablet', () => {
       ({ name, visible }) => name === 'race-announcer-caption' && visible,
     );
     expect(announcement).toHaveLength(1);
-    const spoken = Object.values(PODIUM_LINES).find((line) => announcement[0].text?.includes(line));
-    if (!spoken) throw Error('Expected exact Cup announcer caption');
-    const voice = await expectNewCastVoice(
-      page,
-      PODIUM_ANNOUNCER_ID,
-      spoken,
-      'legacy-npc-feedback',
-    );
+    expect(announcement[0].text).toContain('WINNER!');
+    const voice = await expectWinnerVoice(page);
     expect(announcement[0].text).toMatch(/Cup winner(s)?: You/);
     await expect(page.locator('[data-race-mobile-controls]')).toBeHidden();
     await expect(pause).toBeHidden();
     // An input queued before the deck was hidden must not pause the ceremony.
     await pause.dispatchEvent('click');
     await waitForNamedObject(page, hub, 'world-player-unicorn');
-    await expectNewCastVoiceStopped(page, voice);
+    await expectWinnerVoiceStopped(page, voice);
+    await expectNoWinnerVoice(page, voice ? 1 : 0);
     const player = (await sceneSnapshot(page, hub)).objects.find(
       ({ name }) => name === 'world-player-unicorn',
     );

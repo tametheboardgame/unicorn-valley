@@ -1,19 +1,10 @@
 import type Phaser from 'phaser';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 
-/** Exact authored scripts for a future approved announcer recording. Names are
+/** Exact authored winning stinger for the short announcer recording. Names are
  * presented in UI only; an arbitrary player name is never sent to speech. */
 export const PODIUM_ANNOUNCER_ID = 'resident:race-announcer';
-export const PODIUM_LINES = {
-  win: 'And the winner is... you! What a spectacular finish!',
-  second: 'A huge cheer for our winner! And you take second place. Brilliant racing!',
-  third: 'A huge cheer for our winner! And you take third place. Wonderful racing!',
-  finish: 'A huge cheer for our winner! Well raced, everyone!',
-  cup: 'And the Cup winner is... you! What a magnificent championship!',
-  cupTie: 'We have joint Cup champions! A huge cheer for our winners!',
-  grandFinal: 'And the Grand Final winner is... you! Champion of the Valley!',
-  practiceWin: 'And the winner is... you! What a spectacular practice finish!',
-} as const;
+export const PODIUM_LINES = { win: 'WINNER!' } as const;
 
 export interface PodiumAnnouncement {
   /** Exact subtitle and later voice binding. */
@@ -39,25 +30,13 @@ function placeLabel(place: number): string {
 
 export function competitivePodiumAnnouncement(
   standings: readonly CompetitiveStanding[],
-  mode: 'race' | 'grand-final' | 'practice' = 'race',
+  _mode: 'race' | 'grand-final' | 'practice' = 'race',
 ): PodiumAnnouncement | null {
   const player = standings.find((row) => row.isPlayer);
   const winner = standings.find((row) => row.place === 1);
-  if (!player?.finished || !winner?.finished || !Number.isInteger(player.place) || player.place < 1)
-    return null;
-  const speech = winner.isPlayer
-    ? mode === 'grand-final'
-      ? PODIUM_LINES.grandFinal
-      : mode === 'practice'
-        ? PODIUM_LINES.practiceWin
-        : PODIUM_LINES.win
-    : player.place === 2
-      ? PODIUM_LINES.second
-      : player.place === 3
-        ? PODIUM_LINES.third
-        : PODIUM_LINES.finish;
+  if (!player?.finished || !winner?.finished || !winner.isPlayer || player.place !== 1) return null;
   return {
-    speech,
+    speech: PODIUM_LINES.win,
     result: `Winner: ${winner.isPlayer ? 'You' : winner.name} · Your place: ${placeLabel(player.place)}`,
   };
 }
@@ -70,7 +49,7 @@ export function cupPodiumAnnouncement(
   const winners = standings.filter((row) => row.rank === 1);
   if (!complete || !player || player.rank !== 1 || !winners.length) return null;
   return {
-    speech: winners.length > 1 ? PODIUM_LINES.cupTie : PODIUM_LINES.cup,
+    speech: PODIUM_LINES.win,
     result: `${winners.length > 1 ? 'Cup winners' : 'Cup winner'}: ${winners.map((r) => r.name).join(', ')}`,
   };
 }
@@ -109,7 +88,7 @@ export class PodiumSpeechDelivery {
 }
 
 /** Scope to a real result container; speech obeys existing local voice settings.
- * No speech assets are added before the announcer identity has been approved. */
+ * Unavailable speech remains a text-only win caption, without stale voice. */
 export function mountPodiumAnnouncement(
   scene: Phaser.Scene,
   root: Phaser.GameObjects.Container,
