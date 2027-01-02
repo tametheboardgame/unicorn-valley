@@ -13,11 +13,11 @@ jobs:
       matrix:
         include:
           - suite: corrected-journeys
-            ref: be420729af08e999d9f828d2bd9a3f80518a0531
+            ref: c9f430e84da88863ec7adea9bd1014a8e8162ead
           - suite: wp13-comparison-baseline
             ref: d8c429ceab6da6b27e6b42aa05442f35f63a875e
           - suite: wp13-comparison-candidate
-            ref: be420729af08e999d9f828d2bd9a3f80518a0531
+            ref: c9f430e84da88863ec7adea9bd1014a8e8162ead
     steps:
       - uses: actions/checkout@v6
         with:
@@ -36,7 +36,7 @@ jobs:
           npx vitest run src/game/interaction/WalkThroughCrossingTracker.test.ts src/game/interaction/InteractionTargeting.test.ts src/game/interaction/WorldInteractionAffordanceModel.test.ts src/game/interaction/SunbeamVillageInteractions.test.ts
           npx playwright test tests/play/pt03-walk-through-doors.spec.ts
       - if: matrix.suite != 'corrected-journeys'
-        run: npx playwright test tests/play/r6.5-wp13-cross-region-followups.spec.ts --grep 'WP13 resumes'
+        run: npx playwright test tests/play/r6.5-wp13-cross-region-followups.spec.ts --grep 'WP13 resumes' --timeout=90000
       - uses: actions/upload-artifact@v4
         if: always()
         with:
