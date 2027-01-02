@@ -1,22 +1,22 @@
-name: PT03 sixth exact Grove gait clear lane
+name: PT03 exact seventh real Gorge and Glade gateway fixtures
 on:
   push:
-    branches: [agent/pt03-sixth-grove-gait-qa-20270102]
+    branches: [agent/pt03-seventh-gorge-fixture-qa-20270102]
 jobs:
   native:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c83bf55b3183199d9075433b4952735dfe794dec
+          ref: 88414a94d22ea004a2e81e358f6dad6bb78c6119
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
-      - run: npx playwright test tests/play/r6-wp6.18c-click-navigation-facing.spec.ts --grep 'correct gait in Firefly Grove|walking and companion checks cover every walkable'
+      - run: npx playwright test tests/play/r6.5-wp19h6.3-meadow-gorge.spec.ts tests/play/r6.5-wp19h1.11-gateway-regression.spec.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: actual-grove-gait-and-manifest
+          name: seventh-gorge-glade-real-cardinal
           path: playtest-artifacts
