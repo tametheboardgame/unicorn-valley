@@ -47,7 +47,6 @@ interface GladeDepthState {
   secrets: Map<string, InteractionRuntime>;
   persistentVisuals: Phaser.GameObjects.Container | null;
   nookDoorwayVisuals: Phaser.GameObjects.Image | null;
-  outdoorDisplayVisuals: Phaser.GameObjects.Container | null;
   persistentSignature: string;
 }
 
@@ -100,15 +99,6 @@ const FIXED_INTERACTIONS: readonly FixedGladeInteractionDefinition[] = [
   },
 ];
 
-const OUTDOOR_DISPLAY_ITEMS = [
-  ['item:rainbow-run-finisher-ribbon', 'ribbon'],
-  ['item:crystal-cascade-finisher-ribbon', 'medal'],
-  ['item:pebble-curiosity-display', 'gear'],
-  ['item:brook-prism-mobile', 'prism'],
-  ['item:hollow-tree-star-jar', 'star-jar'],
-  ['item:butterfly-window-charm', 'butterfly'],
-] as const;
-
 export class GladeDepthWorldManager {
   private readonly saveService = getBrowserSaveService();
   private readonly story = new HollowTreeStoryService(this.saveService, getBrowserQuestEngine());
@@ -147,7 +137,6 @@ export class GladeDepthWorldManager {
       secrets: new Map(),
       persistentVisuals: null,
       nookDoorwayVisuals: null,
-      outdoorDisplayVisuals: null,
       persistentSignature: '',
     };
     state.fixed = FIXED_INTERACTIONS.map((definition) =>
@@ -360,14 +349,10 @@ export class GladeDepthWorldManager {
 
   private syncPersistentVisuals(state: GladeDepthState, force = false): void {
     const save = this.saveService.load() ?? this.saveService.createNewGame();
-    const displayIcons = OUTDOOR_DISPLAY_ITEMS.filter(
-      ([itemId]) => (save.inventory.itemQuantities[itemId] ?? 0) > 0,
-    ).map(([, icon]) => icon);
     const signature = [
       save.world.flags[WILLOW_GARDEN_PLANTED_FLAG] === true ? 'garden' : '',
       this.story.isNookOpen() ? 'nook' : '',
       save.world.flags[JUNIPER_BUTTERFLY_TRAIL_FLAG] === true ? 'butterfly' : '',
-      ...displayIcons,
     ].join('|');
     if (!force && signature === state.persistentSignature) {
       return;
@@ -375,10 +360,8 @@ export class GladeDepthWorldManager {
     state.persistentSignature = signature;
     state.persistentVisuals?.destroy(true);
     state.nookDoorwayVisuals?.destroy();
-    state.outdoorDisplayVisuals?.destroy(true);
     state.persistentVisuals = null;
     state.nookDoorwayVisuals = null;
-    state.outdoorDisplayVisuals = null;
 
     const objects: Phaser.GameObjects.GameObject[] = [];
     if (this.story.isNookOpen()) {
@@ -422,17 +405,8 @@ export class GladeDepthWorldManager {
       }
     }
 
-    if (displayIcons.length > 0) {
-      const displayObjects = displayIcons.slice(0, 6).map((icon, index) => {
-        const angle = (Math.PI * 2 * index) / Math.max(1, displayIcons.length);
-        return gladeArt(state.scene, icon, Math.cos(angle) * 58, Math.sin(angle) * 34, 0);
-      });
-      state.outdoorDisplayVisuals = state.scene.add
-        .container(850, 1082, displayObjects)
-        .setName('glade-depth:outdoor-achievement-display')
-        .setDepth(worldDepthForY(1135, 0.4));
-    }
-
+    // Earned decorations belong in the Cottage and inventory, not a duplicate
+    // floating achievement display outside it.
     state.persistentVisuals = state.scene.add.container(0, 0, objects).setDepth(12);
   }
 
@@ -459,7 +433,6 @@ export class GladeDepthWorldManager {
     }
     this.state.persistentVisuals?.destroy(true);
     this.state.nookDoorwayVisuals?.destroy();
-    this.state.outdoorDisplayVisuals?.destroy(true);
     this.state = null;
   }
 }
