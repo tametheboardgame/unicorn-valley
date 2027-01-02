@@ -1,3 +1,9 @@
+import { NOVA_STORY_COPY } from '../../src/game/story/NovaStoryCopy';
+import {
+  expectStoryRepairVoice,
+  expectStoryRepairVoiceStopped,
+  traceStoryRepairVoice,
+} from '../support/storyRepairVoice';
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_FIRST_RACE_QUEST_ID, SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../src/content/r3Quests';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
@@ -806,6 +812,7 @@ async function expectDialogue(page: Page, scene: string, text: string): Promise<
 }
 
 test('Nova’s gate and Sunny point returning players to Picnic Hill', async ({ page }) => {
+  await traceStoryRepairVoice(page);
   await enterHubFromMeadow(page, true);
   await expectNovaGateClue(page, 'Picnic Hill in Rainbow Meadow');
   expect(
@@ -815,7 +822,13 @@ test('Nova’s gate and Sunny point returning players to Picnic Hill', async ({ 
   await positionPlayer(page, HUB, host.x, host.y);
   await interact(page, HUB, 'Sunny', 'Talk');
   await expectDialogue(page, HUB, 'Ask her to meet you here');
+  const hostPath = await expectStoryRepairVoice(
+    page,
+    'resident:sunny',
+    NOVA_STORY_COPY.picnicHostHint,
+  );
   await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, hostPath);
   await page.keyboard.press('Escape', { delay: 120 });
   await waitForNamedObject(page, MEADOW, 'core-npc:nova:picnic');
 });
@@ -824,6 +837,7 @@ test('Nova walks out of the picnic on invitation, persists the handoff and retur
   page,
 }) => {
   test.setTimeout(110_000);
+  await traceStoryRepairVoice(page);
   await continueInMeadow(page, true);
   await waitForNamedObject(page, MEADOW, 'core-npc:nova:picnic');
   const { x, y } = RAINBOW_MEADOW_LAYOUT.picnicHill.nova;
@@ -837,15 +851,36 @@ test('Nova walks out of the picnic on invitation, persists the handoff and retur
   await positionPlayer(page, MEADOW, x + 100, y - 70);
   await interact(page, MEADOW, 'Nova');
   await expectDialogue(page, MEADOW, 'lovely picnic');
+  const choicePath = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.picnicPrompt,
+    'choice',
+  );
   await page.keyboard.press('2', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, choicePath);
   await expectDialogue(page, MEADOW, 'No rush');
+  const noPath = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.picnicNo,
+    'choice-follow-up',
+  );
   await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, noPath);
   expect((await readSave(page)).world.flags[NOVA_RACE_HUB_COMMITTED_FLAG]).not.toBe(true);
   expect((await picnic())?.visible).toBe(true);
   await interact(page, MEADOW, 'Nova');
   await clickNamedObject(page, MEADOW, 'dialogue-production-choice-1');
   await expectDialogue(page, MEADOW, 'Follow whenever');
+  const yesPath = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.picnicYes,
+    'choice-follow-up',
+  );
   await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, yesPath);
   const departure = 'core-npc:nova:departing';
   await waitForNamedObject(page, MEADOW, departure);
   const moving = () =>
@@ -898,7 +933,8 @@ test('Nova walks out of the picnic on invitation, persists the handoff and retur
 test('Clover’s real route card unlocks the untimed route and exactly one pennant, then Nova offers onward racing guidance', async ({
   page,
 }) => {
-  test.setTimeout(100_000);
+  test.setTimeout(130_000);
+  await traceStoryRepairVoice(page);
   const save = createDefaultSave();
   save.profile.name = 'Returning racer';
   save.profile.currentLocationId = RAINBOW_MEADOW_LOCATION_ID;
@@ -944,7 +980,13 @@ test('Clover’s real route card unlocks the untimed route and exactly one penna
   };
   await goToNova();
   await expectDialogue(page, HUB, 'Clover’s map');
+  const cloverStart = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.clover[0],
+  );
   await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, cloverStart);
   await checkStep(1);
   expect((await sceneObjects(page, HUB)).some(({ name }) => name === 'nova-race-decision')).toBe(
     false,
@@ -972,14 +1014,22 @@ test('Clover’s real route card unlocks the untimed route and exactly one penna
   }
   await goToNova();
   await expectDialogue(page, HUB, 'Friendship Route Pennant');
+  const cloverEnd = await expectStoryRepairVoice(page, 'character:nova', NOVA_STORY_COPY.clover[4]);
   await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, cloverEnd);
   const complete = await readSave(page);
   expect(complete.quests.byQuestId[NOVA_NO_FINISH_LINE_QUEST_ID]?.status).toBe('completed');
   expect(complete.world.flags[NOVA_NO_FINISH_LINE_COMPLETE_FLAG]).toBe(true);
   expect(complete.inventory.itemQuantities[FRIENDSHIP_ROUTE_PENNANT_ITEM_ID]).toBe(1);
   await interact(page, HUB, 'Nova');
   await expectDialogue(page, HUB, 'Crystal Cascade is open');
+  const sunrisePath = await expectStoryRepairVoice(
+    page,
+    'character:nova',
+    NOVA_STORY_COPY.sunriseComplete,
+  );
   await page.keyboard.press('KeyE', { delay: 120 });
+  await expectStoryRepairVoiceStopped(page, sunrisePath);
   expect((await sceneObjects(page, HUB)).some(({ name }) => name === 'nova-race-decision')).toBe(
     false,
   );

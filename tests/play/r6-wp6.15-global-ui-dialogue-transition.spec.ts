@@ -13,6 +13,8 @@ import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayou
 import { SUNBEAM_VILLAGE_MAP } from '../../src/game/world/SunbeamVillageMap';
 import { AUDIO_CATALOGUE } from '../../src/generated/audioCatalogue';
 
+import { repairedVoicePath } from '../support/storyRepairVoice';
+
 const PLAYER_NAME = 'world-player-unicorn';
 const PIP_APPROACH = { x: 1110, y: 825 } as const;
 const WILLOW_APPROACH = { x: 620, y: 1345 } as const;
@@ -726,7 +728,10 @@ for (const route of CAST_VOICE_ROUTES) {
           lines.map((line) => line.path),
         ),
       ).toBe(false);
+      const newPath = repairedVoicePath(`character:${route.speakerKey}`, correctedCaption);
+      if (newPath) await waitForSpeech(page, newPath);
       await page.keyboard.press('KeyE');
+      if (newPath) await assertSpeechStopped(page, newPath);
       return;
     }
     for (const [index, line] of lines.entries()) {
@@ -1248,8 +1253,7 @@ for (const route of RESIDENT_BATCH_ONE_ROUTES) {
     expect(
       namedObject(await sceneSnapshot(page, route.scene), 'dialogue-production-body').text,
     ).toBe(route.caption);
-    // Updated Echo and Tansy captions are intentionally text-only until
-    // coordinated voice refresh; never play a mismatched recording.
+    // Updated exact captions must use their refreshed recording, never the older clip.
     if (route.actor === 'echo' || route.actor === 'tansy') {
       await page.waitForTimeout(500);
       expect(
@@ -1265,8 +1269,11 @@ for (const route of RESIDENT_BATCH_ONE_ROUTES) {
           { path: route.path, strict: route.actor === 'echo' },
         ),
       ).toBe(false);
+      const newPath = repairedVoicePath(`resident:${route.actor}`, route.caption);
+      if (newPath) await waitForSpeech(page, newPath);
       await page.keyboard.press('Escape');
       await waitForHiddenObject(page, route.scene, 'dialogue-production-panel');
+      if (newPath) await assertSpeechStopped(page, newPath);
       return;
     }
     await page.waitForFunction((path) => {
@@ -1444,7 +1451,14 @@ for (const route of RESIDENT_LEGACY_ROUTES) {
           return elements.some((element) => element.src.endsWith(path) && !element.paused);
         }, route.path),
       ).toBe(false);
+      const newPath = repairedVoicePath(
+        'resident:skipper',
+        `🪁 Skipper: “${route.caption}”`,
+        'legacy-npc-feedback',
+      );
+      if (newPath) await waitForSpeech(page, newPath);
       await startScene(page, 'TitleScene');
+      if (newPath) await assertSpeechStopped(page, newPath);
       return;
     }
     await waitForSpeech(page, route.path);
