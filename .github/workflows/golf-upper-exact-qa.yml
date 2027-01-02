@@ -1,27 +1,30 @@
-name: Crystalarium exact first offering and consumed arrival marker
+name: Reproduce exact sixth Mooncap keyboard and tablet jump timing
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
 permissions:
   contents: read
 jobs:
-  browser:
+  native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ['PT-43 real touch Jump', 'PT-43 Mooncap Root Hop']
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8de9c2319d862fa379fc0885ddd3f71de062a753
+          ref: bb8599594e305c0743cefc230468e8879f3a4cdd
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
       - run: npm ci
-      - run: npm run typecheck && npx biome lint tests/play/h6.9c-crystalarium-full-game.spec.ts && npx biome format tests/play/h6.9c-crystalarium-full-game.spec.ts
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/play/h6.9c-crystalarium-full-game.spec.ts --grep 'former nursery is scenic' --workers=1
+      - run: npx playwright test tests/play/cup-race-expansion.spec.ts --grep '${{ matrix.suite }}' --repeat-each=2 --workers=1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: crystalarium-first-return-exact
+          name: mooncap-exact-replay-${{ strategy.job-index }}
           path: playtest-artifacts
