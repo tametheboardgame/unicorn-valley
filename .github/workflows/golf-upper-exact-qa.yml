@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f60d0b8450f496bbc4294ba3fd51cd1f0739e457
+          ref: fb55aeb54f5b4c7ab74cc1e5e6bdf62e27ec0ba2
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f60d0b8450f496bbc4294ba3fd51cd1f0739e457
+          ref: fb55aeb54f5b4c7ab74cc1e5e6bdf62e27ec0ba2
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
