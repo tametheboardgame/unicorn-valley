@@ -268,7 +268,8 @@ const LOCATION_ROUTES: readonly LocationRoute[] = [
   route('Unicart Showroom', 'GrandFinalRoomScene', 760, 475, 496, 439, false, {
     roomId: 'showroom',
   }),
-  route('Firefly Grove', 'FireflyGroveScene', 450, 600, 800, 600),
+  // The southern aisle crosses the genuine Grove exit; test the clear upper aisle instead.
+  route('Firefly Grove', 'FireflyGroveScene', 450, 220, 700, 220),
 ];
 
 async function readMotion(page: Page, sceneKey: string): Promise<SpriteMotion> {
