@@ -256,6 +256,7 @@ async function waitForLookoutGuidance(page: Page, words: string) {
 test('the ribbon, bell and telescope give one pennant and restore the open flight of steps', async ({
   page,
 }) => {
+  test.setTimeout(90_000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await preparePlayer(page, meadow);

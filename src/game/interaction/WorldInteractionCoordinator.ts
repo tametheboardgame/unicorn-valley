@@ -5,6 +5,7 @@ import { getClickToMoveManager } from '../input/ClickToMoveManager';
 import { InputController } from '../input/InputController';
 import { hasHeldExplorationMovementInput } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
+import { getWalkableWorldPlayer } from '../player/PlayerEntity';
 import { InteractionPrompt } from '../ui/InteractionPrompt';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
@@ -103,6 +104,7 @@ export class WorldInteractionCoordinator {
   private readonly states = new Map<string, SceneCoordinatorState>();
   private pendingKeyboardInteraction = false;
   private waitForMovementRelease = false;
+  private arrivalQuietFrames = 0;
 
   public constructor(private readonly game: Phaser.Game) {
     globalThis.addEventListener?.('keydown', this.onKeyDown);
@@ -134,10 +136,25 @@ export class WorldInteractionCoordinator {
 
   private update(): void {
     // Exploration intentionally retains physical keys across a scene start.
-    // After crossing any door, the same held movement is not a second crossing
-    // in the destination (e.g. Down enters the Grotto, whose exit is also Down).
-    if (this.waitForMovementRelease && !hasHeldExplorationMovementInput()) {
-      this.waitForMovementRelease = false;
+    // Down enters the Grotto, whose exit is also Down; residual acceleration
+    // also keeps the new player's body moving just after the key is released.
+    // Observe every occupied threshold while waiting for a settled arrival.
+    if (this.waitForMovementRelease) {
+      const velocities = this.game.scene.getScenes(true).flatMap((scene) => {
+        const body = getWalkableWorldPlayer(scene)?.sprite.body as
+          | Phaser.Physics.Arcade.Body
+          | undefined;
+        return body ? [body.velocity] : [];
+      });
+      const quiet =
+        !hasHeldExplorationMovementInput() &&
+        velocities.length > 0 &&
+        velocities.every(({ x, y }) => Math.hypot(x, y) < 5);
+      this.arrivalQuietFrames = quiet ? this.arrivalQuietFrames + 1 : 0;
+      if (this.arrivalQuietFrames >= 2) {
+        this.waitForMovementRelease = false;
+        this.arrivalQuietFrames = 0;
+      }
     }
     const activeKeys = new Set<string>();
     let keyboardInteractionAvailable = this.pendingKeyboardInteraction;
@@ -278,6 +295,7 @@ export class WorldInteractionCoordinator {
       );
       if (crossing) {
         this.waitForMovementRelease = hasHeldExplorationMovementInput();
+        this.arrivalQuietFrames = 0;
         state.pointer.setButton('INTERACT', false);
         this.activate(state.scene, crossing);
         return keyboardInteractionRequested;

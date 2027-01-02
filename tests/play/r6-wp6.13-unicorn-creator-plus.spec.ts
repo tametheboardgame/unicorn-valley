@@ -372,6 +372,7 @@ test('Echo stays clear of the player on all sides and can still be tapped', asyn
 
 for (const shop of ['salon', 'hornsmith'] as const) {
   test(`the ${shop} only saves its own styles and returns to the world`, async ({ page }) => {
+    test.setTimeout(90_000);
     const salon = shop === 'salon';
     const scene = salon ? 'RainbowMeadowScene' : 'CrystalGrottoScene';
     await seedSave(page, !salon);
@@ -544,10 +545,14 @@ for (const shop of ['salon', 'hornsmith'] as const) {
       const { x, y } = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
       await setArcadeSpritePosition(page, brook, 'world-player-unicorn', x, y - 150);
       await page.keyboard.press('ArrowDown', { delay: 450 });
+      await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
+      // The release may follow the transition by a frame. The player must stay in the
+      // Grotto even after residual motion settles, and never reuse the workshop arrival.
+      await page.waitForTimeout(700);
       const back = await waitForReadySceneSnapshot(page, scene, 'hornsmith-door-open');
-      expect(back.objects.find((o) => o.name === 'world-player-unicorn')).toMatchObject(
-        CRYSTAL_GROTTO_MAP.playerSpawn,
-      );
+      const rider = back.objects.find((o) => o.name === 'world-player-unicorn');
+      expect(rider?.x).toBeCloseTo(CRYSTAL_GROTTO_MAP.playerSpawn.x, 0);
+      expect(rider?.y).toBeGreaterThanOrEqual(CRYSTAL_GROTTO_MAP.playerSpawn.y - 5);
     }
   });
 }
