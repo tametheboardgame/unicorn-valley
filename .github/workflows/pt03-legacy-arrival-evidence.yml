@@ -1,22 +1,22 @@
-name: PT03 sixth exact Grove gait clear lane
+name: PT03 exact genuine lateral door turn
 on:
   push:
-    branches: [agent/pt03-sixth-grove-gait-qa-20270102]
+    branches: [agent/pt03-directional-lateral-qa-20270102]
 jobs:
   native:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c83bf55b3183199d9075433b4952735dfe794dec
+          ref: f9580c4ee7c6abdbe289ce7f755f54cc47786da3
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
-      - run: npx playwright test tests/play/r6-wp6.18c-click-navigation-facing.spec.ts --grep 'correct gait in Firefly Grove|walking and companion checks cover every walkable'
+      - run: npx playwright test tests/play/pt03-walk-through-doors.spec.ts --grep 'PT03 lateral'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: actual-grove-gait-and-manifest
+          name: actual-directional-lateral
           path: playtest-artifacts
