@@ -1,7 +1,23 @@
 import { REEL_CABINETS } from '../minigames/StarlightReelsRules';
+import type { SaveGame } from '../save/saveSchema';
 import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './MapTraversal';
 
 export type ArcadeFloor = 'ground' | 'upper';
+
+export const STARLIGHT_ARCADE_UPPER_FLOOR_FLAG = 'flag:starlight-arcade-last-floor-upper';
+
+export function rememberedArcadeFloor(save: SaveGame): ArcadeFloor {
+  return save.world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG] ? 'upper' : 'ground';
+}
+
+/** A new/old adventure starts downstairs; only an actual stair transition changes the memory. */
+export function withRememberedArcadeFloor(save: SaveGame, floor: ArcadeFloor): SaveGame {
+  if (rememberedArcadeFloor(save) === floor) return save;
+  const flags = { ...save.world.flags };
+  if (floor === 'upper') flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG] = true;
+  else delete flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG];
+  return { ...save, world: { ...save.world, flags } };
+}
 
 export interface ArcadeBay extends MapPoint {
   id: string;
@@ -352,12 +368,21 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
     {
       id: 'lower-stairwell',
       x: STARLIGHT_ARCADE_STAIRS.ground.x,
-      // Close the gap behind the stairs right up to the backing wall.
-      // Keep the front face and the genuine walk-up threshold unchanged.
+      // The painted lower stair shell is 264px wide. Fill its entire back
+      // against the wall, not just the old narrower central tread.
       y: 245,
-      width: 198,
+      width: 264,
       height: 110,
     },
+    // Both painted rails block side approaches, while the centre remains an
+    // open walk-through threshold reached from the lobby in front.
+    ...[-1, 1].map((side) => ({
+      id: `lower-stair-rail:${side}`,
+      x: STARLIGHT_ARCADE_STAIRS.ground.x + side * 118,
+      y: 325,
+      width: 28,
+      height: 58,
+    })),
     ...STARLIGHT_ARCADE_CABINETS.map(({ id, display }) => ({ id, ...display })),
     ...STARLIGHT_ARCADE_BENCHES,
     ...STARLIGHT_ARCADE_VENDING,
@@ -380,7 +405,14 @@ export const STARLIGHT_ARCADE_UPPER_MAP: TraversalMapDefinition = {
     ...OUTER_WALLS,
     { id: 'front-wall', x: CENTRE, y: 1594, width: 2516, height: 66 },
     ...STARLIGHT_ARCADE_BAYS.upper.flatMap(arcadeBayWalls),
-    { id: 'upper-stairwell', x: STARLIGHT_ARCADE_STAIRS.upper.x, y: 1556, width: 198, height: 52 },
+    { id: 'upper-stairwell', x: STARLIGHT_ARCADE_STAIRS.upper.x, y: 1556, width: 246, height: 52 },
+    ...[-1, 1].map((side) => ({
+      id: `upper-stair-rail:${side}`,
+      x: STARLIGHT_ARCADE_STAIRS.upper.x + side * 110,
+      y: 1510,
+      width: 26,
+      height: 56,
+    })),
     ...STARLIGHT_GOLF_HOLES,
     ...STARLIGHT_GOLF_VISITORS.map(({ id, x, y }) => ({
       id: `golf-visitor:${id}`,

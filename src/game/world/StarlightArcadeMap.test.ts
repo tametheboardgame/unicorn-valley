@@ -9,6 +9,7 @@ import {
 import { greens } from '../minigames/MoonbeamCourse';
 import { MOONBEAM_GOLF_RESIDENTS } from '../population/MoonbeamGolfResidents';
 import { R6_AMBIENT_RESIDENT_PLACEMENTS } from '../population/R6SupportingResidentContent';
+import { createDefaultSave } from '../save/createDefaultSave';
 import { isPointBlocked } from './MapTraversal';
 import { moonbeamPreviewCourse } from './MoonbeamCoursePreview';
 import {
@@ -19,6 +20,7 @@ import {
   CROSSING_CABINET,
   PEARL_PITCH_CABINET,
   PIER_PUCK_CABINET,
+  rememberedArcadeFloor,
   STARLIGHT_ARCADE_BAYS,
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
@@ -32,6 +34,7 @@ import {
   STARLIGHT_GOLF_VISITORS,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINETS,
+  withRememberedArcadeFloor,
 } from './StarlightArcadeMap';
 import { BEACH_ARCADE_DOOR, STARLIGHT_BEACH_MAP } from './StarlightBeachMap';
 
@@ -82,8 +85,29 @@ describe('Starlight Arcade', () => {
     // The upper end of the physical lower stairwell joins the back wall:
     // no path behind the stairs, and the actual front remains reachable.
     for (let y = 192; y <= 300; y += 4) {
+      for (const dx of [-130, -100, 0, 100, 130]) {
+        expect(
+          isPointBlocked(
+            { x: STARLIGHT_ARCADE_STAIRS.ground.x + dx, y },
+            STARLIGHT_ARCADE_MAP.colliders,
+          ),
+        ).toBe(true);
+      }
+    }
+    for (const dx of [-118, 118]) {
       expect(
-        isPointBlocked({ x: STARLIGHT_ARCADE_STAIRS.ground.x, y }, STARLIGHT_ARCADE_MAP.colliders),
+        isPointBlocked(
+          { x: STARLIGHT_ARCADE_STAIRS.ground.x + dx, y: 342 },
+          STARLIGHT_ARCADE_MAP.colliders,
+        ),
+      ).toBe(true);
+    }
+    for (const dx of [-110, 110]) {
+      expect(
+        isPointBlocked(
+          { x: STARLIGHT_ARCADE_STAIRS.upper.x + dx, y: 1515 },
+          STARLIGHT_ARCADE_UPPER_MAP.colliders,
+        ),
       ).toBe(true);
     }
     expect(
@@ -102,6 +126,20 @@ describe('Starlight Arcade', () => {
         isPointBlocked(hole, STARLIGHT_ARCADE_UPPER_MAP.colliders),
       ),
     ).toBe(true);
+  });
+
+  it('remembers only a real stair floor change without changing other progress', () => {
+    const save = createDefaultSave();
+    save.inventory.itemQuantities['item:rainbow-run-sparkle'] = 12;
+    save.activities.starlightArcade = { tickets: 10 };
+    expect(rememberedArcadeFloor(save)).toBe('ground');
+    expect(withRememberedArcadeFloor(save, 'ground')).toBe(save);
+    const upstairs = withRememberedArcadeFloor(save, 'upper');
+    expect(rememberedArcadeFloor(upstairs)).toBe('upper');
+    expect(upstairs.inventory).toBe(save.inventory);
+    expect(upstairs.activities).toBe(save.activities);
+    expect(withRememberedArcadeFloor(upstairs, 'upper')).toBe(upstairs);
+    expect(withRememberedArcadeFloor(upstairs, 'ground')).toEqual(save);
   });
 
   it('has wide open entrances and space to walk inside every bay', () => {
