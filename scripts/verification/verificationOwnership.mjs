@@ -56,6 +56,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6.5-wp19d-remediation.spec.ts',
     'tests/play/story-house-search-keyboard.spec.ts',
     'tests/play/pt03-walk-through-doors.spec.ts',
+    'tests/play/playthrough-entrance-hat.spec.ts',
   ],
   'world-navigation': [
     'tests/play/automated-playtest.spec.ts',
@@ -68,6 +69,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/pt03-walk-through-doors.spec.ts',
     'tests/play/visual-playthrough-polish.spec.ts',
     'tests/play/playthrough-character-roles.spec.ts',
+    'tests/play/playthrough-entrance-hat.spec.ts',
   ],
   'interaction-dialogue': [
     'tests/play/automated-playtest.spec.ts',
@@ -134,6 +136,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6.5-final-graphics-tightening.spec.ts',
     'tests/play/playthrough-declutter.spec.ts',
     'tests/play/visual-playthrough-polish.spec.ts',
+    'tests/play/playthrough-entrance-hat.spec.ts',
   ],
 });
 

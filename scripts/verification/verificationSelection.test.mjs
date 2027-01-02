@@ -74,6 +74,7 @@ test('playthrough repair browser contracts are selected from their runtime owner
       ['pt54-quest-tracker', 'visual-playthrough-polish'],
     ],
     ['src/game/input/KeyboardInputAdapter.ts', ['pt03-walk-through-doors']],
+    ['src/game/player/PaintedUnicornArt.ts', ['playthrough-entrance-hat']],
     ['src/game/activities/ChessPlazaActivityScene.ts', ['playthrough-character-roles']],
     [
       'src/game/audio/LegacyNpcSpeech.ts',
