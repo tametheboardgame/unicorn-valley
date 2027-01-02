@@ -16,6 +16,9 @@ export const RAINBOW_RUN_HUB_LAYOUT = {
   clubhouse: {
     position: { x: 1100, y: 744 },
     approach: { x: 1100, y: 960 },
+    // The threshold reaches the solid face (not just the old talk approach),
+    // so a guarded arrival cannot overrun it and reenter while backing away.
+    walkThrough: { x: 1100, y: 940 },
     returnPoint: { x: 1100, y: 1050 },
   },
   host: { x: 715, y: 780 },

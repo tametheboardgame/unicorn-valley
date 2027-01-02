@@ -14,6 +14,9 @@ export const CRYSTAL_CUP_HUB_LAYOUT = {
   clubhouse: {
     position: { x: 900, y: 560 },
     approach: { x: 900, y: 705 },
+    // The threshold reaches the solid face (not just the old talk approach),
+    // so a guarded arrival cannot overrun it and reenter while backing away.
+    walkThrough: { x: 900, y: 681 },
     returnPoint: { x: 900, y: 760 },
   },
   host: { x: 635, y: 640 },
