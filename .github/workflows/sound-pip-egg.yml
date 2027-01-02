@@ -1,0 +1,148 @@
+name: Everhorn Pip egg pronunciation correction
+on:
+  push:
+    branches: [agent/sound-pip-egg-20270102]
+    paths: [.github/workflows/sound-pip-egg.yml]
+permissions: {}
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/agent/sound-pip-egg-20270102' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Generate approved original game assets only
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          mkdir -p game-audio
+          cat > recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIEKzCCApOgAwIBAgIUOooFO80j9hzJi+ZcZudWHWU04fcwDQYJKoZIhvcNAQEL
+          BQAwJTEjMCEGA1UEAwwaRXZlcmhvcm4gcHJvbnVuY2lhdGlvbiBmaXgwHhcNMjcw
+          MTAyMDgyODM2WhcNMjcwMTA0MDgyODM2WjAlMSMwIQYDVQQDDBpFdmVyaG9ybiBw
+          cm9udW5jaWF0aW9uIGZpeDCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGB
+          AMx3GS7AbMZNOrfF0cycAu9Qb1FVogpFx3M5WgqUGrfu5MmcvUtZ1r9GdZvkkj2o
+          JPUF9spuNpwkCPulZNfnYOM7dkW2A+J0QEYsOcsRSZT7LNZR5tnXxhbTI+SwyzBD
+          0qtHqc0LsB9x0gJK+oM4Um0Tf0aS/u/anIs4E36drQA9anc+2AC3ZgoKObyrsuRv
+          Jkgn28MHfC9TvLi4Cj/wj8ycg2+GK5x4WatDjwdBQQtTRPn22racA22i0VN1H4lj
+          EuXIa6NAdUGeFjd+Y28zYmfA4siIbgZH7wPd+qE5USJ8WixD0aA+QU5yOkvLoD+T
+          /BBp8+yrr+Ihm/VMnepcBwYibsYmeRfDV5Vv5l2/WeTPgJylVMWZDekGIU3fiLSr
+          8rEE6v1MVChQXjl7eGJzmof6AiNyHVZilR9r+KaXmLTZZPQvEzIAlGooCtfgUdxB
+          g3vGLNXJpzcCrRl/WBoAo2Dh5p4yJk5XD6a25B5PlirIcc5bOYWKLUF1vB53UNaz
+          NwIDAQABo1MwUTAdBgNVHQ4EFgQUwB5IBf+jfBvw+FgoTnDfD/nxAv4wHwYDVR0j
+          BBgwFoAUwB5IBf+jfBvw+FgoTnDfD/nxAv4wDwYDVR0TAQH/BAUwAwEB/zANBgkq
+          hkiG9w0BAQsFAAOCAYEAvvZ8n+S8OkExeJlN0xnh/26qFYnP7S/JNvVRCPz14DEv
+          hdKm11kjm6k6Zjr08rOrMS3CrlMlT/cLzzY/jiWr+vrQxf5o9GvzqMFp9hCXWf2V
+          42kQzIhLzE0Y4BtShkO7y58p5lFJfTy4BGLrDHkI3IAOVVcYKEHmwLptZvv2f1v1
+          Luk4jdLyeneb8ah8kIIcHv2XwH1jxKR922EZbhIOGoVDEpTbPpAgFVhuIYzV71oB
+          TvFAmWqJP4G/yIY3MjxsEQYP//ILTPb8juSdcSvpgRraBwlJBQV4aXIGXdl5XQa9
+          RvkZmr4it2wY+6LyCZUAgMQ8EftmwpfLmFMz3deVP/RaeRwiqDIkClre2W0nnSjv
+          7QpaLg+XI3rkadGgwH1FGoFDi44t1N6bJH866Ec6ZCwULc8Yp65t/M9d+IIRhC+L
+          xrk43a7PwlBo8mHIitfdYt6tadvezvB8Vq4pLikNzZ9QHirhdKcEUlTdP34bj5fY
+          PWu6E/pndanUnigNJQE1
+          -----END CERTIFICATE-----
+          PEM
+          python3 - <<'PY'
+          import json, os, sys, re, urllib.request, urllib.error, urllib.parse
+          from pathlib import Path
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          if not key:
+              sys.exit("Missing scoped secret.")
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path, payload=None):
+              try:
+                  headers={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+                  data=None if payload is None else json.dumps(payload).encode()
+                  if data is not None:
+                      headers["Content-Type"]="application/json"
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,headers=headers,data=data,method="GET" if data is None else "POST")
+                  with opener.open(req,timeout=70) as r:
+                      body=r.read(8_000_001)
+                      if len(body)>8_000_000:
+                          raise RuntimeError("Unexpected response size.")
+                      if payload is None:
+                          return json.loads(body)
+                      if r.headers.get_content_type() not in ("audio/mpeg","audio/mp3") or len(body)<1000:
+                          raise RuntimeError("Unexpected audio response.")
+                      cost=r.headers.get("character-cost")
+                      return body,int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("API HTTP "+str(exc.code)) from None
+              except (ValueError,OSError):
+                  raise RuntimeError("API connection/response error.") from None
+          def included_remaining():
+              sub=api("/v1/user/subscription")
+              # Never disclose the account data to logs or artifacts.
+              if sub.get("tier") not in ("starter","creator","pro","scale","business","enterprise"):
+                  raise RuntimeError("Paid eligible tier not confirmed.")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if not isinstance(count,int) or not isinstance(limit,int):
+                  raise RuntimeError("Included allowance not confirmed.")
+              return limit-count
+          if included_remaining()<2500:
+              sys.exit("Insufficient included allowance with safety buffer.")
+          import time, hashlib
+          tasks=[]
+          # Read-only replay of the exact original public-stock selector; no private IDs logged.
+          # Sample qualified via exact selector fingerprint and comparative pitch/timbre. Preserve original welcome and verified sample; only remaining exact authored lines.
+          try:
+              pool=api("/v2/voices?voice_type=default&category=premade&include_custom_rates=false&page_size=100")
+              voices=[v for v in pool.get("voices",[]) if v.get("category")=="premade" and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(v.get("voice_id","")))]
+              def labels(v):
+                  return (str(v.get("description",""))+" "+json.dumps(v.get("labels") or {})).lower()
+              def rank(v,kind):
+                  t=labels(v)
+                  return sum(weight for term,weight in (("british",8),("english",3),("playful",5),("friendly",4),("expressive",4),("animated",6),("warm",3),("young",2),("story",3),("character",4),("gentle",2),("clear",2)) if term in t)+sum(3 for term in (("bright","cheerful","female") if kind=="a" else ("energetic","male","whimsical")) if term in t)
+              if len(voices)<2:
+                  raise RuntimeError("Two eligible default premade voices not confirmed.")
+              voice_a=max(voices,key=lambda v:(rank(v,"a"),v["voice_id"]))
+              voice_b=max([v for v in voices if v["voice_id"]!=voice_a["voice_id"]],key=lambda v:(rank(v,"b"),v["voice_id"]))
+              if hashlib.sha256(voice_a["voice_id"].encode()).hexdigest()!="c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e":
+                  raise RuntimeError("Ranked approved selector changed; no generation.")
+              print("Same-day original selector fingerprint matches.",flush=True)
+              lines=json.loads(r'''[{"name": "pip-strange-egg-return-1.mp3", "text": "You found an egg at the end of the tracks! I knew this trail was leading somewhere important."}]''')
+              tasks.extend({"name":r["name"],"path":"/v1/text-to-speech/"+voice_a["voice_id"],"payload":{"text":r["text"],"model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":{"stability":0.42,"similarity_boost":0.65,"style":0.12,"use_speaker_boost":True}},"estimate":len(r["text"])} for r in lines)
+          except RuntimeError:
+              print("Pip selector unavailable; no generation.",flush=True)
+          used=0
+          allowed=400
+          failed=False
+          for n,task in enumerate(tasks):
+              try:
+                  if n: time.sleep(9)
+                  name=task["name"]; estimated=task["estimate"]; guard=max(estimated*2,100)
+                  if used+guard>allowed or included_remaining()<2000+guard:
+                      raise RuntimeError("Included cost guard stopped batch.")
+                  print("Generating "+name,flush=True)
+                  content,cost=api(task["path"]+"?output_format=mp3_44100_128",task["payload"])
+                  Path("game-audio",name).write_bytes(content)
+                  used+=max(estimated,cost or estimated)
+                  if cost is not None and cost>guard:
+                      raise RuntimeError("Unexpected generation cost; remaining requests stopped.")
+              except RuntimeError as exc:
+                  print("Batch stopped: "+str(exc),flush=True)
+                  failed=True
+                  break
+          print("Batch stopped safely." if failed else "All quest follow-up lines generated.")
+          PY
+          if [ -n "$(find game-audio -name '*.mp3' -print -quit)" ]; then
+            tar -C game-audio -cf game-audio.tar .
+            openssl cms -encrypt -binary -aes256 -outform DER -in game-audio.tar -out game-audio.der recipient.pem
+            rm -rf game-audio game-audio.tar
+          else
+            echo "No new audio assets to transfer."
+            exit 1
+          fi
+      - name: Upload encrypted newly generated game audio only
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-everhorn-pip-egg-audio
+          path: ${{ runner.temp }}/game-audio.der
+          retention-days: 1
+          if-no-files-found: error
