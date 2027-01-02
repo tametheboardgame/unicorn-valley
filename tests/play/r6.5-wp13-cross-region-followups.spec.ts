@@ -206,7 +206,8 @@ test('WP13 resumes after the hatch and Grove, explains missing Lumi talk and lig
 
   // The glimmer must not appear before the real introduction dialogue has been completed.
   await startScene(page, woods);
-  await movePlayer(page, woods, 3180, 1690);
+  await movePlayer(page, woods, 2940, 1690);
+  await walkThroughDoor(page, 'ArrowRight', beach);
   await waitForScene(page, beach);
   expect(await isNamedObjectVisible(page, beach, 'wp13-story:moonlit-shell-glimmer')).toBe(false);
   await movePlayer(page, beach, 300, 1140);
@@ -228,7 +229,8 @@ test('WP13 resumes after the hatch and Grove, explains missing Lumi talk and lig
   await expect
     .poll(async () => (await save()).relationships.byCharacterId['character:lumi']?.flags)
     .toContain('r5:lumi-intro-complete');
-  await movePlayer(page, woods, 3180, 1690);
+  await movePlayer(page, woods, 2940, 1690);
+  await walkThroughDoor(page, 'ArrowRight', 'StarlightBeachScene');
   await waitForScene(page, 'StarlightBeachScene');
 
   await waitForObject(page, 'StarlightBeachScene', 'wp13-story:moonlit-shell-glimmer');
@@ -251,7 +253,8 @@ test('WP13 resumes after the hatch and Grove, explains missing Lumi talk and lig
     .poll(async () => (await save()).quests.byQuestId[LIGHT_FOUND_SEA_QUEST_ID]?.currentStepId)
     .toBe(getQuestStepId(LIGHT_FOUND_SEA_QUEST_ID, 4));
 
-  await movePlayer(page, woods, 3180, 1690);
+  await movePlayer(page, woods, 2940, 1690);
+  await walkThroughDoor(page, 'ArrowRight', beach);
   await waitForScene(page, beach);
   await waitForObject(
     page,

@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, type Page, test } from '@playwright/test';
 import {
   CORAL_SHELL_STORIES_QUEST_ID,
@@ -235,7 +236,8 @@ test('WP14 Coral beachcombing records a notebook page and returns safely to the 
   await openDiagnostics(page);
 
   await startScene(page, 'WhisperingWoodsScene');
-  await setArcadeSpritePosition(page, 'WhisperingWoodsScene', 'world-player-unicorn', 3180, 1690);
+  await setArcadeSpritePosition(page, 'WhisperingWoodsScene', 'world-player-unicorn', 2940, 1690);
+  await walkThroughDoor(page, 'ArrowRight', 'StarlightBeachScene');
   await waitForScene(page, 'StarlightBeachScene');
   await waitForNamedObject(page, 'StarlightBeachScene', 'wp14-activity-entry:coral-beachcombing');
 

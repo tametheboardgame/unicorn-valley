@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { PODIUM_LINES, PODIUM_ANNOUNCER_ID } from '../../src/game/racing/PodiumAnnouncer';
 import {
   expectNewCastVoice,
@@ -266,7 +267,8 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   expect(returned.some(({ name }) => name.startsWith('r6.5-wp12-race-entry:'))).toBe(false);
 
   // Exercise the physical Woods gateway into the lazy Beach scene.
-  await movePlayer(page, 'WhisperingWoodsScene', 3180, 1690);
+  await movePlayer(page, 'WhisperingWoodsScene', 2940, 1690);
+  await walkThroughDoor(page, 'ArrowRight', 'StarlightBeachScene');
   await waitForScene(page, 'StarlightBeachScene');
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
   await mute.click();

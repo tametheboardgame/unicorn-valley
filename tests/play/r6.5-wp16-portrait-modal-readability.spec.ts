@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, type Page, test } from '@playwright/test';
 import { BEACHCOMBING_NOTEBOOK } from '../../src/game/world/StarlightBeachMap';
 import {
@@ -175,7 +176,8 @@ test('portrait phone can read and complete Coral beachcombing through large comp
   await seedActivityPrerequisites(page);
   await openDiagnostics(page);
   await startScene(page, 'WhisperingWoodsScene');
-  await setArcadeSpritePosition(page, 'WhisperingWoodsScene', 'world-player-unicorn', 3180, 1690);
+  await setArcadeSpritePosition(page, 'WhisperingWoodsScene', 'world-player-unicorn', 2940, 1690);
+  await walkThroughDoor(page, 'ArrowRight', 'StarlightBeachScene');
   await waitForScene(page, 'StarlightBeachScene');
   await waitForNamedObject(page, 'StarlightBeachScene', 'wp14-activity-entry:coral-beachcombing');
   await setArcadeSpritePosition(

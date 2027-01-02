@@ -53,13 +53,15 @@ test('H3.9 gives both village exits one automatic shared interaction owner', asy
   await waitForDiagnostics(page);
   await waitForScene(page, 'SunbeamVillageScene');
 
-  await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 120, 950);
+  await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 330, 950);
+  await walkThroughDoor(page, 'ArrowLeft', 'MoonflowerGladeScene');
   await waitForScene(page, 'MoonflowerGladeScene');
 
   await page.goto('/?scene=village&diagnostics=1');
   await waitForDiagnostics(page);
   await waitForScene(page, 'SunbeamVillageScene');
-  await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 2880, 950);
+  await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 2640, 950);
+  await walkThroughDoor(page, 'ArrowRight', 'RainbowMeadowScene');
   await waitForScene(page, 'RainbowMeadowScene');
 });
 
