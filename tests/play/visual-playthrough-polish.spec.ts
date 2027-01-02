@@ -197,6 +197,7 @@ test('real custom painted player performs bag look-in facing either way and retu
     const scope = window as typeof window & {
       captureBagFrame?: boolean;
       capturedBagFrame?: string;
+      captureBagCanvas?: HTMLCanvasElement;
     };
     const original = CanvasRenderingContext2D.prototype.putImageData;
     CanvasRenderingContext2D.prototype.putImageData = function (
@@ -217,9 +218,14 @@ test('real custom painted player performs bag look-in facing either way and retu
           : original.call(this, imageData, dx, dy, 0, 0, imageData.width, imageData.height);
       if (scope.captureBagFrame && this.canvas.width === 244 && this.canvas.height === 202) {
         const canvas = this.canvas;
-        queueMicrotask(() => {
-          if (scope.captureBagFrame) scope.capturedBagFrame = canvas.toDataURL('image/png');
-        });
+        scope.captureBagCanvas ??= canvas;
+        if (scope.captureBagCanvas === canvas) {
+          queueMicrotask(() => {
+            if (scope.captureBagFrame && canvas.width === 244 && canvas.height === 202) {
+              scope.capturedBagFrame = canvas.toDataURL('image/png');
+            }
+          });
+        }
       }
       return result;
     };
@@ -250,9 +256,11 @@ test('real custom painted player performs bag look-in facing either way and retu
       const scope = window as typeof window & {
         captureBagFrame?: boolean;
         capturedBagFrame?: string;
+        captureBagCanvas?: HTMLCanvasElement;
       };
       scope.captureBagFrame = true;
       scope.capturedBagFrame = undefined;
+      scope.captureBagCanvas = undefined;
     });
     await page.keyboard.press('KeyI');
     await waitForNamedObject(page, 'InventoryScene', 'bag-summon');
@@ -264,13 +272,18 @@ test('real custom painted player performs bag look-in facing either way and retu
       const scope = window as typeof window & {
         captureBagFrame?: boolean;
         capturedBagFrame?: string;
+        captureBagCanvas?: HTMLCanvasElement;
       };
       scope.captureBagFrame = false;
+      scope.captureBagCanvas = undefined;
       return scope.capturedBagFrame;
     });
     expect(captured).toMatch(/^data:image\/png;base64,/);
+    const png = Buffer.from(captured?.split(',')[1] ?? '', 'base64');
+    expect(png.readUInt32BE(16)).toBe(244);
+    expect(png.readUInt32BE(20)).toBe(202);
     await test.info().attach(`bag-native-bow-${direction}.png`, {
-      body: Buffer.from(captured?.split(',')[1] ?? '', 'base64'),
+      body: png,
       contentType: 'image/png',
     });
     await page.keyboard.press('Escape');
