@@ -354,7 +354,7 @@ export class WoodsDepthWorldManager {
         } else {
           this.showFeedback(
             state,
-            'A close row of ferns hides a narrow way east. Fern keeps watching the fireflies beside it.',
+            'A close row of ferns hides a narrow way east. Fern keeps watching the fireflies beside it. Talk to Fern at Lantern Clearing, or choose Listen with Fern.',
           );
         }
         return;

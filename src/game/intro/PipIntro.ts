@@ -1,12 +1,15 @@
+import type Phaser from 'phaser';
 import type { DialogueId } from '../../content/contentTypes';
-import { PIP_STRANGE_EGG_QUEST_ID } from '../../content/r4EggArc';
-import type { InteractionTarget } from '../interaction/InteractionTarget';
+import { LUMA_COMPANION_HATCHED_FLAG, PIP_STRANGE_EGG_QUEST_ID } from '../../content/r4EggArc';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
+import type { InteractionResult, InteractionTarget } from '../interaction/InteractionTarget';
 import { getQuestStepId } from '../quests/QuestEngine';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { QuestProgress, SaveGame } from '../save/saveSchema';
 import { resolvePipPresence } from '../world/CoreNpcPresenceService';
 import { getPipEggDialogueId, shouldAdvancePipEggQuestAfterConversation } from '../story/PipEggArc';
+import { getValleyLightsProgress } from '../story/ValleyLightsProgress';
 
 export const FIRST_DISCOVERY_ID = 'discovery:moonflower-sparkle' as const;
 export const FIRST_DISCOVERY_FLAG = 'flag:first-sparkle-found';
@@ -87,7 +90,10 @@ function completeCurrentPipTalkStep(): void {
   }
 }
 
-export function createPipInteraction(hasFirstDiscovery: boolean): InteractionTarget {
+export function createPipInteraction(
+  hasFirstDiscovery: boolean,
+  scene: Phaser.Scene,
+): InteractionTarget {
   const present = () => {
     const save = getBrowserSaveService().load();
     return Boolean(
@@ -99,17 +105,35 @@ export function createPipInteraction(hasFirstDiscovery: boolean): InteractionTar
     label: 'Pip',
     actionLabel: 'Talk',
     actionKind: 'talk',
+    activationMode: 'explicit',
     position: PIP_POSITION,
     interactionRadius: 185,
     priority: 20,
     visible: present,
     enabled: present,
-    result: {
-      type: 'dialogue',
-      get dialogueId(): DialogueId {
-        return getCurrentPipInteractionDialogueId(hasFirstDiscovery);
-      },
-      onComplete: completeCurrentPipTalkStep,
+    get result(): InteractionResult {
+      if (getBrowserSaveService().load()?.world.flags[LUMA_COMPANION_HATCHED_FLAG]) {
+        return {
+          type: 'callback',
+          activate: () => {
+            const save = getBrowserSaveService().load();
+            if (save)
+              getWorldConversationPresenter().startShort(
+                scene,
+                'character:pip',
+                'Pip',
+                getValleyLightsProgress(save).hint,
+              );
+          },
+        };
+      }
+      return {
+        type: 'dialogue',
+        get dialogueId(): DialogueId {
+          return getCurrentPipInteractionDialogueId(hasFirstDiscovery);
+        },
+        onComplete: completeCurrentPipTalkStep,
+      };
     },
   };
 }

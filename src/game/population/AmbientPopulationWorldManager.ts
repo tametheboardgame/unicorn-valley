@@ -13,6 +13,7 @@ import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { MeadowWindmillStoryService } from '../story/MeadowWindmillStoryService';
+import { WoodsDepthStoryService } from '../story/WoodsDepthStoryService';
 import { CrystalGrottoStoryService } from '../story/CrystalGrottoStoryService';
 import { isMarigoldPicnicReady } from '../story/MarigoldPicnicStory';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
@@ -499,6 +500,10 @@ export class AmbientPopulationWorldManager {
         ? new MeadowWindmillStoryService(this.saveService, getBrowserQuestEngine()).talkToBreeze()
             .state
         : null;
+    const fern =
+      runtime.resident.id === 'resident:fern' && state.scene.scene.key === 'WhisperingWoodsScene'
+        ? new WoodsDepthStoryService(this.saveService, getBrowserQuestEngine()).talkToFern()
+        : null;
     const configuredVariants = R6_SUPPORTING_RESIDENT_TALK_VARIANTS[runtime.resident.id];
     const talk: ResidentTalkDefinition = {
       ...runtime.resident.talk,
@@ -506,7 +511,8 @@ export class AmbientPopulationWorldManager {
     };
     const lines = resolveResidentTalkLines(talk, this.getContext());
     const line =
-      breeze === 'started' || breeze === 'find-bell'
+      fern?.message ??
+      (breeze === 'started' || breeze === 'find-bell'
         ? 'Can you ring the gold bell beside the mill? It opens the lookout!'
         : breeze === 'find-sky-glint' || breeze === 'lookout-open'
           ? 'The door is open! Try the telescope. I saw a flash near the flowers.'
@@ -514,7 +520,7 @@ export class AmbientPopulationWorldManager {
             ? resolveEchoCrystalSongLine(echoSong, lines, runtime.interactionCount)
             : questStartedNow && runtime.resident.questIntroLine
               ? runtime.resident.questIntroLine
-              : chooseTalkLine(lines, runtime.interactionCount);
+              : chooseTalkLine(lines, runtime.interactionCount));
     runtime.interactionCount += 1;
     state.activeResidentId = runtime.resident.id;
     if (

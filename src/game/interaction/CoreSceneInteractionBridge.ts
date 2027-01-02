@@ -234,8 +234,8 @@ function moonflowerTargets(scene: CoreSceneRuntime): InteractionTarget[] {
     });
   }
 
-  const pip = createPipInteraction(Boolean(scene.hasFirstDiscovery));
-  targets.push({ ...pip, activationMode: 'explicit' });
+  const pip = createPipInteraction(Boolean(scene.hasFirstDiscovery), scene);
+  targets.push(pip);
   return targets;
 }
 

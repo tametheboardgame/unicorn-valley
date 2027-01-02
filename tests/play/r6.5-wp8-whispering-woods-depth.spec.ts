@@ -239,92 +239,129 @@ test('Tiny Tracks leads through the hollow log to the saved Little Moss-tail dis
   });
 });
 
-test('Fern’s trail leads into Firefly Grove and leaves the lantern and permanent lights', async ({
-  page,
-}) => {
-  const woods = 'WhisperingWoodsScene';
-  const grove = 'FireflyGroveScene';
-  await openDiagnostics(page, '/?scene=woods&diagnostics=1');
-  await waitForScene(page, woods);
-  await waitForNamedObject(page, woods, 'woods-depth:fern-firefly-clue');
+for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
+  test(`Fern’s trail via ${entry} leads into Firefly Grove and leaves the lantern and permanent lights`, async ({
+    page,
+  }) => {
+    const woods = 'WhisperingWoodsScene';
+    const grove = 'FireflyGroveScene';
+    await openDiagnostics(page, '/?scene=woods&diagnostics=1');
+    await waitForScene(page, woods);
+    await waitForNamedObject(page, woods, 'woods-depth:fern-firefly-clue');
 
-  const readJourney = () =>
-    page.evaluate(
-      ({ quest, lit, trail, reward, clues }) => {
-        const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
-        return {
-          status: save.quests?.byQuestId[quest]?.status ?? 'not-started',
-          lit: save.world?.flags[lit] === true,
-          trail: save.world?.flags[trail] === true,
-          lanterns: save.inventory?.itemQuantities[reward] ?? 0,
-          clues: clues.map((clue) => save.collections?.discoveryIds.includes(clue) === true),
-        };
-      },
-      {
-        quest: FERN_FIREFLY_WAY_QUEST_ID,
-        lit: FIREFLY_GROVE_LIT_FLAG,
-        trail: WOODS_LIGHT_TRAIL_FLAG,
-        reward: FERN_FIREFLY_LANTERN_ITEM_ID,
-        clues: [
-          FERN_LIGHT_TRAIL_DISCOVERY_ID,
-          ANCIENT_FRIENDLY_TREE_DISCOVERY_ID,
-          FIREFLY_GROVE_HEART_DISCOVERY_ID,
-        ],
-      },
-    );
+    const readJourney = () =>
+      page.evaluate(
+        ({ quest, lit, trail, reward, clues }) => {
+          const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+          return {
+            status: save.quests?.byQuestId[quest]?.status ?? 'not-started',
+            lit: save.world?.flags[lit] === true,
+            trail: save.world?.flags[trail] === true,
+            lanterns: save.inventory?.itemQuantities[reward] ?? 0,
+            clues: clues.map((clue) => save.collections?.discoveryIds.includes(clue) === true),
+          };
+        },
+        {
+          quest: FERN_FIREFLY_WAY_QUEST_ID,
+          lit: FIREFLY_GROVE_LIT_FLAG,
+          trail: WOODS_LIGHT_TRAIL_FLAG,
+          reward: FERN_FIREFLY_LANTERN_ITEM_ID,
+          clues: [
+            FERN_LIGHT_TRAIL_DISCOVERY_ID,
+            ANCIENT_FRIENDLY_TREE_DISCOVERY_ID,
+            FIREFLY_GROVE_HEART_DISCOVERY_ID,
+          ],
+        },
+      );
 
-  await interactAt(page, woods, 3130, 780, 'Go inside');
-  await expectWorldMessage(page, woods, 'Fern keeps watching');
-  expect((await readJourney()).status).toBe('not-started');
+    await interactAt(page, woods, 3130, 780, 'Go inside');
+    await expectWorldMessage(page, woods, 'Fern keeps watching');
+    expect((await readJourney()).status).toBe('not-started');
 
-  await interactAt(page, woods, 2850, 1150, 'Listen with Fern');
-  await expectWorldMessage(page, woods, 'Follow the patient lights');
-  await interactAt(page, woods, 2860, 970, 'Follow');
-  await expectWorldMessage(page, woods, 'Go inside and touch the bark');
-  await interactAt(page, woods, 3130, 780, 'Go inside');
-  await waitForScene(page, grove);
-  await waitForNamedObject(page, grove, 'firefly-grove:lantern-plant');
-  const glow = 'firefly-grove:completed-glow';
-  expect(await isNamedObjectVisible(page, grove, glow)).toBe(false);
+    if (entry === 'Listen with Fern') {
+      await interactAt(page, woods, 2850, 1150, 'Listen with Fern');
+      await expectWorldMessage(page, woods, 'Follow the patient lights');
+    } else {
+      const fernName = 'supporting-resident:resident:fern';
+      await waitForNamedObject(page, woods, fernName);
+      await expect
+        .poll(async () => {
+          const fern = (await observeSceneObjects(page, woods)).find(
+            ({ name }) => name === fernName,
+          );
+          if (!fern) return false;
+          await setArcadeSpritePosition(page, woods, 'world-player-unicorn', fern.x, fern.y + 66);
+          return (await observeSceneObjects(page, woods)).some(
+            ({ name, visible, text }) =>
+              name === 'exploration-tablet-hint' && visible && text === 'Fern',
+          );
+        })
+        .toBe(true);
+      await page.keyboard.down('KeyE');
+      try {
+        await expect
+          .poll(
+            async () =>
+              (await observeSceneObjects(page, woods)).find(
+                ({ name, visible }) => name === 'dialogue-production-speaker-name' && visible,
+              )?.text,
+          )
+          .toBe('Fern');
+      } finally {
+        await page.keyboard.up('KeyE');
+      }
+      await expectWorldMessage(page, woods, 'Follow the patient lights');
+      await page.keyboard.press('Enter');
+      await expect.poll(async () => (await readJourney()).status).toBe('active');
+      await page.waitForTimeout(200);
+    }
+    await interactAt(page, woods, 2860, 970, 'Follow');
+    await expectWorldMessage(page, woods, 'Go inside and touch the bark');
+    await interactAt(page, woods, 3130, 780, 'Go inside');
+    await waitForScene(page, grove);
+    await waitForNamedObject(page, grove, 'firefly-grove:lantern-plant');
+    const glow = 'firefly-grove:completed-glow';
+    expect(await isNamedObjectVisible(page, grove, glow)).toBe(false);
 
-  await interactAt(page, grove, 825, 315, 'Watch the lights');
-  await expectWorldMessage(page, grove, 'touch the bark of the old tree first');
-  expect(await readJourney()).toEqual({
-    status: 'active',
-    lit: false,
-    trail: false,
-    lanterns: 0,
-    clues: [true, false, false],
+    await interactAt(page, grove, 825, 315, 'Watch the lights');
+    await expectWorldMessage(page, grove, 'touch the bark of the old tree first');
+    expect(await readJourney()).toEqual({
+      status: 'active',
+      lit: false,
+      trail: false,
+      lanterns: 0,
+      clues: [true, false, false],
+    });
+    await interactAt(page, grove, 335, 330, 'Touch the bark');
+    await expectWorldMessage(page, grove, 'Look for the lantern plant');
+    await interactAt(page, grove, 825, 315, 'Watch the lights');
+    const completed = {
+      status: 'completed',
+      lit: true,
+      trail: true,
+      lanterns: 1,
+      clues: [true, true, true],
+    };
+    await expect.poll(readJourney).toEqual(completed);
+    await waitForNamedObject(page, grove, glow);
+    await waitForNamedObject(page, grove, 'firefly-grove:open-flower');
+    expect(await isNamedObjectVisible(page, grove, 'firefly-grove:lantern-plant')).toBe(false);
+
+    await interactAt(page, grove, 640, 632, 'Go outside');
+    await waitForScene(page, woods);
+    await page.reload();
+    await waitForScene(page, woods);
+    await interactAt(page, woods, 3130, 780, 'Go inside');
+    await waitForScene(page, grove);
+    await waitForNamedObject(page, grove, glow);
+    await waitForNamedObject(page, grove, 'firefly-grove:open-flower');
+    expect(await isNamedObjectVisible(page, grove, 'firefly-grove:lantern-plant')).toBe(false);
+    await interactAt(page, grove, 825, 315, 'Watch the lights');
+    await expectWorldMessage(page, grove, 'permanent trail outside');
+    await expectWorldMessage(page, grove, 'Coral at Shell Cove');
+    expect(await readJourney()).toEqual(completed);
   });
-  await interactAt(page, grove, 335, 330, 'Touch the bark');
-  await expectWorldMessage(page, grove, 'Look for the lantern plant');
-  await interactAt(page, grove, 825, 315, 'Watch the lights');
-  const completed = {
-    status: 'completed',
-    lit: true,
-    trail: true,
-    lanterns: 1,
-    clues: [true, true, true],
-  };
-  await expect.poll(readJourney).toEqual(completed);
-  await waitForNamedObject(page, grove, glow);
-  await waitForNamedObject(page, grove, 'firefly-grove:open-flower');
-  expect(await isNamedObjectVisible(page, grove, 'firefly-grove:lantern-plant')).toBe(false);
-
-  await interactAt(page, grove, 640, 632, 'Go outside');
-  await waitForScene(page, woods);
-  await page.reload();
-  await waitForScene(page, woods);
-  await interactAt(page, woods, 3130, 780, 'Go inside');
-  await waitForScene(page, grove);
-  await waitForNamedObject(page, grove, glow);
-  await waitForNamedObject(page, grove, 'firefly-grove:open-flower');
-  expect(await isNamedObjectVisible(page, grove, 'firefly-grove:lantern-plant')).toBe(false);
-  await interactAt(page, grove, 825, 315, 'Watch the lights');
-  await expectWorldMessage(page, grove, 'permanent trail outside');
-  await expectWorldMessage(page, grove, 'Coral at Shell Cove');
-  expect(await readJourney()).toEqual(completed);
-});
+}
 
 test.describe('Woods touch route', () => {
   test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });

@@ -23,6 +23,31 @@ const WILLOW_OPENING: VoiceBinding = {
 const RECORDED_MARINA_FARE = 5;
 export const SHORT_VOICE_BINDINGS: readonly VoiceBinding[] = [
   {
+    speakerId: 'resident:fern',
+    text: 'Fern: “One last clue. Inside Firefly Grove there is a lantern plant the lights keep circling. I think that is what they wanted us to find.”',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-19ee8449c22f.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fern: “Start at Lantern Clearing. The fireflies that hover in a tidy line are the ones we want.”',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-2a6b4bed48be.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fern: “The lights stopped beside the oldest friendly-looking tree. Give its bark a gentle touch and listen.”',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-87c65474d78b.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fern points beyond Lantern Clearing. “Those fireflies keep waiting for us instead of flying away. Follow the patient lights first, then see what they are trying to show us.” ✨🌿',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-d51efa3fb16e.mp3',
+  },
+  {
+    speakerId: 'resident:fern',
+    text: 'Fern watches the permanent light trail. “They remember the way now. Even when the Woods changes, those little lights keep the Grove feeling close.”',
+    path: '/audio/voice/fern/fern-legacy-npc-feedback-d66ed724a48b.mp3',
+  },
+  {
     speakerId: 'character:nova',
     text: 'We are all going to the Grand Final! See you at the starting gate.',
     path: '/audio/voice/nova/nova-short-1db710239d0b.mp3',
