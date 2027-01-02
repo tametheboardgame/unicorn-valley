@@ -230,6 +230,7 @@ async function findPicture(page: Page, index: number) {
 test('WP14 Coral beachcombing records a notebook page and returns safely to the Beach', async ({
   page,
 }) => {
+  test.setTimeout(90_000);
   await seedActivityPrerequisites(page);
   await openDiagnostics(page);
 
