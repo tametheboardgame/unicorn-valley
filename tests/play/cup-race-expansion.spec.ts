@@ -461,6 +461,7 @@ test.describe('the Meadow Cup on a touch tablet', () => {
     };
     await openCup();
     const before = await sceneSnapshot(page, hub);
+    expect(before.objects.some(({ name }) => name === 'race-announcer-caption')).toBe(false);
     expect(before.objects.some(({ text }) => text === '3 of 4 events scored')).toBe(true);
     expect(before.objects.some(({ name }) => name === 'rainbow-cup-switch')).toBe(false);
     expect(before.objects.some(({ text }) => text?.includes('League'))).toBe(false);
@@ -474,6 +475,11 @@ test.describe('the Meadow Cup on a touch tablet', () => {
     await expect(pause).toBeVisible();
     await runRegularRaceToFinish(page, 'race-cup-victory');
     await waitForNamedObject(page, 'RaceScene', 'race-cup-victory-medallist:You');
+    const announcement = (await sceneSnapshot(page, 'RaceScene')).objects.filter(
+      ({ name, visible }) => name === 'race-announcer-caption' && visible,
+    );
+    expect(announcement).toHaveLength(1);
+    expect(announcement[0].text).toMatch(/Cup winner(s)?: You/);
     await expect(page.locator('[data-race-mobile-controls]')).toBeHidden();
     await expect(pause).toBeHidden();
     // An input queued before the deck was hidden must not pause the ceremony.
@@ -570,6 +576,7 @@ test('the Woods Cup launches Mooncap Trail and shows the result after returning'
   await activateAt(page, WOODS_HUB, WOODS_CUP_LAYOUT.boardApproach, 'Whispering Woods Cup');
   await waitForNamedObject(page, WOODS_HUB, 'r6.5-wp12-rainbow-cup-overlay');
   const records = (await sceneSnapshot(page, WOODS_HUB)).objects;
+  expect(records.some(({ name }) => name === 'race-announcer-caption')).toBe(false);
   expect(records.some(({ text }) => text?.includes('1 of 4 events scored'))).toBe(true);
 });
 

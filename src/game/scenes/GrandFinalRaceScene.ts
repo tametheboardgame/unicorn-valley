@@ -17,6 +17,7 @@ import { BODY_COLOURS, colourValue, parseUnicornAppearance } from '../player/Uni
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import { getUnicornProductionTextureKey } from '../player/UnicornProductionArt';
 import { showGrandFinalChampionship } from '../racing/GrandFinalChampionship';
+import { competitivePodiumAnnouncement } from '../racing/PodiumAnnouncer';
 import { canBoardGrandFinalExpress } from '../racing/GrandFinalProgression';
 import { GRAND_PRIX_LENGTH, KART_VIEW_DISTANCE, projectKartRoad } from '../racing/GrandFinalKart';
 import {
@@ -914,6 +915,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   }
 
   private showResults(): void {
+    if (this.resultShown) return;
     this.resultShown = true;
     this.clearInput();
     this.syncCanvasControls();
@@ -963,6 +965,17 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         },
         { name: 'grand-final-results:Race again', label: 'Race again', press: () => this.retry() },
       ],
+      winner
+        ? null
+        : competitivePodiumAnnouncement(
+            standings.map(({ racer, place }) => ({
+              name: racer.name,
+              place,
+              isPlayer: racer.id === 'player',
+              finished: racer.finishTimeSeconds !== null,
+            })),
+            world && !this.kartOnly ? 'grand-final' : 'practice',
+          ),
     ).setName('grand-final-results');
   }
 
