@@ -903,7 +903,10 @@ test('Clover’s real route card unlocks the untimed route and exactly one penna
   save.profile.name = 'Returning racer';
   save.profile.currentLocationId = RAINBOW_MEADOW_LOCATION_ID;
   save.world.flags[SUNRISE_SPRINT_UNLOCKED_FLAG] = true;
-  save.world.flags[NOVA_COTTAGE_VISIT_SEEN_FLAG] = true;
+  save.relationships.byCharacterId['character:nova'] = {
+    friendshipPoints: 5,
+    flags: [NOVA_COTTAGE_VISIT_SEEN_FLAG],
+  };
   save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID] = {
     status: 'completed',
     currentStepId: null,
