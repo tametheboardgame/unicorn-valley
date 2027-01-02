@@ -22,6 +22,15 @@ import {
 } from './MapTraversal';
 
 describe('Grand Final championship village', () => {
+  it('assigns Cinnamon’s cousin Cardamom as the sole café owner', () => {
+    expect(GRAND_FINAL_ROOMS.cafe.residentId).toBe('resident:cardamom');
+    expect(
+      Object.values(GRAND_FINAL_ROOMS).some((room) => room.residentId === 'resident:cinnamon'),
+    ).toBe(false);
+    expect(getGrandFinalRoomContent('cafe', createDefaultSave()).greet).toContain(
+      'Cinnamon’s cousin',
+    );
+  });
   const targets = [
     { id: 'station', position: layout.returnTrain },
     { id: 'stadium', position: layout.startGate },

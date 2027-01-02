@@ -370,6 +370,10 @@ test.describe('Championship Village Café and Showroom', () => {
       await tapWorldPoint(page, venue, GRAND_FINAL_ROOMS[id].entrance);
       await waitForNamedObject(page, room, `grand-final-room:${id}`);
       await tapWorldPoint(page, room, GRAND_FINAL_ROOM_RESIDENT);
+      if (id === 'cafe') {
+        await waitForNamedObject(page, room, 'dialogue-production-choice-2');
+        await clickNamedObject(page, room, 'dialogue-production-choice-2');
+      }
       await waitForNamedObject(page, room, 'championship-shop-title');
     };
     const textFor = async (name: string) =>

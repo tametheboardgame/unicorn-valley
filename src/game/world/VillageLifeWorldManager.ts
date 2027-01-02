@@ -18,6 +18,10 @@ import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegi
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
+import { SAGE } from '../population/R6SupportingResidentContent';
+import { residentLayers } from '../population/ResidentPresentation';
+import { createSupportingResidentRoleSprite } from '../population/SupportingResidentArt';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { getTansyMapGuidance } from '../story/SidequestGuidance';
 import { SUNBEAM_VILLAGE_LAYOUT } from './SunbeamVillageLayout';
@@ -43,6 +47,7 @@ interface VillageLifeRuntime {
 interface VillageLifeState {
   scene: Phaser.Scene;
   points: VillageLifeRuntime[];
+  coach: Phaser.GameObjects.Container;
 }
 
 const REGISTRY_OWNER = 'village-life';
@@ -135,7 +140,13 @@ export class VillageLifeWorldManager {
       return this.state;
     }
     this.destroyState();
-    const state: VillageLifeState = { scene, points: [] };
+    const position = SUNBEAM_VILLAGE_LAYOUT.chessPlaza.coach;
+    const sprite = createSupportingResidentRoleSprite(scene, SAGE, 'monocle');
+    const coach = scene.add
+      .container(position.x, position.y, residentLayers(sprite, SAGE.name))
+      .setName('sunbeam-chess-coach:resident:sage')
+      .setDepth(worldDepthForY(position.y + 12, 0.15));
+    const state: VillageLifeState = { scene, points: [], coach };
     for (const definition of VILLAGE_POINTS) {
       const container = villageScenery(
         scene,
@@ -168,7 +179,39 @@ export class VillageLifeWorldManager {
         activate: () => this.activate(state, definition),
       },
     }));
-    const { table } = SUNBEAM_VILLAGE_LAYOUT.chessPlaza;
+    const { table, coach } = SUNBEAM_VILLAGE_LAYOUT.chessPlaza;
+    targets.push({
+      id: 'interaction:resident:sage',
+      label: SAGE.name,
+      actionLabel: 'Talk',
+      actionKind: 'talk',
+      position: coach,
+      approachPosition: coach.approach,
+      directArea: { width: 140, height: 130, offsetY: -30 },
+      interactionRadius: 120,
+      priority: 26,
+      visible: () => state.coach.active,
+      result: {
+        type: 'callback',
+        activate: () =>
+          getWorldConversationPresenter().startChoice(
+            state.scene,
+            SAGE.id,
+            SAGE.name,
+            SAGE.talk.lines[0],
+            [
+              { id: 'later', label: 'Maybe later' },
+              { id: 'play', label: 'Let’s play chess' },
+            ],
+            {
+              onChoice: (choice) => {
+                if (choice === 'play' && state.scene.scene.isActive())
+                  this.launchChess(state.scene);
+              },
+            },
+          ),
+      },
+    });
     targets.push({
       id: 'interaction:activity:sunbeam-chess',
       label: 'Sunbeam chess table',
@@ -339,6 +382,7 @@ export class VillageLifeWorldManager {
     for (const runtime of this.state.points) {
       runtime.container.destroy(true);
     }
+    this.state.coach.destroy(true);
     this.state = null;
   }
 }

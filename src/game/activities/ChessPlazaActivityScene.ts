@@ -1,4 +1,5 @@
 import { playActivitySfx } from '../audio/ActivityAudio';
+import { LegacyNpcSpeech } from '../audio/LegacyNpcSpeech';
 import { sunbeamPieceTexture } from './SunbeamChessPieces';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js';
@@ -7,7 +8,8 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { readMiniGameSession, type MiniGameSession } from '../minigames/MiniGameSession';
 import { UI_FONT } from '../ui/uiTheme';
-import { createCoreNpcSprite } from '../visual/CoreNpcProductionArt';
+import { SAGE } from '../population/R6SupportingResidentContent';
+import { createSupportingResidentRoleSprite } from '../population/SupportingResidentArt';
 import {
   SUNBEAM_CHESS_ACADEMY_MODE_DEFINITIONS,
   type SunbeamChessAcademyMode,
@@ -147,6 +149,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
   private learningRecord: SunbeamChessLearningRecord = createDefaultSunbeamChessLearningRecord();
   private keyboardSquare: Square = 'e2';
   private friendlyOpponentLevel: SunbeamChessOpponentLevel = 'clover';
+  private readonly coachSpeech = new LegacyNpcSpeech();
   private homeMessageText: Phaser.GameObjects.Text | null = null;
   private currentLesson: SunbeamChessLessonDefinition | null = null;
   private lessonHintStage = 0;
@@ -216,6 +219,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
   }
 
   private clearView(): void {
+    this.coachSpeech.cancel();
     this.children.removeAll(true);
     this.boardContainer = null;
     this.completionContainer = null;
@@ -251,7 +255,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     this.drawTeacherPortrait(154, 181, 0.9);
 
     this.add
-      .text(242, 151, 'Your Sunbeam Chess Coach', {
+      .text(242, 151, 'Sage · Your Sunbeam Chess Coach', {
         color: CHESS_ACADEMY_PALETTE.ink,
         fontFamily: UI_FONT,
         fontSize: '24px',
@@ -260,19 +264,16 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       .setOrigin(0, 0.5);
 
     this.homeMessageText = this.add
-      .text(
-        242,
-        187,
-        'We can learn one little idea, try a puzzle, or play a whole game. You choose.',
-        {
-          color: CHESS_ACADEMY_PALETTE.softInk,
-          fontFamily: UI_FONT,
-          fontSize: '17px',
-          lineSpacing: 5,
-          wordWrap: { width: 850 },
-        },
-      )
-      .setOrigin(0, 0);
+      .text(242, 187, SAGE.talk.lines[1], {
+        color: CHESS_ACADEMY_PALETTE.softInk,
+        fontFamily: UI_FONT,
+        fontSize: '17px',
+        lineSpacing: 5,
+        wordWrap: { width: 850 },
+      })
+      .setOrigin(0, 0)
+      .setName('sunbeam-chess:coach-intro');
+    this.coachSpeech.show(this, SAGE.id, SAGE.talk.lines[1]);
 
     this.add
       .text(
@@ -565,7 +566,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     this.drawTeacherPortrait(700, 202, 0.78);
 
     this.add
-      .text(780, 153, 'Your Chess Coach', {
+      .text(780, 153, 'Sage · Your Chess Coach', {
         color: CHESS_ACADEMY_PALETTE.ink,
         fontFamily: UI_FONT,
         fontSize: '21px',
@@ -1897,8 +1898,9 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     badge.fillStyle(CHESS_ACADEMY_PALETTE.gold, 0.9);
     badge.fillCircle(48, 35, 5);
 
-    createCoreNpcSprite(this, 'lumi', x, y + 34, 'portrait', 'happy')
-      .setScale(0.56 * scale)
+    createSupportingResidentRoleSprite(this, SAGE, 'monocle')
+      .setPosition(x, y + 34)
+      .setDisplaySize(128 * scale, 85 * scale)
       .setName('sunbeam-chess:teacher');
 
     const medal = this.add.graphics().setPosition(x + 38, y + 34);

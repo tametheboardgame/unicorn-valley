@@ -10,6 +10,8 @@ import {
 import { RAINBOW_MEADOW_MAP } from '../world/RainbowMeadowMap';
 import { R6_RACE_HUB_RESIDENTS } from './R6RaceHubResidents';
 import {
+  SAGE,
+  CARDAMOM,
   R6_AMBIENT_RESIDENT_PLACEMENTS,
   R6_SMALL_WORLD_INTERACTIONS,
   R6_SUPPORTING_RESIDENTS,
@@ -28,6 +30,17 @@ function requirePlacement(residentId: string, sceneKey: string) {
 }
 
 describe('R6.5 functional resident placements', () => {
+  it('defines Sage and Cardamom once without ambient clones', () => {
+    for (const role of [SAGE, CARDAMOM]) {
+      expect(R6_SUPPORTING_RESIDENTS.filter((resident) => resident.id === role.id)).toHaveLength(1);
+      expect(
+        R6_AMBIENT_RESIDENT_PLACEMENTS.some((placement) => placement.residentId === role.id),
+      ).toBe(false);
+    }
+    expect(CARDAMOM.appearance).not.toEqual(
+      R6_SUPPORTING_RESIDENTS.find((resident) => resident.id === 'resident:cinnamon')?.appearance,
+    );
+  });
   it('gives Echo a reachable Crystal Brook route with a child-clear interaction radius', () => {
     const echo = requirePlacement('resident:echo', 'CrystalBrookScene');
 
