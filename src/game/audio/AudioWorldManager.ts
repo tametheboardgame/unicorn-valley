@@ -5,12 +5,14 @@ import {
   resolveInteractionSfxCue,
   resolveMusicContext,
 } from '../../content/audioBindings';
+import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../content/r4PebbleStory';
+import { getBrowserSaveService } from '../save/browserSaveService';
 import { gameEventBus } from '../events/GameEventBus';
 import { preventPhaserPointerInput } from '../input/PointerTouchInputAdapter';
 import { bindRewardSfxEvents, type SfxOrigin } from './SemanticSfx';
 import { FootstepCadence } from './FootstepCadence';
 import { worldFootstepSurface } from './WorldFootstepSurface';
-import { worldAmbienceAudibility } from './SpatialAmbience';
+import { fountainStateGain, worldAmbienceAudibility } from './SpatialAmbience';
 import { getVerticalSliceAudio, type VerticalSliceSfx } from './VerticalSliceAudio';
 
 const EVENT_CUES = [
@@ -27,6 +29,7 @@ class AudioWorldManager {
   private lastSpatialScene: Phaser.Scene | null = null;
   private lastSpatialInterior: string | null = null;
   private lastSpatialSample = -Infinity;
+  private fountainRepaired = false;
   private readonly hoofCadence = new FootstepCadence();
 
   public constructor(private readonly game: Phaser.Game) {
@@ -55,6 +58,9 @@ class AudioWorldManager {
       }
     });
     const eventUnsubscriptions = [
+      gameEventBus.on('WORLD_FLAG_CHANGED', ({ flagId, value }) => {
+        if (flagId === PEBBLE_FOUNTAIN_REPAIRED_FLAG) this.fountainRepaired = value;
+      }),
       bindRewardSfxEvents(gameEventBus, (cue) => this.audio.playSfx(cue, 'event')),
       ...EVENT_CUES.map(([event, cue]) => gameEventBus.on(event, () => this.play(cue, 'event'))),
     ];
@@ -120,6 +126,10 @@ class AudioWorldManager {
         this.lastSpatialInterior !== interiorId ||
         now - this.lastSpatialSample >= 100
       ) {
+        if (this.lastSpatialScene !== musicScene && musicSceneKey === 'SunbeamVillageScene') {
+          const saved = getBrowserSaveService().loadWithResult({ repairStorage: false });
+          this.fountainRepaired = saved.save?.world.flags[PEBBLE_FOUNTAIN_REPAIRED_FLAG] === true;
+        }
         this.lastSpatialScene = musicScene;
         this.lastSpatialInterior = interiorId;
         this.lastSpatialSample = now;
@@ -158,7 +168,9 @@ class AudioWorldManager {
           const gains: Partial<Record<AmbienceAssetId, number>> = {};
           for (const layer of layers) {
             if (layer.source !== 'constant')
-              gains[layer.id] = worldAmbienceAudibility(layer.source, position, view);
+              gains[layer.id] =
+                worldAmbienceAudibility(layer.source, position, view) *
+                (layer.source === 'fountain' ? fountainStateGain(this.fountainRepaired) : 1);
           }
           this.audio.setAmbienceSpatialGains(musicSceneKey, gains);
         }

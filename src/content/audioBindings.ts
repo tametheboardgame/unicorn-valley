@@ -87,12 +87,18 @@ export const WORLD_SFX_CUES = [
   'hoof-stone',
   'hoof-wood',
   'hoof-sand',
+  'hoof-water',
   'fountain-splash',
   'village-chime',
   'playground-slide',
   'playground-seesaw',
   'playground-climb',
   'bench-sit',
+  'lookout-bell',
+  'lookout-chime-low',
+  'lookout-chime-mid',
+  'lookout-chime-high',
+  'brook-crystal-tap',
 ] as const satisfies readonly VerticalSliceSfx[];
 
 export function availableWorldSfxBindings(
@@ -129,6 +135,8 @@ export const SFX_BINDINGS: Partial<Record<VerticalSliceSfx, string>> = {
 };
 
 export const INTERACTION_SFX_BINDINGS: Readonly<Record<string, VerticalSliceSfx>> = {
+  'interaction:meadow-depth:windmill-bell': 'lookout-bell',
+  'interaction:brook-depth:singing-crystals': 'brook-crystal-tap',
   'interaction:grotto-note-low': 'crystal-note-low',
   'interaction:grotto-note-bright': 'crystal-note-bright',
   'interaction:grotto-note-bell': 'crystal-note-bell',

@@ -4,11 +4,11 @@ import type { VerticalSliceSfx } from './VerticalSliceAudio';
 export type SfxOrigin = 'direct' | 'event';
 export type RewardSfx = 'collect' | 'discovery' | 'quest-complete';
 
-// Crystal interactions already play their own musical note before the story
+// Dedicated world interactions already play their own sound before the story
 // callback. Suppress only the synchronous reward sounds from that callback;
 // the quest engine, reward visuals, inventory and save still receive all events.
 let noteRewardDepth = 0;
-export function withCrystalNoteRewardAudio<T>(action: () => T): T {
+export function withDedicatedInteractionAudio<T>(action: () => T): T {
   noteRewardDepth += 1;
   try {
     return action();
@@ -16,6 +16,8 @@ export function withCrystalNoteRewardAudio<T>(action: () => T): T {
     noteRewardDepth -= 1;
   }
 }
+
+export const withCrystalNoteRewardAudio = withDedicatedInteractionAudio;
 
 /** Only the global audio owner subscribes here. Presentation-only subscribers
  * never replay these sounds, including when a visual is suppressed. */

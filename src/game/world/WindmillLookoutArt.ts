@@ -1,3 +1,4 @@
+import { lookoutChimeCue } from '../audio/WorldSoundEffects';
 import type { AtmosphericTimeState } from '../atmosphere/AtmosphericTimeService';
 import type Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
@@ -288,7 +289,7 @@ export function createLookoutArt(scene: Phaser.Scene, completed: boolean) {
         scene.tweens.add({ targets: trail, alpha: { from: 0, to: 1 }, duration: 600 });
     },
     ring: () => {
-      getVerticalSliceAudio().playSfx((['ui', 'collect', 'discovery'] as const)[note++ % 3]);
+      getVerticalSliceAudio().playSfx(lookoutChimeCue(note++));
       if (!isReducedMotionEnabled() && !scene.tweens.isTweening(chimes))
         scene.tweens.add({
           targets: chimes,

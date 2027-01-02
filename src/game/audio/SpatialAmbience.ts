@@ -13,6 +13,11 @@ import {
 import { BEACH_COAST } from '../world/StarlightBeachMap';
 import { SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
 
+/** Repaired fountain flows strongly; an unrepaired basin only has a soft trickle. */
+export function fountainStateGain(repaired: boolean): number {
+  return repaired ? 1 : 0.22;
+}
+
 function smoothstep(value: number): number {
   const t = Math.max(0, Math.min(1, value));
   return t * t * (3 - 2 * t);

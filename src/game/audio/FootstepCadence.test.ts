@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { availableWorldSfxBindings, resolveInteractionSfxCue } from '../../content/audioBindings';
 import { FootstepCadence } from './FootstepCadence';
-import { ENVIRONMENT_CUES, HOOF_CUES, HoofPlayback } from './WorldSoundEffects';
+import { ENVIRONMENT_CUES, HOOF_CUES, HoofPlayback, lookoutChimeCue } from './WorldSoundEffects';
 import { worldFootstepSurface } from './WorldFootstepSurface';
 
 describe('actual world movement audio cadence and surfaces', () => {
@@ -51,6 +51,23 @@ describe('actual world movement audio cadence and surfaces', () => {
     expect(worldFootstepSurface('RaceScene', { x: 640, y: 420 })).toBeNull();
   });
 
+  it('routes a sequence of three different Lookout chimes, including the third tap', () => {
+    expect([0, 1, 2, 3].map(lookoutChimeCue)).toEqual([
+      'lookout-chime-low',
+      'lookout-chime-mid',
+      'lookout-chime-high',
+      'lookout-chime-low',
+    ]);
+  });
+
+  it('uses wet hooves in traversable Brook water and leaves bridges dry', () => {
+    expect(worldFootstepSurface('RainbowMeadowScene', { x: 3040, y: 1260 })).toBe('hoof-water');
+    expect(worldFootstepSurface('RainbowMeadowScene', { x: 2965, y: 1132 })).toBe('hoof-stone');
+    expect(worldFootstepSurface('CrystalBrookScene', { x: 1900, y: 1110 })).toBe('hoof-water');
+    expect(worldFootstepSurface('CrystalBrookScene', { x: 2350, y: 1235 })).toBe('hoof-stone');
+    expect(worldFootstepSurface('CrystalBrookScene', { x: 500, y: 1450 })).toBe('hoof-grass');
+  });
+
   it('binds only exact optional local asset IDs and existing practical interaction targets', () => {
     const cues = [...HOOF_CUES, ...ENVIRONMENT_CUES];
     const fake = cues.map((cue) => ({
@@ -81,6 +98,10 @@ describe('actual world movement audio cadence and surfaces', () => {
       'village-chime',
     );
     expect(resolveInteractionSfxCue('world-interaction:r6-5:beach-tide-pool-peek')).toBeNull();
+    expect(resolveInteractionSfxCue('interaction:meadow-depth:windmill-bell')).toBe('lookout-bell');
+    expect(resolveInteractionSfxCue('interaction:brook-depth:singing-crystals')).toBe(
+      'brook-crystal-tap',
+    );
     expect(resolveInteractionSfxCue('interaction:grotto-note-bell')).toBe('crystal-note-bell');
   });
 

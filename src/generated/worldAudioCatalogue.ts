@@ -187,6 +187,10 @@ export const WORLD_AUDIO_CATALOGUE = [
     "path": "/audio/sfx/world/bench-sit.mp3"
   },
   {
+    "id": "sfx:world/brook-crystal-tap",
+    "path": "/audio/sfx/world/brook-crystal-tap.mp3"
+  },
+  {
     "id": "sfx:world/decoration",
     "path": "/audio/sfx/world/decoration.mp3"
   },
@@ -219,8 +223,28 @@ export const WORLD_AUDIO_CATALOGUE = [
     "path": "/audio/sfx/world/hoof-stone.mp3"
   },
   {
+    "id": "sfx:world/hoof-water",
+    "path": "/audio/sfx/world/hoof-water.mp3"
+  },
+  {
     "id": "sfx:world/hoof-wood",
     "path": "/audio/sfx/world/hoof-wood.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-bell",
+    "path": "/audio/sfx/world/lookout-bell.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-chime-high",
+    "path": "/audio/sfx/world/lookout-chime-high.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-chime-low",
+    "path": "/audio/sfx/world/lookout-chime-low.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-chime-mid",
+    "path": "/audio/sfx/world/lookout-chime-mid.mp3"
   },
   {
     "id": "sfx:world/playground-climb",

@@ -1,5 +1,19 @@
-export const HOOF_CUES = ['hoof-grass', 'hoof-stone', 'hoof-wood', 'hoof-sand'] as const;
+export const HOOF_CUES = [
+  'hoof-grass',
+  'hoof-stone',
+  'hoof-wood',
+  'hoof-sand',
+  'hoof-water',
+] as const;
 export type HoofCue = (typeof HOOF_CUES)[number];
+export const LOOKOUT_CHIME_CUES = [
+  'lookout-chime-low',
+  'lookout-chime-mid',
+  'lookout-chime-high',
+] as const;
+export function lookoutChimeCue(ordinal: number): (typeof LOOKOUT_CHIME_CUES)[number] {
+  return LOOKOUT_CHIME_CUES[ordinal % LOOKOUT_CHIME_CUES.length];
+}
 export const ENVIRONMENT_CUES = [
   'fountain-splash',
   'village-chime',
@@ -7,6 +21,9 @@ export const ENVIRONMENT_CUES = [
   'playground-seesaw',
   'playground-climb',
   'bench-sit',
+  'lookout-bell',
+  ...LOOKOUT_CHIME_CUES,
+  'brook-crystal-tap',
 ] as const;
 export type EnvironmentCue = (typeof ENVIRONMENT_CUES)[number];
 

@@ -24,6 +24,18 @@
     "bytes": 5228
   },
   {
+    "name": "brook-crystal-tap",
+    "path": "public/audio/sfx/world/brook-crystal-tap.mp3",
+    "source": "ElevenLabs eleven_text_to_sound_v2",
+    "source_sha256": "2e109c0a6cfe721004027aadbe16945770f9b01efcc787935a223cfee8d97589",
+    "sha256": "b096069ae134e7e1e574971a605780002fd6114fc12160dd411afc79226244e1",
+    "source_duration": 1.76,
+    "duration": 1.748,
+    "peak": 0.611,
+    "rms": 0.076,
+    "bytes": 21673
+  },
+  {
     "name": "claw-grab",
     "path": "public/audio/sfx/activities/claw-grab.mp3",
     "source": "ElevenLabs eleven_text_to_sound_v2",
@@ -108,6 +120,18 @@
     "bytes": 3788
   },
   {
+    "name": "hoof-water",
+    "path": "public/audio/sfx/world/hoof-water.mp3",
+    "source": "ElevenLabs eleven_text_to_sound_v2",
+    "source_sha256": "22b35976f11b20663e72b08bc88c4ac893214885afc45030f58801ee096f8fca",
+    "sha256": "0834ce37b874a9886e57747ce066267f1d05a1d3275a47728036b0a92947cd21",
+    "source_duration": 0.48,
+    "duration": 0.3,
+    "peak": 0.558,
+    "rms": 0.021,
+    "bytes": 4432
+  },
+  {
     "name": "hoof-wood",
     "path": "public/audio/sfx/world/hoof-wood.mp3",
     "source": "ElevenLabs eleven_text_to_sound_v2",
@@ -118,6 +142,54 @@
     "peak": 0.665,
     "rms": 0.043,
     "bytes": 4076
+  },
+  {
+    "name": "lookout-bell",
+    "path": "public/audio/sfx/world/lookout-bell.mp3",
+    "source": "ElevenLabs eleven_text_to_sound_v2",
+    "source_sha256": "6049b25ae3d8e8bd53451faed14190259ca5da61b59e3ac8d6c759a5043688b3",
+    "sha256": "1459d0f131f3699347fdf0508e3257877be7e42de1dafdee999b52f75c2361e2",
+    "source_duration": 2.4,
+    "duration": 2.388,
+    "peak": 0.578,
+    "rms": 0.04,
+    "bytes": 29510
+  },
+  {
+    "name": "lookout-chime-high",
+    "path": "public/audio/sfx/world/lookout-chime-high.mp3",
+    "source": "ElevenLabs eleven_text_to_sound_v2",
+    "source_sha256": "439e22bf9b0ca28c610fe4d63984021f38a9e35be31926a0943c23930e15a3c6",
+    "sha256": "4cad2d91a5ef6b4109adeffdcc7a6188c6465234eeeb1c56b9cf7da03bd6124d",
+    "source_duration": 1.44,
+    "duration": 1.428,
+    "peak": 0.56,
+    "rms": 0.093,
+    "bytes": 17911
+  },
+  {
+    "name": "lookout-chime-low",
+    "path": "public/audio/sfx/world/lookout-chime-low.mp3",
+    "source": "ElevenLabs eleven_text_to_sound_v2",
+    "source_sha256": "f4238a9809fb6bd5bbb56c03309f65e0550eacba2492d351373c5e3b101a3bbe",
+    "sha256": "02825fe9293cfccd743660cec12a52dc7da319dbc5dc3a6c6b8a02a2a415c3b8",
+    "source_duration": 1.44,
+    "duration": 1.428,
+    "peak": 0.565,
+    "rms": 0.079,
+    "bytes": 17911
+  },
+  {
+    "name": "lookout-chime-mid",
+    "path": "public/audio/sfx/world/lookout-chime-mid.mp3",
+    "source": "ElevenLabs eleven_text_to_sound_v2",
+    "source_sha256": "42fef6dd82988361cdfbebb7d59c1b9a70832f64d6a95bc706d3e23adf3d782a",
+    "sha256": "57df9f935b8c67c8d7094b0926949e0cfc097ab5490aae755ca5a8c0c19c3453",
+    "source_duration": 1.44,
+    "duration": 1.428,
+    "peak": 0.303,
+    "rms": 0.072,
+    "bytes": 17911
   },
   {
     "name": "mechanical-spin",
