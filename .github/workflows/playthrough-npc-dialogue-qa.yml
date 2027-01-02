@@ -1,0 +1,57 @@
+name: Exact NPC service and visitor QA
+on:
+  push:
+    branches: [agent/playthrough-npc-dialogue-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: b0b5fb0845a43d6df0beba8da21191221b8d0d47
+      - run: test "$(git rev-parse HEAD)" = "b0b5fb0845a43d6df0beba8da21191221b8d0d47"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck && npm run architecture:check && npm run audio:catalogue:check
+      - run: npx biome format src/content/voiceBindings.ts src/game/dialogue/SupportingDialoguePortrait.ts src/game/scenes/StarlightArcadeScene.ts src/game/scenes/UnicornServiceRoom.ts src/game/world/GrandFinalLocation.test.ts src/game/world/GrandFinalVillageArt.ts src/game/world/GrandFinalVillageRoutes.ts src/game/world/StarlightArcadeMap.test.ts src/game/world/StarlightArcadeMap.ts tests/play/progression-grand-final.spec.ts tests/play/r6-wp6.13-unicorn-creator-plus.spec.ts tests/play/playthrough-npc-dialogue.spec.ts
+      - run: npx vitest run src/game/world/GrandFinalLocation.test.ts src/game/world/StarlightArcadeMap.test.ts src/content/voiceBindings.test.ts src/game/economy/UnicornTreatment.test.ts
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [service, arcade, championship]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: b0b5fb0845a43d6df0beba8da21191221b8d0d47
+      - run: test "$(git rev-parse HEAD)" = "b0b5fb0845a43d6df0beba8da21191221b8d0d47"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Service choice and actual treatment transaction
+        if: matrix.package == 'service'
+        run: npx playwright test tests/play/playthrough-npc-dialogue.spec.ts tests/play/r6-wp6.13-unicorn-creator-plus.spec.ts --grep 'PT-08|the (salon|hornsmith) only saves' --timeout=150000 --workers=1
+      - name: Arcade physical keyboard and touch Talk
+        if: matrix.package == 'arcade'
+        run: npx playwright test tests/play/playthrough-npc-dialogue.spec.ts --grep 'PT-39' --timeout=120000 --workers=1
+      - name: Championship actual standard speech and corridor
+        if: matrix.package == 'championship'
+        run: npx playwright test tests/play/playthrough-npc-dialogue.spec.ts tests/play/progression-grand-final.spec.ts --grep 'PT-46|Grand Final visiting champion actual standard conversation' --timeout=150000 --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npc-${{ matrix.package }}-evidence
+          path: playtest-artifacts
+          retention-days: 14
+          if-no-files-found: warn
