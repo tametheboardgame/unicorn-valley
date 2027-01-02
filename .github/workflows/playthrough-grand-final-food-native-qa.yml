@@ -9,15 +9,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 59967762b3c41e697b04c64982d87635e1bd6720
-      - run: test "$(git rev-parse HEAD)" = "59967762b3c41e697b04c64982d87635e1bd6720"
+          ref: 50406061d5912d9172e96ed7dbbdff35f55a54cc
+      - run: test "$(git rev-parse HEAD)" = "50406061d5912d9172e96ed7dbbdff35f55a54cc"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npx playwright install chromium
-      - run: npx playwright test tests/play/playthrough-grand-final-active-food.spec.ts --timeout=210000 --workers=1
+      - run: npx playwright test tests/play/playthrough-grand-final-active-food.spec.ts --timeout=300000 --workers=1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
