@@ -7,9 +7,9 @@ import { RainbowMeadowScene } from '../scenes/RainbowMeadowScene';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { startMarigoldConversation, startNovaConversation } from '../story/WorldStoryConversations';
 import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
-import { RAINBOW_MEADOW_LAYOUT, RAINBOW_MEADOW_MAP } from '../world/RainbowMeadowMap';
+import { RAINBOW_MEADOW_LAYOUT } from '../world/RainbowMeadowMap';
 import { setSunbeamVillagePlayerSpawn, SUNBEAM_VILLAGE_MAP } from '../world/SunbeamVillageMap';
-import type { InteractionActionKind, InteractionTarget } from './InteractionTarget';
+import type { InteractionTarget } from './InteractionTarget';
 import { MOONFLOWER_GLADE_INTERACTIONS } from './MoonflowerGladeInteractions';
 import { getSceneInteractionRegistry } from './SceneInteractionRegistry';
 
@@ -47,23 +47,6 @@ function requiredPoint(
   return useApproach && point.approach ? point.approach : point.position;
 }
 
-function callbackTarget(
-  target: InteractionTarget,
-  actionKind: InteractionActionKind,
-  activate: () => void,
-): InteractionTarget {
-  const activationMode = target.activationMode ?? 'explicit';
-  if (target.result.type === 'dialogue' || target.result.type === 'callback') {
-    return { ...target, actionKind, activationMode };
-  }
-  return {
-    ...target,
-    actionKind,
-    activationMode,
-    result: { type: 'callback', activate },
-  };
-}
-
 function captureAndDisable(prototype: ScenePrototype, sceneName: string): LegacyActivator {
   const original = prototype.activateInteraction;
   if (typeof original !== 'function') {
@@ -95,20 +78,9 @@ function meadowTargets(scene: Phaser.Scene): InteractionTarget[] {
   }
 
   const presence = new CoreNpcPresenceService(getBrowserSaveService());
-  const entrance = (id: string) => requiredPoint(RAINBOW_MEADOW_MAP.entrances, id, true);
-  const feature = (id: string) => requiredPoint(RAINBOW_MEADOW_MAP.hubFeatures, id, true);
-  const villageTarget: InteractionTarget = {
-    id: 'interaction:meadow-village-gate',
-    label: 'Sunbeam Village',
-    actionLabel: 'Go to village',
-    position: entrance('sunbeam-village'),
-    interactionRadius: 170,
-    priority: 20,
-    result: { type: 'scene-transition', sceneKey: 'SunbeamVillageScene' },
-  };
-
+  // Both ordinary Meadow region gateways already have physical threshold
+  // owners in RainbowMeadowScene; no duplicate explicit prompt or tap action.
   return [
-    callbackTarget(villageTarget, 'enter', () => meadowActivate?.call(scene, villageTarget)),
     {
       id: 'interaction:meadow-marigold-picnic',
       label: 'Marigold',
@@ -173,20 +145,6 @@ function meadowTargets(scene: Phaser.Scene): InteractionTarget[] {
             variantId: 'practice',
             worldContext: { interactionId: 'interaction:rainbow-disc-practice' },
           }),
-      },
-    },
-    {
-      id: 'interaction:meadow-race-entrance',
-      label: 'Rainbow Run Race Hub',
-      actionLabel: 'Enter Race Hub',
-      actionKind: 'enter',
-      activationMode: 'explicit',
-      position: feature('rainbow-run-entrance'),
-      interactionRadius: 175,
-      priority: 25,
-      result: {
-        type: 'callback',
-        activate: () => scene.scene.start('RainbowRunEntryScene'),
       },
     },
   ];
