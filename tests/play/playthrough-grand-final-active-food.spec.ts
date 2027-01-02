@@ -199,8 +199,6 @@ test('PT34 actual Adventure Grand Final snack speeds gallop and surf then expire
   page,
 }, testInfo) => {
   test.setTimeout(210_000);
-  const now = new Date('2027-01-02T12:00:00Z');
-  await page.clock.setFixedTime(now);
   const save = qualifiedSave();
   await page.addInitScript(
     ({ key, value }) => {
@@ -228,19 +226,26 @@ test('PT34 actual Adventure Grand Final snack speeds gallop and surf then expire
   console.log('PT34 normal rendered sample', JSON.stringify(normal));
   await leaveRace(page);
   await eatThroughBag(page);
+  // Keep normal Date.now advancing across all modal closes and the real
+  // gate; the 160ms click-through guard intentionally blocks stale input.
+  // Freeze only once the normal Adventure race is fully open.
   await enterRealGate(page);
+  const now = new Date(await page.evaluate(() => Date.now()));
+  await page.clock.setFixedTime(now);
   await page.keyboard.down('KeyD');
   try {
     const gallop = await sampleAt(page, 2, 25_000);
     expect(gallop.stage).toContain('Gallop');
     expect(gallop.snack).toBe(true);
-    expect(gallop.snackText).toContain('45s');
+    expect(gallop.snackText).toMatch(/Boost [1-4]?\d+s/);
+    expect(Number(gallop.snackText?.match(/(\d+)s/)?.[1])).toBeGreaterThan(0);
     const active = reference('boosted'),
       unboosted = reference('normal'),
       gallopOnly = reference('gallop-only');
     assertReference(gallop, active);
     expect(gallop.progress).toBeGreaterThan(unboosted(2.25) + 25);
     expect(gallop.progress).toBeGreaterThan(normal.progress + 45);
+    console.log('PT34 active gallop rendered sample', JSON.stringify(gallop));
     await page.screenshot({ path: testInfo.outputPath('grand-final-gallop-food.png') });
     // The real gallop is longer than 45 seconds. Hold only Date.now fixed as an
     // explicit controlled clock scenario to exercise an active snack in real
@@ -248,7 +253,7 @@ test('PT34 actual Adventure Grand Final snack speeds gallop and surf then expire
     const surf = await sampleAt(page, 72, 150_000);
     expect(surf.stage).toContain('Ocean Crossing');
     expect(surf.snack).toBe(true);
-    expect(surf.snackText).toContain('45s');
+    expect(surf.snackText).toBe(gallop.snackText);
     assertReference(surf, active, 0, 0.35, 50);
     expect(surf.progress).toBeGreaterThan(gallopOnly(72.35) + 60);
     await page.screenshot({ path: testInfo.outputPath('grand-final-surf-food.png') });
