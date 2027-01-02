@@ -12,7 +12,7 @@ jobs:
           - label: official-locked-and-held
             command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'Crystal Cup Raceway explains|PT03 legacy Brook|PT03 a released legacy'
           - label: native-door-regression
-            command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'PT03.*(walk|touch|physical|Continue)'
+            command: npx playwright test tests/play/pt03-walk-through-doors.spec.ts
     name: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v4
