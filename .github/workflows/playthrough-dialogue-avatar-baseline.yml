@@ -1,0 +1,37 @@
+name: Exact baseline chess portrait and hub dialogue native captures
+on:
+  push:
+    branches: [agent/playthrough-dialogue-avatar-baseline-qa-20270102]
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bb8599594e305c0743cefc230468e8879f3a4cdd
+      - run: test "$(git rev-parse HEAD)" = "bb8599594e305c0743cefc230468e8879f3a4cdd"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium
+      - name: Capture actual existing player routes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts')
+          s=p.read_text()
+          for name in ['sunny','daisy']:
+            anchor=f"  await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:{name}');"
+            assert s.count(anchor)==1
+            s=s.replace(anchor,anchor+f"\n  await page.screenshot({{ path: test.info().outputPath('baseline-{name}.png') }});")
+          p.write_text(s)
+          PY
+          npx playwright test tests/play/playthrough-character-roles.spec.ts tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep "PT-14 Sage|Rainbow Run has its clubhouse|Rainbow Run clubhouse has Daisy" --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-dialogue-baseline
+          path: playtest-artifacts
