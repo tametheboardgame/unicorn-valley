@@ -1,5 +1,5 @@
-import Phaser from 'phaser';
-import { isWorldDoorTransitionActive } from '../interaction/WorldDoorTransition';
+import type Phaser from 'phaser';
+import { isWorldDoorTransitionActive } from '../interaction/WorldDoorTransitionState';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
 
 const BLOCKING_OBJECT_NAMES = new Set(['exploration-controls-panel']);

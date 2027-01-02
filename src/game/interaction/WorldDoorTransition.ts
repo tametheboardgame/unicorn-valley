@@ -1,11 +1,9 @@
 import Phaser from 'phaser';
 import { isInteractionModalActive, setInteractionModalActive } from './InteractionModalState';
 
-const activeTransitions = new WeakSet<Phaser.Game>();
+import { endWorldDoorTransition, tryBeginWorldDoorTransition } from './WorldDoorTransitionState';
 
-export function isWorldDoorTransitionActive(scene: Phaser.Scene): boolean {
-  return activeTransitions.has(scene.game);
-}
+export { isWorldDoorTransitionActive } from './WorldDoorTransitionState';
 
 /** A committed physical transition owns its source until the next scene is ready.
  * A ready synchronous destination need not render even one loading frame; a cold
@@ -19,8 +17,7 @@ export function runWorldDoorTransition(
   activate: () => unknown,
 ): void {
   const game = scene.game;
-  if (activeTransitions.has(game)) return;
-  activeTransitions.add(game);
+  if (!tryBeginWorldDoorTransition(game)) return;
   const hadModal = isInteractionModalActive(scene);
   if (!hadModal) setInteractionModalActive(scene, true);
   const player = scene.children.getByName(
@@ -57,7 +54,7 @@ export function runWorldDoorTransition(
     if (!departed) restoreKeyboard();
     if (!hadModal) setInteractionModalActive(scene, false);
     overlay.remove();
-    activeTransitions.delete(game);
+    endWorldDoorTransition(game);
   };
   const check = () => {
     if (departed) {
