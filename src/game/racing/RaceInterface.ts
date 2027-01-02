@@ -181,10 +181,36 @@ export function createRaceHud(
     wordWrap: { width: 500 },
   }).setOrigin(0.5);
   status.add(statusText);
+  // Independent of the standard guidance panel: never replace race instructions.
+  const snackPlate = createRacePlate(scene, centre + 350, 132, 124, 48, 'gold', 14)
+    .setName('race-hud-snack-plate')
+    .setScrollFactor(0)
+    .setDepth(HUD_DEPTH + 1)
+    .setVisible(false);
+  const snackLabel = createUiText(scene, 0, 0, '', {
+    color: '#39284a',
+    fontSize: '16px',
+    fontStyle: 'bold',
+    align: 'center',
+  })
+    .setName('race-hud-snack-boost')
+    .setOrigin(0.5);
+  snackPlate.add(snackLabel);
+  let hudVisible = true;
+  let snackSeconds = 0;
+  const syncSnack = () => snackPlate.setVisible(hudVisible && snackSeconds > 0);
   return {
     clock,
     heading,
+    setSnackBoost: (seconds: number, applied: boolean) => {
+      snackSeconds = seconds;
+      const label = applied ? `⚡ Boost ${seconds}s` : `Snack ${seconds}s\nNo speed boost`;
+      if (snackLabel.text !== label) snackLabel.setText(label);
+      syncSnack();
+    },
     setVisible: (visible: boolean) => {
+      hudVisible = visible;
+      syncSnack();
       for (const part of [heading, card, placePlate, position, track, progress, time])
         part.setVisible(visible);
       clock?.setVisible(visible);

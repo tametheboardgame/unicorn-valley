@@ -6,6 +6,10 @@ import { GRAND_FINAL_EXPRESS_TICKET_ITEM_ID } from '../../content/r65RaceExpansi
 import { itemRegistry } from '../../content/registries';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import {
+  getExplorationSnackBoostRemainingSeconds,
+  raceSnackSpeedMultiplier,
+} from '../input/ExplorationGallop';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -340,6 +344,8 @@ export class RaceScene extends Phaser.Scene {
     }
 
     this.inputController.update();
+    const adventureSnack = !this.isSandboxSession();
+    this.hud?.setSnackBoost(adventureSnack ? getExplorationSnackBoostRemainingSeconds() : 0, true);
 
     if (this.inputController.justPressed('BACK')) {
       this.exitRace();
@@ -369,7 +375,11 @@ export class RaceScene extends Phaser.Scene {
       delta / 1000,
       jumpRequested,
       tuning.forwardSpeedMultiplier,
-      { ...tuning, surfTrickRequested: this.surfTrickRequested },
+      {
+        ...tuning,
+        snackPaceMultiplier: raceSnackSpeedMultiplier(adventureSnack),
+        surfTrickRequested: this.surfTrickRequested,
+      },
     );
     this.surfTrickRequested = false;
     this.runState = result.state;

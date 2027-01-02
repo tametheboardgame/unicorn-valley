@@ -3,6 +3,10 @@ import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { gameEventBus } from '../events/GameEventBus';
+import {
+  getExplorationSnackBoostRemainingSeconds,
+  raceSnackSpeedMultiplier,
+} from '../input/ExplorationGallop';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
@@ -243,6 +247,8 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     }
 
     this.inputController.update();
+    const adventureSnack = true;
+    this.hud?.setSnackBoost(adventureSnack ? getExplorationSnackBoostRemainingSeconds() : 0, true);
 
     if (this.inputController.justPressed('BACK')) {
       this.exitRace();
@@ -269,7 +275,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       delta / 1000,
       jumpRequested,
       tuning.forwardSpeedMultiplier,
-      tuning,
+      { ...tuning, snackPaceMultiplier: raceSnackSpeedMultiplier(adventureSnack) },
     );
     this.runState = result.state;
     if (jumpRequested && wasGrounded && !this.runState.movement.grounded) {

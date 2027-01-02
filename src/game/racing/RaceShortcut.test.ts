@@ -88,7 +88,7 @@ describe('R5-WP5.9D Prism Current route variation', () => {
   });
 });
 
-function runMooncap(fps: number, hopAt: number | null, skipFollowingJump = false) {
+function runMooncap(fps: number, hopAt: number | null, skipFollowingJump = false, pace = 1) {
   let run = createRaceRunState();
   const course = MOONCAP_TRAIL_RACE_COURSE;
   let hopRequested = false;
@@ -109,7 +109,7 @@ function runMooncap(fps: number, hopAt: number | null, skipFollowingJump = false
           nextObstacle.progress - p <= 118 &&
           !(skipFollowingJump && nextObstacle.id === 'obstacle:mooncap-root-two')));
     if (jump && requestedHop) hopRequested = true;
-    const result = stepRaceRun(run, course, 1 / fps, jump);
+    const result = stepRaceRun(run, course, 1 / fps, jump, 1, { snackPaceMultiplier: pace });
     hopCount += result.events.filter(({ type }) => type === 'shortcut-taken').length;
     run = result.state;
     time += 1 / fps;
@@ -140,4 +140,13 @@ describe('Mooncap Root Hop avoids a forced collision on the real standard route'
       }
     },
   );
+});
+
+it.each([30, 60, 120])('snack pace still allows a clear Mooncap shortcut at %i fps', (fps) => {
+  const standard = runMooncap(fps, null, false, 1.18);
+  expect(standard.run.hitObstacleIds).toEqual([]);
+  const skilled = runMooncap(fps, 1420, false, 1.18);
+  expect(skilled.run.hitObstacleIds).toEqual([]);
+  expect(skilled.hopCount).toBe(1);
+  expect(skilled.time).toBeLessThan(standard.time);
 });

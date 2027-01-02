@@ -1,23 +1,23 @@
-import { shimmerIcon as currencyIcon } from '../visual/ShimmerArt';
-import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
+import { formatShimmers } from '../economy/formatShimmers';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { getExplorationSnackBoostRemainingSeconds } from '../input/ExplorationGallop';
 import type { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { TouchMovementPad } from '../input/TouchMovementPad';
 import { openExplorationModal } from '../interaction/InteractionModalState';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { shimmerIcon as currencyIcon } from '../visual/ShimmerArt';
 import { AudioSettingsPanel } from './AudioSettingsPanel';
-import { CONCEPT_UI, createFixedGraphics, drawConceptIcon, type ConceptIcon } from './ConceptUi';
+import { CONCEPT_UI, type ConceptIcon, createFixedGraphics, drawConceptIcon } from './ConceptUi';
+import { ExplorationChrome } from './ExplorationChrome';
 import {
   drawExplorationHudNavigation,
   EXPLORATION_HUD_BUTTONS,
   EXPLORATION_HUD_SHIMMER,
 } from './ExplorationHudStyle';
-import { drawEnamel, ENAMEL_INK } from './UiEnamel';
-import { ExplorationChrome } from './ExplorationChrome';
 import { shellManagesSceneAudio, supportsExplorationShell } from './ExplorationShellConfig';
 import { RewardFeedback } from './RewardFeedback';
+import { drawEnamel, ENAMEL_INK } from './UiEnamel';
 import { UI_FONT } from './uiTheme';
 
 interface ShellButton {
@@ -205,7 +205,7 @@ export class ExplorationShell {
     const snackSeconds = getExplorationSnackBoostRemainingSeconds();
     const shimmerText =
       snackSeconds > 0
-        ? `${formatShimmers(this.economy.getBalance())}  •  Boost ${snackSeconds}s`
+        ? `${formatShimmers(this.economy.getBalance())}\n⚡ Snack ${snackSeconds}s`
         : `${formatShimmers(this.economy.getBalance())}`;
 
     // Phaser rebuilds a Text object's canvas texture on setText. Avoid doing that every 300 ms
