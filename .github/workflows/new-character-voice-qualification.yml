@@ -1,0 +1,42 @@
+name: Everhorn new character voice qualification
+on:
+  push:
+    branches: [agent/playthrough-new-character-voice-qa-20270102]
+    paths: [.github/workflows/new-character-voice-qualification.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d7ca120cd1ec017173d8c181d8fcf994b5a09c8d
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: test "$(git rev-parse HEAD)" = d7ca120cd1ec017173d8c181d8fcf994b5a09c8d
+      - run: npm ci
+      - run: npx biome format src/game/racing/PodiumAnnouncer.test.ts src/content/newCastVoiceBindings.test.ts tests/support/newCastVoice.ts tests/play/playthrough-character-roles.spec.ts tests/play/podium-grand-final-preview.spec.ts tests/play/r3-wp3.9h-race-flow.spec.ts tests/play/cup-race-expansion.spec.ts src/content/voiceBindings.ts src/generated/voiceCatalogue.ts docs/work-packages/SOUND-VOICE-NEW-CAST-ASSETS.json
+      - run: npm run typecheck && npm run architecture:check && npm run audio:catalogue:check
+      - run: npx vitest run src/content/voiceBindings.test.ts src/content/newCastVoiceBindings.test.ts src/game/racing/PodiumAnnouncer.test.ts src/game/audio/VerticalSliceAudio.test.ts
+      - run: npx playwright install --with-deps chromium
+      - name: Actual NPC prompt/legacy/display and ordinary/Cup podium playback
+        run: npx playwright test tests/play/playthrough-character-roles.spec.ts tests/play/r3-wp3.9h-race-flow.spec.ts tests/play/cup-race-expansion.spec.ts --grep 'PT-14 Sage|PT-51 Cardamom|New cast Cardamom|Sunrise Sprint finish controls|Meadow board only shows' --timeout=150000 --workers=1 --reporter=line
+      - name: Grand Final actual announced results and cancellation via isolated dev finish fixture
+        if: '!cancelled()'
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 4173 > /tmp/newcast-dev.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4173 >/dev/null && break || sleep 1; done
+          PODIUM_DEV_PREVIEW=1 npx playwright test tests/play/podium-grand-final-preview.spec.ts --timeout=65000 --workers=1 --reporter=line
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: newcast-native-failure
+          path: playtest-artifacts/results
+          retention-days: 2
