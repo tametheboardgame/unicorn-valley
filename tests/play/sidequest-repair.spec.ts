@@ -46,9 +46,16 @@ import {
 async function boot(page: Page, route: string) {
   const save = createDefaultSave();
   save.profile.name = 'Sidequest Explorer';
+  // A returning explorer has completed the unrelated first-run Pip tutorial.
+  save.world.flags['flag:pip-intro-appeared'] = true;
+  save.world.flags['flag:pip-welcome-complete'] = true;
+  save.world.flags['flag:atmosphere-time-manual-morning'] = true;
   await page.addInitScript(
     ({ key, value }) => {
-      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+      if (!localStorage.getItem(key)) {
+        localStorage.setItem(key, JSON.stringify(value));
+        localStorage.setItem(`${key}.schema.${value.schemaVersion}`, JSON.stringify(value));
+      }
     },
     { key: SAVE_STORAGE_KEY, value: save },
   );
@@ -83,6 +90,8 @@ async function interact(
   await expect
     .poll(() => visibleText(page, scene, 'exploration-interaction-prompt-label'))
     .toBe(label);
+  if (target)
+    await expect.poll(() => visibleText(page, scene, 'exploration-tablet-hint')).toBe(target);
   await page.keyboard.press('KeyE');
 }
 
@@ -114,10 +123,30 @@ test('Pebble actual three glints, hand-in and repaired flag persist across reloa
   for (const [index, piece] of R4_PEBBLE_SECRET_DEFINITIONS.entries()) {
     const scene = scenes[index];
     await startScene(page, scene);
-    await interact(page, scene, piece.position.x, piece.position.y, 'Pick up');
+    await waitForNamedObject(page, scene, 'world-player-unicorn');
+    await setArcadeSpritePosition(
+      page,
+      scene,
+      'world-player-unicorn',
+      piece.position.x,
+      piece.position.y,
+    );
+    await expect.poll(() => visibleText(page, scene, 'exploration-tablet-hint')).toBe(piece.label);
     await expect
-      .poll(async () => (await saved(page)).inventory.itemQuantities[PEBBLE_PIECE_ITEM_IDS[index]])
-      .toBe(1);
+      .poll(() => visibleText(page, scene, 'exploration-interaction-prompt-label'))
+      .toBe('Pick up');
+    // Hold a genuine E press across a rendered frame, as in the existing race
+    // route test, rather than assuming a one-frame down/up is sampled.
+    await page.keyboard.down('KeyE');
+    try {
+      await expect
+        .poll(
+          async () => (await saved(page)).inventory.itemQuantities[PEBBLE_PIECE_ITEM_IDS[index]],
+        )
+        .toBe(1);
+    } finally {
+      await page.keyboard.up('KeyE');
+    }
   }
   await startScene(page, village);
   await interact(page, village, 2220, 1200, 'Talk');
