@@ -1,0 +1,65 @@
+name: Third repair accumulator exact QA
+on:
+  push:
+    branches: [agent/playthrough-third-accumulator-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4f60b8027cfa30cd6f3ca270252ea1816a500a8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run quest:library:check
+      - run: npm run audio:catalogue:check
+      - run: npm run architecture:validate
+      - run: npx biome lint src/content/voiceBindings.ts src/game/scenes/NovaTutorialRaceScene.ts tests/play/r6.5-wp19h2-story-home.spec.ts
+      - run: npx biome format src/content/voiceBindings.ts src/game/scenes/NovaTutorialRaceScene.ts tests/play/r6.5-wp19h2-story-home.spec.ts
+      - run: npx vitest run src/content/voiceBindings.test.ts src/content/storyRepairVoiceBindings.test.ts src/game/quests/QuestTrackerModel.test.ts src/game/input/ExplorationGallop.test.ts src/game/racing/GrandFinalRun.test.ts src/game/interaction/WalkThroughCrossingTracker.test.ts src/game/world/GrandFinalLocation.test.ts src/game/world/StarlightArcadeMap.test.ts
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: tracker
+            args: tests/play/pt54-quest-tracker.spec.ts
+          - suite: nova
+            args: tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'Nova walks|Clover’s real route'
+          - suite: cottage
+            args: tests/play/r6.5-wp19h2-story-home.spec.ts --grep 'canonical cottage nest|tap the nest|Luma follows'
+          - suite: physical
+            args: tests/play/pt03-walk-through-doors.spec.ts
+          - suite: services
+            args: tests/play/playthrough-npc-dialogue.spec.ts
+          - suite: voice-routes
+            args: tests/play/sidequest-repair.spec.ts tests/play/story-repair-pip-voice.spec.ts
+          - suite: champion
+            args: tests/play/progression-grand-final.spec.ts --grep 'visiting champion actual standard conversation|Grand Final kart practice'
+          - suite: food
+            args: tests/play/r6.5-wp18e-bag-map-food.spec.ts --grep 'PT-34.*Nova|PT-34 real food timer'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4f60b8027cfa30cd6f3ca270252ea1816a500a8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test ${{ matrix.args }} --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: third-accumulator-${{ matrix.suite }}
+          path: playtest-artifacts
