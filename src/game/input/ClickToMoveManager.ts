@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { doorNormal } from '../interaction/DoorContact';
+import { doorNormal } from '../interaction/DoorMovementIntent';
 import type { DoorDirection } from '../interaction/InteractionTarget';
 import { bindPlayerEntityNavigation, getWalkableWorldPlayer } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, type PlayerMovementCommand } from '../player/PlayerMovement';
@@ -27,7 +27,6 @@ interface NavigationState {
   lastDistance: number;
   lastProgressAt: number;
   doorDirection: DoorDirection | null;
-  doorPushStartedAt: number | null;
   pointerHandler: (
     pointer: Phaser.Input.Pointer,
     currentlyOver: Phaser.GameObjects.GameObject[],
@@ -108,10 +107,9 @@ export class ClickToMoveManager {
 
     if (!waypoint) {
       if (state.doorDirection) {
-        state.doorPushStartedAt ??= scene.time.now;
         // The path reaches a collision-safe approach; deliberately push into
         // the actual face instead of treating the waypoint as a teleport.
-        if (scene.time.now - state.doorPushStartedAt < STUCK_TIMEOUT_MS) {
+        if (scene.time.now - state.lastProgressAt < STUCK_TIMEOUT_MS) {
           const normal = doorNormal(state.doorDirection);
           return {
             velocityX: normal.x * DEFAULT_PLAYER_SPEED,
@@ -173,7 +171,6 @@ export class ClickToMoveManager {
       lastDistance: Number.POSITIVE_INFINITY,
       lastProgressAt: scene.time.now,
       doorDirection: null,
-      doorPushStartedAt: null,
       pointerHandler: () => undefined,
     };
 
@@ -302,7 +299,6 @@ export class ClickToMoveManager {
   ): void {
     state.pendingArrival = null;
     state.doorDirection = null;
-    state.doorPushStartedAt = null;
     state.path = path;
     state.mode = mode;
     state.interactionTargetId = interactionTargetId;
@@ -362,7 +358,6 @@ export class ClickToMoveManager {
   private cancel(state: NavigationState, destroyMarker = true): void {
     state.pendingArrival = null;
     state.doorDirection = null;
-    state.doorPushStartedAt = null;
     state.path = [];
     state.mode = 'ground';
     state.arrivalDistance = WAYPOINT_REACHED_DISTANCE;

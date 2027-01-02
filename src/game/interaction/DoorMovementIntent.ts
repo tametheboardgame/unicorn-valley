@@ -1,8 +1,14 @@
 import type { DoorDirection } from './InteractionTarget';
 
-interface Vector {
+export interface Vector {
   x: number;
   y: number;
+}
+
+export function doorNormal(direction: DoorDirection): Vector {
+  const vertical = direction === 'up' || direction === 'down';
+  const sign = direction === 'up' || direction === 'left' ? -1 : 1;
+  return vertical ? { x: 0, y: sign } : { x: sign, y: 0 };
 }
 
 /** Require cardinal intent into a door; sideways motion and coasting after release
@@ -13,9 +19,8 @@ export function matchesDoorDirection(
   movement: Vector | null | undefined,
 ): boolean {
   if (!movement) return false;
-  const vertical = direction === 'up' || direction === 'down';
-  const sign = direction === 'up' || direction === 'left' ? -1 : 1;
-  const normal = sign * (vertical ? movement.y : movement.x);
-  const lateral = vertical ? movement.x : movement.y;
+  const axis = doorNormal(direction);
+  const normal = axis.x * movement.x + axis.y * movement.y;
+  const lateral = axis.y * movement.x + axis.x * movement.y;
   return normal > 0 && normal >= Math.abs(lateral);
 }

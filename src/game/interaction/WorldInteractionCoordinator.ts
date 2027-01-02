@@ -107,9 +107,7 @@ function isWorldInteractionKey(event: KeyboardEvent): boolean {
 export class WorldInteractionCoordinator {
   private readonly states = new Map<string, SceneCoordinatorState>();
   private pendingKeyboardInteraction = false;
-  private waitForMovementRelease = false;
-  private arrivalQuietFrames = 0;
-  private arrivalReleaseEpoch = 0;
+  private arrivalReleaseEpoch: number | null = null;
 
   public constructor(private readonly game: Phaser.Game) {
     globalThis.addEventListener?.('keydown', this.onKeyDown);
@@ -139,31 +137,18 @@ export class WorldInteractionCoordinator {
     this.pendingKeyboardInteraction = false;
   };
 
+  private guardArrival(): void {
+    this.arrivalReleaseEpoch = hasHeldExplorationMovementInput()
+      ? getExplorationMovementReleaseEpoch()
+      : null;
+  }
+
   private update(): void {
-    // Exploration intentionally retains physical keys across a scene start.
-    // Down enters the Grotto, whose exit is also Down; residual acceleration
-    // also keeps the new player's body moving just after the key is released.
-    // Observe every occupied threshold while waiting for a settled arrival.
-    if (this.waitForMovementRelease) {
-      const velocities = this.game.scene.getScenes(true).flatMap((scene) => {
-        const body = getWalkableWorldPlayer(scene)?.sprite.body as
-          | Phaser.Physics.Arcade.Body
-          | undefined;
-        return body ? [body.velocity] : [];
-      });
-      const quiet =
-        !hasHeldExplorationMovementInput() &&
-        velocities.length > 0 &&
-        velocities.every(({ x, y }) => Math.hypot(x, y) < 5);
-      this.arrivalQuietFrames = quiet ? this.arrivalQuietFrames + 1 : 0;
-      if (
-        this.arrivalQuietFrames >= 2 ||
-        (hasHeldExplorationMovementInput() &&
-          getExplorationMovementReleaseEpoch() !== this.arrivalReleaseEpoch)
-      ) {
-        this.waitForMovementRelease = false;
-        this.arrivalQuietFrames = 0;
-      }
+    // A physical key inherited from a previous scene must be released.
+    // Actual directional movement intent (not residual speed) owns contact,
+    // so a fresh inward press works immediately without a quiet-frame delay.
+    if (this.arrivalReleaseEpoch !== getExplorationMovementReleaseEpoch()) {
+      this.arrivalReleaseEpoch = null;
     }
     const activeKeys = new Set<string>();
     let keyboardInteractionAvailable = this.pendingKeyboardInteraction;
@@ -209,22 +194,14 @@ export class WorldInteractionCoordinator {
       this.destroyState(existing);
     }
 
-    // Legacy region gateways are physical too, but they do not call the
-    // coordinator's activate method. On an arriving world scene carrying
-    // walk-through targets, inherit the same settle guard before secondary
-    // doors can fire. Check actual held keys and first-frame body momentum.
-    const arrivingBody = getWalkableWorldPlayer(scene)?.sprite.body as
-      | Phaser.Physics.Arcade.Body
-      | undefined;
+    // A legacy physical region gateway can also arrive with a held key.
     if (
-      arrivingBody &&
-      targets.some(({ activationMode }) => activationMode === 'walk-through') &&
-      (hasHeldExplorationMovementInput() ||
-        Math.hypot(arrivingBody.velocity.x, arrivingBody.velocity.y) >= 5)
+      hasHeldExplorationMovementInput() &&
+      targets.some(
+        ({ activationMode }) => activationMode === 'walk-through' || activationMode === 'automatic',
+      )
     ) {
-      this.waitForMovementRelease = true;
-      this.arrivalQuietFrames = 0;
-      this.arrivalReleaseEpoch = getExplorationMovementReleaseEpoch();
+      this.guardArrival();
     }
 
     const pointer = new PointerTouchInputAdapter();
@@ -263,6 +240,7 @@ export class WorldInteractionCoordinator {
     const player = findPlayer(state.scene);
     const world = getWalkableWorldPlayer(state.scene);
     const movement = world?.sprite.getData('world-movement-intent');
+    const blocked = (world?.sprite.body as Phaser.Physics.Arcade.Body | undefined)?.blocked;
     const navigationTarget = getClickToMoveManager(this.game).getInteractionNavigationTargetId(
       state.scene,
     );
@@ -272,9 +250,7 @@ export class WorldInteractionCoordinator {
     // A held key during a modal must be released, but a fresh inward press
     // while standing against an open door needs no retreat/occupancy edge.
     if (dialogueBlocking && hasHeldExplorationMovementInput()) {
-      this.waitForMovementRelease = true;
-      this.arrivalQuietFrames = 0;
-      this.arrivalReleaseEpoch = getExplorationMovementReleaseEpoch();
+      this.guardArrival();
     }
     if (!player || dialogueBlocking) {
       state.wasDialogueBlocking = dialogueBlocking;
@@ -316,42 +292,32 @@ export class WorldInteractionCoordinator {
       return keyboardInteractionRequested;
     }
 
-    if (!this.waitForMovementRelease) {
-      // Revalidate the live target on the same frame. A door requires actual
-      // normal movement intent and contact with its oriented opening, including
-      // an attempted push against a solid wall with zero actual displacement.
-      const crossing = getSceneInteractionRegistry(state.scene)
-        .getTargetSnapshot()
-        .filter(
-          (target) =>
-            target.activationMode === 'walk-through' &&
-            isInteractionTargetAvailable(target) &&
-            (!navigationTarget || navigationTarget === target.id) &&
-            (target.reachable === undefined ||
-              (typeof target.reachable === 'function'
-                ? target.reachable(player)
-                : target.reachable)) &&
-            reachesDoorContact(
-              resolveDoorContact(target, getInteractionTargetPosition(target)),
-              player,
-              previous,
-              movement,
-              world?.traversalMap,
-            ),
+    if (this.arrivalReleaseEpoch === null && (movement?.x || movement?.y)) {
+      // Door contacts are disjoint painted openings. Avoid allocating and
+      // sorting a new candidate array every moving frame; find the nearest
+      // eligible contact only if a real directional push reaches it.
+      let crossing: InteractionTarget | undefined;
+      let nearest = Infinity;
+      for (const target of getSceneInteractionRegistry(state.scene).getTargetSnapshot()) {
+        if (
+          target.activationMode !== 'walk-through' ||
+          (navigationTarget && navigationTarget !== target.id) ||
+          !isInteractionTargetAvailable(target) ||
+          (typeof target.reachable === 'function'
+            ? !target.reachable(player)
+            : target.reachable === false)
         )
-        .sort((a, b) => {
-          const first = resolveDoorContact(a, getInteractionTargetPosition(a)).position;
-          const second = resolveDoorContact(b, getInteractionTargetPosition(b)).position;
-          return (
-            Math.hypot(player.x - first.x, player.y - first.y) -
-              Math.hypot(player.x - second.x, player.y - second.y) ||
-            (b.priority ?? 0) - (a.priority ?? 0)
-          );
-        })[0];
+          continue;
+        const contact = resolveDoorContact(target, getInteractionTargetPosition(target));
+        if (!reachesDoorContact(contact, player, previous, movement, blocked)) continue;
+        const distance = Math.hypot(player.x - contact.position.x, player.y - contact.position.y);
+        if (distance < nearest) {
+          crossing = target;
+          nearest = distance;
+        }
+      }
       if (crossing) {
-        this.waitForMovementRelease = hasHeldExplorationMovementInput();
-        this.arrivalQuietFrames = 0;
-        this.arrivalReleaseEpoch = getExplorationMovementReleaseEpoch();
+        this.guardArrival();
         state.pointer.setButton('INTERACT', false);
         runWorldDoorTransition(state.scene, crossing.label, () =>
           this.activate(state.scene, crossing),
@@ -363,7 +329,7 @@ export class WorldInteractionCoordinator {
     if (
       automatic &&
       (!automatic.doorDirection || matchesDoorDirection(automatic.doorDirection, movement)) &&
-      !this.waitForMovementRelease
+      this.arrivalReleaseEpoch === null
     ) {
       if (state.automaticTargetId === automatic.id) {
         return false;
@@ -463,17 +429,12 @@ export class WorldInteractionCoordinator {
               {
                 direction: contact.direction,
                 radius: currentTarget.interactionRadius,
-                atContact: isDoorAtContact(
-                  contact,
-                  currentPlayer,
-                  getWalkableWorldPlayer(state.scene)?.traversalMap,
-                ),
+                atContact: isDoorAtContact(contact, currentPlayer),
               },
             );
             // A fresh accepted tap after release supersedes inherited motion.
             if (navigationAccepted && !hasHeldExplorationMovementInput()) {
-              this.waitForMovementRelease = false;
-              this.arrivalQuietFrames = 0;
+              this.arrivalReleaseEpoch = null;
             }
             return;
           }

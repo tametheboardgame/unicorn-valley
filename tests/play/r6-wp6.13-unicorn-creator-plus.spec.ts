@@ -685,3 +685,42 @@ test('PT03 Hornsmith opens on the first inward push at either side of the real d
     expect((await getSnapshot(page)).activeScenes).toContain(scene);
   }
 });
+
+test.describe('PT03 actual Hornsmith touchscreen contact', () => {
+  test.use({ hasTouch: true });
+  test('taps the painted opening from both sides without backing away', async ({ page }) => {
+    test.setTimeout(90_000);
+    const scene = 'CrystalGrottoScene';
+    const room = 'VillageInteriorScene';
+    await seedSave(page, true);
+    await page.goto('/?diagnostics=1');
+    await waitForScene(page, 'TitleScene');
+    await startScene(page, scene);
+    await waitForNamedObject(page, scene, 'interaction-direct-zone:interaction:hornsmith');
+    await pointerWorldPoint(page, scene, GROTTO_WORKSHOP.position);
+    await waitForNamedObject(page, scene, 'dialogue-production-portrait-hornsmith');
+    await page.keyboard.press('Enter');
+    await waitForNamedObject(page, scene, 'hornsmith-door-open');
+    for (const x of [120, 230]) {
+      await pointerWorldPoint(page, scene, { x, y: 350 });
+      await page.waitForFunction(
+        ({ key, x }) => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          const rider = api?.arcadeSpriteMotion(key, 'world-player-unicorn');
+          return !!rider && Math.hypot(rider.x - x, rider.y - 350) < 27 && rider.speed < 5;
+        },
+        { key: scene, x },
+        { timeout: 12000 },
+      );
+      await pointerWorldPoint(page, scene, { x: GROTTO_WORKSHOP.position.x, y: 198 });
+      await waitForNamedObject(page, room, 'service-interior');
+      await expect(page.locator('.world-door-transition')).toHaveCount(0);
+      await waitForNamedObject(page, room, 'interaction-direct-zone:interaction:service-exit');
+      await pointerWorldPoint(page, room, { x: 640, y: 610 });
+      await waitForNamedObject(page, scene, 'hornsmith-door-open');
+      await expect(page.locator('.world-door-transition')).toHaveCount(0);
+    }
+  });
+});

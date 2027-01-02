@@ -1,7 +1,7 @@
 import type { InteractionTarget } from './InteractionTarget';
 
-/** A narrow, reachable player-centre threshold with invisible painted-door tap geometry.
- * Keep return and Continue spawn outside this circle; a tap only walks, never activates.
+/** An oriented physical doorway with generous invisible painted-door tap geometry.
+ * The contact face owns entry; the radius bounds opening width and contact depth.
  */
 export const WALK_THROUGH_DOOR_RADIUS = 34;
 

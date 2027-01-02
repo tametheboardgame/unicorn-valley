@@ -1458,3 +1458,67 @@ test('Clover’s real route card unlocks the untimed route and exactly one penna
   );
   expect((await readSave(page)).inventory.itemQuantities[FRIENDSHIP_ROUTE_PENNANT_ITEM_ID]).toBe(1);
 });
+
+test('PT03 a fresh inward key works at the occupied clubhouse wall without backing out', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  const save = createDefaultSave();
+  save.profile.name = 'First contact tester';
+  save.profile.currentLocationId = CRYSTAL_BROOK_LOCATION_ID;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
+  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
+  await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
+  const hub = 'CrystalCupEntryScene';
+  const doorway = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.walkThrough;
+  const cdp = await page.context().newCDPSession(page);
+  const key = { key: 'ArrowUp', code: 'ArrowUp', windowsVirtualKeyCode: 38 };
+  try {
+    // The inherited key moves normally into the plaza but cannot activate
+    // its adjacent clubhouse. Keep holding until the actual wall stops us.
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', ...key });
+    await page.waitForFunction(
+      ({ hub, doorway }) => {
+        const api = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: {
+              arcadeSpriteMotion(
+                scene: string,
+                name: string,
+              ): {
+                x: number;
+                y: number;
+                speed: number;
+              } | null;
+            };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const motion = api?.arcadeSpriteMotion(hub, 'world-player-unicorn');
+        return !!motion && Math.hypot(motion.x - doorway.x, motion.y - doorway.y) <= 34;
+      },
+      { hub, doorway },
+      { timeout: 12000, polling: 50 },
+    );
+    await page.waitForTimeout(600);
+    await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
+    // No backwards movement or idle radial re-arming. A new Up press at
+    // the same real face is sufficient, even before residual velocity settles.
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', ...key });
+    await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+  } finally {
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
+    await cdp.detach();
+  }
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:host:resident:glint');
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
+});

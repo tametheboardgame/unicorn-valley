@@ -66,8 +66,8 @@ export interface InteractionTarget {
   actionKind?: InteractionActionKind;
   /** Talk targets have physical personal space unless they explicitly allow pass-through. */
   blocksMovement?: boolean;
-  /** Walk-through doors are armed only after a real outside-to-inside crossing. The
-   * invisible directArea is a click-to-walk surface, never an activation button. */
+  /** Walk-through doors require deliberate inward contact. The invisible directArea
+   * is a click-to-walk surface, never an activation button. */
   activationMode?: InteractionActivationMode;
   /** Normal direction of deliberate movement into the physical threshold. */
   doorDirection?: DoorDirection;

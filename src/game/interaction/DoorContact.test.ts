@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CRYSTAL_GROTTO_MAP, GROTTO_WORKSHOP } from '../world/MicroLocationTraversalMaps';
+import { GROTTO_WORKSHOP } from '../world/MicroLocationTraversalMaps';
 import { isDoorAtContact, reachesDoorContact, resolveDoorContact } from './DoorContact';
 import type { InteractionTarget } from './InteractionTarget';
 
@@ -23,40 +23,28 @@ describe('oriented door contact', () => {
   it('opens at the real blocked Hornsmith face across its opening, not an offset circle', () => {
     for (const x of [100, 155, 205]) {
       const point = { x, y: 287 };
-      expect(reachesDoorContact(contact, point, point, up, CRYSTAL_GROTTO_MAP)).toBe(true);
-      expect(reachesDoorContact(contact, point, point, { x: 200, y: 0 }, CRYSTAL_GROTTO_MAP)).toBe(
-        false,
-      );
-      expect(reachesDoorContact(contact, point, point, { x: 0, y: 200 }, CRYSTAL_GROTTO_MAP)).toBe(
-        false,
-      );
-      expect(reachesDoorContact(contact, point, point, { x: 0, y: 0 }, CRYSTAL_GROTTO_MAP)).toBe(
-        false,
-      );
+      expect(reachesDoorContact(contact, point, point, up)).toBe(true);
+      expect(reachesDoorContact(contact, point, point, { x: 200, y: 0 })).toBe(false);
+      expect(reachesDoorContact(contact, point, point, { x: 0, y: 200 })).toBe(false);
+      expect(reachesDoorContact(contact, point, point, { x: 0, y: 0 })).toBe(false);
     }
-    expect(reachesDoorContact(contact, { x: 270, y: 287 }, null, up, CRYSTAL_GROTTO_MAP)).toBe(
-      false,
-    );
-    expect(reachesDoorContact(contact, { x: 155, y: 335 }, null, up, CRYSTAL_GROTTO_MAP)).toBe(
-      false,
-    );
+    expect(reachesDoorContact(contact, { x: 270, y: 287 }, null, up)).toBe(false);
+    expect(reachesDoorContact(contact, { x: 155, y: 335 }, null, up)).toBe(false);
   });
 
   it('lets a fresh inward press enter from a stationary occupied face without backing out', () => {
     const point = { x: 155, y: 287 };
-    expect(reachesDoorContact(contact, point, point, null, CRYSTAL_GROTTO_MAP)).toBe(false);
-    expect(reachesDoorContact(contact, point, point, up, CRYSTAL_GROTTO_MAP)).toBe(true);
-    expect(isDoorAtContact(contact, { x: 155, y: 315 }, CRYSTAL_GROTTO_MAP)).toBe(false);
+    expect(reachesDoorContact(contact, point, point, null)).toBe(false);
+    expect(reachesDoorContact(contact, point, point, up)).toBe(true);
+    expect(isDoorAtContact(contact, { x: 155, y: 315 })).toBe(false);
   });
 
-  it('clamps an authored face behind a real collider to the accessible body contact', () => {
+  it('requires actual blocked static contact if the authored face is behind a collider', () => {
     const shifted = { ...contact, position: { x: 155, y: 260 } };
-    expect(reachesDoorContact(shifted, { x: 155, y: 287 }, null, up, CRYSTAL_GROTTO_MAP)).toBe(
-      true,
-    );
-    expect(reachesDoorContact(shifted, { x: 155, y: 310 }, null, up, CRYSTAL_GROTTO_MAP)).toBe(
-      false,
-    );
+    expect(reachesDoorContact(shifted, { x: 155, y: 287 }, null, up)).toBe(false);
+    expect(reachesDoorContact(shifted, { x: 155, y: 287 }, null, up, { up: true })).toBe(true);
+    expect(reachesDoorContact(shifted, { x: 155, y: 320 }, null, up, { up: true })).toBe(false);
+    expect(reachesDoorContact(shifted, { x: 240, y: 287 }, null, up, { up: true })).toBe(false);
   });
 
   it('uses a bounded swept crossing for a fast real movement, not a remote teleport', () => {

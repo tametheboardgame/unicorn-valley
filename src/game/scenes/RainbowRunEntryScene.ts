@@ -223,7 +223,8 @@ export class RainbowRunEntryScene extends Phaser.Scene {
           label: 'Rainbow Meadow',
           actionLabel: 'Return to Meadow',
           position: RAINBOW_RUN_HUB_LAYOUT.meadowExit.walkThroughPosition,
-          directArea: { width: 220, height: 160, offsetY: 80 },
+          // Include the actual threshold, not merely the arch pixels below it.
+          directArea: { width: 220, height: 200, offsetY: 80 },
           priority: 25,
           result: { type: 'callback', activate: () => this.exitToMeadow() },
         },
