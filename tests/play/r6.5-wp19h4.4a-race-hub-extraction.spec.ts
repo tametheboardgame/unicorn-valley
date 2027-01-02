@@ -1,6 +1,6 @@
 import { NOVA_STORY_COPY } from '../../src/game/story/NovaStoryCopy';
 import { tapWorldPoint } from '../support/starlightWorld';
-import { getDiagnosticSnapshot } from '../support/browserDiagnostics';
+import { GAME_HEIGHT, GAME_WIDTH } from '../../src/game/config/gameConstants';
 import {
   expectStoryRepairVoice,
   expectStoryRepairVoiceStopped,
@@ -43,6 +43,7 @@ import {
 } from '../../src/game/world/RainbowRunHubMap';
 import {
   clickNamedObject,
+  getDiagnosticSnapshot,
   waitForNamedObject,
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
@@ -58,6 +59,10 @@ interface DiagnosticObject {
   y: number;
   depth: number;
   displayHeight: number;
+  boundsX: number;
+  boundsY: number;
+  boundsWidth: number;
+  boundsHeight: number;
   bodyWidth: number | null;
   bodyHeight: number | null;
   textureKey: string | null;
@@ -130,16 +135,14 @@ async function positionPlayer(page: Page, sceneKey: string, x: number, y: number
 }
 
 async function assertSharedSpeechFrame(page: Page) {
-  const snapshot = await getDiagnosticSnapshot(page);
-  const scene = snapshot.scenes.find((candidate) => candidate.key === HUB);
-  if (!scene) throw new Error('Race hub dialogue is not active.');
+  const scene = await readScene(page, HUB);
   const frame = scene.objects.find(
     (object) => object.name === 'dialogue-production-portrait-frame' && object.visible,
   );
   if (!frame) throw new Error('Missing actual shared dialogue frame');
   const zoom = scene.camera.height / scene.camera.worldHeight;
-  const cx = snapshot.width / 2;
-  const cy = snapshot.height / 2;
+  const cx = GAME_WIDTH / 2;
+  const cy = GAME_HEIGHT / 2;
   expect(frame.boundsWidth * zoom).toBeCloseTo(144, 0);
   expect(frame.boundsHeight * zoom).toBeCloseTo(144, 0);
   expect(cx + (frame.boundsX + frame.boundsWidth / 2 - cx) * zoom).toBeCloseTo(124, 0);
