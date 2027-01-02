@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { MARIGOLD_CHARACTER_ID } from '../../content/r4PicnicEvent';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import { createPipInteraction } from '../intro/PipIntro';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { RainbowMeadowScene } from '../scenes/RainbowMeadowScene';
@@ -234,7 +235,9 @@ function moonflowerTargets(scene: CoreSceneRuntime): InteractionTarget[] {
     });
   }
 
-  const pip = createPipInteraction(Boolean(scene.hasFirstDiscovery), scene);
+  const pip = createPipInteraction(Boolean(scene.hasFirstDiscovery), (message) =>
+    getWorldConversationPresenter().startShort(scene, 'character:pip', 'Pip', message),
+  );
   targets.push(pip);
   return targets;
 }

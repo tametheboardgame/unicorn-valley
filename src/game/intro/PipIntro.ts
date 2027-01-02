@@ -1,7 +1,5 @@
-import type Phaser from 'phaser';
 import type { DialogueId } from '../../content/contentTypes';
 import { LUMA_COMPANION_HATCHED_FLAG, PIP_STRANGE_EGG_QUEST_ID } from '../../content/r4EggArc';
-import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import type { InteractionResult, InteractionTarget } from '../interaction/InteractionTarget';
 import { getQuestStepId } from '../quests/QuestEngine';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
@@ -92,7 +90,7 @@ function completeCurrentPipTalkStep(): void {
 
 export function createPipInteraction(
   hasFirstDiscovery: boolean,
-  scene: Phaser.Scene,
+  onPostHatchTalk: (message: string) => void,
 ): InteractionTarget {
   const present = () => {
     const save = getBrowserSaveService().load();
@@ -117,13 +115,7 @@ export function createPipInteraction(
           type: 'callback',
           activate: () => {
             const save = getBrowserSaveService().load();
-            if (save)
-              getWorldConversationPresenter().startShort(
-                scene,
-                'character:pip',
-                'Pip',
-                getValleyLightsProgress(save).hint,
-              );
+            if (save) onPostHatchTalk(getValleyLightsProgress(save).hint);
           },
         };
       }
