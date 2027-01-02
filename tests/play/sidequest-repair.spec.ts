@@ -173,12 +173,61 @@ test('Ripple visible real shell approach, hand-in and pre-owned save survive re-
 
 async function talkResident(page: Page, scene: string, id: string, line: string) {
   const name = `supporting-resident:resident:${id}`;
+  const speaker = id === 'tansy' ? 'Tansy' : 'Skipper';
   await waitForNamedObject(page, scene, name);
-  const npc = (await getDiagnosticSnapshot(page)).scenes
-    .find(({ key }) => key === scene)
-    ?.objects.find((o) => o.name === name && o.visible);
-  if (!npc) throw new Error(`Missing resident ${id}`);
-  await interact(page, scene, npc.x, npc.y + 45, 'Talk');
+  // Follow the actual moving resident; never inject a quest transition.
+  // The NPC can move outside the prompt radius between a diagnostic
+  // round-trip and a keyboard press, so re-approach if it does.
+  let shown = '';
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await page.waitForFunction(
+      ({ sceneKey, residentName }) => {
+        const api = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: {
+              namedVisibleObjectPositions(
+                sceneKey: string,
+                objectName: string,
+              ): { x: number; y: number }[];
+              setArcadeSpritePosition(
+                sceneKey: string,
+                objectName: string,
+                x: number,
+                y: number,
+              ): void;
+            };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const position = api?.namedVisibleObjectPositions(sceneKey, residentName)[0];
+        if (!position) return false;
+        api?.setArcadeSpritePosition(
+          sceneKey,
+          'world-player-unicorn',
+          position.x + 20,
+          position.y + 25,
+        );
+        return true;
+      },
+      { sceneKey: scene, residentName: name },
+    );
+    await expect.poll(() => visibleText(page, scene, 'exploration-tablet-hint')).toBe(speaker);
+    await page.keyboard.press('KeyE');
+    try {
+      await expect
+        .poll(
+          async () => {
+            shown = await visibleText(page, scene, 'dialogue-production-body');
+            return shown;
+          },
+          { timeout: 1500 },
+        )
+        .not.toBe('');
+      break;
+    } catch (error) {
+      if (attempt === 2) throw error;
+    }
+  }
+  expect(shown).toBe(line);
   await advanceDialogue(page, scene, line);
 }
 
