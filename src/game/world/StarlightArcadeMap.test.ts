@@ -79,6 +79,13 @@ describe('Starlight Arcade', () => {
         destination,
       );
     }
+    // The upper end of the physical lower stairwell joins the back wall:
+    // no path behind the stairs, and the actual front remains reachable.
+    for (let y = 192; y <= 300; y += 4) {
+      expect(
+        isPointBlocked({ x: STARLIGHT_ARCADE_STAIRS.ground.x, y }, STARLIGHT_ARCADE_MAP.colliders),
+      ).toBe(true);
+    }
     expect(
       STARLIGHT_ARCADE_GAME_BAYS.every((bay) =>
         isPointBlocked(bay, STARLIGHT_ARCADE_MAP.colliders),
