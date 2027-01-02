@@ -190,6 +190,10 @@ for (const touch of [false, true])
       await talk();
       await choose(page, room, touch, 2);
       await waitForNamedObject(page, room, 'championship-shop-title');
+      // The exploration HUD's legacy label scan must not hide the shop heading.
+      await page.waitForTimeout(1700);
+      expect(await text(page, room, 'championship-shop-title')).toBe('Cardamom’s treats');
+      await page.screenshot({ path: test.info().outputPath('cardamom-treats.png') });
       await clickNamedObject(page, room, 'championship-shop-close');
       expect((await readSave(page)).inventory.itemQuantities[SHIMMER_ITEM_ID]).toBe(12);
       await page.waitForTimeout(220);
