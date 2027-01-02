@@ -1,23 +1,10 @@
-name: Fifth coherent preview exact qualification
+name: Fifth exact prior CI failure replay
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
 permissions:
   contents: read
 jobs:
-  static:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 8c9d953f76f81880b188bdeb0fd2152c5ab02f8b
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.23.2'
-          cache: npm
-      - run: npm ci
-      - run: npm run validate
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -25,40 +12,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - suite: guard
-            args: tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'PT03|Crystal Cup Raceway explains a locked course|Rainbow Run has its clubhouse|H4.4A walks through'
-          - suite: physical-doors
-            args: tests/play/pt03-walk-through-doors.spec.ts
-          - suite: grotto-door-and-audio
-            args: tests/play/r6.5-wp7-crystal-brook-depth.spec.ts tests/play/sound-03-grotto-notes.spec.ts --grep 'real movable micro-location|Echo opens the Grotto|SOUND-03|quick Brook return'
-          - suite: glade
-            args: tests/play/r6.5-wp5-glade-cottage-depth.spec.ts --grep 'Hollow Tree Nook|fresh Pip and egg|tapping the shelf'
-          - suite: lookout
-            args: tests/play/valley-wp08a-homes.spec.ts
-          - suite: echo-and-services
-            args: tests/play/r6-wp6.13-unicorn-creator-plus.spec.ts --grep 'Echo stays clear|walks around Echo|only saves its own styles'
-          - suite: golf-and-paid
-            args: tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'PT42 all six|opens mini golf by touch'
-          - suite: save-transfer
-            args: tests/play/r6-wp6.14-settings-pause-accessibility.spec.ts --grep 'transfer'
-          - suite: hat-entrance
-            args: tests/play/playthrough-entrance-hat.spec.ts
-          - suite: grand-final-race
-            args: tests/play/progression-grand-final.spec.ts --grep 'PT-49|PT-50|qualified Grand Final gate'
-          - suite: grand-final-food
-            args: tests/play/playthrough-grand-final-active-food.spec.ts
-          - suite: cast-roles
-            args: tests/play/playthrough-character-roles.spec.ts
-          - suite: cast-announcer-final
-            args: tests/play/podium-grand-final-preview.spec.ts
-          - suite: cast-announcer-cups
-            args: tests/play/cup-race-expansion.spec.ts tests/play/r3-wp3.9h-race-flow.spec.ts --grep 'Meadow board only|Woods Cup launches|Brook Bridge Run saves|Sunrise Sprint finish controls'
-          - suite: west-sign
-            args: tests/play/r6.5-wp19h6.3-meadow-gorge.spec.ts
-          - suite: world-audio-doors
-            args: tests/play/sound-02-ambience.spec.ts --grep 'SOUND-02 actual authored region beds'
-          - suite: grotto-crystalarium
-            args: tests/play/h6.9c-crystalarium-full-game.spec.ts --grep 'former nursery is scenic|Crystal Grotto table blocks'
+          - suite: measured-world-perf
+            args: tests/play/r6-wp6.7-performance-loading.spec.ts --grep 'production world transitions'
+          - suite: coral-fresh
+            args: tests/play/r6.5-wp14-repeatable-activities.spec.ts --grep 'Coral pays only for four different observations'
+          - suite: coral-portrait
+            args: tests/play/r6.5-wp16-portrait-modal-readability.spec.ts --grep 'portrait phone can read and complete Coral'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,5 +32,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fifth-final-${{ matrix.suite }}
+          name: fifth-shard4-replay-${{ matrix.suite }}
           path: playtest-artifacts
