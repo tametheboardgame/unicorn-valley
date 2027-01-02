@@ -8,6 +8,8 @@ import {
   GRAND_FINAL_UNICART_ITEM_ID,
 } from '../../src/content/r65RaceExpansion';
 import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
+import { MINI_GAME_IDS } from '../../src/game/minigames/MiniGameCatalogue';
+import { createMiniGameSession, miniGameSceneData } from '../../src/game/minigames/MiniGameSession';
 import { applyGrandFinalInvitation } from '../../src/game/racing/GrandFinalProgression';
 import { getRiderTrailKey, RACE_HUB_CUPS } from '../../src/game/racing/RaceHubCups';
 import { recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
@@ -839,4 +841,68 @@ test('SOUND-04 Grand Final visiting champion actual guidance speaks once and ret
       ),
     )
     .toBe(true);
+});
+
+test('PT-20 Grand Final kart practice steers with A/D and arrow keys without jump', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const race = 'GrandFinalRaceScene';
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  await startDiagnosticScene(
+    page,
+    race,
+    miniGameSceneData(
+      createMiniGameSession({
+        gameId: MINI_GAME_IDS.rainbowRunRacing,
+        variantId: GRAND_FINAL_RACE_ID,
+        source: 'just-games',
+        returnTarget: { sceneKey: 'TitleScene', mode: 'start' },
+      }),
+      { kartOnly: true },
+    ),
+  );
+  const getObjects = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === race)?.objects ?? [];
+  const instruction = async () =>
+    (await getObjects()).find(({ name }) => name === 'grand-final-instruction')?.text;
+  await waitForNamedObject(page, race, 'grand-final-kart:player');
+  await expect
+    .poll(async () => (await getObjects()).find(({ name }) => name === 'grand-final-time')?.text)
+    .not.toBe('0:00');
+  // The kart auto-accelerates; only lateral steering is meaningful here.
+  for (const [out, back] of [
+    ['KeyA', 'KeyD'],
+    ['ArrowRight', 'ArrowLeft'],
+  ]) {
+    await page.keyboard.down(out);
+    try {
+      await expect
+        .poll(instruction, { timeout: 12000, intervals: [50, 100] })
+        .toContain('Steer back onto the road');
+    } finally {
+      await page.keyboard.up(out);
+    }
+    await page.keyboard.down(back);
+    try {
+      await expect
+        .poll(instruction, { timeout: 12000, intervals: [50, 100] })
+        .not.toContain('Steer back onto the road');
+    } finally {
+      await page.keyboard.up(back);
+    }
+  }
+  for (const key of ['KeyW', 'ArrowUp', 'Space', 'KeyS', 'ArrowDown'])
+    await page.keyboard.press(key);
+  expect(
+    (await getObjects()).some(({ name, visible }) => name === 'grand-final-kart:player' && visible),
+  ).toBe(true);
+  expect(
+    (await getObjects()).some(
+      ({ name, visible }) => name === 'grand-final-racer:player' && visible,
+    ),
+  ).toBe(false);
+  await page.keyboard.press('Escape');
+  await expect.poll(instruction).toBe('Paused');
 });

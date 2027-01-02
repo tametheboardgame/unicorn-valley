@@ -1276,3 +1276,70 @@ test.describe('Mooncap tablet jump', () => {
     expect(result.raceHitObstacleCount).toBe(0);
   });
 });
+
+interface RaceKeyParityState {
+  raceStarted: boolean;
+  raceGrounded: boolean;
+  raceProgress: number;
+  forwardControlMultiplier: number;
+}
+
+async function parityRaceState(page: Page, scene: string) {
+  return page.evaluate(
+    (key) =>
+      (
+        window as unknown as {
+          __UNICORN_VALLEY_DIAGNOSTICS__: { sceneState(key: string): RaceKeyParityState };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__.sceneState(key),
+    scene,
+  );
+}
+
+for (const course of [
+  { name: "Nova's First Run", scene: 'NovaTutorialRaceScene', course: null },
+  { name: 'Sunrise Sprint', scene: 'RaceScene', course: SUNRISE_SPRINT_RACE_ID },
+  { name: 'Shoreline Surge surf', scene: 'RaceScene', course: SHORELINE_SURGE_RACE_ID },
+]) {
+  test(`PT-20 ${course.name} accepts W, Up and Space jumps plus D and Right run`, async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await waitForDiagnostics(page);
+    if (course.course) await startRace(page, course.course);
+    else await startScene(page, course.scene);
+    await waitForNamedObject(page, course.scene, 'race-player-unicorn');
+    await expect
+      .poll(async () => (await parityRaceState(page, course.scene))?.raceStarted)
+      .toBe(true);
+    const read = () => parityRaceState(page, course.scene);
+    for (const key of ['KeyW', 'ArrowUp', 'Space']) {
+      await expect.poll(async () => (await read()).raceGrounded).toBe(true);
+      await page.keyboard.press(key, { delay: 60 });
+      await expect
+        .poll(async () => (await read()).raceGrounded, { intervals: [25, 50, 75] })
+        .toBe(false);
+      await expect.poll(async () => (await read()).raceGrounded).toBe(true);
+    }
+    for (const key of ['KeyD', 'ArrowRight']) {
+      const before = (await read()).raceProgress;
+      await page.keyboard.down(key);
+      try {
+        await expect.poll(async () => (await read()).forwardControlMultiplier).toBe(1);
+        await expect.poll(async () => (await read()).raceProgress).toBeGreaterThan(before + 10);
+      } finally {
+        await page.keyboard.up(key);
+      }
+      await expect.poll(async () => (await read()).forwardControlMultiplier).toBe(0);
+    }
+    for (const key of ['KeyA', 'ArrowLeft', 'KeyS', 'ArrowDown']) {
+      await page.keyboard.down(key);
+      try {
+        await page.waitForTimeout(100);
+        expect((await read()).forwardControlMultiplier).toBe(0);
+      } finally {
+        await page.keyboard.up(key);
+      }
+    }
+  });
+}

@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
+import { type AxisInputAction, BUTTON_INPUT_ACTIONS, type ButtonInputAction } from './InputAction';
 import type { InputAdapter } from './InputAdapter';
-import { BUTTON_INPUT_ACTIONS, type AxisInputAction, type ButtonInputAction } from './InputAction';
 import { resolvePressedButtonActions } from './KeyboardButtonPress';
 
 interface AxisBinding {
@@ -76,7 +76,7 @@ export class KeyboardInputAdapter implements InputAdapter {
   private readonly axes: Record<AxisInputAction, AxisBinding>;
   private readonly pressedThisFrame = new Set<ButtonInputAction>();
 
-  public constructor(scene: Phaser.Scene) {
+  public constructor(scene: Phaser.Scene, options: { readonly raceJumpAliases?: boolean } = {}) {
     ensureExplorationMovementTracking();
 
     const keyboard = scene.input.keyboard;
@@ -108,7 +108,7 @@ export class KeyboardInputAdapter implements InputAdapter {
       OPEN_WONDERBOOK: [wonderbook],
       OPEN_INVENTORY: [inventory],
       GALLOP: [shift],
-      RACE_JUMP: [space],
+      RACE_JUMP: options.raceJumpAliases ? [space, up, w] : [space],
     };
 
     this.axes = {

@@ -230,7 +230,7 @@ export function addRaceJumpControl(
     .setName(RACE_JUMP_LABEL)
     .setScrollFactor(0)
     .setDepth(110);
-  createUiText(scene, x, y + 23, surf ? 'Space · catch air' : 'Space', {
+  createUiText(scene, x, y + 23, surf ? '↑ / W / Space' : 'Space / ↑ / W', {
     fontSize: '14px',
     fontStyle: 'bold',
   })
