@@ -1,0 +1,41 @@
+name: Shared dialogue and Sage headshot exact native QA
+on:
+  push:
+    branches: [agent/playthrough-shared-dialogue-chess-headshot-qa-20270102]
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e8cabfe6cb42a09535cda21d926fecd016d56af3
+      - run: test "$(git rev-parse HEAD)" = "e8cabfe6cb42a09535cda21d926fecd016d56af3"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx biome format src/game/dialogue/DialogueCard.ts src/game/dialogue/SupportingDialoguePortrait.ts src/game/activities/ChessPlazaActivityScene.ts tests/play/playthrough-character-roles.spec.ts tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts
+      - run: npm run typecheck
+      - run: npx vitest run src/game/activities/StaticChessCoachCueGate.test.ts
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e8cabfe6cb42a09535cda21d926fecd016d56af3
+      - run: test "$(git rev-parse HEAD)" = "e8cabfe6cb42a09535cda21d926fecd016d56af3"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/playthrough-character-roles.spec.ts tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep "PT-14 Sage|Rainbow Run has its clubhouse|Rainbow Run clubhouse has Daisy|Sunny choice and follow-up" --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shared-dialogue-headshot-native
+          path: playtest-artifacts
