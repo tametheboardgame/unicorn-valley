@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 53d43e522d6e2dca216570ae38766701c53ff188
+          ref: 472c6db1597507601dff8495a5e73d4e1fbe63fd
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -24,6 +24,7 @@ jobs:
       - run: npx vitest run src/game/story/WoodsDepthStoryService.test.ts src/game/story/CrossRegionFollowUpStoryService.test.ts src/game/story/PipEggArc.test.ts src/game/intro/PipIntro.test.ts src/game/wonderbook/WonderbookProgressModel.test.ts src/content/voiceBindings.test.ts
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test tests/play/r6.5-wp8-whispering-woods-depth.spec.ts tests/play/r6.5-wp13-cross-region-followups.spec.ts --timeout=90000 --workers=1
+      - run: npx playwright test tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts --grep 'ordinary Pip conversation' --timeout=90000 --workers=1
       - if: always()
         uses: actions/upload-artifact@v4
         with:
