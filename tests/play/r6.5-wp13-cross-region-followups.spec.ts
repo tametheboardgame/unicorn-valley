@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, test, type Page } from '@playwright/test';
 import {
   clickNamedObject,
@@ -262,7 +263,8 @@ test('WP13 resumes after the hatch and Grove, explains missing Lumi talk and lig
   // Stage the long journey back to the Glade only. Enter the Cottage through its
   // physical door and complete the final Pip conversation, without setting flags.
   await startScene(page, glade);
-  await interactAt(page, glade, 560, 705);
+  await movePlayer(page, glade, 560, 790);
+  await walkThroughDoor(page, 'ArrowUp', cottage);
   await waitForScene(page, cottage);
   await interactAt(page, cottage, 1034, 510);
   await expect.poll(() => speaker(cottage)).toBe('Pip');

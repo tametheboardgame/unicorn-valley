@@ -213,6 +213,8 @@ export const COTTAGE_DEFERRED_DECORATION_SLOTS = [
 ] as const satisfies readonly CottageDecorationSlot[];
 
 export const COTTAGE_EXIT_RADIUS = 80;
+/** Cross towards the bottom opening, beyond the ordinary interior entry spawn. */
+export const COTTAGE_EXIT_WALK_THROUGH = { x: 750, y: 985 } as const;
 const doorAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.door);
 const wonderbookAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.wonderbook);
 const exitCollisionGapWidth = COTTAGE_FURNITURE_LAYOUT.door.width + 40;
@@ -228,7 +230,7 @@ export const COTTAGE_INTERIOR_MAP = {
   width: 1500,
   height: 1080,
   margin: 64,
-  // Arrive on the inner threshold, close enough to offer Go outside immediately.
+  // Arrive inside the room, just north of the exit crossing threshold.
   playerSpawn: { x: doorAnchor.position.x, y: doorAnchor.position.y - 10 },
   roomShell: COTTAGE_ROOM_SHELL,
   furnitureLayout: COTTAGE_FURNITURE_LAYOUT,

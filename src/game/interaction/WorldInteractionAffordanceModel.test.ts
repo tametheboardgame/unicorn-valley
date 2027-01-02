@@ -36,6 +36,11 @@ describe('WorldInteractionAffordanceModel', () => {
       ),
     ).toBe(false);
     expect(
+      shouldShowWorldInteractionAffordance(
+        target({ worldAffordance: true, activationMode: 'walk-through' }),
+      ),
+    ).toBe(false);
+    expect(
       shouldShowWorldInteractionAffordance(target({ worldAffordance: true, visible: false })),
     ).toBe(false);
     expect(

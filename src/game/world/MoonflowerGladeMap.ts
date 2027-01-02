@@ -57,6 +57,12 @@ export function resetMoonflowerGladePlayerSpawn(): void {
   playerSpawn.y = DEFAULT_PLAYER_SPAWN.y;
 }
 
+/** The painted porch has a narrow clear centre between the flowerbeds. */
+export const MOONFLOWER_COTTAGE_WALK_THROUGH = {
+  threshold: { x: 560, y: 692 },
+  outsideReturn: { x: 560, y: 760 },
+} as const;
+
 export const MOONFLOWER_GLADE_MAP = {
   width: 2800,
   height: 1800,

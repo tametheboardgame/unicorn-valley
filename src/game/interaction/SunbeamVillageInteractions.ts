@@ -20,6 +20,7 @@ import { setSunbeamVillagePlayerSpawn, SUNBEAM_VILLAGE_MAP } from '../world/Sunb
 import { SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
 import type { VillageInteriorId } from '../world/VillageInteriorMap';
 import type { InteractionTarget } from './InteractionTarget';
+import { createWalkThroughDoorTarget } from './createWalkThroughDoorTarget';
 import { getSceneInteractionRegistry } from './SceneInteractionRegistry';
 
 export const SUNBEAM_VILLAGE_INTERACTION_OWNER = 'sunbeam-village';
@@ -48,6 +49,12 @@ function npcPosition(id: string): { x: number; y: number } {
   return marker.position;
 }
 
+/** Art doorstep is just in front of the building. The player centre must clear
+ * the solid building collider, so cross 20px south of that visual anchor. */
+export function villageDoorThreshold(doorstep: { x: number; y: number }): { x: number; y: number } {
+  return { x: doorstep.x, y: doorstep.y + 20 };
+}
+
 function residenceDoor(
   scene: Phaser.Scene,
   id: Extract<VillageInteriorId, `${string}-cottage`>,
@@ -58,22 +65,35 @@ function residenceDoor(
     throw new Error(`Sunbeam Village interaction references missing residence: ${id}`);
   }
   const { doorstep, approach } = residence;
-  return {
-    id: 'interaction:village-residence-' + id.replace('-cottage', ''),
+  return createWalkThroughDoorTarget({
+    id: `interaction:village-residence-${id.replace('-cottage', '')}`,
     label,
     actionLabel: 'Enter',
     actionKind: 'enter',
-    interactionRadius: 135,
     result: { type: 'callback', activate: () => enterInterior(scene, id, approach) },
-    position: approach,
-    approachPosition: approach,
+    position: villageDoorThreshold(doorstep),
     directArea: {
       width: 148,
       height: 196,
-      offsetX: doorstep.x - approach.x,
-      offsetY: doorstep.y - approach.y - 26,
+      offsetY: -46,
     },
-  };
+  });
+}
+
+function shopDoor(
+  scene: Phaser.Scene,
+  id: 'bakery' | 'accessory-shop' | 'library',
+  label: string,
+  building: { doorstep: { x: number; y: number }; approach: { x: number; y: number } },
+): InteractionTarget {
+  return createWalkThroughDoorTarget({
+    id: `interaction:village-${id}`,
+    label,
+    actionLabel: 'Enter',
+    position: villageDoorThreshold(building.doorstep),
+    directArea: { width: 165, height: 200, offsetY: -55 },
+    result: { type: 'callback', activate: () => enterInterior(scene, id, building.approach) },
+  });
 }
 
 function enterInterior(
@@ -116,42 +136,14 @@ function leaveVillage(
 
 export function createSunbeamVillageInteractions(scene: Phaser.Scene): InteractionTarget[] {
   return [
-    {
-      id: 'interaction:village-bakery',
-      label: 'Sunbeam Bakery',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: landmarkApproach('bakery'),
-      interactionRadius: 155,
-      result: {
-        type: 'callback',
-        activate: () => enterInterior(scene, 'bakery', landmarkApproach('bakery')),
-      },
-    },
-    {
-      id: 'interaction:village-accessory-shop',
-      label: 'Twinkle & Thread',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: landmarkApproach('accessory-shop'),
-      interactionRadius: 155,
-      result: {
-        type: 'callback',
-        activate: () => enterInterior(scene, 'accessory-shop', landmarkApproach('accessory-shop')),
-      },
-    },
-    {
-      id: 'interaction:village-library',
-      label: 'Story House',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: landmarkApproach('library'),
-      interactionRadius: 160,
-      result: {
-        type: 'callback',
-        activate: () => enterInterior(scene, 'library', landmarkApproach('library')),
-      },
-    },
+    shopDoor(scene, 'bakery', 'Sunbeam Bakery', SUNBEAM_VILLAGE_LAYOUT.buildings.bakery),
+    shopDoor(
+      scene,
+      'accessory-shop',
+      'Twinkle & Thread',
+      SUNBEAM_VILLAGE_LAYOUT.buildings.accessoryShop,
+    ),
+    shopDoor(scene, 'library', 'Story House', SUNBEAM_VILLAGE_LAYOUT.buildings.library),
     {
       id: 'interaction:village-fountain',
       label: 'Sunbeam Fountain',

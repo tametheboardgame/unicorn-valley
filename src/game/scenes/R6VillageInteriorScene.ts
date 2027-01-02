@@ -39,6 +39,7 @@ import { TwinkleWardrobeService } from '../economy/TwinkleWardrobeService';
 import { ShimmerEconomyService } from '../economy/ShimmerEconomyService';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { R6_SUPPORTING_RESIDENTS } from '../population/R6SupportingResidentContent';
 import { resolveSupportingResidentDisplaySize } from '../population/SupportingResidentArt';
@@ -604,21 +605,16 @@ export class VillageInteriorScene extends Phaser.Scene {
   private registerInteractions(): void {
     const map = getVillageInteriorMap(this.interiorId);
     const targets: InteractionTarget[] = [
-      {
+      createWalkThroughDoorTarget({
         id: `interaction:village-interior:${this.interiorId}:exit`,
         label: 'Sunbeam Village',
         actionLabel: 'Go outside',
         actionKind: 'enter',
-        position: this.homeVisit ? map.anchors.exit.position : map.anchors.exit.approach,
-        ...(this.homeVisit
-          ? { approachPosition: map.anchors.exit.approach, directArea: { width: 225, height: 78 } }
-          : this.interiorId === 'library'
-            ? {}
-            : { directArea: { width: 230, height: 92, offsetY: 68 } }),
-        interactionRadius: 145,
+        position: map.anchors.exit.position,
+        directArea: { width: 225, height: 92 },
         priority: 40,
         result: { type: 'callback', activate: () => this.leaveInterior() },
-      },
+      }),
     ];
 
     if (this.interiorId === 'bakery') {

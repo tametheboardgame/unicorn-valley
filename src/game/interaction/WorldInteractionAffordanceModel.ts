@@ -16,7 +16,7 @@ function conditionIsTrue(condition: InteractionCondition | undefined): boolean {
 export function shouldShowWorldInteractionAffordance(target: InteractionTarget): boolean {
   return (
     target.worldAffordance === true &&
-    target.activationMode !== 'automatic' &&
+    (target.activationMode === undefined || target.activationMode === 'explicit') &&
     conditionIsTrue(target.visible) &&
     conditionIsTrue(target.enabled)
   );

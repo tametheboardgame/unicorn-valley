@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, test } from '@playwright/test';
 import { AUDIO_CATALOGUE } from '../../src/generated/audioCatalogue';
 import { GROTTO_NOTES } from '../../src/game/world/MicroLocationTraversalMaps';
@@ -136,21 +137,7 @@ test('SOUND-03 decodes all eleven authored cues and plays real door and race cou
       790,
     ),
   );
-  await page.waitForFunction(() =>
-    (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__
-      ?.snapshot()
-      .scenes.find(({ key }) => key === 'MoonflowerGladeScene')
-      ?.objects.some(
-        ({ name, visible, text }) =>
-          name === 'exploration-interaction-prompt-label' && visible && text === 'Go inside',
-      ),
-  );
-  await page.keyboard.press('KeyE');
-  await page.waitForFunction(() =>
-    (window as AudioWindow).__UNICORN_VALLEY_DIAGNOSTICS__
-      ?.snapshot()
-      .activeScenes.includes('CottageInteriorScene'),
-  );
+  await walkThroughDoor(page, 'ArrowUp', 'CottageInteriorScene');
   const stats = async (name: string) =>
     page.evaluate((name) => {
       const probes = ((window as AudioWindow).__sound03Probes ?? []).filter(({ element }) =>

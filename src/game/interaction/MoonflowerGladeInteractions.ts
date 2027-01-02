@@ -1,5 +1,6 @@
-import { MOONFLOWER_GLADE_MAP } from '../world/MoonflowerGladeMap';
+import { MOONFLOWER_COTTAGE_WALK_THROUGH, MOONFLOWER_GLADE_MAP } from '../world/MoonflowerGladeMap';
 import type { InteractionTarget } from './InteractionTarget';
+import { createWalkThroughDoorTarget } from './createWalkThroughDoorTarget';
 
 type GladeLandmarkId = (typeof MOONFLOWER_GLADE_MAP.landmarks)[number]['id'];
 type GladeEntranceId = (typeof MOONFLOWER_GLADE_MAP.entrances)[number]['id'];
@@ -56,21 +57,20 @@ function gardenInteraction(
 }
 
 export const MOONFLOWER_GLADE_INTERACTIONS = [
-  {
+  createWalkThroughDoorTarget({
     id: 'interaction:moonflower-cottage-door',
     label: 'Moonflower Cottage',
     actionLabel: 'Go inside',
     actionKind: 'enter',
-    position: landmarkApproach('moonflower-cottage'),
+    position: MOONFLOWER_COTTAGE_WALK_THROUGH.threshold,
     // Taps cover the painted door and steps. The approach and range stay on the path.
-    directArea: { width: 136, height: 312, offsetY: -92 },
-    interactionRadius: 155,
+    directArea: { width: 136, height: 312, offsetY: -79 },
     priority: 10,
     result: {
       type: 'scene-transition',
       sceneKey: 'CottageInteriorScene',
     },
-  },
+  }),
   {
     id: 'interaction:western-gate',
     label: 'Old Garden Gate',

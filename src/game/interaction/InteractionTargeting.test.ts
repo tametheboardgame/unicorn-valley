@@ -4,6 +4,7 @@ import {
   getInteractionTargetPosition,
   selectAutomaticInteractionTarget,
   selectInteractionTarget,
+  selectWalkThroughInteractionTarget,
 } from './InteractionTargeting';
 
 function target(
@@ -146,6 +147,17 @@ describe('interaction target selection', () => {
     far.activationMode = 'automatic';
 
     expect(selectAutomaticInteractionTarget({ x: 0, y: 0 }, [hidden, disabled, far])).toBeNull();
+  });
+
+  it('isolates actual walk-through doors from explicit and legacy automatic selection', () => {
+    const door = target('door', 5, 0, 34);
+    door.activationMode = 'walk-through';
+    const talk = target('talk', 10, 0);
+    expect(selectInteractionTarget({ x: 0, y: 0 }, [door, talk])?.id).toBe('talk');
+    expect(selectAutomaticInteractionTarget({ x: 0, y: 0 }, [door])).toBeNull();
+    expect(selectWalkThroughInteractionTarget({ x: 0, y: 0 }, [door])?.id).toBe('door');
+    door.enabled = false;
+    expect(selectWalkThroughInteractionTarget({ x: 0, y: 0 }, [door])).toBeNull();
   });
 
   it('breaks otherwise identical ties deterministically by stable ID', () => {
