@@ -406,8 +406,10 @@ test.describe('PT27 Echo close-floor touch route', () => {
       );
     };
     await ground({ x: 410, y: 570 });
-    await ground({ x: 108, y: 570 });
-    await ground({ x: 108, y: 420 });
+    // The lower-left floor is covered by the native tablet movement pad.
+    // Approach from above it, then cross behind Echo on visible ground.
+    await ground({ x: 130, y: 365 });
+    await ground({ x: 130, y: 420 });
     await tapWorldPoint(page, scene, { x: 395, y: 420 }, true);
     await page.waitForFunction(
       (scene) => {
