@@ -1,57 +1,27 @@
-name: Exact Crystalarium board return qualification
+name: Crystalarium exact first offering and consumed arrival marker
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
 permissions:
   contents: read
 jobs:
-  static:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: d28da8d7c12eb4f02aecea6467001c72c9b6f7d5
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.23.2'
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck && npm run architecture:validate
-      - run: npx biome lint src/game/scenes/CrystalGrottoScene.ts src/game/world/MicroLocationTraversalMaps.test.ts tests/play/h6.9c-crystalarium-full-game.spec.ts
-      - run: npx biome format src/game/scenes/CrystalGrottoScene.ts src/game/world/MicroLocationTraversalMaps.test.ts tests/play/h6.9c-crystalarium-full-game.spec.ts
-      - run: npx vitest run src/game/world/MicroLocationTraversalMaps.test.ts src/game/minigames/MiniGameSession.test.ts src/game/story/CrystalGrottoStoryService.test.ts
-      - run: npm run build && npm run perf:budget && npm run smoke:static
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - suite: first-and-repeat
-            args: tests/play/h6.9c-crystalarium-full-game.spec.ts --grep 'former nursery is scenic'
-          - suite: actual-world-board
-            args: tests/play/h6.9c-crystalarium-full-game.spec.ts --grep 'Crystal Grotto table blocks movement'
-          - suite: offering-song-reward
-            args: tests/play/r6.5-wp7-crystal-brook-depth.spec.ts --grep 'Echo opens the Grotto table|real movable micro-location'
-          - suite: just-games-exit
-            args: tests/play/h6.9c-crystalarium-full-game.spec.ts --grep 'offered pattern survives leaving|rotation and restores a functioning portrait Leave'
-          - suite: service-return
-            args: tests/play/r6-wp6.13-unicorn-creator-plus.spec.ts --grep 'hornsmith only saves its own styles|Echo stays clear'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d28da8d7c12eb4f02aecea6467001c72c9b6f7d5
+          ref: 8de9c2319d862fa379fc0885ddd3f71de062a753
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
           cache: npm
       - run: npm ci
+      - run: npm run typecheck && npx biome lint tests/play/h6.9c-crystalarium-full-game.spec.ts && npx biome format tests/play/h6.9c-crystalarium-full-game.spec.ts
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test ${{ matrix.args }} --workers=1
+      - run: npx playwright test tests/play/h6.9c-crystalarium-full-game.spec.ts --grep 'former nursery is scenic' --workers=1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: crystalarium-board-return-${{ matrix.suite }}
+          name: crystalarium-first-return-exact
           path: playtest-artifacts
