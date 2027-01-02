@@ -1,0 +1,41 @@
+name: PT03 stage2b held-movement repair
+on:
+  push:
+    branches: [agent/pt03-stage2b-latch-qa-20270102]
+jobs:
+  native-routes:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: grotto-quest-held-key
+            command: npx playwright test tests/play/r6.5-wp7-crystal-brook-depth.spec.ts --grep 'Echo opens'
+          - label: fresh-nook-quest
+            command: npx playwright test tests/play/r6.5-wp5-glade-cottage-depth.spec.ts --grep 'fresh Pip and egg trail'
+          - label: windmill-quest
+            command: npx playwright test tests/play/valley-wp08a-homes.spec.ts --grep 'ribbon, bell'
+          - label: services
+            command: npx playwright test tests/play/r6-wp6.13-unicorn-creator-plus.spec.ts --grep 'only saves its own styles'
+          - label: grotto-audio
+            command: npx playwright test tests/play/sound-03-grotto-notes.spec.ts tests/play/sound-02-ambience.spec.ts
+          - label: grotto-table
+            command: npx playwright test tests/play/h6.9c-crystalarium-full-game.spec.ts --grep 'former nursery'
+          - label: stage1-door-regression
+            command: npx playwright test tests/play/pt03-walk-through-doors.spec.ts
+    name: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 419d7c758cee1a3f1253138d163a9611ddaa8008
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.label }}
+          path: playtest-artifacts
