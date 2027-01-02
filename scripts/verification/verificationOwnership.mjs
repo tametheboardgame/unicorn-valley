@@ -99,6 +99,7 @@ export const BROWSER_GROUPS = Object.freeze({
   'visual-presentation': [
     'tests/play/r6.5-wp18j-responsive-concept-ui.spec.ts',
     'tests/play/r6.5-wp19f-ui-consistency.spec.ts',
+    'tests/play/valley-wp08b-renderer.spec.ts',
     'tests/play/r6.5-final-graphics-tightening.spec.ts',
   ],
 });
