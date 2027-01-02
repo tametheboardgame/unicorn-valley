@@ -1,0 +1,33 @@
+name: Coral portrait scoped test budget qualification
+on:
+  push:
+    branches: [agent/playthrough-coral-portrait-browser-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: f989647f7e9ac01b60dab7a24922ce6b66acbbec
+      - name: Confirm exact reviewed candidate
+        run: test "$(git rev-parse HEAD)" = "f989647f7e9ac01b60dab7a24922ce6b66acbbec"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.23.2
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - name: Confirm formatting and architecture
+        run: npx biome check tests/play/r6.5-wp16-portrait-modal-readability.spec.ts && npm run architecture:check
+      - run: npx playwright install chromium
+      - name: Actual porch-to-notebook native portrait touch journey
+        run: npx playwright test tests/play/r6.5-wp16-portrait-modal-readability.spec.ts --grep 'portrait phone can read and complete Coral beachcombing'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coral-portrait-budget-proof
+          path: playtest-artifacts
+          if-no-files-found: warn
+          retention-days: 7
