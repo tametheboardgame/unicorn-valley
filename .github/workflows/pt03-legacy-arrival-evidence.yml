@@ -1,22 +1,22 @@
-name: PT03 sixth exact Grove gait clear lane
+name: PT03 exact native paid Hornsmith door regression
 on:
   push:
-    branches: [agent/pt03-sixth-grove-gait-qa-20270102]
+    branches: [agent/pt03-seventh-hornsmith-fixture-qa-20270102]
 jobs:
   native:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c83bf55b3183199d9075433b4952735dfe794dec
+          ref: 0f7d9e54f0e87a2c7ac09b090198050b33e4ff47
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
-      - run: npx playwright test tests/play/r6-wp6.18c-click-navigation-facing.spec.ts --grep 'correct gait in Firefly Grove|walking and companion checks cover every walkable'
+      - run: npx playwright test tests/play/r6-wp6.13-unicorn-creator-plus.spec.ts --grep 'the hornsmith only saves its own styles and returns to the world'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: actual-grove-gait-and-manifest
+          name: actual-paid-hornsmith-native-return
           path: playtest-artifacts
