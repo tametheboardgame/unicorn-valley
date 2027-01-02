@@ -417,8 +417,16 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     }
     await page.keyboard.press('e', { delay: 350 });
     const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
-    await dialog.getByText('Maybe later').click();
+    const roomKey = 'VillageInteriorScene';
+    const insidePortrait = salon
+      ? 'dialogue-production-portrait-resident:rosie'
+      : 'dialogue-production-portrait-hornsmith';
+    await waitForNamedObject(page, roomKey, 'dialogue-production-panel');
+    await waitForNamedObject(page, roomKey, insidePortrait);
+    await expect(dialog).toHaveCount(0);
+    // Enter defaults to the explicit decline; neither service nor a spend opens.
+    await page.keyboard.press('Enter', { delay: 120 });
+    await expect(dialog).toHaveCount(0);
     const balance = () =>
       page.evaluate(
         (key) =>
@@ -435,6 +443,16 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     };
     await afterDismissal();
     await page.keyboard.press('e', { delay: 350 });
+    await waitForNamedObject(page, roomKey, 'dialogue-production-choice-2');
+    await tapObject(page, roomKey, 'dialogue-production-choice-2');
+    await expect(dialog).toBeVisible();
+    await dialog.getByText('Maybe later').click();
+    expect(await balance()).toBe(12);
+    await afterDismissal();
+    await page.keyboard.press('e', { delay: 350 });
+    await waitForNamedObject(page, roomKey, 'dialogue-production-choice-2');
+    await page.keyboard.press('2');
+    await expect(dialog).toBeVisible();
     if (salon) {
       await dialog.getByText('Try hairstyles').click();
       await waitForScene(page, 'UnicornCreatorScene');

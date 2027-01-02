@@ -218,13 +218,21 @@ export const STARLIGHT_ARCADE_VISITORS = [
     id: 'resident:poppy',
     x: 622,
     y: 1329,
+    approach: { x: 718, y: 1329 },
     line: 'I like watching the pearl go splash when I miss.',
   },
-  { id: 'resident:milo', x: 1832, y: 644, line: 'I saw three matching moons on the reels!' },
+  {
+    id: 'resident:milo',
+    x: 1832,
+    y: 644,
+    approach: { x: 1736, y: 644 },
+    line: 'I saw three matching moons on the reels!',
+  },
   {
     id: 'resident:sandy',
     x: 2428,
     y: 1166,
+    approach: { x: 2428, y: 1262 },
     line: 'Try bouncing your puck off the side rail to get around the Harbour Keeper!',
   },
 ] as const;

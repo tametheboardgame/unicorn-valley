@@ -86,6 +86,16 @@ describe('Grand Final championship village', () => {
     }
   });
 
+  it('keeps Glimmer clear of the narrow showroom-to-Seaglass passage', () => {
+    for (let x = 1340; x <= 1520; x += 10) {
+      const point = { x, y: 278 };
+      expect(isPointBlocked(point, map.colliders, 34)).toBe(false);
+      for (const waypoint of GRAND_FINAL_VISITOR_ROUTES.glimmer) {
+        expect(Math.hypot(waypoint.x - point.x, waypoint.y - point.y)).toBeGreaterThan(82);
+      }
+    }
+  });
+
   it('protects the railway, façades, interior display and trophy from walk-through', () => {
     expect(isPointBlocked({ x: 960, y: 1435 }, map.colliders)).toBe(true);
     expect(isPointBlocked({ x: 1560, y: 455 }, map.colliders)).toBe(true);

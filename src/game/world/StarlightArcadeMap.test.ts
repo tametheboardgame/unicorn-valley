@@ -134,6 +134,20 @@ describe('Starlight Arcade', () => {
     }
   });
 
+  it('provides a reachable Talk approach outside the resident collision release ring', () => {
+    const map = STARLIGHT_ARCADE_MAP;
+    for (const visitor of STARLIGHT_ARCADE_VISITORS) {
+      const distance = Math.hypot(visitor.approach.x - visitor.x, visitor.approach.y - visitor.y);
+      expect(distance, visitor.id).toBeGreaterThan(82);
+      expect(distance, visitor.id).toBeLessThan(120);
+      expect(isPointBlocked(visitor.approach, map.colliders, 34), visitor.id).toBe(false);
+      expect(
+        findClickNavigationPath(map, map.playerSpawn, visitor.approach).at(-1),
+        visitor.id,
+      ).toEqual(visitor.approach);
+    }
+  });
+
   it('sets out exactly three numbered holes on each side of the aisle', () => {
     const left = STARLIGHT_GOLF_HOLES.filter(({ side }) => side === 'left');
     const right = STARLIGHT_GOLF_HOLES.filter(({ side }) => side === 'right');

@@ -311,7 +311,11 @@ export class StarlightArcadeScene extends Phaser.Scene {
         actionLabel: 'Talk',
         actionKind: 'talk' as const,
         position: visitor,
-        interactionRadius: 62,
+        approachPosition: visitor.approach,
+        // Keep Talk range beyond the resident collision release distance (82px).
+        // The old 62px interaction was impossible before the collision stopped us.
+        interactionRadius: 120,
+        directArea: { width: 126, height: 112, offsetY: -32 },
         priority: 18,
         result: {
           type: 'callback' as const,

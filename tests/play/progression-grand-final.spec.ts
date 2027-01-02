@@ -763,7 +763,7 @@ test('SOUND-08 Grand Final accepts a real player jump and plays one jump cue', a
   await page.keyboard.press('Escape');
 });
 
-test('SOUND-04 Grand Final visiting champion actual guidance speaks once and retains its non-modal UI', async ({
+test('SOUND-04 Grand Final visiting champion actual standard conversation speaks once with its portrait', async ({
   page,
 }) => {
   test.setTimeout(90_000);
@@ -827,8 +827,9 @@ test('SOUND-04 Grand Final visiting champion actual guidance speaks once and ret
     ),
   ).toBe(true);
   expect(frame?.objects.some((o) => o.visible && o.name === 'dialogue-production-panel')).toBe(
-    false,
+    true,
   );
+  await waitForNamedObject(page, venue, 'dialogue-production-portrait-resident:aurora');
   await startDiagnosticScene(page, 'TitleScene');
   await expect
     .poll(() =>
