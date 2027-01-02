@@ -302,32 +302,12 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
       // stale nearest-target KeyE cannot accidentally invoke Follow instead.
       const fernTarget = 'interaction-direct-zone:interaction:resident:resident:fern';
       await waitForNamedObject(page, woods, fernTarget);
-      // The named object is in WORLD coordinates. Project its live hit area
-      // through the current scrolling camera and the real canvas bounds
-      // on the same rendered frame before dispatching the native mouse click.
-      const hit = await page.evaluate(({ scene, name }) => {
-        const api = (window as typeof window & {
-          __UNICORN_VALLEY_DIAGNOSTICS__?: {
-            namedObjects(scene: string, objectName: string): {
-              objects: { name: string; x: number; y: number; visible: boolean; interactive: boolean }[];
-            };
-            arcadeSpriteMotion(scene: string, name: string): {
-              camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
-            } | null;
-          };
-        }).__UNICORN_VALLEY_DIAGNOSTICS__;
-        const zone = api?.namedObjects(scene, name).objects.find(
-          (object) => object.name === name && object.visible && object.interactive,
-        );
-        const camera = api?.arcadeSpriteMotion(scene, 'world-player-unicorn')?.camera;
-        const bounds = document.querySelector<HTMLCanvasElement>('#game-container canvas')?.getBoundingClientRect();
-        if (!zone || !camera || !bounds) throw new Error('Missing live Fern hit area');
-        const x = (zone.x - camera.worldX) / camera.worldWidth;
-        const y = (zone.y - camera.worldY) / camera.worldHeight;
-        if (x <= 0 || x >= 1 || y <= 0 || y >= 1) throw new Error('Fern hit area is off camera');
-        return { x: bounds.x + x * bounds.width, y: bounds.y + y * bounds.height };
-      }, { scene: woods, name: fernTarget });
-      await page.mouse.click(hit.x, hit.y);
+      const liveHitArea = (await observeSceneObjects(page, woods)).find(
+        ({ name, visible, interactive }) => name === fernTarget && visible && interactive,
+      );
+      if (!liveHitArea) throw new Error('Fern native hit area disappeared');
+      // World coordinates must be projected through the scrolling camera.
+      await pointerWorldPoint(page, woods, { x: liveHitArea.x, y: liveHitArea.y });
       await expect
         .poll(
           async () =>
