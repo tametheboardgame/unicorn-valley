@@ -70,7 +70,14 @@ async function visibleText(page: Page, scene: string, name: string) {
   );
 }
 
-async function interact(page: Page, scene: string, x: number, y: number, label: string) {
+async function interact(
+  page: Page,
+  scene: string,
+  x: number,
+  y: number,
+  label: string,
+  target?: string,
+) {
   await waitForNamedObject(page, scene, 'world-player-unicorn');
   await setArcadeSpritePosition(page, scene, 'world-player-unicorn', x, y);
   await expect

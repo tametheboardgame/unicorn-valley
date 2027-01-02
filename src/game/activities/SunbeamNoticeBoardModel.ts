@@ -125,7 +125,7 @@ const MAP_CORNER_NOTICE: SunbeamNotice = {
   eyebrow: 'YOU FOUND SOMETHING',
   title: 'A map corner was tucked back here',
   summary: 'It was hiding behind the lost-mitten notice.',
-  body: '1 of 3 corners found! Next, go inside Sunbeam Bakery and search the recipe shelf for the flour-dusted corner.',
+  body: 'Tansy’s map: 1 of 3 corners found! Next, go inside Sunbeam Bakery and search the recipe shelf for the flour-dusted corner.',
   footer: 'Map corner collected',
   tone: 'gold',
 };

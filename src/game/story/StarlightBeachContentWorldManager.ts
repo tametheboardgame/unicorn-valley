@@ -27,7 +27,7 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveGame } from '../save/saveSchema';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { worldDepthForY } from '../world/WorldDepth';
-import { talkToSkipperWind } from './SkipperWindStory';
+import { SKIPPER_WIND_LINES, talkToSkipperWind } from './SkipperWindStory';
 
 interface BeachContentPoint {
   id: string;
@@ -368,7 +368,10 @@ export class StarlightBeachContentWorldManager {
 
   private talkToSkipper(state: BeachContentState): void {
     const line = talkToSkipperWind(this.saveService, this.quests);
-    const message = `🪁 Skipper: “${line}”`;
+    const message =
+      line === SKIPPER_WIND_LINES.followup
+        ? '🪁 Skipper: “Fancy another go at Shoreline Surge? Enter the Starlight Beach Cup clubhouse beside Star Dunes.”'
+        : `🪁 Skipper: “${line}”`;
     getWorldFeedbackPresenter(state.scene).showGuidance(
       message,
       npcFeedbackDuration(message, 'resident:skipper'),
