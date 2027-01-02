@@ -1,0 +1,81 @@
+name: PT performance released baseline vs fifth exact paired
+on:
+  push:
+    branches: [agent/playthrough-perf-baseline-comparison-20270102]
+jobs:
+  paired-world-timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c9d953f76f81880b188bdeb0fd2152c5ab02f8b
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Prepare exact paired harness; no threshold edits
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "8c9d953f76f81880b188bdeb0fd2152c5ab02f8b"
+          git fetch --no-tags --depth=1 origin d55b09be20498f00a9ccac308e08be0aaa60fb42
+          test "$(git rev-parse FETCH_HEAD)" = "d55b09be20498f00a9ccac308e08be0aaa60fb42"
+          cp tests/play/r6-wp6.7-performance-loading.spec.ts "$RUNNER_TEMP/paired-world.spec.ts"
+          cat >> "$RUNNER_TEMP/paired-world.spec.ts" <<'TS'
+          
+          // Additional read-only evidence, outside the official unchanged gate.
+          // This observes all routes even if an earlier severe ceiling fails.
+          test('paired world observations only (not a qualification)', async ({ page }) => {
+            test.setTimeout(120_000);
+            const timings: Record<string, SceneTimings> = {};
+            await page.goto('/?scene=glade&diagnostics=1');
+            await waitForDiagnostics(page);
+            await waitForScene(page, 'MoonflowerGladeScene');
+            timings.MoonflowerGladeScene = { settled: await measureSettledPerformance(page) };
+            for (const sceneKey of ['SunbeamVillageScene', 'RainbowMeadowScene', 'CrystalBrookScene']) {
+              const transition = await measureTransition(page, sceneKey);
+              timings[sceneKey] = { transition, settled: await measureSettledPerformance(page) };
+              if (sceneKey === 'SunbeamVillageScene')
+                timings[sceneKey].moving = await measureMovementPerformance(page);
+            }
+            console.info('PAIRED_OBSERVATIONS', JSON.stringify(timings));
+            await test.info().attach('paired-observations', {
+              contentType: 'application/json', body: JSON.stringify(timings)
+            });
+          });
+          TS
+          sha256sum "$RUNNER_TEMP/paired-world.spec.ts"
+          npm ci
+          npx playwright install chromium
+      - name: Exact released main and fifth sequential on same runner
+        run: |
+          set -u
+          echo "Runner CPU and load before paired samples"
+          lscpu | grep -E 'CPU\(s\)|Model name' | head
+          uptime
+          mkdir -p "$RUNNER_TEMP/paired-artifacts"
+          failed=0
+          for entry in "main:d55b09be20498f00a9ccac308e08be0aaa60fb42" "fifth:8c9d953f76f81880b188bdeb0fd2152c5ab02f8b"; do
+            label="${entry%%:*}"
+            sha="${entry#*:}"
+            git checkout --detach "$sha" || exit 1
+            test "$(git rev-parse HEAD)" = "$sha" || exit 1
+            cp "$RUNNER_TEMP/paired-world.spec.ts" tests/play/paired-world-observations.spec.ts
+            echo "PAIR_START $label $sha"
+            uptime
+            rm -rf playtest-artifacts
+            set +e
+            npx playwright test tests/play/paired-world-observations.spec.ts --workers=1
+            status=$?
+            set -e
+            echo "PAIR_STATUS $label $status"
+            if [ "$status" -ne 0 ]; then failed=1; fi
+            if [ -d playtest-artifacts ]; then mv playtest-artifacts "$RUNNER_TEMP/paired-artifacts/$label"; fi
+            rm tests/play/paired-world-observations.spec.ts
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: same-runner-exact-world-comparison
+          path: ${{ runner.temp }}/paired-artifacts
