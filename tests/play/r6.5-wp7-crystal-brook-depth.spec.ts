@@ -222,7 +222,14 @@ test('Echo opens the Grotto table for the first offering, then the song awards t
   });
 
   await setArcadeSpritePosition(page, brook, 'world-player-unicorn', doorX, doorY - 85);
-  await holdKeyUntil('ArrowDown', () => waitForScene(page, grotto));
+  await page.keyboard.down('ArrowDown');
+  try {
+    await waitForScene(page, grotto);
+    await page.waitForTimeout(700);
+    expect((await getDiagnosticSnapshot(page)).activeScenes).toContain(grotto);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
   expect(await isNamedObjectVisible(page, grotto, 'supporting-resident:resident:echo')).toBe(false);
   expect(
     await page.evaluate(

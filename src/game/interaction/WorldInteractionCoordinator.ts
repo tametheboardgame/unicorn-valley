@@ -3,6 +3,7 @@ import { getWorldConversationPresenter } from '../dialogue/WorldConversationPres
 import { gameEventBus } from '../events/GameEventBus';
 import { getClickToMoveManager } from '../input/ClickToMoveManager';
 import { InputController } from '../input/InputController';
+import { hasHeldExplorationMovementInput } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { InteractionPrompt } from '../ui/InteractionPrompt';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
@@ -101,6 +102,7 @@ function isWorldInteractionKey(event: KeyboardEvent): boolean {
 export class WorldInteractionCoordinator {
   private readonly states = new Map<string, SceneCoordinatorState>();
   private pendingKeyboardInteraction = false;
+  private waitForMovementRelease = false;
 
   public constructor(private readonly game: Phaser.Game) {
     globalThis.addEventListener?.('keydown', this.onKeyDown);
@@ -131,6 +133,12 @@ export class WorldInteractionCoordinator {
   };
 
   private update(): void {
+    // Exploration intentionally retains physical keys across a scene start.
+    // After crossing any door, the same held movement is not a second crossing
+    // in the destination (e.g. Down enters the Grotto, whose exit is also Down).
+    if (this.waitForMovementRelease && !hasHeldExplorationMovementInput()) {
+      this.waitForMovementRelease = false;
+    }
     const activeKeys = new Set<string>();
     let keyboardInteractionAvailable = this.pendingKeyboardInteraction;
     // Keyboard interaction is an edge, never a queued future action. If no eligible target
@@ -227,7 +235,7 @@ export class WorldInteractionCoordinator {
               };
             })
         : [],
-      !blockActivation,
+      !blockActivation && !this.waitForMovementRelease,
     );
     if (!player || dialogueBlocking) {
       state.wasDialogueBlocking = dialogueBlocking;
@@ -269,6 +277,7 @@ export class WorldInteractionCoordinator {
         currentTargets.filter(({ id }) => walkThrough.has(id)),
       );
       if (crossing) {
+        this.waitForMovementRelease = hasHeldExplorationMovementInput();
         state.pointer.setButton('INTERACT', false);
         this.activate(state.scene, crossing);
         return keyboardInteractionRequested;
