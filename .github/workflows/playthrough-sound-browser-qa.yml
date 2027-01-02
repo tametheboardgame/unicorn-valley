@@ -1,7 +1,7 @@
-name: PT40 PT38 cabinet and beach props qualification
+name: PT49 PT50 shared boards and curved pads qualification
 on:
   push:
-    branches: [agent/playthrough-cabinet-beach-browser-qa-20270102]
+    branches: [agent/playthrough-grand-final-rendering-browser-qa-20270102]
 permissions:
   contents: read
 jobs:
@@ -9,39 +9,39 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [beach]
+        group: [surf, kart, regression, ordinary]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 747d167b681c1506dda7a1c6befa8ecea9696c87
+          ref: c061eb63748164e5cf8333fb5573d35c92f62874
       - name: Confirm reviewed candidate
-        run: test "$(git rev-parse HEAD)" = "747d167b681c1506dda7a1c6befa8ecea9696c87"
+        run: test "$(git rev-parse HEAD)" = "c061eb63748164e5cf8333fb5573d35c92f62874"
       - uses: actions/setup-node@v6
         with:
           node-version: 22.23.2
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
-      - name: Exact geometry, quest and reward contracts
-        run: npm run typecheck && npm run architecture:check && npx vitest run src/game/world/StarlightArcadeMap.test.ts src/game/world/StarlightBeachMap.test.ts src/game/quests/MeadowCritterQuest.test.ts src/game/economy/StarlightArcadeService.test.ts src/game/economy/StarlightBeachEconomy.test.ts src/game/activities/CoralBeachcombingActivity.test.ts src/game/activities/CoralPictureHunt.test.ts
+      - name: Exact projection and movement contracts
+        run: npm run typecheck && npm run architecture:check && npx vitest run src/game/racing/GrandFinalKart.test.ts src/game/racing/GrandFinalRun.test.ts src/game/racing/RaceRun.test.ts src/game/racing/RaceMovement.test.ts src/game/racing/BeachCupCourses.test.ts
       - run: npx playwright install chromium
-      - name: Actual locked cabinet and returning rescue economy
-        if: matrix.group == 'cabinet'
-        run: npx playwright test tests/play/ef3-2-meadow-critter.spec.ts --grep 'PT-40|a returning rescuer'
-      - name: Actual three individual rescue routes
-        if: matrix.group == 'rescues'
-        run: npx playwright test tests/play/ef3-2-meadow-critter.spec.ts --grep 'Dottie follows|can be found, reloaded'
-      - name: Coral real shell story, reward and activity return
-        if: matrix.group == 'beach'
-        run: npx playwright test tests/play/r6.5-wp14-repeatable-activities.spec.ts --grep 'WP14 Coral beachcombing records|Coral’s three-shell story'
-      - name: Native touch shell pickup and portrait notebook return
-        if: matrix.group == 'touch'
-        run: npx playwright test tests/play/r6.5-wp14-repeatable-activities.spec.ts tests/play/r6.5-wp16-portrait-modal-readability.spec.ts --grep 'PT-38|portrait phone can read and complete Coral'
+      - name: Actual native surf changeover and contact
+        if: matrix.group == 'surf'
+        run: npx playwright test tests/play/progression-grand-final.spec.ts --grep 'PT-49'
+      - name: Actual native kart boost and miss
+        if: matrix.group == 'kart'
+        run: npx playwright test tests/play/progression-grand-final.spec.ts --grep 'PT-50'
+      - name: Actual qualified Final gate, pause and kart controls
+        if: matrix.group == 'regression'
+        run: npx playwright test tests/play/progression-grand-final.spec.ts --grep 'qualified Grand Final gate starts|reserves the timer and stacks Resume|PT-20 Grand Final kart'
+      - name: Ordinary surf renderer and touch/keyboard controls preserved
+        if: matrix.group == 'ordinary'
+        run: npx playwright test tests/play/cup-race-expansion.spec.ts --grep 'PT-20 Shoreline Surge surf'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cabinet-beach-proof-${{ matrix.group }}
+          name: grand-final-rendering-proof-${{ matrix.group }}
           path: playtest-artifacts
           if-no-files-found: warn
           retention-days: 14
