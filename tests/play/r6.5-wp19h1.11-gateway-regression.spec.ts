@@ -1,3 +1,4 @@
+import { pointerWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import { waitForDiagnostics, waitForNamedObject } from '../support/browserDiagnostics';
 
@@ -127,8 +128,12 @@ test('Moonflower Glade and Sunbeam Village gateways cross automatically without 
   await waitForDiagnostics(page);
   await waitForScene(page, 'MoonflowerGladeScene');
 
-  await setPlayerPosition(page, 'MoonflowerGladeScene', 2680, 900);
+  // Cross from the real eastward Glade path; standing idle inside the
+  // threshold is not an intentional journey.
+  await setPlayerPosition(page, 'MoonflowerGladeScene', 2470, 900);
+  await pointerWorldPoint(page, 'MoonflowerGladeScene', { x: 2680, y: 900 });
   await waitForScene(page, 'SunbeamVillageScene');
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
 
   let position = await playerPosition(page, 'SunbeamVillageScene');
   expect(position.x).toBeCloseTo(330, 0);
@@ -136,8 +141,11 @@ test('Moonflower Glade and Sunbeam Village gateways cross automatically without 
   await page.waitForTimeout(450);
   expect((await snapshot(page)).activeScenes).toContain('SunbeamVillageScene');
 
-  await setPlayerPosition(page, 'SunbeamVillageScene', 120, 950);
+  // Return west using the actual village approach and ordinary movement.
+  await setPlayerPosition(page, 'SunbeamVillageScene', 330, 950);
+  await pointerWorldPoint(page, 'SunbeamVillageScene', { x: 120, y: 950 });
   await waitForScene(page, 'MoonflowerGladeScene');
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
 
   position = await playerPosition(page, 'MoonflowerGladeScene');
   expect(position.x).toBeCloseTo(2470, 0);

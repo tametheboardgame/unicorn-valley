@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { pointerWorldPoint } from '../support/starlightWorld';
 
 const PLAYER_NAME = 'world-player-unicorn';
 
@@ -86,8 +87,12 @@ test('Rainbow Meadow and Crystal Brook share one gorge transition without arriva
     ),
   ).toBe(true);
 
-  await setPlayerPosition(page, 'RainbowMeadowScene', 3300, 1035);
+  // Start on the actual approach and walk east through the painted waterfall.
+  // A diagnostic teleport directly into an idle threshold must not enter.
+  await setPlayerPosition(page, 'RainbowMeadowScene', 3150, 1100);
+  await pointerWorldPoint(page, 'RainbowMeadowScene', { x: 3300, y: 1035 });
   await waitForScene(page, 'CrystalBrookScene');
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
 
   let position = await playerPosition(page, 'CrystalBrookScene');
   expect(position.x).toBeCloseTo(340, 0);
@@ -147,8 +152,11 @@ test('Rainbow Meadow and Crystal Brook share one gorge transition without arriva
   await page.screenshot({ path: testInfo.outputPath('pt28-west-sign-jewel-garden.png') });
   expect((await snapshot(page)).activeScenes).toContain('CrystalBrookScene');
 
-  await setPlayerPosition(page, 'CrystalBrookScene', 120, 1090);
+  // Walk west from the matching real Brook approach, not from the threshold.
+  await setPlayerPosition(page, 'CrystalBrookScene', 340, 1090);
+  await pointerWorldPoint(page, 'CrystalBrookScene', { x: 120, y: 1090 });
   await waitForScene(page, 'RainbowMeadowScene');
+  await expect(page.locator('.world-door-transition')).toHaveCount(0);
 
   position = await playerPosition(page, 'RainbowMeadowScene');
   expect(position.x).toBeCloseTo(3150, 0);
