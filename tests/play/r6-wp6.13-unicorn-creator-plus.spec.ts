@@ -2,6 +2,7 @@ import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBroo
 import {
   CRYSTAL_GROTTO_MAP,
   GROTTO_ECHO,
+  GROTTO_ECHO_FOOTPRINT,
   GROTTO_WORKSHOP,
 } from '../../src/game/world/MicroLocationTraversalMaps';
 import {
@@ -11,6 +12,7 @@ import {
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
 import { expect, test, type Page } from '@playwright/test';
+import { tapWorldPoint, type BrowserDiagnosticsApi } from '../support/starlightWorld';
 
 const SAVE_KEY = 'unicorn-valley.save';
 
@@ -346,8 +348,8 @@ test('Echo stays clear of the player on all sides and can still be tapped', asyn
   await waitForScene(page, 'TitleScene');
   await startScene(page, scene);
   await waitForNamedObject(page, scene, 'supporting-resident:resident:echo');
-  const { x, y } = GROTTO_ECHO.position;
-  const centreY = y - 21;
+  const { x } = GROTTO_ECHO.position;
+  const centreY = GROTTO_ECHO_FOOTPRINT.y;
   for (const [key, dx, dy] of [
     ['ArrowRight', -1, 0],
     ['ArrowLeft', 1, 0],
@@ -360,14 +362,80 @@ test('Echo stays clear of the player on all sides and can still be tapped', asyn
     const rider = room.objects.find((o) => o.name === player);
     if (!rider) throw new Error('Missing player after walking towards Echo.');
     const separation = (rider.x - x) * dx + (rider.y - centreY) * dy;
-    expect(separation, key).toBeLessThan(130);
-    expect(separation, key).toBeGreaterThan(dx ? 95 : 108);
+    // Hoof contact is solid; neither transparent frame nor nameplate can stop
+    // a player before they've approached the visibly grounded character.
+    const halfExtent = dx ? GROTTO_ECHO_FOOTPRINT.width / 2 : GROTTO_ECHO_FOOTPRINT.height / 2;
+    expect(separation, key).toBeGreaterThan(halfExtent);
+    expect(separation, key).toBeLessThan(halfExtent + (dx ? 45 : 32));
   }
 
   const spawn = CRYSTAL_GROTTO_MAP.playerSpawn;
   await setArcadeSpritePosition(page, scene, player, spawn.x, spawn.y);
   await tapObject(page, scene, 'interaction-direct-zone:interaction:grotto-echo');
   await waitForNamedObject(page, scene, 'dialogue-production-portrait-resident:echo');
+});
+
+test.describe('PT27 Echo close-floor touch route', () => {
+  test.use({ hasTouch: true, viewport: { width: 1180, height: 760 } });
+  test('walks around Echo on her real near bank and talks after the previously invisible wall', async ({
+    page,
+  }, testInfo) => {
+    test.setTimeout(90_000);
+    const scene = 'CrystalGrottoScene';
+    await seedSave(page, true);
+    await page.goto('/?diagnostics=1');
+    await waitForScene(page, 'TitleScene');
+    await startScene(page, scene);
+    await waitForNamedObject(page, scene, 'supporting-resident:resident:echo');
+    // Only normal world taps after this room is opened. The unobstructed floor
+    // should be traversable directly at y420, not via a long detour around a tag.
+    const ground = async (point: { x: number; y: number }) => {
+      await tapWorldPoint(page, scene, point, true);
+      await page.waitForFunction(
+        ({ scene, point }) => {
+          const api = (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__;
+          const motion = api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+          return (
+            !!motion && Math.hypot(motion.x - point.x, motion.y - point.y) < 28 && motion.speed < 5
+          );
+        },
+        { scene, point },
+        { timeout: 12_000, polling: 100 },
+      );
+    };
+    await ground({ x: 410, y: 570 });
+    await ground({ x: 108, y: 570 });
+    await ground({ x: 108, y: 420 });
+    await tapWorldPoint(page, scene, { x: 395, y: 420 }, true);
+    await page.waitForFunction(
+      (scene) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const motion = api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+        return !!motion && motion.x > 220 && motion.x < 310 && Math.abs(motion.y - 420) < 25;
+      },
+      scene,
+      { timeout: 12_000, polling: 50 },
+    );
+    await page.screenshot({ path: testInfo.outputPath('echo-close-behind.png') });
+    await page.waitForFunction(
+      (scene) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const motion = api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+        return !!motion && Math.hypot(motion.x - 395, motion.y - 420) < 28 && motion.speed < 5;
+      },
+      scene,
+      { timeout: 12_000, polling: 100 },
+    );
+    await tapWorldPoint(page, scene, GROTTO_ECHO.position, true);
+    await waitForNamedObject(page, scene, 'dialogue-production-portrait-resident:echo');
+    expect((await getSnapshot(page)).activeScenes).toContain(scene);
+  });
 });
 
 for (const shop of ['salon', 'hornsmith'] as const) {
