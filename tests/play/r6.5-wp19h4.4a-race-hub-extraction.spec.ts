@@ -339,6 +339,28 @@ test('PT03 legacy Brook gateway cannot chain a held Up into the Crystal Cup club
   await page.keyboard.down('ArrowUp');
   try {
     await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+    // Sample light named-object state throughout the held key and retreat,
+    // not just a final screenshot that could miss a quick chained transition.
+    await page.evaluate((hub) => {
+      const win = window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__?: {
+          namedVisibleObjectPositions(scene: string, name: string): unknown[];
+        };
+        __pt03ArriveProbe?: { timer: number; stayedExterior: boolean };
+      };
+      const probe = { timer: 0, stayedExterior: true };
+      probe.timer = window.setInterval(() => {
+        const api = win.__UNICORN_VALLEY_DIAGNOSTICS__;
+        if (
+          api &&
+          (!api.namedVisibleObjectPositions(hub, 'crystal-cup-hub:clubhouse').length ||
+            api.namedVisibleObjectPositions(hub, 'crystal-cup-clubhouse:interior').length)
+        ) {
+          probe.stayedExterior = false;
+        }
+      }, 50);
+      win.__pt03ArriveProbe = probe;
+    }, hub);
     // Keep the SAME physical key down long enough to reach another doorway.
     await page.waitForTimeout(900);
     expect(
@@ -351,32 +373,146 @@ test('PT03 legacy Brook gateway cannot chain a held Up into the Crystal Cup club
   await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
   // Move away from the clubhouse threshold then deliberately walk into it
   // again. A fresh crossing, unlike inherited arrival movement, works.
-  await page.keyboard.down('ArrowDown');
-  try {
-    await page.waitForFunction(
-      ({ hub, y }) => {
-        const api = (
-          window as typeof window & {
-            __UNICORN_VALLEY_DIAGNOSTICS__?: {
-              arcadeSpriteMotion(scene: string, name: string): { y: number } | null;
-            };
-          }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        return (api?.arcadeSpriteMotion(hub, 'world-player-unicorn')?.y ?? 0) >= y;
-      },
-      { hub, y: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.returnPoint.y + 20 },
-      { timeout: 8_000, polling: 100 },
-    );
-  } finally {
-    await page.keyboard.up('ArrowDown');
-  }
-  await page.waitForTimeout(200);
+  const retreat = {
+    x: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.returnPoint.x,
+    y: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.returnPoint.y + 20,
+  };
+  // Use actual click-to-walk on the plaza; a held Down with slow browser
+  // polling can overshoot into the entirely legitimate southern Brook exit.
+  const screen = await page.evaluate(
+    ({ hub, retreat }) => {
+      const api = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            arcadeSpriteMotion(
+              scene: string,
+              name: string,
+            ): {
+              camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
+            } | null;
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const camera = api?.arcadeSpriteMotion(hub, 'world-player-unicorn')?.camera;
+      const canvas = document.querySelector<HTMLCanvasElement>('#game-container canvas');
+      const bounds = canvas?.getBoundingClientRect();
+      if (!camera || !bounds) throw new Error('Missing plaza camera');
+      return {
+        x: bounds.x + ((retreat.x - camera.worldX) / camera.worldWidth) * bounds.width,
+        y: bounds.y + ((retreat.y - camera.worldY) / camera.worldHeight) * bounds.height,
+      };
+    },
+    { hub, retreat },
+  );
+  await page.mouse.click(screen.x, screen.y);
+  await page.waitForFunction(
+    ({ hub, retreat }) => {
+      const api = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            arcadeSpriteMotion(
+              scene: string,
+              name: string,
+            ): { x: number; y: number; speed: number } | null;
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const motion = api?.arcadeSpriteMotion(hub, 'world-player-unicorn');
+      return (
+        !!motion && Math.hypot(motion.x - retreat.x, motion.y - retreat.y) < 25 && motion.speed < 5
+      );
+    },
+    { hub, retreat },
+    { timeout: 12_000, polling: 100 },
+  );
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+  expect(
+    await page.evaluate(() => {
+      const probe = (
+        window as typeof window & {
+          __pt03ArriveProbe?: { timer: number; stayedExterior: boolean };
+        }
+      ).__pt03ArriveProbe;
+      if (!probe) return false;
+      window.clearInterval(probe.timer);
+      return probe.stayedExterior;
+    }),
+  ).toBe(true);
   await page.keyboard.down('ArrowUp');
   try {
     await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
   } finally {
     await page.keyboard.up('ArrowUp');
   }
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:host:resident:glint');
+});
+
+test('PT03 a released legacy gateway key allows an intentional fresh clubhouse click', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  const save = createDefaultSave();
+  save.profile.name = 'Fresh doorway tester';
+  save.profile.currentLocationId = CRYSTAL_BROOK_LOCATION_ID;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
+  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
+  await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
+  const hub = 'CrystalCupEntryScene';
+  let target: { x: number; y: number } | undefined;
+  await page.keyboard.down('ArrowUp');
+  try {
+    // Capture the doorway from the first available real camera frame,
+    // then release and click without an artificial settle delay.
+    const captured = await page.waitForFunction(
+      ({ hub, x, y }) => {
+        const api = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: {
+              arcadeSpriteMotion(
+                scene: string,
+                name: string,
+              ): {
+                x: number;
+                y: number;
+                camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
+              } | null;
+            };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const motion = api?.arcadeSpriteMotion(hub, 'world-player-unicorn');
+        const bounds = document
+          .querySelector<HTMLCanvasElement>('#game-container canvas')
+          ?.getBoundingClientRect();
+        if (!motion || !bounds) return null;
+        const camera = motion.camera;
+        return {
+          x: bounds.x + ((x - camera.worldX) / camera.worldWidth) * bounds.width,
+          y: bounds.y + ((y - camera.worldY) / camera.worldHeight) * bounds.height,
+        };
+      },
+      {
+        hub,
+        x: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.walkThrough.x,
+        y: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.walkThrough.y - 35,
+      },
+      { timeout: 12_000, polling: 20 },
+    );
+    target = await captured.jsonValue();
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  if (!target) throw new Error('Missing fresh clubhouse click position');
+  await page.mouse.click(target.x, target.y);
+  await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
   await waitForNamedObject(page, hub, 'crystal-cup-hub:host:resident:glint');
 });
 
