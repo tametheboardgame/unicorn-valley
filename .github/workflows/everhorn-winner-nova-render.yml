@@ -1,0 +1,304 @@
+name: Everhorn original WINNER stinger and read-only Nova lock recovery
+on:
+  push:
+    branches: [agent/playthrough-winner-nova-render-20270102]
+    paths: [.github/workflows/everhorn-winner-nova-render.yml]
+permissions:
+  contents: read
+jobs:
+  bounded-shards:
+    if: github.ref == 'refs/heads/agent/playthrough-winner-nova-render-20270102' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: bb8599594e305c0743cefc230468e8879f3a4cdd
+          persist-credentials: false
+          sparse-checkout: |
+            src/game/story/NovaStoryCopy.ts
+            src/game/racing/PodiumAnnouncer.ts
+            src/content/voiceBindings.ts
+          sparse-checkout-cone-mode: false
+      - name: Verify source and bounded mastering setup before any provider calls
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = bb8599594e305c0743cefc230468e8879f3a4cdd
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            timeout 90s sudo apt-get update -qq -o Acquire::Retries=0 -o Acquire::http::Timeout=20
+            timeout 180s sudo apt-get install -y -qq -o Acquire::Retries=0 -o Acquire::http::Timeout=20 ffmpeg
+          fi
+          filters="$(ffmpeg -hide_banner -filters 2>&1)"
+          printf '%s\n' "$filters" | grep rubberband >/dev/null
+          printf '%s\n' "$filters" | grep loudnorm >/dev/null
+          ffprobe -version >/dev/null
+          umask 077
+          cat > "$RUNNER_TEMP/voice-recipient.pem" <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIELTCCApWgAwIBAgIUTC3upIgCChbkyTzSLjAHtDdLaKkwDQYJKoZIhvcNAQEL
+          BQAwJjEkMCIGA1UEAwwbRXZlcmhvcm4gcGxheXRocm91Z2ggcmVjYXN0MB4XDTI3
+          MDEwMjExMDUwNFoXDTI3MDEwNDExMDUwNFowJjEkMCIGA1UEAwwbRXZlcmhvcm4g
+          cGxheXRocm91Z2ggcmVjYXN0MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKC
+          AYEAzOPSkRss6hknECRsWDt93KuUillBBSXhCW8fflhogVcd47iD/lI3v+fMSX5c
+          Ky1xOyFNzC7T9BhIZSg6znMU5Zq1WLt7BEnd0f0Rg3Kf2zUOdxs2XtI/V48f75JX
+          Ps9YdAtR07ales8nLfkVHxqTQUHVS6y9vJiCaGTNYUGjWsfafJG4mn5anLT+MLBr
+          BvfJu6LkBxh4Th/PQrFb6lvu7flzfyeD1fXiz+a8GVmRJNCg1kqBn2UlwjhzrbCe
+          8M2b8QsUM68IeRpytVDhYysdwJvBpQ7E5Tj2eFTnirXGFF5VsVlKok2UFlvKhmlJ
+          2hdyyhA0lVi5ng0nyscABmS0O0ymTXPNzqxIctf03RNI4pS0a40j6pVLnpYJoUxX
+          pr57cSzylFzDarv9StBsobz0GkNPRlSB0KwZ3dJmzZUH3tlotA2tGJBAGYIpTkrO
+          27M/kfWWSaPlTGpwTvnx6xtjdsmobMui+0/zZUiqvhyxGwMsXh30nwanTifW4oV+
+          wmzDAgMBAAGjUzBRMB0GA1UdDgQWBBTODFiwalf2TaQeCCpnJ/S2wpuZADAfBgNV
+          HSMEGDAWgBTODFiwalf2TaQeCCpnJ/S2wpuZADAPBgNVHRMBAf8EBTADAQH/MA0G
+          CSqGSIb3DQEBCwUAA4IBgQC0QRmeft5ZeYmJK9hoNxl0jprh+j/UM8/oDIZbGE1L
+          WKlpdZBRLV3Ilzyijgy7k7vbJGne/k0FIKxxTmoKQWRsWNZ1mZmEABgMvia31vOV
+          ullyLirHOpuKoKzjhnJdEDuDpjHi8YYVEo1Q1mfWsvDqpNW2035ouT82I+ABRw2O
+          YrOvbdoKEdIEme+phncaNkOpPkeVlfyp5caXfk8wDL0eTZ+ebEAvbBMUTkcPbpx2
+          MZWYpWhiiOHvTO7ROYnAXVqBtMtMlk3DFAMTU1s+T/PINmLgUNCPQZch79Yb+9rY
+          0QMu1HXXwk/afGxyl1KBccUKrCEu8D4D089PIHSWS6wNbcGrewZfv99wNWhlM9H3
+          sy2FK9NU+26070FfDi77YG3xv5WKhYqe27l9y5fF58v++CKH9vVlX8PCkn69Y0kq
+          8iTVIh5wIHwJcd0I1tSeOzxYfjznd+sWLAWQtT5v6Eaabgk8zdA8L9up21UyTl7D
+          bnI5qPMjGi99iFbdEUW52Q4=
+          -----END CERTIFICATE-----
+          PEM
+          cat > "$RUNNER_TEMP/render-sage-service.py" <<'PY'
+          import hashlib, json, math, os, re, subprocess, urllib.parse, urllib.request, urllib.error, time
+          from pathlib import Path
+          batches=json.loads(r'''[[{"speaker":"race-announcer","spoken":"WINNER!","name":"race-announcer-winner-stinger-20270102.mp3","path":"public/audio/voice/race-announcer/race-announcer-winner-stinger-20270102.mp3","bindings":[{"speakerId":"resident:race-announcer","kind":"legacy-npc-feedback","text":"WINNER!"}],"source":"src/game/racing/PodiumAnnouncer.ts"},{"speaker":"nova","spoken":"What a lovely picnic! Fancy learning to race? Shall we meet at Rainbow Run Race Hub?","name":"nova-repair-a14529d19ac0.mp3","bindings":[{"kind":"choice","speakerId":"character:nova","text":"What a lovely picnic! Fancy learning to race? Shall we meet at Rainbow Run Race Hub?"}],"sources":["NovaStoryCopy.picnicPrompt"],"estimate":84,"path":"public/audio/voice/nova/nova-repair-a14529d19ac0.mp3","source":"src/game/story/NovaStoryCopy.ts"},{"speaker":"nova","spoken":"Brilliant! I’ll head to the race hub. Follow whenever you’re ready, and I’ll teach you there.","name":"nova-repair-23c3a0087067.mp3","bindings":[{"kind":"choice-follow-up","speakerId":"character:nova","text":"Brilliant! I’ll head to the race hub. Follow whenever you’re ready, and I’ll teach you there."}],"sources":["NovaStoryCopy.picnicYes"],"estimate":93,"path":"public/audio/voice/nova/nova-repair-23c3a0087067.mp3","source":"src/game/story/NovaStoryCopy.ts"},{"speaker":"nova","spoken":"No rush. Let’s enjoy the picnic a bit longer. Just ask me when you’re ready.","name":"nova-repair-5cfa13bc4c86.mp3","bindings":[{"kind":"choice-follow-up","speakerId":"character:nova","text":"No rush. Let’s enjoy the picnic a bit longer. Just ask me when you’re ready."}],"sources":["NovaStoryCopy.picnicNo"],"estimate":76,"path":"public/audio/voice/nova/nova-repair-5cfa13bc4c86.mp3","source":"src/game/story/NovaStoryCopy.ts"},{"speaker":"nova","spoken":"You finished Sunrise Sprint! Crystal Cascade is open at Crystal Cup Raceway in Crystal Brook. Or stay and try the other Meadow races.","name":"nova-repair-5af4f2956b78.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"You finished Sunrise Sprint! Crystal Cascade is open at Crystal Cup Raceway in Crystal Brook. Or stay and try the other Meadow races."}],"sources":["NovaStoryCopy.sunriseComplete"],"estimate":133,"path":"public/audio/voice/nova/nova-repair-5af4f2956b78.mp3","source":"src/game/story/NovaStoryCopy.ts"},{"speaker":"nova","spoken":"Ah, Clover’s map! A race with no finish line sounds lovely. Start with the flag beside Rainbow Pond, then head to Picnic Hill and Windmill Lookout.","name":"nova-repair-8af0c8f883ac.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"Ah, Clover’s map! A race with no finish line sounds lovely. Start with the flag beside Rainbow Pond, then head to Picnic Hill and Windmill Lookout."}],"sources":["NovaStoryCopy.clover[0]"],"estimate":147,"path":"public/audio/voice/nova/nova-repair-8af0c8f883ac.mp3","source":"src/game/story/NovaStoryCopy.ts"},{"speaker":"nova","spoken":"Find the first untimed flag beside Rainbow Pond. Take your time!","name":"nova-repair-ce354a7b721f.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"Find the first untimed flag beside Rainbow Pond. Take your time!"}],"sources":["NovaStoryCopy.clover[1]"],"estimate":64,"path":"public/audio/voice/nova/nova-repair-ce354a7b721f.mp3","source":"src/game/story/NovaStoryCopy.ts"},{"speaker":"nova","spoken":"The next flag is on Picnic Hill, near our picnic spot.","name":"nova-repair-b03e30e72ddd.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"The next flag is on Picnic Hill, near our picnic spot."}],"sources":["NovaStoryCopy.clover[2]"],"estimate":54,"path":"public/audio/voice/nova/nova-repair-b03e30e72ddd.mp3","source":"src/game/story/NovaStoryCopy.ts"},{"speaker":"nova","spoken":"The last flag is beneath Windmill Lookout. Come and tell me what you noticed afterwards.","name":"nova-repair-17ed131cd522.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"The last flag is beneath Windmill Lookout. Come and tell me what you noticed afterwards."}],"sources":["NovaStoryCopy.clover[3]"],"estimate":88,"path":"public/audio/voice/nova/nova-repair-17ed131cd522.mp3","source":"src/game/story/NovaStoryCopy.ts"},{"speaker":"nova","spoken":"You followed the whole route, just for fun! Here’s a Friendship Route Pennant from Clover and me. I hope you noticed something wonderful.","name":"nova-repair-c2170fda898c.mp3","bindings":[{"kind":"short","speakerId":"character:nova","text":"You followed the whole route, just for fun! Here’s a Friendship Route Pennant from Clover and me. I hope you noticed something wonderful."}],"sources":["NovaStoryCopy.clover[4]"],"estimate":137,"path":"public/audio/voice/nova/nova-repair-c2170fda898c.mp3","source":"src/game/story/NovaStoryCopy.ts"}]]''')
+          prior_attempted=set(json.loads(r'''["sage-legacy-eb563de97c8e.mp3","sage-legacy-b0e0876cb4ef.mp3","sage-legacy-f5609929e51e.mp3","sage-legacy-4e541d5ca2c8.mp3","sage-legacy-17b8677a759d.mp3","sage-legacy-9fa9c5546401.mp3","sage-legacy-9a3709f2edbf.mp3","sage-legacy-1b5566e5d965.mp3","sage-legacy-d467bf3a082b.mp3","sage-legacy-a5f01107348e.mp3","sage-legacy-15173ce65ead.mp3","sage-legacy-6ef73a0b7bd5.mp3","sage-legacy-ebeec653d32a.mp3","sage-legacy-4c9ea05d587d.mp3","sage-legacy-8197c944a294.mp3","sage-legacy-e150de8623fb.mp3","sage-legacy-ebd486a1e60d.mp3","sage-legacy-a695a4448f0e.mp3","sage-legacy-89158326b885.mp3","sage-legacy-3e9a49831aea.mp3","sage-legacy-8f99e7c82c42.mp3","sage-legacy-53ffac892cc3.mp3","sage-legacy-1c963c919757.mp3","sage-legacy-a7a28412f97d.mp3","sage-legacy-d4c8068eb245.mp3","sage-legacy-d86923f506b4.mp3","sage-legacy-52928b4f58a6.mp3","sage-legacy-abd0e7301923.mp3","sage-legacy-c41e45123435.mp3","sage-legacy-a02256e6133a.mp3","sage-legacy-3597fad00185.mp3","sage-legacy-8ac72da37203.mp3","sage-legacy-abd077f76ebb.mp3","sage-legacy-ba008e9c74b0.mp3","sage-legacy-4b628de8e181.mp3","sage-legacy-ef37bcbf650b.mp3","sage-legacy-a2295eb8876d.mp3","sage-legacy-0510ece2fdea.mp3","sage-legacy-e1e1e08abc03.mp3","sage-legacy-fd5b2c81f53b.mp3","sage-legacy-b18f02e2080c.mp3","sage-legacy-64c0994710d5.mp3","sage-legacy-d17201cadb98.mp3","sage-legacy-15d6563695fc.mp3","sage-legacy-8055a892cfd3.mp3","sage-legacy-f89c1d4f439a.mp3","sage-legacy-bd104f8e258c.mp3","sage-legacy-4562dc734a06.mp3","sage-legacy-da7131b412ec.mp3","sage-legacy-2646746f14c7.mp3","sage-legacy-018638de3f8d.mp3","sage-legacy-e8bba65e91e8.mp3","sage-legacy-bdbea1177364.mp3","sage-legacy-0720bc89b6ec.mp3","sage-legacy-817f07cfc5e3.mp3","sage-legacy-0e21a5a8819a.mp3","sage-legacy-e8435c5d97bd.mp3","sage-legacy-e1ed1d8d0f86.mp3"]'''))
+          profiles=json.loads(r'''{"nova":{"fp":"479e9cc27943ca375db2462d2eeb553307a0e384899bdd595d77094eb80cafdd","settings":{"stability":0.31,"similarity_boost":0.66,"style":0.28,"use_speaker_boost":true},"pitch":1.12,"tempo":1.13,"sampleRate":48000,"evidence":"53176839887; 53193403486 skipped missing list, direct exact stock identifier from successful run permitted read-only verify"},"race-announcer":{"settings":{"stability":0.25,"similarity_boost":0.7,"style":0.83,"use_speaker_boost":true,"speed":1.01},"pitch":1,"tempo":1,"sampleRate":48000}}''')
+          known=set(json.loads(r'''["ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3","f5b329fb06fca9f98a0b449c48e3e289f7a7ccbadc60f4b76bbc4cd2898447cf","91cc41cb39f8fd64324b641c27257db192f66dc7c3fc83ad3c7e17cf13146a32","41ceeceb352c56d5fd945d9050cd44abb712405409bb4cbef67d14140ceba0eb","21d370a4c53dd9bbf57129b556361793ec4fb427eb7ff0b8c535f6fdee2bcf9a","588e12dd2f837a5f5404b64477c64fcfa5a69c0862d98444e6f0860675e481a9","1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9","109c4ca3bd6e18cedd3675ed3e690de60b6bd8c00bebd004d3c7305c3c24c6e4","d40b9107f907392e0c9ce4e8c6da27d431591b1449acec54b9f5f620d16c8017","284a555efc11ca5f2159c90be4465943f5408fa37d4548189b0f357c7f9edb62","e029c0d67044a87620036d611b8373ce79f8c7ce8d7943a968b9dbc36a8a1c55","1ab4aa5359f4438b53724c8a48e7154306b74432929bdb7d57f6242956d05e3c","2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab","8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224","c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5","62b23d10e7fc47ec8a4a4192ea69f0b8de3d19aa98eb4858c88dcb3b232a1c1b","f27e9906585f23db64e52cdce51eadbbc31c1285a5db721a77d3cbd93cd94342","76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746","49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e","479e9cc27943ca375db2462d2eeb553307a0e384899bdd595d77094eb80cafdd","41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276"]'''))
+          nova_public_stock="g7LVvkPWALzPxOQbF6OE"
+          batch=int(os.environ["SHARD_NUM"])
+          assert 1<=batch<=4
+          all_rows=[r for shard in batches for r in shard]
+          assert len(all_rows)==10 and len({r["name"] for r in all_rows})==10 and sum(max(100,len(r["spoken"])*2) for r in all_rows)==1852
+          assert not (prior_attempted & {r['name'] for r in all_rows})
+          rows=batches[batch-1]
+          keys=set()
+          old_bindings=Path("src/content/voiceBindings.ts").read_text(encoding="utf8")
+          for r in all_rows:
+              source=Path(r["source"].split("#")[0]).read_text(encoding="utf8")
+              assert (r["spoken"]=="WINNER!" and "PODIUM_LINES" in source) if r["speaker"]=="race-announcer" else r["spoken"] in source,"Frozen authored caption changed"
+              for b in r["bindings"]:
+                  k=(b["speakerId"],b["kind"],b["text"]);assert k not in keys;keys.add(k)
+                  for block in re.split(r"(?=speakerId:\s*['\"])",old_bindings):
+                      if re.match(r"speakerId:\s*['\"]"+re.escape(b["speakerId"])+r"['\"]",block):
+                          assert b["text"] not in block,"Exact speaker and text already have bound speech; no duplicate requests."
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path,payload=None):
+              assert path.startswith(("/v1/","/v2/"))
+              hdr={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+              data=None if payload is None else json.dumps(payload).encode()
+              if data is not None: hdr["Content-Type"]="application/json"
+              try:
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,data=data,headers=hdr)
+                  with opener.open(req,timeout=70) as resp:
+                      body=resp.read(10_000_001)
+                      if len(body)>10_000_000: raise RuntimeError("Response exceeded the bounded size.")
+                      if payload is None: return json.loads(body)
+                      mime=resp.headers.get("Content-Type","")
+                      if not mime.startswith("audio/"): raise RuntimeError("Unexpected non-audio response.")
+                      cost=resp.headers.get("character-cost")
+                      return body, int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError("Provider HTTP status "+str(e.code)) from None
+              except urllib.error.URLError:
+                  raise RuntimeError("Provider transport failed.") from None
+          def remaining():
+              sub=api("/v1/user/subscription")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if type(count) is not int or type(limit) is not int or limit<=0 or count<0:
+                  raise RuntimeError("Included credit balance could not be verified.")
+              return max(0,limit-count)
+          def fp(voice_id): return hashlib.sha256(voice_id.encode()).hexdigest()
+          def valid(v): return isinstance(v,dict) and v.get("category")=="premade" and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(v.get("voice_id","")))
+          
+          
+          
+          tmp=Path(os.environ["RUNNER_TEMP"])/("sage-service-shard-"+str(batch))
+          raw=tmp/"raw"; final=tmp/"final"; raw.mkdir(parents=True,exist_ok=True); final.mkdir(parents=True,exist_ok=True)
+          rendered=[];attempted=[];errors=[];voices={};selected={};used=0
+          guard_map={r["name"]:max(100,len(r["spoken"])*2) for r in rows}; cap=sum(guard_map.values())
+          def persist():
+              manifest={"source_commit":os.environ["FROZEN_SOURCE_COMMIT"],"shard":batch,"guard_cap":cap,"charged_upper_estimate":used,"selected_actors":selected,"planned_names":[r["name"] for r in rows],"attempted":attempted,"errors":errors,"rendered":rendered}
+              f=final/"manifest.json.tmp";f.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf8");f.replace(final/"manifest.json")
+          persist()
+          def ff(*args):
+              p=subprocess.run(["ffmpeg","-hide_banner","-nostdin","-y",*args],capture_output=True)
+              if p.returncode: raise RuntimeError("FFmpeg mastering or decode failed.")
+              return p.stderr.decode(errors="replace")
+          def measure(path):
+              log=ff("-i",str(path),"-af","loudnorm=I=-21:TP=-3:LRA=7:print_format=json","-f","null","-")
+              m=re.findall(r"\{[^{}]+\}",log)
+              values=json.loads(m[-1])
+              for k in ("input_i","input_tp","input_lra","input_thresh","target_offset"):
+                  if not math.isfinite(float(values[k])): raise RuntimeError("Non-finite measured audio.")
+              return values
+          def duration(path):
+              p=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(path)],capture_output=True,check=True)
+              return float(p.stdout)
+          def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+          def master(r,body,cost):
+              cfg=profiles[r["speaker"]]
+              original=raw/r["name"]; original.write_bytes(body)
+              pre=raw/(r["name"]+".wav")
+              filt=[]
+              if cfg["pitch"]!=1 or cfg["tempo"]!=1:
+                  filt.append("rubberband=pitch="+str(cfg["pitch"])+":tempo="+str(cfg["tempo"])+":formant=shifted")
+              if cfg.get("compressor"): filt.append(cfg["compressor"])
+              a=["-i",str(original)]
+              if filt: a+=["-af",",".join(filt)]
+              ff(*a,"-ar",str(cfg["sampleRate"]),"-ac","1",str(pre))
+              m=measure(pre)
+              norm="loudnorm=I=-21:TP=-3:LRA=7:measured_I="+m["input_i"]+":measured_TP="+m["input_tp"]+":measured_LRA="+m["input_lra"]+":measured_thresh="+m["input_thresh"]+":offset="+m["target_offset"]+":linear=true"
+              out=final/r["name"]
+              ff("-i",str(pre),"-af",norm,"-ar",str(cfg["sampleRate"]),"-ac","1","-codec:a","libmp3lame","-b:a","96k",str(out))
+              a=measure(out); sec=duration(out); adjustment=None
+              def bounded(values,seconds):
+                  return 0.25<seconds<(2.8 if r["speaker"]=="race-announcer" else 35) and -25<float(values["input_i"])<-17 and float(values["input_tp"])<=-1.5
+              if not bounded(a,sec):
+                  first={"seconds":round(sec,3),"lufs":float(a["input_i"]),"dbtp":float(a["input_tp"])}
+                  print("Initial local master requires technical review "+r["name"]+" "+json.dumps(first),flush=True)
+                  # A single transparent, bounded linear-gain remaster of the very same
+                  # provider recording. No pitch/style changes, no additional provider
+                  # request. Pick gain that targets speech loudness with conservative
+                  # true-peak headroom and reject if both cannot be achieved linearly.
+                  original_seconds=duration(pre)
+                  gain=min(-21-float(m["input_i"]),-3.5-float(m["input_tp"]))
+                  predicted=float(m["input_i"])+gain
+                  if not (0.25<original_seconds<(2.8 if r["speaker"]=="race-announcer" else 35) and -24.5<predicted<-17.5 and math.isfinite(gain)):
+                      out.unlink(missing_ok=True)
+                      raise RuntimeError("Master outside bounded signal range; same-source transparent remaster cannot meet bounds.")
+                  ff("-i",str(pre),"-af","volume="+str(gain)+"dB","-ar",str(cfg["sampleRate"]),"-ac","1","-codec:a","libmp3lame","-b:a","96k",str(out))
+                  a=measure(out);sec=duration(out)
+                  adjustment={"method":"same-source linear gain only","gain_db":round(gain,3),"initial_master":first}
+                  if not bounded(a,sec):
+                      print("Local remaster rejected "+r["name"]+" "+json.dumps({"seconds":sec,"lufs":a["input_i"],"dbtp":a["input_tp"]}),flush=True)
+                      out.unlink(missing_ok=True)
+                      raise RuntimeError("Master outside bounded signal range after local transparent remaster.")
+              return dict(r,original_sha256=digest(original),sha256=digest(out),seconds=round(sec,3),lufs=float(a["input_i"]),dbtp=float(a["input_tp"]),bytes=out.stat().st_size,post_pitch=cfg["pitch"],post_tempo=cfg["tempo"],sample_rate=cfg["sampleRate"],voice_fingerprint=cfg["fp"],provider_cost=cost,local_mastering_adjustment=adjustment)
+          
+          
+          
+          def announcer_rank(v):
+              finger=fp(v["voice_id"]);labels=v.get("labels") or {}; gender=str(labels.get("gender","")).lower()
+              words=" ".join([str(v.get("name","")),str(v.get("description","")),*[str(x) for x in labels.values()]]).lower()
+              if gender!="male": return None
+              if any(x in words for x in ("child voice","creepy","whisper","soothing")): return None
+              score=sum(weight for word,weight in [("dramatic",9),("powerful",8),("deep",7),("bold",7),("energetic",7),("strong",6),("resonant",5),("intense",5),("confident",4),("engaging",3),("authoritative",3)] if word in words)
+              if score<4: return None
+              return (1 if finger not in known else 0,score,finger)
+          try:
+              if not key: raise RuntimeError("Scoped provider key unavailable")
+              # Single included balance check per shard; reserve ALL not-yet-called shards
+              # and retain 2,900 credits even if pessimistic guards are realized.
+              remaining_guard=sum(max(100,len(r["spoken"])*2) for shard in batches[batch-1:] for r in shard)
+              remain=remaining()
+              if remain<remaining_guard+2900: raise RuntimeError("Included allowance guard blocked this and all later shards.")
+              print("Verified included remaining "+str(remain)+" vs remaining conservative floor "+str(remaining_guard+2900)+".",flush=True)
+              stock=[];token=None
+              for _ in range(5):
+                  time.sleep(2)
+                  q={"voice_type":"default","category":"premade","include_custom_rates":"false","page_size":"100"}
+                  if token: q["next_page_token"]=token
+                  page=api("/v2/voices?"+urllib.parse.urlencode(q))
+                  stock.extend(v for v in page.get("voices",[]) if valid(v))
+                  next_token=page.get("next_page_token")
+                  if not next_token or next_token==token: break
+                  token=next_token
+              for actor in sorted({r["speaker"] for r in rows}):
+                  cfg=profiles[actor]
+                  if actor=="race-announcer":
+                      options=[(announcer_rank(v),v) for v in stock];options=[(score,v) for score,v in options if score is not None]
+                      if not options: raise RuntimeError("No suitable licensed expressive announcer stock.")
+                      _,chosen=max(options,key=lambda t:t[0]);ident=chosen["voice_id"];cfg["fp"]=fp(ident)
+                      # Use expressive model only if authorized account model metadata confirms it.
+                      try:
+                          model_list=api("/v1/models")
+                          model_ids={obj.get("model_id") for obj in model_list if isinstance(obj,dict) and obj.get("can_do_text_to_speech")}
+                      except RuntimeError as exc:
+                          if str(exc) not in ("Provider HTTP status 401","Provider HTTP status 403","Provider HTTP status 404"): raise
+                          model_ids=set()
+                      cfg["model"]="eleven_v3" if "eleven_v3" in model_ids else "eleven_multilingual_v2"
+                  else:
+                      matches={v["voice_id"] for v in stock if fp(v["voice_id"])==cfg["fp"]}
+                      chosen=next((v for v in stock if fp(v["voice_id"])==cfg["fp"]),None)
+                      if not matches:
+                          assert fp(nova_public_stock)==cfg["fp"]
+                          try:
+                              direct=api("/v1/voices/"+nova_public_stock)
+                              if valid(direct) and direct.get("voice_id")==nova_public_stock:
+                                  matches={nova_public_stock};chosen=direct
+                          except RuntimeError as exc:
+                              print("Nova exact direct metadata: "+str(exc),flush=True)
+                              if str(exc) not in ("Provider HTTP status 401","Provider HTTP status 403","Provider HTTP status 404"): raise
+                      if len(matches)!=1 or not chosen:
+                          print("Nova locked identity unavailable; hold nine exact captions text-only.",flush=True)
+                          continue
+                      ident=next(iter(matches))
+                      cfg["model"]="eleven_multilingual_v2"
+                  voices[actor]=ident
+                  selected[actor]={"fingerprint":cfg["fp"],"stock_name":str(chosen.get("name",""))[:80],"settings":cfg["settings"],"pitch":cfg["pitch"],"tempo":cfg["tempo"],"previously_used_stock":cfg["fp"] in known,"model":cfg.get("model")}
+                  print("Verified "+actor+" fingerprint "+cfg["fp"][:12]+".",flush=True)
+              persist()
+              for r in rows:
+                  if r["speaker"] not in voices: continue
+                  guard=guard_map[r["name"]]
+                  if used+guard>cap: raise RuntimeError("Shard hard cap reached.")
+                  time.sleep(3)
+                  attempted.append(r["name"]);used+=guard;persist()
+                  cfg=profiles[r["speaker"]]
+                  payload={"text":r["spoken"],"model_id":cfg["model"],"language_code":"en","voice_settings":cfg["settings"]}
+                  if r["speaker"]=="race-announcer" and cfg["model"]=="eleven_v3":
+                      payload["text"]="[shouts excitedly] WINNER!"
+                      payload["voice_settings"]={"stability":0.0}
+                  body,cost=api("/v1/text-to-speech/"+voices[r["speaker"]]+"?output_format=mp3_44100_128",payload)
+                  if cost is not None and cost>guard: raise RuntimeError("Unexpected provider cost; no additional requests.")
+                  try:
+                      asset=master(r,body,cost)
+                  except RuntimeError as exc:
+                      if not str(exc).startswith("Master outside bounded signal range"): raise
+                      errors.append(r["name"]+": "+str(exc));persist()
+                      if sum("Master outside bounded signal range" in e for e in errors)>1: raise RuntimeError("Repeated mastering rejection; stop.")
+                      continue
+                  rendered.append(asset);persist()
+                  print("Recorded "+r["name"]+" "+str(asset["seconds"])+"s, "+str(asset["lufs"])+" LUFS",flush=True)
+          except Exception as exc:
+              errors.append(str(exc) if isinstance(exc,RuntimeError) else "Shard stopped without revealing provider data.")
+          finally:
+              names={r["name"] for r in rendered}
+              for f in final.glob("*.mp3"):
+                  if f.name not in names: f.unlink()
+              persist()
+              complete=len(rendered)==len(rows) and not errors
+              with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("complete="+("true" if complete else "false")+"\n")
+              print("Shard "+str(batch)+": "+str(len(rendered))+" / "+str(len(rows))+" exact masters, complete="+str(complete)+".",flush=True)
+          PY
+      - name: Render wholly unattempted shard 1
+        id: render1
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FROZEN_SOURCE_COMMIT: bb8599594e305c0743cefc230468e8879f3a4cdd
+          SHARD_NUM: '1'
+        run: |
+          umask 077
+          python3 "$RUNNER_TEMP/render-sage-service.py"
+      - name: Encrypt continuation shard 1
+        if: always() && steps.render1.outcome != 'skipped'
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          tar -C sage-service-shard-1/final -cf sage-service-shard-1.tar .
+          openssl cms -encrypt -aes-256-cbc -binary -in sage-service-shard-1.tar -outform DER -out sage-service-shard-1.der voice-recipient.pem
+          rm -f sage-service-shard-1.tar
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.render1.outcome != 'skipped'
+        with:
+          name: winner-nova-final-encrypted
+          path: ${{ runner.temp }}/sage-service-shard-1.der
+          if-no-files-found: error
+          retention-days: 2
