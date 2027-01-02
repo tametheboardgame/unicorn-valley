@@ -34,6 +34,7 @@ import {
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_GOLF_HOLES,
+  STARLIGHT_GOLF_VISITORS,
   STARLIGHT_PRIZE_COUNTER,
 } from '../world/StarlightArcadeMap';
 import {
@@ -149,6 +150,37 @@ export class StarlightArcadeScene extends Phaser.Scene {
     });
     if (floor === 'upper') {
       createStarlightGolfArt(this);
+      const conversations = getWorldConversationPresenter();
+      const golfers = STARLIGHT_GOLF_VISITORS.map((visitor) => {
+        const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === visitor.id);
+        if (!resident) throw new Error(`Golf visitor is missing: ${visitor.id}`);
+        return { visitor, resident };
+      });
+      const pending = [...golfers];
+      // Match the established ground-floor loading policy. Do not paint
+      // far-away unicorns until the camera approaches them.
+      const loading = this.time.addEvent({
+        delay: 100,
+        loop: true,
+        callback: () => {
+          const view = this.cameras.main.worldView;
+          const index = pending.findIndex(
+            ({ visitor: { x, y } }) =>
+              x >= view.left - 96 &&
+              x <= view.right + 96 &&
+              y >= view.top - 96 &&
+              y <= view.bottom + 96,
+          );
+          if (index < 0) return;
+          const [{ visitor, resident }] = pending.splice(index, 1);
+          createVillageInteriorResidentPresentation(this, resident, {
+            ...visitor,
+            displaySize: { width: 104, height: 76 },
+          });
+          if (!pending.length) loading.remove();
+        },
+      });
+      scope.own(() => loading.remove());
       registry.replaceOwnerTargets(OWNER, [
         ...stairs,
         ...STARLIGHT_GOLF_HOLES.map((hole) => {
@@ -170,6 +202,22 @@ export class StarlightArcadeScene extends Phaser.Scene {
             },
           };
         }),
+        ...golfers.map(({ visitor, resident }) => ({
+          id: `interaction:starlight-golf:${visitor.id}`,
+          label: resident.name,
+          actionLabel: 'Talk',
+          actionKind: 'talk' as const,
+          position: visitor,
+          approachPosition: visitor.approach,
+          interactionRadius: 120,
+          directArea: { width: 126, height: 112, offsetY: -32 },
+          priority: 18,
+          result: {
+            type: 'callback' as const,
+            activate: () =>
+              conversations.startShort(this, resident.id, resident.name, resident.talk.lines[0]),
+          },
+        })),
       ]);
       return;
     }

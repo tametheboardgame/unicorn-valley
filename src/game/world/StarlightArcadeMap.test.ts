@@ -1,3 +1,7 @@
+import { MOONBEAM_GOLF_RESIDENTS } from '../population/MoonbeamGolfResidents';
+import { R6_AMBIENT_RESIDENT_PLACEMENTS } from '../population/R6SupportingResidentContent';
+import { moonbeamPreviewCourse } from './MoonbeamCoursePreview';
+import { greens } from '../minigames/MoonbeamCourse';
 import { describe, expect, it } from 'vitest';
 import { findClickNavigationPath } from '../input/ClickNavigationPath';
 import { getMiniGameDefinition, MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
@@ -24,6 +28,7 @@ import {
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_GOLF_HOLES,
+  STARLIGHT_GOLF_VISITORS,
   STARLIGHT_MAZE_CHART,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINETS,
@@ -146,6 +151,49 @@ describe('Starlight Arcade', () => {
         visitor.id,
       ).toEqual(visitor.approach);
     }
+  });
+
+  it('uses each authoritative playable green in order and distinct visual terrain', () => {
+    for (const hole of STARLIGHT_GOLF_HOLES) {
+      expect(moonbeamPreviewCourse(hole.number), hole.id).toBe(greens[hole.number - 1]);
+    }
+    expect(moonbeamPreviewCourse(1).pins).toHaveLength(0);
+    expect(moonbeamPreviewCourse(2).pins[0].r).toBe(115);
+    expect(moonbeamPreviewCourse(3).pins[0].travel).toBeGreaterThan(0);
+    expect(moonbeamPreviewCourse(4).pins.filter((p) => p.spring)).toHaveLength(5);
+    expect(moonbeamPreviewCourse(5).bridges).toHaveLength(2);
+    expect(moonbeamPreviewCourse(6).portals).toHaveLength(3);
+    expect(() => moonbeamPreviewCourse(7)).toThrow('Unknown Moonbeam hole');
+  });
+
+  it('places exclusive upstairs residents with solid feet and accessible Talk spots without obstructing any tee or stair', () => {
+    const map = STARLIGHT_ARCADE_UPPER_MAP;
+    expect(STARLIGHT_GOLF_VISITORS.map((v) => v.id)).toEqual(
+      MOONBEAM_GOLF_RESIDENTS.map((r) => r.id),
+    );
+    for (const visitor of STARLIGHT_GOLF_VISITORS) {
+      expect(STARLIGHT_ARCADE_VISITORS.some((v) => String(v.id) === visitor.id)).toBe(false);
+      expect(R6_AMBIENT_RESIDENT_PLACEMENTS.some((v) => v.residentId === visitor.id)).toBe(false);
+      expect(isPointBlocked(visitor, map.colliders)).toBe(true);
+      expect(isPointBlocked(visitor.approach, map.colliders, 38)).toBe(false);
+      expect(findClickNavigationPath(map, map.playerSpawn, visitor.approach).at(-1)).toEqual(
+        visitor.approach,
+      );
+      expect(
+        Math.hypot(visitor.x - visitor.approach.x, visitor.y - visitor.approach.y),
+      ).toBeGreaterThan(82);
+      expect(
+        Math.hypot(visitor.x - visitor.approach.x, visitor.y - visitor.approach.y),
+      ).toBeLessThan(120);
+      for (const hole of STARLIGHT_GOLF_HOLES) {
+        const tee = { x: hole.x + (hole.side === 'left' ? 342 : -342), y: hole.y };
+        expect(Math.hypot(visitor.x - tee.x, visitor.y - tee.y)).toBeGreaterThan(140);
+        expect(findClickNavigationPath(map, visitor.approach, tee).at(-1)).toEqual(tee);
+      }
+    }
+    expect(
+      findClickNavigationPath(map, map.playerSpawn, STARLIGHT_ARCADE_STAIRS.upper).at(-1),
+    ).toEqual(STARLIGHT_ARCADE_STAIRS.upper);
   });
 
   it('sets out exactly three numbered holes on each side of the aisle', () => {

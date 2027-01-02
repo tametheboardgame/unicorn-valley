@@ -1,3 +1,4 @@
+import { MOONBEAM_GOLF_RESIDENTS } from './MoonbeamGolfResidents';
 import { PICNIC_READY_FLAG } from '../../content/r4PicnicEvent';
 import {
   MAPLE_CAKE_QUEST_ID,
@@ -48,6 +49,7 @@ export const STARLING: SupportingResidentDefinition = {
 
 export const R6_SUPPORTING_RESIDENTS = [
   STARLING,
+  ...MOONBEAM_GOLF_RESIDENTS,
   {
     id: 'resident:clover',
     name: 'Clover',
