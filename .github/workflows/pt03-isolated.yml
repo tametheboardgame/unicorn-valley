@@ -8,20 +8,10 @@ jobs:
   native:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - suite: corrected-journeys
-            ref: c9f430e84da88863ec7adea9bd1014a8e8162ead
-          - suite: wp13-comparison-baseline
-            ref: d8c429ceab6da6b27e6b42aa05442f35f63a875e
-          - suite: wp13-comparison-candidate
-            ref: c9f430e84da88863ec7adea9bd1014a8e8162ead
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ matrix.ref }}
+          ref: 8619b8f89754b5dbb364d970f69504af968e22da
           lfs: true
       - uses: actions/setup-node@v6
         with:
@@ -30,16 +20,13 @@ jobs:
       - run: git rev-parse HEAD
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
-      - if: matrix.suite == 'corrected-journeys'
-        run: |
+      - run: |
           npm run typecheck
           npx vitest run src/game/interaction/WalkThroughCrossingTracker.test.ts src/game/interaction/InteractionTargeting.test.ts src/game/interaction/WorldInteractionAffordanceModel.test.ts src/game/interaction/SunbeamVillageInteractions.test.ts
           npx playwright test tests/play/pt03-walk-through-doors.spec.ts
-      - if: matrix.suite != 'corrected-journeys'
-        run: npx playwright test tests/play/r6.5-wp13-cross-region-followups.spec.ts --grep 'WP13 resumes' --timeout=90000
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pt03-${{ matrix.suite }}
+          name: pt03-real-journeys
           path: playtest-artifacts/
           retention-days: 7
