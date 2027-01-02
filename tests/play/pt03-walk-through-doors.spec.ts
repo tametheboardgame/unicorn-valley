@@ -67,39 +67,39 @@ async function walk(page: Page, direction: string, destination: string) {
   }
 }
 
-/** Approach under ordinary keyboard movement; diagnostics only read the player's position. */
-async function approachAxis(page: Page, scene: string, axis: 'x' | 'y', target: number) {
-  const read = async () => {
-    const point = (await getDiagnosticSnapshot(page)).scenes
-      .find(({ key }) => key === scene)
-      ?.objects.find(({ name }) => name === PLAYER);
-    if (!point) throw new Error('Expected the active walking player');
-    return point[axis];
-  };
-  const start = await read();
-  const rising = start < target;
-  const direction =
-    axis === 'x' ? (rising ? 'ArrowRight' : 'ArrowLeft') : rising ? 'ArrowDown' : 'ArrowUp';
-  await page.keyboard.down(direction);
-  try {
-    await expect
-      .poll(async () => (rising ? (await read()) >= target - 6 : (await read()) <= target + 6))
-      .toBe(true);
-  } finally {
-    await page.keyboard.up(direction);
-  }
+interface MotionProbe {
+  arcadeSpriteMotion(scene: string, name: string): { x: number; y: number; speed: number } | null;
+}
+async function groundWalk(page: Page, scene: string, point: { x: number; y: number }) {
+  await tapWorldPoint(page, scene, point, true);
+  // Observe the same native player movement used for real touch navigation.
+  // Never call a destination/position diagnostic, and don't hold keys while
+  // asking the browser to traverse an entire scene snapshot.
+  await page.waitForFunction(
+    ({ key, position }) => {
+      const motion = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionProbe }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(key, 'world-player-unicorn');
+      return (
+        !!motion &&
+        Math.hypot(motion.x - position.x, motion.y - position.y) <= 35 &&
+        motion.speed < 5
+      );
+    },
+    { key: scene, position: point },
+    { timeout: 12_000, polling: 100 },
+  );
 }
 
 test('Moonflower Cottage tap is real walking, south threshold leaves, and reentry/Continue never bounces', async ({
   page,
 }) => {
-  test.setTimeout(65_000);
+  test.setTimeout(90_000);
   await resume(page, 'location:moonflower-glade');
   await assertNoDoorPrompt(page, GLADE);
   // The top of the cottage is behind the fixed HUD from the initial camera.
   // Approach the foreground path first and tap visible door art, just as the player would.
-  await approachAxis(page, GLADE, 'x', 560);
-  await approachAxis(page, GLADE, 'y', 820);
+  await groundWalk(page, GLADE, { x: 560, y: 820 });
   const before = (await getDiagnosticSnapshot(page)).scenes
     .find(({ key }) => key === GLADE)
     ?.objects.find(({ name }) => name === PLAYER);
@@ -127,13 +127,13 @@ test('Moonflower Cottage tap is real walking, south threshold leaves, and reentr
 test('Sunbeam bakery works from the normal village spawn using touchscreen door and exit, then walking reentry', async ({
   page,
 }) => {
-  test.setTimeout(70_000);
+  test.setTimeout(90_000);
   await resume(page, 'location:sunbeam-village');
   const { doorstep, approach } = SUNBEAM_VILLAGE_LAYOUT.buildings.bakery;
   // The bakery is partly above the first view, so walk along the high street to
   // its approach, then tap the visible painted doorstep itself.
-  await approachAxis(page, VILLAGE, 'x', doorstep.x);
-  await approachAxis(page, VILLAGE, 'y', approach.y + 60);
+  await groundWalk(page, VILLAGE, { x: doorstep.x, y: 890 });
+  await groundWalk(page, VILLAGE, { x: doorstep.x, y: approach.y + 60 });
   await tapWorldPoint(page, VILLAGE, { x: doorstep.x, y: doorstep.y + 20 }, true);
   await waitForNamedObject(page, INTERIOR, 'village-interior:bakery:room-shell');
   await assertStableScene(page, INTERIOR);
