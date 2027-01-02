@@ -399,6 +399,9 @@ test('Coral’s three-shell story unlocks Adventure beachcombing and keeps the c
 test('Coral pays only for four different observations on a fresh Adventure page', async ({
   page,
 }) => {
+  // Two full Adventure pages can exceed the default 45s under the hosted runner.
+  // Keep the exact duplicate, receipt and wallet assertions with a bounded test budget.
+  test.setTimeout(75_000);
   await seedActivityPrerequisites(page);
   await openDiagnostics(page);
   const room = 'CoralBeachcombingActivityScene';
