@@ -11,11 +11,13 @@ jobs:
         include:
           - label: official-locked-and-held
             command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'Crystal Cup Raceway explains|PT03 legacy Brook|PT03 a released legacy'
+          - label: native-door-regression
+            command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'PT03.*(walk|touch|physical|Continue)'
     name: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ea794797b9655c45dca8c5e3c62f4530a3cbb87f
+          ref: c0aff99c8d3d14befe1e73edef3a6954dbf080e5
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
