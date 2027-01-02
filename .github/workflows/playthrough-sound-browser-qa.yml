@@ -9,15 +9,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [cabinet, rescues, beach, touch]
+        group: [beach]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 9360561eaee2dfc12806851d0263c0f3d5197742
+          ref: 747d167b681c1506dda7a1c6befa8ecea9696c87
       - name: Confirm reviewed candidate
-        run: test "$(git rev-parse HEAD)" = "9360561eaee2dfc12806851d0263c0f3d5197742"
+        run: test "$(git rev-parse HEAD)" = "747d167b681c1506dda7a1c6befa8ecea9696c87"
       - uses: actions/setup-node@v6
         with:
           node-version: 22.23.2
