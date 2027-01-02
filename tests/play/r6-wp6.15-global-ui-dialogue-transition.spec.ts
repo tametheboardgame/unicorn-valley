@@ -4,7 +4,9 @@ import { VOICE_BINDINGS } from '../../src/content/voiceBindings';
 import {
   PEBBLE_COLLECTION_INTRO,
   RIPPLE_SHELL_INTRO,
+  TANSY_MAP_HINTS,
 } from '../../src/game/story/SidequestGuidance';
+import { SKIPPER_WIND_LINES } from '../../src/game/story/SkipperWindStory';
 import { CRYSTAL_BROOK_RIPPLE_OVERLOOK } from '../../src/game/world/CrystalBrookMap';
 import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
 import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
@@ -640,7 +642,7 @@ const CAST_VOICE_ROUTES = [
 ] as const;
 
 for (const route of CAST_VOICE_ROUTES) {
-  test(`SOUND-04 ${route.speaker} ${route.dialogueId} reachable registered dialogue plays each authored line and stops on advance`, async ({
+  test(`SOUND-04 ${route.speaker} ${route.dialogueId} ${route.dialogueId === 'dialogue:pebble-odd-things-intro' || route.dialogueId === 'dialogue:ripple-brook-song-intro' ? 'corrected caption, no stale voice' : 'reachable registered dialogue plays each authored line and stops on advance'}`, async ({
     page,
   }) => {
     test.setTimeout(75_000);
@@ -1171,14 +1173,13 @@ const RESIDENT_BATCH_ONE_ROUTES = [
     name: 'Tansy',
     scene: 'SunbeamVillageScene',
     route: 'village',
-    caption:
-      'Three corners escaped from my favourite map. One likes notices, one smells like baking, and one flew somewhere sunny.',
+    caption: TANSY_MAP_HINTS.notice,
     path: '/audio/voice/tansy/tansy-short-bb50b8b4c0b9.mp3',
   },
 ] as const;
 
 for (const route of RESIDENT_BATCH_ONE_ROUTES) {
-  test(`SOUND-04 resident ${route.name} actual quest introduction uses authored speech`, async ({
+  test(`SOUND-04 resident ${route.name} actual quest introduction ${route.actor === 'tansy' ? 'corrected caption, no stale voice' : 'uses authored speech'}`, async ({
     page,
   }) => {
     test.setTimeout(75_000);
@@ -1247,6 +1248,21 @@ for (const route of RESIDENT_BATCH_ONE_ROUTES) {
     expect(
       namedObject(await sceneSnapshot(page, route.scene), 'dialogue-production-body').text,
     ).toBe(route.caption);
+    if (route.actor === 'tansy') {
+      // Reauthored truthful next-action caption; old voice must not play.
+      await page.waitForTimeout(500);
+      expect(
+        await page.evaluate((path) => {
+          const elements =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return elements.some((element) => element.src.endsWith(path) && !element.paused);
+        }, route.path),
+      ).toBe(false);
+      await page.keyboard.press('Escape');
+      await waitForHiddenObject(page, route.scene, 'dialogue-production-panel');
+      return;
+    }
     await page.waitForFunction((path) => {
       const elements =
         (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
@@ -1376,13 +1392,13 @@ const RESIDENT_LEGACY_ROUTES = [
     x: 2400,
     y: 940,
     prompt: 'Talk to Skipper',
-    caption: 'Help me test a shoreline route',
+    caption: SKIPPER_WIND_LINES.intro,
     path: '/audio/voice/skipper/skipper-legacy-npc-feedback-c9ff81e6c727.mp3',
   },
 ] as const;
 
 for (const route of RESIDENT_LEGACY_ROUTES) {
-  test(`SOUND-04 resident ${route.name} actual non-modal quest feedback speaks and stops on scene departure`, async ({
+  test(`SOUND-04 resident ${route.name} actual non-modal quest feedback ${route.name === 'Skipper' ? 'corrected caption, no stale voice' : 'speaks and stops on scene departure'}`, async ({
     page,
   }) => {
     test.setTimeout(75_000);
@@ -1405,6 +1421,26 @@ for (const route of RESIDENT_LEGACY_ROUTES) {
       { scene: route.scene, prompt: route.prompt },
     );
     await page.keyboard.press('KeyE');
+    if (route.name === 'Skipper') {
+      await expect
+        .poll(async () =>
+          (await sceneSnapshot(page, route.scene)).objects.some(
+            (o) => o.visible && o.text?.includes(route.caption),
+          ),
+        )
+        .toBe(true);
+      await page.waitForTimeout(500);
+      expect(
+        await page.evaluate((path) => {
+          const elements =
+            (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+              .__castVoiceElements ?? [];
+          return elements.some((element) => element.src.endsWith(path) && !element.paused);
+        }, route.path),
+      ).toBe(false);
+      await startScene(page, 'TitleScene');
+      return;
+    }
     await waitForSpeech(page, route.path);
     expect(
       (await sceneSnapshot(page, route.scene)).objects.some(

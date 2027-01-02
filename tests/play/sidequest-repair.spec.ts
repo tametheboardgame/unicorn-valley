@@ -11,13 +11,31 @@ import {
   BROOK_PRISM_MOBILE_ITEM_ID,
   RIPPLE_BROOK_QUEST_ID,
 } from '../../src/content/r5CrystalBrookStory';
+import {
+  TANSY_BAKERY_MAP_CORNER_DISCOVERY_ID,
+  TANSY_MAP_QUEST_ID,
+  TANSY_MAP_RESTORED_FLAG,
+  TANSY_NOTICE_MAP_CORNER_DISCOVERY_ID,
+  TANSY_SUNDIAL_MAP_CORNER_DISCOVERY_ID,
+} from '../../src/content/r6VillageContent';
+import {
+  BEACH_RACE_ROUTE_READY_FLAG,
+  DUNE_WIND_MARKER_DISCOVERY_ID,
+  MOONLIT_BREEZE_DISCOVERY_ID,
+  SKIPPER_FOLLOW_THE_WIND_QUEST_ID,
+  STAR_KITE_ROUTE_CARD_ITEM_ID,
+} from '../../src/content/r65StarlightBeach';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
-import { CRYSTAL_BROOK_RIPPLE_OVERLOOK } from '../../src/game/world/CrystalBrookMap';
 import {
   PEBBLE_COLLECTION_INTRO,
   RIPPLE_SHELL_INTRO,
+  TANSY_MAP_HINTS,
 } from '../../src/game/story/SidequestGuidance';
+import { SKIPPER_WIND_LINES } from '../../src/game/story/SkipperWindStory';
+import { CRYSTAL_BROOK_RIPPLE_OVERLOOK } from '../../src/game/world/CrystalBrookMap';
+import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
+import { getVillageInteriorAnchor } from '../../src/game/world/VillageInteriorMap';
 import {
   getDiagnosticSnapshot,
   setArcadeSpritePosition,
@@ -144,4 +162,85 @@ test('Ripple visible real shell approach, hand-in and pre-owned save survive re-
     .poll(async () => (await saved(page)).quests.byQuestId[RIPPLE_BROOK_QUEST_ID]?.status)
     .toBe('completed');
   expect((await saved(page)).inventory.itemQuantities[BROOK_PRISM_MOBILE_ITEM_ID]).toBe(1);
+});
+
+async function talkResident(page: Page, scene: string, id: string, line: string) {
+  const name = `supporting-resident:resident:${id}`;
+  await waitForNamedObject(page, scene, name);
+  const npc = (await getDiagnosticSnapshot(page)).scenes
+    .find(({ key }) => key === scene)
+    ?.objects.find((o) => o.name === name && o.visible);
+  if (!npc) throw new Error(`Missing resident ${id}`);
+  await interact(page, scene, npc.x, npc.y + 45, 'Talk');
+  await advanceDialogue(page, scene, line);
+}
+
+test('Tansy actual notice, bakery recipe and sundial interactions repair map', async ({ page }) => {
+  test.setTimeout(90_000);
+  const village = 'SunbeamVillageScene';
+  const bakery = 'VillageInteriorScene';
+  await boot(page, 'village');
+  await talkResident(page, village, 'tansy', TANSY_MAP_HINTS.notice);
+  const sundial = SUNBEAM_VILLAGE_LAYOUT.villageLife.sundial;
+  // Reading the wrong clue must not silently mark the quest complete.
+  await interact(page, village, sundial.x, sundial.y, 'Inspect');
+  expect((await saved(page)).collections.discoveryIds).not.toContain(
+    TANSY_SUNDIAL_MAP_CORNER_DISCOVERY_ID,
+  );
+  const notice = SUNBEAM_VILLAGE_LAYOUT.villageLife.noticeBoard;
+  await interact(page, village, notice.x, notice.y, 'Read');
+  await expect
+    .poll(async () => (await saved(page)).collections.discoveryIds)
+    .toContain(TANSY_NOTICE_MAP_CORNER_DISCOVERY_ID);
+  await expect
+    .poll(async () => (await getDiagnosticSnapshot(page)).activeScenes)
+    .toContain('VillageNoticeBoardScene');
+  await page.keyboard.press('Escape');
+  await expect
+    .poll(async () => (await getDiagnosticSnapshot(page)).activeScenes)
+    .not.toContain('VillageNoticeBoardScene');
+  await startScene(page, bakery, { interiorId: 'bakery' });
+  const recipes = getVillageInteriorAnchor('bakery', 'primary-feature').approach;
+  await interact(page, bakery, recipes.x, recipes.y, 'Search');
+  await expect
+    .poll(async () => (await saved(page)).collections.discoveryIds)
+    .toContain(TANSY_BAKERY_MAP_CORNER_DISCOVERY_ID);
+  await startScene(page, village);
+  await interact(page, village, sundial.x, sundial.y, 'Inspect');
+  await expect
+    .poll(async () => (await saved(page)).collections.discoveryIds)
+    .toContain(TANSY_SUNDIAL_MAP_CORNER_DISCOVERY_ID);
+  await talkResident(page, village, 'tansy', TANSY_MAP_HINTS.complete);
+  await expect
+    .poll(async () => (await saved(page)).world.flags[TANSY_MAP_RESTORED_FLAG])
+    .toBe(true);
+  await page.reload();
+  expect((await saved(page)).quests.byQuestId[TANSY_MAP_QUEST_ID]?.status).toBe('completed');
+});
+
+test('Skipper real resident gives the job, two wind clue actions give route, real NPC hand-in', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const beach = 'StarlightBeachScene';
+  await boot(page, 'beach');
+  await talkResident(page, beach, 'skipper', SKIPPER_WIND_LINES.intro);
+  await interact(page, beach, 2760, 920, 'Listen');
+  await expect
+    .poll(async () => (await saved(page)).collections.discoveryIds)
+    .toContain(DUNE_WIND_MARKER_DISCOVERY_ID);
+  await interact(page, beach, 3110, 1610, 'Feel');
+  await expect
+    .poll(async () => (await saved(page)).collections.discoveryIds)
+    .toContain(MOONLIT_BREEZE_DISCOVERY_ID);
+  expect((await saved(page)).world.flags[BEACH_RACE_ROUTE_READY_FLAG]).not.toBe(true);
+  await talkResident(page, beach, 'skipper', SKIPPER_WIND_LINES.complete);
+  await expect
+    .poll(async () => (await saved(page)).world.flags[BEACH_RACE_ROUTE_READY_FLAG])
+    .toBe(true);
+  await page.reload();
+  expect((await saved(page)).quests.byQuestId[SKIPPER_FOLLOW_THE_WIND_QUEST_ID]?.status).toBe(
+    'completed',
+  );
+  expect((await saved(page)).inventory.itemQuantities[STAR_KITE_ROUTE_CARD_ITEM_ID]).toBe(1);
 });
