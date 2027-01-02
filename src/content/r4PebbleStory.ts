@@ -40,7 +40,7 @@ export const R4_PEBBLE_ITEMS = [
     id: PEBBLE_STAR_HEADED_SCREW_ITEM_ID,
     name: 'Star-headed Screw',
     description:
-      'A tiny brass screw with a five-pointed head, found beyond the Story House. One of the peculiar pieces Pebble needs.',
+      'A tiny brass screw with a five-pointed head, found just east of Bluebell Cottage. One of the peculiar pieces Pebble needs.',
     category: 'quest',
     icon: '⭐',
     discoveryId: PEBBLE_STORY_SCREW_DISCOVERY_ID,
@@ -96,7 +96,7 @@ export const R4_PEBBLE_DISCOVERIES = [
     description: 'A cloudy little ring of moon-glass that gleams around its edges.',
     kind: 'secret',
     icon: '🌙',
-    undiscoveredHint: 'Something round is hiding near an old Glade display.',
+    undiscoveredHint: 'Follow the west bank of the Glade stream south from Little Bridge.',
   },
   {
     id: PEBBLE_STORY_SCREW_DISCOVERY_ID,
@@ -104,7 +104,8 @@ export const R4_PEBBLE_DISCOVERIES = [
     description: 'A tiny brass screw with a five-pointed head, warm from the village sunshine.',
     kind: 'secret',
     icon: '⭐',
-    undiscoveredHint: 'A lost piece may be tucked beyond the Story House.',
+    undiscoveredHint:
+      'Look just east of Bluebell Cottage, between the cottages and the playground.',
   },
   {
     id: PEBBLE_RAINBOW_SPRING_DISCOVERY_ID,
@@ -112,7 +113,7 @@ export const R4_PEBBLE_DISCOVERIES = [
     description: 'A springy coil that flashes a different colour every time it bounces.',
     kind: 'secret',
     icon: '🌈',
-    undiscoveredHint: 'The meadow path to the south catches strange flashes of colour.',
+    undiscoveredHint: 'Look for a rainbow glint on the south-east edge of Picnic Hill.',
   },
 ] as const satisfies readonly DiscoveryDefinition[];
 

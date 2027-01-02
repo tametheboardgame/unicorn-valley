@@ -1,6 +1,10 @@
 import { expect, type Page, test } from '@playwright/test';
 import { dialogueRegistry } from '../../src/content/registries';
 import { VOICE_BINDINGS } from '../../src/content/voiceBindings';
+import {
+  PEBBLE_COLLECTION_INTRO,
+  RIPPLE_SHELL_INTRO,
+} from '../../src/game/story/SidequestGuidance';
 import { CRYSTAL_BROOK_RIPPLE_OVERLOOK } from '../../src/game/world/CrystalBrookMap';
 import { RAINBOW_RUN_HUB_LAYOUT } from '../../src/game/world/RainbowRunHubMap';
 import { SUNBEAM_VILLAGE_LAYOUT } from '../../src/game/world/SunbeamVillageLayout';
@@ -687,6 +691,42 @@ for (const route of CAST_VOICE_ROUTES) {
     await positionPlayer(page, route.scene, route.approach.x, route.approach.y);
     await waitForTalkTarget(page, route.scene, route.speaker);
     await page.keyboard.press('KeyE');
+    // PT-11/PT-24: the former location clues are misleading. The new exact
+    // captions await a new recording. Never use the outdated voice for them.
+    const correctedCaption =
+      route.dialogueId === 'dialogue:pebble-odd-things-intro'
+        ? PEBBLE_COLLECTION_INTRO
+        : route.dialogueId === 'dialogue:ripple-brook-song-intro'
+          ? RIPPLE_SHELL_INTRO
+          : null;
+    if (correctedCaption) {
+      await expect
+        .poll(
+          async () =>
+            namedObject(await sceneSnapshot(page, route.scene), 'dialogue-production-body').text,
+        )
+        .toBe(correctedCaption);
+      expect(
+        namedObject(await sceneSnapshot(page, route.scene), 'dialogue-production-speaker-name')
+          .text,
+      ).toBe(route.speaker);
+      await page.waitForTimeout(500);
+      expect(
+        await page.evaluate(
+          (paths) => {
+            const elements =
+              (window as typeof window & { __castVoiceElements?: HTMLAudioElement[] })
+                .__castVoiceElements ?? [];
+            return elements.some(
+              (element) => paths.some((path) => element.src.endsWith(path)) && !element.paused,
+            );
+          },
+          lines.map((line) => line.path),
+        ),
+      ).toBe(false);
+      await page.keyboard.press('KeyE');
+      return;
+    }
     for (const [index, line] of lines.entries()) {
       await page.waitForFunction(
         ({ expectedPath, previousPath }) => {

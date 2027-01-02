@@ -392,7 +392,14 @@ export class CrystalBrookScene extends Phaser.Scene {
       this.treasureObjects.delete(spot.id);
       this.audio.playSfx('collect');
       this.cameras.main.flash(160, 226, 255, 242, false);
-      this.showFeedback(`Found ${spot.label}! ✨`);
+      const shellCount = this.inventoryService.getQuantity(spot.itemId);
+      this.showFeedback(
+        spot.discoveryId === SINGING_SHELL_DISCOVERY_ID
+          ? shellCount >= 2
+            ? 'Found both Singing Shells! Talk to Ripple by the overlook.'
+            : 'Found a Singing Shell! 1 of 2 in your bag.'
+          : `Found ${spot.label}! ✨`,
+      );
       break;
     }
   }

@@ -15,6 +15,8 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { MeadowWindmillStoryService } from '../story/MeadowWindmillStoryService';
 import { CrystalGrottoStoryService } from '../story/CrystalGrottoStoryService';
 import { isMarigoldPicnicReady } from '../story/MarigoldPicnicStory';
+import { getTansyMapGuidance } from '../story/SidequestGuidance';
+import { talkToSkipperWind } from '../story/SkipperWindStory';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
@@ -489,6 +491,23 @@ export class AmbientPopulationWorldManager {
         questEngine.startQuest(runtime.resident.startsQuestId);
       }
       questEngine.notifyCharacterTalked(runtime.resident.characterId);
+    }
+
+    // Talk to the character herself/himself, not a second invisible quest owner.
+    // The same saved quest and next-action clues are used by the cabinet/sketch.
+    const sidequestLine =
+      runtime.resident.id === 'resident:tansy'
+        ? getTansyMapGuidance(this.saveService.load() ?? this.saveService.createNewGame())
+        : runtime.resident.id === 'resident:skipper' &&
+            state.scene.scene.key === 'StarlightBeachScene'
+          ? talkToSkipperWind(this.saveService, getBrowserQuestEngine())
+          : null;
+    if (sidequestLine !== null) {
+      runtime.interactionCount += 1;
+      state.activeResidentId = runtime.resident.id;
+      this.showResidentConversation(state, runtime, sidequestLine);
+      this.publishTargets(state);
+      return;
     }
 
     // Echo's moving resident is the only Crystal Song entry point. The old

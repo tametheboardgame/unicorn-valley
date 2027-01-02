@@ -1,11 +1,5 @@
 import { STARWELL_DISCOVERY_ID } from '../../content/r5LumiWoodsStory';
-import {
-  TANSY_BAKERY_MAP_CORNER_DISCOVERY_ID,
-  TANSY_MAP_HUNT_ACTIVE_FLAG,
-  TANSY_MAP_RESTORED_FLAG,
-  TANSY_NOTICE_MAP_CORNER_DISCOVERY_ID,
-  TANSY_SUNDIAL_MAP_CORNER_DISCOVERY_ID,
-} from '../../content/r6VillageContent';
+import { getTansyMapGuidance } from '../story/SidequestGuidance';
 import type { SaveService } from '../save/SaveService';
 import type { SaveGame } from '../save/saveSchema';
 
@@ -74,13 +68,6 @@ function memoryId(cardId: string): string {
   return `${MEMORY_PREFIX}${cardId}`;
 }
 
-function hasDiscovery(save: SaveGame, discoveryId: string): boolean {
-  return (
-    save.collections.discoveryIds.includes(discoveryId) ||
-    save.world.uniqueDiscoveryIds.includes(discoveryId)
-  );
-}
-
 export class StoryHouseService {
   public constructor(private readonly saveService: SaveService) {}
 
@@ -127,21 +114,6 @@ export class StoryHouseService {
 
   public getCurrentClue(): string {
     const save = this.saveService.load() ?? this.saveService.createNewGame();
-    if (save.world.flags[TANSY_MAP_RESTORED_FLAG]) {
-      return 'Tansy’s repaired map is pinned proudly above the map table. The three corners fit perfectly.';
-    }
-    if (!save.world.flags[TANSY_MAP_HUNT_ACTIVE_FLAG]) {
-      return 'Tansy has a rolled-up valley map on the table. Talk to her if you want to know why three corners are missing.';
-    }
-    if (!hasDiscovery(save, TANSY_NOTICE_MAP_CORNER_DISCOVERY_ID)) {
-      return 'First clue: check somewhere the Village pins notices for everyone to read.';
-    }
-    if (!hasDiscovery(save, TANSY_BAKERY_MAP_CORNER_DISCOVERY_ID)) {
-      return 'Second clue: Maple remembers a suspiciously papery bookmark on the Bakery recipe shelf.';
-    }
-    if (!hasDiscovery(save, TANSY_SUNDIAL_MAP_CORNER_DISCOVERY_ID)) {
-      return 'Last clue: Tansy saw something flutter towards the sunny little dial in the square.';
-    }
-    return 'All three corners are found. Bring them back to Tansy at the Story House.';
+    return getTansyMapGuidance(save);
   }
 }

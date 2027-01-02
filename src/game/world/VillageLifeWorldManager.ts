@@ -19,6 +19,7 @@ import { getBrowserSaveService } from '../save/browserSaveService';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { getTansyMapGuidance } from '../story/SidequestGuidance';
 import { SUNBEAM_VILLAGE_LAYOUT } from './SunbeamVillageLayout';
 import { noticePins } from './SunbeamDetails';
 import { worldDepthForY } from './WorldDepth';
@@ -247,8 +248,12 @@ export class VillageLifeWorldManager {
         this.showFeedback(
           state,
           definition,
-          '🗺️ Final map corner found! It was wedged beneath the sundial where the breeze could not steal it again.',
+          '🗺️ All three map corners found! Talk to Tansy to finish the map. She visits Rainbow Meadow in the evening.',
         );
+        return;
+      }
+      if (hunting) {
+        this.showFeedback(state, definition, getTansyMapGuidance(save));
         return;
       }
       const sundialMessage = {

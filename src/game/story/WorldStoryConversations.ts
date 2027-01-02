@@ -34,6 +34,12 @@ import {
 } from './NovaFirstRaceStory';
 import { openNovaRaceDecision } from './NovaRaceDecision';
 import { getPebbleStoryPhase } from './PebbleCollectionStory';
+import {
+  getPebbleCollectionGuidance,
+  getRippleShellGuidance,
+  PEBBLE_COLLECTION_INTRO,
+  RIPPLE_SHELL_INTRO,
+} from './SidequestGuidance';
 import { getPipEggDialogueId, shouldAdvancePipEggQuestAfterConversation } from './PipEggArc';
 import {
   getWillowStoryPhase,
@@ -138,9 +144,24 @@ export function startPebbleConversation(scene: Phaser.Scene): void {
   const quests = getBrowserQuestEngine();
   const progress = quests.getProgress(PEBBLE_COLLECTION_QUEST_ID);
   const phase = getPebbleStoryPhase(progress);
+  if (phase === 'introduction' || phase === 'collecting') {
+    const saves = getBrowserSaveService();
+    getWorldConversationPresenter().startShort(
+      scene,
+      PEBBLE_CHARACTER_ID,
+      'Pebble',
+      phase === 'introduction'
+        ? PEBBLE_COLLECTION_INTRO
+        : getPebbleCollectionGuidance(saves.load() ?? saves.createNewGame()),
+      {
+        onComplete: () => {
+          if (phase === 'introduction') quests.startQuest(PEBBLE_COLLECTION_QUEST_ID);
+        },
+      },
+    );
+    return;
+  }
   const ids: Record<typeof phase, DialogueId> = {
-    introduction: 'dialogue:pebble-odd-things-intro',
-    collecting: 'dialogue:pebble-odd-things-reminder',
     'return-to-pebble': 'dialogue:pebble-odd-things-return',
     resolving: 'dialogue:pebble-odd-things-return',
     completed: 'dialogue:pebble-odd-things-followup',
@@ -148,7 +169,6 @@ export function startPebbleConversation(scene: Phaser.Scene): void {
   start(scene, {
     dialogueId: ids[phase],
     complete: () => {
-      if (phase === 'introduction') quests.startQuest(PEBBLE_COLLECTION_QUEST_ID);
       if (phase === 'return-to-pebble') quests.notifyCharacterTalked(PEBBLE_CHARACTER_ID);
     },
   });
@@ -169,19 +189,31 @@ export function startRippleConversation(scene: Phaser.Scene): void {
     progress = quests.getProgress(RIPPLE_BROOK_QUEST_ID);
   }
   const phase = getRippleStoryPhase(progress);
+  if (phase === 'introduction' || phase === 'collecting') {
+    getWorldConversationPresenter().startShort(
+      scene,
+      RIPPLE_CHARACTER_ID,
+      'Ripple',
+      phase === 'introduction' && !inventory.hasItem(SINGING_SHELL_ITEM_ID, 2)
+        ? RIPPLE_SHELL_INTRO
+        : getRippleShellGuidance(save.load() ?? save.createNewGame()),
+      {
+        onComplete: () => {
+          if (phase !== 'introduction') return;
+          if (progress.status === 'not-started') quests.startQuest(RIPPLE_BROOK_QUEST_ID);
+          quests.notifyCharacterTalked(RIPPLE_CHARACTER_ID);
+        },
+      },
+    );
+    return;
+  }
   const ids: Record<typeof phase, DialogueId> = {
-    introduction: 'dialogue:ripple-brook-song-intro',
-    collecting: 'dialogue:ripple-brook-song-reminder',
     'return-to-ripple': 'dialogue:ripple-brook-song-return',
     completed: 'dialogue:ripple-brook-song-followup',
   };
   start(scene, {
     dialogueId: ids[phase],
     complete: () => {
-      if (phase === 'introduction') {
-        if (progress.status === 'not-started') quests.startQuest(RIPPLE_BROOK_QUEST_ID);
-        quests.notifyCharacterTalked(RIPPLE_CHARACTER_ID);
-      }
       if (phase === 'return-to-ripple') quests.notifyCharacterTalked(RIPPLE_CHARACTER_ID);
       if (
         quests.getProgress(RIPPLE_BROOK_QUEST_ID).currentStepId ===
