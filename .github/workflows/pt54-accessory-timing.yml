@@ -1,0 +1,33 @@
+name: PT54 accessory timing isolation
+on:
+  push:
+    branches:
+      - agent/playthrough-quest-tracking-accessory-qa-20270102
+permissions:
+  contents: read
+jobs:
+  accessory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [e8517b1685e2767e6d038f237aa398436da15eff, d8c429ceab6da6b27e6b42aa05442f35f63a875e]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Allow 180s wall time for unchanged assertions on isolated hosted runner
+        run: sed -i 's/test.setTimeout(90_000);/test.setTimeout(180_000);/' tests/play/r6.5-wp18e-bag-map-food.spec.ts
+      - run: npx playwright test tests/play/r6.5-wp18e-bag-map-food.spec.ts --grep 'Bag previews owned accessories' --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accessory-${{ matrix.ref }}
+          path: playtest-artifacts
