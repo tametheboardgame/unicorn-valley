@@ -1,0 +1,34 @@
+name: Everhorn exact first-place-only WINNER voice qualification
+on:
+  push:
+    branches: [agent/playthrough-winner-voice-qa-20270102]
+    paths: [.github/workflows/everhorn-winner-voice-qa.yml]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 99f3c291709072e7c5994fdd5a8d1a0a2f676784
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: |
+          test "$(git rev-parse HEAD)" = 99f3c291709072e7c5994fdd5a8d1a0a2f676784
+          npm ci
+      - name: Exact format, type, catalogue and podium ownership
+        run: |
+          npx biome format src/game/racing/PodiumAnnouncer.ts src/game/racing/PodiumAnnouncer.test.ts tests/support/winnerVoice.ts tests/play/podium-grand-final-preview.spec.ts tests/play/r3-wp3.9h-race-flow.spec.ts tests/play/cup-race-expansion.spec.ts src/content/voiceBindings.ts docs/work-packages/SOUND-VOICE-WINNER-NOVA-REVISION.json
+          npm run typecheck
+          npm run architecture:check
+          npm run audio:catalogue:check
+          npx vitest run src/content/voiceBindings.test.ts src/content/newCastVoiceBindings.test.ts src/game/racing/PodiumAnnouncer.test.ts src/game/audio/VerticalSliceAudio.test.ts
+      - run: npx playwright install --with-deps chromium
+      - name: Actual ordinary and Cup podiums with short voice trace
+        run: npx playwright test tests/play/r3-wp3.9h-race-flow.spec.ts tests/play/cup-race-expansion.spec.ts --grep 'Sunrise Sprint finish controls|Meadow board only shows' --timeout=150000 --workers=1 --reporter=line
+      - name: Grand Final exact four placement results and no replay
+        run: PODIUM_DEV_PREVIEW=1 npx playwright test tests/play/podium-grand-final-preview.spec.ts --timeout=95000 --workers=1 --reporter=line
