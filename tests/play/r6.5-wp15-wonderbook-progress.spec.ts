@@ -266,15 +266,41 @@ async function seedRaceRegister(page: Page): Promise<void> {
   );
 }
 
-async function openBookFromRealHud(page: Page): Promise<void> {
+async function openBookFromRealHud(page: Page, portrait = false): Promise<void> {
   await openDiagnostics(page);
-  await startScene(page, 'MoonflowerGladeScene');
-  await waitForNamedObject(
-    page,
-    'ExplorationHudOverlayScene',
-    'exploration-hud-overlay-book-button',
-  );
-  await clickNamedObject(page, 'ExplorationHudOverlayScene', 'exploration-hud-overlay-book-button');
+  // Diagnostic starts deliberately stop all active scenes unless explicitly retaining the HUD.
+  // This is a normal exploration-world entry; click the real Book control, not a diagnostic launch.
+  await page.evaluate(() => {
+    const api = (
+      window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__?: {
+          startScene(sceneKey: string, data?: object, keepExplorationHud?: boolean): void;
+        };
+      }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    api?.startScene(
+      'VillageInteriorScene',
+      { interiorId: 'bakery', returnScene: 'SunbeamVillageScene' },
+      true,
+    );
+  });
+  await waitForNamedObject(page, 'VillageInteriorScene', 'village-interior:bakery:room-shell');
+  if (portrait) {
+    const dock = page.getByRole('navigation', { name: 'Adventure controls' });
+    await expect(dock).toBeVisible();
+    await dock.getByRole('button', { name: 'Book' }).tap();
+  } else {
+    await waitForNamedObject(
+      page,
+      'ExplorationHudOverlayScene',
+      'exploration-hud-overlay-book-button',
+    );
+    await clickNamedObject(
+      page,
+      'ExplorationHudOverlayScene',
+      'exploration-hud-overlay-book-button',
+    );
+  }
   await waitForScene(page, 'WonderbookScene');
 }
 
@@ -327,7 +353,7 @@ test.describe('PT-55 portrait touch', () => {
   }) => {
     test.setTimeout(90_000);
     await seedRaceRegister(page);
-    await openBookFromRealHud(page);
+    await openBookFromRealHud(page, true);
     const root = page.locator('[data-mobile-modal-companion="wonderbook"]');
     await expect(root).toBeVisible();
     await root.locator('[data-mobile-modal-action="section-races"]').click();
