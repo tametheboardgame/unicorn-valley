@@ -1,22 +1,31 @@
-name: PT03 sixth exact Grove gait clear lane
+name: PT03 exact real legacy cardinal gateway fixtures
 on:
   push:
-    branches: [agent/pt03-sixth-grove-gait-qa-20270102]
+    branches: [agent/pt03-directional-legacy-fixtures-qa-20270102]
 jobs:
   native:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: north-desktop-tablet-phone
+            command: npx playwright test tests/play/r6.5-wp19h4.7-race-extraction-cleanup.spec.ts
+          - label: waterfall-east-west-exact-return
+            command: npx playwright test tests/play/r6.5-wp19h4.4-crystal-brook-entrance.spec.ts
+    name: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c83bf55b3183199d9075433b4952735dfe794dec
+          ref: da9bee59fe39bf5847daadd49ba6c5676d3ec3e8
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
-      - run: npx playwright test tests/play/r6-wp6.18c-click-navigation-facing.spec.ts --grep 'correct gait in Firefly Grove|walking and companion checks cover every walkable'
+      - run: ${{ matrix.command }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: actual-grove-gait-and-manifest
+          name: actual-directional-${{ matrix.label }}
           path: playtest-artifacts
