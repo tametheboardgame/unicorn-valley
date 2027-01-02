@@ -344,6 +344,50 @@ test.describe('Starlight Arcade touch play', () => {
     }
   });
 
+  test('arcade stair flanks cannot be walked behind from either side', async ({ page }) => {
+    test.setTimeout(90_000);
+    const arcade = 'StarlightArcadeScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Arcade stairs flank review';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    const ground = STARLIGHT_ARCADE_STAIRS.ground;
+    const motion = () =>
+      page.evaluate((scene) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+      }, arcade);
+    // Stand on clear lobby floor beside each painted rail. Hold the real
+    // movement key along that rail, not just through the centre of the back wall.
+    const flankY: number[] = [];
+    for (const sign of [-1, 1]) {
+      await movePlayer(page, arcade, ground.x + sign * 115, ground.y + 75);
+      await page.keyboard.press('ArrowUp', { delay: 1000 });
+      const stopped = await motion();
+      expect(stopped?.y).toBeLessThan(ground.y + 70);
+      flankY.push(stopped?.y ?? 0);
+      await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
+    }
+    // The whole painted flank, not merely the old 198px centre wall, is solid.
+    expect(flankY[0], 'left flank').toBeGreaterThan(ground.y - 8);
+    expect(flankY[1], 'right flank').toBeGreaterThan(ground.y - 8);
+    const front = { x: ground.x, y: ground.y + 100 };
+    await tapArcadePoint(page, front);
+    await expect.poll(async () => {
+      const player = await motion();
+      return player ? Math.hypot(player.x - front.x, player.y - front.y) : Infinity;
+    }).toBeLessThan(35);
+    await tapArcadePoint(page, ground);
+    await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
+  });
+
   test('opens mini golf by touch, charges the group once and returns downstairs with Luma', async ({
     page,
   }) => {
