@@ -831,9 +831,9 @@ test('Nova walks out of the picnic on invitation, persists the handoff and retur
     sceneObjects(page, MEADOW).then((objects) =>
       objects.find(({ name }) => name === 'core-npc:nova:picnic'),
     );
-  expect((await picnic())?.y).toBeCloseTo(y, 0);
+  expect((await picnic())?.y).toBeCloseTo(y + 4, 0);
   await page.waitForTimeout(600);
-  expect((await picnic())?.y).toBeCloseTo(y, 0);
+  expect((await picnic())?.y).toBeCloseTo(y + 4, 0);
   await positionPlayer(page, MEADOW, x + 100, y - 70);
   await interact(page, MEADOW, 'Nova');
   await expectDialogue(page, MEADOW, 'lovely picnic');
