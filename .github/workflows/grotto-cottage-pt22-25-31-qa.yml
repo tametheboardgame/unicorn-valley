@@ -1,0 +1,33 @@
+name: PT22-25-31 Grotto Cottage candidate QA
+on:
+  push:
+    branches: [agent/playthrough-grotto-cottage-qa-20270102]
+    paths: [.github/workflows/grotto-cottage-pt22-25-31-qa.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 3b658a518203ef36702e7e85cd3e4affa4528b99
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.2'
+      - run: npm ci
+      - run: npx biome format src/game/story/CrystalGrottoStoryService.ts src/game/story/PipEggArc.ts src/game/world/CrystalBrookDepthWorldManager.ts src/game/scenes/CrystalGrottoScene.ts src/game/minigames/crystalarium/CrystalariumFullPersistence.ts src/game/minigames/crystalarium/CrystalariumFullMode.ts src/game/minigames/crystalarium/CrystalariumIllustratedView.ts src/game/minigames/crystalarium/CrystalariumPortraitView.ts src/content/r6CrystalBrookDepthContent.ts scripts/quests/routes.ts src/game/story/PipEggWorldManager.ts src/game/minigames/crystalarium/CrystalariumGrottoGate.ts src/game/minigames/crystalarium/CrystalariumWorldOutcome.ts src/game/story/CrystalGrottoStoryService.test.ts src/game/minigames/crystalarium/CrystalariumWorldOutcome.test.ts src/game/minigames/crystalarium/CrystalariumFullPersistence.test.ts tests/play/r6.5-wp7-crystal-brook-depth.spec.ts tests/play/h6.9c-crystalarium-full-game.spec.ts tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts tests/play/r6.5-wp19h2-story-home.spec.ts
+      - run: npm run typecheck
+      - run: npm run architecture:check
+      - run: npm run quest:library:check
+      - run: npx vitest run src/game/story/CrystalGrottoStoryService.test.ts src/game/minigames/crystalarium/CrystalariumWorldOutcome.test.ts src/game/minigames/crystalarium/CrystalariumFullPersistence.test.ts src/game/minigames/crystalarium/CrystalariumGrottoGate.test.ts src/game/story/PipEggArc.test.ts src/game/intro/PipIntro.test.ts src/game/world/CrystalBrookMap.test.ts src/game/world/CottageInteriorLayout.test.ts src/content/voiceBindings.test.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/play/r6.5-wp7-crystal-brook-depth.spec.ts tests/play/h6.9c-crystalarium-full-game.spec.ts tests/play/r6.5-wp19h2-story-home.spec.ts tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts --grep 'Echo opens the Grotto table|Crystal Brook exposes|Crystal Grotto is a real|former nursery is scenic|Crystal Grotto table blocks|H2.9 binds|tap the nest|resident Echo actual quest introduction' --timeout=150000 --workers=1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grotto-cottage-candidate-qa
+          path: playtest-artifacts
+          if-no-files-found: ignore
