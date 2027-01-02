@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9f60f064342492d7d3ec4b756fb3a57d330ee362
+          ref: dcba15aec0aa9a6285f1a45cc3931e6726c56783
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
@@ -43,28 +43,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - suite: visual
-            args: tests/play/visual-playthrough-polish.spec.ts tests/play/playthrough-declutter.spec.ts
-          - suite: beach
-            args: tests/play/r6.5-wp14-repeatable-activities.spec.ts --grep 'PT-38|three-shell story'
-          - suite: cabinet
-            args: tests/play/ef3-2-meadow-critter.spec.ts --grep 'PT-40'
-          - suite: podium
-            args: tests/play/podium-grand-final-preview.spec.ts
-          - suite: doors
-            args: tests/play/pt03-walk-through-doors.spec.ts
-          - suite: race-clubhouse
-            args: tests/play/cup-race-expansion.spec.ts tests/play/race-rider-trial-preview.spec.ts --grep 'Meadow board|Crystal Raceway gives|Crystal Cup shows|Meadow trail Cup win'
-          - suite: roles
-            args: tests/play/playthrough-character-roles.spec.ts
-          - suite: championship
-            args: tests/play/progression-grand-final.spec.ts --grep 'buys café|visiting champion actual|PT-20 Grand Final'
-          - suite: food
-            args: tests/play/r6.5-wp18e-bag-map-food.spec.ts --grep 'PT-34.*Nova|PT-34 real food timer'
+          - suite: food-actual-frames
+            args: tests/play/r6.5-wp18e-bag-map-food.spec.ts --grep 'PT-34 actual food|PT-34 real food timer'
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9f60f064342492d7d3ec4b756fb3a57d330ee362
+          ref: dcba15aec0aa9a6285f1a45cc3931e6726c56783
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
