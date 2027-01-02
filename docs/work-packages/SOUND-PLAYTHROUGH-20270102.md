@@ -1,3 +1,16 @@
+---
+id: SOUND-PLAYTHROUGH-20270102
+title: Playthrough audio corrections
+status: in_progress
+autonomy: amber
+depends_on: [SOUND-WORLD-COMBINED-PREVIEW]
+parallel_safe: true
+human_gate: Owner listening approval and combined protected exact-head qualification before production.
+mini_game_platform_impact: none
+test_impact_stage: provisional
+test_impact_scope: Existing NPC voice replacements, dedicated interaction sounds, world movement surfaces and repaired fountain sound state.
+---
+
 # Everhorn playthrough audio corrections — review candidate
 
 **Baseline:** combined preview `64c2b473b9f03887536124dde6e7325a177054fa`. Isolated audio candidate, no graphics sync or production changes. Feedback IDs refer to the 2 January playthrough log.
