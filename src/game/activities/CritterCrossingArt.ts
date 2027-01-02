@@ -54,7 +54,7 @@ export function drawCrossingCabinet(scene: Phaser.Scene, remaining: number) {
     for (let i = 0; i < 3; i++) g.fillStyle(border).fillCircle(offset, -40 + i * 21, 3);
   for (const [label, top, size] of [
     [title, -77, 20],
-    [remaining ? `Locked · ${3 - remaining}/3 home` : formatShimmers(ARCADE_ROUND_PRICE), 35, 15],
+    [remaining ? `Locked · ${3 - remaining}/3 home` : formatShimmers(ARCADE_ROUND_PRICE), 12, 15],
   ] as const)
     face.add(
       scene.add
@@ -65,7 +65,7 @@ export function drawCrossingCabinet(scene: Phaser.Scene, remaining: number) {
           color: '#fff3ca',
         })
         .setOrigin(0.5)
-        .setName(top === 35 ? 'crossing-cabinet-status' : 'crossing-cabinet-title'),
+        .setName(top === -77 ? 'crossing-cabinet-title' : 'crossing-cabinet-status'),
     );
 }
 

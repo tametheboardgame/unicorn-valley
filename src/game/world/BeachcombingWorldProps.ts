@@ -16,7 +16,7 @@ export function createBeachcombingSupplyProp(
   const shadow = scene.add.ellipse(0, 31, 92, 16, 0xa95d43, 0.2);
   const body = scene.add.ellipse(0, 9, 90, 58, 0xb77b43, 0.98).setStrokeStyle(4, 0x81542f, 0.9);
   const handle = scene.add
-    .arc(0, -18, 38, 196, 344, false, 0x000000, 0)
+    .arc(0, -6, 38, 196, 344, false, 0x000000, 0)
     .setStrokeStyle(5, 0x81542f, 0.9);
   const shell = sunriseSpiral(scene, notebook ? -24 : 0, 0, notebook ? 24 : 42);
   const contents: Phaser.GameObjects.GameObject[] = [shadow, body, handle, shell];

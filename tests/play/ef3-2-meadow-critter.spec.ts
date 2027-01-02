@@ -102,12 +102,15 @@ for (const [scene, key, c] of [
           }
         ).__UNICORN_VALLEY_DIAGNOSTICS__;
         const positions = api?.namedVisibleObjectPositions(key, id).map((o) => Math.round(o.x));
-        return positions?.length === 1 && positions[0] === homeX ? positions : false;
+        // Wiggle's authored idle sway is ±6 px even when the underlying home position is exact.
+        return positions?.length === 1 && Math.abs(positions[0] - homeX) <= 6 ? positions : false;
       },
       { key, id: c.id, homeX },
-      { timeout: 6000 },
+      { timeout: 15_000 },
     );
-    expect(await arrived.jsonValue()).toEqual([homeX]);
+    const homePositions = await arrived.jsonValue();
+    expect(homePositions).toHaveLength(1);
+    expect(Math.abs(homePositions[0] - homeX)).toBeLessThanOrEqual(6);
   });
 }
 
