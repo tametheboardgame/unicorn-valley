@@ -1,0 +1,53 @@
+name: Exact Sage and Cardamom character QA
+on:
+  push:
+    branches: [agent/playthrough-character-roles-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: eee9a07bee3268713b150b4c6c3b6b46b75ecba3
+      - run: test "$(git rev-parse HEAD)" = "eee9a07bee3268713b150b4c6c3b6b46b75ecba3"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck && npm run architecture:check && npm run audio:catalogue:check
+      - run: npx vitest run src/game/world/SunbeamVillageMap.test.ts src/game/world/GrandFinalLocation.test.ts src/game/population/R6SupportingResidentContent.test.ts src/game/population/AmbientPopulationValidation.test.ts src/game/economy/ChampionshipVillageShopService.test.ts
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [coach, cafe]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: eee9a07bee3268713b150b4c6c3b6b46b75ecba3
+      - run: test "$(git rev-parse HEAD)" = "eee9a07bee3268713b150b4c6c3b6b46b75ecba3"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Sage choice and Chess Academy board lessons
+        if: matrix.package == 'coach'
+        run: npx playwright test tests/play/playthrough-character-roles.spec.ts tests/play/mg-wp5-chess-academy.spec.ts --grep 'PT-14|the chess table launches|first rook movement lesson|opens the Academy Home' --timeout=120000 --workers=1
+      - name: Cardamom dialogue and actual shop transactions
+        if: matrix.package == 'cafe'
+        run: npx playwright test tests/play/playthrough-character-roles.spec.ts tests/play/progression-grand-final.spec.ts --grep 'PT-51|buys café treats' --timeout=120000 --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: character-${{ matrix.package }}-evidence
+          path: playtest-artifacts
+          retention-days: 14
+          if-no-files-found: warn
