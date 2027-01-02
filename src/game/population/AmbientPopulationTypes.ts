@@ -36,7 +36,10 @@ export type SupportingResidentId =
   | 'resident:sundae'
   | 'resident:seaglass'
   | 'resident:starling'
-  | 'resident:shellby';
+  | 'resident:shellby'
+  | 'resident:birdie'
+  | 'resident:dimple'
+  | 'resident:caddie';
 
 export type ResidentBehaviourMode =
   | 'local-wander'

@@ -363,6 +363,14 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
   ],
 };
 
+// Exclusive upstairs visitors stand in the central aisle between the tee
+// approaches. Their dedicated clear standing spots remain away from the stairs.
+export const STARLIGHT_GOLF_VISITORS = [
+  { id: 'resident:birdie', x: 1190, y: 580, approach: { x: 1286, y: 580 } },
+  { id: 'resident:dimple', x: 1530, y: 960, approach: { x: 1434, y: 960 } },
+  { id: 'resident:caddie', x: 1530, y: 250, approach: { x: 1434, y: 250 } },
+] as const;
+
 export const STARLIGHT_ARCADE_UPPER_MAP: TraversalMapDefinition = {
   ...BUILDING,
   playerSpawn: arcadeLanding('upper'),
@@ -372,5 +380,12 @@ export const STARLIGHT_ARCADE_UPPER_MAP: TraversalMapDefinition = {
     ...STARLIGHT_ARCADE_BAYS.upper.flatMap(arcadeBayWalls),
     { id: 'upper-stairwell', x: STARLIGHT_ARCADE_STAIRS.upper.x, y: 1556, width: 198, height: 52 },
     ...STARLIGHT_GOLF_HOLES,
+    ...STARLIGHT_GOLF_VISITORS.map(({ id, x, y }) => ({
+      id: `golf-visitor:${id}`,
+      x,
+      y,
+      width: 70,
+      height: 52,
+    })),
   ],
 };

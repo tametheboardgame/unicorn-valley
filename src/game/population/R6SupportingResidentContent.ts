@@ -18,6 +18,7 @@ import type {
   SmallWorldInteractionDefinition,
   SupportingResidentDefinition,
 } from './AmbientPopulationTypes';
+import { MOONBEAM_GOLF_RESIDENTS } from './MoonbeamGolfResidents';
 import { R6_CRYSTAL_BROOK_RESIDENT_PLACEMENTS } from './R6CrystalBrookPopulationContent';
 import { R6_MEADOW_RESIDENT_PLACEMENTS } from './R6MeadowPopulationContent';
 import { BEACH_CUP_HOST, R6_RACE_HUB_RESIDENTS } from './R6RaceHubResidents';
@@ -96,6 +97,7 @@ export const R6_SUPPORTING_RESIDENTS = [
   STARLING,
   SAGE,
   CARDAMOM,
+  ...MOONBEAM_GOLF_RESIDENTS,
   {
     id: 'resident:clover',
     name: 'Clover',

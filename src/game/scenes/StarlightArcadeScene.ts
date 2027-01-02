@@ -34,6 +34,7 @@ import {
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_GOLF_HOLES,
+  STARLIGHT_GOLF_VISITORS,
   STARLIGHT_PRIZE_COUNTER,
 } from '../world/StarlightArcadeMap';
 import {
@@ -147,6 +148,75 @@ export class StarlightArcadeScene extends Phaser.Scene {
       this.runtime = null;
       audio.leaveScene(this.scene.key);
     });
+    const conversations = getWorldConversationPresenter();
+    const visitors = (floor === 'upper' ? STARLIGHT_GOLF_VISITORS : STARLIGHT_ARCADE_VISITORS).map(
+      (visitor) => {
+        const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === visitor.id);
+        if (!resident) throw new Error(`Arcade visitor is missing: ${visitor.id}`);
+        return { visitor, resident };
+      },
+    );
+    const pendingResidents = [
+      ...(floor === 'ground'
+        ? [
+            {
+              resident: STARLING,
+              ...STARLIGHT_PRIZE_COUNTER.attendant,
+              displaySize: { width: 154, height: 113 },
+            },
+          ]
+        : []),
+      ...visitors.map(({ visitor, resident }) => ({
+        resident,
+        ...visitor,
+        displaySize: { width: 104, height: 76 },
+      })),
+    ];
+    // Compose only nearby residents, one per tick, on either floor.
+    const residentLoading = this.time.addEvent({
+      delay: 100,
+      loop: true,
+      callback: () => {
+        const view = this.cameras.main.worldView;
+        const margin = 96;
+        const index = pendingResidents.findIndex(
+          ({ x, y }) =>
+            x >= view.left - margin &&
+            x <= view.right + margin &&
+            y >= view.top - margin &&
+            y <= view.bottom + margin,
+        );
+        if (index < 0) return;
+        const [{ resident, ...presentation }] = pendingResidents.splice(index, 1);
+        createVillageInteriorResidentPresentation(this, resident, presentation);
+        if (pendingResidents.length === 0) residentLoading.remove();
+      },
+    });
+    scope.own(() => residentLoading.remove());
+    const talkCounts = new Map<string, number>();
+    const visitorTargets = visitors.map(({ visitor, resident }) => ({
+      id: `interaction:${floor === 'upper' ? 'starlight-golf' : 'starlight-arcade'}:${visitor.id}`,
+      label: resident.name,
+      actionLabel: 'Talk',
+      actionKind: 'talk' as const,
+      position: visitor,
+      approachPosition: visitor.approach,
+      interactionRadius: 120,
+      directArea: { width: 126, height: 112, offsetY: -32 },
+      priority: 18,
+      result: {
+        type: 'callback' as const,
+        activate: () => {
+          const count = talkCounts.get(resident.id) ?? 0;
+          const line =
+            'line' in visitor
+              ? visitor.line
+              : resident.talk.lines[count % resident.talk.lines.length];
+          talkCounts.set(resident.id, count + 1);
+          conversations.startShort(this, resident.id, resident.name, line);
+        },
+      },
+    }));
     if (floor === 'upper') {
       createStarlightGolfArt(this);
       registry.replaceOwnerTargets(OWNER, [
@@ -170,6 +240,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
             },
           };
         }),
+        ...visitorTargets,
       ]);
       return;
     }
@@ -179,47 +250,8 @@ export class StarlightArcadeScene extends Phaser.Scene {
     drawCrossingCabinet(this, rescue.remaining);
     const counter = new StarlightPrizeCounter(this, arcade, refreshTickets);
     const vending = new StarlightVending(this, arcade, refreshTickets);
-    const conversations = getWorldConversationPresenter();
-    const visitors = STARLIGHT_ARCADE_VISITORS.map((visitor) => {
-      const resident = R6_SUPPORTING_RESIDENTS.find(({ id }) => id === visitor.id);
-      if (!resident) throw new Error(`Arcade visitor is missing: ${visitor.id}`);
-      return { visitor, resident };
-    });
-    const pendingResidents = [
-      {
-        resident: STARLING,
-        ...STARLIGHT_PRIZE_COUNTER.attendant,
-        displaySize: { width: 154, height: 113 },
-      },
-      ...visitors.map(({ visitor, resident }) => ({
-        resident,
-        ...visitor,
-        displaySize: { width: 104, height: 76 },
-      })),
-    ];
-    // Compose each painted resident only as the camera approaches their bay.
-    const residentLoading = this.time.addEvent({
-      delay: 100,
-      loop: true,
-      callback: () => {
-        const view = this.cameras.main.worldView;
-        const margin = 96;
-        const index = pendingResidents.findIndex(
-          ({ x, y }) =>
-            x >= view.left - margin &&
-            x <= view.right + margin &&
-            y >= view.top - margin &&
-            y <= view.bottom + margin,
-        );
-        if (index < 0) return;
-        const [{ resident, ...presentation }] = pendingResidents.splice(index, 1);
-        createVillageInteriorResidentPresentation(this, resident, presentation);
-        if (pendingResidents.length === 0) residentLoading.remove();
-      },
-    });
     scope.own(() => counter.close());
     scope.own(() => vending.close());
-    scope.own(() => residentLoading.remove());
     const talkToStarling = () =>
       conversations.startChoice(
         this,
@@ -305,23 +337,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         directArea: { width: 344, height: 187, offsetY: -125 },
         result: { type: 'callback', activate: talkToStarling },
       },
-      ...visitors.map(({ visitor, resident }) => ({
-        id: `interaction:starlight-arcade:${visitor.id}`,
-        label: resident.name,
-        actionLabel: 'Talk',
-        actionKind: 'talk' as const,
-        position: visitor,
-        approachPosition: visitor.approach,
-        // Keep Talk range beyond the resident collision release distance (82px).
-        // The old 62px interaction was impossible before the collision stopped us.
-        interactionRadius: 120,
-        directArea: { width: 126, height: 112, offsetY: -32 },
-        priority: 18,
-        result: {
-          type: 'callback' as const,
-          activate: () => conversations.startShort(this, resident.id, resident.name, visitor.line),
-        },
-      })),
+      ...visitorTargets,
     ]);
   }
 
