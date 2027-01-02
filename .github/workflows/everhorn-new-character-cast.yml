@@ -1,0 +1,265 @@
+name: Everhorn new fictional announcer Sage Cardamom voice candidates
+on:
+  push:
+    branches: [agent/playthrough-new-announcer-sage-cardamom-cast-20270102]
+    paths: [.github/workflows/everhorn-new-character-cast.yml]
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/agent/playthrough-new-announcer-sage-cardamom-cast-20270102' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: dcba15aec0aa9a6285f1a45cc3931e6726c56783
+          persist-credentials: false
+          sparse-checkout: |
+            src/game/racing/PodiumAnnouncer.ts
+            src/game/population/R6SupportingResidentContent.ts
+            src/content/voiceBindings.ts
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact source
+        run: test "$(git rev-parse HEAD)" = dcba15aec0aa9a6285f1a45cc3931e6726c56783
+      - name: Check mastering tools before any provider generation
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          filters="$(ffmpeg -hide_banner -filters 2>&1)"
+          printf '%s\n' "$filters" | grep rubberband >/dev/null
+          printf '%s\n' "$filters" | grep loudnorm >/dev/null
+          printf '%s\n' "$filters" | grep acompressor >/dev/null
+          ffprobe -version >/dev/null
+      - name: Select distinct premade stock and render 12 exact new dialogue lines
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FROZEN_SOURCE_COMMIT: dcba15aec0aa9a6285f1a45cc3931e6726c56783
+        run: |
+          set -eu
+          umask 077
+          python3 - <<'PY'
+          import hashlib, json, math, os, re, subprocess, urllib.parse, urllib.request, urllib.error, time
+          from pathlib import Path
+          rows=json.loads(r'''[{"speaker":"race-announcer","spoken":"And the winner is... you! What a spectacular finish!","bindings":[{"speakerId":"resident:race-announcer","kind":"legacy-npc-feedback","text":"And the winner is... you! What a spectacular finish!"}],"source":"src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.win","name":"race-announcer-newcast-24bb19d9f712.mp3","path":"public/audio/voice/race-announcer/race-announcer-newcast-24bb19d9f712.mp3","estimate":52},{"speaker":"race-announcer","spoken":"A huge cheer for our winner! And you take second place. Brilliant racing!","bindings":[{"speakerId":"resident:race-announcer","kind":"legacy-npc-feedback","text":"A huge cheer for our winner! And you take second place. Brilliant racing!"}],"source":"src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.second","name":"race-announcer-newcast-f9b435390e34.mp3","path":"public/audio/voice/race-announcer/race-announcer-newcast-f9b435390e34.mp3","estimate":73},{"speaker":"race-announcer","spoken":"A huge cheer for our winner! And you take third place. Wonderful racing!","bindings":[{"speakerId":"resident:race-announcer","kind":"legacy-npc-feedback","text":"A huge cheer for our winner! And you take third place. Wonderful racing!"}],"source":"src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.third","name":"race-announcer-newcast-ee0dc8c95e35.mp3","path":"public/audio/voice/race-announcer/race-announcer-newcast-ee0dc8c95e35.mp3","estimate":72},{"speaker":"race-announcer","spoken":"A huge cheer for our winner! Well raced, everyone!","bindings":[{"speakerId":"resident:race-announcer","kind":"legacy-npc-feedback","text":"A huge cheer for our winner! Well raced, everyone!"}],"source":"src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.finish","name":"race-announcer-newcast-dd31730bdc9b.mp3","path":"public/audio/voice/race-announcer/race-announcer-newcast-dd31730bdc9b.mp3","estimate":50},{"speaker":"race-announcer","spoken":"And the Cup winner is... you! What a magnificent championship!","bindings":[{"speakerId":"resident:race-announcer","kind":"legacy-npc-feedback","text":"And the Cup winner is... you! What a magnificent championship!"}],"source":"src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.cup","name":"race-announcer-newcast-3800f9a36f8c.mp3","path":"public/audio/voice/race-announcer/race-announcer-newcast-3800f9a36f8c.mp3","estimate":62},{"speaker":"race-announcer","spoken":"We have joint Cup champions! A huge cheer for our winners!","bindings":[{"speakerId":"resident:race-announcer","kind":"legacy-npc-feedback","text":"We have joint Cup champions! A huge cheer for our winners!"}],"source":"src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.cupTie","name":"race-announcer-newcast-b2e95801962e.mp3","path":"public/audio/voice/race-announcer/race-announcer-newcast-b2e95801962e.mp3","estimate":58},{"speaker":"race-announcer","spoken":"And the Grand Final winner is... you! Champion of the Valley!","bindings":[{"speakerId":"resident:race-announcer","kind":"legacy-npc-feedback","text":"And the Grand Final winner is... you! Champion of the Valley!"}],"source":"src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.grandFinal","name":"race-announcer-newcast-94aee6d45a25.mp3","path":"public/audio/voice/race-announcer/race-announcer-newcast-94aee6d45a25.mp3","estimate":61},{"speaker":"race-announcer","spoken":"And the winner is... you! What a spectacular practice finish!","bindings":[{"speakerId":"resident:race-announcer","kind":"legacy-npc-feedback","text":"And the winner is... you! What a spectacular practice finish!"}],"source":"src/game/racing/PodiumAnnouncer.ts#PODIUM_LINES.practiceWin","name":"race-announcer-newcast-72ab2992f5c4.mp3","path":"public/audio/voice/race-announcer/race-announcer-newcast-72ab2992f5c4.mp3","estimate":61},{"speaker":"sage","spoken":"A little patience is worth a thousand clever moves. Shall we play chess together?","bindings":[{"speakerId":"resident:sage","kind":"choice","text":"A little patience is worth a thousand clever moves. Shall we play chess together?"}],"source":"src/game/population/R6SupportingResidentContent.ts#SAGE.talk.lines[0]","name":"sage-newcast-c68cbcbee8ee.mp3","path":"public/audio/voice/sage/sage-newcast-c68cbcbee8ee.mp3","estimate":81},{"speaker":"sage","spoken":"We can learn one little idea, try a puzzle, or play a whole game. You choose.","bindings":[{"speakerId":"resident:sage","kind":"legacy-npc-feedback","text":"We can learn one little idea, try a puzzle, or play a whole game. You choose."}],"source":"src/game/population/R6SupportingResidentContent.ts#SAGE.talk.lines[1]","name":"sage-newcast-54ddace8186e.mp3","path":"public/audio/voice/sage/sage-newcast-54ddace8186e.mp3","estimate":77},{"speaker":"cardamom","spoken":"Hello, racer! I am Cardamom, Cinnamon’s cousin. Would you like a little race-day treat?","bindings":[{"speakerId":"resident:cardamom","kind":"choice","text":"Hello, racer! I am Cardamom, Cinnamon’s cousin. Would you like a little race-day treat?"}],"source":"src/game/population/R6SupportingResidentContent.ts#CARDAMOM.talk.lines[0]","name":"cardamom-newcast-6dab5a95d70e.mp3","path":"public/audio/voice/cardamom/cardamom-newcast-6dab5a95d70e.mp3","estimate":87},{"speaker":"cardamom","spoken":"Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?","bindings":[{"speakerId":"resident:cardamom","kind":"short","text":"Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?"}],"source":"src/game/population/R6SupportingResidentContent.ts#CARDAMOM.talk.lines[1]","name":"cardamom-newcast-d1f022d56d35.mp3","path":"public/audio/voice/cardamom/cardamom-newcast-d1f022d56d35.mp3","estimate":88}]''')
+          profiles=json.loads(r'''{"race-announcer":{"settings":{"stability":0.4,"similarity_boost":0.69,"style":0.34,"use_speaker_boost":true,"speed":0.99},"pitch":1,"tempo":1,"sampleRate":48000,"age":["young","middle_aged"],"gender":null,"role":"energetic sports announcer, articulate and playful; no shouting, natural pace"},"sage":{"settings":{"stability":0.48,"similarity_boost":0.73,"style":0.15,"use_speaker_boost":true,"speed":0.9},"pitch":1,"tempo":1,"sampleRate":48000,"age":["old","middle_aged"],"gender":"male","role":"wise elder, calm warm, gently playful and measured"},"cardamom":{"settings":{"stability":0.4,"similarity_boost":0.68,"style":0.25,"use_speaker_boost":true,"speed":0.97},"pitch":1,"tempo":1,"sampleRate":48000,"age":["middle_aged","young"],"gender":"female","role":"warm friendly lively baker, distinct from Cinnamon, natural delivery"}}''')
+          prior_hashes=set(json.loads(r'''["ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3","f5b329fb06fca9f98a0b449c48e3e289f7a7ccbadc60f4b76bbc4cd2898447cf","91cc41cb39f8fd64324b641c27257db192f66dc7c3fc83ad3c7e17cf13146a32","41ceeceb352c56d5fd945d9050cd44abb712405409bb4cbef67d14140ceba0eb","21d370a4c53dd9bbf57129b556361793ec4fb427eb7ff0b8c535f6fdee2bcf9a","588e12dd2f837a5f5404b64477c64fcfa5a69c0862d98444e6f0860675e481a9","1e0c5d7793b1296cb88ddddf08040c9e901c241640ff7e88fcad1c31c7392bc9","109c4ca3bd6e18cedd3675ed3e690de60b6bd8c00bebd004d3c7305c3c24c6e4","d40b9107f907392e0c9ce4e8c6da27d431591b1449acec54b9f5f620d16c8017","284a555efc11ca5f2159c90be4465943f5408fa37d4548189b0f357c7f9edb62","e029c0d67044a87620036d611b8373ce79f8c7ce8d7943a968b9dbc36a8a1c55","1ab4aa5359f4438b53724c8a48e7154306b74432929bdb7d57f6242956d05e3c","2f2a5e916dff23fe1869185943af889cf45d35a3e57258fcea2b03332a3bd9ab","8dcdae9b6a436e7745245a9a6c6f31006a99c028f039b40055f1601db37d5224","c3c1d7719a0a020d5dbeea6de15dbb93d9215d62e06c4cc6d2ed997fe29fd5c5","62b23d10e7fc47ec8a4a4192ea69f0b8de3d19aa98eb4858c88dcb3b232a1c1b","f27e9906585f23db64e52cdce51eadbbc31c1285a5db721a77d3cbd93cd94342","49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","76fc457bea1048d0ee4880e77a4142c526646f90b9ff82314a7978c204d7f746","c8ff047a678dbde796ef781db3df11a2b56aa3b62bdf4c86a3893b64cb02685e","479e9cc27943ca375db2462d2eeb553307a0e384899bdd595d77094eb80cafdd","41b8b61f0946eb69bc7b83a0da94319d43485ae0644f720d7706e08b8e88a276"]'''))
+          prior_names={"maisie","jade","lily","elowen","eddie"}
+          related_hard_exclusions=json.loads(r'''{"sage":["1ab4aa5359f4438b53724c8a48e7154306b74432929bdb7d57f6242956d05e3c","ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3"],"cardamom":["f5b329fb06fca9f98a0b449c48e3e289f7a7ccbadc60f4b76bbc4cd2898447cf"],"race-announcer":[]}''')
+          assert len(rows)==12 and len({r["name"] for r in rows})==12 and sum(len(r["spoken"]) for r in rows)==822
+          keys=set()
+          for r in rows:
+              source=Path(r["source"].split("#")[0]).read_text(encoding="utf8")
+              assert r["spoken"] in source, "Exact authored source changed"
+              assert r["name"] == r["speaker"]+"-newcast-"+hashlib.sha256((r["speaker"]+"|"+r["spoken"]).encode()).hexdigest()[:12]+".mp3"
+              for b in r["bindings"]:
+                  k=(b["speakerId"],b["kind"],b["text"]);assert k not in keys;keys.add(k)
+          old_bindings=Path("src/content/voiceBindings.ts").read_text(encoding="utf8")
+          for b in [b for r in rows for b in r["bindings"]]:
+              # Identical words spoken by a DIFFERENT character do not share voice assets.
+              # Cardamom's display caption formerly belonged to Cinnamon; preserve that
+              # approved recording and authorize only the separately authored new owner.
+              for block in re.split(r"(?=speakerId:\s*['\"])",old_bindings):
+                  if re.match(r"speakerId:\s*['\"]"+re.escape(b["speakerId"])+r"['\"]",block):
+                      assert b["text"] not in block,"Exact speaker and text already have bound speech; no duplicate requests"
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def api(path,payload=None):
+              assert path.startswith(("/v1/","/v2/"))
+              hdr={"xi-api-key":key,"Accept":"application/json" if payload is None else "audio/mpeg"}
+              data=None if payload is None else json.dumps(payload).encode()
+              if data is not None: hdr["Content-Type"]="application/json"
+              try:
+                  req=urllib.request.Request("https://api.elevenlabs.io"+path,data=data,headers=hdr)
+                  with opener.open(req,timeout=70) as resp:
+                      body=resp.read(10_000_001)
+                      if len(body)>10_000_000: raise RuntimeError("Response exceeded the bounded size.")
+                      if payload is None: return json.loads(body)
+                      mime=resp.headers.get("Content-Type","")
+                      if not mime.startswith("audio/"): raise RuntimeError("Unexpected non-audio response.")
+                      cost=resp.headers.get("character-cost")
+                      return body, int(cost) if cost and cost.isdigit() else None
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError("Provider HTTP status "+str(e.code)) from None
+              except urllib.error.URLError:
+                  raise RuntimeError("Provider transport failed.") from None
+          def remaining():
+              sub=api("/v1/user/subscription")
+              count,limit=sub.get("character_count"),sub.get("character_limit")
+              if type(count) is not int or type(limit) is not int or limit<=0 or count<0:
+                  raise RuntimeError("Included credit balance could not be verified.")
+              return max(0,limit-count)
+          def fp(voice_id): return hashlib.sha256(voice_id.encode()).hexdigest()
+          def valid(v): return isinstance(v,dict) and v.get("category")=="premade" and re.fullmatch(r"[A-Za-z0-9]{10,50}",str(v.get("voice_id","")))
+          
+          
+          tmp=Path(os.environ["RUNNER_TEMP"])/"story-voice-refresh";raw=tmp/"raw";final=tmp/"final";raw.mkdir(parents=True,exist_ok=True);final.mkdir(parents=True,exist_ok=True)
+          rendered=[];attempted=[];errors=[];voices={};selected={};used=0;cap=2000
+          def persist():
+              names={r["name"] for r in rendered}
+              complete={a for a in profiles if all(r["name"] in names for r in rows if r["speaker"]==a)}
+              manifest={"source_commit":os.environ["FROZEN_SOURCE_COMMIT"],"mode":"new fictional character audition candidates","guard_cap":cap,"charged_upper_estimate":used,"selected_actors":selected,"complete_actors":sorted(complete),"skipped_actors":sorted(set(profiles)-complete),"planned_names":[r["name"] for r in rows],"attempted":attempted,"errors":errors,"rendered":rendered}
+              f=final/"manifest.json.tmp";f.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf8");f.replace(final/"manifest.json")
+          persist()
+          def ff(*args):
+              p=subprocess.run(["ffmpeg","-hide_banner","-nostdin","-y",*args],capture_output=True)
+              if p.returncode: raise RuntimeError("FFmpeg mastering or decode failed.")
+              return p.stderr.decode(errors="replace")
+          def measure(path):
+              log=ff("-i",str(path),"-af","loudnorm=I=-21:TP=-3:LRA=7:print_format=json","-f","null","-")
+              m=re.findall(r"\{[^{}]+\}",log)
+              values=json.loads(m[-1])
+              for k in ("input_i","input_tp","input_lra","input_thresh","target_offset"):
+                  if not math.isfinite(float(values[k])): raise RuntimeError("Non-finite measured audio.")
+              return values
+          def duration(path):
+              p=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(path)],capture_output=True,check=True)
+              return float(p.stdout)
+          def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+          def master(r,body,cost):
+              cfg=profiles[r["speaker"]]
+              original=raw/r["name"]; original.write_bytes(body)
+              pre=raw/(r["name"]+".wav")
+              filt=[]
+              if cfg["pitch"]!=1 or cfg["tempo"]!=1:
+                  filt.append("rubberband=pitch="+str(cfg["pitch"])+":tempo="+str(cfg["tempo"])+":formant=shifted")
+              if cfg.get("compressor"): filt.append(cfg["compressor"])
+              a=["-i",str(original)]
+              if filt: a+=["-af",",".join(filt)]
+              ff(*a,"-ar",str(cfg["sampleRate"]),"-ac","1",str(pre))
+              m=measure(pre)
+              norm="loudnorm=I=-21:TP=-3:LRA=7:measured_I="+m["input_i"]+":measured_TP="+m["input_tp"]+":measured_LRA="+m["input_lra"]+":measured_thresh="+m["input_thresh"]+":offset="+m["target_offset"]+":linear=true"
+              out=final/r["name"]
+              ff("-i",str(pre),"-af",norm,"-ar",str(cfg["sampleRate"]),"-ac","1","-codec:a","libmp3lame","-b:a","96k",str(out))
+              a=measure(out); sec=duration(out)
+              if not (0.25<sec<35 and -25<float(a["input_i"])<-17 and float(a["input_tp"])<=-1.5):
+                  out.unlink(missing_ok=True)
+                  raise RuntimeError("Master outside bounded signal range.")
+              # Final mono MP3 was independently decoded to loudness/peak and duration.
+              return dict(r,original_sha256=digest(original),sha256=digest(out),seconds=round(sec,3),lufs=float(a["input_i"]),dbtp=float(a["input_tp"]),bytes=out.stat().st_size,post_pitch=cfg["pitch"],post_tempo=cfg["tempo"],sample_rate=cfg["sampleRate"],voice_fingerprint=cfg["fp"],provider_cost=cost)
+          
+          
+          def metadata(v):
+              labels=v.get("labels") or {}
+              labelstr=" ".join(str(x) for x in labels.values())
+              fields=" ".join([str(v.get("description") or ""),str(v.get("name") or ""),labelstr]).lower()
+              age=str(labels.get("age","")).lower().replace(" ","_")
+              gender=str(labels.get("gender","")).lower()
+              language=str(labels.get("language","")).lower()
+              return age,gender,language,fields
+          
+          def rank(actor,v):
+              age,gender,language,words=metadata(v);cfg=profiles[actor]
+              ident=v["voice_id"];finger=fp(ident);name=str(v.get("name") or "").lower()
+              if finger in related_hard_exclusions[actor] or ident in voices.values() or (actor=="sage" and name=="eddie"):
+                  return None
+              if language and language not in ("en","eng","english","english (us)","english (uk)") and "english" not in language: return None
+              if cfg["gender"] and gender!=cfg["gender"]: return None
+              if age not in cfg["age"]: return None
+              if any(x in words for x in ["shouting","aggressive","creepy","child voice","toddler","monster"]):
+                  return None
+              used=finger in prior_hashes or name in prior_names
+              if actor=="race-announcer":
+                  score=sum(weight for term,weight in [("sports",9),("announcer",8),("broadcast",7),("presenter",6),("energetic",5),("enthusiastic",5),("upbeat",4),("confident",3),("clear",3),("expressive",3),("engaging",3),("dynamic",3),("playful",2),("professional",2)] if term in words)
+                  if score<4: return None
+              elif actor=="sage":
+                  score=(10 if age=="old" else 3)+sum(weight for term,weight in [("wise",6),("elder",6),("warm",5),("calm",4),("gentle",4),("thoughtful",4),("mature",3),("deep",2),("soothing",2),("storytelling",2),("measured",3),("relaxed",2)] if term in words)
+                  if score<6: return None
+              else:
+                  score=(2 if age=="middle_aged" else 1)+sum(weight for term,weight in [("warm",6),("friendly",6),("cheerful",5),("playful",4),("upbeat",4),("lively",4),("natural",3),("bright",3),("gentle",2),("engaging",3),("conversational",3),("sweet",2)] if term in words)
+                  if score<5: return None
+              # Prefer new stock if a good match exists; never use another new role's ID.
+              # If a well-matched stock was used elsewhere, metadata notes that openly.
+              return (0 if used else 1,score,finger)
+          try:
+              if not key: raise RuntimeError("Scoped provider key unavailable; no calls made.")
+              stock=[];token=None
+              for _ in range(5):
+                  query={"voice_type":"default","category":"premade","include_custom_rates":"false","page_size":"100"}
+                  if token: query["next_page_token"]=token
+                  page=api("/v2/voices?"+urllib.parse.urlencode(query))
+                  stock.extend(v for v in page.get("voices",[]) if valid(v))
+                  next_token=page.get("next_page_token")
+                  if not next_token or next_token==token: break
+                  token=next_token
+              for actor in ("sage","cardamom","race-announcer"):
+                  options=[(rank(actor,v),v) for v in stock]
+                  options=[(score,v) for score,v in options if score is not None]
+                  if not options:
+                      errors.append("No suitably distinct premade stock matched "+actor+"; no render.")
+                      continue
+                  score,chosen=max(options,key=lambda t:t[0]);ident=chosen["voice_id"];finger=fp(ident)
+                  age,gender,language,_=metadata(chosen)
+                  voices[actor]=ident;profiles[actor]["fp"]=finger
+                  selected[actor]={"fingerprint":finger,"age":age,"gender":gender,"stock_name":str(chosen.get("name",""))[:80],"previously_used_stock":not bool(score[0]),"metadata_match_score":score[1],"settings":profiles[actor]["settings"],"post_pitch":1,"post_tempo":1}
+                  print("Selected new fictional "+actor+" premade stock with fingerprint "+finger[:12]+"; previous known use "+str(not bool(score[0]))+".",flush=True)
+              persist()
+              plan=[r for r in rows if r["speaker"] in voices];guards={r["name"]:max(len(r["spoken"])*2,100) for r in plan};reserved=sum(guards.values())
+              if reserved>cap or remaining()<reserved+2500+400: raise RuntimeError("Insufficient verified included allowance; no calls made.")
+              print("Conservative included reservation "+str(reserved)+" for "+str(len(plan))+" exact new lines.",flush=True)
+              for r in plan:
+                  guard=guards[r["name"]]
+                  if used+guard>cap: raise RuntimeError("Conservative hard guard stopped.")
+                  time.sleep(3)
+                  attempted.append(r["name"]);used+=guard;persist()
+                  body,cost=api("/v1/text-to-speech/"+voices[r["speaker"]]+"?output_format=mp3_44100_128",{"text":r["spoken"],"model_id":"eleven_multilingual_v2","language_code":"en","voice_settings":profiles[r["speaker"]]["settings"]})
+                  if cost is not None and cost>guard: raise RuntimeError("Unexpected reported cost; no further requests.")
+                  asset=master(r,body,cost)
+                  rendered.append(asset);persist()
+                  print("Recorded "+r["name"]+" "+str(asset["seconds"])+"s, "+str(asset["lufs"])+" LUFS.",flush=True)
+          except Exception as exc:
+              errors.append(str(exc) if isinstance(exc,RuntimeError) else "Stopped without exposing provider data.")
+          finally:
+              names={r["name"] for r in rendered}
+              for f in final.glob("*.mp3"):
+                  if f.name not in names: f.unlink()
+              persist()
+              print("Finished "+str(len(rendered))+" of 12 exact new character lines; partial attempts retained.",flush=True)
+          PY
+      - name: Encrypt final masters and manifest for transfer
+        if: always()
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          if test ! -f story-voice-refresh/final/manifest.json; then echo "No manifest, no transfer."; exit 1; fi
+          cat > voice-recipient.pem <<'PEM'
+          -----BEGIN CERTIFICATE-----
+          MIIELTCCApWgAwIBAgIUTC3upIgCChbkyTzSLjAHtDdLaKkwDQYJKoZIhvcNAQEL
+          BQAwJjEkMCIGA1UEAwwbRXZlcmhvcm4gcGxheXRocm91Z2ggcmVjYXN0MB4XDTI3
+          MDEwMjExMDUwNFoXDTI3MDEwNDExMDUwNFowJjEkMCIGA1UEAwwbRXZlcmhvcm4g
+          cGxheXRocm91Z2ggcmVjYXN0MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKC
+          AYEAzOPSkRss6hknECRsWDt93KuUillBBSXhCW8fflhogVcd47iD/lI3v+fMSX5c
+          Ky1xOyFNzC7T9BhIZSg6znMU5Zq1WLt7BEnd0f0Rg3Kf2zUOdxs2XtI/V48f75JX
+          Ps9YdAtR07ales8nLfkVHxqTQUHVS6y9vJiCaGTNYUGjWsfafJG4mn5anLT+MLBr
+          BvfJu6LkBxh4Th/PQrFb6lvu7flzfyeD1fXiz+a8GVmRJNCg1kqBn2UlwjhzrbCe
+          8M2b8QsUM68IeRpytVDhYysdwJvBpQ7E5Tj2eFTnirXGFF5VsVlKok2UFlvKhmlJ
+          2hdyyhA0lVi5ng0nyscABmS0O0ymTXPNzqxIctf03RNI4pS0a40j6pVLnpYJoUxX
+          pr57cSzylFzDarv9StBsobz0GkNPRlSB0KwZ3dJmzZUH3tlotA2tGJBAGYIpTkrO
+          27M/kfWWSaPlTGpwTvnx6xtjdsmobMui+0/zZUiqvhyxGwMsXh30nwanTifW4oV+
+          wmzDAgMBAAGjUzBRMB0GA1UdDgQWBBTODFiwalf2TaQeCCpnJ/S2wpuZADAfBgNV
+          HSMEGDAWgBTODFiwalf2TaQeCCpnJ/S2wpuZADAPBgNVHRMBAf8EBTADAQH/MA0G
+          CSqGSIb3DQEBCwUAA4IBgQC0QRmeft5ZeYmJK9hoNxl0jprh+j/UM8/oDIZbGE1L
+          WKlpdZBRLV3Ilzyijgy7k7vbJGne/k0FIKxxTmoKQWRsWNZ1mZmEABgMvia31vOV
+          ullyLirHOpuKoKzjhnJdEDuDpjHi8YYVEo1Q1mfWsvDqpNW2035ouT82I+ABRw2O
+          YrOvbdoKEdIEme+phncaNkOpPkeVlfyp5caXfk8wDL0eTZ+ebEAvbBMUTkcPbpx2
+          MZWYpWhiiOHvTO7ROYnAXVqBtMtMlk3DFAMTU1s+T/PINmLgUNCPQZch79Yb+9rY
+          0QMu1HXXwk/afGxyl1KBccUKrCEu8D4D089PIHSWS6wNbcGrewZfv99wNWhlM9H3
+          sy2FK9NU+26070FfDi77YG3xv5WKhYqe27l9y5fF58v++CKH9vVlX8PCkn69Y0kq
+          8iTVIh5wIHwJcd0I1tSeOzxYfjznd+sWLAWQtT5v6Eaabgk8zdA8L9up21UyTl7D
+          bnI5qPMjGi99iFbdEUW52Q4=
+          -----END CERTIFICATE-----
+          PEM
+          tar -C story-voice-refresh/final -cf story-voice-refresh-final.tar .
+          openssl cms -encrypt -aes-256-cbc -binary -in story-voice-refresh-final.tar -outform DER -out story-voice-refresh-final.der voice-recipient.pem
+          rm -f story-voice-refresh-final.tar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new-cast-final-encrypted
+          path: ${{ runner.temp }}/story-voice-refresh-final.der
+          if-no-files-found: error
+          retention-days: 1
