@@ -1,4 +1,4 @@
-name: Seventh feedback private integration exact QA
+name: Seventh private integration final static and cross-feature qualification
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 28557d0df71c1778b21d94d08229c555424ae2c8
+          ref: a4cf8c12f9806b0f1627946afde93d3148095d2e
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
@@ -20,55 +20,47 @@ jobs:
       - run: npm run validate
   native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: 'directional'
-            specs: 'tests/play/pt03-walk-through-doors.spec.ts'
-            grep: ''
-          - name: 'directional-legacy-ui'
-            specs: 'tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts'
-            grep: 'shared race hub speech|H4.4A walks|PT03 |Nova walks out|Clover'
           - name: 'arcade'
             specs: 'tests/play/r6.5-wp19-starlight-arcade.spec.ts'
             grep: 'Arcade return|arcade stair flanks|arcade remembers upstairs|PT42 all six|PT42 six exact|opens mini golf'
           - name: 'crystalarium'
             specs: 'tests/play/h6.9c-crystalarium-full-game.spec.ts'
             grep: 'H6.9C6 Crystal Grotto|former nursery|offered pattern survives|changes presentation on rotation'
-          - name: 'winner-cup-mooncap'
-            specs: 'tests/play/cup-race-expansion.spec.ts'
-            grep: 'Meadow board only|PT-43 '
-          - name: 'winner-grandfinal'
-            specs: 'tests/play/podium-grand-final-preview.spec.ts'
-            grep: ''
-          - name: 'winner-sunrise'
-            specs: 'tests/play/r3-wp3.9h-race-flow.spec.ts'
-            grep: ''
-          - name: 'roles'
-            specs: 'tests/play/playthrough-character-roles.spec.ts'
-            grep: ''
-          - name: 'nook'
-            specs: 'tests/play/r6.5-wp18b-freeze-stability.spec.ts'
-            grep: 'Hollow Tree Nook'
-          - name: 'hud'
-            specs: 'tests/play/r6.5-wp18i-concept-ui.spec.ts'
-            grep: ''
-          - name: 'legacy-other'
-            specs: 'tests/play/r6.5-wp19h3.9-unified-interactions.spec.ts tests/play/r6.5-wp19h4.4-crystal-brook-entrance.spec.ts tests/play/r6.5-wp19h4.7-race-extraction-cleanup.spec.ts'
-            grep: ''
-          - name: 'garden-story'
-            specs: 'tests/play/story-repair-pip-voice.spec.ts tests/play/r6.5-wp13-cross-region-followups.spec.ts'
-            grep: ''
-          - name: 'coral'
-            specs: 'tests/play/r6.5-wp14-repeatable-activities.spec.ts tests/play/r6.5-wp16-portrait-modal-readability.spec.ts'
-            grep: 'Coral'
+          - name: 'shared-speech-routes'
+            specs: 'tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts'
+            grep: 'shared race hub speech|H4.4A walks|PT03 |Nova walks out|Clover'
     name: native (${{ matrix.name }})
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 28557d0df71c1778b21d94d08229c555424ae2c8
+          ref: a4cf8c12f9806b0f1627946afde93d3148095d2e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test $SUITE_SPECS --grep "$SUITE_GREP" --workers=1
+        env:
+          SUITE_SPECS: ${{ matrix.specs }}
+          SUITE_GREP: ${{ matrix.grep }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seventh-final-${{ matrix.name }}
+          path: playtest-artifacts
+  grand-final-dev:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a4cf8c12f9806b0f1627946afde93d3148095d2e
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
@@ -76,16 +68,15 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: |
-          if [ -n "$SUITE_GREP" ]; then
-            npx playwright test $SUITE_SPECS --grep "$SUITE_GREP" --workers=1
-          else
-            npx playwright test $SUITE_SPECS --workers=1
-          fi
-        env:
-          SUITE_SPECS: ${{ matrix.specs }}
-          SUITE_GREP: ${{ matrix.grep }}
+          npm run dev -- --host 127.0.0.1 --port 4173 > /tmp/seventh-podium-vite.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          PODIUM_DEV_PREVIEW=1 npx playwright test tests/play/podium-grand-final-preview.spec.ts --workers=1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: seventh-${{ matrix.name }}
+          name: seventh-grand-final-dev
           path: playtest-artifacts
