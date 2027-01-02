@@ -220,6 +220,7 @@ test.describe('PT-40 Crossing cabinet location and lock', () => {
     save.quests.byQuestId[pipkin.quest] = {
       status: 'active',
       currentStepId: 'quest-step:pipkin-home:1',
+      completedAt: null,
     };
     save.collections.discoveryIds.push(pipkin.found);
     await page.addInitScript(
