@@ -7,7 +7,7 @@ These two original retakes respond to David's feedback on the existing one-secon
 | [A — Stadium](audio/race-announcer-winner-stadium-a-20270102.mp3) | Resonant, assertive, broader stadium reflection | 0.960s | -20.21 | -3.56 |
 | [B — Ringside](audio/race-announcer-winner-ringside-b-20270102.mp3) | Brighter, faster energetic read, cleaner ring-side punch | 0.864s | -19.47 | -6.85 |
 
-[Guarded generation workflow 53337853712](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53337853712) made exactly two requests within the included-credit reservation 200 plus 2,900 safety buffer; both masters and dry originals recovered from encrypted artifact with independent SHA verification. This is technical qualification only. Subjective enthusiasm and exact intelligibility should be decided by David's listening preference; no further requests are authorised in this correction. Local ASR check is attempted separately; results will be reported as evidence, not a substitute for the user's listening.
+[Guarded generation workflow 53337853712](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53337853712) made exactly two requests within the included-credit reservation 200 plus 2,900 safety buffer; both masters and dry originals recovered from encrypted artifact with independent SHA verification. This is technical qualification only. Subjective enthusiasm and exact intelligibility should be decided by David's listening preference; no further requests are authorised in this correction. A separate fully local Whisper `tiny.en` test recognized exactly one word in each of the two dry and two processed recordings: Winner. The processed B transcript was punctuated Winner! No extra speech was detected; per-word confidence 0.41–0.53, so this is supporting evidence, not certainty or a substitute for the user's listening.
 
 No code changes, no catalogue change, no production/preview release and no Nova substitution. Choose A or B before changing the runtime binding.
 
@@ -71,4 +71,93 @@ No code changes, no catalogue change, no production/preview release and no Nova 
     }
   ]
 }
+```
+
+## Local-only intelligibility verification
+
+Model `faster-whisper` / `tiny.en`, CPU int8, language English, beam size 5, no prompt, no VAD truncation, FFmpeg decoded mono 16kHz PCM. Model weights downloaded locally; no audition audio sent to any provider. Both dry and both mastered sources verified SHA-256, recognized as one word. The exact raw output follows:
+
+```json
+[
+  {
+    "file": "race-announcer-winner-ringside-b-20270102.mp3",
+    "segments": [
+      {
+        "text": "Winner!",
+        "start": 0,
+        "end": 0.32,
+        "avg_logprob": -0.818,
+        "no_speech_prob": 0.071,
+        "words": [
+          {
+            "word": "Winner!",
+            "start": 0,
+            "end": 0.32,
+            "probability": 0.412
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "race-announcer-winner-stadium-a-20270102.mp3",
+    "segments": [
+      {
+        "text": "Winner.",
+        "start": 0,
+        "end": 0.26,
+        "avg_logprob": -0.776,
+        "no_speech_prob": 0.108,
+        "words": [
+          {
+            "word": "Winner.",
+            "start": 0,
+            "end": 0.26,
+            "probability": 0.527
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "raw-race-announcer-winner-ringside-b-20270102.mp3",
+    "segments": [
+      {
+        "text": "Winner.",
+        "start": 0,
+        "end": 0.3,
+        "avg_logprob": -0.824,
+        "no_speech_prob": 0.068,
+        "words": [
+          {
+            "word": "Winner.",
+            "start": 0,
+            "end": 0.3,
+            "probability": 0.461
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "raw-race-announcer-winner-stadium-a-20270102.mp3",
+    "segments": [
+      {
+        "text": "Winner.",
+        "start": 0,
+        "end": 0.22,
+        "avg_logprob": -0.82,
+        "no_speech_prob": 0.068,
+        "words": [
+          {
+            "word": "Winner.",
+            "start": 0,
+            "end": 0.22,
+            "probability": 0.431
+          }
+        ]
+      }
+    ]
+  }
+]
 ```
