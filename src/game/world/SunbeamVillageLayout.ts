@@ -453,6 +453,12 @@ export const SUNBEAM_VILLAGE_LAYOUT = {
     centre: { x: 1180, y: 1535 },
     width: 500,
     height: 292,
+    coach: {
+      x: 1375,
+      y: 1410,
+      approach: { x: 1375, y: 1320 },
+      collision: { x: 1375, y: 1410, width: 62, height: 48 },
+    },
     table: {
       x: 1180,
       y: 1535,

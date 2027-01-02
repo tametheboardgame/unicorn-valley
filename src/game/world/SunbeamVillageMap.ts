@@ -211,6 +211,10 @@ export const SUNBEAM_VILLAGE_MAP = {
       ...SUNBEAM_VILLAGE_LAYOUT.villageLife.sundial.collision,
     },
     {
+      id: 'collision:chess-plaza:coach',
+      ...SUNBEAM_VILLAGE_LAYOUT.chessPlaza.coach.collision,
+    },
+    {
       id: 'collision:chess-plaza:table',
       ...SUNBEAM_VILLAGE_LAYOUT.chessPlaza.table.collision,
     },

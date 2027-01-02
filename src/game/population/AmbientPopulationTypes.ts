@@ -9,6 +9,8 @@ export type SupportingResidentId =
   | 'resident:tansy'
   | 'resident:maple'
   | 'resident:cinnamon'
+  | 'resident:cardamom'
+  | 'resident:sage'
   | 'resident:velvet'
   | 'resident:quill'
   | 'resident:rosehip'

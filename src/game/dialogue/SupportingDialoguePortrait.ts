@@ -76,9 +76,9 @@ export function createSupportingDialoguePortrait(
     );
     if (!resident) return null;
 
-    if (resident.id === 'resident:cinnamon') {
+    if (resident.id === 'resident:cinnamon' || resident.id === 'resident:cardamom') {
       sprite = createSupportingResidentRoleSprite(scene, resident, 'baker');
-    } else if (resident.id === 'resident:quill') {
+    } else if (resident.id === 'resident:quill' || resident.id === 'resident:sage') {
       sprite = createSupportingResidentRoleSprite(scene, resident, 'monocle');
     } else {
       sprite = createSupportingResidentSprite(scene, resident);

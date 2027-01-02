@@ -46,8 +46,56 @@ export const STARLING: SupportingResidentDefinition = {
   },
 };
 
+export const SAGE: SupportingResidentDefinition = {
+  id: 'resident:sage',
+  name: 'Sage',
+  role: 'Sunbeam Chess Academy’s wise elder coach',
+  appearance: {
+    bodyColour: 'pearl',
+    eyeColour: 'green',
+    maneStyle: 'swept',
+    maneColour: '#b5b5be',
+    tailStyle: 'plume',
+    tailColour: '#c9c4cf',
+    hornStyle: 'classic',
+    marking: 'moon',
+    accessory: 'scarf',
+  },
+  talk: {
+    lines: [
+      'A little patience is worth a thousand clever moves. Shall we play chess together?',
+      'We can learn one little idea, try a puzzle, or play a whole game. You choose.',
+    ],
+  },
+};
+
+export const CARDAMOM: SupportingResidentDefinition = {
+  id: 'resident:cardamom',
+  name: 'Cardamom',
+  role: 'Victory Café baker and Cinnamon’s cousin',
+  appearance: {
+    bodyColour: 'mint',
+    eyeColour: 'amber',
+    maneStyle: 'fluffy',
+    maneColour: 'coral',
+    tailStyle: 'puff',
+    tailColour: 'gold',
+    hornStyle: 'spiral',
+    marking: 'freckles',
+    accessory: 'none',
+  },
+  talk: {
+    lines: [
+      'Hello, racer! I am Cardamom, Cinnamon’s cousin. Would you like a little race-day treat?',
+      'Berry buns, star biscuits and pink lemonade. Which would you pick for a race-day picnic?',
+    ],
+  },
+};
+
 export const R6_SUPPORTING_RESIDENTS = [
   STARLING,
+  SAGE,
+  CARDAMOM,
   {
     id: 'resident:clover',
     name: 'Clover',

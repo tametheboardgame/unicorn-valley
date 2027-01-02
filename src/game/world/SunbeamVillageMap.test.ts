@@ -98,6 +98,7 @@ describe('Sunbeam Village map', () => {
       'collision:landscaping:flower-bed:east-green',
       'collision:village-life:notice-board',
       'collision:village-life:sundial',
+      'collision:chess-plaza:coach',
       'collision:chess-plaza:table',
       'collision:chess-plaza:sign',
       'collision:chess-plaza:seat:west-chair',
@@ -601,6 +602,25 @@ describe('Sunbeam Village map', () => {
       y: southBench?.y,
       collision: southBench?.collision,
     });
+  });
+
+  it('locates Sage beside the board without blocking its original approach', () => {
+    const { coach, table } = SUNBEAM_VILLAGE_LAYOUT.chessPlaza;
+    expect(isPointBlocked(coach.approach, SUNBEAM_VILLAGE_MAP.colliders, PLAYER_CLEARANCE)).toBe(
+      false,
+    );
+    expect(
+      findUnreachableTargets(
+        SUNBEAM_VILLAGE_MAP,
+        [
+          { id: 'sage', position: coach.approach },
+          { id: 'board', position: table.interaction },
+        ],
+        40,
+        PLAYER_CLEARANCE,
+      ),
+    ).toEqual([]);
+    expect(isPointBlocked(coach, SUNBEAM_VILLAGE_MAP.colliders, 0)).toBe(true);
   });
 
   it('keeps the chess table interaction reachable from the path-facing side', () => {
