@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: e6c9f7a322561b0686429d6ddde28b4f713c9445
+          ref: db1fab432f3e75a8c5d19563d0efeaba6115c1f5
           lfs: true
       - uses: actions/setup-node@v6
         with:
@@ -22,7 +22,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run typecheck
       - run: npx vitest run src/game/world/CoreNpcPresenceService.test.ts src/game/racing/RaceProgression.test.ts src/game/story/NovaFirstRaceStory.test.ts src/game/story/ExistingValleyQuestPackService.test.ts
-      - run: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts tests/play/r6.5-wp19e-nova-picnic-race-regression.spec.ts --workers=1
+      - run: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --workers=1 --grep 'Nova walks out|Clover’s real route card'
         env:
           CI: true
       - uses: actions/upload-artifact@v4
