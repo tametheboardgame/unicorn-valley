@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { ECHO_CRYSTAL_SONG_QUEST_ID } from '../../content/r6CrystalBrookDepthContent';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { withCrystalNoteRewardAudio } from '../audio/SemanticSfx';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
@@ -16,12 +17,11 @@ import { HORNSMITH_DOOR_FLAG } from '../story/CrystalSongProgress';
 import { getValleyLightsEggClue } from '../story/PipEggArc';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { createNotificationLabel } from '../ui/NotificationTheme';
-import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
-import { drawCrystalGrottoChamber } from '../world/CrystalGrottoArt';
 import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
   setCrystalBrookPlayerSpawn,
 } from '../world/CrystalBrookMap';
+import { drawCrystalGrottoChamber } from '../world/CrystalGrottoArt';
 import {
   CRYSTAL_GROTTO_MAP,
   CRYSTALARIUM_TABLE,
@@ -129,8 +129,9 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
         directArea: { width: 174, height: 176, offsetY: -64 },
         interactionRadius: 145,
         ...(this.doorOpen && {
-          position: GROTTO_WORKSHOP.approachPosition,
-          directArea: { width: 174, height: 176, offsetX: -50, offsetY: -141 },
+          position: { x: GROTTO_WORKSHOP.position.x, y: GROTTO_WORKSHOP.approachPosition.y },
+          doorContact: GROTTO_WORKSHOP.doorContact,
+          directArea: { width: 174, height: 176, offsetY: -141 },
           activationMode: 'walk-through' as const,
           doorDirection: 'up' as const,
           interactionRadius: 34,

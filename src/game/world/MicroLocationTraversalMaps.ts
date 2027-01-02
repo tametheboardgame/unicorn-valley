@@ -25,6 +25,9 @@ export const GROTTO_NOTES = {
 export const GROTTO_WORKSHOP = {
   position: { x: 155, y: 258 },
   approachPosition: { x: 205, y: 335 },
+  // The painted opening is centred at x155; the solid workshop ends at y265.
+  // A 44px rider body therefore touches the accessible face at y287.
+  doorContact: { position: { x: 155, y: 287 }, halfWidth: 60 },
   returnPosition: { x: 270, y: 335 },
 } as const;
 export const GROTTO_ECHO = {

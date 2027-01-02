@@ -20,6 +20,7 @@ const EXPLORATION_MOVEMENT_CODES = new Set([
 ]);
 const heldExplorationMovementCodes = new Set<string>();
 let movementTrackingInstalled = false;
+let movementReleaseEpoch = 0;
 
 function isEditableKeyboardTarget(target: EventTarget | null): boolean {
   const element = target as {
@@ -47,10 +48,15 @@ function ensureExplorationMovementTracking(): void {
   });
   globalThis.addEventListener('keyup', (event: KeyboardEvent) => {
     if (EXPLORATION_MOVEMENT_CODES.has(event.code)) {
-      heldExplorationMovementCodes.delete(event.code);
+      if (heldExplorationMovementCodes.delete(event.code) && !heldExplorationMovementCodes.size) {
+        movementReleaseEpoch += 1;
+      }
     }
   });
-  globalThis.addEventListener('blur', () => heldExplorationMovementCodes.clear());
+  globalThis.addEventListener('blur', () => {
+    if (heldExplorationMovementCodes.size) movementReleaseEpoch += 1;
+    heldExplorationMovementCodes.clear();
+  });
   movementTrackingInstalled = true;
 }
 
@@ -64,6 +70,11 @@ function trackedExplorationAxis(action: 'MOVE_X' | 'MOVE_Y'): number {
   const negative = negativeCodes.some((code) => heldExplorationMovementCodes.has(code)) ? -1 : 0;
   const positive = positiveCodes.some((code) => heldExplorationMovementCodes.has(code)) ? 1 : 0;
   return negative + positive;
+}
+
+export function getExplorationMovementReleaseEpoch(): number {
+  ensureExplorationMovementTracking();
+  return movementReleaseEpoch;
 }
 
 export function hasHeldExplorationMovementInput(): boolean {

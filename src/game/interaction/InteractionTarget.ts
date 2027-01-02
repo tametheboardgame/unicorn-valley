@@ -71,6 +71,8 @@ export interface InteractionTarget {
   activationMode?: InteractionActivationMode;
   /** Normal direction of deliberate movement into the physical threshold. */
   doorDirection?: DoorDirection;
+  /** Optional exact painted opening when touch anchor and physical face differ. */
+  doorContact?: { position: MapPoint; halfWidth: number };
   worldAffordance?: boolean;
   position: InteractionPosition;
   interactionRadius: number;

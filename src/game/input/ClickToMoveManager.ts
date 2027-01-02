@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
+import { doorNormal } from '../interaction/DoorContact';
+import type { DoorDirection } from '../interaction/InteractionTarget';
 import { bindPlayerEntityNavigation, getWalkableWorldPlayer } from '../player/PlayerEntity';
 import { DEFAULT_PLAYER_SPEED, type PlayerMovementCommand } from '../player/PlayerMovement';
 import type { MapPoint } from '../world/MapTraversal';
 import { parsePlayerFacing, resolveClickNavigationFacing } from './ClickNavigationFacing';
 import { findClickNavigationPath } from './ClickNavigationPath';
-import { findDoorNavigationPath } from './DoorNavigationPath';
-import type { DoorDirection } from '../interaction/InteractionTarget';
 import { clickNavigationStepScale } from './ClickNavigationStep';
+import { findDoorNavigationPath } from './DoorNavigationPath';
 import { isExplorationMovementBlocked } from './ExplorationMovementBlocker';
 import { hasHeldExplorationMovementInput } from './KeyboardInputAdapter';
 
@@ -25,6 +26,8 @@ interface NavigationState {
   marker: Phaser.GameObjects.Container | null;
   lastDistance: number;
   lastProgressAt: number;
+  doorDirection: DoorDirection | null;
+  doorPushStartedAt: number | null;
   pointerHandler: (
     pointer: Phaser.Input.Pointer,
     currentlyOver: Phaser.GameObjects.GameObject[],
@@ -89,7 +92,9 @@ export class ClickToMoveManager {
       const distance = Phaser.Math.Distance.Between(player.x, player.y, waypoint.x, waypoint.y);
       const isFinalWaypoint = state.waypointIndex === state.path.length - 1;
       const reachedDistance = isFinalWaypoint
-        ? Math.max(WAYPOINT_REACHED_DISTANCE, state.arrivalDistance)
+        ? state.doorDirection
+          ? 8
+          : Math.max(WAYPOINT_REACHED_DISTANCE, state.arrivalDistance)
         : WAYPOINT_REACHED_DISTANCE;
       if (distance > reachedDistance) {
         break;
@@ -102,6 +107,20 @@ export class ClickToMoveManager {
     }
 
     if (!waypoint) {
+      if (state.doorDirection) {
+        state.doorPushStartedAt ??= scene.time.now;
+        // The path reaches a collision-safe approach; deliberately push into
+        // the actual face instead of treating the waypoint as a teleport.
+        if (scene.time.now - state.doorPushStartedAt < STUCK_TIMEOUT_MS) {
+          const normal = doorNormal(state.doorDirection);
+          return {
+            velocityX: normal.x * DEFAULT_PLAYER_SPEED,
+            velocityY: normal.y * DEFAULT_PLAYER_SPEED,
+            facing: state.doorDirection,
+            motionState: 'moving',
+          };
+        }
+      }
       const onArrive = state.onArrive;
       this.cancel(state);
       state.pendingArrival = onArrive;
@@ -153,6 +172,8 @@ export class ClickToMoveManager {
       marker: null,
       lastDistance: Number.POSITIVE_INFINITY,
       lastProgressAt: scene.time.now,
+      doorDirection: null,
+      doorPushStartedAt: null,
       pointerHandler: () => undefined,
     };
 
@@ -229,7 +250,7 @@ export class ClickToMoveManager {
     target: MapPoint,
     arrivalDistance: number,
     onArrive: () => void,
-    door?: { direction: DoorDirection; radius: number },
+    door?: { direction: DoorDirection; radius: number; atContact?: boolean },
   ): boolean {
     const state = this.ensureScene(scene);
     const world = getWalkableWorldPlayer(scene);
@@ -237,15 +258,17 @@ export class ClickToMoveManager {
       return false;
     }
 
-    const path = door
-      ? findDoorNavigationPath(
-          world.traversalMap,
-          world.sprite,
-          target,
-          door.direction,
-          door.radius,
-        )
-      : findClickNavigationPath(world.traversalMap, world.sprite, target);
+    const path = door?.atContact
+      ? [{ x: world.sprite.x, y: world.sprite.y }]
+      : door
+        ? findDoorNavigationPath(
+            world.traversalMap,
+            world.sprite,
+            target,
+            door.direction,
+            door.radius,
+          )
+        : findClickNavigationPath(world.traversalMap, world.sprite, target);
     if (path.length === 0) {
       this.cancel(state);
       return false;
@@ -260,6 +283,7 @@ export class ClickToMoveManager {
       'interaction',
       interactionTargetId,
     );
+    state.doorDirection = door?.direction ?? null;
     return true;
   }
 
@@ -277,6 +301,8 @@ export class ClickToMoveManager {
     interactionTargetId: string | null,
   ): void {
     state.pendingArrival = null;
+    state.doorDirection = null;
+    state.doorPushStartedAt = null;
     state.path = path;
     state.mode = mode;
     state.interactionTargetId = interactionTargetId;
@@ -335,6 +361,8 @@ export class ClickToMoveManager {
 
   private cancel(state: NavigationState, destroyMarker = true): void {
     state.pendingArrival = null;
+    state.doorDirection = null;
+    state.doorPushStartedAt = null;
     state.path = [];
     state.mode = 'ground';
     state.arrivalDistance = WAYPOINT_REACHED_DISTANCE;

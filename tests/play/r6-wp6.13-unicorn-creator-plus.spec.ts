@@ -1,3 +1,4 @@
+import { expect, type Page, test } from '@playwright/test';
 import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
 import {
   CRYSTAL_GROTTO_MAP,
@@ -11,11 +12,10 @@ import {
   waitForNamedObject,
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
-import { expect, test, type Page } from '@playwright/test';
 import {
+  type BrowserDiagnosticsApi,
   pointerWorldPoint,
   tapWorldPoint,
-  type BrowserDiagnosticsApi,
 } from '../support/starlightWorld';
 
 const SAVE_KEY = 'unicorn-valley.save';
@@ -637,3 +637,51 @@ for (const shop of ['salon', 'hornsmith'] as const) {
     }
   });
 }
+
+test('PT03 Hornsmith opens on the first inward push at either side of the real doorway', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const scene = 'CrystalGrottoScene';
+  const room = 'VillageInteriorScene';
+  await seedSave(page, true);
+  await page.goto('/?diagnostics=1');
+  await waitForScene(page, 'TitleScene');
+  await startScene(page, scene);
+  await waitForNamedObject(page, scene, 'interaction-direct-zone:interaction:hornsmith');
+  await pointerWorldPoint(page, scene, GROTTO_WORKSHOP.position);
+  await waitForNamedObject(page, scene, 'dialogue-production-portrait-hornsmith');
+  await page.keyboard.press('Enter');
+  await waitForNamedObject(page, scene, 'hornsmith-door-open');
+  const motion = async (x: number, y: number) => {
+    await page.waitForFunction(
+      ({ key, x, y }) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const rider = api?.arcadeSpriteMotion(key, 'world-player-unicorn');
+        return !!rider && Math.hypot(rider.x - x, rider.y - y) < 27 && rider.speed < 5;
+      },
+      { key: scene, x, y },
+      { timeout: 12000 },
+    );
+  };
+  for (const x of [120, 190]) {
+    await pointerWorldPoint(page, scene, { x, y: 350 });
+    await motion(x, 350);
+    // No backing up, second press, or diagnostic reposition. Walk straight
+    // against the painted wall from each side of the former offset circle.
+    await page.keyboard.down('ArrowUp');
+    try {
+      await waitForNamedObject(page, room, 'service-interior');
+    } finally {
+      await page.keyboard.up('ArrowUp');
+    }
+    await expect(page.locator('.world-door-transition')).toHaveCount(0);
+    await waitForNamedObject(page, room, 'interaction-direct-zone:interaction:service-exit');
+    await tapObject(page, room, 'interaction-direct-zone:interaction:service-exit');
+    await waitForNamedObject(page, scene, 'hornsmith-door-open');
+    await expect(page.locator('.world-door-transition')).toHaveCount(0);
+    expect((await getSnapshot(page)).activeScenes).toContain(scene);
+  }
+});

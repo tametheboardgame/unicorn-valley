@@ -3,19 +3,22 @@ import { getWorldConversationPresenter } from '../dialogue/WorldConversationPres
 import { gameEventBus } from '../events/GameEventBus';
 import { getClickToMoveManager } from '../input/ClickToMoveManager';
 import { InputController } from '../input/InputController';
-import { hasHeldExplorationMovementInput } from '../input/KeyboardInputAdapter';
+import {
+  getExplorationMovementReleaseEpoch,
+  hasHeldExplorationMovementInput,
+} from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { getWalkableWorldPlayer } from '../player/PlayerEntity';
 import { InteractionPrompt } from '../ui/InteractionPrompt';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
+import { isDoorAtContact, reachesDoorContact, resolveDoorContact } from './DoorContact';
+import { matchesDoorDirection } from './DoorMovementIntent';
 import {
   isInteractionActivationSuppressed,
   isInteractionModalActive,
 } from './InteractionModalState';
 import type { InteractionTarget } from './InteractionTarget';
-import { matchesDoorDirection } from './DoorMovementIntent';
-import { isWorldDoorTransitionActive, runWorldDoorTransition } from './WorldDoorTransition';
 import {
   getInteractionApproachPosition,
   getInteractionTargetPosition,
@@ -23,10 +26,9 @@ import {
   isInteractionTargetEligible,
   selectAutomaticInteractionTarget,
   selectInteractionTarget,
-  selectWalkThroughInteractionTarget,
 } from './InteractionTargeting';
 import { getSceneInteractionRegistry } from './SceneInteractionRegistry';
-import { WalkThroughCrossingTracker } from './WalkThroughCrossingTracker';
+import { isWorldDoorTransitionActive, runWorldDoorTransition } from './WorldDoorTransition';
 import { WorldInteractionAffordanceLayer } from './WorldInteractionAffordance';
 
 interface Point {
@@ -43,8 +45,7 @@ interface SceneCoordinatorState {
   retainedTargetId: string | null;
   preferredTargetId: string | null;
   automaticTargetId: string | null;
-  walkThrough: WalkThroughCrossingTracker;
-  pendingOccupiedDoorId: string | null;
+  previousPlayerPosition: Point | null;
   directZones: Map<string, Phaser.GameObjects.Zone>;
   wasDialogueBlocking: boolean;
 }
@@ -108,6 +109,7 @@ export class WorldInteractionCoordinator {
   private pendingKeyboardInteraction = false;
   private waitForMovementRelease = false;
   private arrivalQuietFrames = 0;
+  private arrivalReleaseEpoch = 0;
 
   public constructor(private readonly game: Phaser.Game) {
     globalThis.addEventListener?.('keydown', this.onKeyDown);
@@ -154,7 +156,11 @@ export class WorldInteractionCoordinator {
         velocities.length > 0 &&
         velocities.every(({ x, y }) => Math.hypot(x, y) < 5);
       this.arrivalQuietFrames = quiet ? this.arrivalQuietFrames + 1 : 0;
-      if (this.arrivalQuietFrames >= 2) {
+      if (
+        this.arrivalQuietFrames >= 2 ||
+        (hasHeldExplorationMovementInput() &&
+          getExplorationMovementReleaseEpoch() !== this.arrivalReleaseEpoch)
+      ) {
         this.waitForMovementRelease = false;
         this.arrivalQuietFrames = 0;
       }
@@ -218,6 +224,7 @@ export class WorldInteractionCoordinator {
     ) {
       this.waitForMovementRelease = true;
       this.arrivalQuietFrames = 0;
+      this.arrivalReleaseEpoch = getExplorationMovementReleaseEpoch();
     }
 
     const pointer = new PointerTouchInputAdapter();
@@ -230,8 +237,7 @@ export class WorldInteractionCoordinator {
       retainedTargetId: null,
       preferredTargetId: null,
       automaticTargetId: null,
-      walkThrough: new WalkThroughCrossingTracker(),
-      pendingOccupiedDoorId: null,
+      previousPlayerPosition: null,
       directZones: new Map(),
       wasDialogueBlocking: false,
     };
@@ -255,40 +261,21 @@ export class WorldInteractionCoordinator {
   ): boolean {
     state.input.update();
     const player = findPlayer(state.scene);
-    // An explicit, occupied door tap is a one-frame intent, not a deferred
-    // teleport. Consume it even on a subsequently blocked frame.
-    const occupiedDoorIntent = state.pendingOccupiedDoorId;
-    state.pendingOccupiedDoorId = null;
-    const movement = getWalkableWorldPlayer(state.scene)?.sprite.getData('world-movement-intent');
+    const world = getWalkableWorldPlayer(state.scene);
+    const movement = world?.sprite.getData('world-movement-intent');
     const navigationTarget = getClickToMoveManager(this.game).getInteractionNavigationTargetId(
       state.scene,
     );
     const dialogueBlocking = isDialogueBlocking(state.scene);
-    const blockActivation =
-      dialogueBlocking || state.wasDialogueBlocking || isInteractionActivationSuppressed();
-    // Track occupancy even when a dialogue is open. A newly available or spawned-on
-    // doorway starts disarmed until the player leaves and deliberately crosses again.
-    const walkThrough = state.walkThrough.observe(
-      player
-        ? targets
-            .filter(
-              (target) =>
-                target.activationMode === 'walk-through' && isInteractionTargetAvailable(target),
-            )
-            .map((target) => {
-              const point = getInteractionTargetPosition(target);
-              return {
-                id: target.id,
-                directed:
-                  (!navigationTarget || navigationTarget === target.id) &&
-                  matchesDoorDirection(target.doorDirection ?? 'up', movement),
-                inside:
-                  Math.hypot(player.x - point.x, player.y - point.y) <= target.interactionRadius,
-              };
-            })
-        : [],
-      !blockActivation && !this.waitForMovementRelease,
-    );
+    const previous = state.previousPlayerPosition;
+    state.previousPlayerPosition = player;
+    // A held key during a modal must be released, but a fresh inward press
+    // while standing against an open door needs no retreat/occupancy edge.
+    if (dialogueBlocking && hasHeldExplorationMovementInput()) {
+      this.waitForMovementRelease = true;
+      this.arrivalQuietFrames = 0;
+      this.arrivalReleaseEpoch = getExplorationMovementReleaseEpoch();
+    }
     if (!player || dialogueBlocking) {
       state.wasDialogueBlocking = dialogueBlocking;
       state.prompt.setTarget(null);
@@ -329,19 +316,42 @@ export class WorldInteractionCoordinator {
       return keyboardInteractionRequested;
     }
 
-    if (walkThrough.size > 0 || (occupiedDoorIntent && !hasHeldExplorationMovementInput())) {
-      const currentTargets = getSceneInteractionRegistry(state.scene).getTargetSnapshot();
-      const crossing = selectWalkThroughInteractionTarget(
-        player,
-        currentTargets.filter(
-          ({ id }) =>
-            walkThrough.has(id) ||
-            (id === occupiedDoorIntent && !hasHeldExplorationMovementInput()),
-        ),
-      );
+    if (!this.waitForMovementRelease) {
+      // Revalidate the live target on the same frame. A door requires actual
+      // normal movement intent and contact with its oriented opening, including
+      // an attempted push against a solid wall with zero actual displacement.
+      const crossing = getSceneInteractionRegistry(state.scene)
+        .getTargetSnapshot()
+        .filter(
+          (target) =>
+            target.activationMode === 'walk-through' &&
+            isInteractionTargetAvailable(target) &&
+            (!navigationTarget || navigationTarget === target.id) &&
+            (target.reachable === undefined ||
+              (typeof target.reachable === 'function'
+                ? target.reachable(player)
+                : target.reachable)) &&
+            reachesDoorContact(
+              resolveDoorContact(target, getInteractionTargetPosition(target)),
+              player,
+              previous,
+              movement,
+              world?.traversalMap,
+            ),
+        )
+        .sort((a, b) => {
+          const first = resolveDoorContact(a, getInteractionTargetPosition(a)).position;
+          const second = resolveDoorContact(b, getInteractionTargetPosition(b)).position;
+          return (
+            Math.hypot(player.x - first.x, player.y - first.y) -
+              Math.hypot(player.x - second.x, player.y - second.y) ||
+            (b.priority ?? 0) - (a.priority ?? 0)
+          );
+        })[0];
       if (crossing) {
         this.waitForMovementRelease = hasHeldExplorationMovementInput();
         this.arrivalQuietFrames = 0;
+        this.arrivalReleaseEpoch = getExplorationMovementReleaseEpoch();
         state.pointer.setButton('INTERACT', false);
         runWorldDoorTransition(state.scene, crossing.label, () =>
           this.activate(state.scene, crossing),
@@ -438,43 +448,32 @@ export class WorldInteractionCoordinator {
           }
 
           if (currentTarget.activationMode === 'walk-through') {
-            // Never call the transition on a tap or arrival callback. The same narrow
-            // physical crossing used by keyboard/touch movement owns activation.
+            // A direct painted-door tap walks to the safe approach, then
+            // pushes into the same physical contact line as keyboard input.
+            const contact = resolveDoorContact(
+              currentTarget,
+              getInteractionTargetPosition(currentTarget),
+            );
             const navigationAccepted = getClickToMoveManager(this.game).navigateToInteraction(
               state.scene,
               currentTarget.id,
               getInteractionTargetPosition(currentTarget),
-              22,
-              () => {
-                // A deliberate tap on the actual painted doorway is allowed only
-                // after reaching its physical threshold, even from a lateral path.
-                const arrived = findPlayer(state.scene);
-                if (
-                  arrived &&
-                  selectWalkThroughInteractionTarget(arrived, [currentTarget]) &&
-                  !hasHeldExplorationMovementInput()
-                ) {
-                  state.pendingOccupiedDoorId = currentTarget.id;
-                }
-              },
+              8,
+              () => undefined,
               {
-                direction: currentTarget.doorDirection ?? 'up',
+                direction: contact.direction,
                 radius: currentTarget.interactionRadius,
+                atContact: isDoorAtContact(
+                  contact,
+                  currentPlayer,
+                  getWalkableWorldPlayer(state.scene)?.traversalMap,
+                ),
               },
             );
-            // A new deliberate, accepted door click after releasing every carried key
-            // replaces inherited arrival motion. Do not suppress its crossing
-            // merely because pointer navigation starts before velocity settles.
+            // A fresh accepted tap after release supersedes inherited motion.
             if (navigationAccepted && !hasHeldExplorationMovementInput()) {
               this.waitForMovementRelease = false;
               this.arrivalQuietFrames = 0;
-              // A held-key arrival can already have placed the feet inside
-              // this exact real doorway. An explicit new tap on that same
-              // reachable door is a deliberate in-place arrival. Never
-              // accept a remote target or an intent with a held key.
-              if (selectWalkThroughInteractionTarget(currentPlayer, [currentTarget])) {
-                state.pendingOccupiedDoorId = currentTarget.id;
-              }
             }
             return;
           }
