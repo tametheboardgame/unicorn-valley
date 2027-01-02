@@ -29,7 +29,9 @@ import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
 import {
   PEBBLE_COLLECTION_INTRO,
+  PEBBLE_COLLECTION_HINTS,
   RIPPLE_SHELL_INTRO,
+  RIPPLE_SHELL_HINTS,
   TANSY_MAP_HINTS,
 } from '../../src/game/story/SidequestGuidance';
 import { SKIPPER_WIND_LINES } from '../../src/game/story/SkipperWindStory';
@@ -43,7 +45,14 @@ import {
   waitForNamedObject,
 } from '../support/browserDiagnostics';
 
+import {
+  expectStoryRepairVoice,
+  expectStoryRepairVoiceStopped,
+  traceStoryRepairVoice,
+} from '../support/storyRepairVoice';
+
 async function boot(page: Page, route: string) {
+  await traceStoryRepairVoice(page);
   const save = createDefaultSave();
   save.profile.name = 'Sidequest Explorer';
   // A returning explorer has completed the unrelated first-run Pip tutorial.
@@ -95,17 +104,30 @@ async function interact(
   await page.keyboard.press('KeyE');
 }
 
-async function advanceDialogue(page: Page, scene: string, firstLine?: string) {
+async function advanceDialogue(
+  page: Page,
+  scene: string,
+  firstLine?: string,
+  repairSpeaker?: string,
+) {
   const body = () => visibleText(page, scene, 'dialogue-production-body');
   if (firstLine) await expect.poll(body).toBe(firstLine);
   else await expect.poll(body).not.toBe('');
+  const voicePath =
+    repairSpeaker && firstLine
+      ? await expectStoryRepairVoice(page, repairSpeaker, firstLine)
+      : null;
   for (let i = 0; i < 5; i += 1) {
     const line = await body();
-    if (!line) return;
+    if (!line) {
+      await expectStoryRepairVoiceStopped(page, voicePath);
+      return;
+    }
     await page.keyboard.press('KeyE');
     await expect.poll(body).not.toBe(line);
   }
   expect(await body()).toBe('');
+  await expectStoryRepairVoiceStopped(page, voicePath);
 }
 
 test('Pebble actual three glints, hand-in and repaired flag persist across reload', async ({
@@ -115,7 +137,7 @@ test('Pebble actual three glints, hand-in and repaired flag persist across reloa
   const village = 'SunbeamVillageScene';
   await boot(page, 'village');
   await interact(page, village, 2220, 1200, 'Talk');
-  await advanceDialogue(page, village, PEBBLE_COLLECTION_INTRO);
+  await advanceDialogue(page, village, PEBBLE_COLLECTION_INTRO, 'character:pebble');
   await expect
     .poll(async () => (await saved(page)).quests.byQuestId[PEBBLE_COLLECTION_QUEST_ID]?.status)
     .toBe('active');
@@ -169,12 +191,16 @@ test('Ripple visible real shell approach, hand-in and pre-owned save survive re-
   await boot(page, 'brook');
   const { x, y } = CRYSTAL_BROOK_RIPPLE_OVERLOOK;
   await interact(page, brook, x, y, 'Talk');
-  await advanceDialogue(page, brook, RIPPLE_SHELL_INTRO);
+  await advanceDialogue(page, brook, RIPPLE_SHELL_INTRO, 'character:ripple');
   const spots = [
     { id: 'shell-reed-bank', x: 1980, y: 630 },
     { id: 'shell-lower-pool', x: 2790, y: 1510 },
   ];
   for (const [index, spot] of spots.entries()) {
+    if (index === 1) {
+      await interact(page, brook, x, y, 'Talk');
+      await advanceDialogue(page, brook, RIPPLE_SHELL_HINTS.lowerPool, 'character:ripple');
+    }
     await waitForNamedObject(page, brook, `crystal-brook:treasure:${spot.id}`);
     await setArcadeSpritePosition(page, brook, 'world-player-unicorn', spot.x, spot.y + 110);
     expect((await saved(page)).inventory.itemQuantities[SINGING_SHELL_ITEM_ID] ?? 0).toBe(index);
@@ -257,7 +283,12 @@ async function talkResident(page: Page, scene: string, id: string, line: string)
     }
   }
   expect(shown).toBe(line);
-  await advanceDialogue(page, scene, line);
+  const fresh =
+    ((Object.values(TANSY_MAP_HINTS) as readonly string[]).includes(line) &&
+      line !== TANSY_MAP_HINTS.complete) ||
+    ((Object.values(SKIPPER_WIND_LINES) as readonly string[]).includes(line) &&
+      line !== SKIPPER_WIND_LINES.followup);
+  await advanceDialogue(page, scene, line, fresh ? `resident:${id}` : undefined);
 }
 
 test('Tansy actual notice, bakery recipe and sundial interactions repair map', async ({ page }) => {
@@ -284,6 +315,7 @@ test('Tansy actual notice, bakery recipe and sundial interactions repair map', a
   await expect
     .poll(async () => (await getDiagnosticSnapshot(page)).activeScenes)
     .not.toContain('VillageNoticeBoardScene');
+  await talkResident(page, village, 'tansy', TANSY_MAP_HINTS.bakery);
   await startScene(page, bakery, { interiorId: 'bakery' });
   const recipes = getVillageInteriorAnchor('bakery', 'primary-feature').approach;
   await interact(page, bakery, recipes.x, recipes.y, 'Search');
@@ -291,6 +323,7 @@ test('Tansy actual notice, bakery recipe and sundial interactions repair map', a
     .poll(async () => (await saved(page)).collections.discoveryIds)
     .toContain(TANSY_BAKERY_MAP_CORNER_DISCOVERY_ID);
   await startScene(page, village);
+  await talkResident(page, village, 'tansy', TANSY_MAP_HINTS.sundial);
   await interact(page, village, sundial.x, sundial.y, 'Inspect');
   await expect
     .poll(async () => (await saved(page)).collections.discoveryIds)
@@ -310,10 +343,12 @@ test('Skipper real resident gives the job, two wind clue actions give route, rea
   const beach = 'StarlightBeachScene';
   await boot(page, 'beach');
   await talkResident(page, beach, 'skipper', SKIPPER_WIND_LINES.intro);
+  await talkResident(page, beach, 'skipper', SKIPPER_WIND_LINES.first);
   await interact(page, beach, 2760, 920, 'Listen');
   await expect
     .poll(async () => (await saved(page)).collections.discoveryIds)
     .toContain(DUNE_WIND_MARKER_DISCOVERY_ID);
+  await talkResident(page, beach, 'skipper', SKIPPER_WIND_LINES.second);
   await interact(page, beach, 3110, 1610, 'Feel');
   await expect
     .poll(async () => (await saved(page)).collections.discoveryIds)

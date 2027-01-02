@@ -263,7 +263,7 @@ describe('SOUND static voice binding', () => {
 
   it('allows only exact fixed authored Pip short messages, never arbitrary text or wrong speakers', () => {
     const pipShort = SHORT_VOICE_BINDINGS.filter((item) => item.speakerId === 'character:pip');
-    expect(pipShort).toHaveLength(10);
+    expect(pipShort).toHaveLength(24);
     const catalogue = AUDIO_CATALOGUE;
     for (const item of pipShort) {
       const short = {
