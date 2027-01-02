@@ -4,32 +4,6 @@ import { worldDepthForY } from '../world/WorldDepth';
 
 const ROOT_NAME = 'wp18f-world-experience';
 
-function enhanceShellCove(scene: Phaser.Scene): void {
-  if (scene.children.getByName(`${ROOT_NAME}:shell-cove`)) {
-    return;
-  }
-
-  const anchor = scene.add.container(820, 790).setName(`${ROOT_NAME}:shell-cove`).setDepth(2.45);
-  const outerWater = scene.add
-    .ellipse(0, 15, 570, 300, 0x59bfd1, 0.94)
-    .setStrokeStyle(13, 0xf8edcf, 0.92);
-  const innerWater = scene.add.ellipse(18, 9, 435, 210, 0xa3e5e2, 0.54);
-  const foam = scene.add.ellipse(-18, 88, 380, 74, 0xfaf2d6, 0.5).setStrokeStyle(5, 0xffffff, 0.36);
-  anchor.add([outerWater, innerWater, foam]);
-
-  for (const [x, y, width, height, colour] of [
-    [535, 760, 180, 125, 0xa87875],
-    [615, 650, 145, 105, 0xbc8580],
-    [1035, 675, 175, 120, 0xa97979],
-    [1110, 795, 150, 110, 0xbc8980],
-  ] as const) {
-    scene.add
-      .ellipse(x, y, width, height, colour, 0.96)
-      .setStrokeStyle(4, 0x80676c, 0.66)
-      .setDepth(worldDepthForY(y, 0.08));
-  }
-}
-
 function enhanceWhisperingWoods(scene: Phaser.Scene): void {
   if (scene.children.getByName(`${ROOT_NAME}:whispering-woods`)) {
     return;
@@ -107,9 +81,7 @@ export class R65WorldExperiencePresentationManager {
     }
 
     for (const scene of this.game.scene.getScenes(true)) {
-      if (scene.scene.key === 'StarlightBeachScene') {
-        enhanceShellCove(scene);
-      } else if (scene.scene.key === 'WhisperingWoodsScene') {
+      if (scene.scene.key === 'WhisperingWoodsScene') {
         enhanceWhisperingWoods(scene);
       }
     }

@@ -92,3 +92,22 @@ it.each([
   getBrowserSaveService();
   expect(getMeadowPreviewService()).toBeNull();
 });
+
+it('lets a Beach visitor record progress without reading or writing the family save', async () => {
+  vi.stubEnv('DEV', false);
+  vi.stubGlobal(
+    'location',
+    new URL('https://review.everhorn.pages.dev/?diagnostics=1&visit=beach'),
+  );
+  const storage = { getItem: vi.fn(), setItem: vi.fn(), removeItem: vi.fn() };
+  vi.stubGlobal('localStorage', storage);
+  const { getBrowserSaveService } = await import('./browserSaveService');
+  const service = getBrowserSaveService();
+  const save = service.load();
+  if (!save) throw new Error('Missing Beach guest');
+  expect(save.world.flags['flag:beachcombing-ready']).toBeFalsy();
+  save.world.flags['flag:beachcombing-ready'] = true;
+  service.save(save);
+  expect(service.load()?.world.flags['flag:beachcombing-ready']).toBe(true);
+  for (const fn of Object.values(storage)) expect(fn).not.toHaveBeenCalled();
+});

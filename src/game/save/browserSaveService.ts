@@ -39,6 +39,7 @@ function createService(): SaveService {
     const tour =
       (query.get('visit') === 'homes' ||
         query.get('visit') === 'woods' ||
+        query.get('visit') === 'beach' ||
         query.get('visit') === 'brook') &&
       !query.has('scene');
     const coral = query.get('visit') === 'coral' && !query.has('scene');

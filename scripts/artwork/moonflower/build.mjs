@@ -12,6 +12,35 @@ async function streetLayout(scene) {
     optimizeDeps: { noDiscovery: true },
   });
   try {
+    if (scene === 'beach') {
+      const map = await server.ssrLoadModule('/src/game/world/StarlightBeachMap.ts');
+      const {
+        BEACH_BOARDWALKS: walks,
+        buildBoardwalkPlankSeams,
+        clipBoardwalkSeam,
+      } = await server.ssrLoadModule('/src/game/world/BeachTransportArt.ts');
+      const earlier = [];
+      const seams = [];
+      for (const { points, width } of walks) {
+        for (const { from, to, direction } of buildBoardwalkPlankSeams(points, width)) {
+          for (const seam of clipBoardwalkSeam(from, to, earlier))
+            seams.push({ ...seam, direction });
+        }
+        earlier.push(...points.slice(1).map((to, i) => ({ from: points[i], to, width })));
+      }
+      const { width, height, colliders } = map.STARLIGHT_BEACH_MAP;
+      return {
+        width,
+        height,
+        colliders,
+        walks,
+        seams,
+        coast: map.BEACH_COAST,
+        pools: map.BEACH_POOLS,
+        station: map.BEACH_STATION,
+        rails: map.BEACH_PIER_RAILS,
+      };
+    }
     if (scene === 'meadow') {
       const { RAINBOW_MEADOW_LAYOUT } = await server.ssrLoadModule(
         '/src/game/world/RainbowMeadowMap.ts',
@@ -47,14 +76,25 @@ try {
     });
   });
   await page.goto('http://art.local/');
-  for (const scene of ['glade', 'nook', 'interior', 'village', 'shops', 'salon', 'meadow']) {
+  for (const scene of [
+    'glade',
+    'nook',
+    'interior',
+    'village',
+    'shops',
+    'salon',
+    'meadow',
+    'beach',
+  ]) {
     if (process.argv[2] && process.argv[2] !== scene) continue;
     const palettes =
       scene === 'interior'
         ? (await import('../../../src/game/home/CottageFurnitureVariantCatalogue.ts'))
             .COTTAGE_PALETTES
         : {};
-    const layout = scene === 'village' || scene === 'meadow' ? await streetLayout(scene) : null;
+    const layout = ['village', 'meadow', 'beach'].includes(scene)
+      ? await streetLayout(scene)
+      : null;
     const decorations = [];
     if (scene === 'interior') {
       const { COTTAGE_DECORATION_PROFILES, getCottageDecorationVisualKind } = await import(

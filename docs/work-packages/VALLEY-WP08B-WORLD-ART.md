@@ -5,10 +5,10 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
-human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, positive Cottage and Sunbeam Village feedback, resident, wayfinding, shop and Meadow reviews, combined world review and separate release approval
+human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, positive Cottage and Sunbeam Village feedback, resident, wayfinding, shop, Meadow and Beach reviews, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering. Sunbeam Village atlas, scenery bounds, shop depth, gate collisions, garden, fountain repair, touch tour and player gait. Bakery and boutique displays, product art, sale, fitting, reflection direction, perspective, clipping at the rim, touch framing, preview isolation, oven motion, routing around stationary shopkeepers and return. Western Meadow terrain, off-camera drawing, windmill quest, pond, motion preferences, salon mirrors, hairstyle changes and preview isolation. Meadow turf, story props, picnic choices, race approach, sign supports, Disc play and practice, water, wading, falling water and isolated visits.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering. Sunbeam Village atlas, scenery bounds, shop depth, gate collisions, garden, fountain repair, touch tour and player gait. Bakery and boutique displays, product art, sale, fitting, reflection direction, perspective, clipping at the rim, touch framing, preview isolation, oven motion, routing around stationary shopkeepers and return. Western Meadow terrain, off-camera drawing, windmill quest, pond, motion preferences, salon mirrors, hairstyle changes and preview isolation. Meadow turf, story props, picnic choices, race approach, sign supports, Disc play and practice, water, wading, falling water and isolated visits. Beach exterior art, route markers, collision, shallow water, surf, return visits and the guest tour.
 ---
 
 # World art and interaction quality
@@ -47,9 +47,9 @@ A tick records owner visual approval only. Keep physical performance and product
 - [ ] **In review** [Sunbeam Bakery and Twinkle & Thread](#sunbeam-shops), interiors, counters, activities, purchase, mirror and return.
 - [ ] **Positive feedback** [Western Rainbow Meadow](#western-rainbow-meadow), path network, Sunbeam entrance, flower circle, petal patch, butterflies, Windmill Lookout approach and Rainbow Pond.
 - [ ] **Positive feedback** The Mane Attraction, frontage, salon, heart mirrors, style preview, purchase and return.
-- [ ] **In review** [Rainbow Meadow fairways and falls](#rainbow-meadow-fairways-and-falls), den, routes, story props, picnic hill, practice and match spaces, race approach, gorge, waterfall and Brook connection.
-- [ ] **Next** Starlight Beach, shore, Shell Cove, ferry, pier, residents, collecting and beach gates.
-- [ ] Arcade ground floor, cabinets, counters, prizes, vending and stairs. Upper floor and all six golf holes.
+- [ ] **Positive feedback** [Rainbow Meadow fairways and falls](#rainbow-meadow-fairways-and-falls), den, routes, story props, picnic hill, practice and match spaces, race approach, gorge, waterfall and Brook connection.
+- [ ] **In review** [Starlight Beach](#starlight-beach), shore, Shell Cove, dunes, pools, Moonlit Point, station, ferry, pier, residents, collecting, Arcade frontage and beach gates.
+- [ ] **Next** [Arcade ground floor](#arcade-walkthrough), cabinets, counters, prizes, vending and stairs. Upper floor and all six golf holes.
 - [ ] Coral paintings 1–10, individually, including the notebook, clues, found rings and replays. See the crop findings below.
 - [ ] Raceways, all four entrances and interiors including the Crystal Cup clubhouse. Review 16 course presentations, alternate modes, podiums and gate returns.
 - [ ] Nova tutorial, Rider Trial, Champions Welcome, Athletes Clubhouse, Victory Café, Unicart Showroom and cosmetics.
@@ -125,6 +125,38 @@ The pinned Phaser 4.2.1 Arcade shader compared an interpolated texture slot with
 - On the corrected production build the same 13 samples ranged from 3,055 to 3,063 with no WebGL errors. Use these counts for comparison on this renderer only. Inspect sprites on physical hardware too.
 - Both atlases stayed resident on return. No repeat atlas upload appeared in the WebGL trace. Other uploads on the Glade and Nook revisits totalled 81,311 and 24,709 pixels respectively.
 - Reran the production transition spec and all four Glade interaction tests after the correction. All five passed. Sunbeam, Meadow and Brook entries took 977.0, 476.8 and 795.2 ms in this run. The Sunbeam result is close to the unchanged 1,000 ms limit. Continue checking timing in CI and on a physical tablet.
+
+## Starlight Beach
+
+[Compare six matching views on a touch layout](evidence/wp08b-beach.jpg). Open the Everhorn draft preview with `/?diagnostics=1&visit=beach`. Choose from twelve starting points, try Sunset, then reload for a fresh visit. The guest save exists only on the preview page. There are no quest skips, granted tickets or changes to the normal save format.
+
+- Follow Driftwood Walk from the Woods. The planks meet at the existing joins and respect the original fast routes. Six signs and three pennants have solid feet. The illustrated rocks follow the existing obstructions. Check both directions through the gate.
+- At Shell Cove, Coral has a shell table beside her route. The tap area includes both the original position and the shells at the top of the table. Pick up the spiral and visit the other shell sites. Find the tiny crab, step into the shallows and back onto the dry walk. The pool banks are painted before the water so the neighbouring pools meet. Wet hoof rings replace the dry contact shadow. The surf and light glints respect reduced motion.
+- Walk through the ticket hall. Its clock roof and lettering fade together over the passage. The departure board still follows the ticket state. Visit the sandcastle entrance, walk the pier to the illuminated Arcade, inspect the island chart and check the closed ferry. Arcade interiors, race interiors, events and the Coral search paintings remain separate checklist rows.
+- One WebP sheet with 38 frames loads on first Beach entry. Rebuild with `node scripts/artwork/moonflower/build.mjs beach`. The painter reads the route, seam, rail, station, pool and coastline geometry from the game. The sheet adds 3,788,800 pixels, about 14.5 MiB at four bytes per pixel before any driver overhead. Repeat builds gave matching hashes. There is no new canvas upload per frame or change to the save reader, chunk ownership or performance budgets.
+- The first local Beach Cup sequence paused at the Race prompt after Shellby. An isolated rerun passed. Both modal closures in that test now respect the same 160 ms protection as the resident test and check that the underlying overlay or portrait has closed before pressing E. The timeouts and race assertions are unchanged.
+
+### Beach checks
+
+- The [Meadow run on f79a472b](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53269947937) initially missed the Meadow settled limit and timed out at Nova, Windmill Lookout and the portrait Maple sequence. The four passed locally on the original build. Only the failed groups were requested again.
+- Type checking, formatting, lint, architecture, 1,372 source tests, production build and static smoke passed locally. Startup 543.4 of 560 KiB gzip, largest lazy chunk 31.4 of 32 KiB gzip, 111 of 112 JS chunks. Beach artwork is 685 KiB compressed.
+- Walked into each of the six posts, checked wet and dry hooves at five positions and compared moving and reduced-motion surf in landscape and portrait Chromium touch emulation. The family save sentinel was unchanged. Physical tablet, final integrated CI and production approval remain open.
+
+### Rendering and movement
+
+Compared local production builds at 1024 by 768 with touch enabled. The earlier build is `f79a472b`. The four cameras follow a walk from Shell Cove and look at the pools, pier and station. The two return visits go through Title. Local measurements are diagnostic. The browser uses software rendering and the host is shared.
+
+- On the cove walk, Canvas fills fell from 2,785 to 114 on the sampled frame and outlines from 1,159 to 92. Across all four views the median time spent rendering went from 8.0 to 12.3 ms before to 4.0 to 5.0 ms after (60 frames per view). The pier p95 frame interval was 328 ms. With the test order reversed and 75 frames per view, the pier p95 was 51 ms. Median render time was lower in all four views again, but frame intervals include time outside the update and render steps.
+- In the matching software WebGL run the pier frame used 56 indexed draws and 865,326 reported buffer bytes, down from 98 and 3,470,250. The median pier render step fell from 42.7 to 16.4 ms. Full frame intervals still varied and were sometimes longer. Cold entry uploaded more pixels for the sheet. The repeat Beach entries used 128 texture calls and 105,908 source pixels each, down from 181 and 184,696. One sheet, one fetch, 276 scene objects and eight tweens on both returns.
+- The original production transition test passed. Meadow entry was 476 ms with a 178 ms hitch and 57.3 ms settled p95. Mobile movement and 30 Hz Continue passed. In Glade, constrained tablet walking recorded a 279 ms worst frame on the first run against 250 ms. The rerun passed with a 190 ms worst constrained walking frame, 176 ms for Gallop. The unconstrained comparison also had long frames. Keep the real device check open.
+- The 15-check local rerun passed including the physical Woods crossing, closed transport, ticket and train, Shoreline Surge, Star Dunes, movement on sand and wood, Coral and the Arcade return. The final touch change passed five checks including a tap on a painted shell to start the quest. Both verification and performance policy suites passed. This draft stays separate from Dot’s combined sound preview.
+
+### Arcade walkthrough
+
+[Two floors and the return to the pier](evidence/wp08b-arcade-audit.jpg). Entered by tapping the door on the Beach, inspected the lobby, tills, cabinet bays and vending machines, took the stairs in both directions, visited all six tee approaches and left by the pier door. Checked on an emulated 1024 by 768 tablet with a disposable visitor. The save marker survived. These are starting views for the next pass.
+
+- Keep the wide paths, central orientation, ticket balance and door positions. The flat carpet, repeated bay borders and thin cabinet silhouettes stand out on arrival. The counter needs a visible display. Keep each game recognisable beside its neighbours and give the three reels clear differences.
+- Keep the numbers and approach sides at each tee. The six greens need distinct detail tied to the actual obstacle at each hole. Keep the paths, top HUD, price information, companion route and downstairs landing clear. Check costs, prizes, vending, cabinet play, golf, return positions and both orientations before clearing these rows.
 
 ## Rainbow Meadow fairways and falls
 
