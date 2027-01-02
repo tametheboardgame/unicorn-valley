@@ -527,19 +527,19 @@ test.describe('Starlight Arcade touch play', () => {
     const shimmer = await visibleObject(page, overlay, 'exploration-hud-overlay-shimmer-label');
     expect(balance?.y).toBeGreaterThan(shimmer?.y ?? Infinity);
     const ground = STARLIGHT_ARCADE_STAIRS.ground;
-    // The old arcade allowed the unicorn through the back of the stairs.
-    // Start on the actual adjacent floor, then hold a real arrow through that
-    // former opening; verify the body stops before the stairwell.
-    await movePlayer(page, arcade, ground.x - 292, 214);
-    await page.keyboard.press('ArrowRight', { delay: 1100 });
+    // The previous diagnostic start at y=214 was on the painted bay partition,
+    // now genuinely sealed. Start on reachable lobby floor and approach the
+    // former left-side gap with real input (the separate flank test checks both).
+    await movePlayer(page, arcade, ground.x - 115, ground.y + 75);
+    await page.keyboard.press('ArrowUp', { delay: 1000 });
     const stopped = await page.evaluate((scene) => {
       const api = (
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
       return api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
     }, arcade);
-    expect(stopped?.x).toBeGreaterThan(ground.x - 280);
-    expect(stopped?.x).toBeLessThan(ground.x - 99);
+    expect(stopped?.y).toBeLessThan(ground.y + 70);
+    expect(stopped?.y).toBeGreaterThan(ground.y - 8);
     await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
     // Walk around the blocked stairwell to its actual front with the native
     // touchscreen, not a diagnostic reposition after the collision.
