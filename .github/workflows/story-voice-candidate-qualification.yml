@@ -1,0 +1,44 @@
+name: Everhorn exact story repair speech qualification
+on:
+  push:
+    branches: [agent/playthrough-story-voice-qa-20270102]
+    paths: [.github/workflows/story-voice-candidate-qualification.yml]
+permissions:
+  contents: read
+jobs:
+  exact-voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 80885fcd6dd5fb96f20a343ed825fecbae76cfbf
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: test "$(git rev-parse HEAD)" = 80885fcd6dd5fb96f20a343ed825fecbae76cfbf
+      - run: npm ci
+      - name: Exact media catalogue and architecture
+        run: |
+          npm run audio:catalogue:check
+          npm run architecture:check
+          npm run typecheck
+          npx biome format src/content/voiceBindings.ts src/content/voiceBindings.test.ts src/content/storyRepairVoiceBindings.test.ts src/generated/voiceCatalogue.ts tests/support/storyRepairVoice.ts tests/play/story-repair-pip-voice.spec.ts tests/play/sidequest-repair.spec.ts tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts docs/work-packages/SOUND-VOICE-STORY-REPAIR-ASSETS.json
+          npx vitest run src/content/voiceBindings.test.ts src/content/storyRepairVoiceBindings.test.ts
+      - run: npx playwright install --with-deps chromium
+      - name: Native repaired Pip captions and cancellation
+        run: npx playwright test tests/play/story-repair-pip-voice.spec.ts --reporter=line
+      - name: Native repaired cast and legacy feedback
+        if: '!cancelled()'
+        run: npx playwright test tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts tests/play/sidequest-repair.spec.ts --grep 'SOUND-04 (Pebble|Ripple|resident (Echo|Tansy|Skipper))|Pebble actual|Ripple visible|Tansy actual|Skipper real' --reporter=line
+      - name: Real Nova and Sunny restored captions, no stale clips
+        if: '!cancelled()'
+        run: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'Nova’s gate|Nova walks out|Clover’s real' --reporter=line
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: story-voice-qualification-failure
+          path: playtest-artifacts/results
+          retention-days: 2
