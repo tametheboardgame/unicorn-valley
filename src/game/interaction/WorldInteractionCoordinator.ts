@@ -409,7 +409,11 @@ export class WorldInteractionCoordinator {
         zone.on('pointerupoutside', release);
         state.directZones.set(target.id, zone);
       }
-      zone.setPosition(zoneX, zoneY).setVisible(true);
+      // An overlapping person or explicit action wins over a painted threshold.
+      zone
+        .setPosition(zoneX, zoneY)
+        .setDepth(target.activationMode === 'walk-through' ? 107 : 108)
+        .setVisible(true);
     }
 
     for (const [targetId, zone] of state.directZones) {

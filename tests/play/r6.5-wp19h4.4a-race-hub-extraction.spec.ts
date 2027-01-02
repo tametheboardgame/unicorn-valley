@@ -239,7 +239,7 @@ test('the Rainbow Run clubhouse has Daisy and a Cup display, and a Cup race exit
   } finally {
     await page.keyboard.up('ArrowUp');
   }
-  await interact(page, HUB, 'Rainbow Run Clubhouse');
+  await page.keyboard.press('ArrowUp', { delay: 500 });
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:interior');
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:daisy');
   await waitForNamedObject(page, HUB, 'rainbow-run-clubhouse:trophy');

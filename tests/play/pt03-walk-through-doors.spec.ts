@@ -19,7 +19,11 @@ test.use({ hasTouch: true, viewport: { width: 1180, height: 760 } });
 
 async function resume(
   page: Page,
-  locationId: 'location:moonflower-glade' | 'location:sunbeam-village',
+  locationId:
+    | 'location:moonflower-glade'
+    | 'location:sunbeam-village'
+    | 'location:rainbow-run-hub'
+    | 'location:crystal-cup-hub',
 ) {
   const save = createDefaultSave();
   save.profile.name = 'Door explorer';
@@ -35,7 +39,12 @@ async function resume(
   await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
   await waitForNamedObject(
     page,
-    locationId === 'location:moonflower-glade' ? GLADE : VILLAGE,
+    {
+      'location:moonflower-glade': GLADE,
+      'location:sunbeam-village': VILLAGE,
+      'location:rainbow-run-hub': 'RainbowRunEntryScene',
+      'location:crystal-cup-hub': 'CrystalCupEntryScene',
+    }[locationId],
     PLAYER,
   );
 }
@@ -180,3 +189,56 @@ test('Sunbeam bakery works from the normal village spawn using touchscreen door 
   await walk(page, 'ArrowDown', VILLAGE);
   await assertStableScene(page, VILLAGE);
 });
+
+for (const route of [
+  {
+    location: 'location:rainbow-run-hub',
+    hub: 'RainbowRunEntryScene',
+    plaza: 'rainbow-run-hub:clubhouse',
+    interior: 'rainbow-run-clubhouse:interior',
+    outside: 'RainbowMeadowScene',
+    entrance: { x: 1100, y: 960 },
+  },
+  {
+    location: 'location:crystal-cup-hub',
+    hub: 'CrystalCupEntryScene',
+    plaza: 'crystal-cup-hub:clubhouse',
+    interior: 'crystal-cup-clubhouse:interior',
+    outside: 'CrystalBrookScene',
+    entrance: { x: 900, y: 705 },
+  },
+] as const) {
+  test(
+    route.hub + ' physical clubhouse and plaza doors, reentry, Continue and departure',
+    async ({ page }) => {
+      test.setTimeout(90_000);
+      await resume(page, route.location);
+      await waitForNamedObject(page, route.hub, route.plaza);
+      await page.keyboard.down('ArrowUp');
+      try {
+        await waitForNamedObject(page, route.hub, route.interior);
+      } finally {
+        await page.keyboard.up('ArrowUp');
+      }
+      await assertStableScene(page, route.hub);
+      await page.keyboard.down('ArrowDown');
+      try {
+        await waitForNamedObject(page, route.hub, route.plaza);
+      } finally {
+        await page.keyboard.up('ArrowDown');
+      }
+      await waitForNamedObject(page, route.hub, route.plaza);
+      await assertStableScene(page, route.hub);
+      await tapWorldPoint(page, route.hub, route.entrance, true);
+      await waitForNamedObject(page, route.hub, route.interior);
+      await assertStableScene(page, route.hub);
+      // Save checkpoint belongs to the authoritative hub, not the restart data of its clubhouse.
+      await page.reload();
+      await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+      await waitForNamedObject(page, route.hub, route.plaza);
+      await walk(page, 'ArrowDown', route.outside);
+      await assertStableScene(page, route.outside);
+    },
+  );
+}

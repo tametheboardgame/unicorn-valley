@@ -91,7 +91,15 @@ async function openMeadowCup(page: Page): Promise<void> {
     await page.keyboard.press('KeyE', { delay: 120 });
   };
   await waitForNamedObject(page, MEADOW_HUB, 'world-player-unicorn');
-  await activateAt(RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach, 'Rainbow Run Clubhouse');
+  const entrance = RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach;
+  await setArcadeSpritePosition(
+    page,
+    MEADOW_HUB,
+    'world-player-unicorn',
+    entrance.x,
+    entrance.y + 90,
+  );
+  await page.keyboard.press('ArrowUp', { delay: 400 });
   await waitForNamedObject(page, MEADOW_HUB, 'rainbow-run-clubhouse:interior');
   const { x, y } = RAINBOW_RUN_CLUBHOUSE.records;
   await activateAt({ x, y: y + 30 }, 'Rainbow Meadow Cup');

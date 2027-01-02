@@ -7,12 +7,13 @@ export const WALK_THROUGH_DOOR_RADIUS = 34;
 
 export function createWalkThroughDoorTarget(
   target: Omit<InteractionTarget, 'activationMode' | 'interactionRadius'>,
+  radius = WALK_THROUGH_DOOR_RADIUS,
 ): InteractionTarget {
   return {
     ...target,
     actionKind: 'enter',
     activationMode: 'walk-through',
-    interactionRadius: WALK_THROUGH_DOOR_RADIUS,
+    interactionRadius: radius,
     worldAffordance: false,
   };
 }
