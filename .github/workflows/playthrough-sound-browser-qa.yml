@@ -1,0 +1,33 @@
+name: Progressed Adventure transfer rehearsal
+on:
+  push:
+    branches: [agent/playthrough-transfer-browser-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 34c4b8982b0c2630fca02bfe2bfed7bd019bf797
+      - name: Confirm exact reviewed test candidate
+        run: test "$(git rev-parse HEAD)" = "34c4b8982b0c2630fca02bfe2bfed7bd019bf797"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.23.2
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - name: Exact save transfer contracts
+        run: npm run typecheck && npm run architecture:check && npx vitest run src/game/save/AdventureTransfer.test.ts src/game/save/SaveService.test.ts
+      - run: npx playwright install chromium
+      - name: EH1B existing and progressed Adventure transfer
+        run: npx playwright test tests/play/r6-wp6.14-settings-pause-accessibility.spec.ts --grep 'transfer an adventure|a progressed Adventure transfers'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transfer-rehearsal-proof
+          path: playtest-artifacts
+          if-no-files-found: warn
+          retention-days: 7
