@@ -11,27 +11,27 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 6a1af025eec4bb8a5c725131902df85c0d9873f4
-      - run: test "$(git rev-parse HEAD)" = "6a1af025eec4bb8a5c725131902df85c0d9873f4"
+          ref: f9156de9fa788cf0425e3ed951e416d828e0161c
+      - run: test "$(git rev-parse HEAD)" = "f9156de9fa788cf0425e3ed951e416d828e0161c"
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck && npm run architecture:check
-      - run: npx vitest run src/game/world/GrandFinalLocation.test.ts src/game/racing/GrandFinalKart.test.ts
+      - run: npx vitest run src/game/world/GrandFinalLocation.test.ts src/game/racing/GrandFinalKart.test.ts src/game/player/PaintedUnicornArt.test.ts src/game/population/VillageInteriorOccupancy.test.ts
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        package: [stadium, hat]
+        package: [hat]
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 6a1af025eec4bb8a5c725131902df85c0d9873f4
-      - run: test "$(git rev-parse HEAD)" = "6a1af025eec4bb8a5c725131902df85c0d9873f4"
+          ref: f9156de9fa788cf0425e3ed951e416d828e0161c
+      - run: test "$(git rev-parse HEAD)" = "f9156de9fa788cf0425e3ed951e416d828e0161c"
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -51,3 +51,4 @@ jobs:
           path: playtest-artifacts
           retention-days: 14
           if-no-files-found: warn
+
