@@ -1,5 +1,6 @@
 import { withDedicatedInteractionAudio } from '../audio/SemanticSfx';
 import { meadowPicture, meadowMotion } from './MeadowArt';
+import { bindAmbientMotion, butterflyMotionPose } from './AmbientWorldMotion';
 import Phaser from 'phaser';
 import {
   BREEZE_WINDMILL_QUEST_ID,
@@ -523,12 +524,40 @@ export class MeadowDepthWorldManager {
     for (let index = 0; index < 5; index += 1) {
       const butterflyX = centre.x - 80 + index * 40;
       const butterflyY = centre.y + Math.sin(index * 1.4) * 28;
-      objects.push(
-        meadowPicture(scene, butterflyX, butterflyY, 'butterfly-' + index)
-          .setAngle(24 * Math.sin(index * 2 - 0.6))
-          .setDepth(worldDepthForY(butterflyY, 0.06))
-          .setName(index === 0 ? 'meadow-depth:butterfly-parade-physical' : ''),
+      const angle = 24 * Math.sin(index * 2 - 0.6);
+      const butterfly = meadowPicture(scene, butterflyX, butterflyY, 'butterfly-' + index)
+        .setAngle(angle)
+        .setDepth(worldDepthForY(butterflyY, 0.06))
+        .setName(
+          index === 0
+            ? 'meadow-depth:butterfly-parade-physical'
+            : 'meadow-depth:butterfly-' + index,
+        );
+      bindAmbientMotion(
+        scene,
+        butterfly,
+        {
+          left: butterflyX - 65,
+          right: butterflyX + 65,
+          top: butterflyY - 55,
+          bottom: butterflyY + 55,
+        },
+        (elapsed) => {
+          const pose = butterflyMotionPose(elapsed, index);
+          butterfly
+            .setPosition(butterflyX + pose.x, butterflyY + pose.y)
+            .setAngle(angle + pose.angle)
+            .setScale(pose.wing, 1)
+            .setDepth(worldDepthForY(butterflyY + pose.y, 0.06));
+        },
+        () =>
+          butterfly
+            .setPosition(butterflyX, butterflyY)
+            .setAngle(angle)
+            .setScale(1)
+            .setDepth(worldDepthForY(butterflyY, 0.06)),
       );
+      objects.push(butterfly);
     }
   }
 

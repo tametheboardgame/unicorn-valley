@@ -60,6 +60,7 @@ import {
   selectRaceCourse,
 } from '../racing/RaceCourse';
 import { showRaceCupVictory } from '../racing/RaceCupVictory';
+import { competitivePodiumAnnouncement } from '../racing/PodiumAnnouncer';
 import {
   MEADOW_RACE_DIFFICULTY,
   resolveRacePlayerTuning,
@@ -1020,6 +1021,7 @@ export class RaceScene extends Phaser.Scene {
         .join('   ·   '),
       rewardLines.join('\n'),
       [{ label: 'Back to ' + this.returnDestinationLabel() }, { label: 'Race again' }],
+      competitivePodiumAnnouncement(standings, sandbox ? 'practice' : 'race'),
     );
   }
 

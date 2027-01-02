@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { BEACHCOMBING_NOTEBOOK } from '../../src/game/world/StarlightBeachMap';
 import {
   clickNamedObject,
   dragNamedObjectTo,
@@ -172,7 +173,13 @@ test('portrait phone can read and complete Coral beachcombing through large comp
   await setArcadeSpritePosition(page, 'WhisperingWoodsScene', 'world-player-unicorn', 3180, 1690);
   await waitForScene(page, 'StarlightBeachScene');
   await waitForNamedObject(page, 'StarlightBeachScene', 'wp14-activity-entry:coral-beachcombing');
-  await setArcadeSpritePosition(page, 'StarlightBeachScene', 'world-player-unicorn', 1210, 1490);
+  await setArcadeSpritePosition(
+    page,
+    'StarlightBeachScene',
+    'world-player-unicorn',
+    BEACHCOMBING_NOTEBOOK.x,
+    BEACHCOMBING_NOTEBOOK.y,
+  );
   await page.waitForTimeout(120);
   await page.keyboard.press('e');
   await waitForScene(page, 'CoralBeachcombingActivityScene');

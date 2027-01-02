@@ -16,6 +16,7 @@ import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRende
 import type { UnicornProductionPose } from '../player/UnicornProductionArt';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
+import { competitivePodiumAnnouncement } from '../racing/PodiumAnnouncer';
 import { applyPaintedRacePlayerPose } from '../racing/PaintedRaceRacers';
 import { createR65RacePresentation, loadRaceKit, raceSparkle } from '../racing/R65RacePresentation';
 import {
@@ -612,6 +613,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
         .filter(Boolean)
         .join('\n'),
       [{ label: 'Back to Race Hub' }],
+      competitivePodiumAnnouncement(this.getCurrentStandings()),
     );
   }
 

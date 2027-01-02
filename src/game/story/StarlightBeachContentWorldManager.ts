@@ -1,6 +1,4 @@
-import { LegacyNpcSpeech, npcFeedbackDuration } from '../audio/LegacyNpcSpeech';
 import Phaser from 'phaser';
-import { sunriseSpiral } from '../visual/SunriseSpiralArt';
 import {
   BEACH_RACE_ROUTE_READY_FLAG,
   BEACHCOMBING_BASICS_DISCOVERY_ID,
@@ -15,6 +13,7 @@ import {
   SHELL_STORY_CIRCLE_DISCOVERY_ID,
   SKIPPER_WIND_STORY_ACTIVE_FLAG,
 } from '../../content/r65StarlightBeach';
+import { LegacyNpcSpeech, npcFeedbackDuration } from '../audio/LegacyNpcSpeech';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { DiscoveryService } from '../discovery/DiscoveryService';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
@@ -24,6 +23,9 @@ import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveGame } from '../save/saveSchema';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
+import { sunriseSpiral } from '../visual/SunriseSpiralArt';
+import { createBeachcombingSupplyProp } from '../world/BeachcombingWorldProps';
+import { BEACHCOMBING_BASKET } from '../world/StarlightBeachMap';
 import { worldDepthForY } from '../world/WorldDepth';
 import { SKIPPER_WIND_LINES, talkToSkipperWind } from './SkipperWindStory';
 
@@ -132,9 +134,7 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     actionLabel: 'Beachcomb',
     actionKind: 'start',
     icon: '🔎',
-    x: 1210,
-    y: 1320,
-    radius: 128,
+    ...BEACHCOMBING_BASKET,
     isAvailable: (save) => save.world.flags[BEACHCOMBING_READY_FLAG] === true,
   },
   {
@@ -213,6 +213,16 @@ export class StarlightBeachContentWorldManager {
     };
 
     for (const definition of BEACH_CONTENT_POINTS) {
+      if (definition.id === 'beachcombing-basket') {
+        const container = createBeachcombingSupplyProp(
+          scene,
+          definition,
+          `beach-content:${definition.id}`,
+          false,
+        );
+        state.points.push({ definition, container });
+        continue;
+      }
       const plate = scene.add.circle(0, 0, 30, 0xfff3bd, 0.18).setStrokeStyle(2, 0xffffff, 0.28);
       const icon =
         definition.id === 'coral-story-table' || definition.id === 'shell-story-display'

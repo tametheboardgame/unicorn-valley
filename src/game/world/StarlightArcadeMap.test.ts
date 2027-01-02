@@ -12,6 +12,7 @@ import {
   arcadeBayWalls,
   arcadeLanding,
   CLOUD_CLAW_CABINET,
+  CROSSING_CABINET,
   PEARL_PITCH_CABINET,
   PIER_PUCK_CABINET,
   STARLIGHT_ARCADE_BAYS,
@@ -24,7 +25,6 @@ import {
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_ARCADE_VISITORS,
   STARLIGHT_GOLF_HOLES,
-  STARLIGHT_MAZE_CHART,
   STARLIGHT_PRIZE_COUNTER,
   STARLIGHT_REELS_CABINETS,
 } from './StarlightArcadeMap';
@@ -127,7 +127,7 @@ describe('Starlight Arcade', () => {
         expect(Math.hypot(approach.x - visitor.x, approach.y - visitor.y)).toBeGreaterThan(90);
       }
     }
-    for (const fixture of [...STARLIGHT_ARCADE_VENDING, STARLIGHT_MAZE_CHART]) {
+    for (const fixture of STARLIGHT_ARCADE_VENDING) {
       expect(isPointBlocked(fixture, room.colliders)).toBe(true);
       const approach = { x: fixture.x, y: fixture.y + fixture.height / 2 + 40 };
       expect(findClickNavigationPath(room, room.playerSpawn, approach).at(-1)).toEqual(approach);
@@ -146,6 +146,27 @@ describe('Starlight Arcade', () => {
         visitor.id,
       ).toEqual(visitor.approach);
     }
+  });
+
+  it('replaces the Moon Map with a reachable, always physical Crossing cabinet in the Maze Nook', () => {
+    const room = STARLIGHT_ARCADE_MAP;
+    const maze = STARLIGHT_ARCADE_BAYS.ground.find((bay) => bay.id === 'maze')!;
+    const cabinet = CROSSING_CABINET;
+    expect(cabinet.display.x).toBe(400);
+    expect(cabinet.display.y).toBeGreaterThan(maze.y);
+    expect(cabinet.display.x).toBeLessThan(maze.x + maze.width);
+    expect(room.colliders.some((c) => c.id === 'moonlight-chart')).toBe(false);
+    expect(isPointBlocked({ x: 1140, y: 920 }, room.colliders, 38)).toBe(false);
+    expect(isPointBlocked(cabinet.display, room.colliders)).toBe(true);
+    expect(isPointBlocked(cabinet.approach, room.colliders, 38)).toBe(false);
+    expect(findClickNavigationPath(room, room.playerSpawn, cabinet.approach).at(-1)).toEqual(
+      cabinet.approach,
+    );
+    const mazeGame = STARLIGHT_ARCADE_CABINETS.find((c) => c.id === 'moonlight-maze')!;
+    expect(isPointBlocked(mazeGame.approach, room.colliders, 38)).toBe(false);
+    expect(findClickNavigationPath(room, cabinet.approach, mazeGame.approach).at(-1)).toEqual(
+      mazeGame.approach,
+    );
   });
 
   it('sets out exactly three numbered holes on each side of the aisle', () => {

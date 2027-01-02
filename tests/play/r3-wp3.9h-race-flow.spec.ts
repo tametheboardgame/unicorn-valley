@@ -120,6 +120,18 @@ test('Sunrise Sprint finish controls remain clickable after the result panel app
   );
 
   const finished = await getSnapshot(page);
+  const captions =
+    finished.scenes
+      .find(({ key }) => key === 'RaceScene')
+      ?.objects.filter(({ name, visible }) => name === 'race-announcer-caption' && visible) ?? [];
+  expect(captions).toHaveLength(1);
+  expect(captions[0].text).toMatch(/Announcer: .*Winner: .* · Your place: [1-4](st|nd|rd|th)/s);
+  const position = finished.scenes
+    .find(({ key }) => key === 'RaceScene')
+    ?.objects.find(({ text }) => text?.startsWith('You finished '))?.text;
+  expect(captions[0].text).toContain(
+    position?.replace('You finished ', 'Your place: ').replace('!', '') ?? 'never absent',
+  );
   const exit = finished.scenes
     .find(({ key }) => key === 'RaceScene')
     ?.objects.find(({ name }) => name === 'race-finish-exit-zone');

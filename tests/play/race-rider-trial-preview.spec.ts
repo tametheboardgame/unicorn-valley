@@ -371,6 +371,13 @@ test('a Meadow trail Cup win from the clubhouse board returns automatically to t
   await waitForNamedObject(page, RIDER, 'race-cup-victory');
   await waitForNamedObject(page, RIDER, 'race-cup-victory-trophy');
   await waitForNamedObject(page, RIDER, 'race-cup-victory-medallist:You');
+  const ceremony = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  expect(
+    ceremony?.objects.filter(({ name, visible }) => name === 'race-announcer-caption' && visible),
+  ).toHaveLength(1);
+  expect(ceremony?.objects.find(({ name }) => name === 'race-announcer-caption')?.text).toMatch(
+    /Cup winner(s)?: You/,
+  );
   await expect
     .poll(async () => {
       const race = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
@@ -400,6 +407,7 @@ test('a Meadow trail Cup win from the clubhouse board returns automatically to t
   await openMeadowCup(page);
   await waitForNamedObject(page, MEADOW_HUB, 'rainbow-cup-podium:You');
   const hub = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === MEADOW_HUB);
+  expect(hub?.objects.some(({ name }) => name === 'race-announcer-caption')).toBe(false);
   expect(hub?.objects.find(({ name }) => name === 'rainbow-cup-points:You')?.text).toBe('1.  You');
   expect(hub?.objects.find(({ name }) => name === 'rainbow-cup-score:You')?.text).toBe('19 pts');
 });

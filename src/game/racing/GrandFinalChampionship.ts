@@ -6,6 +6,7 @@ import { getUnicornProductionTextureKey } from '../player/UnicornProductionArt';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
 import { getGrandFinalStandings, type GrandFinalRun } from './GrandFinalRun';
 import { paintedRacerKey } from './PaintedRaceRacers';
+import { competitivePodiumAnnouncement, mountPodiumAnnouncement } from './PodiumAnnouncer';
 import { createRacePlate, RACE_CUP_VICTORY_ACTIVE, RACE_RACER_DISPLAY } from './RaceInterface';
 
 const FESTIVAL_COLOURS = [0xffd780, 0xe9a1d4, 0x96dce8, 0xbfa7ef, 0xafe0a2] as const;
@@ -155,6 +156,26 @@ export function showGrandFinalChampionship(
   root.add(trophy);
 
   const standings = getGrandFinalStandings(run);
+  const announcement = competitivePodiumAnnouncement(
+    standings.map(({ racer, place }) => ({
+      name: racer.name,
+      place,
+      isPlayer: racer.id === 'player',
+      finished: racer.finishTimeSeconds !== null,
+    })),
+    worldRewards ? 'grand-final' : 'practice',
+  );
+  if (announcement)
+    root.add(
+      createUiText(scene, 640, 242, `Announcer: ${announcement.speech} · ${announcement.result}`, {
+        color: '#ffdf9e',
+        fontSize: '16px',
+        align: 'center',
+        backgroundColor: '#341c4f',
+      })
+        .setOrigin(0.5)
+        .setName('race-announcer-caption'),
+    );
   const medallists = [2, 1, 3].map((place, index) => {
     const racer = standings[place - 1].racer;
     const winner = place === 1;
@@ -326,6 +347,7 @@ export function showGrandFinalChampionship(
   const audio = getVerticalSliceAudio();
   audio.enterScene('RaceScene', false);
   audio.playSfx('quest-complete');
+  mountPodiumAnnouncement(scene, root, announcement);
   root.once('destroy', () => {
     scene.data.remove(RACE_CUP_VICTORY_ACTIVE);
     globalThis.removeEventListener('keydown', onKey, true);

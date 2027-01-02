@@ -238,7 +238,7 @@ export const STARLIGHT_ARCADE_VISITORS = [
 ] as const;
 export const STARLIGHT_ARCADE_BENCHES = [
   { id: 'skill-seat', x: 354, y: 1306, width: 178, height: 61 },
-  { id: 'maze-seat', x: 410, y: 467, width: 152, height: 59 },
+  { id: 'maze-seat', x: 410, y: 492, width: 152, height: 59 },
   { id: 'foyer-seat', x: 2260, y: 1490, width: 212, height: 61 },
 ] as const;
 
@@ -268,14 +268,6 @@ export function arcadeVendingApproach(
 ): MapPoint {
   return { x: machine.x, y: machine.y + machine.height / 2 + 40 };
 }
-
-export const STARLIGHT_MAZE_CHART = {
-  id: 'moonlight-chart',
-  x: 400,
-  y: 282,
-  width: 152,
-  height: 84,
-} as const;
 
 export const STARLIGHT_ARCADE_GAME_BAYS = [
   {
@@ -322,8 +314,10 @@ export const STARLIGHT_ARCADE_GAME_BAYS = [
 export const CROSSING_CABINET = {
   id: 'critter-crossing',
   title: 'Critter Crossing',
-  display: { x: 1140, y: 920, width: 190, height: 112 },
-  approach: { x: 1140, y: 1076 },
+  // The former decorative Moon Map stood here in the Maze Nook. The cabinet
+  // fills that bay, not the central circulation aisle; its foot stays below the wall.
+  display: { x: 400, y: 320, width: 190, height: 112 },
+  approach: { x: 400, y: 420 },
 } as const;
 export const STARLIGHT_ARCADE_CABINETS = [
   CROSSING_CABINET,
@@ -365,7 +359,6 @@ export const STARLIGHT_ARCADE_MAP: TraversalMapDefinition = {
     ...STARLIGHT_ARCADE_CABINETS.map(({ id, display }) => ({ id, ...display })),
     ...STARLIGHT_ARCADE_BENCHES,
     ...STARLIGHT_ARCADE_VENDING,
-    STARLIGHT_MAZE_CHART,
     { id: STARLIGHT_PRIZE_COUNTER.id, ...STARLIGHT_PRIZE_COUNTER.display },
   ],
 };

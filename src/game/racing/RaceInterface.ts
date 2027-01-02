@@ -4,6 +4,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { UI_DESIGN_TOKENS } from '../ui/UiDesignSystem';
 import { createGlossPlate as createRacePlate } from '../ui/UiGlossPlate';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
+import { mountPodiumAnnouncement, type PodiumAnnouncement } from './PodiumAnnouncer';
 
 export {
   createCharacterNameTag as createRaceNameTag,
@@ -379,6 +380,7 @@ export function raceResult(
   summary: string,
   detail: string,
   actions: readonly FinishAction[],
+  announcement: PodiumAnnouncement | null = null,
 ) {
   const text = (y: number, value: string, size: number, colour = '#fff8ed', width = 570) =>
     createUiText(scene, 0, y, value, {
@@ -390,7 +392,15 @@ export function raceResult(
     }).setOrigin(0.5);
   const rewards = text(0, detail, 18, '#f5e4ff').setName('race-finish-rewards');
   const line = text(0, summary, 22);
-  const extra = Math.max(0, rewards.height - 30) + Math.max(0, line.height - 34);
+  const announcer = announcement
+    ? text(0, `Announcer: ${announcement.speech}\n${announcement.result}`, 17, '#ffdf9e').setName(
+        'race-announcer-caption',
+      )
+    : null;
+  const extra =
+    Math.max(0, rewards.height - 30) +
+    Math.max(0, line.height - 34) +
+    (announcer ? announcer.height + 12 : 0);
   const centre = 350 - extra / 2;
   const root = createRacePlate(scene, 640, centre, 642, 394 + extra, 'plum')
     .setDepth(150)
@@ -399,6 +409,10 @@ export function raceResult(
   line.y = 264 - extra - centre + Math.max(0, line.height - 34) / 2;
   rewards.y = 327 - Math.max(0, rewards.height - 30) / 2 - centre;
   root.add([headline, line, rewards]);
+  if (announcer) {
+    announcer.y = line.y + line.height / 2 + 9 + announcer.height / 2;
+    root.add(announcer);
+  }
   for (const side of [-1, 1]) {
     if (headline.width < 484)
       root.add(text(headline.y, '✦', 32, '#ffd783').setX(side * (headline.width / 2 + 38)));
@@ -429,6 +443,7 @@ export function raceResult(
   setRaceDeck(scene, false);
   scene.data.set(RACE_RESULTS_ACTIVE, true);
   root.once('destroy', () => scene.data.remove(RACE_RESULTS_ACTIVE));
+  mountPodiumAnnouncement(scene, root, announcement);
   if (!isReducedMotionEnabled())
     scene.tweens.add({ targets: root.setAlpha(0), alpha: 1, duration: 185 });
   return root;
