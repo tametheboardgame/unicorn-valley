@@ -12,13 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 7d340e18c6b923bf85247458da0f96b65dd0436e
+          ref: ddea76c0867a9574482e856a2269a54da68e0f3f
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: |
-          test "$(git rev-parse HEAD)" = 7d340e18c6b923bf85247458da0f96b65dd0436e
+          test "$(git rev-parse HEAD)" = ddea76c0867a9574482e856a2269a54da68e0f3f
           npm ci
       - name: Static exact binding and architecture
         run: |
