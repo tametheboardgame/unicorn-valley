@@ -26,7 +26,8 @@ import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
-import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
+import { commitNovaRaceHub, getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
+import { NOVA_STORY_COPY } from '../story/NovaStoryCopy';
 import { startNovaConversation } from '../story/WorldStoryConversations';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { createNovaPresentationSprite, NOVA_RACE_TINT } from '../visual/NovaPresentation';
@@ -260,9 +261,7 @@ export class RainbowRunEntryScene extends Phaser.Scene {
   }
 
   private createRaceGateInteraction(save: SaveGame, tutorial: boolean): InteractionTarget {
-    const canRace = tutorial
-      ? getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]) === 'ready-to-race'
-      : isSunriseSprintUnlocked(save);
+    const canRace = tutorial ? this.canStartTutorial(save) : isSunriseSprintUnlocked(save);
     return {
       id: tutorial ? 'interaction:race-hub-nova-start' : 'interaction:race-hub-start',
       label: tutorial ? 'Nova’s First Run' : 'Sunrise Sprint',
@@ -279,8 +278,6 @@ export class RainbowRunEntryScene extends Phaser.Scene {
   private startRace(tutorial: boolean): void {
     const saveService = getBrowserSaveService();
     const save = saveService.load() ?? saveService.createNewGame();
-    const phase = getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]);
-
     if (!tutorial && isSunriseSprintUnlocked(save)) {
       void launchRainbowRunRace(this, {
         courseId: SUNRISE_SPRINT_RACE_ID,
@@ -293,7 +290,8 @@ export class RainbowRunEntryScene extends Phaser.Scene {
       return;
     }
 
-    if (tutorial && phase === 'ready-to-race') {
+    if (tutorial && this.canStartTutorial(save)) {
+      commitNovaRaceHub(saveService);
       this.scene.start('NovaTutorialRaceScene');
       return;
     }
@@ -303,6 +301,15 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         ? 'You’ve finished Nova’s First Run. Try Sunrise Sprint at the gold gate.'
         : getNovaRaceClue(save);
     getWorldFeedbackPresenter(this).showGuidance(hint);
+  }
+
+  private canStartTutorial(save: SaveGame): boolean {
+    return (
+      !isSunriseSprintUnlocked(save) &&
+      getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]) === 'ready-to-race' &&
+      new CoreNpcPresenceService(getBrowserSaveService()).resolve(NOVA_CHARACTER_ID)?.area ===
+        'rainbow-run-hub'
+    );
   }
 
   private createClubhouseInteractions(): readonly InteractionTarget[] {
@@ -350,10 +357,20 @@ export class RainbowRunEntryScene extends Phaser.Scene {
 
   private talkToHost(host: (typeof HUB_HOSTS)[HubHostArea]): void {
     const saveService = getBrowserSaveService();
-    const scorecard = getRainbowCupPoints(
-      saveService.load() ?? saveService.createNewGame(),
-      'meadow',
-    );
+    const save = saveService.load() ?? saveService.createNewGame();
+    const novaArea = new CoreNpcPresenceService(saveService).resolve(NOVA_CHARACTER_ID)?.area;
+    if (novaArea === 'picnic-hill' || novaArea === 'moonflower-cottage') {
+      getWorldConversationPresenter().startShort(
+        this,
+        host.resident.id,
+        host.resident.name,
+        novaArea === 'picnic-hill'
+          ? NOVA_STORY_COPY.picnicHostHint
+          : NOVA_STORY_COPY.cottageHostHint,
+      );
+      return;
+    }
+    const scorecard = getRainbowCupPoints(save, 'meadow');
     const [first, second] = scorecard.standings;
     let current = 'The Cup standings will start once you finish your first event.';
     if (first && scorecard.stageCount > 0) {

@@ -3,7 +3,7 @@ import { SUNRISE_SPRINT_RACE_ID } from '../../content/r3RaceIds';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { PETAL_PARADE_RACE_ID } from '../../content/r65RaceExpansion';
 import type { SaveGame } from '../save/saveSchema';
-import { getNovaFirstRacePhase } from '../story/NovaFirstRaceStory';
+import { getNovaFirstRacePhase, hasFinishedSunriseSprint } from '../story/NovaFirstRaceStory';
 import { resolveNovaPresence } from '../world/CoreNpcPresenceService';
 
 export type CrystalCascadeUnlockReason = 'unlocked' | 'finish-sunrise-sprint' | 'finish-nova-story';
@@ -28,10 +28,14 @@ export function isSunriseSprintUnlocked(save: SaveGame): boolean {
 }
 
 export function getNovaRaceClue(save: SaveGame): string {
-  const location =
-    resolveNovaPresence(save, null).area === 'picnic-hill'
-      ? 'on Picnic Hill in Rainbow Meadow'
-      : 'left of the clubhouse at Rainbow Run Race Hub';
+  const location = 'left of the clubhouse at Rainbow Run Race Hub';
+  if (hasFinishedSunriseSprint(save))
+    return 'Sunrise Sprint is complete. Explore the other Meadow races or Crystal Cup Raceway.';
+  if (isSunriseSprintUnlocked(save))
+    return 'Start Sunrise Sprint at the gold gate at Rainbow Run Race Hub.';
+  if (resolveNovaPresence(save, null).area === 'picnic-hill') {
+    return 'Talk to Nova on Picnic Hill in Rainbow Meadow and ask her to meet you at the race hub.';
+  }
   const phase = getNovaFirstRacePhase(save.quests.byQuestId[NOVA_FIRST_RACE_QUEST_ID]);
   if (phase === 'result-ready') {
     return `Tell Nova how your first race went. Find her ${location}.`;

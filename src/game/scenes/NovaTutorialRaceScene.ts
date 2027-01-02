@@ -67,15 +67,9 @@ import {
 } from '../racing/RaceRun';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
-import { recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
+import { commitNovaRaceHub, recordNovaFirstRaceResult } from '../story/NovaFirstRaceStory';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { ensureNovaRaceTexture, NOVA_RACE_TINT } from '../visual/NovaPresentation';
-import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from '../world/CoreNpcPresenceService';
-import {
-  RAINBOW_MEADOW_LAYOUT,
-  RAINBOW_MEADOW_LOCATION_ID,
-  setRainbowMeadowPlayerSpawn,
-} from '../world/RainbowMeadowMap';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
 const COURSE = NOVA_TUTORIAL_RAINBOW_RUN_COURSE;
@@ -573,9 +567,7 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
   }
 
   private createExitButton(): void {
-    addRaceBackControl(this, this.isNovaAtPicnic() ? 'Picnic Hill' : 'Race Hub', () =>
-      this.exitRace(),
-    );
+    addRaceBackControl(this, 'Race Hub', () => this.exitRace());
   }
 
   private showRaceStatus(message: string): void {
@@ -610,29 +602,16 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
       [ribbonText, reward ? earningsLabel(reward.shimmersEarned, reward.firstWin) : '']
         .filter(Boolean)
         .join('\n'),
-      [{ label: this.isNovaAtPicnic() ? 'Back to Picnic Hill' : 'Back to Race Hub' }],
+      [{ label: 'Back to Race Hub' }],
     );
   }
 
   public exitRace(): void {
     const saveService = getBrowserSaveService();
-    if (this.isNovaAtPicnic()) {
-      const { x, y } = RAINBOW_MEADOW_LAYOUT.picnicHill.nova;
-      setRainbowMeadowPlayerSpawn({ x: x + 100, y: y - 70 });
-      saveLocationCheckpoint(saveService, RAINBOW_MEADOW_LOCATION_ID);
-      this.scene.start('RainbowMeadowScene');
-      return;
-    }
+    commitNovaRaceHub(saveService);
 
     setRaceGateReturnSpawn(COURSE.id, 'RainbowRunEntryScene');
     saveLocationCheckpoint(saveService, RAINBOW_RUN_HUB_LOCATION_ID);
     this.scene.start('RainbowRunEntryScene', {});
-  }
-
-  private isNovaAtPicnic(): boolean {
-    return (
-      new CoreNpcPresenceService(getBrowserSaveService()).resolve(NOVA_CHARACTER_ID)?.area ===
-      'picnic-hill'
-    );
   }
 }
