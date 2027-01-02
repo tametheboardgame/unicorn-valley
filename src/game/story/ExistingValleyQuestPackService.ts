@@ -22,6 +22,7 @@ import { DiscoveryService } from '../discovery/DiscoveryService';
 import { type GameEventMap, type TypedEventBus, gameEventBus } from '../events/GameEventBus';
 import { getQuestStepId, type QuestEngine } from '../quests/QuestEngine';
 import type { SaveService } from '../save/SaveService';
+import type { QuestProgress } from '../save/saveSchema';
 
 export type NoFinishLandmark = 'pond' | 'picnic' | 'windmill';
 
@@ -41,6 +42,26 @@ const NO_FINISH_STEP_BY_LANDMARK = {
   picnic: 2,
   windmill: 3,
 } as const satisfies Record<NoFinishLandmark, number>;
+
+export function getNoFinishLineHint(progress: QuestProgress): string {
+  if (progress.status === 'completed') {
+    return 'The untimed friendship route is always open now.';
+  }
+  const step = progress.currentStepId;
+  if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 0)) {
+    return 'Show Clover’s card to Nova at Rainbow Run Race Hub before following the markers. If she is visiting your cottage, say hello there first.';
+  }
+  if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 1)) {
+    return 'The first untimed marker curls around Rainbow Pond.';
+  }
+  if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 2)) {
+    return 'The second marker waits high on Picnic Hill.';
+  }
+  if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 3)) {
+    return 'The last marker waits beneath Windmill Lookout.';
+  }
+  return 'The route is complete. Tell Nova at Rainbow Run Race Hub what you noticed. If she is visiting your cottage, say hello there first.';
+}
 
 export class ExistingValleyQuestPackService {
   private readonly discoveries: DiscoveryService;
@@ -262,24 +283,7 @@ export class ExistingValleyQuestPackService {
   }
 
   private noFinishHint(): string {
-    const progress = this.quests.getProgress(NOVA_NO_FINISH_LINE_QUEST_ID);
-    if (progress.status === 'completed') {
-      return 'The untimed friendship route is always open now.';
-    }
-    const step = progress.currentStepId;
-    if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 0)) {
-      return 'Show Clover’s card to Nova at Rainbow Run Race Hub before following the markers. If she is visiting your cottage, say hello there first.';
-    }
-    if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 1)) {
-      return 'The first untimed marker curls around Rainbow Pond.';
-    }
-    if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 2)) {
-      return 'The second marker waits high on Picnic Hill.';
-    }
-    if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 3)) {
-      return 'The last marker waits beneath Windmill Lookout.';
-    }
-    return 'The route is complete. Tell Nova at Rainbow Run Race Hub what you noticed. If she is visiting your cottage, say hello there first.';
+    return getNoFinishLineHint(this.quests.getProgress(NOVA_NO_FINISH_LINE_QUEST_ID));
   }
 
   private oddStoneHint(): string {

@@ -27,7 +27,6 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
   private story: HollowTreeStoryService | null = null;
   private discoveryService: DiscoveryService | null = null;
   private readonly furniture: { picture: Picture; y: number }[] = [];
-  private readonly chimes: Picture[] = [];
   private readonly mushrooms: Picture[] = [];
   private playerSprite?: Phaser.Physics.Arcade.Sprite;
   private heartGlow?: Picture;
@@ -100,15 +99,6 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
         result: { type: 'message', title: 'Old Shelf', message: '' },
       },
       {
-        id: 'interaction:hollow-tree-root-chimes',
-        directArea: { width: 136, height: 158, offsetY: -16 },
-        label: 'Root chimes',
-        actionLabel: 'Listen',
-        position: { x: 635, y: 210 },
-        interactionRadius: 125,
-        result: { type: 'message', title: 'Root Chimes', message: '' },
-      },
-      {
         id: 'interaction:hollow-tree-mushrooms',
         label: 'Tiny mushroom ring',
         actionLabel: 'Say hello',
@@ -148,13 +138,8 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
       this.showMicroLocationFeedback(
         'The tiny mushrooms glow one after another, then all wiggle at once. It looks very much like they are saying hello back.',
       );
-      this.respond(this.mushrooms, false);
-      return;
+      this.respondToMushrooms();
     }
-    this.respond(this.chimes, true);
-    this.showMicroLocationFeedback(
-      'Three hanging roots tap together: ting, ting, tumm. It is the same gentle rhythm the bridge answered outside.',
-    );
   }
 
   protected leaveMicroLocation(): void {
@@ -168,7 +153,7 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
   protected onMicroLocationShutdown(): void {
     this.story = null;
     this.discoveryService = null;
-    this.furniture.length = this.chimes.length = this.mushrooms.length = 0;
+    this.furniture.length = this.mushrooms.length = 0;
     this.playerSprite = this.heartGlow = this.memoryGlow = undefined;
   }
 
@@ -178,22 +163,22 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
     this.tweens.add({ targets: light, alpha: 0, duration: 850, ease: 'Sine.Out' });
   }
 
-  private respond(targets: Picture[], hanging: boolean): void {
+  private respondToMushrooms(): void {
     const still = isReducedMotionEnabled();
-    for (const [index, target] of targets.entries()) {
+    for (const [index, target] of this.mushrooms.entries()) {
       this.tweens.killTweensOf(target);
       target.setAngle(0);
       if (!still)
         this.tweens.add({
           targets: target,
           angle: index === 1 ? -13 : 13,
-          delay: hanging ? index * 150 : 460,
+          delay: 460,
           duration: 145,
           yoyo: true,
           repeat: 1,
           ease: 'Sine.InOut',
         });
-      const light = this.place('starlight', target.x, target.y + (hanging ? 67 : -30), 24)
+      const light = this.place('starlight', target.x, target.y - 30, 24)
         .setScale(0.64)
         .setAlpha(0);
       this.tweens.add({
@@ -227,7 +212,8 @@ export class HollowTreeNookScene extends InteractiveMicroLocationScene {
       [635, 115],
       [672, 98],
     ]) {
-      this.chimes.push(this.place('root-chimes', x, y, 18).setOrigin(0.5, 0));
+      // Scenic-only roots remain part of the Nook rather than a silent Listen point.
+      this.place('root-chimes', x, y, 18).setOrigin(0.5, 0);
     }
     for (const [x, y, size] of [
       [291, 504, 1],

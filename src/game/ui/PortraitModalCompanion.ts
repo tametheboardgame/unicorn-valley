@@ -22,11 +22,18 @@ export interface PortraitModalActionGroup {
   actions: readonly PortraitModalAction[];
 }
 
-function shouldRenderPortraitModalCompanion(): boolean {
+function shouldRenderPortraitModalCompanion(tabletPortrait = false): boolean {
   if (typeof globalThis.document === 'undefined') {
     return false;
   }
 
+  if (
+    tabletPortrait &&
+    globalThis.innerWidth <= 1100 &&
+    globalThis.innerHeight > globalThis.innerWidth &&
+    (globalThis.navigator?.maxTouchPoints ?? 0) > 0
+  )
+    return true;
   return shouldUsePortraitTouchControls(
     globalThis.innerWidth,
     globalThis.innerHeight,
@@ -42,17 +49,22 @@ export class PortraitModalCompanion {
   private readonly cards: HTMLDivElement;
   private readonly actions: HTMLDivElement;
 
-  public static create(id: string, ariaLabel: string): PortraitModalCompanion | null {
-    if (!shouldRenderPortraitModalCompanion()) {
+  public static create(
+    id: string,
+    ariaLabel: string,
+    tabletPortrait = false,
+  ): PortraitModalCompanion | null {
+    if (!shouldRenderPortraitModalCompanion(tabletPortrait)) {
       return null;
     }
-    return new PortraitModalCompanion(id, ariaLabel);
+    return new PortraitModalCompanion(id, ariaLabel, tabletPortrait);
   }
 
-  private constructor(id: string, ariaLabel: string) {
+  private constructor(id: string, ariaLabel: string, tabletPortrait: boolean) {
     this.root = globalThis.document.createElement('div');
     this.root.className = 'mobile-modal-companion';
     this.root.dataset.mobileModalCompanion = id;
+    if (tabletPortrait) this.root.dataset.tabletModalCompanion = 'true';
     this.root.setAttribute('role', 'region');
     this.root.setAttribute('aria-label', ariaLabel);
 
