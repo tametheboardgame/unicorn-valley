@@ -1207,20 +1207,47 @@ async function prepareMooncapRoute(page: Page) {
 async function runMooncapRoute(page: Page, jump: () => Promise<void>, hop: boolean) {
   await page.keyboard.down('ArrowRight');
   let previousHop = false;
+  const jumps: { target: string; progress: number; leadingEdge?: number }[] = [];
+  const crossings: { progress: number; shortcutCount: number; hitCount: number }[] = [];
+  let lastShortcutCount = 0;
+  let lastHitCount = 0;
   try {
     for (let frame = 0; frame < 600; frame++) {
       const run = await mooncapState(page);
+      if (
+        run.raceUsedShortcutCount !== lastShortcutCount ||
+        run.raceHitObstacleCount !== lastHitCount ||
+        run.raceFinished
+      ) {
+        crossings.push({
+          progress: run.raceProgress,
+          shortcutCount: run.raceUsedShortcutCount,
+          hitCount: run.raceHitObstacleCount,
+        });
+        lastShortcutCount = run.raceUsedShortcutCount;
+        lastHitCount = run.raceHitObstacleCount;
+      }
       if (run.raceFinished) return run;
       const progress = run.raceProgress;
       const next = MOONCAP_TRAIL_RACE_COURSE.obstacles.find(({ progress: x }) => x > progress);
+      // Give a legitimate jump its run-up before the leading edge, not the
+      // centre. The taller Moonfern gate begins 59 units before its centre:
+      // a 118-unit centre trigger can miss on the next 32ms sample while rising.
+      const leadingEdge = next ? next.progress - next.width / 2 : Infinity;
+      const jumpProgress = leadingEdge - 85;
       const doHop = hop && !previousHop && progress >= 1440 && progress <= 1510;
-      if (run.raceGrounded && (doHop || (next && next.progress - progress <= 118))) {
+      if (run.raceGrounded && (doHop || progress >= jumpProgress)) {
         if (doHop) previousHop = true;
+        jumps.push({
+          target: doHop ? 'Root Hop' : (next?.id ?? ''),
+          progress,
+          ...(!doHop && { leadingEdge }),
+        });
         await jump();
         await page.clock.runFor(32);
       } else {
         const distance = Math.min(
-          next ? next.progress - progress - 118 : Infinity,
+          jumpProgress - progress,
           hop && !previousHop && progress < 1440 ? 1440 - progress : Infinity,
         );
         await page.clock.runFor(distance > 85 || !run.raceGrounded ? 96 : 32);
@@ -1229,6 +1256,10 @@ async function runMooncapRoute(page: Page, jump: () => Promise<void>, hop: boole
     throw new Error('Mooncap failed to finish within bounded virtual steps');
   } finally {
     await page.keyboard.up('ArrowRight');
+    await test.info().attach('mooncap-native-jump-timing', {
+      body: JSON.stringify({ jumps, crossings }),
+      contentType: 'application/json',
+    });
   }
 }
 
