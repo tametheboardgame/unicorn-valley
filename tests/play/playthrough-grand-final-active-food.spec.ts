@@ -99,12 +99,23 @@ async function leaveRace(page: Page) {
   await waitForNamedObject(page, VENUE, 'world-player-unicorn');
 }
 async function eatThroughBag(page: Page) {
-  await waitForNamedObject(page, VENUE, 'exploration-shell-bag-button');
-  await clickNamedObject(page, VENUE, 'exploration-shell-bag-button');
+  // The exploration shell's actual desktop Bag shortcut (I) avoids its
+  // original canvas owner being hidden under the separate HUD overlay.
+  await page.keyboard.press('KeyI', { delay: 100 });
   const bag = 'InventoryScene';
-  await waitForNamedObject(page, bag, 'bag-pocket:food');
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find((s) => s.key === bag)
+          ?.objects.some((o) => o.name === 'bag-pocket:food' && o.visible),
+      { timeout: 15_000 },
+    )
+    .toBe(true);
   await clickNamedObject(page, bag, 'bag-pocket:food');
+  await waitForNamedObject(page, bag, `bag-item-tile:${FOOD}`);
   await clickNamedObject(page, bag, `bag-item-tile:${FOOD}`);
+  await waitForNamedObject(page, bag, `bag-eat-button:${FOOD}`);
   await clickNamedObject(page, bag, `bag-eat-button:${FOOD}`);
   await expect.poll(async () => (await readSave(page)).inventory.itemQuantities[FOOD]).toBe(1);
   await clickNamedObject(page, bag, 'bag-close-button');
@@ -214,6 +225,7 @@ test('PT34 actual Adventure Grand Final snack speeds gallop and surf then expire
   expect(normal.stage).toContain('Gallop');
   expect(normal.snack).toBe(false);
   assertReference(normal, reference('normal'));
+  console.log('PT34 normal rendered sample', JSON.stringify(normal));
   await leaveRace(page);
   await eatThroughBag(page);
   await enterRealGate(page);

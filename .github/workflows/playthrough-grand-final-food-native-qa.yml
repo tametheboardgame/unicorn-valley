@@ -9,8 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ee940bc23256f10a63216af134e3bdaaafc1814d
-      - run: test "$(git rev-parse HEAD)" = "ee940bc23256f10a63216af134e3bdaaafc1814d"
+          ref: 1df01739a005e87a71820cd9b1ff61be577f1a5e
+      - run: test "$(git rev-parse HEAD)" = "1df01739a005e87a71820cd9b1ff61be577f1a5e"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -23,6 +23,5 @@ jobs:
         with:
           name: grand-final-native-food
           path: |
-            test-results
-            playtest-artifacts
-            playwright-report
+            playtest-artifacts/results
+            playtest-artifacts/playwright-results.json
