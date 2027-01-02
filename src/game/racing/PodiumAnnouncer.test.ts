@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { resolveLegacyNpcVoiceBinding } from '../../content/voiceBindings';
+import winnerRevision from '../../../docs/work-packages/SOUND-VOICE-WINNER-NOVA-REVISION.json';
 import newCast from '../../../docs/work-packages/SOUND-VOICE-NEW-CAST-ASSETS.json';
 import {
   competitivePodiumAnnouncement,
@@ -19,21 +20,14 @@ describe('podium announcer authored outcomes', () => {
       result: 'Winner: You · Your place: 1st',
     });
   });
-  it('states second, third and lower places truthfully and names the real NPC winner in the caption', () => {
-    for (const [place, speech] of [
-      [2, PODIUM_LINES.second],
-      [3, PODIUM_LINES.third],
-      [4, PODIUM_LINES.finish],
-    ] as const) {
+  it('non-winning finishes have no announcer speech or caption', () => {
+    for (const place of [2, 3, 4, 8]) {
       expect(
         competitivePodiumAnnouncement([
           { ...nova, place: 1 },
           { ...player, place },
         ]),
-      ).toEqual({
-        speech,
-        result: `Winner: Nova · Your place: ${place}${place === 2 ? 'nd' : place === 3 ? 'rd' : 'th'}`,
-      });
+      ).toBeNull();
     }
   });
   it('does not guess a winner when the player or winner has not finished', () => {
@@ -46,22 +40,19 @@ describe('podium announcer authored outcomes', () => {
     ).toBeNull();
     expect(competitivePodiumAnnouncement([nova])).toBeNull();
   });
-  it('distinguishes championship win from isolated Just Games or kart practice', () => {
-    expect(competitivePodiumAnnouncement([player, nova], 'grand-final')?.speech).toBe(
-      PODIUM_LINES.grandFinal,
-    );
-    expect(competitivePodiumAnnouncement([player, nova], 'practice')?.speech).toBe(
-      PODIUM_LINES.practiceWin,
-    );
-    expect(
-      competitivePodiumAnnouncement(
-        [
-          { ...nova, place: 1 },
-          { ...player, place: 2 },
-        ],
-        'grand-final',
-      )?.speech,
-    ).toBe(PODIUM_LINES.second);
+  it('uses the same brief winning call on regular, Grand Final and practice victories', () => {
+    for (const mode of ['race', 'grand-final', 'practice'] as const) {
+      expect(competitivePodiumAnnouncement([player, nova], mode)?.speech).toBe('WINNER!');
+      expect(
+        competitivePodiumAnnouncement(
+          [
+            { ...nova, place: 1 },
+            { ...player, place: 2 },
+          ],
+          mode,
+        ),
+      ).toBeNull();
+    }
   });
   it('celebrates only completed Cup victories and announces ties as joint winners', () => {
     const sole = [
@@ -69,7 +60,7 @@ describe('podium announcer authored outcomes', () => {
       { name: 'Nova', rank: 2 },
     ];
     expect(cupPodiumAnnouncement(sole, true)).toEqual({
-      speech: PODIUM_LINES.cup,
+      speech: PODIUM_LINES.win,
       result: 'Cup winner: You',
     });
     expect(cupPodiumAnnouncement(sole, false)).toBeNull();
@@ -90,17 +81,18 @@ describe('podium announcer authored outcomes', () => {
         ],
         true,
       ),
-    ).toEqual({ speech: PODIUM_LINES.cupTie, result: 'Cup winners: You, Nova' });
+    ).toEqual({ speech: PODIUM_LINES.win, result: 'Cup winners: You, Nova' });
   });
-  it('uses only the exact selected new announcer candidate, with text fallback if not rendered', () => {
-    for (const text of Object.values(PODIUM_LINES)) {
-      const line = newCast.shipped.find(
-        (item) => item.speaker === 'race-announcer' && item.spoken === text,
+  it('uses only the selected exact new WINNER stinger; old recordings are preserved for rollback', () => {
+    const selected = winnerRevision.shipped.find((item) => item.speaker === 'race-announcer');
+    expect(resolveLegacyNpcVoiceBinding(PODIUM_ANNOUNCER_ID, PODIUM_LINES.win)).toBe(
+      selected ? selected.path.slice('public'.length) : null,
+    );
+    expect(resolveLegacyNpcVoiceBinding(PODIUM_ANNOUNCER_ID, 'WINNER!!')).toBeNull();
+    for (const line of newCast.shipped.filter((item) => item.speaker === 'race-announcer')) {
+      expect(resolveLegacyNpcVoiceBinding(PODIUM_ANNOUNCER_ID, line.spoken)).toBe(
+        line.path.slice('public'.length),
       );
-      expect(resolveLegacyNpcVoiceBinding(PODIUM_ANNOUNCER_ID, text)).toBe(
-        line ? line.path.slice('public'.length) : null,
-      );
-      expect(resolveLegacyNpcVoiceBinding(PODIUM_ANNOUNCER_ID, text + '!')).toBeNull();
     }
   });
 });

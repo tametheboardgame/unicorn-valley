@@ -1080,6 +1080,10 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/race-announcer/race-announcer-newcast-f9b435390e34.mp3"
   },
   {
+    "id": "voice:race-announcer/race-announcer-winner-stinger-take2-20270102",
+    "path": "/audio/voice/race-announcer/race-announcer-winner-stinger-take2-20270102.mp3"
+  },
+  {
     "id": "voice:ripple/ripple-brook-song-followup-1",
     "path": "/audio/voice/ripple/ripple-brook-song-followup-1.mp3"
   },
