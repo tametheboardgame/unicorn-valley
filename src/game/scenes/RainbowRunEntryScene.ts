@@ -9,6 +9,7 @@ import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
@@ -206,16 +207,6 @@ export class RainbowRunEntryScene extends Phaser.Scene {
     this.player.updatePresentation(time);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
 
-    const meadowExit = RAINBOW_RUN_HUB_LAYOUT.meadowExit.walkThroughPosition;
-    if (
-      !this.inClubhouse &&
-      Math.abs(this.player.sprite.x - meadowExit.x) <= 105 &&
-      this.player.sprite.y >= meadowExit.y
-    ) {
-      this.exitToMeadow();
-      return;
-    }
-
     if (this.inputController.justPressed('BACK')) {
       if (this.inClubhouse) this.leaveClubhouse();
       else this.exitToMeadow();
@@ -225,16 +216,18 @@ export class RainbowRunEntryScene extends Phaser.Scene {
   private createInteractions(): readonly InteractionTarget[] {
     const presence = new CoreNpcPresenceService(getBrowserSaveService());
     return [
-      {
-        id: 'interaction:race-hub-exit',
-        label: 'Rainbow Meadow',
-        actionLabel: 'Return to Meadow',
-        actionKind: 'enter',
-        position: RAINBOW_RUN_HUB_LAYOUT.meadowExit.approach,
-        interactionRadius: 108,
-        priority: 25,
-        result: { type: 'callback', activate: () => this.exitToMeadow() },
-      },
+      createWalkThroughDoorTarget(
+        {
+          id: 'interaction:race-hub-exit',
+          label: 'Rainbow Meadow',
+          actionLabel: 'Return to Meadow',
+          position: RAINBOW_RUN_HUB_LAYOUT.meadowExit.walkThroughPosition,
+          directArea: { width: 220, height: 160, offsetY: 80 },
+          priority: 25,
+          result: { type: 'callback', activate: () => this.exitToMeadow() },
+        },
+        70,
+      ),
       {
         id: 'interaction:race-hub-nova',
         label: 'Nova',
@@ -246,16 +239,15 @@ export class RainbowRunEntryScene extends Phaser.Scene {
         visible: () => presence.resolve(NOVA_CHARACTER_ID)?.area === 'rainbow-run-hub',
         result: { type: 'callback', activate: () => startNovaConversation(this) },
       },
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:race-hub-clubhouse',
         label: 'Rainbow Run Clubhouse',
         actionLabel: 'Enter Clubhouse',
-        actionKind: 'enter',
         position: RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach,
-        interactionRadius: 110,
+        directArea: { width: 180, height: 230, offsetY: -110 },
         priority: 20,
         result: { type: 'callback', activate: () => this.scene.restart({ clubhouse: true }) },
-      },
+      }),
       this.createHostInteraction('plaza'),
     ] satisfies readonly InteractionTarget[];
   }
@@ -314,16 +306,15 @@ export class RainbowRunEntryScene extends Phaser.Scene {
 
   private createClubhouseInteractions(): readonly InteractionTarget[] {
     return [
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:race-hub-clubhouse-exit',
         label: 'Race plaza',
         actionLabel: 'Leave Clubhouse',
-        actionKind: 'enter',
         position: RAINBOW_RUN_CLUBHOUSE.entrance,
-        interactionRadius: 85,
+        directArea: { width: 180, height: 90 },
         priority: 20,
         result: { type: 'callback', activate: () => this.leaveClubhouse() },
-      },
+      }),
       this.createHostInteraction('clubhouse'),
     ];
   }

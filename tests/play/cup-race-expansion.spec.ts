@@ -449,9 +449,8 @@ test.describe('the Meadow Cup on a touch tablet', () => {
     const openCup = async (): Promise<void> => {
       await waitForNamedObject(page, hub, 'world-player-unicorn');
       const entrance = RAINBOW_RUN_HUB_LAYOUT.clubhouse.approach;
-      await movePlayer(page, hub, entrance.x, entrance.y);
-      await expect.poll(hubHint).toBe('Rainbow Run Clubhouse');
-      await page.keyboard.press('KeyE', { delay: 120 });
+      await movePlayer(page, hub, entrance.x, entrance.y + 90);
+      await page.keyboard.press('ArrowUp', { delay: 400 });
       await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:meadow-cup');
       const { x, y } = RAINBOW_RUN_CLUBHOUSE.records;
       await movePlayer(page, hub, x, y + 30);
@@ -658,9 +657,8 @@ test('Crystal Raceway gives each host one spot and shows their portrait when the
   await talkTo('Facet', CRYSTAL_CUP_HUB_LAYOUT.host);
 
   const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach;
-  await movePlayer(page, hub, x, y);
-  await waitForNamedObject(page, hub, 'exploration-interaction-prompt');
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await movePlayer(page, hub, x, y + 90);
+  await page.keyboard.press('ArrowUp', { delay: 400 });
   await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
   await expect.poll(hostNames).toEqual(['crystal-cup-hub:host:resident:glint']);
   await talkTo('Glint', CRYSTAL_CUP_CLUBHOUSE.host);
@@ -673,16 +671,8 @@ test('Crystal Raceway gives each host one spot and shows their portrait when the
 async function enterCrystalClubhouse(page: Page): Promise<void> {
   const hub = 'CrystalCupEntryScene';
   const { x, y } = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach;
-  await movePlayer(page, hub, x, y);
-  await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, hub)).objects.find(
-          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
-        )?.text,
-    )
-    .toBe('Crystal Cup Clubhouse');
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await movePlayer(page, hub, x, y + 90);
+  await page.keyboard.press('ArrowUp', { delay: 400 });
   await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
   await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:trophy');
   expect(

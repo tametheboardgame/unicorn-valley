@@ -7,6 +7,7 @@ import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import { isInteractionModalActive } from '../interaction/InteractionModalState';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { PlayerEntity } from '../player/PlayerEntity';
@@ -179,16 +180,6 @@ export class CrystalCupEntryScene extends Phaser.Scene {
     this.player.updatePresentation(time);
     this.player.sprite.setDepth(worldDepthForY(this.player.sprite.y, 0.5));
 
-    const exit = CRYSTAL_CUP_HUB_LAYOUT.brookExit.position;
-    if (
-      !this.inClubhouse &&
-      Math.abs(this.player.sprite.x - exit.x) <= 110 &&
-      this.player.sprite.y >= exit.y - 40
-    ) {
-      this.exitToBrook();
-      return;
-    }
-
     if (this.inputController.justPressed('BACK')) {
       if (this.inClubhouse) this.leaveClubhouse();
       else this.exitToBrook();
@@ -197,26 +188,27 @@ export class CrystalCupEntryScene extends Phaser.Scene {
 
   private createInteractions(): readonly InteractionTarget[] {
     return [
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:crystal-cup-clubhouse',
         label: 'Crystal Cup Clubhouse',
         actionLabel: 'Enter Clubhouse',
-        actionKind: 'enter',
         position: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.approach,
-        interactionRadius: 122,
+        directArea: { width: 180, height: 230, offsetY: -110 },
         priority: 25,
         result: { type: 'callback', activate: () => this.scene.restart({ clubhouse: true }) },
-      },
-      {
-        id: 'interaction:crystal-cup-hub-exit',
-        label: 'Crystal Brook',
-        actionLabel: 'Return to Brook',
-        actionKind: 'enter',
-        position: CRYSTAL_CUP_HUB_LAYOUT.brookExit.approach,
-        interactionRadius: 165,
-        priority: 25,
-        result: { type: 'callback', activate: () => this.exitToBrook() },
-      },
+      }),
+      createWalkThroughDoorTarget(
+        {
+          id: 'interaction:crystal-cup-hub-exit',
+          label: 'Crystal Brook',
+          actionLabel: 'Return to Brook',
+          position: { x: 900, y: 970 },
+          directArea: { width: 220, height: 120, offsetY: 60 },
+          priority: 25,
+          result: { type: 'callback', activate: () => this.exitToBrook() },
+        },
+        70,
+      ),
       {
         id: 'interaction:crystal-cup-hub-start',
         label: 'Crystal Cascade',
@@ -248,16 +240,15 @@ export class CrystalCupEntryScene extends Phaser.Scene {
 
   private createClubhouseInteractions(): readonly InteractionTarget[] {
     return [
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:crystal-cup-clubhouse-exit',
         label: 'Raceway plaza',
         actionLabel: 'Leave Clubhouse',
-        actionKind: 'enter',
         position: CRYSTAL_CUP_CLUBHOUSE.exit,
-        interactionRadius: 80,
+        directArea: { width: 180, height: 90 },
         priority: 25,
         result: { type: 'callback', activate: () => this.leaveClubhouse() },
-      },
+      }),
       this.createHostInteraction(),
     ];
   }
