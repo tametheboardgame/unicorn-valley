@@ -16,7 +16,6 @@ import {
   WOODS_LIGHT_TRAIL_FLAG,
 } from '../../src/content/r6WhisperingWoodsDepthContent';
 import {
-  clickNamedObject,
   getDiagnosticSnapshot,
   isNamedObjectVisible,
   openDiagnostics,
@@ -303,7 +302,12 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
       // stale nearest-target KeyE cannot accidentally invoke Follow instead.
       const fernTarget = 'interaction-direct-zone:interaction:resident:resident:fern';
       await waitForNamedObject(page, woods, fernTarget);
-      await clickNamedObject(page, woods, fernTarget);
+      const liveHitArea = (await observeSceneObjects(page, woods)).find(
+        ({ name, visible, interactive }) => name === fernTarget && visible && interactive,
+      );
+      if (!liveHitArea) throw new Error('Fern native hit area disappeared');
+      // World coordinates must be projected through the scrolling camera.
+      await pointerWorldPoint(page, woods, { x: liveHitArea.x, y: liveHitArea.y });
       await expect
         .poll(
           async () =>
