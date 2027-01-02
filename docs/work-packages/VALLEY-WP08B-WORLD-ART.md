@@ -5,15 +5,15 @@ status: in_progress
 autonomy: amber
 depends_on: [VALLEY-WP08A]
 parallel_safe: false
-human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, positive Cottage and Sunbeam Village feedback, resident, wayfinding, shop and western Meadow reviews, combined world review and separate release approval
+human_gate: Woods approved, positive Brook and Grotto feedback, Glade and Nook visually approved, positive Cottage and Sunbeam Village feedback, resident, wayfinding, shop and Meadow reviews, combined world review and separate release approval
 mini_game_platform_impact: none
 test_impact_stage: provisional
-test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering. Sunbeam Village atlas, scenery bounds, shop depth, gate collisions, garden, fountain repair, touch tour and player gait. Bakery and boutique displays, product art, sale, fitting, reflection direction, perspective, clipping at the rim, touch framing, preview isolation, oven motion, routing around stationary shopkeepers and return. Western Meadow terrain, off-camera drawing, windmill quest, pond, motion preferences, salon mirrors, hairstyle changes and preview isolation.
+test_impact_scope: Outdoor and race lodge art, tap navigation, Fern, Grove lighting, Tiny Tracks, gateway and landmark visibility, disposable previews, Brook art and interactions, resident disposal on rapid return, Grotto lights and workshop fitting, Brook and Meadow water, sign and support collisions, resident grounding, nameplates, portraits, branch signs, startup and texture lifetime, critter returns village scenery at camera edges, Glade and Nook atlas reuse, painted touch targets, bridge quest, shelf rewards, return and WebGL sprite sampling across texture slots. Cottage lighting, furniture, decoration, shelf, companions, visits, Glade return and Brook rendering. Sunbeam Village atlas, scenery bounds, shop depth, gate collisions, garden, fountain repair, touch tour and player gait. Bakery and boutique displays, product art, sale, fitting, reflection direction, perspective, clipping at the rim, touch framing, preview isolation, oven motion, routing around stationary shopkeepers and return. Western Meadow terrain, off-camera drawing, windmill quest, pond, motion preferences, salon mirrors, hairstyle changes and preview isolation. Meadow turf, story props, picnic choices, race approach, sign supports, Disc play and practice, water, wading, falling water and isolated visits.
 ---
 
 # World art and interaction quality
 
-World stream, 1 January 2027. [Valley roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) · [WP08 handoff](VALLEY-WP08-AUTONOMOUS-HANDOFF.md) · [Approved interiors](VALLEY-WP08A-LOOKOUT-AND-HOMES.md).
+World stream, 2 January 2027. [Valley roadmap](../R6.5-VALLEY-STORY-AND-COMPLETION-ROADMAP.md) · [WP08 handoff](VALLEY-WP08-AUTONOMOUS-HANDOFF.md) · [Approved interiors](VALLEY-WP08A-LOOKOUT-AND-HOMES.md).
 
 David approved the lookout and three homes visually on 28 December. Every playable area now needs to meet that standard of detail and care. Use the rooms as a benchmark while preserving each place’s character. David approved the Woods as the outdoor benchmark on 29 December. The same standard applies throughout Everhorn, including areas that already had an earlier polish pass. This is a partial WP08B checkpoint. The remaining artwork, WP08C quest audit, WP08D Bag and WP08T whole-Valley checks are still open. Keep Candylane at its later design gate.
 
@@ -45,10 +45,10 @@ A tick records owner visual approval only. Keep physical performance and product
 - [ ] **Positive feedback** [Moonflower Cottage](#moonflower-cottage) interior, decoration, styling, egg, hatch, nest, companions, visits and return through the new doorway.
 - [ ] **Positive feedback** [Sunbeam Village](#sunbeam-village), streets, plaza, playground, garden, all frontages and gates. Story House exterior only.
 - [ ] **In review** [Sunbeam Bakery and Twinkle & Thread](#sunbeam-shops), interiors, counters, activities, purchase, mirror and return.
-- [ ] **In review** [Western Rainbow Meadow](#western-rainbow-meadow), path network, Sunbeam entrance, flower circle, petal patch, butterflies, Windmill Lookout approach and Rainbow Pond.
-- [ ] **In review** The Mane Attraction, frontage, salon, heart mirrors, style preview, purchase and return.
-- [ ] **Next** Finish Rainbow Meadow. Revisit the den, fairways, picnic hill, practice and match spaces, race approach, gorge, waterfall and Brook connection. Check all routes, labels and residents again at normal play scale.
-- [ ] Starlight Beach, shore, Shell Cove, ferry, pier, residents, collecting and beach gates.
+- [ ] **Positive feedback** [Western Rainbow Meadow](#western-rainbow-meadow), path network, Sunbeam entrance, flower circle, petal patch, butterflies, Windmill Lookout approach and Rainbow Pond.
+- [ ] **Positive feedback** The Mane Attraction, frontage, salon, heart mirrors, style preview, purchase and return.
+- [ ] **In review** [Rainbow Meadow fairways and falls](#rainbow-meadow-fairways-and-falls), den, routes, story props, picnic hill, practice and match spaces, race approach, gorge, waterfall and Brook connection.
+- [ ] **Next** Starlight Beach, shore, Shell Cove, ferry, pier, residents, collecting and beach gates.
 - [ ] Arcade ground floor, cabinets, counters, prizes, vending and stairs. Upper floor and all six golf holes.
 - [ ] Coral paintings 1–10, individually, including the notebook, clues, found rings and replays. See the crop findings below.
 - [ ] Raceways, all four entrances and interiors including the Crystal Cup clubhouse. Review 16 course presentations, alternate modes, podiums and gate returns.
@@ -126,6 +126,25 @@ The pinned Phaser 4.2.1 Arcade shader compared an interpolated texture slot with
 - Both atlases stayed resident on return. No repeat atlas upload appeared in the WebGL trace. Other uploads on the Glade and Nook revisits totalled 81,311 and 24,709 pixels respectively.
 - Reran the production transition spec and all four Glade interaction tests after the correction. All five passed. Sunbeam, Meadow and Brook entries took 977.0, 476.8 and 795.2 ms in this run. The Sunbeam result is close to the unchanged 1,000 ms limit. Continue checking timing in CI and on a physical tablet.
 
+## Rainbow Meadow fairways and falls
+
+[Compare the same five tablet views before and after](evidence/wp08b-fairways.jpg). Start the Everhorn draft preview with `/?diagnostics=1&visit=meadow`. Pick one of twelve stops, optionally choose Sunset and reload to start again. Only the three prepared picnics set the theme, readiness and cake quest in a disposable guest save. Picnic Hill shows the ordinary empty hill. The route works on development and preview hosts only.
+
+- Follow the paths past the Spotted den and Rainbow Pond. The new grass, flower edges, stepping path, trail props and race rails frame existing destinations. The spotted roof, rescue, story requirements, return points and race entrances stay in place.
+- Rainbow Disc has mown stripes, chalk lines, pennants, wooden signs and a practice range with three numbered hoops. The four feet of the signs block movement. Both gaps and the approaches remain usable. The five players still throw and catch at horn height. Reduced motion holds the pitch still.
+- The hill now has a sunlit centre and a flower rim. Sunshine, Moonflower and Rainbow each have their own woven blanket, cushions, flowers and bunting. The basket, treats and Pip's compass sit on the cloth. Maple pauses further in from each host to keep her name clear of Marigold and Nova.
+- Follow the stream into the same painted pool, step across six dry stones and approach the four curtains of water. Hoof ripples stop on the stones and the bank. The falls part immediately with reduced motion. The return side reuses the Brook's mossy ledges and crystal beds and checks the recess and light separately against the camera.
+
+### Checks for this review
+
+- [Western Meadow CI on 1ba4574f](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53163097447) missed the relative Brook limit by 0.06 ms (154.5 ms against 154.44 ms). Firefly Lantern and Windmill Lookout reached the test timeout. The Firefly trace included 11.6 seconds of real time for 1.77 seconds of simulated time. Both sequences completed locally. No timeouts, assertions, clock steps or budgets were relaxed. Retest on hosted runners before qualification.
+- All 1,369 unit tests, formatting, lint, architecture checks, production build, startup budget and static smoke passed. Startup used 543.4 of 560 KiB gzip, 111 of 112 JavaScript chunks, and 31.4 of 32 KiB for the largest lazy chunk. Run `node scripts/artwork/moonflower/build.mjs meadow` to bake the 83 frames. Repeated bakes matched byte for byte. The single on-demand sheet grows from 387 to 679 KiB on disk and from 2.96 to 3.95 million decoded pixels.
+- At 1024 by 768 in local Chromium with Canvas rendering, two returns via the title screen settled at 480 scene objects and 15 tweens each, down from 494 and 30. One Meadow sheet and one fetch across both returns. Comparing 54 camera positions with and without culling for 180 placements found no missing pixels.
+- The four production transition and movement checks passed locally, including touch walking and Gallop at both speeds and Continue at 30 Hz. Meadow entry took 757 ms, worst hitch 219 ms and settled p95 48.8 ms. Brook took 449 ms, 243 ms and 62.0 ms respectively. The corresponding Sunbeam measurements were 301 ms, 61 ms and 40.6 ms, with 39.4 ms moving p95. Separate 120-frame samples on the pitch varied with runner load, including a 107 ms p95 interval. Physical tablet timing still needs measuring.
+- Twenty focused browser checks passed including progression, the den rescue, Nova's conversation, Rainbow Run on three layouts, a scored Disc return, five practice throws, waterfall response, the two-way crossing, Firefly Lantern and the Windmill sequence. Added coverage for the wet and dry transitions, sign collisions and open centres, atlas coverage, host clearance and preview isolation.
+- Walked into all four posts and through both gaps. Checked the three ready picnics, empty hill and curtain response on emulated touch layouts. Rechecked the pitch and falls in portrait with reduced motion. An existing browser save marker survived the visits.
+- This remains a draft on the #474 integration base. Main has since advanced through #475. Keep the sound and Story House streams separate. Physical tablet review, owner feedback, full CI and release approval remain open.
+
 ## Western Rainbow Meadow
 
 [Matched tablet views](evidence/wp08b-meadow.jpg) · [Previous shop checks](https://github.com/tametheboardgame/unicorn-valley/actions/runs/53128030348)
@@ -147,7 +166,7 @@ Use `/?diagnostics=1&visit=salon&tour=salon` on the Everhorn branch preview. A p
 - 1,362 unit tests and 15 selected play tests passed. The new checks cover paid styles in the isolated guest save, atlas spacing and map scale, reflection movement across the three panes and the steps before and after the bell. In the final art review the bow covered the reflected face at close range. Raising it and lowering the reflection cleared the face. Replayed on 1024 × 768 and 768 × 1024 touch profiles. The existing save sentinel survived both visits. With Reduced Motion set, both frogs and the sails stayed still.
 - The transition suite then passed. Village, Meadow and Brook entry took 856.4, 456.6 and 524.2 ms. The Meadow recorded a 150.2 ms worst transition frame and 93.0 ms settled p95. Phone movement and 30 Hz Continue passed. The separate Glade tablet profile missed its constrained walking limit again at 235.3 ms p95 against 92.5 ms. The isolated test passed with a slow 190.4 ms baseline and 125.8 ms constrained p95. These misses remain relevant to device checks.
 - In the local Canvas comparison with the shop build, the Meadow went from 580 to 494 scene objects. Walking east from the salon, a sampled frame changed from 499 to 228 fills, 283 to 214 strokes and 59 to 102 image draws. Alternating Meadow, salon, Meadow, salon and Meadow fetched each WebP once. The same texture objects were reused. First entries from the diagnostic harness took 1112 and 955 ms, then 105, 105 and 127 ms for the three returns. The three 60-frame walking samples varied widely at 141, 321 and 209 ms frame interval p95. The reduced drawing count is measurable, but these software results do not establish smooth play on a physical tablet.
-- Physical tablet play, owner review, full qualification and release remain open. The remaining Meadow work is listed above. Story House stays with Dot.
+- Positive visual feedback received. Physical tablet play, full qualification and release remain open. Story House stays with Dot.
 
 ## Sunbeam shops
 

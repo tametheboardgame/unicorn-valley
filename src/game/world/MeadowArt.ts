@@ -15,7 +15,7 @@ export function preloadMeadow(scene: Phaser.Scene) {
 }
 
 // A change to the windmill quest can replace the sails before the scene ends.
-export function meadowMotion(target: Phaser.GameObjects.Image, tween: Phaser.Tweens.Tween) {
+export function meadowMotion(target: Phaser.GameObjects.GameObject, tween: Phaser.Tweens.Tween) {
   const store = getBrowserAccessibilitySettingsStore();
   if (store.load().reducedMotion) tween.pause();
   const unsubscribe = store.subscribe(({ reducedMotion }) => {

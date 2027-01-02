@@ -63,15 +63,20 @@ export function avenues(b, { map, districts, pathNetwork: p, structuralPaths }) 
       c.stroke(d);
     }
   }
-  function nearRoad(x, y, margin) {
-    return routes.some(([points, w]) =>
-      points.slice(1).some((q, i) => {
-        const a = points[i],
-          dx = q.x - a.x,
-          dy = q.y - a.y;
-        const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy)));
-        return Math.hypot(x - a.x - t * dx, y - a.y - t * dy) < w / 2 + margin;
-      }),
+  function nearRoad(x, y, margin, except) {
+    return routes.some(
+      ([points, w]) =>
+        points !== except &&
+        points.slice(1).some((q, i) => {
+          const a = points[i],
+            dx = q.x - a.x,
+            dy = q.y - a.y;
+          const t = Math.max(
+            0,
+            Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy)),
+          );
+          return Math.hypot(x - a.x - t * dx, y - a.y - t * dy) < w / 2 + margin;
+        }),
     );
   }
   for (const [points, w, n] of routes) {
@@ -103,6 +108,12 @@ export function avenues(b, { map, districts, pathNetwork: p, structuralPaths }) 
             for (const s of [-1, 1]) {
               const py = (s * (w + n)) / 4,
                 h = (w - n) * 0.5 - 4;
+              // Keep Meadow branch kerbs clear of adjoining routes.
+              if (
+                structuralPaths &&
+                nearRoad(x - Math.sin(angle) * py, y + Math.cos(angle) * py, -4, points)
+              )
+                continue;
               box(
                 (-d / count) * 0.48,
                 py - h / 2,

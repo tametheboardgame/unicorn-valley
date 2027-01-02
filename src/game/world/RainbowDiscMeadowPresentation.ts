@@ -1,11 +1,8 @@
 import Phaser from 'phaser';
+import { meadowMotion, meadowPicture } from './MeadowArt';
 import type { UnicornAppearance } from '../player/UnicornAppearance';
 import { createResidentAppearanceSprite } from '../population/SupportingResidentArt';
-import {
-  createRainbowDiscRing,
-  drawRainbowTarget,
-  resolveRainbowDiscHornCatchPoint,
-} from './RainbowDiscArt';
+import { createRainbowDiscRing, resolveRainbowDiscHornCatchPoint } from './RainbowDiscArt';
 import { worldDepthForY } from './WorldDepth';
 import { RAINBOW_MEADOW_LAYOUT } from './RainbowMeadowMap';
 
@@ -69,61 +66,30 @@ export const RAINBOW_DISC_PLAYER_APPEARANCES: readonly UnicornAppearance[] = [
 
 function createMeadowRecreationSign(
   scene: Phaser.Scene,
-  options: {
-    name: string;
-    x: number;
-    y: number;
-    width: number;
-    title: string;
-    subtitle: string;
-  },
-): void {
-  const { name, x, y, width, title, subtitle } = options;
-  const boardHeight = 78;
-  const legSpacing = width * 0.3;
-  const depth = worldDepthForY(y + boardHeight / 2 + 92, 0.32);
-
-  for (const [side, legX] of [
-    ['left', x - legSpacing],
-    ['right', x + legSpacing],
-  ] as const) {
-    scene.add
-      .rectangle(legX, y + 76, 13, 112, 0x7b5a43, 1)
-      .setStrokeStyle(2, 0x5f4637, 0.8)
-      .setName(`${name}-leg-${side}`)
+  sign: { x: number; y: number; legOffset: number },
+  name: string,
+  title: string,
+) {
+  const { x, y, legOffset } = sign;
+  const depth = worldDepthForY(y + 125);
+  for (const side of [-1, 1]) {
+    meadowPicture(scene, x + side * legOffset, y + 68, 'upright')
+      .setName(name + (side < 0 ? '-leg-left' : '-leg-right'))
       .setDepth(depth);
   }
-
-  const board = scene.add
-    .graphics()
-    .setPosition(x, y)
+  meadowPicture(scene, x, y, 'signboard')
+    .setDisplaySize(220, 87)
     .setName(name)
     .setDepth(depth + 0.03);
-  board.fillStyle(0xe8d8a9, 1);
-  board.lineStyle(5, 0x765442, 0.96);
-  board.fillRoundedRect(-width / 2, -boardHeight / 2, width, boardHeight, 18);
-  board.strokeRoundedRect(-width / 2, -boardHeight / 2, width, boardHeight, 18);
-  board.fillStyle(0xd7b7e4, 0.9);
-  board.fillRoundedRect(-width / 2 + 10, -boardHeight / 2 + 9, width - 20, 9, 5);
-  drawRainbowTarget(board, -width / 2 + 30, 0, 12, 4);
-
+  meadowPicture(scene, x - legOffset, y, 'ring')
+    .setScale(0.34)
+    .setDepth(depth + 0.04);
   scene.add
-    .text(x + 14, y - 8, title, {
-      color: '#5b4668',
+    .text(x + 18, y, title, {
+      color: '#fff8da',
       fontFamily: 'system-ui, sans-serif',
+      fontStyle: 'bold',
       fontSize: '14px',
-      fontStyle: 'bold',
-      align: 'center',
-    })
-    .setOrigin(0.5)
-    .setDepth(depth + 0.05);
-
-  scene.add
-    .text(x + 14, y + 17, subtitle, {
-      color: '#7a607f',
-      fontFamily: 'system-ui, sans-serif',
-      fontSize: '12px',
-      fontStyle: 'bold',
       align: 'center',
     })
     .setOrigin(0.5)
@@ -133,111 +99,61 @@ function createMeadowRecreationSign(
 export function createRainbowDiscMeadowPresentation(scene: Phaser.Scene): void {
   const layout = RAINBOW_MEADOW_LAYOUT.rainbowDisc;
   const { x, y } = layout.centre;
-
-  scene.add
-    .ellipse(x, y + 16, layout.field.width + 44, layout.field.height + 32, 0x5f9f67, 0.2)
-    .setName('rainbow-disc:lawn-shadow')
-    .setDepth(1.92);
-  scene.add
-    .ellipse(x, y, layout.field.width, layout.field.height, 0xa9df91, 0.92)
-    .setName('rainbow-disc:lawn')
-    .setDepth(1.94);
-
-  const field = scene.add.graphics().setName('rainbow-disc:field-markings').setDepth(1.98);
-  field.lineStyle(5, 0xf7f0c4, 0.58);
-  field.strokeRoundedRect(
-    x - layout.field.width / 2 + 30,
-    y - layout.field.height / 2 + 32,
-    layout.field.width - 60,
-    layout.field.height - 64,
-    50,
-  );
-  field.lineStyle(4, 0xf7f0c4, 0.4);
-  field.lineBetween(x - 210, y - 150, x - 210, y + 150);
-  field.lineBetween(x + 210, y - 150, x + 210, y + 150);
-
-  layout.pennants.forEach((pennant, index) => {
-    const depth = worldDepthForY(pennant.y, -0.08);
-    scene.add
-      .rectangle(pennant.x, pennant.y, 7, 70, 0x7e6049, 0.94)
-      .setName(`rainbow-disc:pennant-post:${index}`)
-      .setDepth(depth);
-
-    const direction = index % 2 === 0 ? 1 : -1;
-    const pennantGraphics = scene.add
-      .graphics()
-      .setPosition(pennant.x, pennant.y - 35)
-      .setName(`rainbow-disc:pennant:${index}`)
+  meadowPicture(scene, x, y + 24, 'shadow')
+    .setDisplaySize(990, 496)
+    .setDepth(1.92)
+    .setName('rainbow-disc:lawn-shadow');
+  meadowPicture(scene, x, y, 'disc-lawn').setScale(2).setDepth(1.94).setName('rainbow-disc:lawn');
+  meadowPicture(scene, x, y, 'chalk')
+    .setScale(2)
+    .setDepth(1.98)
+    .setName('rainbow-disc:field-markings');
+  layout.pennants.forEach((p, i) => {
+    const right = i % 2 === 1;
+    const depth = worldDepthForY(p.y + 35);
+    meadowPicture(scene, p.x, p.y, 'staff')
+      .setDepth(depth)
+      .setName(`rainbow-disc:pennant-post:${i}`);
+    meadowPicture(scene, p.x, p.y - 35, `pennant-${i % 2}`)
+      .setFlipX(right)
+      .setOrigin(right ? 1 : 0, 0.2)
+      .setName(`rainbow-disc:pennant:${i}`)
       .setDepth(depth + 0.01);
-    pennantGraphics.fillStyle(index % 2 === 0 ? 0xf09fbe : 0x83c9df, 0.94);
-    pennantGraphics.fillTriangle(0, 0, direction * 34, 8, 0, 18);
   });
-
-  createMeadowRecreationSign(scene, {
-    name: 'rainbow-disc:sign',
-    x: layout.sign.x,
-    y: layout.sign.y,
-    width: 220,
-    title: 'RAINBOW DISC',
-    subtitle: 'PLAY ↓',
-  });
-
-  const practice = layout.practice;
-  createMeadowRecreationSign(scene, {
-    name: 'rainbow-disc:practice-sign',
-    x: practice.sign.x,
-    y: practice.sign.y,
-    width: 200,
-    title: 'DISC PRACTICE',
-    subtitle: 'THROW ↓',
-  });
-  const practiceDepth = worldDepthForY(practice.centre.y + 90, -0.04);
-  const practiceGraphics = scene.add
-    .graphics()
-    .setName('rainbow-disc:practice-range')
-    .setDepth(practiceDepth + 0.01);
-  practiceGraphics.lineStyle(5, 0xf4edc4, 0.72);
-  practiceGraphics.lineBetween(
-    practice.throwLine.x,
-    practice.throwLine.y - 78,
-    practice.throwLine.x,
-    practice.throwLine.y + 78,
+  const { practice } = layout;
+  createMeadowRecreationSign(scene, layout.sign, 'rainbow-disc:sign', 'RAINBOW DISC\nPLAY ↓');
+  createMeadowRecreationSign(
+    scene,
+    practice.sign,
+    'rainbow-disc:practice-sign',
+    'DISC PRACTICE\nTHROW ↓',
   );
-  practiceGraphics.lineStyle(3, 0xf4edc4, 0.48);
-  practiceGraphics.lineBetween(
-    practice.throwLine.x,
-    practice.targetBaseY,
-    practice.targets[practice.targets.length - 1].x + 48,
-    practice.targetBaseY,
-  );
-
-  practice.targets.forEach((target, index) => {
-    practiceGraphics.lineStyle(8, 0x7d5b44, 0.9);
-    practiceGraphics.lineBetween(
-      target.x,
-      target.y + target.radius,
-      target.x,
-      practice.targetBaseY,
-    );
-    drawRainbowTarget(practiceGraphics, target.x, target.y, target.radius, 7);
-    practiceGraphics.fillStyle(0xfff1b5, 0.9);
-    practiceGraphics.fillCircle(target.x, target.y, Math.max(6, target.radius * 0.18));
-
+  meadowPicture(scene, practice.throwLine.x + 194, practice.targetBaseY - 90, 'range')
+    .setScale(2)
+    .setDepth(2)
+    .setName('rainbow-disc:practice-range');
+  practice.targets.forEach((target, i) => {
+    const depth = worldDepthForY(practice.targetBaseY);
+    const base = practice.targetBaseY;
+    const top = target.y + target.radius - 3;
+    meadowPicture(scene, target.x, (base + top) / 2, 'staff')
+      .setDisplaySize(20, base - top + 12)
+      .setDepth(depth);
+    meadowPicture(scene, target.x, target.y, 'ring')
+      .setScale(target.radius * 0.022)
+      .setDepth(depth + 0.01);
+    meadowPicture(scene, target.x, base + 6, 'ribbon')
+      .setDisplaySize(108, 44)
+      .setDepth(depth + 0.02);
     scene.add
-      .text(
-        target.x,
-        practice.targetBaseY + 22,
-        index === 0 ? '1 • EASY' : index === 1 ? '2 • MED' : '3 • HARD',
-        {
-          color: '#6a5577',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '11px',
-          fontStyle: 'bold',
-          align: 'center',
-        },
-      )
+      .text(target.x, base + 5, ['1 Easy', '2 Med', '3 Hard'][i], {
+        fontFamily: 'system-ui, sans-serif',
+        fontStyle: 'bold',
+        color: '#fff8da',
+        fontSize: '14px',
+      })
       .setOrigin(0.5)
-      .setDepth(practiceDepth + 0.03);
+      .setDepth(depth + 0.03);
   });
 
   const movementOffsets = [
@@ -257,22 +173,29 @@ export function createRainbowDiscMeadowPresentation(scene: Phaser.Scene): void {
       appearance,
     )
       .setPosition(player.x, player.y)
-      .setDepth(worldDepthForY(player.y + 48, 0.18));
+      .setDepth(worldDepthForY(player.y + 12, 0.18));
 
     const movement = movementOffsets[index] ?? movementOffsets[0];
-    scene.tweens.add({
-      targets: sprite,
-      x: player.x + movement.x,
-      y: player.y + movement.y,
-      duration: 1800 + index * 220,
-      yoyo: true,
-      repeat: -1,
-      delay: index * 160,
-      ease: 'Sine.InOut',
-      onYoyo: () => sprite.setFlipX(movement.x > 0),
-      onRepeat: () => sprite.setFlipX(movement.x < 0),
-      onUpdate: () => sprite.setDepth(worldDepthForY(sprite.y + 48, 0.18)),
-    });
+    const shadow = meadowPicture(scene, player.x, player.y + 14, 'shadow').setDepth(2.4);
+    meadowMotion(
+      sprite,
+      scene.tweens.add({
+        targets: sprite,
+        x: player.x + movement.x,
+        y: player.y + movement.y,
+        duration: 1800 + index * 220,
+        yoyo: true,
+        repeat: -1,
+        delay: index * 160,
+        ease: 'Sine.InOut',
+        onYoyo: () => sprite.setFlipX(movement.x > 0),
+        onRepeat: () => sprite.setFlipX(movement.x < 0),
+        onUpdate: () => {
+          sprite.setDepth(worldDepthForY(sprite.y + 12, 0.18));
+          shadow.setPosition(sprite.x, sprite.y + 14);
+        },
+      }),
+    );
     return sprite;
   });
 
@@ -295,79 +218,48 @@ export function createRainbowDiscMeadowPresentation(scene: Phaser.Scene): void {
     .setScale(1, 0.58)
     .setDepth(worldDepthForY(firstHorn.y, 0.42));
 
-  let throwerIndex = 0;
-  const animatePass = (): void => {
-    if (!scene.sys.isActive() || sprites.length < 2) {
-      return;
-    }
-
-    const thrower = sprites[throwerIndex];
-    const receiverIndex = (throwerIndex + 1) % sprites.length;
-    const receiver = sprites[receiverIndex];
-    if (!thrower || !receiver) {
-      return;
-    }
-
-    thrower.setFlipX(receiver.x < thrower.x);
-    receiver.setFlipX(thrower.x < receiver.x);
-
-    const tossDirection = thrower.flipX ? -1 : 1;
-    scene.tweens.add({
-      targets: thrower,
-      angle: tossDirection * 7,
-      duration: 120,
-      yoyo: true,
-      ease: 'Sine.Out',
-    });
-
-    const flight = { progress: 0 };
-    const throwHorn = hornPoint(thrower, throwerIndex);
-    disc.setPosition(throwHorn.x, throwHorn.y);
-
-    scene.tweens.add({
-      targets: flight,
-      progress: 1,
-      duration: 820,
-      ease: 'Sine.InOut',
-      onUpdate: () => {
-        const progress = flight.progress;
-        const start = hornPoint(thrower, throwerIndex);
-        const end = hornPoint(receiver, receiverIndex);
-        disc.setPosition(
-          Phaser.Math.Linear(start.x, end.x, progress),
-          Phaser.Math.Linear(start.y, end.y, progress) - Math.sin(Math.PI * progress) * 44,
-        );
-        disc.setAngle(disc.angle + 10);
-        disc.setDepth(worldDepthForY(disc.y, 0.42));
-      },
-      onComplete: () => {
-        const catchDirection = receiver.flipX ? -1 : 1;
-        scene.tweens.add({
-          targets: receiver,
-          angle: catchDirection * 6,
-          duration: 120,
-          yoyo: true,
-          ease: 'Sine.Out',
-        });
-
-        const hold = { progress: 0 };
-        scene.tweens.add({
-          targets: hold,
-          progress: 1,
-          duration: 360,
-          onUpdate: () => {
-            const catchHorn = hornPoint(receiver, receiverIndex);
-            disc.setPosition(catchHorn.x, catchHorn.y);
-            disc.setAngle(disc.angle + 3);
-            disc.setDepth(worldDepthForY(disc.y, 0.42));
-          },
-          onComplete: () => {
-            throwerIndex = receiverIndex;
-            scene.time.delayedCall(120, animatePass);
-          },
-        });
-      },
-    });
+  // One clock for toss, catch and hold. Pausing it freezes the disc with its players.
+  if (sprites.length < 2) return;
+  let index = 0;
+  const pass = { ms: 0 };
+  const face = () => {
+    const a = sprites[index],
+      b = sprites[(index + 1) % sprites.length];
+    a.setFlipX(b.x < a.x);
+    b.setFlipX(a.x < b.x);
   };
-  scene.time.delayedCall(700, animatePass);
+  meadowMotion(
+    disc,
+    scene.tweens.add({
+      targets: pass,
+      ms: 1300,
+      duration: 1300,
+      delay: 700,
+      repeat: -1,
+      onStart: face,
+      onRepeat: () => {
+        index = (index + 1) % sprites.length;
+        face();
+      },
+      onUpdate: () => {
+        const next = (index + 1) % sprites.length;
+        const a = sprites[index],
+          b = sprites[next];
+        const t = Phaser.Math.Easing.Sine.InOut(Math.min(1, pass.ms / 820));
+        a.setAngle((a.flipX ? -7 : 7) * Math.sin(Math.PI * Math.min(1, pass.ms / 240)));
+        b.setAngle(
+          (b.flipX ? -6 : 6) * Math.sin(Math.PI * Phaser.Math.Clamp((pass.ms - 820) / 240, 0, 1)),
+        );
+        const start = hornPoint(a, index),
+          end = hornPoint(b, next);
+        disc
+          .setPosition(
+            Phaser.Math.Linear(start.x, end.x, t),
+            Phaser.Math.Linear(start.y, end.y, t) - Math.sin(Math.PI * t) * 44,
+          )
+          .setAngle(t * 540)
+          .setDepth(worldDepthForY(disc.y, 0.42));
+      },
+    }),
+  );
 }

@@ -17,7 +17,12 @@ async function streetLayout(scene) {
         '/src/game/world/RainbowMeadowMap.ts',
       );
       const { bounds, structuralPaths, natureFeatures } = RAINBOW_MEADOW_LAYOUT;
-      return { bounds, structuralPaths, pond: natureFeatures.pond };
+      return {
+        bounds,
+        structuralPaths,
+        pond: natureFeatures.pond,
+        gorge: RAINBOW_MEADOW_LAYOUT.crystalBrookGatewayArea,
+      };
     }
     return (await server.ssrLoadModule('/src/game/world/SunbeamVillageLayout.ts'))
       .SUNBEAM_VILLAGE_LAYOUT;
