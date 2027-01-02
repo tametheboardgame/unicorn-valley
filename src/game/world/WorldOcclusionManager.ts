@@ -1,3 +1,4 @@
+import { gladeArt } from './GladeArt';
 import Phaser from 'phaser';
 import { PIP_POSITION } from '../intro/PipIntro';
 import { MOONFLOWER_GLADE_MAP } from './MoonflowerGladeMap';
@@ -93,24 +94,6 @@ const GLADE_EXTRA_BOUNDARY_TREES = [
   [1280, 1680, 0.92],
   [800, 1680, 0.94],
   [360, 1670, 0.9],
-] as const;
-
-const GLADE_GROUND_DETAILS = [
-  [330, 380, 1],
-  [520, 760, 0.85],
-  [760, 350, 0.9],
-  [1040, 430, 0.8],
-  [1160, 720, 1],
-  [1660, 350, 0.9],
-  [1810, 560, 0.8],
-  [2360, 620, 0.95],
-  [2470, 760, 0.82],
-  [320, 1220, 0.9],
-  [470, 1400, 1],
-  [1090, 1450, 0.9],
-  [1630, 1220, 0.86],
-  [1740, 1390, 0.92],
-  [2380, 1450, 0.88],
 ] as const;
 
 function isPositionedDepthObject(
@@ -333,13 +316,7 @@ export class WorldOcclusionManager {
   }
 
   private applyVillageDepths(scene: Phaser.Scene): void {
-    const buildings = [
-      { x: 900, y: 470, width: 450, height: 320 },
-      { x: 1500, y: 430, width: 430, height: 320 },
-      { x: 2110, y: 480, width: 490, height: 330 },
-    ] as const;
-
-    for (const building of buildings) {
+    for (const building of Object.values(SUNBEAM_VILLAGE_LAYOUT.buildings)) {
       this.setDepthInBox(
         scene,
         building.x - building.width / 2 - 70,
@@ -419,10 +396,12 @@ export class WorldOcclusionManager {
       if (object.x < minX || object.x > maxX || object.y < minY || object.y > maxY) {
         continue;
       }
-      // Field plants and their seeds already sort by their roots, even inside a canopy box.
+      // Field plants and village signs already sort at their own roots.
+      // A whole gateway box also includes the post south of the road.
       if (
         object.name.startsWith('moonflower-field:') ||
-        object.name.startsWith('willow-moonflower:')
+        object.name.startsWith('willow-moonflower:') ||
+        (object.name.startsWith('sunbeam-composition:gateway:') && object.name.endsWith(':waymark'))
       ) {
         continue;
       }
@@ -433,55 +412,13 @@ export class WorldOcclusionManager {
   private createGladeEnvironmentOverlays(scene: Phaser.Scene): Phaser.GameObjects.GameObject[] {
     const overlays: Phaser.GameObjects.GameObject[] = [];
 
-    const ground = scene.add.graphics().setDepth(1.75);
-    for (const [x, y, scale] of GLADE_GROUND_DETAILS) {
-      ground.fillStyle(0x77b982, 0.1);
-      ground.fillEllipse(x, y + 8, 118 * scale, 44 * scale);
-      ground.lineStyle(Math.max(2, 3 * scale), 0x5f9d6b, 0.34);
-      for (const offset of [-14, 0, 14]) {
-        ground.beginPath();
-        ground.moveTo(x + offset * scale, y + 14 * scale);
-        ground.lineTo(x + (offset - 5) * scale, y - (10 + Math.abs(offset) * 0.18) * scale);
-        ground.strokePath();
-      }
-      ground.fillStyle(0xd9efbf, 0.22);
-      ground.fillCircle(x + 28 * scale, y + 4 * scale, 4 * scale);
-      ground.fillCircle(x + 34 * scale, y + 1 * scale, 3 * scale);
-    }
-    overlays.push(ground);
-
     for (const [x, y, scale] of GLADE_EXTRA_BOUNDARY_TREES) {
-      const tree = scene.add.graphics().setDepth(worldDepthForY(y + 115));
-      tree.fillStyle(0x765a44, 0.95);
-      tree.fillRoundedRect(x - 18 * scale, y + 28 * scale, 38 * scale, 112 * scale, 14 * scale);
-      tree.fillStyle(0x694f3d, 0.72);
-      tree.fillTriangle(
-        x - 18 * scale,
-        y + 124 * scale,
-        x - 54 * scale,
-        y + 146 * scale,
-        x + 1 * scale,
-        y + 117 * scale,
+      overlays.push(
+        gladeArt(scene, 'tree', x, y - 12, worldDepthForY(y + 115))
+          .setScale(scale)
+          .setFlipX(x % 3 !== 0),
       );
-      tree.fillTriangle(
-        x + 18 * scale,
-        y + 124 * scale,
-        x + 58 * scale,
-        y + 144 * scale,
-        x - 1 * scale,
-        y + 117 * scale,
-      );
-      tree.fillStyle(0x4f8f63, 0.96);
-      tree.fillCircle(x - 34 * scale, y + 2 * scale, 68 * scale);
-      tree.fillCircle(x + 30 * scale, y - 8 * scale, 76 * scale);
-      tree.fillStyle(0x69a974, 0.9);
-      tree.fillCircle(x + 4 * scale, y - 56 * scale, 70 * scale);
-      tree.fillCircle(x + 54 * scale, y + 34 * scale, 52 * scale);
-      tree.fillStyle(0x86ba7d, 0.55);
-      tree.fillCircle(x - 42 * scale, y - 28 * scale, 28 * scale);
-      overlays.push(tree);
     }
-
     return overlays;
   }
 }

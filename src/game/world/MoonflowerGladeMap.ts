@@ -26,6 +26,7 @@ export interface GladeGardenPlot {
   orientation: 'horizontal' | 'vertical';
 }
 
+export const FIELD_SIGN = { x: 2050, y: 1015 } as const;
 const DEFAULT_PLAYER_SPAWN = { x: 690, y: 900 } as const;
 const playerSpawn: MapPoint = { ...DEFAULT_PLAYER_SPAWN };
 const BRIDGE_Y = 900;
@@ -148,6 +149,7 @@ export const MOONFLOWER_GLADE_MAP = {
     },
   ] satisfies readonly GladeEntrance[],
   colliders: [
+    { id: 'collision:field-sign', x: FIELD_SIGN.x, y: FIELD_SIGN.y + 33, width: 16, height: 40 },
     { id: 'collision:cottage', x: 560, y: 470, width: 460, height: 360 },
     // The flowerbeds project below the cottage footprint. Give each bed its own compact
     // blocker while preserving the central route up the porch steps to the door.

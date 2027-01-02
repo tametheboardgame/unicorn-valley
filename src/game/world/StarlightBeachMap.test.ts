@@ -1,3 +1,4 @@
+import sheet from '../../../public/art/moonflower/beach.json';
 import { describe, expect, it } from 'vitest';
 import {
   MOON_SPECKLE_SHELL_ITEM_ID,
@@ -25,12 +26,34 @@ import {
   BEACH_COAST,
   BEACH_CUP_DOOR,
   BEACH_FERRY_GATE,
+  BEACH_SIGN_FEET,
+  BEACH_PENNANTS,
   BEACH_STATION,
   BEACH_TRANSPORT,
   STARLIGHT_BEACH_MAP,
 } from './StarlightBeachMap';
 
 describe('Starlight Beach map', () => {
+  it('grounds the six signposts and three pennants while keeping room to pass', () => {
+    const posts = [...Object.values(BEACH_SIGN_FEET), ...BEACH_PENNANTS];
+    expect(posts).toHaveLength(9);
+    const feet = STARLIGHT_BEACH_MAP.colliders.filter(({ id }) =>
+      id.startsWith('collision:strand-'),
+    );
+    for (const { x, y } of posts) {
+      expect(isPointBlocked({ x, y }, feet, 0)).toBe(true);
+      for (const dx of [-64, 64]) expect(isPointBlocked({ x: x + dx, y }, feet, 42)).toBe(false);
+    }
+  });
+
+  it('ships each painted find and pennant in the coastal atlas', () => {
+    for (const { id, itemId } of STARLIGHT_BEACH_MAP.discoverySpots) {
+      if (id === 'shell-cove' || itemId === SUNRISE_SPIRAL_SHELL_ITEM_ID) continue;
+      expect(Object.keys(sheet.frames)).toContain(id);
+    }
+    for (const { frame } of BEACH_PENNANTS) expect(sheet.frames[frame]).toBeDefined();
+  });
+
   it('shares lightweight arrival metadata with the scene-owned collision map', () => {
     expect(STARLIGHT_BEACH_MAP.entrances[0]).toBe(STARLIGHT_BEACH_ENTRANCE);
     try {

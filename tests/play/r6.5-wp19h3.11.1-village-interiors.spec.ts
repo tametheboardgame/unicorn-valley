@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { setArcadeSpritePosition, waitForNamedObject } from '../support/browserDiagnostics';
+import { tapWorldPoint } from '../support/starlightWorld';
 
 interface DiagnosticObject {
   name: string;
@@ -8,6 +10,9 @@ interface DiagnosticObject {
   bodyWidth: number | null;
   bodyHeight: number | null;
   visible: boolean;
+  flipX: boolean;
+  displayWidth: number;
+  depth: number;
   textureKey: string | null;
 }
 interface DiagnosticScene {
@@ -641,4 +646,145 @@ test('bedtime appearance works in the physical Story House without changing Adve
   await page.getByRole('button', { name: 'Close Story House Library' }).click();
   await expect(root).toHaveCount(0);
   expect((await snapshot(page)).activeScenes).toContain('VillageInteriorScene');
+});
+
+test.describe('Sunbeam shop artwork', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  const key = 'VillageInteriorScene';
+
+  test('tapping the cupcake stack walks to its own illustrated tray', async ({ page }) => {
+    await page.goto('/?diagnostics=1');
+    await startInterior(page, 'bakery');
+    await waitForNamedObject(page, key, 'village-interior:bakery:oven-fire');
+    await waitForNamedObject(page, key, 'village-interior:bakery:cupcake-display');
+    await tapWorldPoint(page, key, { x: 420, y: 622 }, true);
+    await waitForNamedObject(page, key, 'bakery-shop-title');
+    await waitForNamedObject(page, key, 'shop-picture:item:lemon-sparkle-cupcake');
+    await waitForNamedObject(page, key, 'shop-info:item:berry-cloud-cupcake');
+  });
+
+  for (const [room, item, fromX, fromY, x, y] of [
+    ['bakery', 'berry-bun', 1030, 786, 410, 435],
+    ['bakery', 'honey-oat-loaf', 430, 780, 1090, 448],
+    ['accessory-shop', 'starlight-shell-ribbon', 464, 534, 1080, 423],
+  ] as const) {
+    test(`tapping across ${room} reaches the ${item} counter in one walk`, async ({ page }) => {
+      await page.goto('/?diagnostics=1');
+      await startInterior(page, room);
+      await waitForNamedObject(page, key, `village-interior:${room}:counter`);
+      await page.evaluate(
+        ({ key, fromX, fromY }) => {
+          (
+            window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: Diagnostics }
+          ).__UNICORN_VALLEY_DIAGNOSTICS__?.setArcadeSpritePosition(
+            key,
+            'world-player-unicorn',
+            fromX,
+            fromY,
+          );
+        },
+        { key, fromX, fromY },
+      );
+      await tapWorldPoint(page, key, { x, y }, true);
+      await waitForNamedObject(page, key, `shop-info:item:${item}`);
+      const player = (await snapshot(page)).scenes
+        .find((s) => s.key === key)
+        ?.objects.find((o) => o.name === 'world-player-unicorn');
+      expect(Math.abs((player?.x ?? 0) - x)).toBeLessThan(155);
+    });
+  }
+
+  test('the Try on button leaves the player visible in front of the mirror', async ({ page }) => {
+    await page.goto('/?diagnostics=1');
+    await startInterior(page, 'accessory-shop');
+    await waitForNamedObject(page, key, 'village-interior:accessory-shop:mirror');
+    await setArcadeSpritePosition(page, key, 'world-player-unicorn', 1190, 815);
+    await waitForNamedObject(page, key, 'village-interior:accessory-shop:reflection');
+    // The fixed touch action starts at y=490 on the 720px game canvas.
+    await expect
+      .poll(async () => {
+        const scene = (await snapshot(page)).scenes.find((s) => s.key === key);
+        const player = scene?.objects.find((o) => o.name === 'world-player-unicorn');
+        return scene && player ? player.y - scene.camera.scrollY : Infinity;
+      })
+      .toBeLessThan(480);
+  });
+
+  test('the glass shows partial reflections at both edges and perspective down the aisle', async ({
+    page,
+  }) => {
+    await page.goto('/?diagnostics=1');
+    await startInterior(page, 'accessory-shop');
+    const prefix = 'village-interior:accessory-shop:';
+    await waitForNamedObject(page, key, `${prefix}mirror`);
+    const stand = async (x: number, y: number) => {
+      await setArcadeSpritePosition(page, key, 'world-player-unicorn', x, y);
+      // Let the world finish its post-update before sampling the new pose.
+      await page.evaluate(
+        () =>
+          new Promise<void>((done) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => done())),
+          ),
+      );
+      const objects = (await snapshot(page)).scenes.find((s) => s.key === key)?.objects ?? [];
+      const find = (name: string) => {
+        const object = objects.find((o) => o.name === prefix + name);
+        if (!object) throw new Error(`Missing mirror layer ${name}`);
+        return object;
+      };
+      const image = find('reflection');
+      expect(image.depth).toBeGreaterThan(find('silvering').depth);
+      expect(image.depth).toBeLessThan(find('mirror').depth);
+      return image;
+    };
+
+    const close = await stand(1190, 790);
+    const middle = await stand(1190, 868);
+    const far = await stand(1190, 945);
+    for (const image of [close, middle, far]) {
+      expect(image.visible).toBe(true);
+      expect(image.x).toBeCloseTo(1190);
+    }
+    expect(close.displayWidth).toBeGreaterThan(middle.displayWidth);
+    expect(middle.displayWidth).toBeGreaterThan(far.displayWidth);
+    expect(far.displayWidth).toBeLessThan(close.displayWidth * 0.7);
+    for (const direction of [-1, 1]) {
+      const edge = await stand(1190 + direction * 90, 814);
+      expect(edge.visible).toBe(true);
+      const offset = direction * (edge.x - 1190);
+      // The centre is outside the glass but part of the pony is still inside.
+      expect(offset).toBeGreaterThan(70);
+      expect(offset - edge.displayWidth / 2).toBeLessThan(70);
+      expect((await stand(1190 + direction * 160, 814)).visible).toBe(false);
+    }
+    expect((await stand(1360, 690)).visible).toBe(false);
+    expect((await stand(1190, 565)).visible).toBe(false);
+  });
+
+  test('the boutique mirror reflects the approaching player and opens the fitting view', async ({
+    page,
+  }) => {
+    await page.goto('/?diagnostics=1');
+    await startInterior(page, 'accessory-shop');
+    const reflection = 'village-interior:accessory-shop:reflection';
+    const objects = async () =>
+      (await snapshot(page)).scenes.find((s) => s.key === key)?.objects ?? [];
+    await waitForNamedObject(page, key, 'village-interior:accessory-shop:mirror');
+    expect((await objects()).find((o) => o.name === reflection)?.visible).toBe(false);
+    await tapWorldPoint(page, key, { x: 1190, y: 635 }, true);
+    await waitForNamedObject(page, key, 'twinkle-wardrobe-title');
+    await waitForNamedObject(page, key, 'twinkle-fitting-portrait');
+    const view = await objects();
+    const player = view.find((o) => o.name === 'world-player-unicorn');
+    expect(player?.textureKey).toBeTruthy();
+    expect(typeof player?.flipX).toBe('boolean');
+    expect(view.find((o) => o.name === reflection)?.x).toBeLessThan(1190);
+    for (const name of [reflection, 'twinkle-fitting-portrait']) {
+      expect(view.find((o) => o.name === name)).toMatchObject({
+        visible: true,
+        textureKey: player?.textureKey,
+        flipX: player?.flipX,
+      });
+    }
+  });
 });

@@ -1,4 +1,7 @@
 import Phaser from 'phaser';
+import { villagePicture } from '../world/SunbeamStreet';
+import { villageScenery } from '../world/VillageScenery';
+import { SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
 import {
   PEBBLE_COLLECTION_QUEST_ID,
   PEBBLE_FOUNTAIN_REPAIRED_FLAG,
@@ -287,61 +290,31 @@ export class PebbleCollectionWorldManager {
     if (repaired && !state.fountainRepair?.active) {
       state.fountainRepair = this.createFountainRepair(state.scene);
     } else if (!repaired && state.fountainRepair) {
+      this.setBasinFrame(state.scene, 'fountain');
       state.fountainRepair.destroy(true);
       state.fountainRepair = null;
     }
   }
 
+  private setBasinFrame(scene: Phaser.Scene, frame: 'flow' | 'fountain') {
+    const basin = scene.children.getByName('sunbeam-fountain:basin');
+    if (basin instanceof Phaser.GameObjects.Image) basin.setFrame(frame);
+  }
+
   private createFountainRepair(scene: Phaser.Scene): Phaser.GameObjects.Container {
-    const objects: Phaser.GameObjects.GameObject[] = [];
-    const ring = scene.add
-      .circle(1500, 1050, 118, 0xffe898, 0.08)
-      .setStrokeStyle(5, 0xffe192, 0.62)
-      .setDepth(11);
-    objects.push(ring);
-
-    const sparkleOffsets = [
-      [-88, -30],
-      [88, -30],
-      [-64, 72],
-      [64, 72],
-    ] as const;
-    for (const [xOffset, yOffset] of sparkleOffsets) {
-      const sparkle = scene.add
-        .text(1500 + xOffset, 1050 + yOffset, '✦', {
-          color: '#fff0a0',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '24px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5)
-        .setDepth(12);
-      objects.push(sparkle);
-      scene.tweens.add({
-        targets: sparkle,
-        alpha: { from: 0.35, to: 1 },
-        scale: { from: 0.82, to: 1.18 },
-        duration: 720 + Math.abs(xOffset),
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.InOut',
-      });
-    }
-
-    const chime = scene.add
-      .text(1500, 907, '♪  ✨  ♪', {
-        color: '#fff2aa',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '24px',
-        fontStyle: 'bold',
-        backgroundColor: '#6e80754d',
-        padding: { x: 8, y: 4 },
-      })
-      .setOrigin(0.5)
+    // Let the same quest state own both the running water and the sun glints.
+    // A repair during the visit should not require leaving the square.
+    this.setBasinFrame(scene, 'flow');
+    const { x, y } = SUNBEAM_VILLAGE_LAYOUT.fountain;
+    const glints = [
+      [-83, 5],
+      [84, 8],
+      [-46, 58],
+      [53, 52],
+    ].map(([u, v], i) => villagePicture(scene, 'glint', u, v).setScale(i % 2 ? 0.46 : 0.72));
+    return villageScenery(scene, x, y, glints, 110)
+      .setName(PEBBLE_WORLD_PRESENTATION_NAME)
       .setDepth(12);
-    objects.push(chime);
-
-    return scene.add.container(0, 0, objects).setName(PEBBLE_WORLD_PRESENTATION_NAME).setDepth(12);
   }
 
   private clearState(): void {

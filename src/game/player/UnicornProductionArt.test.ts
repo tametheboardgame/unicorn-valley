@@ -4,6 +4,7 @@ import {
   getUnicornProductionTextureKey,
   selectUnicornProductionPose,
   UNICORN_PRODUCTION_POSES,
+  UnicornGaitClock,
 } from './UnicornProductionArt';
 
 describe('UnicornProductionArt', () => {
@@ -24,6 +25,22 @@ describe('UnicornProductionArt', () => {
     expect(selectUnicornProductionPose('moving', 280, 0, true)).toBe('gallop-a');
     expect(selectUnicornProductionPose('idle', 0, 0, true)).toBe('idle');
     expect(selectUnicornProductionPose('moving', 150, 110, true)).toBe('gallop-b');
+  });
+
+  it('does not skip the second painted pose when a frame takes a whole stride', () => {
+    const gait = new UnicornGaitClock();
+    expect([210, 420, 630, 840].map((t) => gait.pose('moving', 360, t, true))).toEqual([
+      'gallop-a',
+      'gallop-b',
+      'gallop-a',
+      'gallop-b',
+    ]);
+    expect(gait.pose('moving', 200, 900, false)).toBe('walk-a');
+    expect(gait.pose('moving', 200, 1230, false)).toBe('walk-b');
+    expect(gait.pose('idle', 0, 1300, false)).toBe('idle');
+    expect(gait.pose('moving', 200, 7000, false)).toBe('walk-a');
+    expect(gait.pose('moving', 200, 7164, false)).toBe('walk-a');
+    expect(gait.pose('moving', 200, 7165, false)).toBe('walk-b');
   });
 
   it('keeps wide world-tail silhouettes inside the generated texture safe edge', () => {

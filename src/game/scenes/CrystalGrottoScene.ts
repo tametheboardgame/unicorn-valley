@@ -15,13 +15,8 @@ import { CrystalGrottoStoryService, type CrystalNoteId } from '../story/CrystalG
 import { getValleyLightsEggClue } from '../story/PipEggArc';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
 import { createNotificationLabel } from '../ui/NotificationTheme';
-import { crystalShard } from '../world/CrystalBrookDistrictPresentation';
-import {
-  drawCrystalariumTable,
-  drawCrystalGrottoChamber,
-  drawResonancePlinth,
-  drawWorkshopDoor,
-} from '../world/CrystalGrottoArt';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { drawCrystalGrottoChamber } from '../world/CrystalGrottoArt';
 import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
   setCrystalBrookPlayerSpawn,
@@ -69,8 +64,7 @@ const NOTE_INTERACTIONS = [
 
 export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   private story: CrystalGrottoStoryService | null = null;
-  private readonly noteBeacons = new Map<CrystalNoteId, Phaser.GameObjects.Graphics>();
-  private completedGlow: Phaser.GameObjects.Graphics | null = null;
+  private showSong: ReturnType<typeof drawCrystalGrottoChamber> | null = null;
 
   public constructor() {
     super('CrystalGrottoScene');
@@ -86,9 +80,14 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   public create(data: { fromHornsmith?: boolean } = {}): void {
     const saveService = getBrowserSaveService();
     this.story = new CrystalGrottoStoryService(saveService, getBrowserQuestEngine());
-    this.createEnvironment(this.story.isGrottoGlowing());
     this.doorOpen = saveService.load()?.world.flags[HORNSMITH_DOOR_FLAG] === true;
-    drawWorkshopDoor(this, this.doorOpen);
+    this.showSong = drawCrystalGrottoChamber(this, this.doorOpen);
+    createNotificationLabel(
+      this,
+      CRYSTALARIUM_TABLE.x,
+      CRYSTALARIUM_TABLE.y - CRYSTALARIUM_TABLE.height / 2 - 18,
+      'Crystalarium',
+    ).setDepth(18);
     if (!this.doorOpen) {
       const { x, y } = GROTTO_WORKSHOP.position;
       drawHornsmith(this, x, y, 0.38);
@@ -252,8 +251,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
 
   protected onMicroLocationShutdown(): void {
     this.story = null;
-    this.completedGlow = null;
-    this.noteBeacons.clear();
+    this.showSong = null;
   }
 
   private playNote(note: CrystalNoteId, position: { x: number; y: number }): void {
@@ -269,8 +267,7 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
           : null;
       this.refreshNoteBeacons();
       this.showMicroLocationFeedback(clue ?? this.noteInstruction() ?? messages[note]);
-      this.playCrystalBurst(position, note === 'bell');
-      this.completedGlow?.setVisible(this.story.isGrottoGlowing());
+      if (!isReducedMotionEnabled()) this.playCrystalBurst(position, note === 'bell');
       return;
     }
     this.showMicroLocationFeedback(
@@ -319,22 +316,20 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
   }
 
   private refreshNoteBeacons(): void {
-    const active = this.story?.getNextNote();
-    for (const [note, beacon] of this.noteBeacons) beacon.setVisible(note === active);
+    if (this.story) this.showSong?.(this.story.getNextNote(), this.story.isGrottoGlowing());
   }
 
   private playCrystalBurst(position: { x: number; y: number }, grand: boolean): void {
-    for (let index = 0; index < (grand ? 10 : 6); index += 1) {
-      const sparkle = this.add
-        .text(position.x, position.y, index % 2 === 0 ? '✦' : '·', {
-          color: grand ? '#fff1a8' : '#c9f7ff',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: grand ? '24px' : '18px',
-          fontStyle: 'bold',
-        })
-        .setOrigin(0.5)
-        .setDepth(30);
-      const count = grand ? 10 : 6;
+    // Short-lived shapes avoid rasterising and uploading a text texture for
+    // each glint when a crystal answers.
+    const count = grand ? 10 : 6;
+    const colour = grand ? 0xfff1a8 : 0xc9f7ff;
+    for (let index = 0; index < count; index += 1) {
+      const sparkle =
+        index % 2 === 0
+          ? this.add.star(position.x, position.y, 4, grand ? 4 : 3, grand ? 13 : 10, colour)
+          : this.add.circle(position.x, position.y, grand ? 3 : 2, colour);
+      sparkle.setDepth(30);
       const angle = (Math.PI * 2 * index) / count;
       this.tweens.add({
         targets: sparkle,
@@ -346,108 +341,5 @@ export class CrystalGrottoScene extends InteractiveMicroLocationScene {
       });
     }
     this.cameras.main.flash(grand ? 180 : 90, 205, 245, 255, false);
-  }
-
-  private createEnvironment(glowing: boolean): void {
-    drawCrystalGrottoChamber(this);
-
-    const crystals = [
-      { width: 80, height: 110, colour: 0x65caff, shadow: 0x3558b7, name: 'low-crystal' },
-      { width: 62, height: 134, colour: 0x5ff3d6, shadow: 0x1c939c, name: 'bright-crystal' },
-      { width: 56, height: 88, colour: 0xd1a2ff, shadow: 0x7647b9, name: 'bell-crystal' },
-    ] as const;
-    NOTE_INTERACTIONS.forEach(({ note, position: { x, y } }, index) => {
-      const crystal = crystals[index];
-      const art = this.add.graphics().setPosition(x, y).setName(`crystal-grotto:${crystal.name}`);
-      const palette = {
-        face: crystal.colour,
-        light: 0xe8faff,
-        shadow: crystal.shadow,
-        glimmer: crystal.colour,
-      };
-      art.fillStyle(crystal.colour, 0.12).fillEllipse(0, -29, crystal.width * 2.6, 108);
-      drawResonancePlinth(art, crystal.width, crystal.colour);
-      crystalShard(
-        art,
-        -crystal.width * 0.47,
-        1,
-        crystal.width * 0.48,
-        crystal.height * 0.43,
-        -15,
-        palette,
-      );
-      crystalShard(
-        art,
-        crystal.width * 0.49,
-        5,
-        crystal.width * 0.42,
-        crystal.height * 0.34,
-        11,
-        palette,
-      );
-      crystalShard(art, 0, 0, crystal.width, crystal.height, 5, palette);
-      const beacon = this.add.graphics({ x, y }).setDepth(2);
-      beacon.lineStyle(3, 0xffdb91, 0.9).strokeEllipse(0, 4, crystal.width + 62, 34);
-      beacon.lineStyle(2, 0xffeeb8, 0.58).strokeEllipse(0, 5, crystal.width + 81, 45);
-      beacon.fillStyle(0xfff7c4).fillCircle(24, -crystal.height + 2, 5);
-      beacon.fillRect(27, -crystal.height - 14, 2, 16);
-      beacon.fillTriangle(
-        28,
-        -crystal.height - 14,
-        38,
-        -crystal.height - 9,
-        28,
-        -crystal.height - 6,
-      );
-      this.tweens.add({
-        targets: beacon,
-        alpha: 0.48,
-        duration: 780,
-        yoyo: true,
-        repeat: -1,
-      });
-      this.noteBeacons.set(note, beacon);
-      art.fillStyle(0x29204d).fillCircle(0, 11, 17);
-      art.lineStyle(2, 0xffdf91).strokeCircle(0, 11, 15);
-      this.add
-        .text(x, y + 11, String(index + 1), {
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '19px',
-          fontStyle: 'bold',
-          color: '#fff7d7',
-        })
-        .setOrigin(0.5)
-        .setDepth(3);
-    });
-    const table = this.add
-      .graphics({
-        x: CRYSTALARIUM_TABLE.x,
-        y: CRYSTALARIUM_TABLE.y,
-      })
-      .setName('crystal-grotto:crystalarium-altar')
-      .setDepth(18);
-    drawCrystalariumTable(table);
-    createNotificationLabel(
-      this,
-      table.x,
-      table.y - CRYSTALARIUM_TABLE.height / 2 - 18,
-      'Crystalarium',
-    ).setDepth(18);
-    this.completedGlow = this.add.graphics().setName('crystal-grotto:completed-glow');
-    for (const note of NOTE_INTERACTIONS) {
-      this.completedGlow
-        .fillStyle(0xffe9a7, 0.29)
-        .fillEllipse(note.position.x, note.position.y + 6, 125, 26)
-        .lineStyle(2, 0xffebc2, 0.75)
-        .strokeEllipse(note.position.x, note.position.y + 6, 125, 26);
-    }
-    this.completedGlow.setVisible(glowing);
-    const exit = this.add.graphics(GROTTO_EXIT.position).setName('crystal-grotto:exit');
-    for (let step = 0; step < 4; step += 1) {
-      const width = 164 + step * 21;
-      exit.fillStyle(0x4a4058).fillRoundedRect(-width / 2, step * 11 - 18, width, 17, 6);
-      exit.fillStyle(0xaa958b).fillRoundedRect(-width / 2, step * 11 - 20, width, 11, 6);
-    }
-    exit.lineStyle(5, 0xffe7a7).lineBetween(-15, -7, 0, 2).lineBetween(0, 2, 15, -7);
   }
 }

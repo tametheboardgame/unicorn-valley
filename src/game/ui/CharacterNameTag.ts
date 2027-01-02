@@ -48,6 +48,12 @@ export function createResidentNameTag(
   return scene.add.container(0, y, [tag.plate, tag.label]).setName('unicorn-name-tag');
 }
 
+// Supporting residents are anchored near the hooves. Half a frame is only
+// correct for a centred origin, and leaves the plate across their eyes.
+export function unicornNameTagY(sprite: Phaser.GameObjects.Sprite) {
+  return sprite.y - sprite.displayOriginY * Math.abs(sprite.scaleY) - 3;
+}
+
 export function followUnicornNameTag(
   sprite: Phaser.GameObjects.Sprite,
   name: string,
@@ -57,7 +63,7 @@ export function followUnicornNameTag(
   const scene = sprite.scene;
   let tag = createResidentNameTag(scene, name, 0, accent);
   const update = () => {
-    tag.setPosition(sprite.x, sprite.y - sprite.displayOriginY * Math.abs(sprite.scaleY) - 3);
+    tag.setPosition(sprite.x, unicornNameTagY(sprite));
     tag.setDepth(sprite.depth + 0.01).setVisible(sprite.visible && sprite.alpha > 0);
   };
   update();

@@ -2,7 +2,11 @@ import { expect, test } from '@playwright/test';
 import { dottie, DOTTIE_QUEST, wiggle, pipkin } from '../../src/content/valleyCritters';
 
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
-import { getDiagnosticSnapshot, waitForNamedObject } from '../support/browserDiagnostics';
+import {
+  type BrowserDiagnosticSnapshot,
+  getDiagnosticSnapshot,
+  waitForNamedObject,
+} from '../support/browserDiagnostics';
 import { movePlayer, tapWorldPoint } from '../support/starlightWorld';
 
 test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
@@ -82,14 +86,27 @@ for (const [scene, key, c] of [
     await waitForNamedObject(page, key, c.id);
     await visit(c.den);
     await expect.poll(progress).toMatchObject({ status: 'completed' });
-    await expect
-      .poll(async () =>
-        (await getDiagnosticSnapshot(page)).scenes
-          .find((s) => s.key === key)
-          ?.objects.filter((o) => o.name === c.id && o.visible)
-          .map((o) => Math.round(o.x)),
-      )
-      .toEqual([c.den.x + 89]);
+    // Observe the trip home in the page. Serialising the whole Brook or Woods
+    // for every position check can consume the animation's observation window.
+    const homeX = c.den.x + 89;
+    const arrived = await page.waitForFunction(
+      ({ key, id, homeX }) => {
+        const api = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: { snapshot(): BrowserDiagnosticSnapshot };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        const positions = api
+          ?.snapshot()
+          .scenes.find((scene) => scene.key === key)
+          ?.objects.filter((o) => o.name === id && o.visible)
+          .map((o) => Math.round(o.x));
+        return positions?.length === 1 && positions[0] === homeX ? positions : false;
+      },
+      { key, id: c.id, homeX },
+      { timeout: 6000 },
+    );
+    expect(await arrived.jsonValue()).toEqual([homeX]);
   });
 }
 

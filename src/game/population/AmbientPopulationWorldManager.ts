@@ -1,3 +1,4 @@
+import { residentLayers, residentTouchArea } from './ResidentPresentation';
 import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
 import { PICNIC_READY_FLAG } from '../../content/r4PicnicEvent';
@@ -11,9 +12,9 @@ import { isJustGamesOpen } from '../minigames/MiniGameSession';
 import { RefreshThrottle } from '../performance/RefreshThrottle';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
+import { MeadowWindmillStoryService } from '../story/MeadowWindmillStoryService';
 import { CrystalGrottoStoryService } from '../story/CrystalGrottoStoryService';
 import { isMarigoldPicnicReady } from '../story/MarigoldPicnicStory';
-import { createResidentNameTag } from '../ui/CharacterNameTag';
 import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { worldDepthForY } from '../world/WorldDepth';
 import { WORLD_PLAYER_NAME } from '../world/WorldTraversalPolishManager';
@@ -86,6 +87,7 @@ interface ScenePopulationRuntime {
   interactions: Map<string, SmallInteractionRuntime>;
   activeResidentId: SupportingResidentId | null;
   targetsDirty: boolean;
+  onShutdown: () => void;
 }
 
 function findPlayer(scene: Phaser.Scene): PositionedObject | null {
@@ -212,7 +214,14 @@ export class AmbientPopulationWorldManager {
       interactions: new Map(),
       activeResidentId: null,
       targetsDirty: true,
+      onShutdown: () => {
+        this.states.delete(scene.scene.key);
+        this.destroySceneState(state);
+      },
     };
+    // Phaser can restart the same Scene between two 90 ms population ticks.
+    // Its old sprites have already lost their Scene by the next refresh.
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, state.onShutdown);
     this.states.set(scene.scene.key, state);
     return state;
   }
@@ -299,10 +308,7 @@ export class AmbientPopulationWorldManager {
     const displaySize = resolveSupportingResidentDisplaySize(presentationScale);
     sprite.setDisplaySize(displaySize.width, displaySize.height);
     const container = state.scene.add
-      .container(start.x, start.y, [
-        sprite,
-        createResidentNameTag(state.scene, resident.name, -displaySize.height / 2 - 3),
-      ])
+      .container(start.x, start.y, residentLayers(sprite, resident.name))
       .setName(`supporting-resident:${resident.id}`)
       .setDepth(worldDepthForY(start.y + 52 * presentationScale, 0.36));
 
@@ -488,17 +494,27 @@ export class AmbientPopulationWorldManager {
     // Echo's moving resident is the only Crystal Song entry point. The old
     // static, disconnected Brook-depth prompt has been retired.
     const echoSong = runtime.resident.id === 'resident:echo' ? this.crystalSong.talkToEcho() : null;
+    const breeze =
+      runtime.resident.id === 'resident:breeze' && state.scene.scene.key === 'RainbowMeadowScene'
+        ? new MeadowWindmillStoryService(this.saveService, getBrowserQuestEngine()).talkToBreeze()
+            .state
+        : null;
     const configuredVariants = R6_SUPPORTING_RESIDENT_TALK_VARIANTS[runtime.resident.id];
     const talk: ResidentTalkDefinition = {
       ...runtime.resident.talk,
       variants: configuredVariants ?? runtime.resident.talk.variants,
     };
     const lines = resolveResidentTalkLines(talk, this.getContext());
-    const line = echoSong
-      ? resolveEchoCrystalSongLine(echoSong, lines, runtime.interactionCount)
-      : questStartedNow && runtime.resident.questIntroLine
-        ? runtime.resident.questIntroLine
-        : chooseTalkLine(lines, runtime.interactionCount);
+    const line =
+      breeze === 'started' || breeze === 'find-bell'
+        ? 'Can you ring the gold bell beside the mill? It opens the lookout!'
+        : breeze === 'find-sky-glint' || breeze === 'lookout-open'
+          ? 'The door is open! Try the telescope. I saw a flash near the flowers.'
+          : echoSong
+            ? resolveEchoCrystalSongLine(echoSong, lines, runtime.interactionCount)
+            : questStartedNow && runtime.resident.questIntroLine
+              ? runtime.resident.questIntroLine
+              : chooseTalkLine(lines, runtime.interactionCount);
     runtime.interactionCount += 1;
     state.activeResidentId = runtime.resident.id;
     if (
@@ -676,6 +692,7 @@ export class AmbientPopulationWorldManager {
         actionKind: 'talk',
         position: () => ({ x: runtime.container.x, y: runtime.container.y }),
         interactionRadius: this.residentInteractionRadius(runtime),
+        directArea: residentTouchArea(runtime.sprite),
         priority: 30,
         visible: () => runtime.container.active,
         enabled: () => !runtime.engaged && state.activeResidentId === null,
@@ -761,6 +778,7 @@ export class AmbientPopulationWorldManager {
   }
 
   private destroySceneState(state: ScenePopulationRuntime): void {
+    state.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, state.onShutdown);
     state.activeResidentId = null;
     getSceneInteractionRegistry(state.scene).clearOwner(REGISTRY_OWNER);
     for (const runtime of state.residents.values()) {

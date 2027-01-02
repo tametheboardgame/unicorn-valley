@@ -7,7 +7,39 @@ import { defineConfig } from 'vite';
 // gameConfig enables Arcade physics only. Keep one engine for all scenes.
 const phaserDist = dirname(createRequire(import.meta.url).resolve('phaser'));
 
+// Phaser 4.2.1 interpolates the texture slot across a quad. Exact equality
+// loses fragments on some GPUs, especially when an atlas changes batch order.
+// Accept the nearest slot without reducing the texture count or splitting draws.
+// Remove this workaround when the pinned Arcade shader handles this upstream.
+const arcadeRenderer = {
+  name: 'everhorn-phaser-arcade-renderer',
+  transform(source: string, id: string) {
+    if (!id.endsWith('/phaser/dist/phaser-arcade-physics.js')) return null;
+    const comparison = 'outTexDatum == float(INDEX)';
+    if (!source.includes(comparison)) {
+      throw new Error('Review the Phaser texture-slot workaround against the new Arcade shader.');
+    }
+    // Ask the browser about performance as part of Phaser.AUTO's existing
+    // one-pixel probe. Some devices expose software WebGL even though Canvas
+    // is much faster. Keep the same policy for the legacy context alias.
+    const probe =
+      "var ctx = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');";
+    const start = source.indexOf(probe);
+    if (start === -1 || start !== source.lastIndexOf(probe)) {
+      throw new Error('Review the WebGL capability probe against the new Phaser build.');
+    }
+    return source
+      .replace(comparison, 'abs(outTexDatum - float(INDEX)) < 0.5')
+      .replace(
+        probe,
+        "var options = { failIfMajorPerformanceCaveat: true }; var ctx = canvas.getContext('webgl', options) || canvas.getContext('experimental-webgl', options);",
+      );
+  },
+};
+
 export default defineConfig({
+  plugins: [arcadeRenderer],
+  optimizeDeps: { rolldownOptions: { plugins: [arcadeRenderer] } },
   resolve: {
     alias: [
       {
@@ -79,21 +111,21 @@ export default defineConfig({
               test: /phaser-arcade\.mjs$|node_modules[\\/]phaser/,
               priority: 20,
             },
-            // These UI and canvas-paint helpers already participate in the initial
+            // These UI, scene painting and canvas helpers already participate in the initial
             // graph. Co-locate them without pulling in deferred scenes.
             {
               name: 'shared-ui-presentation',
-              test: /src[\\/]game[\\/](?:ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme|CharacterNameTag)|visual[\\/](?:PaintedCanvasTexture|PaintedGraphicsTexture))\.ts$/,
+              test: /src[\\/]game[\\/](?:ui[\\/](?:ConceptUi|UiGlossPlate|uiTheme|CharacterNameTag)|visual[\\/](?:PaintedCanvasTexture|PaintedGraphicsTexture)|world[\\/](?:InteriorPainting|WorldScenery))\.ts$/,
               priority: 10,
             },
             // All these map modules are already referenced by the initial world or
             // Continue routing. Co-locate their data to reduce request overhead and
             // repeated gzip dictionaries. Also include the dependency-free race
-            // identifiers and scene contract helper, which otherwise emit tiny
+            // identifiers and scene contract/lifecycle helpers, which otherwise emit tiny
             // separate chunks. Neither module imports any deferred gameplay.
             {
               name: 'game-core-shared',
-              test: /src[\\/](?:content[\\/]r5RaceIds|game[\\/](?:minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/]SceneCompositionContract|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
+              test: /src[\\/](?:content[\\/]r5RaceIds|game[\\/](?:minigames[\\/]StarlightReelsRules|config[\\/]gameConstants|scenes[\\/](?:SceneCompositionContract|SceneLifecycleScope)|visual[\\/]NovaPresentation|world[\\/](?:WorldArrivalState|RainbowMeadowMap|StarlightBeachLocation|CottageInteriorMap|MoonflowerGladeMap|SunbeamVillageMap|SunbeamVillageLayout|WhisperingWoodsMap)))\.ts$/,
               priority: 10,
             },
           ],

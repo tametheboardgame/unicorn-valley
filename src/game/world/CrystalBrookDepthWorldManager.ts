@@ -1,3 +1,5 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { scenery } from './WorldScenery';
 import Phaser from 'phaser';
 import {
   ECHO_CRYSTAL_SONG_COMPLETE_FLAG,
@@ -7,6 +9,7 @@ import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeS
 import { getBrowserMagicalWeatherService } from '../atmosphere/MagicalWeatherService';
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
+import { getWalkableWorldPlayer } from '../player/PlayerEntity';
 import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getGrottoGateAccess } from '../minigames/crystalarium/CrystalariumGrottoGate';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
@@ -17,6 +20,8 @@ import {
   CRYSTAL_BROOK_GROTTO_THRESHOLD,
   CRYSTAL_BROOK_CRYSTALARIUM_NURSERY,
   CRYSTAL_BROOK_PEBBLE_STACK,
+  BROOK_POOL_APPROACH,
+  BROOK_NURSERY_APPROACH,
   CRYSTAL_BROOK_REFLECTION_POOL,
   CRYSTAL_BROOK_SHALLOW_RIPPLE,
   CRYSTAL_BROOK_SHELL_SPARKLE,
@@ -41,7 +46,6 @@ interface BrookInteractionDefinition {
   actionKind: InteractionActionKind;
   position: Point;
   radius: number;
-  icon: string;
 }
 
 interface BrookInteractionRuntime {
@@ -67,7 +71,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'interact',
     position: CRYSTAL_BROOK_CRYSTALARIUM_NURSERY,
     radius: 160,
-    icon: '🎼',
   },
   {
     id: 'crystal-grotto',
@@ -76,7 +79,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'enter',
     position: CRYSTAL_BROOK_GROTTO_THRESHOLD.position,
     radius: 155,
-    icon: '💎',
   },
   {
     id: 'waterfall-mist',
@@ -85,7 +87,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'interact',
     position: CRYSTAL_BROOK_WATERFALL_MIST,
     radius: 145,
-    icon: '🌈',
   },
   {
     id: 'reflection-pool',
@@ -94,7 +95,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'inspect',
     position: CRYSTAL_BROOK_REFLECTION_POOL,
     radius: 120,
-    icon: '💧',
   },
   {
     id: 'shallow-ripple',
@@ -103,7 +103,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'interact',
     position: CRYSTAL_BROOK_SHALLOW_RIPPLE,
     radius: 145,
-    icon: '≈',
   },
   {
     id: 'singing-crystals',
@@ -112,7 +111,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'interact',
     position: CRYSTAL_BROOK_SINGING_CRYSTALS,
     radius: 145,
-    icon: '🔷',
   },
   {
     id: 'shell-sparkle',
@@ -121,7 +119,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'inspect',
     position: CRYSTAL_BROOK_SHELL_SPARKLE,
     radius: 145,
-    icon: '🐚',
   },
   {
     id: 'pebble-stack',
@@ -130,7 +127,6 @@ const INTERACTIONS: readonly BrookInteractionDefinition[] = [
     actionKind: 'interact',
     position: CRYSTAL_BROOK_PEBBLE_STACK,
     radius: 145,
-    icon: '🪨',
   },
 ];
 
@@ -177,6 +173,7 @@ export class CrystalBrookDepthWorldManager {
     state.interactions = INTERACTIONS.map((definition) =>
       this.createInteraction(state, definition),
     );
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     this.state = state;
     this.publishTargets(state);
     this.syncPersistent(state, true);
@@ -187,27 +184,34 @@ export class CrystalBrookDepthWorldManager {
     state: BrookDepthState,
     definition: BrookInteractionDefinition,
   ): BrookInteractionRuntime {
-    const glow = state.scene.add.circle(0, 0, 25, 0xb8f3ff, 0.07).setStrokeStyle(2, 0xffffff, 0.15);
-    const icon = state.scene.add
-      .text(0, 0, definition.icon, {
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '24px',
-      })
-      .setOrigin(0.5)
-      .setAlpha(0.75);
+    // Keep the registered action anchored to the actual object. A small in-world
+    // reflection replaces the separate emoji while the prompt still names the action.
+    const spark = scenery(state.scene, 'brook-art:clues')(
+      'glint',
+      0,
+      -5,
+      66,
+      54,
+      (p) => {
+        p.glow(33, 27, 26, '#ffe88d88');
+        p.star(31, 29, 9, '#fffad7');
+        p.star(44, 17, 4, '#c2ffff');
+      },
+      0,
+    );
     const container = state.scene.add
-      .container(definition.position.x, definition.position.y, [glow, icon])
-      .setName(`brook-depth:${definition.id}`)
+      .container(definition.position.x, definition.position.y, [spark])
+      .setName('brook-depth:' + definition.id)
       .setDepth(worldDepthForY(definition.position.y + 15, 0.35));
-
-    state.scene.tweens.add({
-      targets: [glow, icon],
-      alpha: { from: 0.38, to: 0.86 },
-      duration: 1080,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.InOut',
-    });
+    if (!isReducedMotionEnabled())
+      state.scene.tweens.add({
+        targets: spark,
+        alpha: { from: 0.32, to: 0.97 },
+        duration: 1080,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.InOut',
+      });
     return { definition, container };
   }
 
@@ -228,6 +232,25 @@ export class CrystalBrookDepthWorldManager {
           ? 'interact'
           : definition.actionKind,
       position: definition.position,
+      ...(definition.id === 'reflection-pool' && {
+        approachPosition: BROOK_POOL_APPROACH,
+        directArea: { width: 286, height: 135 },
+      }),
+      ...(definition.id === 'crystalarium-nursery' && {
+        approachPosition: BROOK_NURSERY_APPROACH,
+        directArea: { width: 252, height: 130, offsetY: -12 },
+      }),
+      // Tap the painted cascade, but walk to its west bank. A direct route
+      // towards the centre ends inside the existing upstream collider.
+      ...(definition.id === 'waterfall-mist'
+        ? {
+            approachPosition: {
+              x: CRYSTAL_BROOK_WATERFALL_MIST.x - 98,
+              y: CRYSTAL_BROOK_WATERFALL_MIST.y + 30,
+            },
+            directArea: { width: 198, height: 164, offsetY: -55 },
+          }
+        : {}),
       interactionRadius: definition.radius,
       priority: definition.actionKind === 'talk' ? 30 : definition.actionKind === 'enter' ? 20 : 12,
       visible: () => container.active,
@@ -280,13 +303,19 @@ export class CrystalBrookDepthWorldManager {
       case 'reflection-pool':
         this.activateReflectionPool(state);
         return;
-      case 'shallow-ripple':
+      case 'shallow-ripple': {
         state.scene.cameras.main.flash(70, 196, 241, 246, false);
+        // Pick the free bank once. The presenter floats the panel above its
+        // anchor, so allow room for the horn and name on a southern approach.
+        const { x, y } = definition.position;
+        const hooves = getWalkableWorldPlayer(state.scene)?.sprite.y ?? y;
+        const bank = hooves < y + 36 ? y + 180 : y - 72;
         getWorldFeedbackPresenter(state.scene).showReaction(
-          'Splish! The shallow water runs around your hooves and sends bright rings downstream. 💧',
-          definition.position,
+          'Splish! Follow the pale stones through the shallows to find little treasures.',
+          { x, y: bank },
         );
         return;
+      }
       case 'singing-crystals':
         state.scene.cameras.main.flash(75, 211, 248, 255, false);
         this.showFeedback(
@@ -321,13 +350,50 @@ export class CrystalBrookDepthWorldManager {
       return;
     }
     const fresh = this.story.discoverWaterfallRainbow();
+    const scene = state.scene;
+    const key = 'brook-depth:mist-rainbow';
+    if (!scene.children.getByName(key)) {
+      const rainbow = scenery(scene, 'brook-art:clues')(
+        'mist-bow',
+        CRYSTAL_BROOK_WATERFALL_MIST.x - 50,
+        CRYSTAL_BROOK_WATERFALL_MIST.y - 57,
+        192,
+        114,
+        (p) => {
+          const c = p.c;
+          for (const [i, colour] of [
+            '#ff8192',
+            '#ffb868',
+            '#fff6a6',
+            '#7dffd8',
+            '#88ceff',
+            '#d8b2ff',
+          ].entries()) {
+            c.beginPath();
+            c.arc(96, 92, 78 - i * 5, Math.PI, Math.PI * 2);
+            c.lineWidth = 6;
+            c.strokeStyle = colour;
+            c.stroke();
+          }
+          for (const x of [29, 163]) {
+            p.glow(x, 88, 25, '#fbffeebf');
+            p.star(x, 89, 13);
+          }
+          p.star(61, 27, 8);
+        },
+        18,
+      ).setName(key);
+      if (!isReducedMotionEnabled())
+        scene.tweens.add({ targets: rainbow, alpha: 0, delay: 2180, duration: 690 });
+      scene.time.delayedCall(2880, () => rainbow.destroy());
+    }
     this.showFeedback(
       state,
       fresh
         ? 'The mist catches the changed light and a tiny rainbow hangs above the bank without touching the ground. 🌈✨'
         : 'The little mist rainbow appears again, brighter at the edges and gone in a blink.',
     );
-    state.scene.cameras.main.flash(100, 225, 248, 255, false);
+    if (!isReducedMotionEnabled()) state.scene.cameras.main.flash(100, 225, 248, 255, false);
   }
 
   private activateReflectionPool(state: BrookDepthState): void {
@@ -432,6 +498,7 @@ export class CrystalBrookDepthWorldManager {
     if (!this.state) {
       return;
     }
+    this.state.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     getSceneInteractionRegistry(this.state.scene).clearOwner(REGISTRY_OWNER);
     for (const runtime of this.state.interactions) {
       runtime.container.destroy(true);

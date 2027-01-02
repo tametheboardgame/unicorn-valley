@@ -639,6 +639,45 @@ export function addPaintedComponent(
   return image;
 }
 
+// Both views use the same cut-out and finishes as the equipped horn. Neither the
+// showcase nor the fitting mirror needs a separate Phaser texture.
+export function workshopHorn(scene: Phaser.Scene, look: UnicornAppearance & { hornWork?: string }) {
+  const source = getAtlasSource(scene);
+  return source ? ornateHorn(getHornCutout(source, look.hornStyle), look) : null;
+}
+
+export function paintWorkshopMirror(
+  scene: Phaser.Scene,
+  canvas: HTMLCanvasElement,
+  look: UnicornAppearance,
+) {
+  const scale = 2;
+  canvas.width = WIDTH * scale;
+  canvas.height = HEIGHT * scale;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  paint(scene, ctx, look, 'idle', scale, {});
+  const horn = workshopHorn(scene, look);
+  if (!horn) return;
+  ctx.translate(102, 101);
+  ctx.beginPath();
+  ctx.arc(0, 0, 88, 0, Math.PI * 2);
+  ctx.fillStyle = '#352345';
+  ctx.fill();
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#ffd87c';
+  ctx.stroke();
+  const fit = Math.min(134 / horn.height, 110 / horn.width);
+  ctx.drawImage(
+    horn,
+    (-horn.width * fit) / 2,
+    (-horn.height * fit) / 2,
+    horn.width * fit,
+    horn.height * fit,
+  );
+  ctx.resetTransform();
+}
+
 export function paintUnicornTexture(
   scene: Phaser.Scene,
   key: string,

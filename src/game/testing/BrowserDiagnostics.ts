@@ -1,3 +1,4 @@
+import { showWorldTour } from './SunbeamHomeTour';
 import { isPagesPreviewHost } from '../config/pagesPreviewHost';
 import Phaser from 'phaser';
 import {
@@ -714,6 +715,10 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
       if (!game.scene.isActive(sceneKey)) return;
       game.events.off(Phaser.Core.Events.POST_STEP, visitField);
       api.setArcadeSpritePosition(sceneKey, 'world-player-unicorn', x, y);
+      if (garden && query.get('tour') === 'village') showWorldTour(game, api, 'village');
+      if (visit === 'moonflowers' && query.get('tour') === 'cottage')
+        showWorldTour(game, api, 'cottage');
+      if (visit === 'moonflowers' && query.get('tour') === '1') showWorldTour(game, api, 'glade');
     };
     game.events.on(Phaser.Core.Events.POST_STEP, visitField);
     game.events.once(Phaser.Core.Events.DESTROY, () =>
@@ -723,7 +728,14 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
   if (
     (import.meta.env.DEV || previewHost) &&
     !query.has('scene') &&
-    (((visit === 'finale' || visit === 'bakery' || visit === 'coral') &&
+    (((visit === 'homes' ||
+      visit === 'woods' ||
+      visit === 'brook' ||
+      visit === 'beach' ||
+      visit === 'meadow' ||
+      visit === 'finale' ||
+      visit === 'bakery' ||
+      visit === 'coral') &&
       query.get('diagnostics') === '1') ||
       visit === 'salon' ||
       visit === 'hornsmith' ||
@@ -732,7 +744,15 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
     const enterPreview = () => {
       if (!game.scene.isActive('TitleScene')) return;
       game.events.off(Phaser.Core.Events.POST_STEP, enterPreview);
-      if (visit === 'finale') {
+      if (
+        visit === 'homes' ||
+        visit === 'woods' ||
+        visit === 'brook' ||
+        visit === 'meadow' ||
+        visit === 'beach'
+      ) {
+        showWorldTour(game, api, visit);
+      } else if (visit === 'finale') {
         const place = Number(query.get('place') ?? 1);
         if ([1, 2, 3, 4].includes(place))
           void api.startScene('GrandFinalRaceScene', { previewPlace: place });
@@ -744,6 +764,8 @@ export function installBrowserDiagnostics(game: Phaser.Game): BrowserDiagnostics
             true,
           ),
         );
+      } else if (visit === 'bakery' && query.get('tour') === 'shops') {
+        showWorldTour(game, api, 'shops');
       } else if (visit === 'bakery') {
         api.startScene('VillageInteriorScene', { interiorId: 'bakery', previewSale: true }, true);
       } else if (visit === 'grotto') {

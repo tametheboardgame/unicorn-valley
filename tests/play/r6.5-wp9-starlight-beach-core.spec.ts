@@ -30,7 +30,7 @@ import {
   waitForNamedObject,
 } from '../support/browserDiagnostics';
 
-import { type BrowserDiagnosticsApi, movePlayer } from '../support/starlightWorld';
+import { type BrowserDiagnosticsApi, movePlayer, tapWorldPoint } from '../support/starlightWorld';
 
 async function waitForDiagnostics(page: Page): Promise<void> {
   await page.waitForFunction(() =>
@@ -137,9 +137,44 @@ test('Starlight Beach boots as a playable first-class exploration region', async
   expect(beach).toBeTruthy();
   expect(player?.visible).toBe(true);
   expect(player?.active).toBe(true);
+  const key = 'StarlightBeachScene';
+  for (const name of ['beach-boardwalk-network', 'beach-surf:1', 'beach-post:Starlight Pier']) {
+    await waitForNamedObject(page, key, name);
+  }
+  for (const [x, y, wet] of [
+    [726, 785, true],
+    [820, 760, false],
+    [1923, 1630, true],
+    [1880, 1820, false],
+  ] as const) {
+    await movePlayer(page, key, x, y);
+    await expect
+      .poll(async () => {
+        const objects = (await getDiagnosticSnapshot(page)).scenes.find(
+          (s) => s.key === key,
+        )?.objects;
+        return ['beach-hoof-ripple', 'beach-contact-shadow'].map(
+          (name) => objects?.find((o) => o.name === name)?.visible,
+        );
+      })
+      .toEqual([wet, !wet]);
+  }
+  expect(browserErrors).toEqual([]);
   expect(
     beach?.objects.some(({ name }) => name === 'gateway:starlight-beach-whispering-woods'),
   ).toBe(true);
+});
+
+test.describe('Shell Cove on a tablet', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('tapping the shells on Coral’s table starts her story', async ({ page }) => {
+    const beach = 'StarlightBeachScene';
+    await page.goto('/?scene=beach&diagnostics=1');
+    await waitForNamedObject(page, beach, 'beach-content:coral-story-table');
+    await movePlayer(page, beach, 900, 1115);
+    await tapWorldPoint(page, beach, { x: 892, y: 976 }, true);
+    await waitForNamedObject(page, beach, 'beach-content:shell-story-circle');
+  });
 });
 
 test('Beach residents, closed transport and optional ferry advance ticket persist correctly', async ({
@@ -668,9 +703,20 @@ test('Beach Cup physical board, host and Star Dunes race preserve standings and 
       (await objects()).some(({ name }) => name === 'r6.5-wp12-rainbow-cup-overlay'),
     )
     .toBe(false);
+  // Both the standings and Shellby's dialogue guard against click-through for 160 ms.
+  // A new key press during that guard is discarded, even if held until the next scene.
+  await page.waitForTimeout(200);
   const host = BEACH_CUP_LAYOUT.host;
   await interact(host.x, host.y + 55, 'Talk', 'dialogue-production-portrait-resident:shellby');
   await page.keyboard.press('Escape');
+  await expect
+    .poll(async () =>
+      (await objects()).some(
+        ({ name, visible }) => name === 'dialogue-production-portrait-resident:shellby' && visible,
+      ),
+    )
+    .toBe(false);
+  await page.waitForTimeout(200);
   const dunes = BEACH_CUP_LAYOUT.dunes;
   await movePlayer(page, hub, dunes.x, dunes.y + 95);
   await expect

@@ -125,6 +125,7 @@ const R5_REGION_GATEWAYS: readonly RegionGatewayDefinition[] = [
   },
   {
     id: 'gateway:whispering-woods-crystal-brook',
+    presentation: 'functional-only',
     sceneKey: 'WhisperingWoodsScene',
     label: 'Crystal Brook',
     position: WOODS_ENTRANCE.position,

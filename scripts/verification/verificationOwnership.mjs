@@ -49,6 +49,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/r6.5-world-state-continue.spec.ts',
     'tests/play/r6.5-wp19b-world-navigation.spec.ts',
     'tests/play/ef3-2-meadow-critter.spec.ts',
+    'tests/play/valley-wp08a-homes.spec.ts',
   ],
   'interaction-dialogue': [
     'tests/play/automated-playtest.spec.ts',
@@ -98,6 +99,7 @@ export const BROWSER_GROUPS = Object.freeze({
   'visual-presentation': [
     'tests/play/r6.5-wp18j-responsive-concept-ui.spec.ts',
     'tests/play/r6.5-wp19f-ui-consistency.spec.ts',
+    'tests/play/valley-wp08b-renderer.spec.ts',
     'tests/play/r6.5-final-graphics-tightening.spec.ts',
   ],
 });

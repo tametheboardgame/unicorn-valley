@@ -1,3 +1,4 @@
+import { cottagePicture, preloadCottage } from '../home/CottageArt';
 import Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { getBrowserAtmosphericTimeService } from '../atmosphere/AtmosphericTimeService';
@@ -10,10 +11,7 @@ import {
 import { resolveCottageDecorationPlacementBehaviour } from '../home/CottageDecorationCatalogue';
 import { renderCottageDecoration } from '../home/CottageDecorationPresentation';
 import { CottageFriendVisitManager } from '../home/CottageFriendVisitManager';
-import {
-  renderCottagePermanentFurnishings,
-  renderCottageWonderbookNook,
-} from '../home/CottageFurnitureRenderer';
+import { renderCottagePermanentFurnishings } from '../home/CottageFurnitureRenderer';
 import { buildCottageHomeView, type CottageHomeView } from '../home/CottageHomeView';
 import { CottageSleepController } from '../home/CottageSleepController';
 import { renderCottageFuturePortalBay } from '../home/CottageStoryArchitectureRenderer';
@@ -96,6 +94,7 @@ export class CottageInteriorScene extends Phaser.Scene {
   }
 
   public preload(): void {
+    preloadCottage(this);
     preloadPaintedUnicornArt(this);
     if (!this.textures.exists(PAINTED_PIP_TEXTURE_KEY)) {
       this.load.image(PAINTED_PIP_TEXTURE_KEY, '/assets/unicorn/pip-painted.webp');
@@ -121,10 +120,10 @@ export class CottageInteriorScene extends Phaser.Scene {
     const save = saveLocationCheckpoint(saveService, COTTAGE_INTERIOR_LOCATION_ID);
     const cottageStyle = resolveCottageStyle(save.home.style);
 
-    this.createEnvironment(cottageStyle);
+    const homeView = buildCottageHomeView(save);
+    this.createEnvironment(cottageStyle, homeView);
     this.ensureCollisionTexture();
     this.decorationService = new HomeDecorationService(saveService);
-    const homeView = buildCottageHomeView(save);
     this.renderHomeState(homeView);
     this.renderPlacedDecorations(homeView);
     const valleyLights = createCottageValleyLights(this, saveService);
@@ -192,7 +191,6 @@ export class CottageInteriorScene extends Phaser.Scene {
     camera.setBounds(0, 0, map.width, map.height);
     followExplorationPlayer(this, this.player.sprite);
 
-    this.createHud();
     this.refreshDecorateModePresentation();
     this.syncInteractionRegistry();
 
@@ -302,6 +300,7 @@ export class CottageInteriorScene extends Phaser.Scene {
     return [
       {
         id: 'interaction:cottage-sleep',
+        directArea: { width: 258, height: 194, offsetY: -3 },
         label: 'Bed',
         actionLabel: 'Sleep',
         actionKind: 'use',
@@ -312,6 +311,7 @@ export class CottageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:cottage-exit',
+        directArea: { width: 214, height: 90, offsetY: 74 },
         label: 'Moonflower Glade',
         actionLabel: 'Go outside',
         actionKind: 'enter',
@@ -322,6 +322,7 @@ export class CottageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:cottage-wonderbook',
+        directArea: { width: 115, height: 110, offsetX: 135 },
         label: 'Wonderbook',
         actionLabel: 'Open book',
         actionKind: 'inspect',
@@ -332,6 +333,7 @@ export class CottageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:cottage-treasure-display',
+        directArea: { width: 213, height: 200, offsetX: 160, offsetY: -161 },
         label: 'Treasure Shelf',
         actionLabel: 'Look',
         actionKind: 'inspect',
@@ -346,6 +348,7 @@ export class CottageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:cottage:sofa',
+        directArea: { width: 291, height: 154, offsetY: -19 },
         label: 'Cosy sofa',
         actionLabel: 'Sit',
         position: { x: sofa.x, y: sofa.y },
@@ -360,6 +363,7 @@ export class CottageInteriorScene extends Phaser.Scene {
       },
       {
         id: 'interaction:cottage:fireplace',
+        directArea: { width: 274, height: 185, offsetY: -91 },
         label: 'Cottage fire',
         actionLabel: 'Warm hooves',
         position: { x: fireplace.x, y: fireplace.y + fireplace.height / 2 },
@@ -368,11 +372,12 @@ export class CottageInteriorScene extends Phaser.Scene {
         result: {
           type: 'message',
           title: 'Cottage fire',
-          message: 'The fire pops softly and turns one ember bright gold. Warm hooves achieved. 🔥',
+          message: 'The fire pops softly and turns one ember bright gold. Warm hooves achieved.',
         },
       },
       {
         id: 'interaction:cottage:window',
+        directArea: { width: 211, height: 159, offsetY: -44 },
         label: 'Moonflower window',
         actionLabel: 'Look outside',
         actionKind: 'inspect',
@@ -706,19 +711,15 @@ export class CottageInteriorScene extends Phaser.Scene {
         .circle(slot.position.x, slot.position.y, 30, DECORATE_MARKER_FILL, 0.12)
         .setName(`cottage-decorate-marker:${slot.id}`)
         .setStrokeStyle(2, DECORATE_MARKER_STROKE, 0.62)
-        .setDepth(12);
-      const sparkle = this.add
-        .text(slot.position.x, slot.position.y, '✦', {
-          color: '#5ca7c9',
-          fontFamily: 'system-ui, sans-serif',
-          fontSize: '18px',
-          fontStyle: 'bold',
-        })
-        .setName(`cottage-decorate-sparkle:${slot.id}`)
-        .setOrigin(0.5)
-        .setAlpha(0.78)
-        .setDepth(13);
-
+        .setDepth(78);
+      const sparkle = cottagePicture(
+        this,
+        'marker',
+        slot.position.x,
+        slot.position.y,
+        79,
+        `cottage-decorate-sparkle:${slot.id}`,
+      );
       this.decorateModeObjects.push(halo, sparkle);
       if (!reducedMotion) {
         this.tweens.add({
@@ -743,12 +744,17 @@ export class CottageInteriorScene extends Phaser.Scene {
     this.decorateModeObjects = [];
   }
 
-  private createEnvironment(style: HomeStyleState): void {
+  private createEnvironment(style: HomeStyleState, homeView: CottageHomeView): void {
     const wonderbookAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.wonderbook);
 
     renderCottageRoomSurfaces(this, style);
-    renderCottagePermanentFurnishings(this, style);
-    renderCottageWonderbookNook(this, wonderbookAnchor.position);
+    const unsubscribe = renderCottagePermanentFurnishings(
+      this,
+      style,
+      homeView.placements.some((p) => p.slotId === 'cottage-slot:tea-table'),
+    );
+    this.lifecycle?.own(unsubscribe);
+
     renderWonderbookWorldProp(this, wonderbookAnchor.position);
     void this.renderStoryArchitecture();
   }
@@ -764,43 +770,38 @@ export class CottageInteriorScene extends Phaser.Scene {
     this.clearHomeStatePresentation();
 
     const shelf = COTTAGE_INTERIOR_MAP.treasureDisplay.position;
+    // Keep the bottom ledge for the player's placed decoration. All twelve
+    // rewards fit in two rows even when the ledge is in use.
+    const count = homeView.treasureRewards.length;
+    const rows = homeView.placements.some((p) => p.slotId === 'cottage-slot:treasure-shelf')
+      ? 2
+      : 3;
+    const cols = Math.max(4, Math.ceil(count / rows));
+    const step = 174 / cols;
+    const depth = worldDepthForY(
+      COTTAGE_INTERIOR_MAP.furnitureDepthAnchors['treasure-shelf'],
+      0.04,
+    );
     homeView.treasureRewards.forEach((reward, index) => {
-      const x = shelf.x + (index - (homeView.treasureRewards.length - 1) / 2) * 70;
-      this.trackHomeStateObject(this.add.circle(x, shelf.y - 18, 36, 0xffe9a0, 0.2).setDepth(8));
-      const icon = this.trackHomeStateObject(
-        this.add
-          .text(x, shelf.y - 24, reward.icon, {
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '44px',
-          })
-          .setOrigin(0.5)
-          .setDepth(9),
-      );
-      if (!isReducedMotionEnabled()) {
-        this.tweens.add({
-          targets: icon,
-          y: '-=5',
-          duration: 1000,
-          yoyo: true,
-          repeat: -1,
-          ease: 'Sine.InOut',
-        });
-      }
-    });
-
-    if (homeView.treasureRewards.length === 0) {
+      const row = Math.floor(index / cols);
+      const size = Math.min(cols, count - row * cols);
+      const x = shelf.x + ((index % cols) - (size - 1) / 2) * step;
+      const y = shelf.y - 102 + row * 47;
       this.trackHomeStateObject(
-        this.add
-          .text(shelf.x, shelf.y - 20, '✦', {
-            color: '#f5d98c',
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '32px',
-          })
-          .setOrigin(0.5)
-          .setAlpha(0.55)
-          .setDepth(8),
+        cottagePicture(
+          this,
+          reward.itemId,
+          x,
+          y,
+          depth,
+          `cottage-treasure:${reward.itemId}`,
+        ).setScale(Math.min(0.45, step / 104)),
       );
-    }
+    });
+    if (!count)
+      this.trackHomeStateObject(
+        cottagePicture(this, 'spark', shelf.x, shelf.y - 57, depth).setAlpha(0.65),
+      );
   }
 
   private renderPlacedDecorations(homeView: CottageHomeView): void {
@@ -841,7 +842,12 @@ export class CottageInteriorScene extends Phaser.Scene {
           : behaviour.mode === 'wall-mounted'
             ? 9
             : worldDepthForY(
-                placement.position.y + (behaviour.mode === 'supported' ? 80 : 26),
+                placement.position.y +
+                  (behaviour.mode === 'supported'
+                    ? slot.id === 'cottage-slot:tea-table'
+                      ? 126
+                      : 80
+                    : 26),
                 0.24,
               );
 
@@ -924,20 +930,5 @@ export class CottageInteriorScene extends Phaser.Scene {
     graphics.fillRect(0, 0, 2, 2);
     graphics.generateTexture(COLLISION_TEXTURE_KEY, 2, 2);
     graphics.destroy();
-  }
-
-  private createHud(): void {
-    this.add
-      .text(GAME_WIDTH / 2, 34, 'Moonflower Cottage', {
-        color: '#6e5064',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '27px',
-        fontStyle: 'bold',
-        backgroundColor: '#fff5e7e8',
-        padding: { x: 18, y: 9 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(115);
   }
 }

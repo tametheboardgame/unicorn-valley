@@ -57,8 +57,7 @@ export async function tapWorldPoint(
   point: { x: number; y: number },
   waitForCamera = false,
 ): Promise<void> {
-  const canvas = await page.locator('#game-container canvas').boundingBox();
-  const camera = await page.evaluate(
+  const target = await page.evaluate(
     async ({ key, x, y, settle }) => {
       const api = (
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
@@ -81,7 +80,16 @@ export async function tapWorldPoint(
             screenY > 32 &&
             screenY < view.worldHeight - 32
           ) {
-            return view;
+            // Measure on the same frame as the settled camera. A second browser
+            // round trip could use stale bounds after tablet rotation.
+            const canvas = document.querySelector<HTMLCanvasElement>('#game-container canvas');
+            const bounds = canvas?.getBoundingClientRect();
+            if (bounds?.width && bounds.height) {
+              return {
+                x: bounds.x + (screenX / view.worldWidth) * bounds.width,
+                y: bounds.y + (screenY / view.worldHeight) * bounds.height,
+              };
+            }
           }
         }
         previous = view;
@@ -91,9 +99,6 @@ export async function tapWorldPoint(
     },
     { key: sceneKey, ...point, settle: waitForCamera },
   );
-  if (!camera || !canvas) throw new Error('Missing world camera view');
-  await page.touchscreen.tap(
-    canvas.x + ((point.x - camera.worldX) / camera.worldWidth) * canvas.width,
-    canvas.y + ((point.y - camera.worldY) / camera.worldHeight) * canvas.height,
-  );
+  if (!target) throw new Error('Missing world camera view');
+  await page.touchscreen.tap(target.x, target.y);
 }

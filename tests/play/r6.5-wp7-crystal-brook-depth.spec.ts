@@ -9,7 +9,10 @@ import {
   ECHO_CRYSTAL_SONG_QUEST_ID,
 } from '../../src/content/r6CrystalBrookDepthContent';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../src/content/r6GladeHomeContent';
-import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
+import {
+  CRYSTAL_BROOK_GROTTO_THRESHOLD,
+  CRYSTAL_BROOK_RIPPLE_OVERLOOK,
+} from '../../src/game/world/CrystalBrookMap';
 import {
   clickNamedObject,
   getDiagnosticSnapshot,
@@ -17,8 +20,10 @@ import {
   setArcadeSpritePosition,
   startScene,
   waitForNamedObject,
+  waitForReadySceneSnapshot,
   waitForScene,
 } from '../support/browserDiagnostics';
+import { type BrowserDiagnosticsApi as MotionApi, tapWorldPoint } from '../support/starlightWorld';
 
 interface DiagnosticObject {
   name: string;
@@ -268,6 +273,12 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
     );
   await expect.poll(getStoryState).toEqual({ open: true, progress: 'active', chimes: 0 });
   const glow = 'crystal-grotto:completed-glow';
+  const jewels = async () =>
+    (await sceneSnapshot(page, grotto)).objects
+      .filter((o) => o.visible && o.name.startsWith('crystal-grotto:echo-'))
+      .map((o) => o.name.slice('crystal-grotto:echo-'.length));
+  const played: string[] = [];
+  expect(await jewels()).toEqual([]);
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(false);
 
   // Walk around the pool to the floor that used to be cut off by the aqua crystal.
@@ -309,6 +320,8 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
         { timeout: 12000 },
       )
       .toBe(true);
+    played.push(note);
+    expect(await jewels()).toEqual(played);
     await expect
       .poll(
         async () =>
@@ -327,6 +340,7 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   await startScene(page, grotto);
   await expect.poll(() => isNamedObjectVisible(page, grotto, glow)).toBe(true);
 
+  expect(await jewels()).toEqual(['low', 'bright', 'bell']);
   const cottage = 'CottageInteriorScene';
   await startScene(page, cottage, { playerPosition: { x: 520, y: 885 } });
   await waitForNamedObject(page, cottage, 'cottage-story:egg-nest:cracking');
@@ -341,4 +355,229 @@ test('Echo’s song opens the Grotto, awards the chime and stays complete after 
   await waitForNamedObject(page, 'PipEggHatchScene', 'luma-hatch-reveal');
   await clickNamedObject(page, 'PipEggHatchScene', 'luma-hatch-welcome');
   await waitForScene(page, cottage);
+});
+
+// Watch the transient toast in the browser. Transferring the full scene on
+// each poll can miss the response between frames on a software renderer.
+async function waitForBrookMessage(page: Page, ...phrases: string[]) {
+  await page.waitForFunction(
+    (expected) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const scene = api?.snapshot().scenes.find(({ key }) => key === 'CrystalBrookScene');
+      return scene?.objects.some(
+        ({ visible, text }) => visible && expected.some((phrase) => text?.includes(phrase)),
+      );
+    },
+    phrases,
+    { timeout: 6000 },
+  );
+}
+
+test.describe('Crystal Brook art and touch', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('Ripple stands clear of the bank, with a tappable name and a matching portrait', async ({
+    page,
+  }) => {
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    const { x, y } = CRYSTAL_BROOK_RIPPLE_OVERLOOK;
+    await startScene(page, brook);
+    const { objects } = await waitForReadySceneSnapshot(
+      page,
+      brook,
+      'interaction-direct-zone:interaction:crystal-brook-ripple',
+    );
+    const sprite = objects.find((o) => o.name === 'crystal-brook:ripple:unicorn');
+    const label = objects.find(
+      (o) => o.name === 'unicorn-name-tag-label' && o.text === 'Ripple' && o.visible,
+    );
+    const contact = objects.find(
+      (o) =>
+        o.name === 'resident-hoof-shadow' &&
+        o.visible &&
+        Math.abs((o.boundsX ?? 0) + (o.boundsWidth ?? 0) / 2 - x) < 1,
+    );
+    expect(label).toBeDefined();
+    expect(sprite?.visible).toBe(true);
+    expect(contact).toBeDefined();
+    // Use rendered bounds. The name and body are children of different containers.
+    expect(Number(label?.boundsY) + Number(label?.boundsHeight)).toBeLessThan(
+      Number(sprite?.boundsY),
+    );
+    expect(Math.abs(Number(contact?.boundsY) + Number(contact?.boundsHeight) / 2 - y)).toBeLessThan(
+      8,
+    );
+    expect(objects.some((o) => o.text?.includes('The pale stream is shallow'))).toBe(false);
+    expect(objects.find((o) => o.name === 'region-world-guidance')?.textureKey).toBe(
+      'brook-art:bank:shallows',
+    );
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', x - 270, y + 82);
+    await tapWorldPoint(
+      page,
+      brook,
+      { x, y: Number(label?.boundsY) + Number(label?.boundsHeight) / 2 },
+      true,
+    );
+    const talk = await waitForReadySceneSnapshot(
+      page,
+      brook,
+      'dialogue-production-portrait-ripple',
+    );
+    expect(talk.objects.some((o) => o.visible && o.text?.includes('I am Ripple'))).toBe(true);
+    expect(
+      talk.objects.some((o) => o.visible && o.name === 'dialogue-production-portrait-fallback'),
+    ).toBe(false);
+    const player = talk.objects.find((o) => o.name === 'world-player-unicorn');
+    expect(Number(player?.x)).toBeLessThan(x - 90);
+    expect(Math.hypot(Number(player?.x) - x, Number(player?.y) - y)).toBeLessThanOrEqual(150);
+  });
+  test('the Woods plinth stops a held direction and a tap routes around it', async ({ page }) => {
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    await startScene(page, brook);
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 2975, 1366);
+    // Read in the browser on every frame. A round trip per poll can miss
+    // the arrival on busy software WebGL runners.
+    const waitForPosition = (phase: 'approach' | 'arrival') =>
+      page.waitForFunction(
+        (phase) => {
+          const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionApi })
+            .__UNICORN_VALLEY_DIAGNOSTICS__;
+          const player = api?.arcadeSpriteMotion('CrystalBrookScene', 'world-player-unicorn');
+          return (
+            player &&
+            (phase === 'approach'
+              ? player.y > 1445
+              : Math.hypot(player.x - 2975, player.y - 1611) < 26)
+          );
+        },
+        phase,
+        { timeout: phase === 'approach' ? 6000 : 12000 },
+      );
+    await page.keyboard.down('ArrowDown');
+    try {
+      await waitForPosition('approach');
+      // Keep walking for several game frames so a missing body cannot pass on
+      // a single sample taken while the unicorn is crossing the sign.
+      const stopped = await page.evaluate(async () => {
+        for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame);
+        const api = (window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: MotionApi })
+          .__UNICORN_VALLEY_DIAGNOSTICS__;
+        const player = api?.arcadeSpriteMotion('CrystalBrookScene', 'world-player-unicorn');
+        if (!player) throw Error('Brook player unavailable');
+        return { x: player.x, y: player.y };
+      });
+      expect(stopped.y).toBeGreaterThan(1445);
+      expect(stopped.y).toBeLessThan(1474);
+      expect(stopped.x).toBeCloseTo(2975, 0);
+    } finally {
+      await page.keyboard.up('ArrowDown');
+    }
+    await tapWorldPoint(page, brook, { x: 2975, y: 1611 }, true);
+    await waitForPosition('arrival');
+  });
+
+  test('tapping the deep bowl from outside the pool walks to the bank and looks in', async ({
+    page,
+  }) => {
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    await startScene(page, brook);
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 1940, 1710);
+    await tapWorldPoint(page, brook, { x: 1780, y: 1680 }, true);
+    await waitForBrookMessage(page, 'The pool is almost perfectly still');
+  });
+
+  test('the cascade and north bridge chimes respond to taps from the bank', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    await startScene(page, brook);
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 3100, 960);
+    await tapWorldPoint(page, brook, { x: 3320, y: 785 }, true);
+    await waitForBrookMessage(page, 'Cool mist', 'rainbow');
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 2304, 1378);
+    await tapWorldPoint(page, brook, { x: 2440, y: 1110 }, true);
+    await waitForBrookMessage(page, 'river crystals chime');
+    expect(errors).toEqual([]);
+  });
+
+  test('a portrait return restores the same bounded scenery and tappable pebbles', async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await waitForDiagnostics(page);
+    const brook = 'CrystalBrookScene';
+    await startScene(page, brook);
+    const inventory = async () => {
+      const { objects } = await waitForReadySceneSnapshot(
+        page,
+        brook,
+        'r6-region-gateway-art:crystal-brook:east-woodland',
+      );
+      const art = objects.filter(
+        (o) => o.textureKey?.startsWith('brook-art:') && o.name !== 'brook-depth:mist-rainbow',
+      );
+      const keys = [...new Set(art.map((o) => o.textureKey))].sort();
+      // Dense shoreline planting must share surfaces rather than upload per placement.
+      expect(art.length).toBeGreaterThan(keys.length * 3);
+      expect(keys).toContain('brook-art:bank:falls');
+      const gravel = art.filter((o) => o.name === 'crystal-brook:path-gravel');
+      expect(gravel.length).toBeGreaterThan(20);
+      expect([...new Set(gravel.map((o) => o.textureKey))]).toEqual(['brook-art:bank:gravel']);
+      expect(keys).toContain('brook-art:bank:nursery');
+      expect(keys).toContain('brook-art:bank:keystone');
+      expect(keys).toContain('brook-art:bank:sky-mirror');
+      return { count: art.length, keys };
+    };
+    const first = await inventory();
+    await startScene(page, 'WhisperingWoodsScene');
+    await waitForNamedObject(page, 'WhisperingWoodsScene', 'woods-depth:firefly-grove-entrance');
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await startScene(page, brook);
+    expect(await inventory()).toEqual(first);
+    await setArcadeSpritePosition(page, brook, 'world-player-unicorn', 1290, 1340);
+    await tapWorldPoint(page, brook, { x: 1160, y: 1290 }, true);
+    await waitForBrookMessage(page, 'tiny pebble tower');
+    expect(errors).toEqual([]);
+  });
+});
+
+test('a quick Brook return rebuilds Echo and the touch targets before the next population refresh', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await waitForDiagnostics(page);
+  const brook = 'CrystalBrookScene';
+  await startScene(page, brook);
+  await waitForNamedObject(page, brook, 'supporting-resident:resident:echo');
+  // Warm up both areas, then leave and return without waiting a population tick.
+  await startScene(page, 'WhisperingWoodsScene');
+  await startScene(page, brook);
+  await waitForNamedObject(page, brook, 'supporting-resident:resident:echo');
+  await page.evaluate(async () => {
+    const api = (
+      window as typeof window & {
+        __UNICORN_VALLEY_DIAGNOSTICS__: { startScene: (key: string) => Promise<void> };
+      }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    await api.startScene('WhisperingWoodsScene');
+    await api.startScene('CrystalBrookScene');
+  });
+  await waitForNamedObject(page, brook, 'brook-depth:reflection-pool');
+  await waitForNamedObject(page, brook, 'supporting-resident:resident:echo');
+  const { objects } = await sceneSnapshot(page, brook);
+  for (const name of [
+    'supporting-resident:resident:echo',
+    'brook-depth:reflection-pool',
+    'interaction-direct-zone:interaction:brook-depth:singing-crystals',
+  ]) {
+    expect(objects.filter((o) => o.name === name)).toHaveLength(1);
+  }
+  expect(errors).toEqual([]);
 });

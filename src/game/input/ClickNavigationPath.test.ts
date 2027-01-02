@@ -14,6 +14,16 @@ const map: TraversalMapDefinition = {
 };
 
 describe('findClickNavigationPath', () => {
+  it('walks around a stationary resident without modifying physical colliders', () => {
+    const resident = { id: 'keeper', x: 300, y: 210, width: 116, height: 116 };
+    const route = { ...map, colliders: [], clickObstacles: [resident] };
+    const points = findClickNavigationPath(route, route.playerSpawn, { x: 510, y: 210 });
+    expect(points.at(-1)).toEqual({ x: 510, y: 210 });
+    for (const point of points)
+      expect(Math.hypot(point.x - resident.x, point.y - resident.y)).toBeGreaterThan(96);
+    expect(route.colliders).toEqual([]);
+  });
+
   it('routes through a safe gap instead of walking straight into collision geometry', () => {
     const path = findClickNavigationPath(
       map,

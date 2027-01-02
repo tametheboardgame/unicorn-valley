@@ -1,3 +1,4 @@
+import { tapWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import {
   ANCIENT_FRIENDLY_TREE_DISCOVERY_ID,
@@ -26,6 +27,7 @@ import {
 interface DiagnosticObject {
   name: string;
   text: string | null;
+  visible: boolean;
 }
 
 interface DiagnosticScene {
@@ -154,13 +156,21 @@ async function interactAt(page: Page, scene: string, x: number, y: number, label
 }
 
 async function expectWorldMessage(page: Page, scene: string, words: string) {
-  await expect
-    .poll(async () =>
-      (await observeSceneObjects(page, scene)).some(
-        ({ text, visible }) => visible && text?.includes(words),
-      ),
-    )
-    .toBe(true);
+  // Observe every rendered frame. Serialising the entire forest on each
+  // remote poll can miss the brief message at the end of a walk.
+  await page.waitForFunction(
+    ({ scene, words }) => {
+      const api = (
+        window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      return api
+        ?.snapshot()
+        .scenes.find(({ key }) => key === scene)
+        ?.objects.some(({ text, visible }) => visible && text?.includes(words));
+    },
+    { scene, words },
+    { timeout: 6000 },
+  );
 }
 
 test('Tiny Tracks leads through the hollow log to the saved Little Moss-tail discovery', async ({
@@ -298,6 +308,8 @@ test('Fern’s trail leads into Firefly Grove and leaves the lantern and permane
   };
   await expect.poll(readJourney).toEqual(completed);
   await waitForNamedObject(page, grove, glow);
+  await waitForNamedObject(page, grove, 'firefly-grove:open-flower');
+  expect(await isNamedObjectVisible(page, grove, 'firefly-grove:lantern-plant')).toBe(false);
 
   await interactAt(page, grove, 640, 632, 'Go outside');
   await waitForScene(page, woods);
@@ -306,8 +318,54 @@ test('Fern’s trail leads into Firefly Grove and leaves the lantern and permane
   await interactAt(page, woods, 3130, 780, 'Go inside');
   await waitForScene(page, grove);
   await waitForNamedObject(page, grove, glow);
+  await waitForNamedObject(page, grove, 'firefly-grove:open-flower');
+  expect(await isNamedObjectVisible(page, grove, 'firefly-grove:lantern-plant')).toBe(false);
   await interactAt(page, grove, 825, 315, 'Watch the lights');
   await expectWorldMessage(page, grove, 'permanent trail outside');
   await expectWorldMessage(page, grove, 'Coral at Shell Cove');
   expect(await readJourney()).toEqual(completed);
+});
+
+test.describe('Woods touch route', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('the Mooncap Trail sign itself starts the race from the lodge entrance', async ({
+    page,
+  }) => {
+    const woods = 'WhisperingWoodsScene',
+      hub = 'WoodsCupEntryScene';
+    await openDiagnostics(page, '/?scene=woods&diagnostics=1');
+    await waitForNamedObject(page, woods, 'woods-cup-door');
+    await setArcadeSpritePosition(page, woods, 'world-player-unicorn', 1065, 720);
+    await tapWorldPoint(page, woods, { x: 1180, y: 432 }, true);
+    await waitForNamedObject(page, hub, 'r6.5-wp12-race-entry:mooncap-trail');
+    await tapWorldPoint(page, hub, { x: 185, y: 187 }, true);
+    await waitForNamedObject(
+      page,
+      'RaceScene',
+      'r6.5-wp12-race-theme:race-course:whispering-woods-mooncap-trail',
+    );
+  });
+  test('a tap on the open arch walks past Fern to the pool and back out', async ({ page }) => {
+    const woods = 'WhisperingWoodsScene',
+      grove = 'FireflyGroveScene';
+    await openDiagnostics(page, '/?scene=woods&diagnostics=1');
+    await waitForNamedObject(page, woods, 'woods-depth:fern-firefly-clue');
+    // Stage only the first approach. Walking, crossing, rippling and leaving all use touch.
+    await setArcadeSpritePosition(page, woods, 'world-player-unicorn', 2745, 1115);
+    await tapWorldPoint(page, woods, { x: 2850, y: 1150 }, true);
+    await expectWorldMessage(page, woods, 'Follow the patient lights');
+    await tapWorldPoint(page, woods, { x: 2860, y: 970 }, true);
+    await expectWorldMessage(page, woods, 'Go inside and touch the bark');
+    await tapWorldPoint(page, woods, { x: 3130, y: 741 }, true);
+    await waitForNamedObject(page, grove, 'firefly-grove:pool');
+    await tapWorldPoint(page, grove, { x: 620, y: 470 });
+    await expectWorldMessage(page, grove, 'Three fireflies');
+    await tapWorldPoint(page, grove, { x: 640, y: 636 });
+    await waitForNamedObject(page, woods, 'woods-depth:firefly-grove-entrance');
+    const player = (await getDiagnosticSnapshot(page)).scenes
+      .find((s) => s.key === woods)
+      ?.objects.find((o) => o.name === 'world-player-unicorn');
+    expect(player).toBeDefined();
+    expect(Math.hypot((player?.x ?? 0) - 3110, (player?.y ?? 0) - 902)).toBeLessThan(25);
+  });
 });

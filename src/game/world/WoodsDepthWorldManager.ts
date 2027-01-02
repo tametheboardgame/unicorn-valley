@@ -1,3 +1,6 @@
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import { FIREFLY_GROVE_STEPS } from './WhisperingWoodsMap';
+import { woodPiece, lamp, mushroom, sprig, groveArch } from './WoodsArt';
 import Phaser from 'phaser';
 import {
   FERN_FIREFLY_WAY_COMPLETE_FLAG,
@@ -30,7 +33,6 @@ interface WoodsInteractionDefinition {
   actionKind: InteractionActionKind;
   position: Point;
   radius: number;
-  icon: string;
 }
 
 interface WoodsInteractionRuntime {
@@ -55,7 +57,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'talk',
     position: { x: 2850, y: 1150 },
     radius: 130,
-    icon: '✨',
   },
   {
     id: 'firefly-grove',
@@ -64,7 +65,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'enter',
     position: { x: 3130, y: 780 },
     radius: 160,
-    icon: '🌿',
   },
   {
     id: 'fern-light-trail',
@@ -73,7 +73,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'interact',
     position: { x: 2860, y: 970 },
     radius: 145,
-    icon: '🌟',
   },
   {
     id: 'mooncap-sequence',
@@ -82,7 +81,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'interact',
     position: { x: 1180, y: 620 },
     radius: 150,
-    icon: '🍄',
   },
   {
     id: 'firefly-gather',
@@ -91,7 +89,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'interact',
     position: { x: 2260, y: 820 },
     radius: 145,
-    icon: '✦',
   },
   {
     id: 'leaf-pile',
@@ -100,7 +97,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'interact',
     position: { x: 1740, y: 1270 },
     radius: 145,
-    icon: '🍂',
   },
   {
     id: 'tiny-tracks',
@@ -109,7 +105,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'inspect',
     position: { x: 1030, y: 820 },
     radius: 145,
-    icon: '🐾',
   },
   {
     id: 'hollow-log',
@@ -118,7 +113,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'inspect',
     position: { x: 1460, y: 760 },
     radius: 145,
-    icon: '🪵',
   },
   {
     id: 'moss-tail',
@@ -127,7 +121,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'inspect',
     position: { x: 1740, y: 720 },
     radius: 145,
-    icon: '🌿',
   },
   {
     id: 'mushroom-ring',
@@ -136,7 +129,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'inspect',
     position: { x: 2150, y: 1580 },
     radius: 155,
-    icon: '🍄',
   },
   {
     id: 'hidden-leaf-path',
@@ -145,7 +137,6 @@ const INTERACTIONS: readonly WoodsInteractionDefinition[] = [
     actionKind: 'interact',
     position: { x: 3100, y: 1800 },
     radius: 140,
-    icon: '🍁',
   },
 ];
 
@@ -204,6 +195,7 @@ export class WoodsDepthWorldManager {
     state.interactions = INTERACTIONS.map((definition) =>
       this.createInteraction(state, definition),
     );
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     this.state = state;
     this.publishTargets(state);
     this.syncPersistent(state, true);
@@ -214,16 +206,71 @@ export class WoodsDepthWorldManager {
     state: WoodsDepthState,
     definition: WoodsInteractionDefinition,
   ): WoodsInteractionRuntime {
-    const glow = state.scene.add.circle(0, 0, 24, 0xc9f5a5, 0.07);
-    const icon = state.scene.add
-      .text(0, 0, definition.icon, {
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '23px',
-      })
-      .setOrigin(0.5)
-      .setAlpha(0.72);
+    // Keep the published targets, but make each clue a physical part of the scene.
+    const id = definition.id;
+    const parts: Phaser.GameObjects.GameObject[] = [];
+    if (id === 'tiny-tracks') {
+      parts.push(
+        woodPiece(state.scene, id, 0, 0, 153, 100, (p) => {
+          for (let i = 0; i < 4; i++) {
+            const x = 27 + i * 32,
+              y = 70 - i * 10 + (i % 2 ? 6 : -6);
+            p.oval(x, y, 10, 8, '#ffe4a6', '#573c37', 3, -0.45);
+            for (let j = 0; j < 3; j++)
+              p.oval(x - 2 + j * 7, y - 12 + j * 3, 3.5, 4.4, '#ffe4a6', '#573c37', 1.5, 0.45);
+          }
+        }),
+      );
+    } else if (
+      id === 'fern-firefly-clue' ||
+      id === 'firefly-gather' ||
+      id === 'fern-light-trail' ||
+      id === 'moss-tail'
+    ) {
+      parts.push(
+        woodPiece(state.scene, id, 0, 0, 188, 142, (p) => {
+          const fern = id === 'moss-tail' || id === 'fern-firefly-clue';
+          if (fern) {
+            p.oval(94, 105, 77, 15, '#0f373e70');
+            for (let i = 0; i < 7; i++)
+              sprig(p, 55 + i * 12, 104, 42 + 18 * Math.sin(i * 2), i * 0.31 - 1.35);
+            if (id === 'moss-tail') {
+              p.oval(96, 92, 21, 17, '#234445');
+              for (const x of [88, 104]) p.oval(x, 90, 3, 4, '#ffef8b');
+            } else lamp(p, 93, 83, 0.74);
+          }
+          for (let i = 0; i < 5; i++) {
+            const x = 41 + i * 26,
+              y = (fern ? 31 : 66) + Math.sin(i * 5) * 21;
+            p.glow(x, y, 24, '#ffef7477');
+            p.star(x, y, 7, '#fff6a7');
+          }
+        }),
+      );
+    } else if (id === 'leaf-pile' || id === 'hidden-leaf-path') {
+      parts.push(
+        woodPiece(state.scene, id, 0, 0, 186, 115, (p) => {
+          const path = id === 'hidden-leaf-path';
+          for (let i = 0; i < (path ? 7 : 20); i++) {
+            const x = 26 + (path ? 21 * i : 67 + 57 * Math.sin(i * 1.92)),
+              y = path ? 35 + i * 8 : 66 + 22 * Math.cos(i * 4);
+            p.oval(
+              x,
+              y,
+              19,
+              9,
+              ['#df8841', '#edbd54', '#ba5851'][i % 3],
+              '#6c4635',
+              2,
+              ((i % 3) - 1) * 0.6,
+            );
+            p.line('#88543a', 1.8, x - 16, y - ((i % 3) - 1) * 9, x + 12, y + ((i % 3) - 1) * 7);
+          }
+        }),
+      );
+    }
     const container = state.scene.add
-      .container(definition.position.x, definition.position.y, [glow, icon])
+      .container(definition.position.x, definition.position.y, parts)
       .setName(`woods-depth:${definition.id}`)
       .setDepth(worldDepthForY(definition.position.y + 15, 0.35));
     return { definition, container };
@@ -236,12 +283,58 @@ export class WoodsDepthWorldManager {
       actionLabel: definition.actionLabel,
       actionKind: definition.actionKind,
       position: definition.position,
+      // This is a lantern in the ferns. Fern herself keeps her separate Talk target.
+      ...(definition.id === 'fern-firefly-clue' ? { blocksMovement: false } : {}),
+      ...(definition.id === 'firefly-grove' ? { approachPosition: FIREFLY_GROVE_STEPS } : {}),
       interactionRadius: definition.radius,
+      directArea:
+        definition.id === 'firefly-grove'
+          ? { width: 205, height: 210, offsetY: -60 }
+          : definition.id === 'mooncap-sequence'
+            ? { width: 226, height: 120 }
+            : definition.id === 'mushroom-ring'
+              ? { width: 247, height: 140 }
+              : definition.id === 'hollow-log'
+                ? { width: 191, height: 113 }
+                : { width: 141, height: 112 },
       priority: definition.actionKind === 'talk' ? 30 : definition.actionKind === 'enter' ? 20 : 12,
       visible: () => container.active,
       result: { type: 'callback', activate: () => this.activate(state, definition) },
     }));
     getSceneInteractionRegistry(state.scene).replaceOwnerTargets(REGISTRY_OWNER, targets);
+  }
+
+  // Local responses keep the action under the fingertip. The same lights
+  // appear together without a sweep when reduced motion is enabled.
+  private twinkle(scene: Phaser.Scene, points: readonly number[][]) {
+    const still = isReducedMotionEnabled();
+    points.forEach(([x, y], i) => {
+      const star = woodPiece(
+        scene,
+        'response',
+        x,
+        y,
+        128,
+        122,
+        (p) => {
+          p.glow(64, 61, 61, '#fff16de6');
+          p.star(64, 61, 20, '#fffdee');
+          p.star(88, 44, 7);
+        },
+        55,
+      )
+        .setVisible(still)
+        .setName('woods-depth:response-' + i);
+      scene.tweens.add({
+        targets: star,
+        alpha: 0,
+        y: still ? y : y - 32,
+        duration: still ? 980 : 850,
+        delay: still ? 0 : i * 158,
+        onStart: () => star.setVisible(true),
+        onComplete: () => star.destroy(),
+      });
+    });
   }
 
   private activate(state: WoodsDepthState, definition: WoodsInteractionDefinition): void {
@@ -266,19 +359,30 @@ export class WoodsDepthWorldManager {
         this.activateLightTrail(state);
         return;
       case 'mooncap-sequence':
+        this.twinkle(state.scene, [
+          [1100, 558],
+          [1160, 611],
+          [1230, 565],
+          [1280, 632],
+        ]);
         this.showFeedback(
           state,
           'One mooncap glows, then the next, then the next. The last one waits until you stop moving before it lights. 🍄✨',
         );
-        state.scene.cameras.main.flash(55, 205, 242, 190, false);
         return;
       case 'firefly-gather':
+        this.twinkle(state.scene, [
+          [2210, 788],
+          [2260, 760],
+          [2310, 788],
+        ]);
         this.showFeedback(
           state,
           'You stand still. Three fireflies drift closer, circle your horn once, then float back to their friends. ✨',
         );
         return;
       case 'leaf-pile':
+        this.rustle(state.scene);
         this.showFeedback(
           state,
           'Fwoosh! The leaves puff into the air and settle in completely different places. Nothing scary underneath—just one surprised beetle. 🍂',
@@ -288,6 +392,7 @@ export class WoodsDepthWorldManager {
         this.activateTinyTracks(state);
         return;
       case 'hollow-log':
+        this.twinkle(state.scene, [[1525, 768]]);
         this.activateHollowLog(state);
         return;
       case 'moss-tail':
@@ -310,12 +415,71 @@ export class WoodsDepthWorldManager {
     }
   }
 
+  private rustle(scene: Phaser.Scene) {
+    const still = isReducedMotionEnabled();
+    const bug = woodPiece(
+      scene,
+      'beetle',
+      1740,
+      1272,
+      56,
+      48,
+      (p) => {
+        p.oval(39, 22, 9, 9, '#3f2245');
+        p.oval(24, 24, 15, 12, '#fa784c', '#4a233e', 3);
+        p.line('#4a233e', 2, 10, 24, 37, 24);
+        for (const y of [19, 29]) for (const x of [18, 28]) p.oval(x, y, 2, 2, '#4a233e');
+        p.oval(42, 20, 2, 2, '#ffefa4');
+      },
+      54,
+    );
+    scene.tweens.add({
+      targets: bug,
+      x: still ? 1740 : 1822,
+      delay: 600,
+      duration: 1110,
+      alpha: 0,
+      onComplete: () => bug.destroy(),
+    });
+    if (still) return;
+    for (let i = 0; i < 9; i++) {
+      const leaf = woodPiece(
+        scene,
+        'leaf',
+        1740 + (i - 4) * 12,
+        1270,
+        52,
+        39,
+        (p) => {
+          p.oval(26, 20, 18, 10, '#fda552', '#754237', 2);
+          p.line('#754237', 2, 7, 20, 44, 20);
+        },
+        53,
+      );
+      scene.tweens.add({
+        targets: leaf,
+        angle: i * 70,
+        y: 1170 + Math.sin(i) * 38,
+        delay: i * 45,
+        yoyo: true,
+        duration: 400,
+        ease: 'Sine.Out',
+        onComplete: () => leaf.destroy(),
+      });
+    }
+  }
   private activateLightTrail(state: WoodsDepthState): void {
     if (this.story.followFernLightTrail()) {
+      this.twinkle(state.scene, [
+        [2860, 970],
+        [2930, 930],
+        [3010, 905],
+        [3080, 885],
+        [3130, 783],
+      ]);
       getWorldFeedbackPresenter(state.scene).showGuidance(
         'The fireflies lead east to Firefly Grove. Go inside and touch the bark of the old tree. 🌟',
       );
-      state.scene.cameras.main.flash(80, 242, 247, 170, false);
       return;
     }
     this.showFeedback(
@@ -362,7 +526,6 @@ export class WoodsDepthWorldManager {
         state,
         'There! A tiny leafy tail flicks out from the ferns and vanishes again. Shy, harmless and definitely real. 🌿✨',
       );
-      state.scene.cameras.main.flash(70, 210, 243, 184, false);
       return;
     }
     if (this.story.isTinyTracksComplete()) {
@@ -388,6 +551,13 @@ export class WoodsDepthWorldManager {
       );
       return;
     }
+    this.twinkle(
+      state.scene,
+      Array.from({ length: 7 }, (_, i) => {
+        const a = (i * Math.PI * 2) / 7;
+        return [2150 + 103 * Math.cos(a), 1540 + 58 * Math.sin(a)];
+      }),
+    );
     const fresh = this.story.discoverMushroomRing();
     this.showFeedback(
       state,
@@ -395,7 +565,6 @@ export class WoodsDepthWorldManager {
         ? 'The Mooncap Ring wakes one mushroom at a time until the whole circle glows. A Woods secret! 🍄✨'
         : 'The Mooncap Ring repeats its slow circle of light, one mushroom politely waiting for the next.',
     );
-    state.scene.cameras.main.flash(75, 201, 235, 184, false);
   }
 
   private isDark(timeState: AtmosphericTimeState): boolean {
@@ -450,55 +619,46 @@ export class WoodsDepthWorldManager {
     objects: Phaser.GameObjects.GameObject[],
     open: boolean,
   ): void {
-    const left = scene.add.ellipse(3050, 750, 135, 245, 0x315d45, 1).setDepth(8);
-    const right = scene.add.ellipse(3210, 750, 135, 245, 0x315d45, 1).setDepth(8);
-    const doorway = scene.add
-      .ellipse(3130, 805, 125, 185, open ? 0x213f38 : 0x385847, 1)
-      .setStrokeStyle(5, open ? 0xc7eba7 : 0x648365, 0.8)
-      .setDepth(7)
-      .setName('woods-depth:firefly-grove-entrance');
-    objects.push(left, right, doorway);
-    if (open) {
-      objects.push(
-        scene.add
-          .text(3130, 750, '✦  🌿  ✦', {
-            color: '#eff7aa',
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '24px',
-            fontStyle: 'bold',
-          })
-          .setOrigin(0.5)
-          .setDepth(9),
-      );
-    }
+    objects.push(
+      woodPiece(scene, open ? 'open-grove' : 'woven-grove', 3128, 690, 330, 284, (p) =>
+        groveArch(p, open),
+      ).setName('woods-depth:firefly-grove-entrance'),
+    );
   }
 
   private addMushroomRing(scene: Phaser.Scene, objects: Phaser.GameObjects.GameObject[]): void {
-    for (let index = 0; index < 7; index += 1) {
-      const angle = (Math.PI * 2 * index) / 7;
-      objects.push(
-        scene.add
-          .ellipse(
-            2150 + Math.cos(angle) * 105,
-            1580 + Math.sin(angle) * 58,
-            42,
-            24,
-            0xc8dded,
-            0.92,
-          )
-          .setDepth(7),
-      );
-    }
+    objects.push(
+      woodPiece(scene, 'ring', 2150, 1554, 306, 226, (p) => {
+        p.oval(153, 128, 112, 62, '#92fec71f', '#a1f3b78c', 3);
+        for (let i = 0; i < 7; i++) {
+          const a = (i * Math.PI * 2) / 7;
+          mushroom(p, 153 + 103 * Math.cos(a), 135 + 58 * Math.sin(a), 0.81, i % 2);
+        }
+      }),
+    );
   }
 
   private addHollowLog(scene: Phaser.Scene, objects: Phaser.GameObjects.GameObject[]): void {
     objects.push(
-      scene.add
-        .ellipse(1460, 770, 180, 75, 0x67513e, 1)
-        .setStrokeStyle(8, 0x4c3d31, 0.9)
-        .setDepth(8)
-        .setName('woods-depth:hollow-log-landmark'),
-      scene.add.ellipse(1520, 770, 60, 48, 0x2c312d, 1).setDepth(9),
+      woodPiece(scene, 'log', 1460, 753, 248, 160, (p) => {
+        p.oval(125, 118, 108, 18, '#172c3870');
+        p.path('M43 42 Q9 58 35 115 L187 133 L192 58Z', '#8b5139', '#452c37', 5);
+        for (let i = 0; i < 3; i++)
+          p.line(i % 2 ? '#5a3233' : '#d58745', 5, 43, 69 + i * 17, 161, 88 + i * 17);
+        p.oval(190, 95, 35, 39, '#e8a55f', '#562e36', 5);
+        p.oval(191, 96, 25, 30, '#955239', '#603639', 2);
+        p.oval(191, 96, 19, 23, '#291f2c');
+        p.path(
+          'M25 73 Q36 27 68 45 Q101 32 147 56 Q177 41 184 69 L138 71 Q123 96 109 69 Q70 81 56 60Z',
+          '#87c455',
+          '#225f49',
+          4,
+        );
+        mushroom(p, 108, 60, 0.62, 2);
+        mushroom(p, 85, 57, 0.4, 2);
+        sprig(p, 55, 126, 38, -1);
+        p.flower(60, 119, 12, '#ffc889');
+      }).setName('woods-depth:hollow-log-landmark'),
     );
   }
 
@@ -511,7 +671,12 @@ export class WoodsDepthWorldManager {
       [3050, 835],
     ] as const;
     for (const [x, y] of points) {
-      objects.push(scene.add.circle(x, y, 9, 0xffef91, 0.82).setDepth(12));
+      objects.push(
+        woodPiece(scene, 'permanent-spark', x, y, 62, 62, (p) => {
+          p.glow(31, 31, 31, '#ffe86ca8');
+          p.star(31, 31, 11, '#fffcab');
+        }),
+      );
     }
   }
 
@@ -529,6 +694,7 @@ export class WoodsDepthWorldManager {
     if (!this.state) {
       return;
     }
+    this.state.scene.events.off(Phaser.Scenes.Events.SHUTDOWN, this.destroyState, this);
     getSceneInteractionRegistry(this.state.scene).clearOwner(REGISTRY_OWNER);
     for (const runtime of this.state.interactions) {
       runtime.container.destroy(true);

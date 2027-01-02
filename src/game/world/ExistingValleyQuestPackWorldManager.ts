@@ -1,3 +1,4 @@
+import { meadowPicture, meadowMotion } from './MeadowArt';
 import Phaser from 'phaser';
 import { WILLOW_MOONFLOWERS_QUEST_ID } from '../../content/r2Quests';
 import { NOVA_FIRST_RACE_QUEST_ID } from '../../content/r3Quests';
@@ -174,7 +175,7 @@ export class ExistingValleyQuestPackWorldManager {
         label: 'Clover’s no-finish-line route card',
         actionLabel: 'Read',
         actionKind: 'inspect',
-        icon: '🗺️',
+        icon: 'card',
         position: { x: 2200, y: 870 },
         radius: 116,
         activate: () => this.story.inspectCloverRouteCard(),
@@ -188,7 +189,7 @@ export class ExistingValleyQuestPackWorldManager {
           label: 'First untimed route flag',
           actionLabel: 'Loop around',
           actionKind: 'interact',
-          icon: '🚩',
+          icon: 'trail-flag',
           position: { x: 1770, y: 770 },
           radius: 104,
           activate: () => this.story.visitNoFinishLandmark('pond'),
@@ -200,7 +201,7 @@ export class ExistingValleyQuestPackWorldManager {
           label: 'Second untimed route flag',
           actionLabel: 'Climb slowly',
           actionKind: 'interact',
-          icon: '🚩',
+          icon: 'trail-flag',
           position: RAINBOW_MEADOW_LAYOUT.picnicHill.noFinishLineLandmark,
           radius: 108,
           activate: () => this.story.visitNoFinishLandmark('picnic'),
@@ -212,7 +213,7 @@ export class ExistingValleyQuestPackWorldManager {
           label: 'Final untimed route flag',
           actionLabel: 'Follow the curve',
           actionKind: 'interact',
-          icon: '🚩',
+          icon: 'trail-flag',
           position: { x: 1580, y: 565 },
           radius: 108,
           activate: () => this.story.visitNoFinishLandmark('windmill'),
@@ -231,7 +232,7 @@ export class ExistingValleyQuestPackWorldManager {
         label: 'Juniper’s butterfly counting game',
         actionLabel: 'Count together',
         actionKind: 'start',
-        icon: '🦋',
+        icon: 'butterfly-1',
         position: { x: 835, y: 1510 },
         radius: 108,
         activate: () => this.story.playJuniperButterflyCount(),
@@ -246,7 +247,7 @@ export class ExistingValleyQuestPackWorldManager {
         label: 'Maple’s bun-safe picnic test',
         actionLabel: 'Test the spot',
         actionKind: 'inspect',
-        icon: '🧺',
+        icon: 'bun',
         position: RAINBOW_MEADOW_LAYOUT.picnicHill.mapleStorySpot,
         radius: 110,
         activate: () => this.story.tryMaplePicnicSpot(),
@@ -321,6 +322,29 @@ export class ExistingValleyQuestPackWorldManager {
     state: QuestPackSceneState,
     definition: QuestPackInteractionDefinition,
   ): QuestPackInteractionRuntime {
+    if (state.scene.scene.key === 'RainbowMeadowScene') {
+      const { scene } = state;
+      const { x, y } = definition.position;
+      const prop = meadowPicture(scene, 0, 0, definition.icon);
+      if (definition.icon === 'trail-flag') prop.setOrigin(0.3, 0.84);
+      const spark = meadowPicture(scene, 21, -23, 'glint').setScale(0.58);
+      const container = scene.add
+        .container(x, y, [prop, spark])
+        .setName('wp11-story:' + definition.id)
+        .setDepth(worldDepthForY(y, -0.2));
+      meadowMotion(
+        spark,
+        scene.tweens.add({
+          targets: spark,
+          alpha: 0.25,
+          duration: 920,
+          yoyo: true,
+          repeat: -1,
+          ease: 'Sine.InOut',
+        }),
+      );
+      return { definition, container };
+    }
     const glow = state.scene.add.circle(0, 0, 26, 0xffe89a, 0.08).setStrokeStyle(2, 0xffffff, 0.18);
     const icon = state.scene.add
       .text(0, 0, definition.icon, {
@@ -445,11 +469,7 @@ export class ExistingValleyQuestPackWorldManager {
         { x: 1580, y: 565 },
       ]) {
         objects.push(
-          scene.add
-            .text(point.x, point.y, '🚩', { fontFamily: 'system-ui, sans-serif', fontSize: '17px' })
-            .setOrigin(0.5)
-            .setAlpha(0.58)
-            .setDepth(8),
+          meadowPicture(scene, point.x, point.y, 'trail-flag').setOrigin(0.3, 0.84).setScale(0.82),
         );
       }
     }
@@ -457,17 +477,11 @@ export class ExistingValleyQuestPackWorldManager {
       scene.scene.key === 'RainbowMeadowScene' &&
       save.world.flags[MAPLE_PICNIC_SPOT_COMPLETE_FLAG] === true
     ) {
+      const { x, y } = RAINBOW_MEADOW_LAYOUT.picnicHill.mapleStorySpot;
       objects.push(
-        scene.add
-          .text(
-            RAINBOW_MEADOW_LAYOUT.picnicHill.mapleStorySpot.x,
-            RAINBOW_MEADOW_LAYOUT.picnicHill.mapleStorySpot.y,
-            '🧺',
-            { fontFamily: 'system-ui, sans-serif', fontSize: '18px' },
-          )
-          .setOrigin(0.5)
-          .setAlpha(0.64)
-          .setDepth(8),
+        meadowPicture(scene, x - 36, y, 'trail-flag')
+          .setOrigin(0.3, 0.84)
+          .setScale(0.76),
       );
     }
 
@@ -493,6 +507,7 @@ export class ExistingValleyQuestPackWorldManager {
     }
     return scene.add
       .container(0, 0, objects)
+      .setDepth(scene.scene.key === 'RainbowMeadowScene' ? 8 : 0)
       .setName('wp11-existing-valley:persistent-story-state');
   }
 

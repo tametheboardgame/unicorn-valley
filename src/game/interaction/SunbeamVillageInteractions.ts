@@ -48,12 +48,32 @@ function npcPosition(id: string): { x: number; y: number } {
   return marker.position;
 }
 
-function residenceApproach(id: string): { x: number; y: number } {
+function residenceDoor(
+  scene: Phaser.Scene,
+  id: Extract<VillageInteriorId, `${string}-cottage`>,
+  label: string,
+): InteractionTarget {
   const residence = SUNBEAM_VILLAGE_LAYOUT.residences.find((candidate) => candidate.id === id);
   if (!residence) {
     throw new Error(`Sunbeam Village interaction references missing residence: ${id}`);
   }
-  return residence.approach;
+  const { doorstep, approach } = residence;
+  return {
+    id: 'interaction:village-residence-' + id.replace('-cottage', ''),
+    label,
+    actionLabel: 'Enter',
+    actionKind: 'enter',
+    interactionRadius: 135,
+    result: { type: 'callback', activate: () => enterInterior(scene, id, approach) },
+    position: approach,
+    approachPosition: approach,
+    directArea: {
+      width: 148,
+      height: 196,
+      offsetX: doorstep.x - approach.x,
+      offsetY: doorstep.y - approach.y - 26,
+    },
+  };
 }
 
 function enterInterior(
@@ -178,45 +198,9 @@ export function createSunbeamVillageInteractions(scene: Phaser.Scene): Interacti
       priority: 30,
       result: { type: 'callback', activate: () => startPebbleConversation(scene) },
     },
-    {
-      id: 'interaction:village-residence-rosehip',
-      label: 'Rosehip Cottage',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: residenceApproach('rosehip-cottage'),
-      interactionRadius: 135,
-      result: {
-        type: 'callback',
-        activate: () =>
-          enterInterior(scene, 'rosehip-cottage', residenceApproach('rosehip-cottage')),
-      },
-    },
-    {
-      id: 'interaction:village-residence-bluebell',
-      label: 'Bluebell Cottage',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: residenceApproach('bluebell-cottage'),
-      interactionRadius: 135,
-      result: {
-        type: 'callback',
-        activate: () =>
-          enterInterior(scene, 'bluebell-cottage', residenceApproach('bluebell-cottage')),
-      },
-    },
-    {
-      id: 'interaction:village-residence-sunpetal',
-      label: 'Sunpetal Cottage',
-      actionLabel: 'Enter',
-      actionKind: 'enter',
-      position: residenceApproach('sunpetal-cottage'),
-      interactionRadius: 135,
-      result: {
-        type: 'callback',
-        activate: () =>
-          enterInterior(scene, 'sunpetal-cottage', residenceApproach('sunpetal-cottage')),
-      },
-    },
+    residenceDoor(scene, 'rosehip-cottage', 'Rosehip Cottage'),
+    residenceDoor(scene, 'bluebell-cottage', 'Bluebell Cottage'),
+    residenceDoor(scene, 'sunpetal-cottage', 'Sunpetal Cottage'),
     {
       id: 'interaction:village-south-gate',
       label: `${AREAS.candylane} Gate`,

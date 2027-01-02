@@ -116,7 +116,30 @@ describe('Sunbeam Village map', () => {
       'collision:village-boundary:east-north',
       'collision:village-boundary:east-south',
       'collision:village-boundary:locked-south-gate',
+      'collision:gateway:west:post:north',
+      'collision:gateway:west:post:south',
+      'collision:gateway:west:sign:left',
+      'collision:gateway:west:sign:right',
+      'collision:gateway:east:post:north',
+      'collision:gateway:east:post:south',
+      'collision:gateway:east:sign:left',
+      'collision:gateway:east:sign:right',
     ]);
+  });
+
+  it('blocks both pairs of sign feet and gateposts without obstructing either road', () => {
+    const { colliders } = SUNBEAM_VILLAGE_MAP;
+    for (const x of [292, 528, 2472, 2708])
+      expect(isPointBlocked({ x, y: 878 }, colliders)).toBe(true);
+    for (const x of [180, 2820]) {
+      for (const y of [852, 1048]) expect(isPointBlocked({ x, y }, colliders)).toBe(true);
+    }
+    for (let x = 120; x <= 550; x += 5) {
+      for (const y of [940, 950, 970])
+        for (const u of [x, 3000 - x]) {
+          expect(isPointBlocked({ x: u, y }, colliders, PLAYER_CLEARANCE)).toBe(false);
+        }
+    }
   });
 
   it('keeps the fountain interaction reachable outside its physical collider', () => {

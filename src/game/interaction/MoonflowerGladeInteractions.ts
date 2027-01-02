@@ -62,6 +62,8 @@ export const MOONFLOWER_GLADE_INTERACTIONS = [
     actionLabel: 'Go inside',
     actionKind: 'enter',
     position: landmarkApproach('moonflower-cottage'),
+    // Taps cover the painted door and steps. The approach and range stay on the path.
+    directArea: { width: 136, height: 312, offsetY: -92 },
     interactionRadius: 155,
     priority: 10,
     result: {
@@ -75,6 +77,7 @@ export const MOONFLOWER_GLADE_INTERACTIONS = [
     actionLabel: 'Check gate',
     actionKind: 'inspect',
     position: landmarkApproach('western-gate'),
+    directArea: { width: 334, height: 158, offsetX: -103, offsetY: -15 },
     interactionRadius: 165,
     priority: 9,
     result: {

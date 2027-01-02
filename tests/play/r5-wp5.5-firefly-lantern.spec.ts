@@ -158,6 +158,11 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   );
   // Let the actual Endless opportunity expire on the real game clock.
   await waitForNamedObject(page, 'firefly-result-panel');
+  const line = async (name: string) =>
+    (await getDiagnosticSnapshot(page)).scenes
+      .find((s) => s.key === lamp)
+      ?.objects.find((o) => o.name === name)?.text;
+  expect(await line('firefly-instructions')).toContain('One miss ends the streak');
   const click = async (name: string) => {
     await waitForNamedObject(page, name);
     await waitForInputRegistration();
@@ -167,13 +172,14 @@ test('WP07B Choose game leaves the catalogue variant, offers Swift and keeps pra
   await waitForNamedObject(page, 'firefly-mode-selector');
   await click('r5-final-firefly-selector-button:1');
   await waitForNamedObject(page, 'firefly-difficulty-selector');
-  await freezeFireflyClock(page);
+  // Pause from the live page clock at the untimed selector. A fixed jump from
+  // boot made Phaser spend hundreds of steps catching up before Swift started.
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1500);
   await clickNamedObject(page, lamp, 'r5-final-firefly-selector-button:3');
+  // Run the first ten 64 ms steps together, before the first light at 650 ms.
+  // All Phaser frames still run, without ten diagnostic round trips on Ready.
+  await page.clock.runFor(640);
   await waitForClockedFireflyObject(page, 'firefly-lantern-target');
-  const line = async (name: string) =>
-    (await getDiagnosticSnapshot(page)).scenes
-      .find((s) => s.key === lamp)
-      ?.objects.find((o) => o.name === name)?.text;
   expect(await line('firefly-instructions')).toContain('swift');
   expect(await line('firefly-status')).toContain('1 of 8');
   const clockedClick = async (name: string) => {

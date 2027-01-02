@@ -1,3 +1,4 @@
+import { beachGatewayPosts } from './StarlightBeachLocation';
 import { pipkin } from '../../content/valleyCritters';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import type { DiscoveryId } from '../../content/contentTypes';
@@ -5,6 +6,7 @@ import type { CollisionRectangle, MapPoint, TraversalMapDefinition } from './Map
 
 export const WHISPERING_WOODS_LOCATION_ID = 'location:whispering-woods';
 
+export const LANTERN_SIGN = { x: 2310, y: 880 } as const;
 export const WOODS_BEACH_PASSAGE = {
   threshold: { x: 3180, y: 1690 },
   returnPoint: { x: 2940, y: 1690 },
@@ -16,6 +18,9 @@ export const WOODS_BEACH_PASSAGE = {
     { x: 3210, y: 1980 },
   ],
 } as const;
+
+// Approach from below so Fern can still stop on the trail at (2980,820).
+export const FIREFLY_GROVE_STEPS = { x: 3110, y: 902 } as const;
 
 export const WOODS_CUP_DOOR = {
   position: { x: 1180, y: 470 },
@@ -100,6 +105,14 @@ export const WHISPERING_WOODS_MAP = {
     },
   ] satisfies readonly WoodsDiscoverySpot[],
   colliders: [
+    {
+      id: 'collision:lantern-sign',
+      x: LANTERN_SIGN.x,
+      y: LANTERN_SIGN.y + 33,
+      width: 16,
+      height: 40,
+    },
+    ...beachGatewayPosts(WOODS_BEACH_PASSAGE.threshold, -1),
     { id: 'collision:pipkin-den', x: pipkin.den.x, y: pipkin.den.y - 34, width: 135, height: 62 },
     {
       id: 'collision:mooncap-race-hub-door',

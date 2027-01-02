@@ -148,10 +148,11 @@ export const RAINBOW_MEADOW_LAYOUT = {
     nova: { x: 1940, y: 1710 },
     mapleStorySpot: { x: 1885, y: 1575 },
     noFinishLineLandmark: { x: 1980, y: 1585 },
+    // Keep Maple's name clear of Marigold and Nova at both ends of her walk.
     mapleWaypoints: [
-      { id: 'maple-picnic-a', x: 1585, y: 1785, pauseMs: 2600 },
+      { id: 'maple-picnic-a', x: 1650, y: 1806, pauseMs: 2600 },
       { id: 'maple-picnic-b', x: 1735, y: 1815, pauseMs: 3200 },
-      { id: 'maple-picnic-c', x: 1900, y: 1775, pauseMs: 2300 },
+      { id: 'maple-picnic-c', x: 1830, y: 1802, pauseMs: 2300 },
     ],
     flowerPatches: [
       { x: 1435, y: 1625, colour: 0xf2b5ce },
@@ -172,7 +173,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
     approach: { x: 700, y: 1400 },
     field: { width: 860, height: 390 },
     captain: { x: 505, y: 1510 },
-    sign: { x: 520, y: 1170 },
+    sign: { x: 520, y: 1170, legOffset: 66 },
     players: [
       { id: 'captain', x: 505, y: 1510 },
       { id: 'player-a', x: 425, y: 1705 },
@@ -189,7 +190,7 @@ export const RAINBOW_MEADOW_LAYOUT = {
     practice: {
       centre: { x: 1040, y: 1305 },
       approach: { x: 1080, y: 1400 },
-      sign: { x: 1040, y: 1165 },
+      sign: { x: 1040, y: 1165, legOffset: 60 },
       throwLine: { x: 840, y: 1305 },
       targetBaseY: 1410,
       targets: [
@@ -680,6 +681,39 @@ export const RAINBOW_MEADOW_MAP = {
     },
   ] satisfies readonly MeadowDiscoverySpot[],
   colliders: [
+    ...[
+      RAINBOW_MEADOW_LAYOUT.rainbowDisc.sign,
+      RAINBOW_MEADOW_LAYOUT.rainbowDisc.practice.sign,
+    ].flatMap((sign, index) =>
+      [-1, 1].map((side) => ({
+        id: 'collision:meadow-disc-post:' + index + ':' + side,
+        x: sign.x + side * sign.legOffset,
+        y: sign.y + 108,
+        width: 14,
+        height: 44,
+      })),
+    ),
+    ...[-58, 58].map((dx) => ({
+      id: 'collision:meadow-sunbeam-post:' + dx,
+      x: RAINBOW_MEADOW_LAYOUT.sunbeamGateway.sign.x + dx,
+      y: RAINBOW_MEADOW_LAYOUT.sunbeamGateway.sign.y + 86,
+      width: 18,
+      height: 60,
+    })),
+    {
+      id: 'collision:meadow-brook-post',
+      x: RAINBOW_MEADOW_LAYOUT.crystalBrookGatewayArea.sign.x,
+      y: RAINBOW_MEADOW_LAYOUT.crystalBrookGatewayArea.sign.y + 48,
+      width: 18,
+      height: 56,
+    },
+    {
+      id: 'collision:meadow-run-post',
+      x: RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.position.x + 138,
+      y: RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.position.y + 163,
+      width: 22,
+      height: 64,
+    },
     {
       id: 'collision:dottie-den',
       x: dottie.den.x,

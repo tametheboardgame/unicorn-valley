@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { tapWorldPoint } from '../support/starlightWorld';
 import { PIP_STRANGE_EGG_FOUND_FLAG } from '../../src/content/r4EggArc';
 import { FIRST_SPARKLE_POSITION, PIP_POSITION } from '../../src/game/intro/PipIntro';
 import { PIP_EGG_CLUE_SPOTS } from '../../src/game/story/PipEggArc';
@@ -58,6 +59,13 @@ async function startScene(page: Page, sceneKey: string): Promise<void> {
   }, sceneKey);
 }
 
+async function finishPipDialogue(page: Page, lines: number) {
+  for (let line = 0; line < lines; line += 1) {
+    await waitForNamedObject(page, 'MoonflowerGladeScene', 'dialogue-production-continue');
+    await clickNamedObject(page, 'MoonflowerGladeScene', 'dialogue-production-continue');
+  }
+}
+
 function sceneFrom(value: DiagnosticSnapshot, key: string): DiagnosticScene {
   const scene = value.scenes.find((candidate) => candidate.key === key);
   if (!scene) {
@@ -85,6 +93,22 @@ test('Moonflower Glade gains authored home-depth interactions', async ({ page })
   );
 
   const glade = sceneFrom(await snapshot(page), 'MoonflowerGladeScene');
+  const art = (await getDiagnosticSnapshot(page)).scenes.find(
+    (s) => s.key === 'MoonflowerGladeScene',
+  );
+  if (!art) throw new Error('The Glade is absent.');
+  for (const name of [
+    'glade-art:grass',
+    'glade-art:deck',
+    'hollow-tree:oak',
+    'cottage-exterior:wall-finish:main',
+  ]) {
+    expect(art.objects.find((o) => o.name === name)?.textureKey, name).toBe('moonflower:glade');
+  }
+  expect(
+    art.objects.filter((o) => o.name === 'glade-art:rail' && o.textureKey === 'moonflower:glade'),
+  ).toHaveLength(2);
+  expect(art.objects.some((o) => o.name === 'glade-depth:hollow-tree-open-doorway')).toBe(false);
   expect(glade.objects.some(({ name }) => name === 'glade-depth:hollow-tree')).toBe(true);
   expect(glade.objects.some(({ name }) => name === 'glade-depth:moonflower-bridge')).toBe(true);
   expect(glade.objects.some(({ name }) => name === 'glade-depth:garden-corner')).toBe(true);
@@ -107,6 +131,26 @@ test('Hollow Tree Nook is a real usable micro-location and Cottage has tactile h
   expect(current.objects.some(({ name }) => name === 'hollow-tree-nook:heart-shelf')).toBe(true);
   expect(current.objects.some(({ name }) => name === 'hollow-tree-nook:exit')).toBe(true);
 
+  const nook = (await getDiagnosticSnapshot(page)).scenes.find(
+    (s) => s.key === 'HollowTreeNookScene',
+  );
+  for (const [part, count] of [
+    ['room', 1],
+    ['heart-shelf', 1],
+    ['memory-shelf', 1],
+    ['root-table', 1],
+    ['exit', 1],
+    ['root-chimes', 3],
+    ['mushroom', 3],
+  ] as const) {
+    expect(
+      nook?.objects.filter(
+        (o) =>
+          o.name === `hollow-tree-nook:${part}` && o.textureKey === 'moonflower:nook' && o.visible,
+      ),
+      part,
+    ).toHaveLength(count);
+  }
   await startScene(page, 'CottageInteriorScene');
   await page.waitForFunction(() =>
     (
@@ -167,24 +211,17 @@ test('A fresh Pip and egg trail leads through the bridge and Nook and on to Sunb
     if (waitsForScene) await waitForScene(page, waitsForScene);
   }
 
-  async function finishPipDialogue(lines: number) {
-    for (let line = 0; line < lines; line += 1) {
-      await waitForNamedObject(page, glade, 'dialogue-production-continue');
-      await clickNamedObject(page, glade, 'dialogue-production-continue');
-    }
-  }
-
   await setArcadeSpritePosition(page, glade, player, PIP_POSITION.x - 95, PIP_POSITION.y);
-  await finishPipDialogue(3);
+  await finishPipDialogue(page, 3);
   await nearAndInteract(glade, FIRST_SPARKLE_POSITION.x, FIRST_SPARKLE_POSITION.y, 'Pick up');
   await nearAndInteract(glade, PIP_POSITION.x - 95, PIP_POSITION.y, 'Talk');
-  await finishPipDialogue(3);
+  await finishPipDialogue(page, 3);
   for (const clue of PIP_EGG_CLUE_SPOTS) {
     await waitForNamedObject(page, glade, `pip-trail:${clue.id}`);
     await nearAndInteract(glade, clue.position.x, clue.position.y + 40, clue.actionLabel);
   }
   await nearAndInteract(glade, PIP_POSITION.x - 95, PIP_POSITION.y, 'Talk');
-  await finishPipDialogue(2);
+  await finishPipDialogue(page, 2);
   await expect
     .poll(() =>
       page.evaluate(
@@ -247,4 +284,56 @@ test('A fresh Pip and egg trail leads through the bridge and Nook and on to Sunb
     .toContain('Sunbeam Village');
   await nearAndInteract(nook, 640, 585, 'Go outside', glade);
   await waitForNamedObject(page, glade, 'world-feedback-guidance-text');
+  const revisit = (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === glade);
+  expect(
+    revisit?.objects.filter(
+      (o) =>
+        o.name === 'glade-depth:hollow-tree-open-doorway' && o.textureKey === 'moonflower:glade',
+    ),
+  ).toHaveLength(1);
+});
+
+test.describe('Painted Glade targets', () => {
+  test.use({ hasTouch: true, viewport: { width: 768, height: 1024 } });
+  test('tapping the shelf objects, tree spirals and cottage door uses the existing actions', async ({
+    page,
+  }) => {
+    const glade = 'MoonflowerGladeScene';
+    const nook = 'HollowTreeNookScene';
+    const player = 'world-player-unicorn';
+    await page.goto('/?diagnostics=1');
+    await waitForScene(page, 'TitleScene');
+    await startScene(page, nook);
+    await waitForNamedObject(page, nook, 'hollow-tree-nook:memory-shelf');
+    const guidance = async (key: string) =>
+      sceneFrom(await snapshot(page), key).objects.find(
+        (o) => o.name === 'world-feedback-guidance-text',
+      )?.text;
+    await setArcadeSpritePosition(page, nook, player, 402, 392);
+    await tapWorldPoint(page, nook, { x: 402, y: 266 }, true);
+    await expect.poll(() => guidance(nook)).toContain('tiny smooth dents');
+    await setArcadeSpritePosition(page, nook, player, 868, 392);
+    await tapWorldPoint(page, nook, { x: 868, y: 262 }, true);
+    await expect.poll(() => guidance(nook)).toContain('waiting for its clues');
+    await startScene(page, glade);
+    await waitForNamedObject(page, glade, 'hollow-tree:oak');
+    // A fresh game pauses the first trip east for Pip. Read all three lines before tapping.
+    await setArcadeSpritePosition(page, glade, player, PIP_POSITION.x - 95, PIP_POSITION.y);
+    await finishPipDialogue(page, 3);
+    await expect.poll(() => guidance(glade)).toContain('bright green sparkle');
+    // Closing dialogue guards the next 160 ms against click-through, even on a fast runner.
+    await page.waitForTimeout(180);
+    const currentPrompt = async () =>
+      sceneFrom(await snapshot(page), glade).objects.find(
+        (o) => o.name === 'exploration-interaction-prompt-label',
+      )?.text;
+    await setArcadeSpritePosition(page, glade, player, 2050, 700);
+    await expect.poll(currentPrompt).toBe('Inspect the spirals');
+    await tapWorldPoint(page, glade, { x: 2200, y: 551 }, true);
+    await expect.poll(() => guidance(glade)).toContain('Moonflower Bridge');
+    await setArcadeSpritePosition(page, glade, player, 560, 705);
+    await expect.poll(currentPrompt).toBe('Go inside');
+    await tapWorldPoint(page, glade, { x: 560, y: 540 }, true);
+    await waitForScene(page, 'CottageInteriorScene');
+  });
 });

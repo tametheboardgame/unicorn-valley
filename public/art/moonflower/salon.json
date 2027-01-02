@@ -1,0 +1,84 @@
+{
+  "frames": {
+    "salon": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 1280,
+        "h": 720
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 1280,
+        "h": 720
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      }
+    },
+    "styling-station": {
+      "frame": {
+        "x": 1286,
+        "y": 2,
+        "w": 460,
+        "h": 380
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 460,
+        "h": 380
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 460,
+        "h": 380
+      }
+    },
+    "glass": {
+      "frame": {
+        "x": 1750,
+        "y": 2,
+        "w": 240,
+        "h": 180
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 240,
+        "h": 180
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 180
+      }
+    },
+    "shadow": {
+      "frame": {
+        "x": 1750,
+        "y": 186,
+        "w": 200,
+        "h": 36
+      },
+      "rotated": false,
+      "trimmed": false,
+      "sourceSize": {
+        "w": 200,
+        "h": 36
+      },
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 36
+      }
+    }
+  }
+}

@@ -129,8 +129,14 @@ export class R65StarlightBeachGatewayManager {
     // paired driftwood lanterns and a mounted directional sign identify the route.
     const leftwards = definition.destinationFacing === 'left';
     const side = leftwards ? 1 : -1;
-    const art = scene.add.graphics();
+    const pieces: Phaser.GameObjects.GameObject[] = [];
+    const art = definition.sceneKey === 'StarlightBeachScene' ? null : scene.add.graphics();
+    if (art) pieces.push(art);
     for (const y of [-102, 102]) {
+      if (!art) {
+        pieces.push(scene.add.image(0, y - 76, 'beach:strand', 'lamp').setScale(0.85));
+        continue;
+      }
       art.fillStyle(0x40392e, 0.2).fillEllipse(5, y + 8, 58, 22);
       art.fillStyle(0x624d3d).fillRoundedRect(-12, y - 65, 24, 72, 7);
       art.fillStyle(0xb49062).fillRoundedRect(-8, y - 61, 16, 64, 5);
@@ -169,21 +175,31 @@ export class R65StarlightBeachGatewayManager {
     const height = 53;
     const left = signX - width / 2;
     const top = signY - height / 2;
-    for (const x of [left + 21, left + width - 21]) {
-      art.fillStyle(0x5e493b).fillRoundedRect(x - 6, signY, 12, 65, 3);
-      art.fillStyle(0xc5a379).fillRect(x - 3, signY, 4, 65);
+    if (!art) {
+      for (const end of [-1, 1])
+        pieces.push(
+          scene.add.image(signX + end * 82, -121, 'beach:strand', 'sign-foot').setScale(0.9),
+        );
+      pieces.push(
+        scene.add.image(signX, signY, 'beach:strand', 'sea-sign').setDisplaySize(width + 22, 66),
+      );
+    } else {
+      for (const x of [left + 21, left + width - 21]) {
+        art.fillStyle(0x5e493b).fillRoundedRect(x - 6, signY, 12, 65, 3);
+        art.fillStyle(0xc5a379).fillRect(x - 3, signY, 4, 65);
+      }
+      art.fillStyle(0x453d3a, 0.3).fillRoundedRect(left + 3, top + 4, width, height, 7);
+      art.fillStyle(0xe5c79a).fillRoundedRect(left, top, width, height, 7);
+      art.fillStyle(0x416a62).fillRoundedRect(left + 4, top + 4, width - 8, height - 8, 5);
+      art
+        .lineStyle(1, 0xffe4b3, 0.8)
+        .strokeRoundedRect(left + 7, top + 7, width - 14, height - 14, 3);
+      art.fillStyle(definition.accent).fillCircle(left + 12, signY, 3);
+      art.fillCircle(left + width - 12, signY, 3);
     }
-    art.fillStyle(0x453d3a, 0.3).fillRoundedRect(left + 3, top + 4, width, height, 7);
-    art.fillStyle(0xe5c79a).fillRoundedRect(left, top, width, height, 7);
-    art.fillStyle(0x416a62).fillRoundedRect(left + 4, top + 4, width - 8, height - 8, 5);
-    art
-      .lineStyle(1, 0xffe4b3, 0.8)
-      .strokeRoundedRect(left + 7, top + 7, width - 14, height - 14, 3);
-    art.fillStyle(definition.accent).fillCircle(left + 12, signY, 3);
-    art.fillCircle(left + width - 12, signY, 3);
 
     const container = scene.add
-      .container(definition.position.x, definition.position.y, [art, label, prompt])
+      .container(definition.position.x, definition.position.y, [...pieces, label, prompt])
       .setName(definition.id)
       .setDepth(worldDepthForY(definition.position.y + 104, 0.5));
 

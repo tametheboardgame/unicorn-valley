@@ -162,6 +162,21 @@ test('H4.4C makes Crystal Brook a blocked deep basin with a four-strand reactive
     ),
   ).toBe(false);
 
+  // Alternate wet and dry to catch a stale ripple at the bank or on a stepping stone.
+  const wading = async () =>
+    (await sceneSnapshot(page, 'RainbowMeadowScene')).objects.find(
+      ({ name }) => name === 'r6-region-gateway-art:meadow-crystal-brook:wading-ripple',
+    )?.visible;
+  for (const [x, y, wet] of [
+    [3060, 1550, true],
+    [2860, 1580, false],
+    [2910, 1240, true],
+    [2965, 1132, false],
+  ] as const) {
+    await positionPlayer(page, 'RainbowMeadowScene', x, y);
+    await expect.poll(wading).toBe(wet);
+  }
+
   const closedCurtains = new Map(
     ['outer-left', 'inner-left', 'inner-right', 'outer-right'].map((id) => [
       id,

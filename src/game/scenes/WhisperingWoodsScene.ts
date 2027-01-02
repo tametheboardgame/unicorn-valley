@@ -1,3 +1,15 @@
+import { createBranchSign } from '../world/BranchWaymarks';
+import {
+  revealUnderstory,
+  woodFloor,
+  woodPiece,
+  woodTree,
+  woodTrail,
+  woodsHub,
+  fernArch,
+  mushroom,
+} from '../world/WoodsArt';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { pipkin } from '../../content/valleyCritters';
 import { preloadCritter, visitCritter } from '../world/ValleyCritter';
 import Phaser from 'phaser';
@@ -31,7 +43,6 @@ import {
   WOODS_BEACH_PASSAGE,
   WOODS_CUP_DOOR,
   WOODS_CUP_HUB_TITLE,
-  WOODS_CUP_PATH,
 } from '../world/WhisperingWoodsMap';
 import { ensureSceneRegistered } from './SceneManifest';
 
@@ -145,6 +156,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       ),
     );
     this.player.updatePresentation(time);
+    revealUnderstory(this, this.player.sprite);
     const { sprite } = this.player;
     sprite.setDepth(worldDepthForY(sprite.y, 0.5));
     this.tryUnlockDiscoveries();
@@ -152,7 +164,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
 
   private createEnvironment(): void {
     const map = WHISPERING_WOODS_MAP;
-    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x315d50).setDepth(0);
+    this.add.rectangle(map.width / 2, map.height / 2, map.width, map.height, 0x266351).setDepth(0);
     const floor = this.add.graphics().setName('woods:forest-floor').setDepth(1);
     for (const [x, y, width, height, colour] of [
       [700, 590, 1190, 700, 0x62866a],
@@ -163,41 +175,18 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       floor.fillStyle(colour, 0.19).fillEllipse(x, y, width, height);
       floor.fillStyle(colour, 0.28).fillEllipse(x - 54, y + 36, width * 0.71, height * 0.62);
     }
-    this.createPaths();
+    woodFloor(this);
+    this.createBoardwalk();
     this.createTrees();
     this.createRaceHubDoor();
     this.createMooncaps();
-    this.createGlowfernArch();
+    woodPiece(this, 'arch', 1980, 1023, 360, 280, fernArch, worldDepthForY(1080, 0.15));
     this.createNavigationLights();
-    this.createAmbientMotes();
+    createBranchSign(this, 'lantern-clearing');
+    if (!isReducedMotionEnabled()) this.createAmbientMotes();
   }
 
-  private createPaths(): void {
-    const path = this.add.graphics().setDepth(2);
-    path.lineStyle(132, 0x866f57, 0.82);
-    path.beginPath();
-    path.moveTo(100, 1090);
-    path.lineTo(720, 1090);
-    path.lineTo(1230, 980);
-    path.lineTo(1680, 1110);
-    path.lineTo(2090, 1080);
-    path.lineTo(2530, 930);
-    path.lineTo(2940, 820);
-    path.strokePath();
-    const [junction, doorstep] = WOODS_CUP_PATH.points;
-    path.lineStyle(WOODS_CUP_PATH.width, 0x7b684f, 0.62);
-    path.beginPath();
-    path.moveTo(junction.x, junction.y);
-    path.lineTo(doorstep.x, doorstep.y);
-    path.strokePath();
-    path.lineStyle(54, 0x7b684f, 0.62);
-    path.beginPath();
-    path.moveTo(2170, 1050);
-    path.lineTo(2340, 1320);
-    path.lineTo(2810, 1590);
-    path.lineTo(WOODS_BEACH_PASSAGE.deckStart, WOODS_BEACH_PASSAGE.threshold.y);
-    path.strokePath();
-
+  private createBoardwalk(): void {
     // A timber walkway begins at the forest edge and continues into Beach.
     const deck = this.add.graphics().setDepth(3.1).setName('woods-beach-passage-boardwalk');
     const { deckStart, deckEnd, deckWidth, threshold } = WOODS_BEACH_PASSAGE;
@@ -216,24 +205,16 @@ export class WhisperingWoodsScene extends Phaser.Scene {
 
   private createRaceHubDoor(): void {
     const { x, y } = WOODS_CUP_DOOR.position;
-    const door = this.add
-      .graphics({ x, y })
-      .setName('woods-cup-door')
-      .setDepth(worldDepthForY(y - 18));
-    door.fillStyle(0x1c3835, 0.37).fillEllipse(0, 3, 213, 46);
-    door.fillStyle(0x3f5843).fillEllipse(0, -157, 214, 90);
-    door.fillStyle(0x76985f).fillEllipse(-20, -159, 130, 55);
-    door.fillStyle(0x493b38).fillRoundedRect(-82, -151, 164, 147, 59);
-    door.fillStyle(0x8c694d).fillRoundedRect(-70, -141, 140, 133, 49);
-    door.fillStyle(0x37534e).fillRoundedRect(-54, -124, 108, 114, 38);
-    door.lineStyle(3, 0x537466, 0.75).lineBetween(0, -117, 0, -13);
-    door.fillStyle(0xffe095).fillCircle(19, -55, 5);
-    for (const side of [-1, 1]) {
-      door.fillStyle(0xfbd480, 0.28).fillCircle(side * 68, -49, 18);
-      door.fillStyle(0xffe4a1).fillRoundedRect(side * 68 - 6, -58, 12, 17, 4);
-    }
-    door.fillStyle(0x9c866a).fillRoundedRect(-89, -14, 178, 18, 7);
-
+    const door = woodPiece(
+      this,
+      'race-lodge',
+      x,
+      y - 110,
+      378,
+      282,
+      woodsHub,
+      worldDepthForY(y - 18),
+    ).setName('woods-cup-door');
     const sign = createRacePlate(this, x, y - WOODS_CUP_DOOR.signHeight, 250, 37, 'plum', 17)
       .setName('woods-cup-door:sign')
       .setDepth(door.depth + 1);
@@ -292,22 +273,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       ...WOODS_BEACH_PASSAGE.trees.map(({ x, y }) => [x, y, 1.16] as const),
     ] as const;
     for (const [x, y, scale] of trees) {
-      const tree = this.add
-        .graphics({ x, y })
-        .setName('woods:canopy-tree')
-        .setScale(scale)
-        .setDepth(worldDepthForY(y, 0.3));
-      tree.fillStyle(0x193b36, 0.39).fillEllipse(13, 10, 166, 40);
-      tree.fillStyle(0x644b40).fillRoundedRect(-25, -117, 52, 123, 15);
-      tree.fillStyle(0xa2855d, 0.66).fillRoundedRect(-13, -101, 11, 106, 6);
-      tree.lineStyle(10, 0x694f41).lineBetween(8, -52, 49, -95);
-      tree.fillStyle(0x254d42).fillEllipse(-56, -119, 134, 112);
-      tree.fillStyle(0x315b49).fillEllipse(56, -130, 152, 131);
-      tree.fillStyle(0x3c6e53).fillEllipse(-24, -178, 185, 130);
-      tree.fillStyle(0x45795c).fillEllipse(41, -189, 132, 119);
-      tree.fillStyle(0x82a575, 0.58).fillEllipse(-32, -207, 105, 46);
-      tree.fillStyle(0xa4b688, 0.32).fillEllipse(35, -217, 68, 23);
-      tree.fillStyle(0x71945c, 0.83).fillEllipse(20, 3, 31, 8);
+      woodTree(this, x, y, scale);
     }
   }
 
@@ -318,40 +284,50 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       [1230, 610],
       [1280, 675],
     ] as const) {
-      const cap = this.add.graphics({ x, y }).setDepth(worldDepthForY(y, 0.1));
-      cap.fillStyle(0x27473f, 0.65).fillEllipse(0, 4, 62, 19);
-      cap.fillStyle(0xa6e9ef, 0.16).fillEllipse(0, -10, 83, 62);
-      cap.fillStyle(0xabc4b8).fillRoundedRect(-6, -18, 12, 21, 5);
-      cap.fillStyle(0x91bcd0).fillEllipse(0, -18, 58, 29);
-      cap.fillStyle(0xd2ecf7, 0.93).fillEllipse(-5, -24, 45, 18);
-      cap.fillStyle(0xf0fbef, 0.82).fillCircle(-9, -26, 3);
-    }
-  }
-
-  private createGlowfernArch(): void {
-    const roots = this.add.graphics().setDepth(worldDepthForY(1080, 0.15));
-    roots.lineStyle(28, 0x66503d, 1);
-    roots.beginPath();
-    roots.moveTo(1875, 1160);
-    roots.lineTo(1910, 1035);
-    roots.lineTo(1980, 975);
-    roots.lineTo(2050, 1035);
-    roots.lineTo(2085, 1160);
-    roots.strokePath();
-    for (const [x, y] of [
-      [1894, 1100],
-      [1916, 1052],
-      [2045, 1052],
-      [2068, 1098],
-    ] as const) {
-      this.add
-        .text(x, y, '🌿', { fontFamily: 'system-ui, sans-serif', fontSize: '32px' })
-        .setOrigin(0.5)
-        .setDepth(worldDepthForY(1080, 0.25));
+      woodPiece(
+        this,
+        'mooncap-' + x,
+        x,
+        y - 20,
+        118,
+        116,
+        (p) => mushroom(p, 59, 94, 1.21, x % 3 === 0 ? 0 : 1),
+        worldDepthForY(y, 0.1),
+      );
     }
   }
 
   private createNavigationLights(): void {
+    // Bridge the long gap between the first two lights on the Brook path.
+    woodPiece(
+      this,
+      'guides',
+      744,
+      1018,
+      300,
+      92,
+      (p) => {
+        for (const [x, y, size] of [
+          [40, 58, 0.58],
+          [102, 37, 0.74],
+          [175, 51, 0.9],
+          [257, 36, 1],
+        ]) {
+          p.c.save();
+          p.c.translate(x, y);
+          p.c.scale(size, size);
+          p.glow(0, 1, 35, '#c3ff61cc');
+          p.oval(-6, -8, 10, 4, '#fffee4', '#31575b', 1.5, 0.52);
+          p.oval(2, -9, 8, 4, '#ccffe9', '#31575b', 1.5, -1.04);
+          p.oval(0, 1, 9, 6, '#e6ff7b', '#366052', 1.7, -0.32);
+          p.oval(7, -2, 4, 4, '#275351');
+          p.star(-2, 1, 6, '#fffdea');
+          p.star(-23, 7, 4, '#f5ffae');
+          p.c.restore();
+        }
+      },
+      3.8,
+    ).setName('region-world-guidance');
     for (const [x, y] of [
       [520, 1065],
       [980, 1000],
@@ -362,8 +338,7 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       [2300, 1010],
       [2700, 890],
     ] as const) {
-      this.add.circle(x, y, 11, 0xcaf5a7, 0.75).setDepth(6);
-      this.add.circle(x, y, 28, 0xb4ef9d, 0.1).setDepth(5);
+      woodTrail(this, x, y);
     }
   }
 
@@ -399,27 +374,23 @@ export class WhisperingWoodsScene extends Phaser.Scene {
       if (this.discoveryService.hasDiscovery(spot.discoveryId)) {
         continue;
       }
-      const symbol =
-        spot.discoveryId === MOONCAP_GROVE_DISCOVERY_ID
-          ? '🍄'
-          : spot.discoveryId === GLOWFERN_ARCH_DISCOVERY_ID
-            ? '🌿'
-            : '✦';
-      const glow = this.add.circle(0, 0, 42, 0xb9f3bc, 0.16);
-      const icon = this.add
-        .text(0, 0, symbol, { fontFamily: 'system-ui, sans-serif', fontSize: '38px' })
-        .setOrigin(0.5);
-      const marker = this.add
-        .container(spot.position.x, spot.position.y, [glow, icon])
-        .setDepth(worldDepthForY(spot.position.y, 0.4));
-      this.tweens.add({
-        targets: marker,
-        scale: { from: 0.94, to: 1.08 },
-        duration: 1050,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.InOut',
+      const icon = woodPiece(this, 'discovery', 0, -26, 86, 80, (p) => {
+        p.glow(43, 40, 38, '#e8fda598');
+        p.star(43, 39, 16);
+        p.star(21, 55, 6);
       });
+      const marker = this.add
+        .container(spot.position.x, spot.position.y, [icon])
+        .setDepth(worldDepthForY(spot.position.y, 0.4));
+      if (!isReducedMotionEnabled())
+        this.tweens.add({
+          targets: marker,
+          scale: { from: 0.94, to: 1.08 },
+          duration: 1050,
+          yoyo: true,
+          repeat: -1,
+          ease: 'Sine.InOut',
+        });
       this.discoveryMarkers.set(spot.discoveryId, marker);
     }
   }
@@ -476,29 +447,6 @@ export class WhisperingWoodsScene extends Phaser.Scene {
   }
 
   private createHud(): void {
-    this.add
-      .text(GAME_WIDTH / 2, 24, 'Whispering Woods', {
-        color: '#e9f5df',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '27px',
-        fontStyle: 'bold',
-        backgroundColor: '#24483fe8',
-        padding: { x: 18, y: 9 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(115);
-    this.add
-      .text(GAME_WIDTH / 2, 72, 'The little green lights always follow a safe path.', {
-        color: '#dcefd5',
-        fontFamily: 'system-ui, sans-serif',
-        fontSize: '16px',
-        backgroundColor: '#24483fd9',
-        padding: { x: 12, y: 6 },
-      })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(115);
     this.feedbackText = this.add
       .text(GAME_WIDTH / 2, 118, '', {
         color: '#38594e',

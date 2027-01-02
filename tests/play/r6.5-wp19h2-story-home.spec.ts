@@ -1,3 +1,4 @@
+import { tapWorldPoint } from '../support/starlightWorld';
 import { expect, test, type Page } from '@playwright/test';
 import {
   LUMA_COMPANION_HATCHED_FLAG,
@@ -14,6 +15,7 @@ import { setArcadeSpritePosition } from '../support/browserDiagnostics';
 
 interface ObjectSnapshot {
   name: string;
+  depth: number;
   text: string | null;
   textureKey?: string;
   x: number;
@@ -477,5 +479,66 @@ test.describe('Luma on the trail', () => {
         return Boolean(nest && luma && nest.x === luma.x && nest.y === luma.y);
       })
       .toBe(true);
+  });
+});
+
+test.describe('Painted Cottage', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('the mantel and treasure shelf can be tapped on the artwork with a full collection', async ({
+    page,
+  }) => {
+    const key = 'CottageInteriorScene';
+    const save = createDefaultSave();
+    const rewards = [
+      'moonflower-lantern',
+      'rainbow-run-finisher-ribbon',
+      'rainbow-run-podium-rosette',
+      'pebble-curiosity-display',
+      'brook-prism-mobile',
+      'crystal-cascade-finisher-ribbon',
+      'crystal-cascade-podium-rosette',
+      'hollow-tree-star-jar',
+      'butterfly-window-charm',
+      'windmill-sky-pennant',
+      'echo-crystal-chime',
+      'fern-firefly-lantern',
+    ];
+    for (const reward of rewards) save.inventory.itemQuantities[`item:${reward}`] = 1;
+    save.inventory.itemQuantities['item:starter-daisy-vase'] = 1;
+    save.home.furnitureBySlot['cottage-slot:treasure-shelf'] = 'item:starter-daisy-vase';
+    await page.addInitScript((value) => {
+      if (!localStorage.getItem('unicorn-valley.save'))
+        localStorage.setItem('unicorn-valley.save', JSON.stringify(value));
+    }, save);
+    await page.goto('/?diagnostics=1');
+    await startScene(page, key);
+    const objects = async () => scene(await snapshot(page), key).objects;
+    const room = await objects();
+    const shelf = room.find((o) => o.name === 'cottage-furniture:treasure-shelf');
+    expect(shelf?.textureKey).toBe('moonflower:interior');
+    if (!shelf) throw new Error('Cottage treasure shelf is missing');
+    expect(room.filter((o) => o.text === 'Moonflower Cottage').map((o) => o.name)).toEqual([
+      'exploration-location-title',
+    ]);
+    const display = room.filter((o) => o.name.startsWith('cottage-treasure:'));
+    expect(display).toHaveLength(rewards.length);
+    expect(new Set(display.map((o) => [o.x, o.y].join(','))).size).toBe(rewards.length);
+    for (const o of display) {
+      expect(o.textureKey).toBe('moonflower:interior');
+      expect(Math.abs(o.x - 1280)).toBeLessThan(90);
+      expect(o.y).toBeLessThan(313);
+      expect(o.depth).toBeGreaterThan(shelf.depth);
+    }
+    expect(
+      room.find((o) => o.name === 'cottage-decoration-art:item:starter-daisy-vase')?.depth,
+    ).toBeGreaterThan(shelf.depth);
+    const response = async () =>
+      (await objects()).find((o) => o.name === 'world-feedback-reaction-text' && o.visible)?.text;
+    await setPlayerPosition(page, 1120, 470);
+    await tapWorldPoint(page, key, { x: 1280, y: 249 }, true);
+    await expect.poll(response).toContain('Star Jar');
+    await setPlayerPosition(page, 290, 477);
+    await tapWorldPoint(page, key, { x: 270, y: 308 }, true);
+    await expect.poll(response).toContain('Warm hooves');
   });
 });

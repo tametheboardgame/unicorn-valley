@@ -18,6 +18,32 @@ export function getUnicornProductionTextureKey(
   return pose === 'idle' ? baseTextureKey : `${baseTextureKey}--${pose}`;
 }
 
+const WALK_FRAME_MS = 165;
+const GALLOP_FRAME_MS = 105;
+
+// A late frame can span a complete stride. Advance at most one pose per
+// presentation so both sides are visible even when frames arrive a stride apart.
+// Keep this clock local to the sprite and independent of physics and steering.
+export class UnicornGaitClock {
+  private previousTime: number | null = null;
+  private galloping = false;
+  private elapsed = 0;
+
+  pose(motion: PlayerMotionState, speed: number, time: number, galloping: boolean) {
+    const moving = motion === 'moving' || speed > 24;
+    const period = galloping ? GALLOP_FRAME_MS : WALK_FRAME_MS;
+    if (!moving || this.previousTime === null || this.galloping !== galloping) {
+      this.elapsed = 0;
+    } else {
+      this.elapsed =
+        (this.elapsed + Math.min(period, Math.max(0, time - this.previousTime))) % (2 * period);
+    }
+    this.previousTime = moving ? time : null;
+    this.galloping = galloping;
+    return selectUnicornProductionPose(motion, speed, this.elapsed, galloping);
+  }
+}
+
 export function selectUnicornProductionPose(
   motionState: PlayerMotionState,
   speed: number,
@@ -29,8 +55,8 @@ export function selectUnicornProductionPose(
   }
 
   if (galloping) {
-    return Math.floor(elapsedMs / 105) % 2 === 0 ? 'gallop-a' : 'gallop-b';
+    return Math.floor(elapsedMs / GALLOP_FRAME_MS) % 2 === 0 ? 'gallop-a' : 'gallop-b';
   }
 
-  return Math.floor(elapsedMs / 165) % 2 === 0 ? 'walk-a' : 'walk-b';
+  return Math.floor(elapsedMs / WALK_FRAME_MS) % 2 === 0 ? 'walk-a' : 'walk-b';
 }

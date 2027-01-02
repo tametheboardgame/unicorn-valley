@@ -13,7 +13,11 @@ import {
 } from '../../content/r65StarlightBeach';
 import type { CollisionRectangle, MapPoint } from './MapTraversal';
 
-import { STARLIGHT_BEACH_ENTRANCE, STARLIGHT_BEACH_PLAYER_SPAWN } from './StarlightBeachLocation';
+import {
+  beachGatewayPosts,
+  STARLIGHT_BEACH_ENTRANCE,
+  STARLIGHT_BEACH_PLAYER_SPAWN,
+} from './StarlightBeachLocation';
 
 export {
   BEACH_CUP_DOOR,
@@ -261,6 +265,28 @@ const beachWaterColliders = [
   rect('collision:sea-beyond-deck', 0, coast.deckEnd, 3600, 2860),
 ] as const;
 
+// Art and physics use the same anchor points. Only the foot of a post is solid.
+export const BEACH_SIGN_FEET = {
+  'shell-cove': { x: 820, y: 611 },
+  'driftwood-walk': { x: 1370, y: 997 },
+  'tide-pools': { x: 1835, y: 1460 },
+  'star-dunes': { x: 2480, y: 625 },
+  'moonlit-point': { x: 3150, y: 1310 },
+  pier: { x: 1498, y: 1780 },
+} as const;
+export const BEACH_PENNANTS = [
+  { x: 2328, y: 879, frame: 'flag' },
+  { x: 2569, y: 896, frame: 'flag' },
+  { x: 2760, y: 994, frame: 'wind-flag' },
+] as const;
+// The painted rims and shallow hoof ripples share these extents. Deep centres stay blocked.
+export const BEACH_POOLS = [
+  { x: 812, y: 785, width: 597, height: 330 },
+  { x: 1725, y: 1575, width: 318, height: 175 },
+  { x: 2004, y: 1647, width: 371, height: 198 },
+  { x: 2225, y: 1500, width: 256, height: 146 },
+] as const;
+
 export const STARLIGHT_BEACH_MAP = {
   width: 3600,
   height: 2860,
@@ -288,7 +314,7 @@ export const STARLIGHT_BEACH_MAP = {
       icon: '🌙',
       position: { x: 3130, y: 1510 },
     },
-  ] satisfies readonly BeachLandmark[],
+  ] as const satisfies readonly BeachLandmark[],
   discoverySpots: [
     {
       id: 'shell-cove',
@@ -351,6 +377,20 @@ export const STARLIGHT_BEACH_MAP = {
     },
   ] satisfies readonly BeachDiscoverySpot[],
   colliders: [
+    ...beachGatewayPosts(STARLIGHT_BEACH_ENTRANCE.position, 1),
+    ...Object.entries(BEACH_SIGN_FEET).map(([id, foot]) => ({
+      id: `collision:strand-post:${id}`,
+      ...foot,
+      width: 20,
+      height: 26,
+    })),
+    ...BEACH_PENNANTS.map(({ x, y }, i) => ({
+      id: `collision:strand-flag:${i}`,
+      x,
+      y,
+      width: 10,
+      height: 16,
+    })),
     // Shell Cove rocks: collide with the visible rock feet, not empty sand above them.
     { id: 'collision:shell-cove-rock-west', x: 520, y: 610, width: 120, height: 70 },
     { id: 'collision:shell-cove-rock-middle', x: 650, y: 560, width: 120, height: 70 },

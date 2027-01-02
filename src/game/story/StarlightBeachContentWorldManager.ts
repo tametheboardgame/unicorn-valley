@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { sunriseSpiral } from '../visual/SunriseSpiralArt';
+
 import {
   BEACH_RACE_ROUTE_READY_FLAG,
   BEACHCOMBING_BASICS_DISCOVERY_ID,
@@ -34,7 +34,6 @@ interface BeachContentPoint {
   label: string;
   actionLabel: string;
   actionKind: InteractionActionKind;
-  icon: string;
   x: number;
   y: number;
   radius: number;
@@ -56,6 +55,7 @@ interface BeachContentState {
 
 const SCENE_KEY = 'StarlightBeachScene';
 const REGISTRY_OWNER = 'starlight-beach-content';
+const TABLE_LIFT = 56;
 const SHELL_IDS = [
   SUNRISE_SPIRAL_SHELL_ITEM_ID,
   MOON_SPECKLE_SHELL_ITEM_ID,
@@ -68,7 +68,6 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     label: "Coral's shell table",
     actionLabel: 'Talk to Coral',
     actionKind: 'talk',
-    icon: '🐚',
     x: 900,
     y: 1050,
     radius: 128,
@@ -79,7 +78,6 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     label: 'Shell story circle',
     actionLabel: 'Arrange',
     actionKind: 'interact',
-    icon: '✨',
     x: 900,
     y: 820,
     radius: 126,
@@ -90,7 +88,6 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     label: 'Three-shell story',
     actionLabel: 'Remember',
     actionKind: 'inspect',
-    icon: '🐚',
     x: 900,
     y: 820,
     radius: 126,
@@ -101,7 +98,6 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     label: "Skipper's route sketch",
     actionLabel: 'Talk to Skipper',
     actionKind: 'talk',
-    icon: '🪁',
     x: 2400,
     y: 940,
     radius: 130,
@@ -112,7 +108,6 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     label: 'Striped wind marker',
     actionLabel: 'Listen',
     actionKind: 'inspect',
-    icon: '🌬️',
     x: 2760,
     y: 920,
     radius: 124,
@@ -125,7 +120,6 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     label: 'Moonlit breeze',
     actionLabel: 'Feel',
     actionKind: 'interact',
-    icon: '🌙',
     x: 3110,
     y: 1610,
     radius: 128,
@@ -139,7 +133,6 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     label: "Coral's beachcombing basket",
     actionLabel: 'Beachcomb',
     actionKind: 'start',
-    icon: '🔎',
     x: 1210,
     y: 1320,
     radius: 128,
@@ -150,7 +143,6 @@ const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
     label: 'Shoreline route board',
     actionLabel: 'Inspect',
     actionKind: 'inspect',
-    icon: '🏁',
     x: 2580,
     y: 820,
     radius: 132,
@@ -188,7 +180,7 @@ export class StarlightBeachContentWorldManager {
   }
 
   private ensureState(scene: Phaser.Scene): BeachContentState {
-    if (this.state?.scene === scene) {
+    if (this.state?.scene === scene && this.state.feedback.active) {
       return this.state;
     }
     this.destroyState();
@@ -219,20 +211,14 @@ export class StarlightBeachContentWorldManager {
     };
 
     for (const definition of BEACH_CONTENT_POINTS) {
-      const plate = scene.add.circle(0, 0, 30, 0xfff3bd, 0.18).setStrokeStyle(2, 0xffffff, 0.28);
-      const icon =
-        definition.id === 'coral-story-table' || definition.id === 'shell-story-display'
-          ? sunriseSpiral(scene, 0, 0, 36)
-          : scene.add
-              .text(0, 0, definition.icon, {
-                fontFamily: 'system-ui, sans-serif',
-                fontSize: '28px',
-              })
-              .setOrigin(0.5);
+      // Place the shells on the inland edge of the boardwalk, clear of Coral's route.
+      // Keep her existing talk and quest position in reach of both sides.
+      const offset = definition.id === 'coral-story-table' ? -TABLE_LIFT : 0;
+      const icon = scene.add.image(0, offset, 'beach:strand', definition.id);
       const container = scene.add
-        .container(definition.x, definition.y, [plate, icon])
+        .container(definition.x, definition.y, [icon])
         .setName(`beach-content:${definition.id}`)
-        .setDepth(worldDepthForY(definition.y + 18, 0.44));
+        .setDepth(worldDepthForY(definition.y + offset + 18, 0.44));
       state.points.push({ definition, container });
     }
 
@@ -249,6 +235,11 @@ export class StarlightBeachContentWorldManager {
       actionKind: definition.actionKind,
       position: { x: definition.x, y: definition.y },
       interactionRadius: definition.radius,
+      // The original tap area and the raised shells both lead to the same talk action.
+      directArea:
+        definition.id === 'coral-story-table'
+          ? { width: 126, height: 126 + TABLE_LIFT, offsetY: -TABLE_LIFT / 2 }
+          : undefined,
       priority: definition.actionKind === 'talk' ? 30 : definition.actionKind === 'start' ? 20 : 12,
       visible: () => {
         const save = this.saveService.load() ?? this.saveService.createNewGame();

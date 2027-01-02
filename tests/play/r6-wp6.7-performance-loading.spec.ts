@@ -155,15 +155,19 @@ function transitionElapsedCeiling(initialP95FrameMs: number): number {
   );
 }
 
-test('production world transitions stay responsive and avoid severe frame hitches', async ({
-  page,
-}) => {
-  test.setTimeout(90_000);
+interface SceneTimings {
+  transition?: TransitionMeasurement;
+  settled?: FramePerformanceSnapshot;
+  moving?: FramePerformanceSnapshot;
+}
+
+async function checkWorldTimings(page: Page, timings: Record<string, SceneTimings>): Promise<void> {
   await page.goto('/?scene=glade&diagnostics=1');
   await waitForDiagnostics(page);
   await waitForScene(page, 'MoonflowerGladeScene');
 
   const initial = await measureSettledPerformance(page);
+  timings.MoonflowerGladeScene = { settled: initial };
   expect(initial.sampleCount).toBeGreaterThanOrEqual(MIN_PERFORMANCE_SAMPLES);
   expect(initial.p95FrameMs, 'runner baseline is severely slow').toBeLessThan(
     SEVERE_P95_CEILING_MS,
@@ -174,6 +178,7 @@ test('production world transitions stay responsive and avoid severe frame hitche
 
   for (const sceneKey of ['SunbeamVillageScene', 'RainbowMeadowScene', 'CrystalBrookScene']) {
     const transition = await measureTransition(page, sceneKey);
+    timings[sceneKey] = { transition };
     expect(transition.elapsedMs, `${sceneKey} transition took too long`).toBeLessThan(
       transitionCeiling,
     );
@@ -183,6 +188,7 @@ test('production world transitions stay responsive and avoid severe frame hitche
     ).toBeLessThan(500);
 
     const profile = await measureSettledPerformance(page);
+    timings[sceneKey].settled = profile;
     expect(profile.sampleCount).toBeGreaterThanOrEqual(MIN_PERFORMANCE_SAMPLES);
     expect(
       profile.p95FrameMs,
@@ -192,6 +198,7 @@ test('production world transitions stay responsive and avoid severe frame hitche
 
     if (sceneKey === 'SunbeamVillageScene') {
       const movingProfile = await measureMovementPerformance(page);
+      timings[sceneKey].moving = movingProfile;
       expect(movingProfile.sampleCount).toBeGreaterThanOrEqual(90);
       expect(
         movingProfile.p95FrameMs,
@@ -202,5 +209,27 @@ test('production world transitions stay responsive and avoid severe frame hitche
         'Sunbeam Village movement produced a severe frame hitch',
       ).toBeLessThan(500);
     }
+  }
+}
+
+test('production world transitions stay responsive and avoid severe frame hitches', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const timings: Record<string, SceneTimings> = {};
+  try {
+    await checkWorldTimings(page, timings);
+  } finally {
+    // Leave a partial trace when an early assertion fails. Keep reporting outside all samples.
+    for (const [scene, { transition, settled, moving }] of Object.entries(timings)) {
+      const ms = (value?: number) => (value === undefined ? 'n/a' : value.toFixed(1));
+      console.info(
+        `[world] ${scene} ms: entry=${ms(transition?.elapsedMs)} hitch=${ms(transition?.performance.worstFrameMs)} settled-p95=${ms(settled?.p95FrameMs)} moving-p95=${ms(moving?.p95FrameMs)}`,
+      );
+    }
+    await test.info().attach('world-timings', {
+      contentType: 'application/json',
+      body: JSON.stringify(timings),
+    });
   }
 });

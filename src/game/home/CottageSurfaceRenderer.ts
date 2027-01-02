@@ -1,4 +1,5 @@
-import Phaser from 'phaser';
+import { cottagePicture } from './CottageArt';
+import type Phaser from 'phaser';
 import type { CottageWallKey, HomeStyleState, HomeWallStyleState } from '../save/saveSchema';
 import { COTTAGE_INTERIOR_MAP } from '../world/CottageInteriorMap';
 import {
@@ -175,7 +176,7 @@ export function renderCottageRoomSurfaces(
         COTTAGE_INTERIOR_MAP.height / 2,
         COTTAGE_INTERIOR_MAP.width,
         COTTAGE_INTERIOR_MAP.height,
-        0xf4ddc7,
+        0x382039,
       )
       .setName('cottage-style-outside-room')
       .setDepth(0),
@@ -240,5 +241,13 @@ export function renderCottageRoomSurfaces(
       .setDepth(2.25),
   );
 
+  objects.push(
+    cottagePicture(scene, 'varnish', roomCentreX, floorCentreY, 2.3),
+    cottagePicture(scene, 'beams', roomCentreX, shell.top + 156, 2.4),
+    cottagePicture(scene, 'jamb', shell.left + 1, 530, 2.6),
+    cottagePicture(scene, 'jamb', shell.right - 1, 530, 2.6).setFlipX(true),
+    cottagePicture(scene, 'sill', shell.left + 279, shell.bottom - 14, 2.7),
+    cottagePicture(scene, 'sill', shell.right - 279, shell.bottom - 14, 2.7).setFlipX(true),
+  );
   return objects;
 }

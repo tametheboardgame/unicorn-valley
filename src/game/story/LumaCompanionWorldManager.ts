@@ -1,3 +1,4 @@
+import { cottagePicture } from '../home/CottageArt';
 import Phaser from 'phaser';
 import { LUMA_CHARACTER_ID } from '../../content/r4EggArc';
 import { HOLLOW_TREE_HEART_DISCOVERY_ID } from '../../content/r6GladeHomeContent';
@@ -45,7 +46,7 @@ const FACING_VECTORS = {
 
 export class LumaCompanionWorldManager {
   private actor: Phaser.GameObjects.Container | null = null;
-  private nest: Phaser.GameObjects.Graphics | null = null;
+  private nest: Phaser.GameObjects.Image | null = null;
   private scene: Phaser.Scene | null = null;
   private mode: LumaCompanionMode = 'unhatched';
   private needsSaveRead = true;
@@ -296,34 +297,9 @@ export class LumaCompanionWorldManager {
     );
   }
 
-  private createNest(scene: Phaser.Scene): Phaser.GameObjects.Graphics {
+  private createNest(scene: Phaser.Scene): Phaser.GameObjects.Image {
     const { x, y } = LUMA_NEST.position;
-    const nest = scene.add
-      .graphics({ x, y })
-      .setName('luma-cottage-nest')
-      .setDepth(worldDepthForY(y, -0.2));
-    nest.fillStyle(0x5d4056, 0.16);
-    nest.fillEllipse(0, 13, 108, 61);
-    nest.fillStyle(0xa97147);
-    nest.fillEllipse(0, 5, 100, 66);
-    nest.fillStyle(0xd49d67);
-    nest.fillEllipse(0, 1, 100, 62);
-    nest.lineStyle(2, 0x8e5d43);
-    nest.strokeEllipse(0, 1, 100, 62);
-    nest.fillStyle(0x835a51);
-    nest.fillEllipse(0, -4, 88, 48);
-    nest.fillStyle(0x9b75b1);
-    nest.fillEllipse(0, 0, 83, 43);
-    nest.fillStyle(0xe2c6ed);
-    nest.fillEllipse(0, -5, 81, 39);
-    nest.fillStyle(0xf6e3f2, 0.62);
-    nest.fillEllipse(-12, -12, 48, 12);
-    nest.lineStyle(2, 0xffe2a8, 0.9);
-    for (let x = -36; x <= 36; x += 8) {
-      const rimY = 23 + 6 * (1 - (x / 40) ** 2);
-      nest.lineBetween(x - 2, rimY - 3, x + 2, rimY + 1);
-    }
-    return nest;
+    return cottagePicture(scene, 'nest', x, y, worldDepthForY(y, -0.2), 'luma-cottage-nest');
   }
 
   private createActor(scene: Phaser.Scene, x: number, y: number): Phaser.GameObjects.Container {

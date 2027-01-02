@@ -536,7 +536,9 @@ export class R65RaceExpansionWorldManager {
             ? { width: 232, height: 150, offsetY: -66 }
             : definition.cup === 'woods'
               ? { width: 266, height: 80, offsetY: -32 }
-              : undefined,
+              : sceneKey === 'WoodsCupEntryScene' && definition.gateAccent !== undefined
+                ? { width: 212, height: 232, offsetY: -79 }
+                : undefined,
         interactionRadius: definition.radius,
         priority: 25,
         visible: () => container.active,

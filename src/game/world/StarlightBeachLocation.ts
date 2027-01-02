@@ -12,6 +12,27 @@ export const STARLIGHT_BEACH_ENTRANCE = {
   direction: 'west',
 } as const;
 
+// Same timber frame, mirrored on the two approaches. The hanging face
+// overhangs a clear path between the lamps.
+export function beachGatewayPosts(point: MapPoint, side: 1 | -1) {
+  return [-1, 1].flatMap((end) => [
+    {
+      id: 'collision:beach-sign:' + end,
+      x: point.x + side * 112 + end * 82,
+      y: point.y - 94,
+      width: 16,
+      height: 34,
+    },
+    {
+      id: 'collision:beach-lantern:' + end,
+      x: point.x,
+      y: point.y + end * 102 - 9,
+      width: 28,
+      height: 30,
+    },
+  ]);
+}
+
 const DEFAULT_PLAYER_SPAWN = STARLIGHT_BEACH_ENTRANCE.approach;
 export const STARLIGHT_BEACH_PLAYER_SPAWN: MapPoint = { ...DEFAULT_PLAYER_SPAWN };
 
