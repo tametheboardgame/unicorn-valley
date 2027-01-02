@@ -1,0 +1,38 @@
+name: Fourth accumulator exact static and ownership QA
+on:
+  push:
+    branches: [agent/playthrough-fourth-policy-qa-20270102]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5d428c3f26269237cb2ecc9eeb4cfd1e610be922
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run architecture:validate
+      - run: npm run verification:policy:test
+      - run: npm run performance:policy:test
+      - run: npm run typecheck
+      - run: npm run audio:catalogue:check
+      - run: npm run quest:library:check
+      - run: npm run story:catalogue:check
+      - run: node scripts/verification/streamStatePolicy.mjs
+      - run: node scripts/verification/checkTestImpact.mjs && node scripts/verification/checkStreamOwnership.mjs
+        env:
+          PR_NUMBER: '477'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/ai/validate-project-state.py
