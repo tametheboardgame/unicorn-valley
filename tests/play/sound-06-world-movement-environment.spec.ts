@@ -3,7 +3,6 @@ import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { AUDIO_CATALOGUE } from '../../src/generated/audioCatalogue';
 import {
-  clickNamedObject,
   getDiagnosticSnapshot,
   setArcadeSpritePosition,
   startScene,
@@ -177,27 +176,43 @@ test('Lookout bell, each of three chimes and the bridge crystal play their own a
 }) => {
   test.setTimeout(120_000);
   await openGame(page);
-  const activated = async (scene: string, interaction: string, cue: string) => {
+  const activated = async (scene: string, interaction: string, label: string, cue: string) => {
     expect(available(cue)).toBe(true);
-    const target = `interaction-direct-zone:${interaction}`;
-    await waitForNamedObject(page, scene, target);
+    await waitForNamedObject(page, scene, `interaction-direct-zone:${interaction}`);
+    // The diagnostic zone positions are world coordinates, not camera-relative
+    // canvas pixels. Use the in-world prompt and genuine keyboard interaction.
+    await expect
+      .poll(
+        async () =>
+          (await getDiagnosticSnapshot(page)).scenes
+            .find(({ key }) => key === scene)
+            ?.objects.find(
+              ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+            )?.text,
+      )
+      .toBe(label);
     const before = await count(page, pathFor(cue));
-    await clickNamedObject(page, scene, target);
+    await page.keyboard.press('KeyE');
     await expect.poll(() => count(page, pathFor(cue)), { timeout: 12_000 }).toBe(before + 1);
   };
   const meadow = 'RainbowMeadowScene';
   await startScene(page, meadow);
   await place(page, meadow, 1045, 472);
-  await activated(meadow, 'interaction:meadow-depth:windmill-bell', 'lookout-bell');
+  await activated(meadow, 'interaction:meadow-depth:windmill-bell', 'Ring', 'lookout-bell');
   const lookout = 'WindmillLookoutScene';
   await startScene(page, lookout);
   await place(page, lookout, 325, 430);
   for (const cue of ['lookout-chime-low', 'lookout-chime-mid', 'lookout-chime-high'])
-    await activated(lookout, 'interaction:windmill-chimes', cue);
+    await activated(lookout, 'interaction:windmill-chimes', 'Listen', cue);
   const brook = 'CrystalBrookScene';
   await startScene(page, brook);
   await place(page, brook, 2440, 1170);
-  await activated(brook, 'interaction:brook-depth:singing-crystals', 'brook-crystal-tap');
+  await activated(
+    brook,
+    'interaction:brook-depth:singing-crystals',
+    'Tap a crystal',
+    'brook-crystal-tap',
+  );
 });
 
 test('wading produces wet hoof sounds through real movement and stops when idle', async ({

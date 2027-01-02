@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { AUDIO_CATALOGUE } from '../../src/generated/audioCatalogue';
+import { PEBBLE_FOUNTAIN_REPAIRED_FLAG } from '../../src/content/r4PebbleStory';
 import { CRYSTAL_GROTTO_OPEN_FLAG } from '../../src/content/r6CrystalBrookDepthContent';
 import { CRYSTAL_BROOK_GROTTO_THRESHOLD } from '../../src/game/world/CrystalBrookMap';
 
@@ -165,7 +166,26 @@ test('SOUND-02 keeps a bounded native ambience mix, respects mute and isolates b
   const villageCount = Number(hasBed('meadow')) + Number(hasBed('fountain'));
   await expect.poll(async () => (await activeGains(page)).length).toBe(villageCount);
   if (hasBed('fountain')) {
-    await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.07);
+    // The default, unrepaired fountain deliberately has only a soft trickle.
+    await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeGreaterThan(0.02);
+    await expect.poll(async () => Math.max(...(await activeGains(page)))).toBeLessThan(0.05);
+    const brokenMaximumGain = Math.max(...(await activeGains(page)));
+    // Seed the real persisted repair state; the next village entry must read
+    // it and make the same qualified fountain bed substantially more audible.
+    await start(page, 'MoonflowerGladeScene');
+    await page.evaluate((flag) => {
+      const save = JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}');
+      save.world.flags[flag] = true;
+      const serialised = JSON.stringify(save);
+      localStorage.setItem('unicorn-valley.save', serialised);
+      localStorage.setItem(`unicorn-valley.save.schema.${save.schemaVersion}`, serialised);
+    }, PEBBLE_FOUNTAIN_REPAIRED_FLAG);
+    await start(page, 'SunbeamVillageScene');
+    await move(page, 'SunbeamVillageScene', 1300, 1060);
+    await expect.poll(async () => (await activeGains(page)).length).toBe(villageCount);
+    await expect
+      .poll(async () => Math.max(...(await activeGains(page))))
+      .toBeGreaterThan(Math.max(0.07, brokenMaximumGain * 1.7));
     await move(page, 'SunbeamVillageScene', 400, 450);
     await expect.poll(async () => Math.min(...(await activeGains(page)))).toBeLessThan(0.02);
   }
