@@ -404,22 +404,22 @@ export class WorldInteractionCoordinator {
           }
 
           if (currentTarget.activationMode === 'walk-through') {
-            // A new deliberate door click after releasing every carried key
-            // replaces inherited arrival motion. Do not suppress its crossing
-            // merely because the pointer starts moving before velocity settles.
-            if (!hasHeldExplorationMovementInput()) {
-              this.waitForMovementRelease = false;
-              this.arrivalQuietFrames = 0;
-            }
             // Never call the transition on a tap or arrival callback. The same narrow
             // physical crossing used by keyboard/touch movement owns activation.
-            getClickToMoveManager(this.game).navigateToInteraction(
+            const navigationAccepted = getClickToMoveManager(this.game).navigateToInteraction(
               state.scene,
               currentTarget.id,
               getInteractionTargetPosition(currentTarget),
               22,
               () => undefined,
             );
+            // A new deliberate, accepted door click after releasing every carried key
+            // replaces inherited arrival motion. Do not suppress its crossing
+            // merely because pointer navigation starts before velocity settles.
+            if (navigationAccepted && !hasHeldExplorationMovementInput()) {
+              this.waitForMovementRelease = false;
+              this.arrivalQuietFrames = 0;
+            }
             return;
           }
 
