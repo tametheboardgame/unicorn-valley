@@ -467,50 +467,144 @@ test('PT03 a released legacy gateway key allows an intentional fresh clubhouse c
   const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
   await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
   const hub = 'CrystalCupEntryScene';
-  let target: { x: number; y: number } | undefined;
+  const cdp = await page.context().newCDPSession(page);
+  const key = { key: 'ArrowUp', code: 'ArrowUp', windowsVirtualKeyCode: 38 };
+  const doorway = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.walkThrough;
+  try {
+    // Native CDP key and mouse events are used here to avoid the Playwright
+    // trace's multiple serialized handles and before/after snapshots between
+    // key release and a new click. No movement or scene state is injected.
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', ...key });
+    const captured = await cdp.send('Runtime.evaluate', {
+      expression: `new Promise((resolve) => {
+        const deadline = performance.now() + 12000;
+        const observe = () => {
+          const motion = window.__UNICORN_VALLEY_DIAGNOSTICS__?.arcadeSpriteMotion(
+            ${JSON.stringify(hub)}, 'world-player-unicorn');
+          const bounds = document.querySelector('#game-container canvas')?.getBoundingClientRect();
+          if (!motion || !bounds) {
+            if (performance.now() >= deadline) return resolve(null);
+            requestAnimationFrame(observe);
+            return;
+          }
+          const camera = motion.camera;
+          resolve({
+            x: bounds.x + ((${doorway.x} - camera.worldX) / camera.worldWidth) * bounds.width,
+            y: bounds.y + ((${doorway.y - 35} - camera.worldY) / camera.worldHeight) * bounds.height,
+            distance: Math.hypot(motion.x - ${doorway.x}, motion.y - ${doorway.y})
+          });
+        };
+        observe();
+      })`,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    const target = captured.result.value as { x: number; y: number; distance: number } | null;
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
+    expect(target).not.toBeNull();
+    expect(target?.distance).toBeGreaterThan(70);
+    if (!target) throw new Error('Missing fresh door position');
+    await cdp.send('Input.dispatchMouseEvent', {
+      type: 'mousePressed',
+      x: target.x,
+      y: target.y,
+      button: 'left',
+      clickCount: 1,
+    });
+    await cdp.send('Input.dispatchMouseEvent', {
+      type: 'mouseReleased',
+      x: target.x,
+      y: target.y,
+      button: 'left',
+      clickCount: 1,
+    });
+  } finally {
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...key });
+    await cdp.detach();
+  }
+  await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:host:resident:glint');
+});
+
+test('PT03 an occupied doorway only accepts a deliberate released-key tap', async ({ page }) => {
+  test.setTimeout(60_000);
+  const save = createDefaultSave();
+  save.profile.name = 'Occupied doorway tester';
+  save.profile.currentLocationId = CRYSTAL_BROOK_LOCATION_ID;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
+  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
+  await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
+  const hub = 'CrystalCupEntryScene';
+  const doorway = CRYSTAL_CUP_HUB_LAYOUT.clubhouse.walkThrough;
   await page.keyboard.down('ArrowUp');
   try {
-    // Capture the doorway from the first available real camera frame,
-    // then release and click without an artificial settle delay.
-    const captured = await page.waitForFunction(
-      ({ hub, x, y }) => {
+    await page.waitForFunction(
+      ({ hub, doorway }) => {
         const api = (
           window as typeof window & {
             __UNICORN_VALLEY_DIAGNOSTICS__?: {
-              arcadeSpriteMotion(
-                scene: string,
-                name: string,
-              ): {
-                x: number;
-                y: number;
-                camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
-              } | null;
+              arcadeSpriteMotion(scene: string, name: string): { x: number; y: number } | null;
             };
           }
         ).__UNICORN_VALLEY_DIAGNOSTICS__;
         const motion = api?.arcadeSpriteMotion(hub, 'world-player-unicorn');
-        const bounds = document
-          .querySelector<HTMLCanvasElement>('#game-container canvas')
-          ?.getBoundingClientRect();
-        if (!motion || !bounds) return null;
-        const camera = motion.camera;
-        return {
-          x: bounds.x + ((x - camera.worldX) / camera.worldWidth) * bounds.width,
-          y: bounds.y + ((y - camera.worldY) / camera.worldHeight) * bounds.height,
-        };
+        return !!motion && Math.hypot(motion.x - doorway.x, motion.y - doorway.y) <= 32;
       },
-      {
-        hub,
-        x: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.walkThrough.x,
-        y: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.walkThrough.y - 35,
-      },
-      { timeout: 12_000, polling: 20 },
+      { hub, doorway },
+      { timeout: 12000, polling: 50 },
     );
-    target = await captured.jsonValue();
+    await page.waitForTimeout(700);
+    await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
   } finally {
     await page.keyboard.up('ArrowUp');
   }
-  if (!target) throw new Error('Missing fresh clubhouse click position');
+  // An occupied real threshold must not enter automatically just because the
+  // carried key is released. Only a new explicit tap on that exact door does.
+  await page.waitForTimeout(500);
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+  const target = await page.evaluate(
+    ({ hub, doorway }) => {
+      const api = (
+        window as typeof window & {
+          __UNICORN_VALLEY_DIAGNOSTICS__?: {
+            arcadeSpriteMotion(
+              scene: string,
+              name: string,
+            ): {
+              x: number;
+              y: number;
+              speed: number;
+              camera: { worldX: number; worldY: number; worldWidth: number; worldHeight: number };
+            } | null;
+          };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__;
+      const motion = api?.arcadeSpriteMotion(hub, 'world-player-unicorn');
+      const bounds = document
+        .querySelector<HTMLCanvasElement>('#game-container canvas')
+        ?.getBoundingClientRect();
+      if (!motion || !bounds) throw new Error('Missing occupied plaza player');
+      const camera = motion.camera;
+      return {
+        distance: Math.hypot(motion.x - doorway.x, motion.y - doorway.y),
+        speed: motion.speed,
+        x: bounds.x + ((doorway.x - camera.worldX) / camera.worldWidth) * bounds.width,
+        y: bounds.y + ((doorway.y - 60 - camera.worldY) / camera.worldHeight) * bounds.height,
+      };
+    },
+    { hub, doorway },
+  );
+  expect(target.distance).toBeLessThanOrEqual(34);
+  expect(target.speed).toBeLessThan(5);
   await page.mouse.click(target.x, target.y);
   await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
   await waitForNamedObject(page, hub, 'crystal-cup-hub:host:resident:glint');
