@@ -15,9 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 7c84a9040028a09f5925889e1580e07dc538ecdd
+          ref: d6e80080bfd09e9aa098e1c90331548192508183
       - name: Confirm exact reviewed candidate
-        run: test "$(git rev-parse HEAD)" = "7c84a9040028a09f5925889e1580e07dc538ecdd"
+        run: test "$(git rev-parse HEAD)" = "d6e80080bfd09e9aa098e1c90331548192508183"
       - uses: actions/setup-node@v6
         with:
           node-version: 22.23.2
