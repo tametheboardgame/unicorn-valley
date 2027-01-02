@@ -1,0 +1,32 @@
+name: PT35-53 Valley Lights candidate QA
+on:
+  push:
+    branches: [agent/playthrough-valley-lights-qa-20270102]
+    paths: [.github/workflows/valley-lights-pt35-53-qa.yml]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 53d43e522d6e2dca216570ae38766701c53ff188
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.2'
+      - run: npm ci
+      - run: npx biome format src/game/story/ValleyLightsProgress.ts src/game/story/CrossRegionFollowUpStoryService.ts src/game/population/AmbientPopulationWorldManager.ts src/game/world/WoodsDepthWorldManager.ts src/content/voiceBindings.ts src/game/story/CrossRegionFollowUpStoryService.test.ts tests/play/r6.5-wp8-whispering-woods-depth.spec.ts src/game/intro/PipIntro.ts src/game/interaction/CoreSceneInteractionBridge.ts tests/play/r6.5-wp13-cross-region-followups.spec.ts src/game/story/WoodsDepthStoryService.test.ts
+      - run: npm run typecheck
+      - run: npm run architecture:check
+      - run: npx vitest run src/game/story/WoodsDepthStoryService.test.ts src/game/story/CrossRegionFollowUpStoryService.test.ts src/game/story/PipEggArc.test.ts src/game/intro/PipIntro.test.ts src/game/wonderbook/WonderbookProgressModel.test.ts src/content/voiceBindings.test.ts
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/play/r6.5-wp8-whispering-woods-depth.spec.ts tests/play/r6.5-wp13-cross-region-followups.spec.ts --timeout=90000 --workers=1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: valley-lights-qualification
+          path: playtest-artifacts
+          if-no-files-found: ignore
