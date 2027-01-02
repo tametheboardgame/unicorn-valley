@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, type Page, test } from '@playwright/test';
 import { waitForNamedObject } from '../support/browserDiagnostics';
 
@@ -498,7 +499,7 @@ test.describe
           900,
         );
       });
-      await page.keyboard.press('Enter');
+      await walkThroughDoor(page, 'ArrowDown', 'SunbeamVillageScene');
       await waitForScene(page, 'SunbeamVillageScene');
       expect(
         browserErrors,

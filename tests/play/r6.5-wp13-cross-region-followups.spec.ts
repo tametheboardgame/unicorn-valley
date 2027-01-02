@@ -1,3 +1,6 @@
+import { LIGHT_FOUND_SEA_QUEST_ID } from '../../src/content/r65CrossRegionFollowUp';
+import { getQuestStepId } from '../../src/game/quests/QuestEngine';
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, test, type Page } from '@playwright/test';
 import {
   clickNamedObject,
@@ -168,6 +171,10 @@ async function interactAt(page: Page, sceneKey: string, x: number, y: number): P
 test('WP13 resumes after the hatch and Grove, explains missing Lumi talk and lights the home lantern', async ({
   page,
 }) => {
+  // Both exact-baseline and candidate exhausted the 45s journey-wide budget;
+  // the candidate screenshot showed the expected final Pip line. Keep every
+  // interaction assertion and allow time for the real scene transitions.
+  test.setTimeout(90_000);
   await seedFollowUpPrerequisites(page);
   await waitForDiagnostics(page);
 
@@ -240,6 +247,9 @@ test('WP13 resumes after the hatch and Grove, explains missing Lumi talk and lig
   await interactAt(page, 'WhisperingWoodsScene', 2735, 1510);
   await waitForObject(page, 'WhisperingWoodsScene', 'wp13-story:starwell-sea-reflection');
   await interactAt(page, 'WhisperingWoodsScene', 2920, 1700);
+  await expect
+    .poll(async () => (await save()).quests.byQuestId[LIGHT_FOUND_SEA_QUEST_ID]?.currentStepId)
+    .toBe(getQuestStepId(LIGHT_FOUND_SEA_QUEST_ID, 4));
 
   await movePlayer(page, woods, 3180, 1690);
   await waitForScene(page, beach);
@@ -262,7 +272,8 @@ test('WP13 resumes after the hatch and Grove, explains missing Lumi talk and lig
   // Stage the long journey back to the Glade only. Enter the Cottage through its
   // physical door and complete the final Pip conversation, without setting flags.
   await startScene(page, glade);
-  await interactAt(page, glade, 560, 705);
+  await movePlayer(page, glade, 560, 790);
+  await walkThroughDoor(page, 'ArrowUp', cottage);
   await waitForScene(page, cottage);
   await interactAt(page, cottage, 1034, 510);
   await expect.poll(() => speaker(cottage)).toBe('Pip');

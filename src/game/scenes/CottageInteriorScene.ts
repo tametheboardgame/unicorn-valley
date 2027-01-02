@@ -26,6 +26,7 @@ import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
 import { setInteractionModalActive } from '../interaction/InteractionModalState';
 import type { InteractionTarget } from '../interaction/InteractionTarget';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { PlayerEntity } from '../player/PlayerEntity';
@@ -45,7 +46,7 @@ import { PAINTED_PIP_TEXTURE_KEY } from '../visual/PipSpriteAsset';
 import { renderWonderbookWorldProp } from '../wonderbook/WonderbookWorldProp';
 import {
   COTTAGE_INTERIOR_LOCATION_ID,
-  COTTAGE_EXIT_RADIUS,
+  COTTAGE_EXIT_WALK_THROUGH,
   COTTAGE_INTERIOR_MAP,
   type CottageDecorationSlot,
 } from '../world/CottageInteriorMap';
@@ -54,7 +55,10 @@ import {
   resolveCottageSemanticAnchor,
 } from '../world/CottageSemanticAnchors';
 import type { MapPoint } from '../world/MapTraversal';
-import { MOONFLOWER_GLADE_MAP, setMoonflowerGladePlayerSpawn } from '../world/MoonflowerGladeMap';
+import {
+  MOONFLOWER_COTTAGE_WALK_THROUGH,
+  setMoonflowerGladePlayerSpawn,
+} from '../world/MoonflowerGladeMap';
 import { worldDepthForY } from '../world/WorldDepth';
 import { bindSceneLifecycle, type SceneLifecycleScope } from './SceneLifecycleScope';
 
@@ -287,7 +291,6 @@ export class CottageInteriorScene extends Phaser.Scene {
       treasureNames.length > 0
         ? `${treasureNames.join(' and ')} ${treasureVerb} glowing here. Your adventure is home too.`
         : 'A tiny shelf waits for special treasures from your adventures.';
-    const doorAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.door);
     const wonderbookAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.wonderbook);
     const sleepAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.sleep);
     const sofa = COTTAGE_INTERIOR_MAP.furnitureLayout.sofa;
@@ -309,17 +312,16 @@ export class CottageInteriorScene extends Phaser.Scene {
         priority: 40,
         result: { type: 'callback', activate: () => this.startSleep() },
       },
-      {
+      createWalkThroughDoorTarget({
         id: 'interaction:cottage-exit',
-        directArea: { width: 214, height: 90, offsetY: 74 },
+        directArea: { width: 214, height: 90, offsetY: -1 },
         label: 'Moonflower Glade',
         actionLabel: 'Go outside',
         actionKind: 'enter',
-        position: doorAnchor.interactionPosition ?? doorAnchor.position,
-        interactionRadius: COTTAGE_EXIT_RADIUS,
+        position: COTTAGE_EXIT_WALK_THROUGH,
         priority: 30,
         result: { type: 'callback', activate: () => this.goOutside() },
-      },
+      }),
       {
         id: 'interaction:cottage-wonderbook',
         directArea: { width: 115, height: 110, offsetX: 135 },
@@ -462,12 +464,7 @@ export class CottageInteriorScene extends Phaser.Scene {
   }
 
   private goOutside(): void {
-    const cottage = MOONFLOWER_GLADE_MAP.landmarks.find(
-      (landmark) => landmark.id === 'moonflower-cottage',
-    );
-    if (cottage) {
-      setMoonflowerGladePlayerSpawn(cottage.approach);
-    }
+    setMoonflowerGladePlayerSpawn(MOONFLOWER_COTTAGE_WALK_THROUGH.outsideReturn);
     saveLocationCheckpoint(getBrowserSaveService(), MOONFLOWER_GLADE_LOCATION_ID);
     this.scene.start('MoonflowerGladeScene');
   }

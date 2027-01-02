@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, type Page, test } from '@playwright/test';
 import {
   getDiagnosticSnapshot,
@@ -35,7 +36,7 @@ test('H3.9 activates cottage entrances and Candylane inspection through shared t
 
   await setArcadeSpritePosition(page, 'SunbeamVillageScene', PLAYER_NAME, 1630, 1630);
   await page.waitForTimeout(120);
-  await pressInteraction(page);
+  await walkThroughDoor(page, ['ArrowLeft', 'ArrowUp'], 'VillageInteriorScene');
   await waitForScene(page, 'VillageInteriorScene');
 
   await page.goto('/?scene=village&diagnostics=1');

@@ -19,8 +19,10 @@ import {
   isInteractionTargetEligible,
   selectAutomaticInteractionTarget,
   selectInteractionTarget,
+  selectWalkThroughInteractionTarget,
 } from './InteractionTargeting';
 import { getSceneInteractionRegistry } from './SceneInteractionRegistry';
+import { WalkThroughCrossingTracker } from './WalkThroughCrossingTracker';
 import { WorldInteractionAffordanceLayer } from './WorldInteractionAffordance';
 
 interface Point {
@@ -37,6 +39,7 @@ interface SceneCoordinatorState {
   retainedTargetId: string | null;
   preferredTargetId: string | null;
   automaticTargetId: string | null;
+  walkThrough: WalkThroughCrossingTracker;
   directZones: Map<string, Phaser.GameObjects.Zone>;
   wasDialogueBlocking: boolean;
 }
@@ -179,6 +182,7 @@ export class WorldInteractionCoordinator {
       retainedTargetId: null,
       preferredTargetId: null,
       automaticTargetId: null,
+      walkThrough: new WalkThroughCrossingTracker(),
       directZones: new Map(),
       wasDialogueBlocking: false,
     };
@@ -203,6 +207,28 @@ export class WorldInteractionCoordinator {
     state.input.update();
     const player = findPlayer(state.scene);
     const dialogueBlocking = isDialogueBlocking(state.scene);
+    const blockActivation =
+      dialogueBlocking || state.wasDialogueBlocking || isInteractionActivationSuppressed();
+    // Track occupancy even when a dialogue is open. A newly available or spawned-on
+    // doorway starts disarmed until the player leaves and deliberately crosses again.
+    const walkThrough = state.walkThrough.observe(
+      player
+        ? targets
+            .filter(
+              (target) =>
+                target.activationMode === 'walk-through' && isInteractionTargetAvailable(target),
+            )
+            .map((target) => {
+              const point = getInteractionTargetPosition(target);
+              return {
+                id: target.id,
+                inside:
+                  Math.hypot(player.x - point.x, player.y - point.y) <= target.interactionRadius,
+              };
+            })
+        : [],
+      !blockActivation,
+    );
     if (!player || dialogueBlocking) {
       state.wasDialogueBlocking = dialogueBlocking;
       state.prompt.setTarget(null);
@@ -234,6 +260,19 @@ export class WorldInteractionCoordinator {
       state.automaticTargetId = null;
       state.pointer.setButton('INTERACT', false);
       return keyboardInteractionRequested;
+    }
+
+    if (walkThrough.size > 0) {
+      const currentTargets = getSceneInteractionRegistry(state.scene).getTargetSnapshot();
+      const crossing = selectWalkThroughInteractionTarget(
+        player,
+        currentTargets.filter(({ id }) => walkThrough.has(id)),
+      );
+      if (crossing) {
+        state.pointer.setButton('INTERACT', false);
+        this.activate(state.scene, crossing);
+        return keyboardInteractionRequested;
+      }
     }
 
     if (automatic) {
@@ -314,6 +353,19 @@ export class WorldInteractionCoordinator {
             .getTargetSnapshot()
             .find((candidate) => candidate.id === target.id);
           if (!currentPlayer || !currentTarget || !isInteractionTargetAvailable(currentTarget)) {
+            return;
+          }
+
+          if (currentTarget.activationMode === 'walk-through') {
+            // Never call the transition on a tap or arrival callback. The same narrow
+            // physical crossing used by keyboard/touch movement owns activation.
+            getClickToMoveManager(this.game).navigateToInteraction(
+              state.scene,
+              currentTarget.id,
+              getInteractionTargetPosition(currentTarget),
+              22,
+              () => undefined,
+            );
             return;
           }
 

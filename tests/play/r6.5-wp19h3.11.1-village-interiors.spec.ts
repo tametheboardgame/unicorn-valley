@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, test, type Page } from '@playwright/test';
 import { setArcadeSpritePosition, waitForNamedObject } from '../support/browserDiagnostics';
 import { tapWorldPoint } from '../support/starlightWorld';
@@ -171,7 +172,7 @@ test('H3.11.1 makes VillageInteriorScene a walkable semantic interior with physi
       900,
     );
   });
-  await page.keyboard.press('Enter');
+  await walkThroughDoor(page, 'ArrowDown', 'SunbeamVillageScene');
   await expect
     .poll(async () => (await snapshot(page)).activeScenes)
     .toEqual(['SunbeamVillageScene']);

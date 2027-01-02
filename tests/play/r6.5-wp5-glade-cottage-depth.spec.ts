@@ -172,12 +172,13 @@ test('Hollow Tree Nook is a real usable micro-location and Cottage has tactile h
       return {
         inside: value.activeScenes.includes('CottageInteriorScene'),
         atThreshold: !!player && Math.abs(player.x - 750) <= 5 && Math.abs(player.y - 945) <= 5,
-        exitPrompt: cottage?.objects.find(
-          ({ name }) => name === 'exploration-interaction-prompt-label',
-        )?.text,
+        exitPrompt: cottage?.objects.some(
+          ({ name, visible, text }) =>
+            name === 'exploration-interaction-prompt-label' && visible && text === 'Go outside',
+        ),
       };
     })
-    .toEqual({ inside: true, atThreshold: true, exitPrompt: 'Go outside' });
+    .toEqual({ inside: true, atThreshold: true, exitPrompt: false });
 });
 
 test('A fresh Pip and egg trail leads through the bridge and Nook and on to Sunbeam', async ({
@@ -331,8 +332,7 @@ test.describe('Painted Glade targets', () => {
     await expect.poll(currentPrompt).toBe('Inspect the spirals');
     await tapWorldPoint(page, glade, { x: 2200, y: 551 }, true);
     await expect.poll(() => guidance(glade)).toContain('Moonflower Bridge');
-    await setArcadeSpritePosition(page, glade, player, 560, 705);
-    await expect.poll(currentPrompt).toBe('Go inside');
+    await setArcadeSpritePosition(page, glade, player, 560, 790);
     await tapWorldPoint(page, glade, { x: 560, y: 540 }, true);
     await waitForScene(page, 'CottageInteriorScene');
   });

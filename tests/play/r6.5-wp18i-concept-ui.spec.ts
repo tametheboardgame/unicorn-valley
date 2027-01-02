@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { mkdirSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 
@@ -237,7 +238,7 @@ test.describe('R6.5-WP18I concept-grade tablet HUD', () => {
     await captureEvidence(page, 'wp18i-exploration-idle.png');
   });
 
-  test('renders explicit Talk and cottage-entry actions from real Moonflower Glade interaction targets', async ({
+  test('renders explicit Talk while the cottage door uses actual movement without an action button', async ({
     page,
   }) => {
     await seedIntroducedPip(page);
@@ -247,17 +248,23 @@ test.describe('R6.5-WP18I concept-grade tablet HUD', () => {
 
     await positionPlayer(page, 'MoonflowerGladeScene', 1110, 825);
     await waitForActionLabel(page, 'Talk');
-    let scene = await getScene(page, 'MoonflowerGladeScene');
+    const scene = await getScene(page, 'MoonflowerGladeScene');
     expect(objectByName(scene, 'exploration-interaction-prompt').visible).toBe(true);
     expect(objectByName(scene, 'exploration-tablet-hint').text).toBe('Pip');
     await captureEvidence(page, 'wp18i-talk.png');
 
     await positionPlayer(page, 'MoonflowerGladeScene', 560, 790);
-    await waitForActionLabel(page, 'Go inside');
-    scene = await getScene(page, 'MoonflowerGladeScene');
-    expect(objectByName(scene, 'exploration-interaction-prompt').visible).toBe(true);
-    expect(objectByName(scene, 'exploration-tablet-hint').text).toBe('Moonflower Cottage');
+    await expect
+      .poll(
+        async () =>
+          objectByName(
+            await getScene(page, 'MoonflowerGladeScene'),
+            'exploration-interaction-prompt',
+          ).visible,
+      )
+      .toBe(false);
     await captureEvidence(page, 'wp18i-enter.png');
+    await walkThroughDoor(page, 'ArrowUp', 'CottageInteriorScene');
   });
 
   test('keeps the concept composition contained across the landscape tablet matrix', async ({

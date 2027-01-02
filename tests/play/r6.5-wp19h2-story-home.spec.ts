@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { tapWorldPoint } from '../support/starlightWorld';
 import { expect, test, type Page } from '@playwright/test';
 import {
@@ -365,8 +366,7 @@ test('Luma follows an older hatched save and remembers the Cottage choice across
     .toBe(true);
 
   await setPlayerPosition(page, 750, 875);
-  await awaitAction('Go outside');
-  await page.keyboard.press('KeyE');
+  await walkThroughDoor(page, 'ArrowDown', 'MoonflowerGladeScene');
   await expect
     .poll(async () => (await snapshot(page)).activeScenes)
     .toContain('MoonflowerGladeScene');
@@ -381,8 +381,7 @@ test('Luma follows an older hatched save and remembers the Cottage choice across
   await expect.poll(async () => (await actor(cottage))?.x).not.toBe(corner.x);
 
   await setPlayerPosition(page, 750, 875);
-  await awaitAction('Go outside');
-  await page.keyboard.press('KeyE');
+  await walkThroughDoor(page, 'ArrowDown', 'MoonflowerGladeScene');
   await expect.poll(async () => Boolean(await actor('MoonflowerGladeScene'))).toBe(true);
 });
 

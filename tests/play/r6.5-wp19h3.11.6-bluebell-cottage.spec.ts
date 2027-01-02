@@ -1,3 +1,4 @@
+import { walkThroughDoor } from '../support/walkThroughDoor';
 import { expect, test, type Page } from '@playwright/test';
 
 interface DiagnosticObject {
@@ -110,7 +111,7 @@ test('H3.11.6 Bluebell Cottage is a distinct walkable sky-and-chime home', async
       900,
     );
   });
-  await page.keyboard.press('Enter');
+  await walkThroughDoor(page, 'ArrowDown', 'SunbeamVillageScene');
   await expect
     .poll(async () => (await snapshot(page)).activeScenes)
     .toEqual(['SunbeamVillageScene']);

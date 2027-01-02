@@ -12,7 +12,7 @@ export type InteractionActionKind =
   | 'decorate'
   | 'interact';
 
-export type InteractionActivationMode = 'explicit' | 'automatic';
+export type InteractionActivationMode = 'explicit' | 'automatic' | 'walk-through';
 export type InteractionPosition = MapPoint | (() => MapPoint);
 export type InteractionCondition = boolean | (() => boolean);
 
@@ -65,6 +65,8 @@ export interface InteractionTarget {
   actionKind?: InteractionActionKind;
   /** Talk targets have physical personal space unless they explicitly allow pass-through. */
   blocksMovement?: boolean;
+  /** Walk-through doors are armed only after a real outside-to-inside crossing. The
+   * invisible directArea is a click-to-walk surface, never an activation button. */
   activationMode?: InteractionActivationMode;
   worldAffordance?: boolean;
   position: InteractionPosition;
