@@ -245,14 +245,15 @@
     "name": "pip-strange-egg-return-1.mp3",
     "kind": "text",
     "path": "public/audio/voice/pip/pip-strange-egg-return-1.mp3",
-    "original_sha256": "2755f4ba590b6a19e5595d783998f80d631fd180483754a51506129890b981d8",
-    "sha256": "e7ba29adbb7e054337b1b96fccb79e2d017e9dd485e4bff07ea3da9e239e8131",
-    "seconds": 5.808,
-    "lufs": "-20.49",
-    "dbtp": "-2.78",
-    "bytes": 70028,
+    "original_sha256": "25fb08492d0f8c95dd10d2e8bd9b0d88a5dac2734731d6bc35eef29e1f805e40",
+    "sha256": "90fae42feadcaf173a8f33a7cadda5f02f1478ddc8e207e78043458ce1f2117f",
+    "seconds": 5.208,
+    "lufs": "-20.54",
+    "dbtp": "-2.90",
+    "bytes": 62828,
     "post_pitch": 1.38,
-    "post_tempo": 1.05
+    "post_tempo": 1.05,
+    "spoken_text": "You found an egg at the end of the tracks! I knew this trail was leading somewhere important."
   },
   {
     "dialogue": "dialogue:pip-strange-egg-return",
