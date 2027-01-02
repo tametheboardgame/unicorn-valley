@@ -173,7 +173,9 @@ describe('Starlight Arcade', () => {
     );
     for (const visitor of STARLIGHT_GOLF_VISITORS) {
       expect(STARLIGHT_ARCADE_VISITORS.some((v) => String(v.id) === visitor.id)).toBe(false);
-      expect(R6_AMBIENT_RESIDENT_PLACEMENTS.some((v) => v.residentId === visitor.id)).toBe(false);
+      expect(R6_AMBIENT_RESIDENT_PLACEMENTS.some((v) => String(v.residentId) === visitor.id)).toBe(
+        false,
+      );
       expect(isPointBlocked(visitor, map.colliders)).toBe(true);
       expect(isPointBlocked(visitor.approach, map.colliders, 38)).toBe(false);
       expect(findClickNavigationPath(map, map.playerSpawn, visitor.approach).at(-1)).toEqual(
