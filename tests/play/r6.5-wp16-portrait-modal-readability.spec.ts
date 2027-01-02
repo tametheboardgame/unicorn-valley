@@ -167,6 +167,11 @@ test('portrait phone keeps Maple baking readable through the R2 companion flow',
 test('portrait phone can read and complete Coral beachcombing through large companion controls', async ({
   page,
 }) => {
+  // Exact fifth replay 53314069988 completed all four native taps and reached
+  // the rewarded result; its test-wide clock expired on the final Back check.
+  // Budget this multi-scene touch journey like the other portrait journeys.
+  test.setTimeout(75_000);
+
   await seedActivityPrerequisites(page);
   await openDiagnostics(page);
   await startScene(page, 'WhisperingWoodsScene');
