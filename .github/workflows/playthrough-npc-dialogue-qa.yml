@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: b0b5fb0845a43d6df0beba8da21191221b8d0d47
-      - run: test "$(git rev-parse HEAD)" = "b0b5fb0845a43d6df0beba8da21191221b8d0d47"
+          ref: 63dcdc916585d6576f37b1e1122b876054560bdd
+      - run: test "$(git rev-parse HEAD)" = "63dcdc916585d6576f37b1e1122b876054560bdd"
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -31,8 +31,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: b0b5fb0845a43d6df0beba8da21191221b8d0d47
-      - run: test "$(git rev-parse HEAD)" = "b0b5fb0845a43d6df0beba8da21191221b8d0d47"
+          ref: 63dcdc916585d6576f37b1e1122b876054560bdd
+      - run: test "$(git rev-parse HEAD)" = "63dcdc916585d6576f37b1e1122b876054560bdd"
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -55,3 +55,4 @@ jobs:
           path: playtest-artifacts
           retention-days: 14
           if-no-files-found: warn
+
