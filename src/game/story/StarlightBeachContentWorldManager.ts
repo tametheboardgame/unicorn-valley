@@ -6,16 +6,14 @@ import {
   BEACHCOMBING_BASICS_DISCOVERY_ID,
   BEACHCOMBING_READY_FLAG,
   CORAL_CHARACTER_ID,
+  CORAL_STORY_SHELL_ITEM_IDS,
   CORAL_SHELL_STORIES_ACTIVE_FLAG,
   CORAL_SHELL_STORIES_COMPLETE_FLAG,
   CORAL_SHELL_STORIES_QUEST_ID,
   DUNE_WIND_MARKER_DISCOVERY_ID,
   MOONLIT_BREEZE_DISCOVERY_ID,
-  MOON_SPECKLE_SHELL_ITEM_ID,
   SHELL_STORY_CIRCLE_DISCOVERY_ID,
   SKIPPER_WIND_STORY_ACTIVE_FLAG,
-  SUNRISE_SPIRAL_SHELL_ITEM_ID,
-  WAVE_FAN_SHELL_ITEM_ID,
 } from '../../content/r65StarlightBeach';
 import { GAME_WIDTH } from '../config/gameConstants';
 import { DiscoveryService } from '../discovery/DiscoveryService';
@@ -56,12 +54,6 @@ interface BeachContentState {
 
 const SCENE_KEY = 'StarlightBeachScene';
 const REGISTRY_OWNER = 'starlight-beach-content';
-const SHELL_IDS = [
-  SUNRISE_SPIRAL_SHELL_ITEM_ID,
-  MOON_SPECKLE_SHELL_ITEM_ID,
-  WAVE_FAN_SHELL_ITEM_ID,
-] as const;
-
 const BEACH_CONTENT_POINTS: readonly BeachContentPoint[] = [
   {
     id: 'coral-story-table',
@@ -321,7 +313,9 @@ export class StarlightBeachContentWorldManager {
       return;
     }
     if (progress.status === 'active') {
-      const hasAllShells = SHELL_IDS.every((itemId) => this.inventory.getQuantity(itemId) > 0);
+      const hasAllShells = CORAL_STORY_SHELL_ITEM_IDS.every(
+        (itemId) => this.inventory.getQuantity(itemId) > 0,
+      );
       const circleFound = this.discoveries.hasDiscovery(SHELL_STORY_CIRCLE_DISCOVERY_ID);
       if (circleFound) {
         this.quests.notifyCharacterTalked(CORAL_CHARACTER_ID);
@@ -349,7 +343,9 @@ export class StarlightBeachContentWorldManager {
   }
 
   private arrangeShellStory(state: BeachContentState): void {
-    const missing = SHELL_IDS.filter((itemId) => this.inventory.getQuantity(itemId) === 0);
+    const missing = CORAL_STORY_SHELL_ITEM_IDS.filter(
+      (itemId) => this.inventory.getQuantity(itemId) === 0,
+    );
     if (missing.length > 0) {
       this.showFeedback(
         state,

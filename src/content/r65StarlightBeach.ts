@@ -24,6 +24,11 @@ export const BEACHCOMBING_BASICS_DISCOVERY_ID = 'discovery:beachcombing-basics' 
 export const SUNRISE_SPIRAL_SHELL_ITEM_ID = 'item:starlight-shell-sunrise-spiral' as const;
 export const MOON_SPECKLE_SHELL_ITEM_ID = 'item:starlight-shell-moon-speckle' as const;
 export const WAVE_FAN_SHELL_ITEM_ID = 'item:starlight-shell-wave-fan' as const;
+export const CORAL_STORY_SHELL_ITEM_IDS = [
+  SUNRISE_SPIRAL_SHELL_ITEM_ID,
+  MOON_SPECKLE_SHELL_ITEM_ID,
+  WAVE_FAN_SHELL_ITEM_ID,
+] as const;
 export const SHELL_STORY_CARD_ITEM_ID = 'item:starlight-shell-story-card' as const;
 export const STAR_KITE_ROUTE_CARD_ITEM_ID = 'item:star-kite-route-card' as const;
 export const STARLIGHT_SHELL_RIBBON_ITEM_ID = 'item:starlight-shell-ribbon' as const;
