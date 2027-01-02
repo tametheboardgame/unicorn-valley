@@ -1,12 +1,10 @@
-import { raceRise, raceIncline } from '../racing/RaceTerrain';
-import { WORLD } from '../../content/everhorn';
 import Phaser from 'phaser';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
+import { WORLD } from '../../content/everhorn';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { GRAND_FINAL_EXPRESS_TICKET_ITEM_ID } from '../../content/r65RaceExpansion';
 import { itemRegistry } from '../../content/registries';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
-import { browserHasRaceTouchCapability } from '../ui/RaceTouchCapability';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
@@ -69,7 +67,6 @@ import {
   addRaceBackControl,
   addRaceJumpControl,
   createRaceHud,
-  raceResult,
   createRaceNameTag,
   createRacePlate,
   loadRaceView,
@@ -77,13 +74,14 @@ import {
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
   raceRacerDepth,
+  raceResult,
 } from '../racing/RaceInterface';
 import {
   createLayeredRaceBackdrop,
-  raceLandscape,
   createRaceSpeedStreaks,
   playRaceFinishBurst,
   type RaceSpeedStreak,
+  raceLandscape,
   resolveRaceCountdown,
   updateRaceSpeedStreaks,
 } from '../racing/RacePresentation';
@@ -104,6 +102,7 @@ import {
   stepRaceRun,
 } from '../racing/RaceRun';
 import { getRaceScenery } from '../racing/RaceScenery';
+import { raceIncline, raceRise } from '../racing/RaceTerrain';
 import { recordCupRace } from '../racing/RainbowCupPoints';
 import {
   createSurfBoard,
@@ -119,6 +118,7 @@ import type { SaveWriteStatus } from '../save/SaveService';
 import { saveLocationCheckpoint } from '../save/saveLocationCheckpoint';
 import type { SaveGame } from '../save/saveSchema';
 import { followUnicornNameTag } from '../ui/CharacterNameTag';
+import { browserHasRaceTouchCapability } from '../ui/RaceTouchCapability';
 import { ensureNovaRaceTexture } from '../visual/NovaPresentation';
 import { RAINBOW_RUN_HUB_LOCATION_ID } from '../world/RainbowRunHubMap';
 
@@ -275,7 +275,10 @@ export class RaceScene extends Phaser.Scene {
     }
 
     this.pointerInput = new PointerTouchInputAdapter();
-    this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
+    this.inputController = new InputController([
+      new KeyboardInputAdapter(this, { raceJumpAliases: true }),
+      this.pointerInput,
+    ]);
 
     this.cameras.main.setBackgroundColor('#9bdff2');
     this.cameras.main.setBounds(0, 0, COURSE_WORLD_WIDTH, GAME_HEIGHT);
@@ -508,10 +511,10 @@ export class RaceScene extends Phaser.Scene {
         COURSE.surface === 'surf'
           ? browserHasRaceTouchCapability()
             ? 'Jump, then tap Trick'
-            : 'Space to jump · T to trick'
+            : 'Space / ↑ / W to jump · T to trick'
           : browserHasRaceTouchCapability()
             ? 'Hold Run · tap Jump'
-            : 'Hold → / D · Space to jump',
+            : 'Hold → / D · Space / ↑ / W to jump',
         {
           color: '#f6eaff',
           fontFamily: 'system-ui, sans-serif',

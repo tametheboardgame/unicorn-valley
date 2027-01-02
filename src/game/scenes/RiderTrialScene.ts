@@ -1,13 +1,14 @@
-import { WORLD } from '../../content/everhorn';
-import { earningsLabel, finishRiderTrail } from '../racing/RaceEarnings';
-import { formatShimmers } from '../economy/formatShimmers';
 import Phaser from 'phaser';
-import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
+import { WORLD } from '../../content/everhorn';
+import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { formatShimmers } from '../economy/formatShimmers';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { type MiniGameSession, readMiniGameSession } from '../minigames/MiniGameSession';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
+import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import {
   BODY_COLOURS,
   colourValue,
@@ -17,18 +18,19 @@ import {
   parseUnicornAppearance,
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
-import { showRaceCupVictory } from '../racing/RaceCupVictory';
 import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
+import { showRaceCupVictory } from '../racing/RaceCupVictory';
+import { earningsLabel, finishRiderTrail } from '../racing/RaceEarnings';
 import { getRiderTrailKey, RIDER_CUP_EVENT_IDS } from '../racing/RaceHubCups';
-import { createTrailView, drawTrailPost, preloadTrailView } from '../racing/RiderTrailScenery';
 import {
-  createRacePlate,
   createRaceHud,
+  createRacePlate,
   RACE_PROGRESS_WIDTH,
   raceResult,
 } from '../racing/RaceInterface';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import { getRainbowCupPoints } from '../racing/RainbowCupPoints';
+import { createTrailView, drawTrailPost, preloadTrailView } from '../racing/RiderTrailScenery';
 import {
   createRiderTrialRun,
   RIDER_TRAILS,
@@ -38,8 +40,6 @@ import {
   type RiderTrailKey,
   stepRiderTrialRun,
 } from '../racing/RiderTrialRun';
-import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
-import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveWriteStatus } from '../save/SaveService';
 import { createResidentNameTag } from '../ui/CharacterNameTag';
@@ -108,7 +108,12 @@ export class RiderTrialScene extends Phaser.Scene {
   private lane: RiderLane = 0;
   private visualLane = 0;
   private jump = false;
-  private duck = false;
+  private pointerDuck = false;
+  private readonly duckKeys = new Set<string>();
+
+  private get duck(): boolean {
+    return this.pointerDuck || this.duckKeys.size > 0;
+  }
   private track: Phaser.GameObjects.Graphics | null = null;
   private unicorn: Phaser.GameObjects.Container | null = null;
   private riderMane: Phaser.GameObjects.Image | null = null;
@@ -134,8 +139,12 @@ export class RiderTrialScene extends Phaser.Scene {
     {
       name: 'rider-duck',
       label: '↓ Duck',
-      press: () => this.duckKey(),
-      release: () => this.releaseDuck(),
+      press: () => {
+        this.pointerDuck = true;
+      },
+      release: () => {
+        this.pointerDuck = false;
+      },
     },
   ];
 
@@ -224,7 +233,7 @@ export class RiderTrialScene extends Phaser.Scene {
             628,
             {
               ...this.ridingActions[index],
-              label: ['Left  ←', 'Right  →', 'Jump · Space', 'Duck  ↓'][index],
+              label: ['Left ← / A', 'Right → / D', 'Jump\n↑ / W / Space', 'Duck ↓ / S'][index],
             },
             { width: 154, height: 78, tone: index === 2 ? 'gold' : 'purple' },
           ),
@@ -250,28 +259,41 @@ export class RiderTrialScene extends Phaser.Scene {
     }
 
     const keyboard = this.input.keyboard;
-    keyboard?.on('keydown-LEFT', this.left, this);
-    keyboard?.on('keydown-RIGHT', this.right, this);
-    keyboard?.on('keydown-SPACE', this.jumpKey, this);
-    keyboard?.on('keydown-DOWN', this.duckKey, this);
-    keyboard?.on('keyup-DOWN', this.releaseDuck, this);
+    for (const key of ['LEFT', 'A']) keyboard?.on(`keydown-${key}`, this.left, this);
+    for (const key of ['RIGHT', 'D']) keyboard?.on(`keydown-${key}`, this.right, this);
+    for (const key of ['SPACE', 'UP', 'W']) keyboard?.on(`keydown-${key}`, this.jumpKey, this);
+    for (const key of ['DOWN', 'S']) {
+      keyboard?.on(`keydown-${key}`, this.duckKey, this);
+      keyboard?.on(`keyup-${key}`, this.releaseDuck, this);
+    }
     keyboard?.on('keydown-ENTER', this.acceptNotice, this);
     keyboard?.on('keydown-ESC', this.leave, this);
-    keyboard?.addCapture(['LEFT', 'RIGHT', 'DOWN', 'SPACE']);
+    keyboard?.addCapture(['LEFT', 'RIGHT', 'UP', 'DOWN', 'SPACE']);
+    const clearHeldInput = () => {
+      this.duckKeys.clear();
+      this.pointerDuck = false;
+      this.jump = false;
+    };
+    window.addEventListener('blur', clearHeldInput);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.touchControls?.destroy();
       this.touchControls = null;
       this.notice = null;
       this.noticeAction = null;
-      keyboard?.off('keydown-LEFT', this.left, this);
-      keyboard?.off('keydown-RIGHT', this.right, this);
-      keyboard?.off('keydown-SPACE', this.jumpKey, this);
-      keyboard?.off('keydown-DOWN', this.duckKey, this);
-      keyboard?.off('keyup-DOWN', this.releaseDuck, this);
+      for (const key of ['LEFT', 'A']) keyboard?.off(`keydown-${key}`, this.left, this);
+      for (const key of ['RIGHT', 'D']) keyboard?.off(`keydown-${key}`, this.right, this);
+      for (const key of ['SPACE', 'UP', 'W']) keyboard?.off(`keydown-${key}`, this.jumpKey, this);
+      for (const key of ['DOWN', 'S']) {
+        keyboard?.off(`keydown-${key}`, this.duckKey, this);
+        keyboard?.off(`keyup-${key}`, this.releaseDuck, this);
+      }
+      window.removeEventListener('blur', clearHeldInput);
+      clearHeldInput();
       keyboard?.off('keydown-ENTER', this.acceptNotice, this);
       keyboard?.off('keydown-ESC', this.leave, this);
     });
     this.run = createRiderTrialRun();
+    clearHeldInput();
     this.showNotice(
       'Ride the trail',
       'Your unicorn runs for you. Collect glowing gold sparkles. Steer around markers, jump logs and duck under arches.',
@@ -294,6 +316,7 @@ export class RiderTrialScene extends Phaser.Scene {
         color: tone !== 'gold' ? '#fff8ed' : '#35223f',
         fontStyle: 'bold',
         fontSize: tone === 'plum' ? '17px' : '20px',
+        align: 'center',
       }).setOrigin(0.5),
     );
     button.setInteractive({ useHandCursor: true });
@@ -307,19 +330,19 @@ export class RiderTrialScene extends Phaser.Scene {
   }
 
   private left(event: KeyboardEvent): void {
-    if (!event.repeat) this.steer(-1);
+    if (!event.repeat && this.run.outcome === 'riding') this.steer(-1);
   }
   private right(event: KeyboardEvent): void {
-    if (!event.repeat) this.steer(1);
+    if (!event.repeat && this.run.outcome === 'riding') this.steer(1);
   }
   private jumpKey(event: KeyboardEvent): void {
-    if (!event.repeat) this.jump = true;
+    if (!event.repeat && this.run.outcome === 'riding') this.jump = true;
   }
-  private duckKey(): void {
-    this.duck = true;
+  private duckKey(event: KeyboardEvent): void {
+    if (this.run.outcome === 'riding') this.duckKeys.add(event.code || event.key);
   }
-  private releaseDuck(): void {
-    this.duck = false;
+  private releaseDuck(event: KeyboardEvent): void {
+    this.duckKeys.delete(event.code || event.key);
   }
 
   private get returnAction(): RiderTrailAction {
@@ -448,7 +471,8 @@ export class RiderTrialScene extends Phaser.Scene {
     this.lane = 0;
     this.visualLane = 0;
     this.jump = false;
-    this.duck = false;
+    this.duckKeys.clear();
+    this.pointerDuck = false;
     this.run = createRiderTrialRun('riding');
     const [left, right, jump, duck] = this.ridingActions;
     this.touchControls?.showRiding([left, right], [duck, jump], {

@@ -1,7 +1,4 @@
-import { createR65RacePresentation, loadRaceKit, raceSparkle } from '../racing/R65RacePresentation';
-import { earningsLabel } from '../racing/RaceEarnings';
 import Phaser from 'phaser';
-import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { RACE_MUSIC_ACTIVE } from '../../content/audioBindings';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
@@ -9,11 +6,14 @@ import { gameEventBus } from '../events/GameEventBus';
 import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
+import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { normaliseUnicornName, parseUnicornAppearance } from '../player/UnicornAppearance';
 import { createUnicornAppearanceTexture } from '../player/UnicornAppearanceRenderer';
 import type { UnicornProductionPose } from '../player/UnicornProductionArt';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
+import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { applyPaintedRacePlayerPose } from '../racing/PaintedRaceRacers';
+import { createR65RacePresentation, loadRaceKit, raceSparkle } from '../racing/R65RacePresentation';
 import {
   createRaceAssistanceControl,
   type RaceAssistanceControl,
@@ -30,11 +30,11 @@ import {
 } from '../racing/RaceCompetition';
 import { NOVA_TUTORIAL_RAINBOW_RUN_COURSE } from '../racing/RaceCourse';
 import { EARLY_RACE_DIFFICULTY, resolveRacePlayerTuning } from '../racing/RaceDifficulty';
+import { earningsLabel } from '../racing/RaceEarnings';
 import {
   addRaceBackControl,
   addRaceJumpControl,
   createRaceHud,
-  raceResult,
   createRaceNameTag,
   createRacePlate,
   loadRaceView,
@@ -42,13 +42,14 @@ import {
   RACE_PROGRESS_WIDTH,
   RACE_RACER_DISPLAY,
   raceRacerDepth,
+  raceResult,
 } from '../racing/RaceInterface';
 import {
   createLayeredRaceBackdrop,
-  raceLandscape,
   createRaceSpeedStreaks,
   playRaceFinishBurst,
   type RaceSpeedStreak,
+  raceLandscape,
   resolveRaceCountdown,
   updateRaceSpeedStreaks,
 } from '../racing/RacePresentation';
@@ -57,7 +58,6 @@ import {
   RAINBOW_RUN_FINISHER_RIBBON_ID,
   type RaceRewardSummary,
 } from '../racing/RaceResults';
-import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
 import { setRaceGateReturnSpawn } from '../racing/RaceReturnContext';
 import {
   createRaceRunState,
@@ -185,7 +185,10 @@ export class NovaTutorialRaceScene extends Phaser.Scene {
     this.novaTag.label.setName('nova-race-name');
 
     this.pointerInput = new PointerTouchInputAdapter();
-    this.inputController = new InputController([new KeyboardInputAdapter(this), this.pointerInput]);
+    this.inputController = new InputController([
+      new KeyboardInputAdapter(this, { raceJumpAliases: true }),
+      this.pointerInput,
+    ]);
 
     this.cameras.main.setBackgroundColor('#9bdff2');
     this.cameras.main.setBounds(0, 0, COURSE_WORLD_WIDTH, GAME_HEIGHT);

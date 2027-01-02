@@ -6,8 +6,8 @@ import {
   MEADOW_CUP_TROPHY_ITEM_ID,
   MOONCAP_TRAIL_RACE_ID,
   MOSSY_HOLLOW_DASH_RACE_ID,
-  WOODS_CUP_TROPHY_ITEM_ID,
   PETAL_PARADE_RACE_ID,
+  WOODS_CUP_TROPHY_ITEM_ID,
 } from '../../src/content/r65RaceExpansion';
 import { RAINBOW_RUN_NPC_RACERS } from '../../src/game/racing/RaceCompetition';
 import { RIDER_CUP_EVENT_IDS } from '../../src/game/racing/RaceHubCups';
@@ -277,7 +277,7 @@ for (const trail of ['meadow', 'crystal']) {
         { intervals: [25, 50] },
       )
       .toBe(true);
-    await page.keyboard.press('Space');
+    await page.keyboard.press(trail === 'crystal' ? 'ArrowUp' : 'Space');
     // Measure all three parts together near the peak of the 900 ms jump.
     await page.clock.runFor(28 * 16);
     const air = await snapshot();
@@ -706,4 +706,40 @@ test.describe('forward trail touch controls', () => {
     await page.clock.runFor(384);
     await expect(page.getByRole('region', { name: 'Trail controls' })).toHaveCount(0);
   });
+});
+
+test('PT-20 Rider Trail clears the full course with WASD and overlapping duck aliases', async ({
+  page,
+}) => {
+  test.setTimeout(75_000);
+  await launchMeadowTrial(page);
+  await page.keyboard.press('Enter', { delay: 60 });
+  await reachProgress(page, 14);
+  await page.keyboard.press('KeyD');
+  await reachProgress(page, 33);
+  await page.keyboard.press('KeyA');
+  await page.keyboard.press('KeyA');
+  await reachProgress(page, 42);
+  await page.keyboard.press('KeyW', { delay: 60 });
+  await reachProgress(page, 53);
+  await page.keyboard.down('KeyS');
+  try {
+    await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
+    await page.keyboard.down('ArrowDown');
+    await page.keyboard.up('KeyS');
+    // Releasing S cannot cancel a still-held Down alias.
+    await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(true);
+    await reachProgress(page, 59);
+    await page.keyboard.press('KeyD');
+    await page.keyboard.press('KeyD');
+    await reachProgress(page, 71);
+  } finally {
+    await page.keyboard.up('KeyS');
+    await page.keyboard.up('ArrowDown');
+  }
+  await expect.poll(() => visibleRiderObject(page, 'rider-ducking')).toBe(false);
+  await waitForNamedObject(page, RIDER, 'rider-clear');
+  expect(await progress(page)).toBe(100);
+  const scene = (await getDiagnosticSnapshot(page)).scenes.find(({ key }) => key === RIDER);
+  expect(scene?.objects.find(({ name }) => name === 'rider-sparkles')?.text).toBe('✦ 4 / 4');
 });
