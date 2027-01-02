@@ -1,0 +1,28 @@
+name: PT34 Grand Final real active food QA
+on:
+  push:
+    branches: [agent/playthrough-grand-final-food-native-qa-20270102]
+jobs:
+  native-grand-final:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ee940bc23256f10a63216af134e3bdaaafc1814d
+      - run: test "$(git rev-parse HEAD)" = "ee940bc23256f10a63216af134e3bdaaafc1814d"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/playthrough-grand-final-active-food.spec.ts --timeout=210000 --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grand-final-native-food
+          path: |
+            test-results
+            playtest-artifacts
+            playwright-report
