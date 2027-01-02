@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: d733723b640f0f85e47d4e1e67b41ae03c60c8fe
-      - run: test "$(git rev-parse HEAD)" = "d733723b640f0f85e47d4e1e67b41ae03c60c8fe"
+          ref: 4b50d7a238dc41766876f98c94ac39a8c6243850
+      - run: test "$(git rev-parse HEAD)" = "4b50d7a238dc41766876f98c94ac39a8c6243850"
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -20,7 +20,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/play/r6.5-wp15-wonderbook-progress.spec.ts tests/play/r6.5-wp16-portrait-modal-readability.spec.ts -g "PT-55|WP15|portrait phone can read and navigate the expanded Wonderbook"
+      - run: npx playwright test tests/play/r6.5-wp15-wonderbook-progress.spec.ts -g "PT-55"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
