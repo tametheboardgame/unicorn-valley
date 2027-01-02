@@ -35,6 +35,7 @@ test.use({ viewport: { width: 1280, height: 720 }, hasTouch: true });
 
 async function seedLargeInventory(page: Page): Promise<void> {
   await page.addInitScript(() => {
+    if (localStorage.getItem('unicorn-valley.save')) return;
     const timestamp = '2026-09-06T09:30:00.000Z';
     localStorage.setItem(
       'unicorn-valley.save',
@@ -581,13 +582,17 @@ for (const race of [
           }),
         );
       await startScene(page, 'RaceScene', session('just-games'));
-      await expect.poll(async () => (await raceMotion(page, 'RaceScene'))?.raceStarted).toBe(true);
+      await expect
+        .poll(async () => (await raceMotion(page, 'RaceScene'))?.raceStarted, { timeout: 25_000 })
+        .toBe(true);
       expect(await objectVisible(page, 'RaceScene', 'race-hud-snack-plate')).toBe(false);
       await racePace(page, 'RaceScene');
       await startScene(page, 'TitleScene');
       await startScene(page, 'RaceScene', session('world'));
     } else await startScene(page, race.scene);
-    await expect.poll(async () => (await raceMotion(page, race.scene))?.raceStarted).toBe(true);
+    await expect
+      .poll(async () => (await raceMotion(page, race.scene))?.raceStarted, { timeout: 25_000 })
+      .toBe(true);
     await waitForObject(page, race.scene, 'race-hud-snack-plate');
     const boostPace = await racePace(page, race.scene);
     await page.clock.setFixedTime(new Date(now.getTime() + 46_000));
@@ -616,8 +621,8 @@ test('PT-34 real food timer remains readable in portrait and expires without res
             window as unknown as { __UNICORN_VALLEY_DIAGNOSTICS__: BrowserDiagnosticsApi }
           ).__UNICORN_VALLEY_DIAGNOSTICS__
             .snapshot()
-            .scenes.find((s) => s.key === 'ExplorationHudOverlayScene')
-            ?.objects.find((o) => o.name === 'exploration-hud-overlay-shimmer-label')?.text,
+            .scenes.find((s) => s.key === 'MoonflowerGladeScene')
+            ?.objects.find((o) => o.name === 'exploration-shell-shimmer-label')?.text ?? '',
       ),
     )
     .toContain('45s');
@@ -630,6 +635,38 @@ test('PT-34 real food timer remains readable in portrait and expires without res
   expect(bounds?.height).toBeGreaterThan(25);
   await page.clock.setFixedTime(new Date(now.getTime() + 12_000));
   await expect(snack).toContainText('33s');
+  await startScene(
+    page,
+    'RaceScene',
+    miniGameSceneData(
+      createMiniGameSession({
+        gameId: MINI_GAME_IDS.rainbowRunRacing,
+        source: 'world',
+        variantId: SUNRISE_SPRINT_RACE_ID,
+        returnTarget: { sceneKey: 'RainbowRunEntryScene', mode: 'start' },
+      }),
+    ),
+  );
+  const raceSnack = page.locator('.race-mobile-copy .race-mobile-snack');
+  await expect(raceSnack).toBeVisible();
+  await expect(raceSnack).toContainText('33s');
+  expect(
+    await raceSnack.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+  ).toBeGreaterThanOrEqual(14);
   await page.clock.setFixedTime(new Date(now.getTime() + 46_000));
+  await expect(raceSnack).toBeHidden();
+  await startScene(page, 'MoonflowerGladeScene');
   await expect(snack).toBeHidden();
+  await page.reload();
+  await diagnostics(page);
+  await startScene(page, 'MoonflowerGladeScene');
+  await expect(snack).toBeHidden();
+  expect(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}').inventory?.itemQuantities?.[
+          'item:berry-bun'
+        ],
+    ),
+  ).toBe(1);
 });

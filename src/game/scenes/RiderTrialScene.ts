@@ -519,10 +519,10 @@ export class RiderTrialScene extends Phaser.Scene {
   }
 
   public update(_time: number, delta: number): void {
-    this.hud?.setSnackBoost(
-      this.session?.sideEffectPolicy === 'world' ? getExplorationSnackBoostRemainingSeconds() : 0,
-      false,
-    );
+    const snackSeconds =
+      this.session?.sideEffectPolicy === 'world' ? getExplorationSnackBoostRemainingSeconds() : 0;
+    this.hud?.setSnackBoost(snackSeconds, false);
+    this.touchControls?.setSnackSeconds(snackSeconds);
     if (this.run.outcome !== 'riding' && this.progress?.text) return;
     const trail = RIDER_TRAILS[this.trailKey];
     if (this.run.outcome === 'riding') {
