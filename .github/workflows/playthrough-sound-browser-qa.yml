@@ -1,4 +1,4 @@
-name: Playthrough audio route qualification
+name: Combined sound + graphics preview qualification
 on:
   push:
     branches: [agent/playthrough-sound-browser-qa-20270102]
@@ -11,17 +11,21 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 87ac7335437f9f58b21b5c0837de6a3e7c14f7fb
+          ref: 844527721089ee21bf2e465ae3d53df5e4e31cd4
       - name: Confirm exact reviewed candidate
-        run: test "$(git rev-parse HEAD)" = "87ac7335437f9f58b21b5c0837de6a3e7c14f7fb"
+        run: test "$(git rev-parse HEAD)" = "844527721089ee21bf2e465ae3d53df5e4e31cd4"
       - uses: actions/setup-node@v6
         with:
           node-version: 22.23.2
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
+      - name: Check integrated audio catalogue and runtime types
+        run: npm run audio:catalogue:check && npm run typecheck && npm run architecture:check
+      - name: Check audio and affected world unit contracts
+        run: npx vitest run src/game/audio src/game/world/RainbowMeadowMap.test.ts src/game/world/SunbeamShopArt.test.ts src/game/save/browserSaveService.test.ts
       - run: npx playwright install --with-deps chromium
       - name: Run actual interaction, movement and ambience contracts
-        run: npx playwright test tests/play/sound-06-world-movement-environment.spec.ts tests/play/sound-02-ambience.spec.ts
+        run: npx playwright test tests/play/sound-06-world-movement-environment.spec.ts tests/play/sound-02-ambience.spec.ts tests/play/r6.5-wp19h4.4-crystal-brook-entrance.spec.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
