@@ -1,0 +1,73 @@
+name: Second combined playthrough repair qualification
+on:
+  push:
+    branches: [agent/playthrough-secondbatch-staged-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 860d122d2eade70fd8501a298ef942d7014b99a3
+      - run: test "$(git rev-parse HEAD)" = "860d122d2eade70fd8501a298ef942d7014b99a3"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run architecture:check
+      - run: npm run quest:library:check
+      - run: npm run audio:catalogue:check
+      - name: Check changed files with project format and lint
+        run: |
+          git fetch --depth=1 origin d8c429ceab6da6b27e6b42aa05442f35f63a875e
+          git diff --name-only d8c429ceab6da6b27e6b42aa05442f35f63a875e HEAD -- '*.ts' | xargs npx biome format
+          git diff --name-only d8c429ceab6da6b27e6b42aa05442f35f63a875e HEAD -- '*.ts' | xargs npx biome lint --max-diagnostics=100
+      - run: npx vitest run src/game/story/CrystalGrottoStoryService.test.ts src/game/minigames/crystalarium/CrystalariumWorldOutcome.test.ts src/game/minigames/crystalarium/CrystalariumFullPersistence.test.ts src/game/minigames/crystalarium/CrystalariumGrottoGate.test.ts src/game/story/PipEggArc.test.ts src/game/intro/PipIntro.test.ts src/game/world/CrystalBrookMap.test.ts src/game/world/CottageInteriorLayout.test.ts src/content/voiceBindings.test.ts src/game/input src/game/racing/RaceMovement.test.ts src/game/racing/RaceRun.test.ts src/game/racing/RaceManualControl.test.ts src/game/racing/RiderTrialRun.test.ts src/game/racing/GrandFinalRun.test.ts src/game/story/NovaFirstRaceStory.test.ts src/game/racing/RaceProgression.test.ts src/game/story/SidequestGuidance.test.ts src/game/wonderbook/WonderbookProgressModel.test.ts
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [grotto, sidequest, regular, trail, final, nova]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 860d122d2eade70fd8501a298ef942d7014b99a3
+      - run: test "$(git rev-parse HEAD)" = "860d122d2eade70fd8501a298ef942d7014b99a3"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Grotto and Cottage true routes and Echo changed line
+        if: matrix.package == 'grotto'
+        run: npx playwright test tests/play/r6.5-wp7-crystal-brook-depth.spec.ts tests/play/h6.9c-crystalarium-full-game.spec.ts tests/play/r6.5-wp19h2-story-home.spec.ts tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts --grep 'Echo opens the Grotto table|Crystal Brook exposes|Crystal Grotto is a real|former nursery is scenic|Crystal Grotto table blocks|H2.9 binds|tap the nest|resident Echo actual quest introduction' --timeout=150000 --workers=1
+      - name: Pebble hardened actual pickup and Tansy/Echo merged dialogue assertion
+        if: matrix.package == 'sidequest'
+        run: npx playwright test tests/play/sidequest-repair.spec.ts tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts --grep 'Pebble actual|resident Tansy actual quest introduction' --workers=1
+      - name: Actual regular and Nova race controls
+        if: matrix.package == 'regular'
+        run: npx playwright test tests/play/cup-race-expansion.spec.ts tests/play/r6-wp6.18h-mobile-race-controls.spec.ts --grep 'PT-20|PT-43|WP12 Mooncap Trail|keeps large standard race controls outside|uses the same large control deck for Nova'
+      - name: Actual Rider Trial controls
+        if: matrix.package == 'trail'
+        run: npx playwright test tests/play/race-rider-trial-preview.spec.ts --grep 'PT-20|crystal rider gallops in close view|steers on touch-down while the other thumb holds Duck'
+      - name: Actual Grand Final controls
+        if: matrix.package == 'final'
+        run: npx playwright test tests/play/progression-grand-final.spec.ts --grep 'PT-20|qualified Grand Final gate starts|reserves the timer and stacks Resume'
+      - name: Nova combined story handoff and Clover route
+        if: matrix.package == 'nova'
+        run: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --workers=1 --grep 'Nova walks out|Clover’s real route card|fresh racing save unlocks Sunrise Sprint'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: secondbatch-${{ matrix.package }}-evidence
+          path: playtest-artifacts
+          retention-days: 14
+          if-no-files-found: warn
