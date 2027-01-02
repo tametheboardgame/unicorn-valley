@@ -5,6 +5,7 @@ import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
 import { Chess, type Move, type PieceSymbol, type Square } from 'chess.js';
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/gameConstants';
+import { fitDialoguePortrait } from '../dialogue/DialoguePortraitArt';
 import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { readMiniGameSession, type MiniGameSession } from '../minigames/MiniGameSession';
 import { UI_FONT } from '../ui/uiTheme';
@@ -1917,10 +1918,16 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     badge.fillStyle(CHESS_ACADEMY_PALETTE.gold, 0.9);
     badge.fillCircle(48, 35, 5);
 
-    createSupportingResidentRoleSprite(this, SAGE, 'monocle')
-      .setPosition(x, y + 34)
-      .setDisplaySize(128 * scale, 85 * scale)
-      .setName('sunbeam-chess:teacher');
+    // Reuse exactly the same circular head crop and monocle artwork as Sage's
+    // ordinary conversation. The Academy badge is a headshot, not a world actor.
+    const frame = this.add
+      .circle(x, y, 48 * scale, CHESS_ACADEMY_PALETTE.mintSoft)
+      .setStrokeStyle(4, CHESS_ACADEMY_PALETTE.gold, 1)
+      .setName('sunbeam-chess:teacher-portrait-frame');
+    const portrait = createSupportingResidentRoleSprite(this, SAGE, 'monocle').setName(
+      'sunbeam-chess:teacher',
+    );
+    fitDialoguePortrait(portrait, frame, 'resident');
 
     const medal = this.add.graphics().setPosition(x + 38, y + 34);
     medal.fillStyle(CHESS_ACADEMY_PALETTE.gold, 1);

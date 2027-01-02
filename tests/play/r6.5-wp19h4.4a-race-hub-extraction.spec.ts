@@ -1,5 +1,7 @@
 import { pointerWorldPoint } from '../support/starlightWorld';
 import { NOVA_STORY_COPY } from '../../src/game/story/NovaStoryCopy';
+import { tapWorldPoint } from '../support/starlightWorld';
+import { GAME_HEIGHT, GAME_WIDTH } from '../../src/game/config/gameConstants';
 import {
   expectStoryRepairVoice,
   expectStoryRepairVoiceStopped,
@@ -42,6 +44,7 @@ import {
 } from '../../src/game/world/RainbowRunHubMap';
 import {
   clickNamedObject,
+  getDiagnosticSnapshot,
   waitForNamedObject,
   waitForReadySceneSnapshot,
 } from '../support/browserDiagnostics';
@@ -57,6 +60,10 @@ interface DiagnosticObject {
   y: number;
   depth: number;
   displayHeight: number;
+  boundsX: number;
+  boundsY: number;
+  boundsWidth: number;
+  boundsHeight: number;
   bodyWidth: number | null;
   bodyHeight: number | null;
   textureKey: string | null;
@@ -128,6 +135,99 @@ async function positionPlayer(page: Page, sceneKey: string, x: number, y: number
   );
 }
 
+async function assertSharedSpeechFrame(page: Page) {
+  const scene = await readScene(page, HUB);
+  const frame = scene.objects.find(
+    (object) => object.name === 'dialogue-production-portrait-frame' && object.visible,
+  );
+  if (!frame) throw new Error('Missing actual shared dialogue frame');
+  const zoom = scene.camera.height / scene.camera.worldHeight;
+  const cx = GAME_WIDTH / 2;
+  const cy = GAME_HEIGHT / 2;
+  expect(frame.boundsWidth * zoom).toBeCloseTo(144, 0);
+  expect(frame.boundsHeight * zoom).toBeCloseTo(144, 0);
+  expect(cx + (frame.boundsX + frame.boundsWidth / 2 - cx) * zoom).toBeCloseTo(124, 0);
+  expect(cy + (frame.boundsY + frame.boundsHeight / 2 - cy) * zoom).toBeCloseTo(550, 0);
+  const control = scene.objects.find(
+    (object) =>
+      object.visible &&
+      (object.name === 'dialogue-production-choice-1' ||
+        object.name === 'dialogue-production-continue'),
+  );
+  if (!control) throw new Error('Missing shared dialogue action');
+  expect(control.boundsHeight * zoom).toBeCloseTo(58, 0);
+}
+
+async function expectActualHubVoice(page: Page, path: string) {
+  await page.waitForFunction((expected) => {
+    const clips =
+      (window as typeof window & { __storyRepairClips?: HTMLAudioElement[] }).__storyRepairClips ??
+      [];
+    return clips.some(
+      (clip) => clip.src.endsWith(expected) && !clip.paused && clip.currentTime > 0,
+    );
+  }, path);
+}
+
+for (const viewport of [
+  { name: 'landscape tablet', width: 1280, height: 800 },
+  { name: 'portrait phone', width: 390, height: 844 },
+]) {
+  test.describe(`shared race hub speech on ${viewport.name}`, () => {
+    test.use({ viewport: { width: viewport.width, height: viewport.height }, hasTouch: true });
+    test('Sunny choice and follow-up use the exact same screen size with actual touch and voice', async ({
+      page,
+    }) => {
+      test.setTimeout(60_000);
+      await traceStoryRepairVoice(page);
+      await page.goto('/?scene=race-hub&diagnostics=1');
+      await waitForNamedObject(page, HUB, PLAYER_NAME);
+      const host = RAINBOW_RUN_HUB_LAYOUT.host;
+      await positionPlayer(page, HUB, host.x, host.y + 52);
+      await tapWorldPoint(page, HUB, { x: host.x, y: host.y - 22 }, true);
+      await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:sunny');
+      await assertSharedSpeechFrame(page);
+      const hello = '/audio/voice/sunny/sunny-short-fa8937ae8d33.mp3';
+      await expectActualHubVoice(page, hello);
+      await page.screenshot({ path: test.info().outputPath('sunny-choice-standard.png') });
+      const snapshot = await getDiagnosticSnapshot(page);
+      const box = await page.locator('canvas').boundingBox();
+      if (!box) throw new Error('Missing game canvas');
+      // Screen-space coordinates from the canonical expanded choice layout,
+      // not camera/world coordinates. Exercise the actual native touchscreen.
+      await page.touchscreen.tap(
+        box.x + (430 / snapshot.width) * box.width,
+        box.y + (636 / snapshot.height) * box.height,
+      );
+      await expectStoryRepairVoiceStopped(page, hello);
+      await expect
+        .poll(async () =>
+          (await sceneObjects(page, HUB)).some(
+            (o) =>
+              o.visible && o.text === 'At Sunrise Sprint, jump a little before you reach a log.',
+          ),
+        )
+        .toBe(true);
+      await assertSharedSpeechFrame(page);
+      const tip = '/audio/voice/sunny/sunny-choice-follow-up-1a24d4e85142.mp3';
+      await expectActualHubVoice(page, tip);
+      await page.screenshot({ path: test.info().outputPath('sunny-line-standard.png') });
+      await page.touchscreen.tap(
+        box.x + (1080 / snapshot.width) * box.width,
+        box.y + (636 / snapshot.height) * box.height,
+      );
+      await expectStoryRepairVoiceStopped(page, tip);
+      await expect
+        .poll(async () =>
+          (await sceneObjects(page, HUB)).some(
+            (o) => o.visible && o.name === 'dialogue-production-panel',
+          ),
+        )
+        .toBe(false);
+    });
+  });
+}
+
 test('Rainbow Run has its clubhouse, promenade and individually signed race entrances', async ({
   page,
 }) => {
@@ -179,6 +279,8 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
   await positionPlayer(page, HUB, x, y + 52);
   await interact(page, HUB, 'Sunny');
   await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:sunny');
+  await assertSharedSpeechFrame(page);
+  await page.screenshot({ path: test.info().outputPath('sunny-native-shared.png') });
   const portrait = (await sceneObjects(page, HUB)).find(
     ({ name }) => name === 'dialogue-production-portrait-resident:sunny',
   );
@@ -190,6 +292,15 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
       (await sceneObjects(page, HUB)).some(({ text }) => text?.includes('jump a little before')),
     )
     .toBe(true);
+  await assertSharedSpeechFrame(page);
+  await page.keyboard.press('Enter', { delay: 120 });
+  const nova = RAINBOW_RUN_HUB_LAYOUT.nova;
+  await positionPlayer(page, HUB, nova.x, nova.y + 60);
+  await interact(page, HUB, 'Nova');
+  await waitForNamedObject(page, HUB, 'dialogue-production-portrait-nova');
+  await assertSharedSpeechFrame(page);
+  await page.screenshot({ path: test.info().outputPath('nova-native-shared.png') });
+  await page.keyboard.press('Escape', { delay: 120 });
 });
 
 test('H4.4A walks through the Meadow/Hub gateway in both directions', async ({ page }) => {
@@ -260,6 +371,8 @@ test('the Rainbow Run clubhouse has Daisy and a Cup display, and a Cup race exit
   await positionPlayer(page, HUB, daisy.x, daisy.y + 60);
   await interact(page, HUB, 'Daisy');
   await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:daisy');
+  await assertSharedSpeechFrame(page);
+  await page.screenshot({ path: test.info().outputPath('daisy-native-shared.png') });
   await clickNamedObject(page, HUB, 'dialogue-production-choice-2');
   await expect
     .poll(async () =>

@@ -17,10 +17,16 @@ function latestVisibleNamedObject<T extends Phaser.GameObjects.GameObject & { vi
   name: string,
   matchesType: (object: Phaser.GameObjects.GameObject) => object is T,
 ): T | null {
-  const matches = scene.children.list.filter(
-    (object): object is T =>
-      object.name === name && object.active && matchesType(object) && object.visible,
-  );
+  const matches: T[] = [];
+  const visit = (object: Phaser.GameObjects.GameObject): void => {
+    if (object.name === name && object.active && matchesType(object) && object.visible) {
+      matches.push(object);
+    }
+    if (object instanceof Phaser.GameObjects.Container && object.visible && object.active) {
+      object.list.forEach(visit);
+    }
+  };
+  scene.children.list.forEach(visit);
   return matches.at(-1) ?? null;
 }
 
@@ -94,6 +100,10 @@ export function createSupportingDialoguePortrait(
   );
   sprite.setScrollFactor(0).setDepth(130);
   fitDialoguePortrait(sprite, frame, kind);
+  // A zoomed world card has the same logical frame inside a fixed UI layer.
+  // Its supporting portrait must inherit that transform too.
+  frame.parentContainer?.add(sprite);
+  frame.parentContainer?.sort('depth');
   fallback?.setVisible(false);
   return sprite;
 }
