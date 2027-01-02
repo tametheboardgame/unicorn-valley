@@ -1,3 +1,4 @@
+import { bindAmbientMotion, butterflyMotionPose } from './AmbientWorldMotion';
 import { gladeArt, answerInLights } from './GladeArt';
 import Phaser from 'phaser';
 import { moonflowerArt } from './MoonflowerArt';
@@ -418,6 +419,22 @@ export class GladeDepthWorldManager {
         )
           .setAlpha(0.8)
           .setScale(0.8);
+        if (index % 2 === 0) {
+          butterfly.setName('glade-depth:butterfly-' + index);
+          bindAmbientMotion(
+            state.scene,
+            butterfly,
+            { left: point.x - 55, right: point.x + 55, top: point.y - 45, bottom: point.y + 45 },
+            (elapsed) => {
+              const pose = butterflyMotionPose(elapsed, index);
+              butterfly
+                .setPosition(point.x + pose.x, point.y + pose.y)
+                .setAngle(pose.angle)
+                .setScale(0.8 * pose.wing, 0.8);
+            },
+            () => butterfly.setPosition(point.x, point.y).setAngle(0).setScale(0.8),
+          );
+        }
         objects.push(butterfly);
       }
     }

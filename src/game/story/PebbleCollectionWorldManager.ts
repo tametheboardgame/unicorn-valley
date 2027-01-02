@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { villagePicture } from '../world/SunbeamStreet';
+import { bindAmbientMotion, fountainWaterPose } from '../world/AmbientWorldMotion';
 import { villageScenery } from '../world/VillageScenery';
 import { SUNBEAM_VILLAGE_LAYOUT } from '../world/SunbeamVillageLayout';
 import {
@@ -312,9 +313,45 @@ export class PebbleCollectionWorldManager {
       [-46, 58],
       [53, 52],
     ].map(([u, v], i) => villagePicture(scene, 'glint', u, v).setScale(i % 2 ? 0.46 : 0.72));
-    return villageScenery(scene, x, y, glints, 110)
+    // The basin atlas already paints the water and jets. Animate only moving
+    // highlights along those exact streams, retaining the same repaired artwork.
+    const sprays = [-68, 68].flatMap((side, sideIndex) =>
+      Array.from({ length: 3 }, (_, index) =>
+        scene.add
+          .ellipse(side, 0, 3, 10, 0xe5ffff, 0)
+          .setName(`sunbeam-fountain:water:${sideIndex}:${index}`),
+      ),
+    );
+    const ripples = [-70, 70].map((side, index) =>
+      scene.add
+        .ellipse(side, 13, 32, 12, 0xffffff, 0)
+        .setStrokeStyle(1.8, 0xc9ffff, 0)
+        .setName(`sunbeam-fountain:ripple:${index}`),
+    );
+    const group = villageScenery(scene, x, y, [...glints, ...sprays, ...ripples], 110)
       .setName(PEBBLE_WORLD_PRESENTATION_NAME)
       .setDepth(12);
+    bindAmbientMotion(
+      scene,
+      group,
+      { left: x - 135, right: x + 135, top: y - 160, bottom: y + 110 },
+      (elapsed) => {
+        sprays.forEach((spray, index) => {
+          const pose = fountainWaterPose(elapsed, index);
+          const side = index < 3 ? -1 : 1;
+          spray.setPosition(side * (68 + pose.x), pose.y).setFillStyle(0xe5ffff, pose.alpha);
+        });
+        ripples.forEach((ripple, index) => {
+          const pose = fountainWaterPose(elapsed, index + 4);
+          ripple.setScale(pose.rippleScale).setStrokeStyle(1.8, 0xc9ffff, pose.rippleAlpha);
+        });
+      },
+      () => {
+        sprays.forEach((spray) => spray.setFillStyle(0xe5ffff, 0));
+        ripples.forEach((ripple) => ripple.setStrokeStyle(1.8, 0xc9ffff, 0));
+      },
+    );
+    return group;
   }
 
   private clearState(): void {

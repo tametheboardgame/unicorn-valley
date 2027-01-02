@@ -230,7 +230,12 @@ export function createLookoutArt(scene: Phaser.Scene, completed: boolean) {
     }
     for (const x of [23, 135]) p.oval(x, 43, 4, 4, honey);
   });
-  paint('spyglass', 918, 335, 190, 166, 5, spyglass);
+  // Its angled objective lens extends above the old 166px canvas. Keep the
+  // painted prop's world anchor and add transparent headroom rather than cropping it.
+  paint('spyglass', 918, 329, 190, 178, 5, (brush) => {
+    brush.c.translate(0, 12);
+    spyglass(brush);
+  });
   const chimes = scene.add
     .graphics({ x: 325, y: 100 })
     .setDepth(5)

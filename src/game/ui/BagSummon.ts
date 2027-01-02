@@ -2,6 +2,7 @@ import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
 import type Phaser from 'phaser';
 import { getBrowserAccessibilitySettingsStore } from '../accessibility/AccessibilitySettings';
 import { bagDuration, bagPose } from '../inventory/BagTiming';
+import { createBagLookPainter } from '../inventory/BagLookDeformation';
 
 type Brush = CanvasRenderingContext2D;
 
@@ -59,25 +60,6 @@ function satchel(ctx: Brush, pose: ReturnType<typeof bagPose>) {
   ctx.restore();
 }
 
-// The painted idle frame is 244 × 202. Pivot the head, horn and forelock
-// together at the neck. The feet stay fixed against the paused world.
-function drawLook(ctx: Brush, art: CanvasImageSource, bow: number) {
-  const neck = new Path2D('M108 0 H244 V100 H154 Q131 85 108 81 Z');
-  ctx.save();
-  const body = new Path2D(neck);
-  body.rect(0, 0, 244, 202);
-  ctx.clip(body, 'evenodd');
-  ctx.drawImage(art, 0, 0, 244, 202);
-  ctx.restore();
-  ctx.save();
-  ctx.translate(137, 92);
-  ctx.rotate(bow * 0.91);
-  ctx.translate(-137, -92);
-  ctx.clip(neck);
-  ctx.drawImage(art, 0, 0, 244, 202);
-  ctx.restore();
-}
-
 export function playBagSummon(
   scene: Phaser.Scene,
   returnKey: string,
@@ -99,10 +81,12 @@ export function playBagSummon(
   const cam = world.cameras.main;
   const x = cam.x + (player.x - cam.worldView.x) * cam.zoom;
   const y = cam.y + (player.y - cam.worldView.y) * cam.zoom;
+  const drawLook = createBagLookPainter(source);
+  if (!drawLook) return false;
   const paintFrame = (ctx: Brush, progress: number) => {
     ctx.clearRect(0, 0, 244, 202);
     const pose = bagPose(progress, closing);
-    drawLook(ctx, source, pose.bow);
+    drawLook(ctx, pose.bow);
     satchel(ctx, pose);
   };
   const created = createPaintedCanvasTexture(scene, 'bag-summon-pose', 244, 202, (context) =>
@@ -117,7 +101,8 @@ export function playBagSummon(
     .setName('bag-summon')
     .setOrigin(player.originX, player.originY)
     .setDisplaySize(width, player.displayHeight * cam.zoom)
-    .setFlipX(facingLeft);
+    .setFlipX(facingLeft)
+    .setAlpha(player.alpha);
   const draw = (progress: number) => {
     paintFrame(texture.getContext(), progress);
     texture.refresh();
