@@ -1,0 +1,33 @@
+name: Everhorn exact WINNER native qualification without apt dependency setup
+on:
+  push:
+    branches: [agent/playthrough-winner-native-qa-20270102]
+    paths: [.github/workflows/everhorn-winner-native-qa.yml]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [ordinary-cup, grand-final]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 99f3c291709072e7c5994fdd5a8d1a0a2f676784
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: |
+          test "$(git rev-parse HEAD)" = 99f3c291709072e7c5994fdd5a8d1a0a2f676784
+          npm ci
+          timeout 140s npx playwright install chromium
+      - name: Native ordinary and Cup podiums
+        if: matrix.route == 'ordinary-cup'
+        run: npx playwright test tests/play/r3-wp3.9h-race-flow.spec.ts tests/play/cup-race-expansion.spec.ts --grep 'Sunrise Sprint finish controls|Meadow board only shows' --timeout=150000 --workers=1 --reporter=line
+      - name: Native four Grand Final placement panels
+        if: matrix.route == 'grand-final'
+        run: PODIUM_DEV_PREVIEW=1 npx playwright test tests/play/podium-grand-final-preview.spec.ts --timeout=95000 --workers=1 --reporter=line
