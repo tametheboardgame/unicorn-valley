@@ -1,0 +1,60 @@
+name: Everhorn read-only included voice allowance and exact stock audit
+on:
+  push:
+    branches: [agent/playthrough-voice-allowance-stock-audit-20270102]
+    paths: [.github/workflows/everhorn-voice-allowance-stock-readonly.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/agent/playthrough-voice-allowance-stock-audit-20270102' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Validate remaining included credits and exact locked stock metadata only
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,time,urllib.request,urllib.parse,urllib.error
+          key=os.environ.get("ELEVENLABS_API_KEY")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              req=urllib.request.Request("https://api.elevenlabs.io"+path,headers={"xi-api-key":key,"Accept":"application/json"},method="GET")
+              try:
+                  with opener.open(req,timeout=35) as resp:
+                      b=resp.read(5_000_001)
+                      if len(b)>5_000_000: raise RuntimeError("Bounded response exceeded")
+                      return json.loads(b)
+              except urllib.error.HTTPError as e: raise RuntimeError("Provider HTTP status "+str(e.code)) from None
+              except urllib.error.URLError: raise RuntimeError("Provider transport failed") from None
+          if not key: raise RuntimeError("Scoped provider key unavailable")
+          sub=get("/v1/user/subscription")
+          count,limit=sub.get("character_count"),sub.get("character_limit")
+          if type(count) is not int or type(limit) is not int or limit<=0 or count<0: raise RuntimeError("Could not verify included allowance")
+          remain=max(0,limit-count)
+          print("Verified included remaining credits: "+str(remain),flush=True)
+          print("Sage 69 line conservative floor 10546: "+str(remain>=10546),flush=True)
+          # Read exactly current licensed premade stock metadata and discard raw IDs.
+          targets={"sage":"49f550f19334ec34250f2c0377ca89f70ee26b8dff4904826e7e871bbadccba0","hornsmith":"ce6ff01ff0d44424128f9eeb7917d91abf504c57bf38402760437122ef930fe3"}
+          matches={k:set() for k in targets}
+          token=None
+          for _ in range(5):
+              time.sleep(2)
+              q={"voice_type":"default","category":"premade","include_custom_rates":"false","page_size":"100"}
+              if token: q["next_page_token"]=token
+              page=get("/v2/voices?"+urllib.parse.urlencode(q))
+              for v in page.get("voices",[]):
+                  if v.get("category")!="premade" or not isinstance(v.get("voice_id"),str): continue
+                  fp=hashlib.sha256(v["voice_id"].encode()).hexdigest()
+                  for actor,wanted in targets.items():
+                      if fp==wanted: matches[actor].add(fp)
+              next_token=page.get("next_page_token")
+              if not next_token or next_token==token: break
+              token=next_token
+          for a,values in matches.items():
+              print("Exact licensed stock "+a+" available: "+str(len(values)==1),flush=True)
+          print("No speech generation or paid provider request was made.",flush=True)
+          PY
