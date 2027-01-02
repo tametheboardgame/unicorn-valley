@@ -1,0 +1,37 @@
+name: PT03 stage2a exact candidate evidence
+on:
+  push:
+    branches: [agent/pt03-stage2a-qa-20270102]
+jobs:
+  native-routes:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: physical-routes
+            command: npx playwright test tests/play/pt03-walk-through-doors.spec.ts --grep 'physical clubhouse'
+          - label: race-hub-regressions
+            command: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'clubhouse'
+          - label: crystal-cup-regressions
+            command: npx playwright test tests/play/cup-race-expansion.spec.ts --grep 'Clubhouse|clubhouse|Crystal Cup shows|Cup board|Cup records|league'
+          - label: rider-trial-regressions
+            command: npx playwright test tests/play/race-rider-trial-preview.spec.ts
+    name: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b6cf35d03ada0a76ca5b96e003e9635012e5946
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.label }}
+          path: |
+            test-results
+            playwright-report
