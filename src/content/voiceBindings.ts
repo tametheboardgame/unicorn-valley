@@ -22,6 +22,27 @@ const WILLOW_OPENING: VoiceBinding = {
 // Frozen recording amount, intentionally independent of future live ferry prices.
 const RECORDED_MARINA_FARE = 5;
 export const SHORT_VOICE_BINDINGS: readonly VoiceBinding[] = [
+  // Exact approved legacy champion captions now play in standard dialogue cards.
+  {
+    speakerId: 'resident:aurora',
+    text: 'Aurora: I travelled from the Blossom Highlands after winning my mountain Cup. The Valley is beautiful!',
+    path: '/audio/voice/aurora/aurora-visitor-05cbd747d2f8.mp3',
+  },
+  {
+    speakerId: 'resident:glimmer',
+    text: 'Glimmer: I won the Snowbell Cup. Now I must learn how to surf!',
+    path: '/audio/voice/glimmer/glimmer-visitor-99bfd200939c.mp3',
+  },
+  {
+    speakerId: 'resident:sunburst',
+    text: 'Sunburst: I won the Golden Sands Cup. I cannot wait for the Grand Prix!',
+    path: '/audio/voice/sunburst/sunburst-visitor-170019139570.mp3',
+  },
+  {
+    speakerId: 'resident:thistle',
+    text: 'Thistle: I came from the Emerald Hills Cup. My friends are cheering for every racer.',
+    path: '/audio/voice/thistle/thistle-visitor-a60924efd5f7.mp3',
+  },
   {
     speakerId: 'resident:fern',
     text: 'Fern: “One last clue. Inside Firefly Grove there is a lantern plant the lights keep circling. I think that is what they wanted us to find.”',

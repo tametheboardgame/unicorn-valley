@@ -24,9 +24,14 @@ export const GRAND_FINAL_VISITOR_ROUTES: Readonly<Record<string, readonly MapPoi
     { x: 450, y: 278 },
     { x: 570, y: 278 },
   ],
+  // The north passage is only 135px between the stadium and showroom.
+  // A solid visitor blocks it after player clearance is applied. Give Glimmer
+  // a nearby central plaza circuit so Seaglass's approach stays passable.
   glimmer: [
-    { x: 1360, y: 278 },
-    { x: 1510, y: 278 },
+    { x: 1200, y: 347 },
+    { x: 1280, y: 347 },
+    { x: 1280, y: 500 },
+    { x: 1200, y: 500 },
   ],
   thistle: [
     { x: 640, y: 1010 },

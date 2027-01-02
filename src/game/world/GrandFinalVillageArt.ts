@@ -515,25 +515,22 @@ export function createGrandFinalVillageTargets(scene: Phaser.Scene): Interaction
       actionLabel: 'Talk',
       actionKind: 'talk',
       position: () => ({ x: sprite.x, y: sprite.y }),
-      interactionRadius: 86,
+      // Talk outside the resident collision radius, including direct touch on the visible sprite.
+      interactionRadius: 120,
+      directArea: { width: 126, height: 130, offsetY: -30 },
       priority: 12,
       result: {
         type: 'callback',
         activate: () => {
-          if (visitor.residentId) {
-            getWorldConversationPresenter().startShort(
-              scene,
-              visitor.residentId,
-              visitor.name,
-              visitor.line,
-            );
-          } else {
-            getWorldFeedbackPresenter(scene).showGuidance(
-              `${visitor.name}: ${visitor.line}`,
-              7000,
-              `resident:${visitor.id}`,
-            );
-          }
+          // Visiting champions were originally voiced as exact prefixed feedback
+          // lines. Keep that exact caption/approved clip while presenting it in the
+          // same shared speaker card as everybody else.
+          getWorldConversationPresenter().startShort(
+            scene,
+            visitor.residentId ?? `resident:${visitor.id}`,
+            visitor.name,
+            visitor.residentId ? visitor.line : `${visitor.name}: ${visitor.line}`,
+          );
         },
       },
     };

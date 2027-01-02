@@ -2,6 +2,8 @@ import { followSalonPlayer } from '../world/SalonArt';
 import { shimmerCoinElement } from '../visual/ShimmerArt';
 import { formatShimmers } from '../economy/formatShimmers';
 import type Phaser from 'phaser';
+import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
+import { HORNSMITH_SPEAKER } from '../world/UnicornServiceArt';
 import { HORNSMITH_COST, SALON_COST } from '../economy/ServicePrices';
 import { getShimmerBalanceFromSave } from '../economy/ShimmerEconomyService';
 import { saveUnicornTreatment, WORKSHOP_LOCKED } from '../economy/UnicornTreatment';
@@ -64,7 +66,7 @@ export function createServiceRoom(
     dialog = undefined;
     setInteractionModalActive(scene, false);
   };
-  const talk = () => {
+  const openTreatment = () => {
     const store = getBrowserSaveService();
     const save = store.load();
     if (!save || dialog) return;
@@ -177,6 +179,39 @@ export function createServiceRoom(
     panel.oncancel = close;
     (document.fullscreenElement ?? document.body).append(panel);
     panel.showModal();
+  };
+  const talk = () => {
+    const save = getBrowserSaveService().load();
+    if (!save || dialog) return;
+    const conversations = getWorldConversationPresenter();
+    const speaker = salon ? 'resident:rosie' : HORNSMITH_SPEAKER;
+    if (!salon && !canUseWorkshop(save)) {
+      conversations.startShort(
+        scene,
+        speaker,
+        host,
+        'My tools are asleep! Play all three notes with Echo to wake them.',
+      );
+      return;
+    }
+    conversations.startChoice(
+      scene,
+      speaker,
+      host,
+      salon
+        ? 'Rosie here! Shall we try a new mane and tail?'
+        : 'Pick a shape, then layer on colour, metal and a jewel. Would you like to try a design?',
+      [
+        // Advancing with Enter/E/Space alone should decline, not start a service.
+        { id: 'later', label: 'Maybe later' },
+        { id: 'browse', label: salon ? 'Try hairstyles' : 'Browse designs' },
+      ],
+      {
+        onChoice: (choice) => {
+          if (choice === 'browse' && scene.scene.isActive()) openTreatment();
+        },
+      },
+    );
   };
   registry.replaceOwnerTargets('services', [
     {

@@ -50,6 +50,25 @@ export function createSupportingDialoguePortrait(
     sprite = scene.add.sprite(0, 0, HORNSMITH_TEXTURE);
     sprite.setName('dialogue-production-portrait-hornsmith');
     kind = 'hornsmith';
+  } else if (speakerId === 'resident:rosie' && scene.textures.exists('salon-stylist')) {
+    sprite = scene.add.sprite(0, 0, 'salon-stylist');
+    sprite.setName('dialogue-production-portrait-resident:rosie');
+    kind = 'resident';
+  } else if (
+    scene.scene.key === 'GrandFinalVenueScene' &&
+    speakerId.startsWith('resident:') &&
+    !R6_SUPPORTING_RESIDENTS.some((resident) => resident.id === speakerId)
+  ) {
+    // Championship guests already have canonical painted world sprites.
+    // Reuse their texture for the standard dialogue portrait, rather than
+    // generating a second mismatched version of the same character.
+    const actor = scene.children.getByName(
+      `grand-final-visitor:${speakerId.slice('resident:'.length)}`,
+    );
+    if (!(actor instanceof Phaser.GameObjects.Sprite)) return null;
+    sprite = scene.add.sprite(0, 0, actor.texture.key, actor.frame.name);
+    sprite.setName(`dialogue-production-portrait-${speakerId}`);
+    kind = 'resident';
   } else {
     const residents: readonly SupportingResidentDefinition[] = R6_SUPPORTING_RESIDENTS;
     const resident = residents.find(
