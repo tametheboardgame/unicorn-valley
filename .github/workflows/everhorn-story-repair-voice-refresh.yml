@@ -24,6 +24,8 @@ jobs:
       - name: Check mastering tools before any provider generation
         run: |
           set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
           filters="$(ffmpeg -hide_banner -filters 2>&1)"
           printf '%s\n' "$filters" | grep rubberband >/dev/null
           printf '%s\n' "$filters" | grep loudnorm >/dev/null
