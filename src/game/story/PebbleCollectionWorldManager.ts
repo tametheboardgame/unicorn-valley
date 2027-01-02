@@ -347,8 +347,12 @@ export class PebbleCollectionWorldManager {
         });
       },
       () => {
-        sprays.forEach((spray) => spray.setFillStyle(0xe5ffff, 0));
-        ripples.forEach((ripple) => ripple.setStrokeStyle(1.8, 0xc9ffff, 0));
+        sprays.forEach((spray) => {
+          spray.setFillStyle(0xe5ffff, 0);
+        });
+        ripples.forEach((ripple) => {
+          ripple.setStrokeStyle(1.8, 0xc9ffff, 0);
+        });
       },
     );
     return group;
