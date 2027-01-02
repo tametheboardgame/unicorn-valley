@@ -1,4 +1,4 @@
-name: Firefly and Mooncap real-input qualification
+name: Race keyboard parity qualification
 on:
   push:
     branches: [agent/playthrough-sound-browser-qa-20270102]
@@ -9,35 +9,36 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [firefly, mooncap]
+        group: [regular, trail, final]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 5c37fff9d87d19649cfea3fede8939fae07d1c6e
+          ref: cccc656e349d223a312a7e0a9896c55e36c7df74
       - name: Confirm exact reviewed candidate
-        run: test "$(git rev-parse HEAD)" = "5c37fff9d87d19649cfea3fede8939fae07d1c6e"
+        run: test "$(git rev-parse HEAD)" = "cccc656e349d223a312a7e0a9896c55e36c7df74"
       - uses: actions/setup-node@v6
         with:
           node-version: 22.23.2
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund
-      - name: Check runtime types and architecture
-        run: npm run typecheck && npm run architecture:check
-      - name: Check lantern and shortcut unit contracts
-        run: npx vitest run src/game/activities/FireflyLanternActivity.test.ts src/game/activities/FireflyLanternRules.test.ts src/game/activities/FireflyLanternLayout.test.ts src/game/racing/RaceShortcut.test.ts src/game/racing/RaceRun.test.ts src/game/racing/R65RaceExpansion.test.ts
+      - name: Check scoped inputs and race contracts
+        run: npm run typecheck && npm run architecture:check && npx vitest run src/game/input src/game/racing/RaceMovement.test.ts src/game/racing/RaceRun.test.ts src/game/racing/RaceManualControl.test.ts src/game/racing/RiderTrialRun.test.ts src/game/racing/GrandFinalRun.test.ts
       - run: npx playwright install --with-deps chromium
-      - name: Run native Firefly pointer and progression regressions
-        if: matrix.group == 'firefly'
-        run: npx playwright test tests/play/r5-wp5.5-firefly-lantern.spec.ts tests/play/r5-wp5.10-final-tightening.spec.ts --grep 'Firefly Lantern|active Normal|perfect first Normal|WP07B Choose game|PT-36 Endless touch play|WP07B the Woods lantern|Firefly mode buttons'
-      - name: Run native Mooncap keyboard and touch race regressions
-        if: matrix.group == 'mooncap'
-        run: npx playwright test tests/play/cup-race-expansion.spec.ts --grep 'PT-43|WP12 Mooncap Trail'
+      - name: Native regular/Nova/Surf keyboard aliases and real touch buttons
+        if: matrix.group == 'regular'
+        run: npx playwright test tests/play/cup-race-expansion.spec.ts tests/play/r6-wp6.18h-mobile-race-controls.spec.ts --grep 'PT-20|keeps large standard race controls outside|uses the same large control deck for Nova'
+      - name: Native Rider Trial keyboard aliases and multi-touch duck
+        if: matrix.group == 'trail'
+        run: npx playwright test tests/play/race-rider-trial-preview.spec.ts --grep 'PT-20|crystal rider gallops in close view|steers on touch-down while the other thumb holds Duck'
+      - name: Grand Final real keyboard gallop, pause, kart steering and tablet pause
+        if: matrix.group == 'final'
+        run: npx playwright test tests/play/progression-grand-final.spec.ts --grep 'PT-20|qualified Grand Final gate starts|reserves the timer and stacks Resume'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: exact-firefly-mooncap-browser-evidence-${{ matrix.group }}
+          name: exact-race-parity-browser-evidence-${{ matrix.group }}
           path: playtest-artifacts
           if-no-files-found: warn
           retention-days: 14
