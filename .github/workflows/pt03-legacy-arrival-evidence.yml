@@ -1,22 +1,22 @@
-name: PT03 sixth exact Fern genuine journey requalification
+name: PT03 sixth exact eight Nook Bag lifecycle cycles
 on:
   push:
-    branches: [agent/pt03-sixth-fern-clearance-qa-20270102]
+    branches: [agent/pt03-sixth-nook-lifecycle-qa-20270102]
 jobs:
   native:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0c357592e8bb685b712a7ae84521bbe462f66a99
+          ref: e0e6c6d80b251077c210dfd7edae991826be198d
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
-      - run: npx playwright test tests/play/r6.5-wp8-whispering-woods-depth.spec.ts --grep 'Fern’s trail via|tap on the open arch'
+      - run: npx playwright test tests/play/r6.5-wp18b-freeze-stability.spec.ts --grep 'Hollow Tree Nook remains playable across repeated Bag'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: actual-fern-lock-quest-and-touch-return
+          name: eight-real-nook-lifecycle-cycles
           path: playtest-artifacts
