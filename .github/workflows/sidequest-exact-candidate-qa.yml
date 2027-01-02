@@ -1,0 +1,47 @@
+name: Sidequest Exact Candidate QA
+on:
+  push:
+    branches:
+      - agent/playthrough-sidequests-qa-20270102
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 10f01aeb8d6c67f377f32c05694eb4c1e7a31ef8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run quest:library:check
+      - run: npm run audio:catalogue:check
+      - run: npx biome check src/game/story/SidequestGuidance.ts src/content/r4PebbleStory.ts src/content/r5CrystalBrook.ts src/game/story/WorldStoryConversations.ts src/game/story/SkipperWindStory.ts src/game/population/AmbientPopulationWorldManager.ts src/game/discovery/StoryHouseService.ts src/game/activities/SunbeamNoticeBoardModel.ts src/game/world/VillageLifeWorldManager.ts src/game/scenes/R6VillageInteriorScene.ts src/game/story/StarlightBeachContentWorldManager.ts src/game/scenes/CrystalBrookScene.ts src/game/world/CrystalBrookInteractivePresentation.ts src/game/story/SidequestGuidance.test.ts tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts tests/play/sidequest-repair.spec.ts
+      - run: npx vitest run src/game/story/SidequestGuidance.test.ts src/game/quests/R6VillageQuestFlow.test.ts src/game/quests/R65StarlightBeachQuestFlow.test.ts src/content/voiceBindings.test.ts
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 10f01aeb8d6c67f377f32c05694eb4c1e7a31ef8
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/play/sidequest-repair.spec.ts tests/play/r6-wp6.15-global-ui-dialogue-transition.spec.ts tests/play/r6.5-wp9-starlight-beach-core.spec.ts --grep 'Pebble actual|Ripple visible|SOUND-04 (Pebble|Ripple)|Skipper unlocks' --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sidequest-evidence
+          path: |
+            test-results
+            playwright-report
+            playtest-artifacts
