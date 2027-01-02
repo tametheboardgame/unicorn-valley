@@ -1,0 +1,59 @@
+name: Arcade follow-up exact native staircase and floor qualification
+on:
+  push:
+    branches: [agent/playthrough-arcade-followup-browser-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [repro, flank, floor, golf, residents]
+        include:
+          - group: repro
+            ref: fc50d82df98e9527d12c1c05e492d59f39b2f80b
+          - group: flank
+            ref: 8e3c523122a0743ab78d2bd7032d96a947859532
+          - group: floor
+            ref: 8e3c523122a0743ab78d2bd7032d96a947859532
+          - group: golf
+            ref: 8e3c523122a0743ab78d2bd7032d96a947859532
+          - group: residents
+            ref: 8e3c523122a0743ab78d2bd7032d96a947859532
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ matrix.ref }}
+      - name: Confirm exact reviewed checkout
+        run: test "$(git rev-parse HEAD)" = "${{ matrix.ref }}"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.23.2
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - name: Exact static and map contracts
+        if: matrix.group != 'repro'
+        run: npm run typecheck && npm run architecture:check && npx vitest run src/game/world/StarlightArcadeMap.test.ts
+      - run: npx playwright install chromium
+      - name: Before and after actual movement along flanks and front stair tap
+        if: matrix.group == 'repro' || matrix.group == 'flank'
+        run: npx playwright test tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'arcade stair flanks'
+      - name: Actual floor reentry, reload, adult visitors
+        if: matrix.group == 'floor'
+        run: npx playwright test tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'arcade remembers upstairs'
+      - name: Real paid golf round, resume and physical descent
+        if: matrix.group == 'golf'
+        run: npx playwright test tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'opens mini golf by touch'
+      - name: Existing six greens, resident Talk and exact approved voices
+        if: matrix.group == 'residents'
+        run: npx playwright test tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'PT42 all six physical|PT42 six exact'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arcade-followup-proof-${{ matrix.group }}
+          path: playtest-artifacts
+          if-no-files-found: warn
+          retention-days: 7
