@@ -16,6 +16,7 @@ import {
   WOODS_LIGHT_TRAIL_FLAG,
 } from '../../src/content/r6WhisperingWoodsDepthContent';
 import {
+  clickNamedObject,
   getDiagnosticSnapshot,
   isNamedObjectVisible,
   openDiagnostics,
@@ -297,19 +298,20 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
           );
         })
         .toBe(true);
-      await page.keyboard.down('KeyE');
-      try {
-        await expect
-          .poll(
-            async () =>
-              (await observeSceneObjects(page, woods)).find(
-                ({ name, visible }) => name === 'dialogue-production-speaker-name' && visible,
-              )?.text,
-          )
-          .toBe('Fern');
-      } finally {
-        await page.keyboard.up('KeyE');
-      }
+      // Fern can move from the selected position to her trail between
+      // separate browser RPCs. Target her actual live native hit area so a
+      // stale nearest-target KeyE cannot accidentally invoke Follow instead.
+      const fernTarget = 'interaction-direct-zone:interaction:resident:resident:fern';
+      await waitForNamedObject(page, woods, fernTarget);
+      await clickNamedObject(page, woods, fernTarget);
+      await expect
+        .poll(
+          async () =>
+            (await observeSceneObjects(page, woods)).find(
+              ({ name, visible }) => name === 'dialogue-production-speaker-name' && visible,
+            )?.text,
+        )
+        .toBe('Fern');
       await expectWorldMessage(page, woods, 'Follow the patient lights');
       await page.keyboard.press('Enter');
       await expect.poll(async () => (await readJourney()).status).toBe('active');
