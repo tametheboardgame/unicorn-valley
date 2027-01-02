@@ -1,4 +1,3 @@
-import { raceRise } from '../../src/game/racing/RaceTerrain';
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import {
@@ -17,9 +16,11 @@ import {
   RAINBOW_CUP_PENNANT_ITEM_ID,
   RAINBOW_LEAGUE_TROPHY_ITEM_ID,
 } from '../../src/content/r65RaceExpansion';
+import { MOONCAP_TRAIL_RACE_COURSE } from '../../src/game/racing/R65RaceCourses';
 import { RAINBOW_RUN_NPC_RACERS } from '../../src/game/racing/RaceCompetition';
 import { REGULAR_RACE_COURSES } from '../../src/game/racing/RaceCourse';
 import { RIDER_CUP_EVENT_IDS } from '../../src/game/racing/RaceHubCups';
+import { raceRise } from '../../src/game/racing/RaceTerrain';
 import { recordCupRace, recordCupTrail } from '../../src/game/racing/RainbowCupPoints';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
@@ -1158,4 +1159,120 @@ test('WP07B desktop Extra help tracks the camera and leaves the finish card clea
   );
   expect(actions[0]?.x).toBe(actions[1]?.x);
   expect(actions[0]?.y).toBeLessThan(actions[1]?.y ?? 0);
+});
+
+interface MooncapPlaythroughState {
+  raceStarted: boolean;
+  raceProgress: number;
+  raceGrounded: boolean;
+  raceFinished: boolean;
+  raceUsedShortcutCount: number;
+  raceHitObstacleCount: number;
+}
+
+async function mooncapState(page: Page) {
+  return page.evaluate(() => {
+    const api = (
+      window as unknown as {
+        __UNICORN_VALLEY_DIAGNOSTICS__: { sceneState(key: string): MooncapPlaythroughState };
+      }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    return api.sceneState('RaceScene');
+  });
+}
+
+async function prepareMooncapRoute(page: Page) {
+  await page.clock.install();
+  await openDiagnostics(page);
+  await page.evaluate((id) => {
+    const api = (
+      window as unknown as {
+        __UNICORN_VALLEY_DIAGNOSTICS__: {
+          selectRaceCourse(id: string): void;
+          startScene(key: string): void;
+        };
+      }
+    ).__UNICORN_VALLEY_DIAGNOSTICS__;
+    api.selectRaceCourse(id);
+    api.startScene('RaceScene');
+  }, MOONCAP_TRAIL_RACE_ID);
+  await waitForNamedObject(page, 'RaceScene', 'race-player-unicorn');
+  await page.waitForFunction(
+    () =>
+      (
+        window as unknown as {
+          __UNICORN_VALLEY_DIAGNOSTICS__: { sceneState(key: string): MooncapPlaythroughState };
+        }
+      ).__UNICORN_VALLEY_DIAGNOSTICS__.sceneState('RaceScene')?.raceStarted,
+  );
+  // Freeze after the race countdown (no fake positions or movement state).
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 200);
+}
+
+async function runMooncapRoute(page: Page, jump: () => Promise<void>, hop: boolean) {
+  await page.keyboard.down('ArrowRight');
+  let previousHop = false;
+  try {
+    for (let frame = 0; frame < 600; frame++) {
+      const run = await mooncapState(page);
+      if (run.raceFinished) return run;
+      const progress = run.raceProgress;
+      const next = MOONCAP_TRAIL_RACE_COURSE.obstacles.find(({ progress: x }) => x > progress);
+      const doHop = hop && !previousHop && progress >= 1440 && progress <= 1510;
+      if (run.raceGrounded && (doHop || (next && next.progress - progress <= 118))) {
+        if (doHop) previousHop = true;
+        await jump();
+        await page.clock.runFor(32);
+      } else {
+        const distance = Math.min(
+          next ? next.progress - progress - 118 : Infinity,
+          hop && !previousHop && progress < 1440 ? 1440 - progress : Infinity,
+        );
+        await page.clock.runFor(distance > 85 || !run.raceGrounded ? 96 : 32);
+      }
+    }
+    throw new Error('Mooncap failed to finish within bounded virtual steps');
+  } finally {
+    await page.keyboard.up('ArrowRight');
+  }
+}
+
+test('PT-43 Mooncap Root Hop leaves room for the next deliberate keyboard jump', async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await prepareMooncapRoute(page);
+  const result = await runMooncapRoute(
+    page,
+    async () => {
+      await page.keyboard.down('Space');
+      await page.clock.runFor(32);
+      await page.keyboard.up('Space');
+    },
+    true,
+  );
+  expect(result.raceUsedShortcutCount).toBe(1);
+  expect(result.raceHitObstacleCount).toBe(0);
+});
+
+test.describe('Mooncap tablet jump', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('PT-43 real touch Jump clears the Root Hop landing and subsequent hurdle', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await prepareMooncapRoute(page);
+    const control = page.locator('[data-race-action="jump"]');
+    const box = await control.boundingBox();
+    if (!box) throw new Error('Missing native tablet Jump control');
+    const result = await runMooncapRoute(
+      page,
+      async () => {
+        await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+      },
+      true,
+    );
+    expect(result.raceUsedShortcutCount).toBe(1);
+    expect(result.raceHitObstacleCount).toBe(0);
+  });
 });

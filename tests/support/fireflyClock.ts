@@ -1,4 +1,6 @@
 import { expect, type Page } from '@playwright/test';
+import { getDiagnosticSnapshot } from './browserDiagnostics';
+
 interface FireflyObject {
   name: string;
   active: boolean;
@@ -45,12 +47,35 @@ export async function freezeFireflyClock(page: Page) {
   await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 250);
 }
 
+// Read the moving container centre, then dispatch real mouse/touch input to
+// the canvas. Never invoke a callback or bypass Phaser hit testing.
+export async function pointAtFirefly(page: Page) {
+  const snapshot = await getDiagnosticSnapshot(page);
+  const target = snapshot.scenes
+    .find(({ key }) => key === 'FireflyLanternScene')
+    ?.objects.find(({ name, visible }) => name === 'firefly-lantern-target' && visible);
+  const bounds = await page.locator('#game-container canvas').boundingBox();
+  if (!target || !bounds) throw new Error('Missing visible firefly or canvas');
+  return {
+    x: bounds.x + (target.x / snapshot.width) * bounds.width,
+    y: bounds.y + (target.y / snapshot.height) * bounds.height,
+  };
+}
+
+export async function clickFirefly(page: Page, touch = false) {
+  // Allow InputPlugin pre-update to register the new child zone.
+  await page.clock.runFor(64);
+  const { x, y } = await pointAtFirefly(page);
+  if (touch) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
+  await page.clock.runFor(64);
+}
+
 export async function catchEightClockedFireflies(page: Page) {
   for (let light = 0; light < 8; light += 1) {
     await waitForClockedFireflyObject(page, 'firefly-lantern-target');
     expect((await fireflyObject(page, 'firefly-status'))?.text).toContain(`${light + 1} of 8`);
-    await page.keyboard.press('Enter');
-    await page.clock.runFor(64);
+    await clickFirefly(page);
     expect(await fireflyObject(page, 'firefly-lantern-target', false)).toBeUndefined();
     expect((await fireflyObject(page, 'firefly-score'))?.text).toContain(`${light + 1} / 8`);
   }
