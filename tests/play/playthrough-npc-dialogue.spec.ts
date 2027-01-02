@@ -1,3 +1,8 @@
+import {
+  expectExtendedVoice,
+  expectExtendedVoiceStopped,
+  traceExtendedVoice,
+} from '../support/extendedVoice';
 import { expect, test, type Page } from '@playwright/test';
 import { SHIMMER_ITEM_ID } from '../../src/game/economy/ShimmerEconomyService';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
@@ -151,6 +156,7 @@ test.describe('service tablet choices', () => {
     test(`PT-08 ${service} visible service host requires an affirmative touch choice and cancel spends nothing`, async ({
       page,
     }) => {
+      await traceExtendedVoice(page);
       const save = createDefaultSave();
       save.world.flags[CRYSTAL_GROTTO_GLOWING_FLAG] = true;
       save.world.flags[HORNSMITH_DOOR_FLAG] = true;
@@ -171,14 +177,23 @@ test.describe('service tablet choices', () => {
           ? 'dialogue-production-portrait-resident:rosie'
           : 'dialogue-production-portrait-hornsmith',
       );
+      const caption = salon
+        ? 'Rosie here! Shall we try a new mane and tail?'
+        : 'Pick a shape, then layer on colour, metal and a jewel. Would you like to try a design?';
+      const speaker = salon ? 'resident:rosie' : 'resident:hornsmith';
+      await expect.poll(() => visibleText(page, scene, 'dialogue-production-body')).toBe(caption);
+      const voice = await expectExtendedVoice(page, speaker, caption, 'choice');
       await tapUi(page, scene, 'dialogue-production-choice-1');
+      await expectExtendedVoiceStopped(page, voice);
       await expect(page.getByRole('dialog')).toHaveCount(0);
       expect(await balance(page)).toBe(12);
       await page.waitForTimeout(220);
       await tapWorldPoint(page, scene, { x: host.x, y: host.y - 25 }, true);
       await waitForNamedObject(page, scene, 'dialogue-production-choice-2');
+      const replay = await expectExtendedVoice(page, speaker, caption, 'choice');
       await page.screenshot({ path: test.info().outputPath(`${service}-standard-choice.png`) });
       await tapUi(page, scene, 'dialogue-production-choice-2');
+      await expectExtendedVoiceStopped(page, replay);
       await expect(page.getByRole('dialog')).toBeVisible();
       await page.getByRole('dialog').getByRole('button', { name: 'Maybe later' }).tap();
       await expect(page.getByRole('dialog')).toHaveCount(0);

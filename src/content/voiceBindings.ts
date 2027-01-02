@@ -1391,6 +1391,18 @@ export const CHOICE_VOICE_BINDINGS: readonly (VoiceBinding & {
   kind: 'choice' | 'choice-follow-up';
 })[] = [
   {
+    speakerId: 'resident:rosie',
+    text: 'Rosie here! Shall we try a new mane and tail?',
+    path: '/audio/voice/rosie/rosie-service-choice-35c1f288f369.mp3',
+    kind: 'choice',
+  },
+  {
+    speakerId: 'resident:hornsmith',
+    text: 'Pick a shape, then layer on colour, metal and a jewel. Would you like to try a design?',
+    path: '/audio/voice/hornsmith/hornsmith-service-choice-1908af9a5009.mp3',
+    kind: 'choice',
+  },
+  {
     speakerId: 'resident:sage',
     text: 'A little patience is worth a thousand clever moves. Shall we play chess together?',
     path: '/audio/voice/sage/sage-newcast-c68cbcbee8ee.mp3',
@@ -1549,6 +1561,341 @@ export const CHOICE_VOICE_BINDINGS: readonly (VoiceBinding & {
 ];
 
 export const LEGACY_NPC_VOICE_BINDINGS: readonly VoiceBinding[] = [
+  {
+    speakerId: 'resident:sage',
+    text: 'Rooks travel in straight lines: up, down, left or right.',
+    path: '/audio/voice/sage/sage-legacy-eb563de97c8e.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Lovely! Your rook travelled straight up the file.',
+    path: '/audio/voice/sage/sage-legacy-b0e0876cb4ef.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Bishops glide diagonally and stay on the same colour squares.',
+    path: '/audio/voice/sage/sage-legacy-f5609929e51e.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Yes! The bishop followed a diagonal trail.',
+    path: '/audio/voice/sage/sage-legacy-4e541d5ca2c8.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Knights jump in an L: two squares one way, then one sideways.',
+    path: '/audio/voice/sage/sage-legacy-17b8677a759d.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Boing! That was a perfect knight jump.',
+    path: '/audio/voice/sage/sage-legacy-9fa9c5546401.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'A pawn may move two squares forward on its very first move if the path is clear.',
+    path: '/audio/voice/sage/sage-legacy-9a3709f2edbf.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Great! That pawn used its two-square first move.',
+    path: '/audio/voice/sage/sage-legacy-1b5566e5d965.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Capturing removes an opponent piece. First check that your piece can reach it legally.',
+    path: '/audio/voice/sage/sage-legacy-d467bf3a082b.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Good spotting! Your bishop followed the diagonal and captured the loose rook.',
+    path: '/audio/voice/sage/sage-legacy-a5f01107348e.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'A king is in check when an opponent piece attacks its square.',
+    path: '/audio/voice/sage/sage-legacy-15173ce65ead.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Check! Your rook now attacks the black king across the eighth rank.',
+    path: '/audio/voice/sage/sage-legacy-6ef73a0b7bd5.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'When your king is in check, the next move must make the king safe.',
+    path: '/audio/voice/sage/sage-legacy-ebeec653d32a.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Safe! Your king stepped away from the bishop’s diagonal.',
+    path: '/audio/voice/sage/sage-legacy-4c9ea05d587d.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Checkmate means the king is in check and has no legal way to become safe.',
+    path: '/audio/voice/sage/sage-legacy-8197c944a294.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Checkmate! The queen gives check and your king protects her.',
+    path: '/audio/voice/sage/sage-legacy-e150de8623fb.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Before every move, look for pieces you can capture safely.',
+    path: '/audio/voice/sage/sage-legacy-ebd486a1e60d.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Found it! Your rook travelled straight up and won the loose rook.',
+    path: '/audio/voice/sage/sage-legacy-a695a4448f0e.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Check means the king is under attack and must answer the threat.',
+    path: '/audio/voice/sage/sage-legacy-89158326b885.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Check! The rook now attacks the king along the eighth rank.',
+    path: '/audio/voice/sage/sage-legacy-3e9a49831aea.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'When your king is in check, your next move must remove the attack.',
+    path: '/audio/voice/sage/sage-legacy-8f99e7c82c42.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Safe! The king stepped off the rook’s attacking file.',
+    path: '/audio/voice/sage/sage-legacy-53ffac892cc3.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Checkmate is a check with no legal escape.',
+    path: '/audio/voice/sage/sage-legacy-1c963c919757.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Checkmate! The queen gives check and the king has nowhere safe to go.',
+    path: '/audio/voice/sage/sage-legacy-a7a28412f97d.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Look at the rook and the star. They are on the same file.',
+    path: '/audio/voice/sage/sage-legacy-d4c8068eb245.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Which straight line reaches the star?',
+    path: '/audio/voice/sage/sage-legacy-d86923f506b4.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Try moving the rook upwards on the D-file.',
+    path: '/audio/voice/sage/sage-legacy-52928b4f58a6.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Move the rook from D4 to D7.',
+    path: '/audio/voice/sage/sage-legacy-abd0e7301923.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'The star sits diagonally away from the bishop.',
+    path: '/audio/voice/sage/sage-legacy-c41e45123435.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Can you trace a sloping line from D4 to the star?',
+    path: '/audio/voice/sage/sage-legacy-a02256e6133a.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Follow the diagonal up and to the right.',
+    path: '/audio/voice/sage/sage-legacy-3597fad00185.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Move the bishop from D4 to G7.',
+    path: '/audio/voice/sage/sage-legacy-8ac72da37203.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Knights can jump over other pieces and do not move in straight lines.',
+    path: '/audio/voice/sage/sage-legacy-abd077f76ebb.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Can you find an L-shape that ends on the star?',
+    path: '/audio/voice/sage/sage-legacy-ba008e9c74b0.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Move the knight from D4 to F5.',
+    path: '/audio/voice/sage/sage-legacy-ef37bcbf650b.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'The pawn has not moved yet, so it has a special first step available.',
+    path: '/audio/voice/sage/sage-legacy-a2295eb8876d.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'How far forward may a pawn move on its first move?',
+    path: '/audio/voice/sage/sage-legacy-0510ece2fdea.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Look two squares ahead on the E-file.',
+    path: '/audio/voice/sage/sage-legacy-e1e1e08abc03.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Move the pawn from E2 to E4.',
+    path: '/audio/voice/sage/sage-legacy-fd5b2c81f53b.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'The rook and bishop sit on the same diagonal.',
+    path: '/audio/voice/sage/sage-legacy-b18f02e2080c.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'What piece can your bishop capture from C4?',
+    path: '/audio/voice/sage/sage-legacy-64c0994710d5.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Trace the diagonal through D5 and E6.',
+    path: '/audio/voice/sage/sage-legacy-d17201cadb98.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Move the bishop from C4 to F7.',
+    path: '/audio/voice/sage/sage-legacy-15d6563695fc.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'The rook attacks along straight rows and files.',
+    path: '/audio/voice/sage/sage-legacy-8055a892cfd3.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Which rank contains the black king?',
+    path: '/audio/voice/sage/sage-legacy-f89c1d4f439a.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Can your rook reach that rank?',
+    path: '/audio/voice/sage/sage-legacy-bd104f8e258c.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Move the rook from A1 to A8.',
+    path: '/audio/voice/sage/sage-legacy-4562dc734a06.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'The bishop attacks E1 along a diagonal.',
+    path: '/audio/voice/sage/sage-legacy-da7131b412ec.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Which nearby square is not on that diagonal?',
+    path: '/audio/voice/sage/sage-legacy-2646746f14c7.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Look one square to the right.',
+    path: '/audio/voice/sage/sage-legacy-018638de3f8d.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Move the king from E1 to F1.',
+    path: '/audio/voice/sage/sage-legacy-e8bba65e91e8.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Your king already controls the escape squares near the black king.',
+    path: '/audio/voice/sage/sage-legacy-bdbea1177364.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Where can the queen give a protected check?',
+    path: '/audio/voice/sage/sage-legacy-0720bc89b6ec.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Look one square above the queen.',
+    path: '/audio/voice/sage/sage-legacy-817f07cfc5e3.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Move the queen from G6 to G7.',
+    path: '/audio/voice/sage/sage-legacy-0e21a5a8819a.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'There is a black rook on the same file as your rook.',
+    path: '/audio/voice/sage/sage-legacy-e8435c5d97bd.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Look all the way from A1 to A8.',
+    path: '/audio/voice/sage/sage-legacy-9bb80c35d5f3.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Rooks attack in straight lines.',
+    path: '/audio/voice/sage/sage-legacy-488ef1ebd63f.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Where could your rook move to see the king across a row?',
+    path: '/audio/voice/sage/sage-legacy-64ff2567d764.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Try reaching the eighth rank.',
+    path: '/audio/voice/sage/sage-legacy-e472d379d741.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'The black rook attacks straight down the E-file.',
+    path: '/audio/voice/sage/sage-legacy-fa0add24443d.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Which nearby square gets your king off that file?',
+    path: '/audio/voice/sage/sage-legacy-852887563dcb.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Look one square diagonally up and left.',
+    path: '/audio/voice/sage/sage-legacy-9f2bc1e2e084.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Move the king from E1 to D2.',
+    path: '/audio/voice/sage/sage-legacy-07a3d9837fe7.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Your king already guards the squares near the black king.',
+    path: '/audio/voice/sage/sage-legacy-31a2afcc68e3.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Can the queen give a protected check from the seventh rank?',
+    path: '/audio/voice/sage/sage-legacy-74a3625c62fb.mp3',
+  },
+  {
+    speakerId: 'resident:sage',
+    text: 'Look at G7.',
+    path: '/audio/voice/sage/sage-legacy-b8a8cbf228c9.mp3',
+  },
   {
     speakerId: 'resident:race-announcer',
     text: 'And the winner is... you! What a spectacular finish!',

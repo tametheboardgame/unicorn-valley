@@ -9,6 +9,11 @@ import { returnFromMiniGame } from '../minigames/MiniGameLauncher';
 import { readMiniGameSession, type MiniGameSession } from '../minigames/MiniGameSession';
 import { UI_FONT } from '../ui/uiTheme';
 import { SAGE } from '../population/R6SupportingResidentContent';
+import {
+  StaticChessCoachCueGate,
+  STATIC_CHESS_HINT_EVENTS,
+  type StaticChessCoachEvent,
+} from './StaticChessCoachCueGate';
 import { createSupportingResidentRoleSprite } from '../population/SupportingResidentArt';
 import {
   SUNBEAM_CHESS_ACADEMY_MODE_DEFINITIONS,
@@ -150,6 +155,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
   private keyboardSquare: Square = 'e2';
   private friendlyOpponentLevel: SunbeamChessOpponentLevel = 'clover';
   private readonly coachSpeech = new LegacyNpcSpeech();
+  private readonly staticCoachCue = new StaticChessCoachCueGate();
   private homeMessageText: Phaser.GameObjects.Text | null = null;
   private currentLesson: SunbeamChessLessonDefinition | null = null;
   private lessonHintStage = 0;
@@ -220,6 +226,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
 
   private clearView(): void {
     this.coachSpeech.cancel();
+    this.staticCoachCue.close();
     this.children.removeAll(true);
     this.boardContainer = null;
     this.completionContainer = null;
@@ -549,7 +556,8 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     this.opponentPending = false;
 
     this.createLessonBackdrop(lesson);
-    this.lessonText?.setText(lesson.intro);
+    this.staticCoachCue.enter(`lesson:${lesson.id}`);
+    this.showStaticCoachLine(`lesson:${lesson.id}`, 'intro', lesson.intro);
     this.renderBoard();
   }
 
@@ -621,6 +629,8 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     if (!this.currentLesson) {
       return;
     }
+    this.coachSpeech.cancel();
+    this.staticCoachCue.resetAttempt();
     this.chess = new Chess(this.currentLesson.fen);
     this.selected = null;
     this.hintMove = null;
@@ -769,7 +779,8 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     this.opponentPending = false;
 
     this.createPuzzleBackdrop(puzzle);
-    this.lessonText?.setText(puzzle.intro);
+    this.staticCoachCue.enter(`puzzle:${puzzle.id}`);
+    this.showStaticCoachLine(`puzzle:${puzzle.id}`, 'intro', puzzle.intro);
     this.renderBoard();
   }
 
@@ -841,6 +852,8 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     if (!this.currentPuzzle) {
       return;
     }
+    this.coachSpeech.cancel();
+    this.staticCoachCue.resetAttempt();
     this.chess = new Chess(this.currentPuzzle.fen);
     this.selected = null;
     this.hintMove = null;
@@ -865,7 +878,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
         this.selected = square;
         this.hintMove = null;
         const legalMoves = this.chess.moves({ square, verbose: true });
-        this.lessonText?.setText(
+        this.showUnvoicedCoachLine(
           legalMoves.length > 0
             ? `Good. That ${this.pieceName(piece.type)} has ${legalMoves.length} legal move${legalMoves.length === 1 ? '' : 's'}. What helps solve the puzzle?`
             : 'That piece cannot move in this position. Try another one.',
@@ -888,7 +901,9 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       legalMoves.find((move) => move.to === square);
 
     if (!chosen) {
-      this.lessonText?.setText('That is not a legal move here. Try one of the green destinations.');
+      this.showUnvoicedCoachLine(
+        'That is not a legal move here. Try one of the green destinations.',
+      );
       return;
     }
 
@@ -910,14 +925,14 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       this.puzzleComplete = true;
       this.persistLearningRecord(completeSunbeamChessPuzzle(this.learningRecord, puzzle.id));
       this.statusText?.setText('Puzzle solved ✦');
-      this.lessonText?.setText(puzzle.success);
+      this.showStaticCoachLine(`puzzle:${puzzle.id}`, 'success', puzzle.success);
       this.renderBoard();
       this.showPuzzleCompletion(puzzle);
       return;
     }
 
     this.puzzleResetPending = true;
-    this.lessonText?.setText(
+    this.showUnvoicedCoachLine(
       'That is a real legal move. Nice try. There is a move that fits this puzzle even better, so let’s restore the position and look again.',
     );
     this.renderBoard();
@@ -939,7 +954,11 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     }
 
     const stage = Math.min(this.puzzleHintStage, 3);
-    this.lessonText?.setText(layeredHintText(puzzle.hints, stage));
+    this.showStaticCoachLine(
+      `puzzle:${puzzle.id}`,
+      STATIC_CHESS_HINT_EVENTS[stage],
+      layeredHintText(puzzle.hints, stage),
+    );
 
     if (stage >= 2) {
       this.selected = puzzle.from;
@@ -2132,7 +2151,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     if (!this.selected) {
       if (square !== lesson.pieceSquare) {
         if (piece?.color === 'w') {
-          this.lessonText?.setText(
+          this.showUnvoicedCoachLine(
             `For this little challenge, use the ${lesson.pieceName}. Find it on ${lesson.pieceSquare.toUpperCase()}.`,
           );
         }
@@ -2140,7 +2159,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       }
       this.selected = square;
       this.hintMove = null;
-      this.lessonText?.setText(
+      this.showUnvoicedCoachLine(
         `Great. The green dots show every legal ${lesson.pieceName} move. Which one reaches the star?`,
       );
       this.renderBoard();
@@ -2159,7 +2178,7 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       legalMoves.find((move) => move.to === square);
 
     if (!chosen) {
-      this.lessonText?.setText(
+      this.showUnvoicedCoachLine(
         `That square is not a legal ${lesson.pieceName} move. Try one of the green dots.`,
       );
       return;
@@ -2178,14 +2197,14 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
       this.lessonComplete = true;
       this.persistLearningRecord(completeSunbeamChessLesson(this.learningRecord, lesson.id));
       this.statusText?.setText('Lesson complete ✦');
-      this.lessonText?.setText(lesson.success);
+      this.showStaticCoachLine(`lesson:${lesson.id}`, 'success', lesson.success);
       this.renderBoard();
       this.showLessonCompletion(lesson);
       return;
     }
 
     this.lessonResetPending = true;
-    this.lessonText?.setText(
+    this.showUnvoicedCoachLine(
       `That is a legal ${lesson.pieceName} move. Nice! The star is somewhere else, so we will pop the piece back and try again.`,
     );
     this.renderBoard();
@@ -2616,6 +2635,20 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     this.renderBoard();
   }
 
+  private showStaticCoachLine(
+    challenge: string,
+    event: StaticChessCoachEvent,
+    caption: string,
+  ): void {
+    this.lessonText?.setText(caption);
+    if (this.staticCoachCue.accept(challenge, event)) this.coachSpeech.show(this, SAGE.id, caption);
+  }
+
+  private showUnvoicedCoachLine(caption: string): void {
+    this.coachSpeech.cancel();
+    this.lessonText?.setText(caption);
+  }
+
   private showLessonHint(): void {
     const lesson = this.currentLesson;
     if (!lesson || this.lessonComplete || this.lessonResetPending) {
@@ -2623,7 +2656,11 @@ export class ChessPlazaActivityScene extends Phaser.Scene {
     }
 
     const stage = Math.min(this.lessonHintStage, 3);
-    this.lessonText?.setText(layeredHintText(lesson.hints, stage));
+    this.showStaticCoachLine(
+      `lesson:${lesson.id}`,
+      STATIC_CHESS_HINT_EVENTS[stage],
+      layeredHintText(lesson.hints, stage),
+    );
 
     if (stage >= 2) {
       this.selected = lesson.pieceSquare;

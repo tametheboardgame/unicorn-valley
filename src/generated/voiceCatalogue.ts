@@ -452,6 +452,10 @@ export const VOICE_CATALOGUE = [
     "path": "/audio/voice/glint/glint-short-ce80f0d5d3e9.mp3"
   },
   {
+    "id": "voice:hornsmith/hornsmith-service-choice-1908af9a5009",
+    "path": "/audio/voice/hornsmith/hornsmith-service-choice-1908af9a5009.mp3"
+  },
+  {
     "id": "voice:hornsmith/hornsmith-short-1d7ff3275037",
     "path": "/audio/voice/hornsmith/hornsmith-short-1d7ff3275037.mp3"
   },
@@ -1102,6 +1106,278 @@ export const VOICE_CATALOGUE = [
   {
     "id": "voice:rosehip/rosehip-short-558cc7454f2a",
     "path": "/audio/voice/rosehip/rosehip-short-558cc7454f2a.mp3"
+  },
+  {
+    "id": "voice:rosie/rosie-service-choice-35c1f288f369",
+    "path": "/audio/voice/rosie/rosie-service-choice-35c1f288f369.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-018638de3f8d",
+    "path": "/audio/voice/sage/sage-legacy-018638de3f8d.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-0510ece2fdea",
+    "path": "/audio/voice/sage/sage-legacy-0510ece2fdea.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-0720bc89b6ec",
+    "path": "/audio/voice/sage/sage-legacy-0720bc89b6ec.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-07a3d9837fe7",
+    "path": "/audio/voice/sage/sage-legacy-07a3d9837fe7.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-0e21a5a8819a",
+    "path": "/audio/voice/sage/sage-legacy-0e21a5a8819a.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-15173ce65ead",
+    "path": "/audio/voice/sage/sage-legacy-15173ce65ead.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-15d6563695fc",
+    "path": "/audio/voice/sage/sage-legacy-15d6563695fc.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-17b8677a759d",
+    "path": "/audio/voice/sage/sage-legacy-17b8677a759d.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-1b5566e5d965",
+    "path": "/audio/voice/sage/sage-legacy-1b5566e5d965.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-1c963c919757",
+    "path": "/audio/voice/sage/sage-legacy-1c963c919757.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-2646746f14c7",
+    "path": "/audio/voice/sage/sage-legacy-2646746f14c7.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-31a2afcc68e3",
+    "path": "/audio/voice/sage/sage-legacy-31a2afcc68e3.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-3597fad00185",
+    "path": "/audio/voice/sage/sage-legacy-3597fad00185.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-3e9a49831aea",
+    "path": "/audio/voice/sage/sage-legacy-3e9a49831aea.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-4562dc734a06",
+    "path": "/audio/voice/sage/sage-legacy-4562dc734a06.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-488ef1ebd63f",
+    "path": "/audio/voice/sage/sage-legacy-488ef1ebd63f.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-4c9ea05d587d",
+    "path": "/audio/voice/sage/sage-legacy-4c9ea05d587d.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-4e541d5ca2c8",
+    "path": "/audio/voice/sage/sage-legacy-4e541d5ca2c8.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-52928b4f58a6",
+    "path": "/audio/voice/sage/sage-legacy-52928b4f58a6.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-53ffac892cc3",
+    "path": "/audio/voice/sage/sage-legacy-53ffac892cc3.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-64c0994710d5",
+    "path": "/audio/voice/sage/sage-legacy-64c0994710d5.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-64ff2567d764",
+    "path": "/audio/voice/sage/sage-legacy-64ff2567d764.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-6ef73a0b7bd5",
+    "path": "/audio/voice/sage/sage-legacy-6ef73a0b7bd5.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-74a3625c62fb",
+    "path": "/audio/voice/sage/sage-legacy-74a3625c62fb.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-8055a892cfd3",
+    "path": "/audio/voice/sage/sage-legacy-8055a892cfd3.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-817f07cfc5e3",
+    "path": "/audio/voice/sage/sage-legacy-817f07cfc5e3.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-8197c944a294",
+    "path": "/audio/voice/sage/sage-legacy-8197c944a294.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-852887563dcb",
+    "path": "/audio/voice/sage/sage-legacy-852887563dcb.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-89158326b885",
+    "path": "/audio/voice/sage/sage-legacy-89158326b885.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-8ac72da37203",
+    "path": "/audio/voice/sage/sage-legacy-8ac72da37203.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-8f99e7c82c42",
+    "path": "/audio/voice/sage/sage-legacy-8f99e7c82c42.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-9a3709f2edbf",
+    "path": "/audio/voice/sage/sage-legacy-9a3709f2edbf.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-9bb80c35d5f3",
+    "path": "/audio/voice/sage/sage-legacy-9bb80c35d5f3.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-9f2bc1e2e084",
+    "path": "/audio/voice/sage/sage-legacy-9f2bc1e2e084.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-9fa9c5546401",
+    "path": "/audio/voice/sage/sage-legacy-9fa9c5546401.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-a02256e6133a",
+    "path": "/audio/voice/sage/sage-legacy-a02256e6133a.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-a2295eb8876d",
+    "path": "/audio/voice/sage/sage-legacy-a2295eb8876d.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-a5f01107348e",
+    "path": "/audio/voice/sage/sage-legacy-a5f01107348e.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-a695a4448f0e",
+    "path": "/audio/voice/sage/sage-legacy-a695a4448f0e.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-a7a28412f97d",
+    "path": "/audio/voice/sage/sage-legacy-a7a28412f97d.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-abd077f76ebb",
+    "path": "/audio/voice/sage/sage-legacy-abd077f76ebb.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-abd0e7301923",
+    "path": "/audio/voice/sage/sage-legacy-abd0e7301923.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-b0e0876cb4ef",
+    "path": "/audio/voice/sage/sage-legacy-b0e0876cb4ef.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-b18f02e2080c",
+    "path": "/audio/voice/sage/sage-legacy-b18f02e2080c.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-b8a8cbf228c9",
+    "path": "/audio/voice/sage/sage-legacy-b8a8cbf228c9.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-ba008e9c74b0",
+    "path": "/audio/voice/sage/sage-legacy-ba008e9c74b0.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-bd104f8e258c",
+    "path": "/audio/voice/sage/sage-legacy-bd104f8e258c.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-bdbea1177364",
+    "path": "/audio/voice/sage/sage-legacy-bdbea1177364.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-c41e45123435",
+    "path": "/audio/voice/sage/sage-legacy-c41e45123435.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-d17201cadb98",
+    "path": "/audio/voice/sage/sage-legacy-d17201cadb98.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-d467bf3a082b",
+    "path": "/audio/voice/sage/sage-legacy-d467bf3a082b.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-d4c8068eb245",
+    "path": "/audio/voice/sage/sage-legacy-d4c8068eb245.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-d86923f506b4",
+    "path": "/audio/voice/sage/sage-legacy-d86923f506b4.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-da7131b412ec",
+    "path": "/audio/voice/sage/sage-legacy-da7131b412ec.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-e150de8623fb",
+    "path": "/audio/voice/sage/sage-legacy-e150de8623fb.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-e1e1e08abc03",
+    "path": "/audio/voice/sage/sage-legacy-e1e1e08abc03.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-e472d379d741",
+    "path": "/audio/voice/sage/sage-legacy-e472d379d741.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-e8435c5d97bd",
+    "path": "/audio/voice/sage/sage-legacy-e8435c5d97bd.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-e8bba65e91e8",
+    "path": "/audio/voice/sage/sage-legacy-e8bba65e91e8.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-eb563de97c8e",
+    "path": "/audio/voice/sage/sage-legacy-eb563de97c8e.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-ebd486a1e60d",
+    "path": "/audio/voice/sage/sage-legacy-ebd486a1e60d.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-ebeec653d32a",
+    "path": "/audio/voice/sage/sage-legacy-ebeec653d32a.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-ef37bcbf650b",
+    "path": "/audio/voice/sage/sage-legacy-ef37bcbf650b.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-f5609929e51e",
+    "path": "/audio/voice/sage/sage-legacy-f5609929e51e.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-f89c1d4f439a",
+    "path": "/audio/voice/sage/sage-legacy-f89c1d4f439a.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-fa0add24443d",
+    "path": "/audio/voice/sage/sage-legacy-fa0add24443d.mp3"
+  },
+  {
+    "id": "voice:sage/sage-legacy-fd5b2c81f53b",
+    "path": "/audio/voice/sage/sage-legacy-fd5b2c81f53b.mp3"
   },
   {
     "id": "voice:sage/sage-newcast-54ddace8186e",
