@@ -1,0 +1,109 @@
+name: PT world runtime graphics-checkpoint versus fifth CPU attribution
+on:
+  push:
+    branches: [agent/playthrough-perf-runtime-profiling-20270102]
+jobs:
+  profile-paired-world:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8c9d953f76f81880b188bdeb0fd2152c5ab02f8b
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Prepare identical observational profile harness
+        run: |
+          set -eu
+          git fetch --no-tags --depth=1 origin 844527721089ee21bf2e465ae3d53df5e4e31cd4
+          test "$(git rev-parse FETCH_HEAD)" = "844527721089ee21bf2e465ae3d53df5e4e31cd4"
+          cp tests/play/r6-wp6.7-performance-loading.spec.ts "$RUNNER_TEMP/profile-world.spec.ts"
+          cat >> "$RUNNER_TEMP/profile-world.spec.ts" <<'TS'
+          
+          // Attribution only: no performance gate has been modified.
+          test('paired runtime CPU attribution (observational only)', async ({ page }) => {
+            test.setTimeout(160_000);
+            const cdp = await page.context().newCDPSession(page);
+            await cdp.send('Profiler.enable');
+            await cdp.send('Profiler.setSamplingInterval', { interval: 1000 });
+            await page.goto('/?scene=glade&diagnostics=1');
+            await waitForDiagnostics(page);
+            await waitForScene(page, 'MoonflowerGladeScene');
+            for (const scene of ['MoonflowerGladeScene','RainbowMeadowScene','CrystalBrookScene']) {
+              if (scene !== 'MoonflowerGladeScene') await measureTransition(page, scene);
+              await page.waitForTimeout(1800);
+              const counts = await page.evaluate(() => {
+                const api = (window as any).__UNICORN_VALLEY_DIAGNOSTICS__;
+                const snapshot = api.snapshot();
+                return snapshot.scenes.map((s:any) => {
+                  const types: Record<string,number> = {};
+                  const large: Array<{name:string,type:string,w:number,h:number,texture:string}> = [];
+                  let visible=0, effective=0;
+                  for (const o of s.objects) {
+                    if (o.visible) visible++;
+                    if (o.effectiveVisible) {
+                      effective++; types[o.type]=(types[o.type]??0)+1;
+                      if(o.displayWidth*o.displayHeight>=400000) large.push({name:o.name,type:o.type,w:o.displayWidth,h:o.displayHeight,texture:o.textureKey});
+                    }
+                  }
+                  return {scene:s.key, total:s.objects.length,visible,effective,types,large};
+                });
+              });
+              const perf = await measureSettledPerformance(page);
+              await cdp.send('Profiler.start');
+              await page.waitForTimeout(8000);
+              const { profile } = await cdp.send('Profiler.stop');
+              const times = new Map<number,number>();
+              for (let i=0;i<(profile.samples?.length??0);i++) {
+                const id=profile.samples![i], ms=(profile.timeDeltas?.[i]??0)/1000;
+                times.set(id,(times.get(id)??0)+ms);
+              }
+              const nodes=new Map(profile.nodes.map(n=>[n.id,n]));
+              const grouped: Record<string,number>={};
+              const functions=Array.from(times.entries()).map(([id,ms])=>{
+                const call=nodes.get(id)?.callFrame;
+                const url=call?.url??'';
+                const module=url.split('/').at(-1)||call?.functionName||'(unknown)';
+                grouped[module]=(grouped[module]??0)+ms;
+                return {function:call?.functionName??'',module,line:call?.lineNumber,column:call?.columnNumber,ms};
+              }).sort((a,b)=>b.ms-a.ms);
+              const modules=Object.entries(grouped).sort((a,b)=>b[1]-a[1]).slice(0,20);
+              console.log('PROFILE_OBSERVATION',JSON.stringify({scene,perf,counts,modules,functions:functions.slice(0,30)}));
+              await test.info().attach('cpu-'+scene,{contentType:'application/json',body:JSON.stringify(profile)});
+            }
+            await cdp.send('Profiler.disable');
+          });
+          TS
+          npm ci
+          npx playwright install chromium
+      - name: Profile exact integrated checkpoint and fifth on same runner
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/profile-artifacts"
+          failed=0
+          for entry in "graphic-checkpoint:844527721089ee21bf2e465ae3d53df5e4e31cd4" "fifth:8c9d953f76f81880b188bdeb0fd2152c5ab02f8b"; do
+            label="${entry%%:*}"
+            sha="${entry#*:}"
+            git checkout --detach "$sha"
+            test "$(git rev-parse HEAD)" = "$sha"
+            cp "$RUNNER_TEMP/profile-world.spec.ts" tests/play/profile-world-observations.spec.ts
+            echo "PROFILE_START $label $sha"
+            uptime
+            rm -rf playtest-artifacts
+            set +e
+            npx playwright test tests/play/profile-world-observations.spec.ts --grep "paired runtime CPU attribution" --workers=1
+            status=$?
+            set -e
+            echo "PROFILE_STATUS $label $status"
+            if [ "$status" -ne 0 ]; then failed=1; fi
+            if [ -d playtest-artifacts ]; then mv playtest-artifacts "$RUNNER_TEMP/profile-artifacts/$label"; fi
+            rm tests/play/profile-world-observations.spec.ts
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: world-paired-cpu-attribution
+          path: ${{ runner.temp }}/profile-artifacts
