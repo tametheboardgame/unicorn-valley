@@ -1,0 +1,30 @@
+name: PT55 exact Wonderbook route QA
+on:
+  push:
+    branches: [agent/playthrough-pt55-browser-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d733723b640f0f85e47d4e1e67b41ae03c60c8fe
+      - run: test "$(git rev-parse HEAD)" = "d733723b640f0f85e47d4e1e67b41ae03c60c8fe"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/play/r6.5-wp15-wonderbook-progress.spec.ts tests/play/r6.5-wp16-portrait-modal-readability.spec.ts -g "PT-55|WP15|portrait phone can read and navigate the expanded Wonderbook"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pt55-browser-evidence
+          path: playtest-artifacts
+          retention-days: 14
+          if-no-files-found: warn
