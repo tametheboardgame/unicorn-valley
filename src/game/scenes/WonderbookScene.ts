@@ -70,6 +70,7 @@ export class WonderbookScene extends Phaser.Scene {
   private pointerInput: PointerTouchInputAdapter | null = null;
   private returnScene = 'MoonflowerGladeScene';
   private closing = false;
+  private escapeRequested = false;
   private allEntries: readonly WonderbookEntry[] = [];
   private characterEntries: readonly WonderbookCharacterEntry[] = [];
   private regionEntries: readonly WonderbookRegionEntry[] = [];
@@ -107,6 +108,7 @@ export class WonderbookScene extends Phaser.Scene {
   public create(data: WonderbookSceneData): void {
     this.returnScene = data.returnScene ?? 'MoonflowerGladeScene';
     this.closing = false;
+    this.escapeRequested = false;
     this.activeSection = data.initialSection ?? 'discoveries';
     this.questFilter = 'active';
     this.discoveryFilter = 'all';
@@ -162,6 +164,7 @@ export class WonderbookScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setDepth(16);
 
+    this.input.keyboard?.on('keydown-ESC', this.requestEscapeClose, this);
     this.input.keyboard?.on('keydown-Q', this.openQuestSection, this);
     this.input.keyboard?.on('keydown-ONE', this.showActiveQuests, this);
     this.input.keyboard?.on('keydown-TWO', this.showCompletedQuests, this);
@@ -172,6 +175,8 @@ export class WonderbookScene extends Phaser.Scene {
     closeButton.on('pointerout', () => this.pointerInput?.setButton('INTERACT', false));
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.input.keyboard?.off('keydown-ESC', this.requestEscapeClose, this);
+      this.escapeRequested = false;
       this.input.keyboard?.off('keydown-Q', this.openQuestSection, this);
       this.input.keyboard?.off('keydown-ONE', this.showActiveQuests, this);
       this.input.keyboard?.off('keydown-TWO', this.showCompletedQuests, this);
@@ -201,9 +206,17 @@ export class WonderbookScene extends Phaser.Scene {
     });
   }
 
+  private requestEscapeClose(): void {
+    // A complete press can land between frames; preserve it until the regular update.
+    this.escapeRequested = true;
+  }
+
   public update(): void {
     this.inputController?.update();
+    const escapeRequested = this.escapeRequested;
+    this.escapeRequested = false;
     if (
+      escapeRequested ||
       this.inputController?.justPressed('INTERACT') ||
       this.inputController?.justPressed('BACK') ||
       this.inputController?.justPressed('OPEN_WONDERBOOK')
