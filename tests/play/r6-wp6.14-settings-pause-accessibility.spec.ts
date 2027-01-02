@@ -1,6 +1,32 @@
+import { readFile } from 'node:fs/promises';
 import { expect, type Page, test } from '@playwright/test';
+import { NOVA_FIRST_RACE_QUEST_ID, SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../src/content/r3Quests';
+import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
+import {
+  LUMA_COMPANION_HATCHED_FLAG,
+  PIP_STRANGE_EGG_FOUND_FLAG,
+  PIP_STRANGE_EGG_QUEST_ID,
+} from '../../src/content/r4EggArc';
+import {
+  CRYSTAL_GROTTO_GLOWING_FLAG,
+  ECHO_CRYSTAL_SONG_QUEST_ID,
+} from '../../src/content/r6CrystalBrookDepthContent';
+import {
+  CLOVER_CHARACTER_ID,
+  NO_FINISH_POND_TURN_DISCOVERY_ID,
+  NOVA_NO_FINISH_LINE_QUEST_ID,
+} from '../../src/content/r6ExistingValleyQuestPack';
+import {
+  HOLLOW_TREE_HEART_DISCOVERY_ID,
+  PIP_HOLLOW_TREE_QUEST_ID,
+} from '../../src/content/r6GladeHomeContent';
+import { FIREFLY_GROVE_LIT_FLAG } from '../../src/content/r6WhisperingWoodsDepthContent';
+import { getQuestStepId } from '../../src/game/quests/QuestEngine';
+import { applyRaceResultToSave } from '../../src/game/racing/RaceResults';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
-import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import { SAVE_STORAGE_KEY, type SaveGame } from '../../src/game/save/saveSchema';
+import { getValleyLightsProgress } from '../../src/game/story/ValleyLightsProgress';
+import { movePlayer } from '../support/starlightWorld';
 
 const ACCESSIBILITY_KEY = 'unicorn-valley:accessibility-settings:v1';
 const AUDIO_KEY = 'unicorn-valley:audio-settings:v1';
@@ -388,4 +414,172 @@ test('transfer an adventure between origins with preview, cancellation and reloa
   await openTransfer(page);
   await chooser.setInputFiles(path);
   await expect(page.getByRole('button', { name: 'Replace this adventure' })).toBeVisible();
+});
+
+// Disposable, partially progressed Adventure only: prior quest/race records are
+// reconstructed with the production reward reducer; real player actions on the
+// source origin advance the route and consume food before any file is exported.
+// The two loopback hostnames have separate localStorage. Neither is a real save.
+test('a progressed Adventure transfers across origins and Continues without duplicate rewards', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  const origin = 'http://127.0.0.1:4173';
+  const destination = 'http://localhost:4173';
+  const meadow = 'RainbowMeadowScene';
+  const time = '2026-12-31T10:00:00.000Z';
+  let save = createDefaultSave(time);
+  save.profile.name = 'Transfer rehearsal Comet';
+  save.profile.currentLocationId = 'location:rainbow-meadow';
+  save.world.discoveredZoneIds = [
+    'location:moonflower-glade',
+    'location:sunbeam-village',
+    'location:rainbow-meadow',
+    'location:crystal-brook',
+    'location:whispering-woods',
+  ];
+  save.world.flags = {
+    [PIP_STRANGE_EGG_FOUND_FLAG]: true,
+    [LUMA_COMPANION_HATCHED_FLAG]: true,
+    [CRYSTAL_GROTTO_GLOWING_FLAG]: true,
+    [FIREFLY_GROVE_LIT_FLAG]: true,
+    [SUNRISE_SPRINT_UNLOCKED_FLAG]: true,
+    'flag:nova-first-race-won': true,
+  };
+  save.collections.discoveryIds.push(HOLLOW_TREE_HEART_DISCOVERY_ID);
+  save.world.uniqueDiscoveryIds.push(HOLLOW_TREE_HEART_DISCOVERY_ID);
+  for (const id of [
+    PIP_STRANGE_EGG_QUEST_ID,
+    PIP_HOLLOW_TREE_QUEST_ID,
+    ECHO_CRYSTAL_SONG_QUEST_ID,
+    NOVA_FIRST_RACE_QUEST_ID,
+  ]) {
+    save.quests.byQuestId[id] = { status: 'completed', currentStepId: null, completedAt: time };
+  }
+  save.quests.byQuestId[NOVA_NO_FINISH_LINE_QUEST_ID] = {
+    status: 'active',
+    currentStepId: getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 1),
+    completedAt: null,
+  };
+  save.relationships.byCharacterId['character:nova'] = { friendshipPoints: 8, flags: [] };
+  save.relationships.byCharacterId[CLOVER_CHARACTER_ID] = { friendshipPoints: 3, flags: [] };
+  for (const raceId of [NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID]) {
+    save = applyRaceResultToSave(save, {
+      raceId,
+      finishTimeMs: 24_500,
+      place: 1,
+      participantCount: 4,
+    }).save;
+  }
+  save.inventory.itemQuantities['item:berry-bun'] = 3;
+  save.inventory.itemQuantities['currency:shimmer'] = 37;
+  save.activities.starlightArcade = { tickets: 19 };
+  expect(getValleyLightsProgress(save).chapter).toBe(4);
+  const sourceSnapshot = () =>
+    page.evaluate(
+      ({ key }) => {
+        const raw = localStorage.getItem(key);
+        return raw ? (JSON.parse(raw) as SaveGame) : null;
+      },
+      { key: SAVE_STORAGE_KEY },
+    );
+  const readSave = async () => {
+    const stored = await sourceSnapshot();
+    if (!stored) throw new Error('Expected persisted disposable Adventure');
+    return stored;
+  };
+  // Inject once into this freshly isolated test context, never on reload or destination.
+  await page.goto(origin + '/?diagnostics=1');
+  await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), {
+    key: SAVE_STORAGE_KEY,
+    value: save,
+  });
+  await page.reload();
+  await tapTransferControl(page, 'TitleScene', 'Continue');
+  await waitForScene(page, meadow);
+  await waitForObject(page, meadow, 'world-player-unicorn');
+  await waitForObject(page, meadow, 'luma-valley-companion');
+  // Approach only is diagnostic; the normal native interaction advances the
+  // actual Quest Engine + DiscoveryService and persists the new milestone.
+  await movePlayer(page, meadow, 1770, 770);
+  await waitForInteractiveObject(
+    page,
+    meadow,
+    'interaction-direct-zone:interaction:quest-pack:no-finish-pond-turn',
+  );
+  await page.keyboard.press('KeyE', { delay: 120 });
+  await expect
+    .poll(
+      async () => (await readSave()).quests.byQuestId[NOVA_NO_FINISH_LINE_QUEST_ID].currentStepId,
+    )
+    .toBe(getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 2));
+  expect((await readSave()).collections.discoveryIds).toContain(NO_FINISH_POND_TURN_DISCOVERY_ID);
+
+  // Spend a food item by actual keyboard/Bag controls, not by mutating storage.
+  await page.keyboard.press('KeyI', { delay: 120 });
+  await waitForScene(page, 'InventoryScene');
+  await waitForInteractiveObject(page, 'InventoryScene', 'bag-pocket:food');
+  await tapObject(page, 'InventoryScene', 'bag-pocket:food');
+  await waitForInteractiveObject(page, 'InventoryScene', 'bag-item-tile:item:berry-bun');
+  await tapObject(page, 'InventoryScene', 'bag-item-tile:item:berry-bun');
+  await waitForInteractiveObject(page, 'InventoryScene', 'bag-eat-button:item:berry-bun');
+  await tapObject(page, 'InventoryScene', 'bag-eat-button:item:berry-bun');
+  await expect
+    .poll(async () => (await readSave()).inventory.itemQuantities['item:berry-bun'])
+    .toBe(2);
+  await page.goto(origin + '/?diagnostics=1');
+  await openTransfer(page);
+  const source = await readSave();
+  const downloadEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download adventure' }).click();
+  const download = await downloadEvent;
+  expect(download.suggestedFilename()).toBe('everhorn-adventure.json');
+  const path = await download.path();
+  const file = JSON.parse(await readFile(path, 'utf8')) as { save: SaveGame };
+  const progression = (state: SaveGame) => ({
+    profile: state.profile,
+    inventory: state.inventory,
+    relationships: state.relationships,
+    quests: state.quests,
+    flags: state.world.flags,
+    activities: state.activities,
+    collections: state.collections,
+    home: state.home,
+    storyReading: state.storyReading,
+  });
+  expect(progression(file.save)).toEqual(progression(source));
+  expect(getValleyLightsProgress(file.save).chapter).toBe(4);
+  await page.goto(destination + '/?diagnostics=1');
+  expect(await sourceSnapshot()).toBeNull();
+  await openTransfer(page);
+  const chooser = page.getByLabel('Choose adventure file');
+  await chooser.setInputFiles(path);
+  await expect(page.getByRole('dialog')).toContainText('Transfer rehearsal Comet');
+  await expect(page.getByRole('dialog')).toContainText('Rainbow Meadow');
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  expect(await sourceSnapshot()).toBeNull();
+  await tapTransferControl(page, 'SettingsScene', 'settings-row-transfer');
+  await chooser.setInputFiles(path);
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.getByRole('button', { name: 'Import adventure' }).click(),
+  ]);
+  await waitForScene(page, 'TitleScene');
+  expect(progression(await readSave())).toEqual(progression(file.save));
+  for (let round = 0; round < 2; round++) {
+    if (round) await page.reload();
+    await tapTransferControl(page, 'TitleScene', 'Continue');
+    await waitForScene(page, meadow);
+    await waitForObject(page, meadow, 'luma-valley-companion');
+    await waitForObject(page, meadow, 'wp11-story:no-finish-picnic-turn');
+    const continued = await readSave();
+    expect(progression(continued)).toEqual(progression(file.save));
+    expect(getValleyLightsProgress(continued).chapter).toBe(4);
+  }
+  // Original origin retains its independent checkpoint and remains playable.
+  await page.goto(origin + '/?diagnostics=1');
+  await tapTransferControl(page, 'TitleScene', 'Continue');
+  await waitForScene(page, meadow);
+  await waitForObject(page, meadow, 'luma-valley-companion');
+  expect(progression(await readSave())).toEqual(progression(source));
 });
