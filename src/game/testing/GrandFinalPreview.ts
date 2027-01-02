@@ -1,9 +1,13 @@
 import { GRAND_FINAL_RACE_ID } from '../../content/r65RaceExpansion';
 import { MINI_GAME_IDS } from '../minigames/MiniGameCatalogue';
 import { createMiniGameSession, miniGameSceneData } from '../minigames/MiniGameSession';
-import { GRAND_PRIX_LENGTH } from '../racing/GrandFinalKart';
+import { GRAND_PRIX_BOOSTS, GRAND_PRIX_LENGTH } from '../racing/GrandFinalKart';
 import { applyGrandFinalInvitation } from '../racing/GrandFinalProgression';
-import { createGrandFinalRun, type GrandFinalRun } from '../racing/GrandFinalRun';
+import {
+  createGrandFinalRun,
+  GRAND_FINAL_LAND_LENGTH,
+  type GrandFinalRun,
+} from '../racing/GrandFinalRun';
 import { getRiderTrailKey, RACE_HUB_CUPS } from '../racing/RaceHubCups';
 import { recordCupTrail } from '../racing/RainbowCupPoints';
 import { SaveService } from '../save/SaveService';
@@ -61,4 +65,47 @@ export function grandFinalPreview(place: number) {
       }),
     ),
   };
+}
+
+/** Diagnostic sandbox fixture only; the caller gates this to development/preview
+ * diagnostics and a sandbox session. Let real gameplay cross the changeover or
+ * boost, instead of substituting a fake render or writing an Adventure save. */
+export function grandFinalDiagnosticRun(initial: GrandFinalRun, fixture: unknown): GrandFinalRun {
+  if (fixture === 'near-surf-changeover' && !initial.practiceKartOnly) {
+    return {
+      ...initial,
+      elapsedSeconds: 72,
+      racers: initial.racers.map((racer, index) => ({
+        ...racer,
+        run: {
+          ...racer.run,
+          movement: { ...racer.run.movement, progress: GRAND_FINAL_LAND_LENGTH - 45 - index * 10 },
+        },
+      })),
+    };
+  }
+  if (
+    (fixture === 'near-kart-pad' || fixture === 'near-kart-pad-miss') &&
+    initial.practiceKartOnly
+  ) {
+    const strip = GRAND_PRIX_BOOSTS[0];
+    return {
+      ...initial,
+      racers: initial.racers.map((racer, index) => ({
+        ...racer,
+        kart: {
+          ...racer.kart,
+          progress: strip.start - 240 - index * 85,
+          lateral:
+            index === 0
+              ? fixture === 'near-kart-pad'
+                ? strip.lane + 0.08
+                : -strip.lane
+              : racer.kart.lateral,
+          speed: 400,
+        },
+      })),
+    };
+  }
+  return initial;
 }

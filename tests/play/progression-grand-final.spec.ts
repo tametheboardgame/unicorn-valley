@@ -907,3 +907,151 @@ test('PT-20 Grand Final kart practice steers with A/D and arrow keys without jum
   await page.keyboard.press('Escape');
   await expect.poll(instruction).toBe('Paused');
 });
+
+async function startFinalRenderingFixture(page: Page, fixture: string, kartOnly = false) {
+  await startDiagnosticScene(
+    page,
+    'GrandFinalRaceScene',
+    miniGameSceneData(
+      createMiniGameSession({
+        gameId: MINI_GAME_IDS.rainbowRunRacing,
+        variantId: GRAND_FINAL_RACE_ID,
+        source: 'just-games',
+        returnTarget: { sceneKey: 'TitleScene', mode: 'start' },
+      }),
+      { kartOnly, diagnosticFixture: fixture },
+    ),
+  );
+}
+
+test('PT-49 native changeover uses the same board contact for every Final surfer', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(100_000);
+  const race = 'GrandFinalRaceScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Board reviewer');
+  await page.addInitScript(
+    ({ key, seed }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(seed));
+    },
+    { key: SAVE_STORAGE_KEY, seed: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+  await startFinalRenderingFixture(page, 'near-surf-changeover');
+  const read = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === race)?.objects ?? [];
+  const instruction = async () =>
+    (await read()).find((o) => o.name === 'grand-final-instruction')?.text ?? '';
+  await waitForNamedObject(page, race, 'grand-final-racer:player');
+  expect(
+    (await read()).filter((o) => o.name.startsWith('grand-final-surf-board:') && o.visible),
+  ).toHaveLength(0);
+  await page.keyboard.down('KeyD');
+  try {
+    await expect
+      .poll(async () => (await read()).find((o) => o.name === 'grand-final-discipline')?.text, {
+        timeout: 25_000,
+      })
+      .toContain('Ocean Crossing');
+    await expect
+      .poll(
+        async () =>
+          (await read()).filter((o) => o.name.startsWith('grand-final-surf-board:') && o.visible)
+            .length,
+        { timeout: 10_000 },
+      )
+      .toBe(4);
+    const verifyContact = async () => {
+      const objects = await read();
+      for (const board of objects.filter((o) => o.name.startsWith('grand-final-surf-board:'))) {
+        const id = board.name.slice('grand-final-surf-board:'.length);
+        const rider = objects.find((o) => o.name === `grand-final-racer:${id}`)!;
+        expect(board.visible, id).toBe(rider.visible);
+        if (!board.visible) continue;
+        expect(Math.hypot(board.x - rider.x, board.y - rider.y), id).toBeCloseTo(7, 4);
+        expect(
+          (rider as typeof rider & { depth: number }).depth -
+            (board as typeof board & { depth: number }).depth,
+          id,
+        ).toBeCloseTo(0.1, 4);
+      }
+    };
+    await verifyContact();
+    await page.screenshot({ path: testInfo.outputPath('grand-final-shared-surf-boards.png') });
+    // Native W from a real wave-crest window uses the actual surfing solver. If a
+    // software-rendered frame misses the exact timing, observe the next crest.
+    let jumped = false;
+    for (let attempt = 0; attempt < 3 && !jumped; attempt++) {
+      await expect
+        .poll(instruction, { timeout: 20_000, intervals: [50, 75, 100] })
+        .toContain('Wave crest');
+      await page.keyboard.press('KeyW', { delay: 35 });
+      try {
+        await expect
+          .poll(instruction, { timeout: 2500, intervals: [25, 50] })
+          .toMatch(/Land smoothly|airborne trick|Smooth crest landing/);
+        jumped = true;
+      } catch {
+        /* wait for the next genuine crest */
+      }
+    }
+    expect(jumped).toBe(true);
+    await verifyContact();
+    await page.screenshot({ path: testInfo.outputPath('grand-final-native-surf-jump.png') });
+  } finally {
+    await page.keyboard.up('KeyD');
+  }
+  await page.keyboard.press('Escape');
+  await expect.poll(instruction).toBe('Paused');
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
+});
+
+test('PT-50 real Grand Prix pad follows the lane, boosts on hit and not on miss', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(100_000);
+  const race = 'GrandFinalRaceScene';
+  const save = createQualifiedGrandFinalSave(GRAND_FINAL_VENUE_LOCATION_ID, 'Pad reviewer');
+  await page.addInitScript(
+    ({ key, seed }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(seed));
+    },
+    { key: SAVE_STORAGE_KEY, seed: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  const before = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+  const read = async () =>
+    (await getDiagnosticSnapshot(page)).scenes.find((s) => s.key === race)?.objects ?? [];
+  const instruction = async () =>
+    (await read()).find((o) => o.name === 'grand-final-instruction')?.text ?? '';
+  await startFinalRenderingFixture(page, 'near-kart-pad', true);
+  await waitForNamedObject(page, race, 'grand-final-kart:player');
+  expect(
+    (await read()).filter((o) => o.name.startsWith('grand-final-surf-board:') && o.visible),
+  ).toHaveLength(0);
+  await page.screenshot({ path: testInfo.outputPath('grand-final-curved-boost-pad.png') });
+  // Kart auto-accelerates onto the existing strip, with no injected boost flag.
+  await expect.poll(instruction, { timeout: 20_000, intervals: [50, 100] }).toBe('BOOST!');
+  await page.screenshot({ path: testInfo.outputPath('grand-final-real-boost-hit.png') });
+  await expect.poll(instruction, { timeout: 12_000 }).not.toBe('BOOST!');
+  await startDiagnosticScene(page, 'TitleScene');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-just-games');
+  await startFinalRenderingFixture(page, 'near-kart-pad-miss', true);
+  await waitForNamedObject(page, race, 'grand-final-kart:player');
+  await expect
+    .poll(
+      async () => {
+        const objects = await read();
+        expect(objects.find((o) => o.name === 'grand-final-instruction')?.text).not.toBe('BOOST!');
+        const time = objects.find((o) => o.name === 'grand-final-time')?.text ?? '0:00';
+        const [minutes, seconds] = time.split(':').map(Number);
+        return minutes * 60 + seconds;
+      },
+      { timeout: 20_000, intervals: [50, 100] },
+    )
+    .toBeGreaterThanOrEqual(3);
+  expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
+});

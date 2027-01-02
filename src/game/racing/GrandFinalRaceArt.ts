@@ -1,11 +1,7 @@
-import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
-import { KIT, type parts, preparePart } from '../visual/VisualTighteningManager';
+import type Phaser from 'phaser';
 import { CRYSTAL_CASCADE_RACE_ID } from '../../content/r5RaceIds';
 import { MOONCAP_TRAIL_RACE_ID, PETAL_PARADE_RACE_ID } from '../../content/r65RaceExpansion';
-import { paintStrip } from './RaceTrack';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
-import { RACE_REGIONS, raceViewKey, raceSign } from './RaceInterface';
-import type Phaser from 'phaser';
 import type { UnicartStyle } from '../economy/ChampionshipVillageShopService';
 import { createFrontFacingUnicornPortrait } from '../player/FrontUnicornPortrait';
 import { getPaintedUnicornArt } from '../player/PaintedUnicornRuntime';
@@ -19,15 +15,19 @@ import {
   type UnicornAppearance,
 } from '../player/UnicornAppearance';
 import type { UnicornAppearancePalette } from '../player/UnicornAppearanceRenderer';
+import { createPaintedCanvasTexture } from '../visual/PaintedCanvasTexture';
+import { KIT, type parts, preparePart } from '../visual/VisualTighteningManager';
 import {
   GRAND_PRIX_BOOSTS,
-  GRAND_PRIX_LENGTH,
-  KART_NEAR_Y,
-  KART_HORIZON_Y,
   GRAND_PRIX_HAZARDS,
-  type KartMotion,
+  GRAND_PRIX_LENGTH,
+  KART_HORIZON_Y,
+  KART_NEAR_Y,
+  KART_ROAD_SEGMENT_LENGTH,
   KART_VIEW_DISTANCE,
+  type KartMotion,
   kartPuddleWidth,
+  projectKartBoostStrip,
   projectKartRoad,
 } from './GrandFinalKart';
 import {
@@ -43,6 +43,8 @@ import {
   LAND_DUCK_GATES,
   sampleGrandFinalLand,
 } from './GrandFinalTerrain';
+import { RACE_REGIONS, raceSign, raceViewKey } from './RaceInterface';
+import { paintStrip } from './RaceTrack';
 import { sampleSurfSurface } from './SurfWave';
 
 type Point = { x: number; y: number };
@@ -745,7 +747,7 @@ export function drawGrandPrixRoad(
       );
     }
   }
-  const step = 70;
+  const step = KART_ROAD_SEGMENT_LENGTH;
   const start = Math.floor(camera.progress / step) * step;
   for (let p = start + Math.ceil(KART_VIEW_DISTANCE / step) * step; p >= start - step; p -= step) {
     const near = Math.max(camera.progress, p),
@@ -828,24 +830,20 @@ export function drawGrandPrixRoad(
     }
   }
   for (const strip of GRAND_PRIX_BOOSTS) {
-    if (strip.end < camera.progress || strip.start > camera.progress + KART_VIEW_DISTANCE) continue;
-    const near = Math.max(camera.progress, strip.start);
-    const far = strip.end;
-    roadBand(
-      g,
-      camera,
-      near,
-      far,
-      strip.lane - strip.halfWidth,
-      strip.lane + strip.halfWidth,
-      0x62d6ce,
-    );
-    for (let p = strip.start; p < strip.end - 35; p += 72) {
-      if (p < camera.progress) continue;
-      const a = projectKartRoad(camera, p, strip.lane - 0.15);
-      const b = projectKartRoad(camera, p, strip.lane + 0.15);
-      const tip = projectKartRoad(camera, p + 52, strip.lane);
-      g.fillStyle(0xf8f0bd).fillTriangle(a.x, a.y, b.x, b.y, tip.x, tip.y);
+    const projection = projectKartBoostStrip(camera, strip);
+    if (!projection) continue;
+    const { sections, arrows } = projection;
+    // One continuous polygon with curved, sampled boundaries rather than a
+    // chord between only the strip's endpoints. Match the real boost lane exactly.
+    g.fillStyle(0x62d6ce).beginPath().moveTo(sections[0].left.x, sections[0].left.y);
+    for (const { left } of sections.slice(1)) g.lineTo(left.x, left.y);
+    for (let i = sections.length - 1; i >= 0; i--) {
+      const { right } = sections[i];
+      g.lineTo(right.x, right.y);
+    }
+    g.closePath().fillPath();
+    for (const { left, right, tip } of arrows) {
+      g.fillStyle(0xf8f0bd).fillTriangle(left.x, left.y, right.x, right.y, tip.x, tip.y);
     }
   }
   for (const hazard of GRAND_PRIX_HAZARDS) {

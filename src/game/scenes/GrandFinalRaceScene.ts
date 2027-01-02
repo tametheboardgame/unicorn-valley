@@ -60,9 +60,10 @@ import {
   RACE_REGIONS,
   raceResult,
 } from '../racing/RaceInterface';
+import { createSurfBoard, positionSurfBoard } from '../racing/SurfRaceArt';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import type { SaveService } from '../save/SaveService';
-import { grandFinalPreview } from '../testing/GrandFinalPreview';
+import { grandFinalDiagnosticRun, grandFinalPreview } from '../testing/GrandFinalPreview';
 import { createCharacterNameTag, positionCharacterNameTag } from '../ui/CharacterNameTag';
 import { createUiActionHitTarget, createUiText } from '../ui/UiPrimitives';
 import { loadRaceKit } from '../visual/VisualTighteningManager';
@@ -107,6 +108,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
   private cars!: Phaser.GameObjects.Graphics;
   private sprites: Phaser.GameObjects.Sprite[] = [];
   private kartSprites: Phaser.GameObjects.Image[] = [];
+  private surfBoards: Phaser.GameObjects.Graphics[] = [];
   private racerLabels: ReturnType<typeof createCharacterNameTag>[] = [];
   private hud!: ReturnType<typeof createRaceHud>;
   private title!: Text;
@@ -166,11 +168,11 @@ export class GrandFinalRaceScene extends Phaser.Scene {
 
   public create(data: unknown): void {
     const place = (data as { previewPlace?: number } | null)?.previewPlace;
-    const preview =
-      place &&
-      [1, 2, 3, 4].includes(place) &&
+    const diagnosticsPreview =
       (import.meta.env.DEV || isPagesPreviewHost(location.hostname)) &&
-      new URLSearchParams(location.search).get('diagnostics') === '1'
+      new URLSearchParams(location.search).get('diagnostics') === '1';
+    const preview =
+      place && [1, 2, 3, 4].includes(place) && diagnosticsPreview
         ? grandFinalPreview(place)
         : undefined;
     const session = readMiniGameSession(preview?.data ?? data);
@@ -203,7 +205,17 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     );
     this.playerName = loaded.status === 'loaded' ? (loaded.save.profile.name ?? 'You') : 'You';
     this.tint = colourValue(BODY_COLOURS, appearance.bodyColour);
-    this.run = preview?.run ?? createGrandFinalRun(this.playerName, this.tint, this.kartOnly);
+    const initialRun = createGrandFinalRun(this.playerName, this.tint, this.kartOnly);
+    // Playwright drives a real built client on loopback. This is a local
+    // diagnostic sandbox only; live Adventure and production never use it.
+    const localDiagnostics =
+      ['127.0.0.1', 'localhost'].includes(location.hostname) &&
+      new URLSearchParams(location.search).get('diagnostics') === '1';
+    const fixture =
+      (diagnosticsPreview || localDiagnostics) && session.sideEffectPolicy === 'sandbox'
+        ? (data as { diagnosticFixture?: string } | null)?.diagnosticFixture
+        : undefined;
+    this.run = preview?.run ?? grandFinalDiagnosticRun(initialRun, fixture);
     this.stage = this.run.racers[0].discipline;
     this.paused = false;
     this.countdown = 3;
@@ -245,6 +257,13 @@ export class GrandFinalRaceScene extends Phaser.Scene {
         .setDisplaySize(168, 136)
         .setDepth(8 + index)
         .setName(`grand-final-racer:${racer.id}`),
+    );
+    this.surfBoards = this.run.racers.map((racer, index) =>
+      createSurfBoard(
+        this,
+        index === 0 ? 0xffc96b : racer.tint,
+        `grand-final-surf-board:${racer.id}`,
+      ).setVisible(false),
     );
     this.kartSprites = this.run.racers.map((racer, index) => {
       const look =
@@ -717,6 +736,7 @@ export class GrandFinalRaceScene extends Phaser.Scene {
     this.crowd.begin();
     this.cars.clear();
     for (const kart of this.kartSprites) kart.setVisible(false);
+    for (const board of this.surfBoards) board.setVisible(false);
     const showStart = this.stage === 'gallop' && player.run.movement.progress < 490;
     this.startLabel.setVisible(showStart);
     if (showStart) this.startLabel.setPosition(300 - player.run.movement.progress, 298);
@@ -823,19 +843,11 @@ export class GrandFinalRaceScene extends Phaser.Scene {
       const dx = Math.cos(incline),
         dy = Math.sin(incline);
       if (this.stage === 'surf') {
-        for (const [offset, width, colour] of [
-          [11, 16, 0x183653],
-          [7, 12, 0xffe5a1],
-          [5, 7, racer.tint],
-        ] as const) {
-          this.cars
-            .lineStyle(width, colour)
-            .beginPath()
-            .moveTo(x - dx * 72, y - dy * 72 + offset)
-            .lineTo(x + dx * 57, y + dy * 57 + offset)
-            .lineTo(x + dx * 76 + dy * 7, y + dy * 76 + offset - dx * 7)
-            .strokePath();
-        }
+        // Use exactly the ordinary Beach Cup board shape, player/NPC tints,
+        // rotation and depth-relative foot contact. Keep the finale spray.
+        const board = this.surfBoards[index];
+        positionSurfBoard(board, sprite);
+        board.setVisible(true);
         if (movement.grounded)
           for (let j = 0; j < 11; j++) {
             const wave = (this.run.elapsedSeconds * 3 + j * 0.39) % 1;
