@@ -54,11 +54,19 @@ export async function pointAtFirefly(page: Page) {
   const target = snapshot.scenes
     .find(({ key }) => key === 'FireflyLanternScene')
     ?.objects.find(({ name, visible }) => name === 'firefly-lantern-target' && visible);
-  const bounds = await page.locator('#game-container canvas').boundingBox();
-  if (!target || !bounds) throw new Error('Missing visible firefly or canvas');
+  const canvas = page.locator('#game-container canvas');
+  const bounds = await canvas.boundingBox();
+  // Lantern adapts Phaser's logical canvas to portrait. The root diagnostic
+  // width/height report the startup config (1280×720), not the resized canvas.
+  const logical = await canvas.evaluate((element: HTMLCanvasElement) => ({
+    width: element.width,
+    height: element.height,
+  }));
+  if (!target || !bounds || !logical.width || !logical.height)
+    throw new Error('Missing visible firefly or canvas');
   return {
-    x: bounds.x + (target.x / snapshot.width) * bounds.width,
-    y: bounds.y + (target.y / snapshot.height) * bounds.height,
+    x: bounds.x + (target.x / logical.width) * bounds.width,
+    y: bounds.y + (target.y / logical.height) * bounds.height,
   };
 }
 
