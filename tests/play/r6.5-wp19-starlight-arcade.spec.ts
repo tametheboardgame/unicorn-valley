@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { LUMA_COMPANION_HATCHED_FLAG } from '../../src/content/r4EggArc';
 import { getDailyArcadePrizes } from '../../src/content/starlightArcadePrizes';
@@ -16,6 +17,7 @@ import {
   STARLIGHT_ARCADE_CABINETS,
   STARLIGHT_ARCADE_EXIT,
   STARLIGHT_ARCADE_STAIRS,
+  STARLIGHT_ARCADE_UPPER_FLOOR_FLAG,
   STARLIGHT_ARCADE_VENDING,
   STARLIGHT_GOLF_HOLES,
   STARLIGHT_GOLF_VISITORS,
@@ -30,12 +32,6 @@ import {
 } from '../../src/game/world/StarlightBeachMap';
 import { arcadeCanvas } from '../support/arcadeCanvas';
 import {
-  traceExtendedVoice,
-  expectExtendedVoiceStopped,
-  extendedVoiceCount,
-} from '../support/extendedVoice';
-import { readFileSync } from 'node:fs';
-import {
   clickNamedObject,
   type DiagnosticSceneSnapshot,
   getDiagnosticSnapshot,
@@ -44,6 +40,11 @@ import {
   waitForReadySceneSnapshot,
   waitForScene,
 } from '../support/browserDiagnostics';
+import {
+  expectExtendedVoiceStopped,
+  extendedVoiceCount,
+  traceExtendedVoice,
+} from '../support/extendedVoice';
 
 import { type BrowserDiagnosticsApi, movePlayer, tapWorldPoint } from '../support/starlightWorld';
 
@@ -60,7 +61,11 @@ test.describe('Starlight Arcade touch play', () => {
     return current ?? read(await waitForReadySceneSnapshot(page, scene, name));
   }
 
-  async function enterArcadeFromBeach(page: Page, portrait = false): Promise<void> {
+  async function enterArcadeFromBeach(
+    page: Page,
+    portrait = false,
+    floor: 'ground' | 'upper' = 'ground',
+  ): Promise<void> {
     const beach = 'StarlightBeachScene';
     if (portrait) {
       await page.getByRole('button', { name: /^Continue\b/ }).tap();
@@ -72,7 +77,11 @@ test.describe('Starlight Arcade touch play', () => {
     await movePlayer(page, beach, BEACH_ARCADE_DOOR.outside.x, BEACH_ARCADE_DOOR.outside.y);
     await page.keyboard.down('ArrowUp');
     try {
-      await waitForNamedObject(page, 'StarlightArcadeScene', 'starlight-arcade-interior');
+      await waitForNamedObject(
+        page,
+        'StarlightArcadeScene',
+        floor === 'upper' ? 'starlight-arcade-upper' : 'starlight-arcade-interior',
+      );
     } finally {
       await page.keyboard.up('ArrowUp');
     }
@@ -344,6 +353,153 @@ test.describe('Starlight Arcade touch play', () => {
     }
   });
 
+  test('arcade stair flanks cannot be walked behind from either side', async ({ page }) => {
+    test.setTimeout(90_000);
+    const arcade = 'StarlightArcadeScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Arcade stairs flank review';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    await page.addInitScript(({ key, seed }) => localStorage.setItem(key, JSON.stringify(seed)), {
+      key: SAVE_STORAGE_KEY,
+      seed: save,
+    });
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    const ground = STARLIGHT_ARCADE_STAIRS.ground;
+    const motion = () =>
+      page.evaluate((scene) => {
+        const api = (
+          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        return api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
+      }, arcade);
+    // Stand on clear lobby floor beside each painted rail. Hold the real
+    // movement key along that rail, not just through the centre of the back wall.
+    const flankY: number[] = [];
+    for (const sign of [-1, 1]) {
+      await movePlayer(page, arcade, ground.x + sign * 115, ground.y + 75);
+      await page.keyboard.press('ArrowUp', { delay: 1000 });
+      const stopped = await motion();
+      expect(stopped?.y).toBeLessThan(ground.y + 70);
+      flankY.push(stopped?.y ?? 0);
+      await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
+    }
+    // The whole painted flank, not merely the old 198px centre wall, is solid.
+    expect(flankY[0], 'left flank').toBeGreaterThan(ground.y - 8);
+    expect(flankY[1], 'right flank').toBeGreaterThan(ground.y - 8);
+    const front = { x: ground.x, y: ground.y + 100 };
+    await tapArcadePoint(page, front);
+    await expect
+      .poll(async () => {
+        const player = await motion();
+        return player ? Math.hypot(player.x - front.x, player.y - front.y) : Infinity;
+      })
+      .toBeLessThan(35);
+    await tapArcadePoint(page, ground);
+    await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
+  });
+
+  test('arcade remembers upstairs through Back, beach reentry and reload until deliberate descent', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    const arcade = 'StarlightArcadeScene';
+    const beach = 'StarlightBeachScene';
+    const save = createDefaultSave();
+    save.profile.name = 'Arcade floor rehearsal';
+    save.profile.currentLocationId = STARLIGHT_BEACH_LOCATION_ID;
+    save.world.flags[LUMA_COMPANION_HATCHED_FLAG] = true;
+    save.inventory.itemQuantities[SHIMMER_ITEM_ID] = 12;
+    save.activities.starlightArcade = { tickets: 25 };
+    await page.addInitScript(
+      ({ key, seed }) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(seed));
+      },
+      { key: SAVE_STORAGE_KEY, seed: save },
+    );
+    await page.goto('/?diagnostics=1');
+    await enterArcadeFromBeach(page);
+    const read = () =>
+      page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), SAVE_STORAGE_KEY);
+    const initial = await read();
+    expect(initial.world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG]).toBeUndefined();
+    const ground = STARLIGHT_ARCADE_STAIRS.ground;
+    await movePlayer(page, arcade, ground.x, ground.y + 100);
+    await tapArcadePoint(page, ground);
+    await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
+    expect((await read()).world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG]).toBe(true);
+    await waitForNamedObject(page, arcade, 'luma-valley-companion');
+
+    // These are regular adult golfers: shared canonical adult sprite size,
+    // grounded in their existing resident container, not child-sized visitors.
+    for (const visitor of STARLIGHT_GOLF_VISITORS) {
+      await movePlayer(page, arcade, visitor.approach.x, visitor.approach.y);
+      const name = `supporting-resident-sprite:${visitor.id}`;
+      await waitForNamedObject(page, arcade, name);
+      const sprite = await visibleObject(page, arcade, name);
+      expect(sprite?.displayWidth).toBeGreaterThanOrEqual(150);
+      expect(sprite?.displayHeight).toBe(109);
+      const container = await visibleObject(
+        page,
+        arcade,
+        `village-interior-resident:${visitor.id}`,
+      );
+      expect(container).toMatchObject({ x: visitor.x, y: visitor.y });
+      await page.screenshot({
+        path: test.info().outputPath(`adult-golf-${visitor.id.slice(9)}.png`),
+      });
+    }
+
+    const leaveFromUpper = async () => {
+      await page.keyboard.press('Escape', { delay: 120 });
+      await waitForNamedObject(page, beach, 'world-player-unicorn');
+      const player = await visibleObject(page, beach, 'world-player-unicorn');
+      expect(player).toMatchObject(BEACH_ARCADE_DOOR.outside);
+      expect((await read()).world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG]).toBe(true);
+    };
+    const reenter = async (floor: 'ground' | 'upper') => {
+      await page.keyboard.down('ArrowUp');
+      try {
+        await waitForNamedObject(
+          page,
+          arcade,
+          floor === 'upper' ? 'starlight-arcade-upper' : 'starlight-arcade-interior',
+        );
+      } finally {
+        await page.keyboard.up('ArrowUp');
+      }
+      await waitForNamedObject(page, arcade, 'luma-valley-companion');
+    };
+
+    await leaveFromUpper();
+    await reenter('upper');
+    // Native reload uses the usual Beach Continue checkpoint, then the physical
+    // arcade door restores its remembered floor. Never seed the flag on reload.
+    await page.reload();
+    await enterArcadeFromBeach(page, false, 'upper');
+    expect((await read()).world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG]).toBe(true);
+    await waitForNamedObject(page, arcade, 'luma-valley-companion');
+    const upper = STARLIGHT_ARCADE_STAIRS.upper;
+    await movePlayer(page, arcade, upper.x, upper.y - 85);
+    await page.keyboard.down('ArrowDown');
+    try {
+      await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
+    } finally {
+      await page.keyboard.up('ArrowDown');
+    }
+    expect((await read()).world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG]).toBeUndefined();
+    await movePlayer(page, arcade, STARLIGHT_ARCADE_EXIT.x, STARLIGHT_ARCADE_EXIT.y - 134);
+    await tapArcadePoint(page, STARLIGHT_ARCADE_EXIT);
+    await waitForNamedObject(page, beach, 'world-player-unicorn');
+    await reenter('ground');
+    const final = await read();
+    expect(final.profile.currentLocationId).toBe(STARLIGHT_BEACH_LOCATION_ID);
+    expect(final.world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG]).toBeUndefined();
+    expect(final.inventory).toEqual(initial.inventory);
+    expect(final.activities).toEqual(initial.activities);
+    expect(final.quests).toEqual(initial.quests);
+  });
+
   test('opens mini golf by touch, charges the group once and returns downstairs with Luma', async ({
     page,
   }) => {
@@ -371,19 +527,19 @@ test.describe('Starlight Arcade touch play', () => {
     const shimmer = await visibleObject(page, overlay, 'exploration-hud-overlay-shimmer-label');
     expect(balance?.y).toBeGreaterThan(shimmer?.y ?? Infinity);
     const ground = STARLIGHT_ARCADE_STAIRS.ground;
-    // The old arcade allowed the unicorn through the back of the stairs.
-    // Start on the actual adjacent floor, then hold a real arrow through that
-    // former opening; verify the body stops before the stairwell.
-    await movePlayer(page, arcade, ground.x - 292, 214);
-    await page.keyboard.press('ArrowRight', { delay: 1100 });
+    // The previous diagnostic start at y=214 was on the painted bay partition,
+    // now genuinely sealed. Start on reachable lobby floor and approach the
+    // former left-side gap with real input (the separate flank test checks both).
+    await movePlayer(page, arcade, ground.x - 115, ground.y + 75);
+    await page.keyboard.press('ArrowUp', { delay: 1000 });
     const stopped = await page.evaluate((scene) => {
       const api = (
         window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
       ).__UNICORN_VALLEY_DIAGNOSTICS__;
       return api?.arcadeSpriteMotion(scene, 'world-player-unicorn');
     }, arcade);
-    expect(stopped?.x).toBeGreaterThan(ground.x - 280);
-    expect(stopped?.x).toBeLessThan(ground.x - 99);
+    expect(stopped?.y).toBeLessThan(ground.y + 70);
+    expect(stopped?.y).toBeGreaterThan(ground.y - 8);
     await waitForNamedObject(page, arcade, 'starlight-arcade-stairs:ground');
     // Walk around the blocked stairwell to its actual front with the native
     // touchscreen, not a diagnostic reposition after the collision.
@@ -406,6 +562,18 @@ test.describe('Starlight Arcade touch play', () => {
     await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
     await waitForNamedObject(page, arcade, 'moonbeam-start-guide');
     await waitForNamedObject(page, arcade, 'luma-valley-companion');
+    const upstairsSave = await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY);
+    const beforeStairs = JSON.parse(before ?? '{}');
+    const afterStairs = JSON.parse(upstairsSave ?? '{}');
+    expect(afterStairs.world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG]).toBe(true);
+    expect(afterStairs).toEqual({
+      ...beforeStairs,
+      lastSavedAt: afterStairs.lastSavedAt,
+      world: {
+        ...beforeStairs.world,
+        flags: { ...beforeStairs.world.flags, [STARLIGHT_ARCADE_UPPER_FLOOR_FLAG]: true },
+      },
+    });
     const tee = STARLIGHT_GOLF_HOLES[0];
     await movePlayer(page, arcade, tee.x + 342, tee.y);
     const open = async () => tapArcadePoint(page, { x: tee.x + 214, y: tee.y });
@@ -416,7 +584,9 @@ test.describe('Starlight Arcade touch play', () => {
     await tap('Multiplayer · 2–10');
     await tap('10 players');
     await tap('Confirm · 10 players');
-    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(before);
+    expect(await page.evaluate((key) => localStorage.getItem(key), SAVE_STORAGE_KEY)).toBe(
+      upstairsSave,
+    );
     await tap('Pay 1 Shimmer and play');
     await tap('Putt');
     await tap('Save and exit');
@@ -427,6 +597,11 @@ test.describe('Starlight Arcade touch play', () => {
     await tap('Exit');
     await tap('Save and exit');
     await expect(page.locator('dialog')).toHaveCount(0);
+    await waitForNamedObject(page, arcade, 'starlight-arcade-upper');
+    expect(
+      JSON.parse(await page.evaluate((key) => localStorage.getItem(key) ?? '{}', SAVE_STORAGE_KEY))
+        .world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG],
+    ).toBe(true);
     const upper = STARLIGHT_ARCADE_STAIRS.upper;
     await movePlayer(page, arcade, upper.x, upper.y - 85);
     await page.keyboard.down('ArrowDown');
@@ -445,6 +620,7 @@ test.describe('Starlight Arcade touch play', () => {
       golf: { players: 10, results: [1], closed: false },
     });
     expect(after.profile.currentLocationId).toBe(STARLIGHT_BEACH_LOCATION_ID);
+    expect(after.world.flags[STARLIGHT_ARCADE_UPPER_FLOOR_FLAG]).toBeUndefined();
   });
 
   test('PT42 all six physical miniature golf greens share actual artwork and preserve round entry, with upstairs resident Talk', async ({

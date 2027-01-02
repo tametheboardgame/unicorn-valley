@@ -11,8 +11,8 @@ import { InputController } from '../input/InputController';
 import { KeyboardInputAdapter } from '../input/KeyboardInputAdapter';
 import { PointerTouchInputAdapter } from '../input/PointerTouchInputAdapter';
 import { shouldShowTouchMovementPad, TouchMovementPad } from '../input/TouchMovementPad';
-import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { createWalkInDoorTargets } from '../interaction/createWalkInDoorTargets';
+import { createWalkThroughDoorTarget } from '../interaction/createWalkThroughDoorTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { InventoryService } from '../inventory/InventoryService';
 import { preloadPaintedUnicornArt } from '../player/PaintedUnicornLoader';
@@ -439,7 +439,7 @@ export class StarlightBeachScene extends Phaser.Scene {
     this.openingArcade = true;
     try {
       await ensureSceneRegistered(this.game, 'StarlightArcadeScene');
-      if (this.scene.isActive()) this.scene.start('StarlightArcadeScene');
+      if (this.scene.isActive()) this.scene.start('StarlightArcadeScene', { fromBeach: true });
     } catch {
       if (this.scene.isActive()) {
         getWorldFeedbackPresenter(this).showGuidance(
