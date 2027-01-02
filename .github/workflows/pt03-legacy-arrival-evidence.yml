@@ -1,22 +1,203 @@
-name: PT03 sixth exact Grove gait clear lane
+name: PT03 contact face exact native and static
 on:
   push:
     branches: [agent/pt03-sixth-grove-gait-qa-20270102]
 jobs:
-  native:
+  contact-static:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c83bf55b3183199d9075433b4952735dfe794dec
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run architecture:check && npm run typecheck && npm run test && npm run build && npm run perf:budget
+  hornsmith:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
-      - run: npx playwright test tests/play/r6-wp6.18c-click-navigation-facing.spec.ts --grep 'correct gait in Firefly Grove|walking and companion checks cover every walkable'
+      - run: npx playwright test tests/play/r6-wp6.13-unicorn-creator-plus.spec.ts --grep 'Hornsmith opens on|only saves its own styles|Echo'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: actual-grove-gait-and-manifest
+          name: contact-hornsmith
+          path: playtest-artifacts
+  ordinary:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/pt03-walk-through-doors.spec.ts --grep 'Moonflower Cottage|Sunbeam bakery|lateral movement|Meadow west|Meadow north'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-ordinary
+          path: playtest-artifacts
+  hubs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/pt03-walk-through-doors.spec.ts --grep 'clubhouse|Cup|Firefly' --grep-invert 'lateral movement'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-hubs
+          path: playtest-artifacts
+  arrival:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'PT03|locked course|H4.4A walks'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-arrival
+          path: playtest-artifacts
+  cold:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/pt03-walk-through-doors.spec.ts --grep 'cold'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-cold
+          path: playtest-artifacts
+  arcade:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'stairs|upstairs|re-entry|reentry'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-arcade
+          path: playtest-artifacts
+  crystalarium:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/h6.9c-crystalarium-full-game.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-crystalarium
+          path: playtest-artifacts
+  nova:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/r6.5-wp19h4.4a-race-hub-extraction.spec.ts --grep 'Nova walks|Clover’s real route'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-nova
+          path: playtest-artifacts
+  fern:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/r6.5-wp13-cross-region-followups.spec.ts --grep 'Fern|Grove|Fireflies'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-fern
+          path: playtest-artifacts
+  gait:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/r6-wp6.18c-click-navigation-facing.spec.ts --grep 'correct gait in Firefly Grove'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-gait
+          path: playtest-artifacts
+  gorge:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b385ffac9892a61d5f0662727247518e8efeca8d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/r6.5-wp19h6.3-meadow-gorge.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-gorge
           path: playtest-artifacts
