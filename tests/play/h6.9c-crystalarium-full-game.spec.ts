@@ -5,11 +5,21 @@ import {
   type CrystalariumFullState,
 } from '../../src/game/minigames/crystalarium/CrystalariumFullRules';
 import { readCrystalariumPotion } from '../../src/game/minigames/crystalarium/CrystalariumPotionRules';
-import { CRYSTAL_BROOK_CRYSTALARIUM_NURSERY } from '../../src/game/world/CrystalBrookMap';
+import {
+  CRYSTAL_GROTTO_OPEN_FLAG,
+  CRYSTAL_GROTTO_CHAMBER_DISCOVERY_ID,
+  ECHO_CRYSTAL_SONG_QUEST_ID,
+} from '../../src/content/r6CrystalBrookDepthContent';
+import { getQuestStepId } from '../../src/game/quests/QuestEngine';
+import {
+  CRYSTAL_BROOK_GROTTO_THRESHOLD,
+  CRYSTAL_BROOK_CRYSTALARIUM_NURSERY,
+} from '../../src/game/world/CrystalBrookMap';
 import {
   CRYSTAL_GROTTO_MAP,
   CRYSTALARIUM_TABLE,
   CRYSTALARIUM_TABLE_APPROACH,
+  GROTTO_EXIT,
 } from '../../src/game/world/MicroLocationTraversalMaps';
 import {
   clickNamedObject,
@@ -440,61 +450,136 @@ test('H6.9C10 an offered pattern survives leaving and restarting Just Games', as
   expect(await page.evaluate(() => localStorage.getItem('unicorn-valley.save'))).toBeNull();
 });
 
-test('H6.9C Crystal Brook nursery saves world progress and returns without reopening the Grotto', async ({
+test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the sole Grotto table', async ({
   page,
 }) => {
-  await page.addInitScript(({ key, save }) => localStorage.setItem(key, JSON.stringify(save)), {
-    key: 'unicorn-valley.save',
-    save: createDefaultSave('2026-10-24T11:00:00.000Z'),
-  });
+  test.setTimeout(90_000);
+  const brook = 'CrystalBrookScene';
+  const grotto = 'CrystalGrottoScene';
+  const fixture = createDefaultSave('2026-10-24T11:00:00.000Z');
+  fixture.quests.byQuestId[ECHO_CRYSTAL_SONG_QUEST_ID] = {
+    status: 'active',
+    currentStepId: getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 1),
+    completedAt: null,
+  };
+  fixture.collections.discoveryIds.push(CRYSTAL_GROTTO_CHAMBER_DISCOVERY_ID);
+  fixture.activities.crystalarium = { ...createCrystalariumFullState(), completed: 1 };
+  await page.addInitScript(
+    ({ key, save }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(save));
+    },
+    { key: 'unicorn-valley.save', save: fixture },
+  );
   await openDiagnostics(page, '/?scene=brook&diagnostics=1');
-  await waitForScene(page, 'CrystalBrookScene');
+  await waitForScene(page, brook);
+  await waitForNamedObject(page, brook, 'brook-depth:crystalarium-garden');
   await setArcadeSpritePosition(
     page,
-    'CrystalBrookScene',
+    brook,
     'world-player-unicorn',
     CRYSTAL_BROOK_CRYSTALARIUM_NURSERY.x,
-    CRYSTAL_BROOK_CRYSTALARIUM_NURSERY.y + 50,
+    CRYSTAL_BROOK_CRYSTALARIUM_NURSERY.y + 106,
   );
+  expect(
+    (await getDiagnosticSnapshot(page)).scenes
+      .find(({ key }) => key === brook)
+      ?.objects.some(({ name }) => name === 'brook-depth:crystalarium-nursery'),
+  ).toBe(false);
+  await page.keyboard.press('KeyE');
+  expect((await getDiagnosticSnapshot(page)).activeScenes).not.toContain(SCENE);
+  const door = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', door.x, door.y - 65);
   await expect
-    .poll(async () => {
-      const snapshot = await getDiagnosticSnapshot(page);
-      return snapshot.scenes
-        .find((s) => s.key === 'CrystalBrookScene')
-        ?.objects.find((o) => o.name === 'exploration-tablet-hint' && o.visible)?.text;
-    })
-    .toBe('Crystalarium Nursery');
-
-  // This scenario verifies world save/return, not the novice lesson; first-time
-  // world guidance is checked independently and cannot be bypassed in production.
-  await page.evaluate(() =>
-    localStorage.setItem('unicorn-valley:crystalarium:guide:world:v1', 'seen'),
-  );
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === brook)
+          ?.objects.find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+    )
+    .toBe('Go inside');
+  await page.keyboard.press('KeyE');
+  await waitForScene(page, grotto);
+  const table = CRYSTALARIUM_TABLE_APPROACH;
+  await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', table.x, table.y);
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === grotto)
+          ?.objects.find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+    )
+    .toBe('Make an offering');
   await page.keyboard.press('KeyE');
   await waitForNamedObject(page, SCENE, 'crystalarium-full-cell:0');
-  await clickNamedObject(page, SCENE, 'crystalarium-full-cell:0');
-  await clickNamedObject(page, SCENE, 'crystalarium-full-cell:1');
-  await clickNamedObject(page, SCENE, 'crystalarium-full-offer');
-
-  const save = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}'),
+  const readSave = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}'));
+  await expect
+    .poll(async () => (await readSave()).world.flags[CRYSTAL_GROTTO_OPEN_FLAG])
+    .toBe(true);
+  expect((await readSave()).activities.crystalarium.completed).toBe(1);
+  expect((await readSave()).quests.byQuestId[ECHO_CRYSTAL_SONG_QUEST_ID].currentStepId).toBe(
+    getQuestStepId(ECHO_CRYSTAL_SONG_QUEST_ID, 3),
   );
-  expect(save.activities.crystalarium.completed).toBe(1);
-  expect(save.world.flags['flag:r6-crystal-grotto-open']).not.toBe(true);
   expect(
     await page.evaluate(() => localStorage.getItem('unicorn-valley:just-games:crystalarium:v1')),
   ).toBeNull();
-
   await clickNamedObject(page, SCENE, 'crystalarium-full-exit');
-  await waitForScene(page, 'CrystalBrookScene');
+  await waitForScene(page, grotto);
+  await waitForNamedObject(page, grotto, 'supporting-resident:resident:echo');
+  await setArcadeSpritePosition(
+    page,
+    grotto,
+    'world-player-unicorn',
+    GROTTO_EXIT.approachPosition.x,
+    GROTTO_EXIT.approachPosition.y,
+  );
+  await page.keyboard.press('KeyE');
+  await waitForScene(page, brook);
+  await page.reload();
+  await waitForScene(page, brook);
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', door.x, door.y - 65);
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === brook)
+          ?.objects.find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+    )
+    .toBe('Go inside');
+  await page.keyboard.press('KeyE');
+  await waitForScene(page, grotto);
+  await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', table.x, table.y);
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === grotto)
+          ?.objects.find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+    )
+    .toBe('Play Crystalarium');
+  await page.keyboard.press('KeyE');
+  await waitForNamedObject(page, SCENE, 'crystalarium-full-cell:0');
+  expect((await readSave()).activities.crystalarium.completed).toBe(1);
+  await clickNamedObject(page, SCENE, 'crystalarium-full-exit');
+  await waitForScene(page, grotto);
 });
 
 test('H6.9C6 Crystal Grotto table blocks movement and launches and saves the game', async ({
   page,
 }) => {
+  const fixture = createDefaultSave('2026-10-27T12:00:00.000Z');
+  fixture.world.flags[CRYSTAL_GROTTO_OPEN_FLAG] = true;
   await page.addInitScript(({ key, save }) => localStorage.setItem(key, JSON.stringify(save)), {
     key: 'unicorn-valley.save',
-    save: createDefaultSave('2026-10-27T12:00:00.000Z'),
+    save: fixture,
   });
   await openDiagnostics(page);
   await page.evaluate(() => {
@@ -551,7 +636,7 @@ test('H6.9C6 Crystal Grotto table blocks movement and launches and saves the gam
     JSON.parse(localStorage.getItem('unicorn-valley.save') ?? '{}'),
   );
   expect(save.activities.crystalarium.completed).toBe(1);
-  expect(save.world.flags['flag:r6-crystal-grotto-open']).not.toBe(true);
+  expect(save.world.flags['flag:r6-crystal-grotto-open']).toBe(true);
   await clickNamedObject(page, SCENE, 'crystalarium-full-exit');
   await waitForScene(page, 'CrystalGrottoScene');
   expect(

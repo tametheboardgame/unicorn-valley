@@ -11,7 +11,6 @@ import { getBrowserMagicalWeatherService } from '../atmosphere/MagicalWeatherSer
 import type { InteractionActionKind, InteractionTarget } from '../interaction/InteractionTarget';
 import { getSceneInteractionRegistry } from '../interaction/SceneInteractionRegistry';
 import { getWalkableWorldPlayer } from '../player/PlayerEntity';
-import { launchMiniGame } from '../minigames/MiniGameLauncher';
 import { getGrottoGateAccess } from '../minigames/crystalarium/CrystalariumGrottoGate';
 import { getBrowserQuestEngine } from '../quests/browserQuestEngine';
 import { getBrowserSaveService } from '../save/browserSaveService';
@@ -22,7 +21,6 @@ import {
   CRYSTAL_BROOK_CRYSTALARIUM_NURSERY,
   CRYSTAL_BROOK_PEBBLE_STACK,
   BROOK_POOL_APPROACH,
-  BROOK_NURSERY_APPROACH,
   CRYSTAL_BROOK_REFLECTION_POOL,
   CRYSTAL_BROOK_SHALLOW_RIPPLE,
   CRYSTAL_BROOK_SHELL_SPARKLE,
@@ -67,14 +65,6 @@ interface BrookDepthState {
 
 const REGISTRY_OWNER = 'crystal-brook-depth';
 const INTERACTIONS: readonly BrookInteractionDefinition[] = [
-  {
-    id: 'crystalarium-nursery',
-    label: 'Crystalarium Nursery',
-    actionLabel: 'Play Crystalarium',
-    actionKind: 'interact',
-    position: CRYSTAL_BROOK_CRYSTALARIUM_NURSERY,
-    radius: 160,
-  },
   {
     id: 'crystal-grotto',
     label: 'Crystal Grotto',
@@ -240,24 +230,18 @@ export class CrystalBrookDepthWorldManager {
       label: definition.label,
       actionLabel:
         definition.id === 'crystal-grotto'
-          ? this.story.isGrottoOpen()
+          ? this.story.canEnterGrotto()
             ? 'Go inside'
-            : this.story.isOfferingReady()
-              ? 'Make an offering'
-              : 'Listen at the sealed arch'
+            : 'Listen at the sealed arch'
           : definition.actionLabel,
       actionKind:
-        definition.id === 'crystal-grotto' && !this.story.isGrottoOpen()
+        definition.id === 'crystal-grotto' && !this.story.canEnterGrotto()
           ? 'interact'
           : definition.actionKind,
       position: definition.position,
       ...(definition.id === 'reflection-pool' && {
         approachPosition: BROOK_POOL_APPROACH,
         directArea: { width: 286, height: 135 },
-      }),
-      ...(definition.id === 'crystalarium-nursery' && {
-        approachPosition: BROOK_NURSERY_APPROACH,
-        directArea: { width: 252, height: 130, offsetY: -12 },
       }),
       // Tap the painted cascade, but walk to its west bank. A direct route
       // towards the centre ends inside the existing upstream collider.
@@ -280,39 +264,13 @@ export class CrystalBrookDepthWorldManager {
 
   private activate(state: BrookDepthState, definition: BrookInteractionDefinition): void {
     switch (definition.id) {
-      case 'crystalarium-nursery':
-        void launchMiniGame(state.scene, {
-          gameId: 'crystalarium',
-          variantId: 'resonance-patterns',
-          source: 'world',
-          worldContext: {
-            locationId: 'crystal-brook',
-            interactionId: 'crystalarium-nursery',
-          },
-        }).catch(() => {
-          this.showFeedback(state, 'The crystal nursery is quiet for now. Try again.');
-        });
-        return;
       case 'crystal-grotto':
-        if (this.story.isGrottoOpen()) {
+        if (this.story.canEnterGrotto()) {
           state.scene.scene.start('CrystalGrottoScene');
-        } else if (this.story.isOfferingReady()) {
-          void launchMiniGame(state.scene, {
-            gameId: 'crystalarium',
-            variantId: 'opening-melody',
-            source: 'world',
-            worldContext: {
-              locationId: 'crystal-brook',
-              interactionId: 'crystal-grotto',
-              questContext: ECHO_CRYSTAL_SONG_QUEST_ID,
-            },
-          }).catch(() => {
-            this.showFeedback(state, 'The crystals went quiet for a moment. Try again.');
-          });
         } else {
           this.showFeedback(
             state,
-            'The arch is sealed. Talk to Echo on the nearby path to learn about its crystal offering.',
+            'The arch is sealed. Talk to Echo on the nearby path to enter the Grotto and learn about its crystal offering.',
           );
         }
         return;
@@ -451,7 +409,8 @@ export class CrystalBrookDepthWorldManager {
     state.persistent?.destroy(true);
     const objects: Phaser.GameObjects.GameObject[] = [];
     state.entrance?.destroy(true);
-    state.entrance = this.createGrottoEntrance(state.scene, this.story.isGrottoOpen());
+    state.entrance = this.createGrottoEntrance(state.scene, this.story.canEnterGrotto());
+    // The former outdoor play point is now a quiet crystal garden whose growth reflects the saved offerings.
     this.addNurseryRestoration(state.scene, objects, save.activities.crystalarium?.completed ?? 0);
     this.publishTargets(state);
     state.persistent = state.scene.add
@@ -495,20 +454,6 @@ export class CrystalBrookDepthWorldManager {
       garden.strokeTriangle(px, py - (grown ? 45 : 18), px - 13, py + 9, px + 13, py + 9);
     }
     objects.push(garden);
-    if (chapters > 0) {
-      objects.push(
-        scene.add
-          .text(x, y - 96, '✦ ' + chapters + ' / 5 restored ✦', {
-            fontFamily: 'system-ui, sans-serif',
-            fontSize: '16px',
-            color: '#e5faff',
-            backgroundColor: '#294d70dd',
-            padding: { x: 7, y: 3 },
-          })
-          .setOrigin(0.5)
-          .setName('brook-depth:crystalarium-restoration-label'),
-      );
-    }
   }
 
   private showFeedback(state: BrookDepthState, message: string): void {

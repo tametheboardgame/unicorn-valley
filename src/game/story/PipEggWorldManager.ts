@@ -38,6 +38,7 @@ import {
 const CLUE_INTERACTION_RADIUS = 155;
 const PIP_PRODUCTION_NAME = 'core-npc:pip:world';
 const PIP_TRAIL_INTERACTION_OWNER = 'h1:pip-egg-trail';
+const PIP_COTTAGE_EGG_OWNER = 'h2:pip-cottage-egg';
 const FIRST_SPARKLE_NAME = 'pip-first-green-sparkle';
 const EGG_COLLISION_TEXTURE_KEY = 'pip-egg-collision-pixel';
 
@@ -647,6 +648,7 @@ export class PipEggWorldManager {
   private updateCottage(): void {
     const scene = this.game.scene.getScene('CottageInteriorScene');
     if (!scene?.scene.isActive()) {
+      if (scene) getSceneInteractionRegistry(scene).clearOwner(PIP_COTTAGE_EGG_OWNER);
       this.destroyMarker(this.cottageMarker);
       this.cottageMarker = null;
       this.hatchSceneRequested = false;
@@ -655,9 +657,8 @@ export class PipEggWorldManager {
 
     const save = getBrowserSaveService().load();
     const stage = getPipEggStage(save);
-    const player = findPlayer(scene);
-
     if (stage === 'hatch-ready') {
+      getSceneInteractionRegistry(scene).clearOwner(PIP_COTTAGE_EGG_OWNER);
       this.destroyMarker(this.cottageMarker);
       this.cottageMarker = null;
       if (!this.hatchSceneRequested) {
@@ -668,13 +669,8 @@ export class PipEggWorldManager {
     }
 
     this.hatchSceneRequested = false;
-    if (stage === 'none') {
-      this.destroyMarker(this.cottageMarker);
-      this.cottageMarker = null;
-      return;
-    }
-
-    if (stage === 'hatched') {
+    if (stage === 'none' || stage === 'hatched') {
+      getSceneInteractionRegistry(scene).clearOwner(PIP_COTTAGE_EGG_OWNER);
       this.destroyMarker(this.cottageMarker);
       this.cottageMarker = null;
       return;
@@ -684,20 +680,21 @@ export class PipEggWorldManager {
     if (!this.cottageMarker?.container.active || this.cottageMarker.id !== markerId) {
       this.destroyMarker(this.cottageMarker);
       this.cottageMarker = this.createCottageEgg(scene, stage);
-    }
-
-    if (player && this.cottageMarker.key) {
-      const nestAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.eggNest);
-      const inspectionPoint = nestAnchor.interactionPosition ?? nestAnchor.position;
-      const distance = Phaser.Math.Distance.Between(
-        player.x,
-        player.y,
-        inspectionPoint.x,
-        inspectionPoint.y,
-      );
-      if (distance <= 150 && Phaser.Input.Keyboard.JustDown(this.cottageMarker.key)) {
-        this.inspectCottageEgg(scene);
-      }
+      const nest = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.eggNest);
+      getSceneInteractionRegistry(scene).replaceOwnerTargets(PIP_COTTAGE_EGG_OWNER, [
+        {
+          id: 'interaction:cottage-egg-inspect',
+          label: 'Egg in the nest',
+          actionLabel: 'Check egg',
+          actionKind: 'inspect',
+          position: nest.position,
+          approachPosition: nest.interactionPosition,
+          interactionRadius: 175,
+          priority: 40,
+          directArea: { width: 200, height: 160, offsetY: -12, name: 'cottage-story:egg-inspect' },
+          result: { type: 'callback', activate: () => this.inspectCottageEgg(scene) },
+        },
+      ]);
     }
   }
 
@@ -706,16 +703,11 @@ export class PipEggWorldManager {
     stage: Exclude<PipEggStage, 'none' | 'hatch-ready' | 'hatched'>,
   ): WorldMarker {
     const eggArt = cottagePicture(scene, `egg-${stage}`, 0, -13, 0, `pip-egg-art:${stage}`);
-    const zone = scene.add
-      .zone(0, -12, 124, 124)
-      .setName('cottage-story:egg-inspect')
-      .setInteractive({ useHandCursor: true });
     const nestAnchor = resolveCottageSemanticAnchor(COTTAGE_SEMANTIC_ANCHOR_IDS.eggNest);
     const container = scene.add
-      .container(nestAnchor.position.x, nestAnchor.position.y, [eggArt, zone])
+      .container(nestAnchor.position.x, nestAnchor.position.y, [eggArt])
       .setName(`cottage-story:egg-nest:${stage}`)
       .setDepth(worldDepthForY(nestAnchor.position.y + 28, 0.24));
-    zone.on('pointerdown', () => this.inspectCottageEgg(scene));
     if (!isReducedMotionEnabled()) {
       scene.tweens.add({
         targets: eggArt,
@@ -727,13 +719,12 @@ export class PipEggWorldManager {
         ease: 'Sine.InOut',
       });
     }
-    const key = scene.input.keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.E) ?? null;
     const player = findPlayer(scene);
     if (player) {
       return {
         id: `cottage-egg-${stage}`,
         container,
-        key,
+        key: null,
         ...this.attachEggCollision(
           scene,
           player,
@@ -745,7 +736,7 @@ export class PipEggWorldManager {
         ),
       };
     }
-    return { id: `cottage-egg-${stage}`, container, key };
+    return { id: `cottage-egg-${stage}`, container, key: null };
   }
 
   private inspectCottageEgg(scene: Phaser.Scene): void {
