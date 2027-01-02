@@ -1,0 +1,30 @@
+name: Everhorn exact native story voice fast probe
+on:
+  push:
+    branches: [agent/playthrough-story-voice-fast-probe-20270102]
+    paths: [.github/workflows/story-voice-fast-probe.yml]
+permissions:
+  contents: read
+jobs:
+  exact-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: d1081fb47f384b3363b928f966becd0bf2113bbe
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Probe actual Pip spoken route
+        run: npx playwright test tests/play/story-repair-pip-voice.spec.ts --grep 'SHORE_CLUES\[0\]' --timeout=30000 --workers=1 --reporter=line
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: story-voice-fast-probe-failure
+          path: playtest-artifacts/results
+          retention-days: 1
