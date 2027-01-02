@@ -1,0 +1,33 @@
+name: Everhorn fixed chess coach and service voice exact qualification
+on:
+  push:
+    branches: [agent/playthrough-sage-service-voice-qa-20270102]
+    paths: [.github/workflows/everhorn-sage-service-voice-qa.yml]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 7d340e18c6b923bf85247458da0f96b65dd0436e
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: |
+          test "$(git rev-parse HEAD)" = 7d340e18c6b923bf85247458da0f96b65dd0436e
+          npm ci
+      - name: Static exact binding and architecture
+        run: |
+          npx biome format src/game/activities/StaticChessCoachCueGate.ts src/game/activities/StaticChessCoachCueGate.test.ts src/game/activities/ChessPlazaActivityScene.ts tests/support/extendedVoice.ts tests/play/mg-wp5-chess-academy.spec.ts tests/play/playthrough-npc-dialogue.spec.ts src/content/sageServiceVoiceBindings.test.ts src/content/voiceBindings.ts src/generated/voiceCatalogue.ts docs/work-packages/SOUND-VOICE-SAGE-SERVICE-ASSETS.json
+          npm run typecheck
+          npm run architecture:check
+          npm run audio:catalogue:check
+          npx vitest run src/content/voiceBindings.test.ts src/content/sageServiceVoiceBindings.test.ts src/game/activities/StaticChessCoachCueGate.test.ts src/game/audio/VerticalSliceAudio.test.ts
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Native fixed coaching and service dialogues
+        run: npx playwright test tests/play/mg-wp5-chess-academy.spec.ts tests/play/playthrough-npc-dialogue.spec.ts --grep 'PT14 Sage|PT-08|stores learning progress outside|completes first rook|cycles directly|keyboard-only' --timeout=150000 --workers=1 --reporter=line
