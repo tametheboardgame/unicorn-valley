@@ -61,11 +61,28 @@ export default defineConfig({
               test: /src[\\/]game[\\/](?:activities|minigames|ui|world|audio)[\\/](?:ActivityAudio|StarlightArcadeArt|ArcadeArt|CritterCrossingArt|CritterCrossingLevels|CritterCrossingRules|ArcadeShopArt|ArcadeShopView|CloudClawRules|PierPulseRules|PearlPitchRules|MoonlightMazeRules|LanternDartsRules|ArcadeLayout|TidepoolArt|CabinetArt|PierPuckArt|PierPuckLayout|PierPuckRules|TidepoolBilliardsRules|ArcadeTablePhysics)\.ts$/,
               priority: 15,
             },
+            // Resident art and occupancy are shared by deferred world/indoor
+            // scenes. Keep their small presentation modules together rather
+            // than creating separate requests for each helper.
+            {
+              name: 'resident-scene-presentation',
+              includeDependenciesRecursively: false,
+              test: /src[\\/]game[\\/](?:scenes[\\/]VillageInteriorResidentPresentation|population[\\/]VillageInteriorOccupancy|visual[\\/]VillageCoreResidentArt|dialogue[\\/]SupportingDialoguePortrait)\.ts$/,
+              priority: 15,
+            },
+            // Physical door thresholds and walkable interiors share this
+            // deferred traversal boundary, without grouping scene constructors.
+            {
+              name: 'walkable-interior-runtime',
+              includeDependenciesRecursively: false,
+              test: /src[\\/]game[\\/](?:interaction[\\/]createWalkInDoorTargets|scenes[\\/]WalkableInteriorRuntime)\.ts$/,
+              priority: 15,
+            },
             // Keep golf separate from the downstairs arcade presentation.
             {
               name: 'moonbeam-golf',
               includeDependenciesRecursively: false,
-              test: /src[\\/]game[\\/](?:(?:ui|economy|minigames)[\\/]Moonbeam[^/]+|world[\\/]StarlightArcadeMap)\.ts$/,
+              test: /src[\\/]game[\\/](?:(?:ui|economy|minigames)[\\/]Moonbeam[^/]+|world[\\/](?:StarlightArcadeMap|MoonbeamCoursePreview))\.ts$/,
               priority: 15,
             },
             // The world listener loads these together. Coral also settles the
