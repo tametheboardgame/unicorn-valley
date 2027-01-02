@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { findClickNavigationPath } from '../input/ClickNavigationPath';
 import {
-  BROOK_WAYMARKS,
-  BROOK_POOL_APPROACH,
   BROOK_NURSERY_APPROACH,
-  CRYSTAL_BROOK_MAP,
-  CRYSTAL_BROOK_REFLECTION_POOL,
+  BROOK_POOL_APPROACH,
+  BROOK_WAYMARKS,
   CRYSTAL_BROOK_CRYSTALARIUM_NURSERY,
   CRYSTAL_BROOK_ECHO_WAYPOINTS,
-  CRYSTAL_BROOK_REFLECTION_STONES,
+  CRYSTAL_BROOK_GROTTO_THRESHOLD,
   CRYSTAL_BROOK_ICE_BRIDGES,
+  CRYSTAL_BROOK_MAP,
+  CRYSTAL_BROOK_REFLECTION_POOL,
+  CRYSTAL_BROOK_REFLECTION_STONES,
 } from './CrystalBrookMap';
 import { isPointBlocked, type TraversalMapDefinition } from './MapTraversal';
 import { MOONFLOWER_GLADE_MAP } from './MoonflowerGladeMap';
@@ -38,12 +39,27 @@ describe('solid waymarks and open paths', () => {
       ...CRYSTAL_BROOK_REFLECTION_STONES,
       ...CRYSTAL_BROOK_ECHO_WAYPOINTS,
       { x: 2790, y: 1510 },
-      { x: 2440, y: 2029 },
+      CRYSTAL_BROOK_GROTTO_THRESHOLD.approach,
+      CRYSTAL_BROOK_GROTTO_THRESHOLD.walkThrough,
       { x: 2860, y: 230 },
     ])
       expect(isPointBlocked(site, brook.colliders, 42), JSON.stringify(site)).toBe(false);
+    const grotto = CRYSTAL_BROOK_GROTTO_THRESHOLD;
+    expect(findClickNavigationPath(brook, grotto.approach, grotto.walkThrough).at(-1)).toEqual(
+      grotto.walkThrough,
+    );
+    // The new front threshold is reachable before the rear facade stops the
+    // player's body. The former centre is no longer a valid standing point.
+    expect(
+      isPointBlocked({ x: grotto.position.x, y: grotto.position.y - 41 }, brook.colliders, 42),
+    ).toBe(true);
     for (const side of [-1, 1]) {
-      expect(isPointBlocked({ x: 2440 + side * 122, y: 2029 }, brook.colliders)).toBe(true);
+      expect(
+        isPointBlocked(
+          { x: grotto.position.x + side * 122, y: grotto.position.y - 41 },
+          brook.colliders,
+        ),
+      ).toBe(true);
       expect(isPointBlocked({ x: 2860 + side * 141, y: 230 }, brook.colliders)).toBe(true);
     }
   });
