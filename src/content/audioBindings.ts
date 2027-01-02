@@ -1,5 +1,6 @@
 import type { VerticalSliceSfx } from '../game/audio/VerticalSliceAudio';
-import { WORLD_AUDIO_CATALOGUE, type AudioCatalogueEntry } from '../generated/worldAudioCatalogue';
+import { LOOKOUT_CHIME_CUES } from '../game/audio/WorldSoundEffects';
+import { type AudioCatalogueEntry, WORLD_AUDIO_CATALOGUE } from '../generated/worldAudioCatalogue';
 import { ACTIVITY_SFX_CUES } from './activityAudioCues';
 
 export const MUSIC_CONTEXT_IDS = [
@@ -87,12 +88,16 @@ export const WORLD_SFX_CUES = [
   'hoof-stone',
   'hoof-wood',
   'hoof-sand',
+  'hoof-water',
   'fountain-splash',
   'village-chime',
   'playground-slide',
   'playground-seesaw',
   'playground-climb',
   'bench-sit',
+  'lookout-bell',
+  ...LOOKOUT_CHIME_CUES,
+  'brook-crystal-tap',
 ] as const satisfies readonly VerticalSliceSfx[];
 
 export function availableWorldSfxBindings(
@@ -129,6 +134,8 @@ export const SFX_BINDINGS: Partial<Record<VerticalSliceSfx, string>> = {
 };
 
 export const INTERACTION_SFX_BINDINGS: Readonly<Record<string, VerticalSliceSfx>> = {
+  'interaction:meadow-depth:windmill-bell': 'lookout-bell',
+  'interaction:brook-depth:singing-crystals': 'brook-crystal-tap',
   'interaction:grotto-note-low': 'crystal-note-low',
   'interaction:grotto-note-bright': 'crystal-note-bright',
   'interaction:grotto-note-bell': 'crystal-note-bell',

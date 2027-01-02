@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AMBIENCE_ASSETS, type AmbienceLayer } from '../../content/audioBindings';
 import {
   allocateAmbienceMix,
+  fountainStateGain,
   AmbienceBufferCache,
   AmbienceMixer,
   createSeamlessAmbienceBuffer,
@@ -67,6 +68,12 @@ function audioContext() {
 
 describe('spatial stream ambience', () => {
   afterEach(() => vi.unstubAllGlobals());
+
+  it('raises the same distance-faded fountain layer when repaired', () => {
+    expect(fountainStateGain(false)).toBeGreaterThan(0);
+    expect(fountainStateGain(true)).toBe(1);
+    expect(fountainStateGain(true)).toBeGreaterThan(fountainStateGain(false));
+  });
 
   it('is strongest beside either bank, soft near the edge, and fades away off-screen', () => {
     expect(moonflowerStreamAudibility(1400, 760, 2040)).toBe(1);

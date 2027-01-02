@@ -1,8 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { availableWorldSfxBindings, resolveInteractionSfxCue } from '../../content/audioBindings';
 import { FootstepCadence } from './FootstepCadence';
-import { ENVIRONMENT_CUES, HOOF_CUES, HoofPlayback } from './WorldSoundEffects';
 import { worldFootstepSurface } from './WorldFootstepSurface';
+import {
+  ENVIRONMENT_CUES,
+  HOOF_CUES,
+  HoofPlayback,
+  LOOKOUT_CHIME_CUES,
+  lookoutChimeCue,
+} from './WorldSoundEffects';
 
 describe('actual world movement audio cadence and surfaces', () => {
   it('uses distance, rather than idle time or input, and has no catch-up burst', () => {
@@ -51,6 +57,27 @@ describe('actual world movement audio cadence and surfaces', () => {
     expect(worldFootstepSurface('RaceScene', { x: 640, y: 420 })).toBeNull();
   });
 
+  it('makes all ten Lookout chimes reachable using uniform draws without immediate repeats', () => {
+    expect(LOOKOUT_CHIME_CUES).toHaveLength(10);
+    expect(new Set(LOOKOUT_CHIME_CUES).size).toBe(10);
+    for (const last of [null, ...LOOKOUT_CHIME_CUES]) {
+      const eligible = LOOKOUT_CHIME_CUES.filter((cue) => cue !== last);
+      const drawn = eligible.map((_, index) =>
+        lookoutChimeCue(last, () => (index + 0.5) / eligible.length),
+      );
+      expect(drawn).toEqual(eligible);
+      expect(drawn).not.toContain(last);
+    }
+  });
+
+  it('uses wet hooves in traversable Brook water and leaves bridges dry', () => {
+    expect(worldFootstepSurface('RainbowMeadowScene', { x: 3040, y: 1260 })).toBe('hoof-water');
+    expect(worldFootstepSurface('RainbowMeadowScene', { x: 2965, y: 1132 })).toBe('hoof-stone');
+    expect(worldFootstepSurface('CrystalBrookScene', { x: 1900, y: 1110 })).toBe('hoof-water');
+    expect(worldFootstepSurface('CrystalBrookScene', { x: 2350, y: 1235 })).toBe('hoof-stone');
+    expect(worldFootstepSurface('CrystalBrookScene', { x: 500, y: 1450 })).toBe('hoof-grass');
+  });
+
   it('binds only exact optional local asset IDs and existing practical interaction targets', () => {
     const cues = [...HOOF_CUES, ...ENVIRONMENT_CUES];
     const fake = cues.map((cue) => ({
@@ -81,6 +108,10 @@ describe('actual world movement audio cadence and surfaces', () => {
       'village-chime',
     );
     expect(resolveInteractionSfxCue('world-interaction:r6-5:beach-tide-pool-peek')).toBeNull();
+    expect(resolveInteractionSfxCue('interaction:meadow-depth:windmill-bell')).toBe('lookout-bell');
+    expect(resolveInteractionSfxCue('interaction:brook-depth:singing-crystals')).toBe(
+      'brook-crystal-tap',
+    );
     expect(resolveInteractionSfxCue('interaction:grotto-note-bell')).toBe('crystal-note-bell');
   });
 

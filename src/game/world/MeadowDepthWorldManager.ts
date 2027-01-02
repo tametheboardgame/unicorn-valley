@@ -1,3 +1,4 @@
+import { withDedicatedInteractionAudio } from '../audio/SemanticSfx';
 import { meadowPicture, meadowMotion } from './MeadowArt';
 import Phaser from 'phaser';
 import {
@@ -265,7 +266,7 @@ export class MeadowDepthWorldManager {
   }
 
   private activateWindmillBell(state: MeadowDepthState): void {
-    if (this.story.ringWindmillBell()) {
+    if (withDedicatedInteractionAudio(() => this.story.ringWindmillBell())) {
       this.showFeedback(
         state,
         'Ting, ting, taaang! The side gate clicks open and the little steps to Windmill Lookout unfold from behind the tower. 🔔✨',

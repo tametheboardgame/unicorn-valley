@@ -102,6 +102,20 @@ describe('VerticalSliceAudio visibility continuity', () => {
     expect(track.currentTime).toBe(41.25);
   });
 
+  it('replaces an earlier Lookout ring rather than layering tails or generic beeps', async () => {
+    vi.stubGlobal('Audio', FakeAudioElement);
+    const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
+    audio.playSfx('lookout-bell');
+    audio.playSfx('lookout-chime-low');
+    audio.playSfx('lookout-chime-10');
+    await Promise.resolve();
+    expect(FakeAudioElement.instances).toHaveLength(3);
+    expect(requiredAudio(0).paused).toBe(true);
+    expect(requiredAudio(1).paused).toBe(true);
+    expect(requiredAudio(2).paused).toBe(false);
+    expect(requiredAudio(2).src).toContain('lookout-chime-10.mp3');
+  });
+
   it('rotates all authored Glade tracks and preserves an active secondary track on Cottage entry', async () => {
     vi.stubGlobal('Audio', FakeAudioElement);
     const audio = new VerticalSliceAudio(new AudioSettingsStore(null), () => null);
