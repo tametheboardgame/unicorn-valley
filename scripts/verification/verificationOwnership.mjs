@@ -67,6 +67,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/playthrough-npc-dialogue.spec.ts',
     'tests/play/pt03-walk-through-doors.spec.ts',
     'tests/play/visual-playthrough-polish.spec.ts',
+    'tests/play/playthrough-character-roles.spec.ts',
   ],
   'interaction-dialogue': [
     'tests/play/automated-playtest.spec.ts',
@@ -76,6 +77,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/pt03-walk-through-doors.spec.ts',
     'tests/play/sidequest-repair.spec.ts',
     'tests/play/story-repair-pip-voice.spec.ts',
+    'tests/play/playthrough-character-roles.spec.ts',
   ],
   racing: [
     'tests/play/r6-wp6.18e-crystal-cascade-balance.spec.ts',
@@ -106,6 +108,7 @@ export const BROWSER_GROUPS = Object.freeze({
     'tests/play/playthrough-npc-dialogue.spec.ts',
     'tests/play/pt54-quest-tracker.spec.ts',
     'tests/play/visual-playthrough-polish.spec.ts',
+    'tests/play/playthrough-character-roles.spec.ts',
   ],
   'progression-story': [
     'tests/play/r6.5-wp11-existing-valley-quest-pack.spec.ts',
