@@ -1,4 +1,5 @@
 import { walkThroughDoor } from '../support/walkThroughDoor';
+import { pointerWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import { waitForNamedObject } from '../support/browserDiagnostics';
 
@@ -409,9 +410,10 @@ test.describe
         healthSamples.push(sceneHealth(await snapshot(page), 'HollowTreeNookScene'));
 
         await returnToNookExitRange(page);
-        await waitForNamedObject(page, 'HollowTreeNookScene', 'exploration-interaction-prompt');
         await waitForInputRegistration(page);
-        await clickNamedObject(page, 'HollowTreeNookScene', 'exploration-interaction-prompt');
+        // Touching the painted exit walks through the actual doorway; there
+        // is no longer an overlapping interaction prompt for ordinary exits.
+        await pointerWorldPoint(page, 'HollowTreeNookScene', { x: 640, y: 632 });
         await waitForScene(page, 'MoonflowerGladeScene');
       }
 
