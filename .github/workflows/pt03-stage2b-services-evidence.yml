@@ -1,0 +1,24 @@
+name: PT03 exact services-only runner fallback
+on:
+  push:
+    branches: [agent/pt03-stage2b-services-qa-20270102]
+jobs:
+  services:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7de28955d2d2118f4ec3f1195bb48e35626552ba
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: npm ci --no-audit --no-fund
+      # Hosted Ubuntu 24.04 already includes most Chrome runtime libraries;
+      # avoid the apt mirror that has blocked the original services runner.
+      - run: npx playwright install chromium
+      - run: npx playwright test tests/play/r6-wp6.13-unicorn-creator-plus.spec.ts --grep 'only saves its own styles'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: services-only
+          path: playtest-artifacts
