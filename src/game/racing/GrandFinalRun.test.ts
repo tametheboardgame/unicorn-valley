@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { grandFinalDiagnosticRun } from '../testing/GrandFinalPreview';
 import { GRAND_PRIX_LENGTH, kartOpponentSteering } from './GrandFinalKart';
 import {
   canGrandFinalCrestJump,
@@ -326,5 +327,29 @@ describe('Adventure snack pace in the Grand Final', () => {
       plain.racers[0].run.movement.progress,
     );
     expect(boosted.racers.slice(1)).toEqual(plain.racers.slice(1));
+  });
+});
+
+describe('PT49/50 diagnostic race starts use the actual solver', () => {
+  it('normal gallop and kart starts remain unchanged, only compatible explicit fixtures move the start', () => {
+    const gallop = createGrandFinalRun();
+    const kart = createGrandFinalRun('You', 0xbc8ad0, true);
+    expect(grandFinalDiagnosticRun(gallop, undefined)).toBe(gallop);
+    expect(grandFinalDiagnosticRun(gallop, 'near-kart-pad')).toBe(gallop);
+    expect(grandFinalDiagnosticRun(kart, 'near-surf-changeover')).toBe(kart);
+    let near = grandFinalDiagnosticRun(gallop, 'near-surf-changeover');
+    expect(near.racers.every((r) => r.discipline === 'gallop')).toBe(true);
+    for (let i = 0; i < 60; i++)
+      near = stepGrandFinal(near, { ...NEUTRAL_GRAND_FINAL_INPUT, throttle: 1 });
+    expect(near.racers.every((r) => r.discipline === 'surf' && r.run.surf)).toBe(true);
+    expect(near.racers.every((r) => r.splitSeconds.length === 1)).toBe(true);
+    let hit = grandFinalDiagnosticRun(kart, 'near-kart-pad'),
+      miss = grandFinalDiagnosticRun(kart, 'near-kart-pad-miss');
+    for (let i = 0; i < 120; i++) {
+      hit = stepGrandFinal(hit, NEUTRAL_GRAND_FINAL_INPUT);
+      miss = stepGrandFinal(miss, NEUTRAL_GRAND_FINAL_INPUT);
+    }
+    expect(hit.racers[0].kart.usedBoosts).toEqual([0]);
+    expect(miss.racers[0].kart.usedBoosts).toEqual([]);
   });
 });
