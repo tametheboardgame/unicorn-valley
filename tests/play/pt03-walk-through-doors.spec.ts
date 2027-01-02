@@ -137,7 +137,9 @@ test('Sunbeam bakery works from the normal village spawn using touchscreen door 
   await tapWorldPoint(page, VILLAGE, { x: doorstep.x, y: doorstep.y + 20 }, true);
   await waitForNamedObject(page, INTERIOR, 'village-interior:bakery:room-shell');
   await assertStableScene(page, INTERIOR);
-  await tapWorldPoint(page, INTERIOR, { x: 750, y: 970 }, true);
+  // Tap the visible upper part of the doorway; the invisible hit surface routes
+  // through the actual lower crossing, even when its bottom is below the camera.
+  await tapWorldPoint(page, INTERIOR, { x: 750, y: 940 }, true);
   await waitForNamedObject(page, VILLAGE, PLAYER);
   await assertStableScene(page, VILLAGE);
   const returned = (await getDiagnosticSnapshot(page)).scenes
