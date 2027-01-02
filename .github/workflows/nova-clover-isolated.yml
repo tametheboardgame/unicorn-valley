@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: aedb618c078b56c53f270600ac99ad1f761916dc
+          ref: e6c9f7a322561b0686429d6ddde28b4f713c9445
           lfs: true
       - uses: actions/setup-node@v6
         with:
