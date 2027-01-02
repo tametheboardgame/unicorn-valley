@@ -288,7 +288,9 @@ test('New cast Cardamom actual Café display speaks exact second line and cancel
 test.describe('Sage headshot on a portrait phone', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
 
-  test('PT-14 Sage portrait opens the Academy with the same voice and headshot', async ({ page }) => {
+  test('PT-14 Sage portrait opens the Academy with the same voice and headshot', async ({
+    page,
+  }) => {
     test.setTimeout(60_000);
     await traceNewCastVoice(page);
     const save = createDefaultSave();
@@ -317,7 +319,12 @@ test.describe('Sage headshot on a portrait phone', () => {
     await expectNewCastVoiceStopped(page, voice);
     const chess = 'ChessPlazaActivityScene';
     await expectSageHeadshot(page, chess, worldHead);
-    const intro = await expectNewCastVoice(page, SAGE.id, SAGE.talk.lines[1], 'legacy-npc-feedback');
+    const intro = await expectNewCastVoice(
+      page,
+      SAGE.id,
+      SAGE.talk.lines[1],
+      'legacy-npc-feedback',
+    );
     await page.screenshot({ path: test.info().outputPath('sage-portrait-academy.png') });
     await clickNamedObject(page, chess, 'sunbeam-chess:mode:lessons');
     await expectNewCastVoiceStopped(page, intro);
