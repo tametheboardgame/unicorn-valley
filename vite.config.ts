@@ -78,6 +78,15 @@ export default defineConfig({
               test: /src[\\/]game[\\/](?:interaction[\\/]createWalkInDoorTargets|scenes[\\/]WalkableInteriorRuntime)\.ts$/,
               priority: 15,
             },
+            // Small race art helpers share the deferred race/course boundary.
+            // PT49's common surf board adds no separate request for its second
+            // caller, and no scene constructor is pulled into this group.
+            {
+              name: 'race-course-art',
+              includeDependenciesRecursively: false,
+              test: /src[\\/]game[\\/](?:racing[\\/](?:SurfRaceArt|PaintedRaceRacers|RaceCourseGateArt)|visual[\\/]SunriseSpiralArt)\.ts$/,
+              priority: 15,
+            },
             // Keep golf separate from the downstairs arcade presentation.
             {
               name: 'moonbeam-golf',
