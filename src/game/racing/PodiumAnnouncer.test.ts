@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { resolveLegacyNpcVoiceBinding } from '../../content/voiceBindings';
+import newCast from '../../../docs/work-packages/SOUND-VOICE-NEW-CAST-ASSETS.json';
 import {
   competitivePodiumAnnouncement,
   cupPodiumAnnouncement,
@@ -91,9 +92,15 @@ describe('podium announcer authored outcomes', () => {
       ),
     ).toEqual({ speech: PODIUM_LINES.cupTie, result: 'Cup winners: You, Nova' });
   });
-  it('has no substitute speech for the unapproved announcer identity', () => {
+  it('uses only the exact selected new announcer candidate, with text fallback if not rendered', () => {
     for (const text of Object.values(PODIUM_LINES)) {
-      expect(resolveLegacyNpcVoiceBinding(PODIUM_ANNOUNCER_ID, text)).toBeNull();
+      const line = newCast.shipped.find(
+        (item) => item.speaker === 'race-announcer' && item.spoken === text,
+      );
+      expect(resolveLegacyNpcVoiceBinding(PODIUM_ANNOUNCER_ID, text)).toBe(
+        line ? line.path.slice('public'.length) : null,
+      );
+      expect(resolveLegacyNpcVoiceBinding(PODIUM_ANNOUNCER_ID, text + '!')).toBeNull();
     }
   });
 });
