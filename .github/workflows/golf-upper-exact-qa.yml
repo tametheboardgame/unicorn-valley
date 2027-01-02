@@ -1,0 +1,53 @@
+name: PT42 upstairs golf exact QA
+on:
+  push:
+    branches: [agent/playthrough-golf-upper-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4607d16299c9b39f1a46803fad3284e45152304e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run architecture:validate
+      - run: npx biome lint src/game/world/MoonbeamCoursePreview.ts src/game/world/StarlightArcadeArt.ts src/game/world/StarlightArcadeMap.ts src/game/population/AmbientPopulationTypes.ts src/game/population/MoonbeamGolfResidents.ts src/game/population/R6SupportingResidentContent.ts src/game/scenes/StarlightArcadeScene.ts src/game/world/StarlightArcadeMap.test.ts tests/play/r6.5-wp19-starlight-arcade.spec.ts
+      - run: npx biome format src/game/world/MoonbeamCoursePreview.ts src/game/world/StarlightArcadeArt.ts src/game/world/StarlightArcadeMap.ts src/game/population/AmbientPopulationTypes.ts src/game/population/MoonbeamGolfResidents.ts src/game/population/R6SupportingResidentContent.ts src/game/scenes/StarlightArcadeScene.ts src/game/world/StarlightArcadeMap.test.ts tests/play/r6.5-wp19-starlight-arcade.spec.ts
+      - run: npx vitest run src/game/world/StarlightArcadeMap.test.ts src/game/minigames/MoonbeamMatch.test.ts src/game/minigames/MoonbeamPhysics.test.ts src/game/economy/MoonbeamRoundService.test.ts src/game/population/AmbientPopulationValidation.test.ts src/game/population/R6SupportingResidentContent.test.ts
+      - run: npm run build
+      - run: npm run perf:budget
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: pt42
+            args: tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'PT42 all six'
+          - suite: prior
+            args: tests/play/r6.5-wp19-starlight-arcade.spec.ts --grep 'opens mini golf by touch'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4607d16299c9b39f1a46803fad3284e45152304e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test ${{ matrix.args }} --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pt42-evidence-${{ matrix.suite }}
+          path: playtest-artifacts
