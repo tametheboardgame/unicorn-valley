@@ -95,6 +95,7 @@ export const CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD = {
 export const CRYSTAL_BROOK_GROTTO_THRESHOLD = {
   position: { x: 2440, y: 2070 },
   approach: { x: 2440, y: 1880 },
+  walkThrough: { x: 2440, y: 1990 },
   returnPosition: { x: 2440, y: 1830 },
 } as const;
 
@@ -1368,7 +1369,7 @@ export const CRYSTAL_BROOK_MAP = {
       id: 'prism-grotto-route',
       label: 'Prism Grotto',
       discoveryId: 'discovery:prism-grotto',
-      position: CRYSTAL_BROOK_GROTTO_THRESHOLD.position,
+      position: CRYSTAL_BROOK_GROTTO_THRESHOLD.walkThrough,
       discoveryRadius: 105,
       trail: CRYSTAL_BROOK_GROTTO_ROUTE,
     },
@@ -1398,6 +1399,9 @@ export const CRYSTAL_BROOK_MAP = {
         height: 96,
       },
     ]),
+    // The portal is a destination, not a shortcut behind the painted cliff.
+    // Crossing in front of the arch happens before this rear wall.
+    { id: 'collision:brook-grotto-rear', x: 2440, y: 2075, width: 180, height: 80 },
     {
       id: 'collision:brook-nursery',
       x: CRYSTAL_BROOK_CRYSTALARIUM_NURSERY.x,

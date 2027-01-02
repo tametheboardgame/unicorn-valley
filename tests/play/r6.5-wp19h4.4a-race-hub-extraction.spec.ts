@@ -316,6 +316,70 @@ test('H4.4A race exits return to the Race Hub rather than Rainbow Meadow', async
   expect(snapshot?.activeScenes).not.toContain('RainbowMeadowScene');
 });
 
+test('PT03 legacy Brook gateway cannot chain a held Up into the Crystal Cup clubhouse', async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  const save = createDefaultSave();
+  save.profile.name = 'Legacy gateway tester';
+  save.profile.currentLocationId = CRYSTAL_BROOK_LOCATION_ID;
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
+  await page.goto('/?diagnostics=1');
+  await waitForNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await clickNamedObject(page, 'TitleScene', 'title-menu-continue');
+  await waitForNamedObject(page, 'CrystalBrookScene', PLAYER_NAME);
+  const gate = CRYSTAL_BROOK_CRYSTAL_CUP_THRESHOLD.approach;
+  await positionPlayer(page, 'CrystalBrookScene', gate.x, gate.y);
+  const hub = 'CrystalCupEntryScene';
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+    // Keep the SAME physical key down long enough to reach another doorway.
+    await page.waitForTimeout(900);
+    expect(
+      (await sceneObjects(page, hub)).some(({ name }) => name === 'crystal-cup-clubhouse:interior'),
+    ).toBe(false);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await page.waitForTimeout(550);
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:clubhouse');
+  // Move away from the clubhouse threshold then deliberately walk into it
+  // again. A fresh crossing, unlike inherited arrival movement, works.
+  await page.keyboard.down('ArrowDown');
+  try {
+    await page.waitForFunction(
+      ({ hub, y }) => {
+        const api = (
+          window as typeof window & {
+            __UNICORN_VALLEY_DIAGNOSTICS__?: {
+              arcadeSpriteMotion(scene: string, name: string): { y: number } | null;
+            };
+          }
+        ).__UNICORN_VALLEY_DIAGNOSTICS__;
+        return (api?.arcadeSpriteMotion(hub, 'world-player-unicorn')?.y ?? 0) >= y;
+      },
+      { hub, y: CRYSTAL_CUP_HUB_LAYOUT.clubhouse.returnPoint.y + 20 },
+      { timeout: 8_000, polling: 100 },
+    );
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
+  await page.waitForTimeout(200);
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForNamedObject(page, hub, 'crystal-cup-clubhouse:interior');
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+  await waitForNamedObject(page, hub, 'crystal-cup-hub:host:resident:glint');
+});
+
 test('Crystal Cup Raceway explains a locked course and resumes at the saved hub', async ({
   page,
 }) => {

@@ -488,19 +488,13 @@ test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the so
   await page.keyboard.press('KeyE');
   expect((await getDiagnosticSnapshot(page)).activeScenes).not.toContain(SCENE);
   const door = CRYSTAL_BROOK_GROTTO_THRESHOLD.position;
-  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', door.x, door.y - 65);
-  await expect
-    .poll(
-      async () =>
-        (await getDiagnosticSnapshot(page)).scenes
-          .find(({ key }) => key === brook)
-          ?.objects.find(
-            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
-          )?.text,
-    )
-    .toBe('Go inside');
-  await page.keyboard.press('KeyE');
-  await waitForScene(page, grotto);
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', door.x, door.y - 150);
+  await page.keyboard.down('ArrowDown');
+  try {
+    await waitForScene(page, grotto);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
   const table = CRYSTALARIUM_TABLE_APPROACH;
   await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', table.x, table.y);
   await expect
@@ -537,23 +531,21 @@ test('H6.9C former nursery is scenic; a saved outdoor offering resumes at the so
     GROTTO_EXIT.approachPosition.x,
     GROTTO_EXIT.approachPosition.y,
   );
-  await page.keyboard.press('KeyE');
-  await waitForScene(page, brook);
+  await page.keyboard.down('ArrowDown');
+  try {
+    await waitForScene(page, brook);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
   await page.reload();
   await waitForScene(page, brook);
-  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', door.x, door.y - 65);
-  await expect
-    .poll(
-      async () =>
-        (await getDiagnosticSnapshot(page)).scenes
-          .find(({ key }) => key === brook)
-          ?.objects.find(
-            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
-          )?.text,
-    )
-    .toBe('Go inside');
-  await page.keyboard.press('KeyE');
-  await waitForScene(page, grotto);
+  await setArcadeSpritePosition(page, brook, 'world-player-unicorn', door.x, door.y - 150);
+  await page.keyboard.down('ArrowDown');
+  try {
+    await waitForScene(page, grotto);
+  } finally {
+    await page.keyboard.up('ArrowDown');
+  }
   await setArcadeSpritePosition(page, grotto, 'world-player-unicorn', table.x, table.y);
   await expect
     .poll(

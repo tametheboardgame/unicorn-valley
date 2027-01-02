@@ -15,6 +15,16 @@ describe('Windmill Lookout', () => {
     expect(isPointBlocked(LOOKOUT_MAP.playerSpawn, LOOKOUT_MAP.colliders, 38)).toBe(false);
     expect(isPointBlocked(LOOKOUT_RETURN, RAINBOW_MEADOW_MAP.colliders, 38)).toBe(false);
   });
+  it('keeps the new physical exit reachable from the safe spawn', () => {
+    const threshold = { x: 640, y: 576 };
+    expect(
+      Math.hypot(threshold.x - LOOKOUT_MAP.playerSpawn.x, threshold.y - LOOKOUT_MAP.playerSpawn.y),
+    ).toBeGreaterThan(34);
+    expect(isPointBlocked(threshold, LOOKOUT_MAP.colliders, 38)).toBe(false);
+    expect(findClickNavigationPath(LOOKOUT_MAP, LOOKOUT_MAP.playerSpawn, threshold).at(-1)).toEqual(
+      threshold,
+    );
+  });
   it('routes across the deck and leaves enough room to activate every stop', () => {
     for (const { position, approachPosition, interactionRadius } of LOOKOUT_STOPS) {
       expect(isPointBlocked(approachPosition, LOOKOUT_MAP.colliders, 38)).toBe(false);

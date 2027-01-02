@@ -191,10 +191,11 @@ export class RainbowMeadowScene extends Phaser.Scene {
         label: 'The Mane Attraction',
         actionLabel: 'Enter',
         actionKind: 'enter',
-        position: { x: 425, y: 576 },
-        approachPosition: { x: 425, y: 669 },
-        directArea: { width: 248, height: 246, offsetY: -112 },
-        interactionRadius: 125,
+        position: { x: 425, y: 669 },
+        directArea: { width: 248, height: 246, offsetY: -205 },
+        activationMode: 'walk-through',
+        interactionRadius: 34,
+        worldAffordance: false,
         priority: 24,
         result: {
           type: 'scene-transition',
@@ -228,7 +229,7 @@ export class RainbowMeadowScene extends Phaser.Scene {
     this.player = new PlayerEntity(
       this,
       data.fromSalon ? 425 : map.playerSpawn.x,
-      data.fromSalon ? 669 : map.playerSpawn.y,
+      data.fromSalon ? 745 : map.playerSpawn.y,
       SAVED_PLAYER_TEXTURE_KEY,
       map,
     );

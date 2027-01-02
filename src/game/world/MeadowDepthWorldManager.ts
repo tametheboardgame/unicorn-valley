@@ -213,6 +213,16 @@ export class MeadowDepthWorldManager {
               directArea: { width: 122, height: 126, offsetX: 18 },
             }
           : {}),
+      ...(definition.id === 'windmill-lookout' &&
+        this.story.isLookoutOpen() && {
+          activationMode: 'walk-through' as const,
+          interactionRadius: 34,
+          worldAffordance: false,
+        }),
+      ...(definition.id === 'windmill-lookout' &&
+        !this.story.isLookoutOpen() && {
+          actionKind: 'inspect' as const,
+        }),
       priority: definition.actionKind === 'enter' ? 20 : 12,
       visible: () => container.active,
       result: { type: 'callback', activate: () => this.activate(state, definition) },
@@ -358,6 +368,7 @@ export class MeadowDepthWorldManager {
     }
 
     state.signature = signature;
+    this.publishTargets(state);
     for (const object of state.persistent) {
       object.destroy();
     }
