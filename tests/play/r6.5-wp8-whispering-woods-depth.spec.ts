@@ -1,4 +1,4 @@
-import { tapWorldPoint } from '../support/starlightWorld';
+import { pointerWorldPoint, tapWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import {
   ANCIENT_FRIENDLY_TREE_DISCOVERY_ID,
@@ -274,7 +274,7 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
         },
       );
 
-    await interactAt(page, woods, 3130, 780, 'Go inside');
+    await interactAt(page, woods, 3130, 780, 'Check gate');
     await expectWorldMessage(page, woods, 'Fern keeps watching');
     expect((await readJourney()).status).toBe('not-started');
 
@@ -297,19 +297,25 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
           );
         })
         .toBe(true);
-      await page.keyboard.down('KeyE');
-      try {
-        await expect
-          .poll(
-            async () =>
-              (await observeSceneObjects(page, woods)).find(
-                ({ name, visible }) => name === 'dialogue-production-speaker-name' && visible,
-              )?.text,
-          )
-          .toBe('Fern');
-      } finally {
-        await page.keyboard.up('KeyE');
-      }
+      // Fern can move from the selected position to her trail between
+      // separate browser RPCs. Target her actual live native hit area so a
+      // stale nearest-target KeyE cannot accidentally invoke Follow instead.
+      const fernTarget = 'interaction-direct-zone:interaction:resident:resident:fern';
+      await waitForNamedObject(page, woods, fernTarget);
+      const liveHitArea = (await observeSceneObjects(page, woods)).find(
+        ({ name, visible, interactive }) => name === fernTarget && visible && interactive,
+      );
+      if (!liveHitArea) throw new Error('Fern native hit area disappeared');
+      // World coordinates must be projected through the scrolling camera.
+      await pointerWorldPoint(page, woods, { x: liveHitArea.x, y: liveHitArea.y });
+      await expect
+        .poll(
+          async () =>
+            (await observeSceneObjects(page, woods)).find(
+              ({ name, visible }) => name === 'dialogue-production-speaker-name' && visible,
+            )?.text,
+        )
+        .toBe('Fern');
       await expectWorldMessage(page, woods, 'Follow the patient lights');
       await page.keyboard.press('Enter');
       await expect.poll(async () => (await readJourney()).status).toBe('active');
@@ -317,7 +323,8 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
     }
     await interactAt(page, woods, 2860, 970, 'Follow');
     await expectWorldMessage(page, woods, 'Go inside and touch the bark');
-    await interactAt(page, woods, 3130, 780, 'Go inside');
+    await setArcadeSpritePosition(page, woods, 'world-player-unicorn', 3130, 925);
+    await pointerWorldPoint(page, woods, { x: 3130, y: 741 });
     await waitForScene(page, grove);
     await waitForNamedObject(page, grove, 'firefly-grove:lantern-plant');
     const glow = 'firefly-grove:completed-glow';
@@ -347,11 +354,13 @@ for (const entry of ['Listen with Fern', 'Talk to Fern'] as const) {
     await waitForNamedObject(page, grove, 'firefly-grove:open-flower');
     expect(await isNamedObjectVisible(page, grove, 'firefly-grove:lantern-plant')).toBe(false);
 
-    await interactAt(page, grove, 640, 632, 'Go outside');
+    await setArcadeSpritePosition(page, grove, 'world-player-unicorn', 640, 565);
+    await pointerWorldPoint(page, grove, { x: 640, y: 632 });
     await waitForScene(page, woods);
     await page.reload();
     await waitForScene(page, woods);
-    await interactAt(page, woods, 3130, 780, 'Go inside');
+    await setArcadeSpritePosition(page, woods, 'world-player-unicorn', 3130, 925);
+    await pointerWorldPoint(page, woods, { x: 3130, y: 741 });
     await waitForScene(page, grove);
     await waitForNamedObject(page, grove, glow);
     await waitForNamedObject(page, grove, 'firefly-grove:open-flower');

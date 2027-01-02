@@ -777,11 +777,20 @@ async function continueInMeadow(page: Page, picnicReady: boolean): Promise<void>
   await waitForNamedObject(page, MEADOW, PLAYER_NAME);
 }
 
+async function walkFromMeadowApproachToHub(page: Page): Promise<void> {
+  await page.keyboard.down('ArrowUp');
+  try {
+    await waitForNamedObject(page, HUB, PLAYER_NAME);
+  } finally {
+    await page.keyboard.up('ArrowUp');
+  }
+}
+
 async function enterHubFromMeadow(page: Page, picnicReady: boolean): Promise<void> {
   await continueInMeadow(page, picnicReady);
   const entrance = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.approach;
   await positionPlayer(page, MEADOW, entrance.x, entrance.y);
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await walkFromMeadowApproachToHub(page);
   await waitForNamedObject(page, HUB, PLAYER_NAME);
 }
 
@@ -1197,7 +1206,7 @@ test('Nova walks out of the picnic on invitation, persists the handoff and retur
   expect(await picnic()).toBeUndefined();
   const entrance = RAINBOW_MEADOW_LAYOUT.hubFeatures.rainbowRunEntrance.approach;
   await positionPlayer(page, MEADOW, entrance.x, entrance.y);
-  await page.keyboard.press('KeyE', { delay: 120 });
+  await walkFromMeadowApproachToHub(page);
   await waitForNamedObject(page, HUB, 'core-npc:nova:race-hub');
   const nova = RAINBOW_RUN_HUB_LAYOUT.nova;
   expect(
@@ -1267,7 +1276,7 @@ test('Clover’s real route card unlocks the untimed route and exactly one penna
   const nova = RAINBOW_RUN_HUB_LAYOUT.nova;
   const goToNova = async () => {
     await positionPlayer(page, MEADOW, entrance.x, entrance.y);
-    await page.keyboard.press('KeyE', { delay: 120 });
+    await walkFromMeadowApproachToHub(page);
     await waitForNamedObject(page, HUB, 'core-npc:nova:race-hub');
     await positionPlayer(page, HUB, nova.x - 100, nova.y);
     await interact(page, HUB, 'Nova');

@@ -4,6 +4,7 @@ import {
   expectNewCastVoiceStopped,
   traceNewCastVoice,
 } from '../support/newCastVoice';
+import { pointerWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
 import {
@@ -45,7 +46,6 @@ import { BEACH_CUP_DOOR } from '../../src/game/world/StarlightBeachMap';
 import {
   WOODS_CUP_DOOR,
   WOODS_CUP_HUB_LOCATION_ID,
-  WOODS_CUP_HUB_TITLE,
   WOODS_CUP_LAYOUT,
   WOODS_CUP_PATH,
 } from '../../src/game/world/WhisperingWoodsMap';
@@ -221,32 +221,11 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   await movePlayer(page, WOODS, junction.x, junction.y);
   await page.keyboard.down('ArrowUp');
   try {
-    // Read only the player while walking. Serialising the Woods scene on every poll
-    // can compete with simulation on a loaded browser runner.
-    await page.waitForFunction(
-      ({ sceneKey, arrivalY }) => {
-        const diagnostics = (
-          window as typeof window & { __UNICORN_VALLEY_DIAGNOSTICS__?: BrowserDiagnosticsApi }
-        ).__UNICORN_VALLEY_DIAGNOSTICS__;
-        const player = diagnostics?.arcadeSpriteMotion(sceneKey, 'world-player-unicorn');
-        return Boolean(player && player.y <= arrivalY);
-      },
-      { sceneKey: WOODS, arrivalY: WOODS_CUP_DOOR.returnPoint.y },
-      { polling: 150, timeout: 18_000 },
-    );
+    // Walk the entire physical cup approach, without an entrance prompt.
+    await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
   } finally {
     await page.keyboard.up('ArrowUp');
   }
-  await expect
-    .poll(
-      async () =>
-        (await sceneSnapshot(page, WOODS)).objects.find(
-          ({ name, visible }) => name === 'exploration-tablet-hint' && visible,
-        )?.text,
-    )
-    .toBe(WOODS_CUP_HUB_TITLE);
-  await page.keyboard.press('Enter', { delay: 90 });
-  await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
   for (const entry of [
     'mooncap-trail',
@@ -275,7 +254,8 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
   }
 
   const exit = WOODS_CUP_LAYOUT.exit;
-  await activateAt(page, WOODS_HUB, { x: exit.x, y: exit.y - 85 }, 'Whispering Woods');
+  await movePlayer(page, WOODS_HUB, exit.x, exit.y - 85);
+  await pointerWorldPoint(page, WOODS_HUB, exit);
   await waitForNamedObject(page, WOODS, 'world-player-unicorn');
   await expect(mute).toHaveAttribute('aria-pressed', 'true');
   const returned = (await sceneSnapshot(page, WOODS)).objects;
@@ -298,7 +278,8 @@ test('WP12 exposes coherent regional race and Cup entry points', async ({ page }
       ({ name }) => name === 'r6.5-wp12-race-entry:shoreline-surge',
     ),
   ).toBe(false);
-  await activateAt(page, beach, BEACH_CUP_DOOR.approach, 'Starlight Beach Cup');
+  await movePlayer(page, beach, BEACH_CUP_DOOR.returnPoint.x, BEACH_CUP_DOOR.returnPoint.y);
+  await pointerWorldPoint(page, beach, BEACH_CUP_DOOR.position);
   await waitForNamedObject(page, 'BeachCupEntryScene', 'r6.5-wp12-race-entry:shoreline-surge');
 });
 
@@ -562,7 +543,8 @@ async function activateAt(
 
 async function enterWoodsRaceHub(page: Page): Promise<void> {
   await waitForNamedObject(page, WOODS, 'woods-cup-door');
-  await activateAt(page, WOODS, WOODS_CUP_DOOR.returnPoint, WOODS_CUP_HUB_TITLE);
+  await movePlayer(page, WOODS, WOODS_CUP_DOOR.returnPoint.x, WOODS_CUP_DOOR.returnPoint.y);
+  await pointerWorldPoint(page, WOODS, WOODS_CUP_DOOR.position);
   await waitForNamedObject(page, WOODS_HUB, 'world-player-unicorn');
 }
 

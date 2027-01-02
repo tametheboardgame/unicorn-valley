@@ -47,6 +47,7 @@ export function resetStarlightBeachPlayerSpawn(): void {
 
 export const BEACH_CUP_DOOR = {
   position: { x: 3130, y: 700 },
+  walkThrough: { x: 3130, y: 741 },
   approach: { x: 3130, y: 765 },
   returnPoint: { x: 3130, y: 825 },
 } as const;

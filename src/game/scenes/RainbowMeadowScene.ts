@@ -53,40 +53,10 @@ const SAVED_PLAYER_TEXTURE_KEY = 'player-unicorn-rainbow-meadow';
 const MEADOW_DISCOVERY_ID: DiscoveryId = 'discovery:rainbow-meadow';
 const MEADOW_VISITED_FLAG = 'flag:visited-rainbow-meadow';
 
-function entranceApproach(id: string): { x: number; y: number } {
-  const entrance = RAINBOW_MEADOW_MAP.entrances.find((candidate) => candidate.id === id);
-  if (!entrance) {
-    throw new Error(`Rainbow Meadow interaction references missing entrance: ${id}`);
-  }
-
-  return entrance.approach;
-}
-
-function hubApproach(id: string): { x: number; y: number } {
-  const feature = RAINBOW_MEADOW_MAP.hubFeatures.find((candidate) => candidate.id === id);
-  if (!feature) {
-    throw new Error(`Rainbow Meadow interaction references missing hub feature: ${id}`);
-  }
-
-  return feature.approach;
-}
-
 function createMeadowInteractions(scene: Phaser.Scene): readonly InteractionTarget[] {
   const presenceService = new CoreNpcPresenceService(getBrowserSaveService());
 
   return [
-    {
-      id: 'interaction:meadow-village-gate',
-      label: 'Sunbeam Village',
-      actionLabel: 'Go to village',
-      position: entranceApproach('sunbeam-village'),
-      interactionRadius: 170,
-      priority: 20,
-      result: {
-        type: 'scene-transition',
-        sceneKey: 'SunbeamVillageScene',
-      },
-    },
     {
       id: 'interaction:meadow-marigold-picnic',
       label: 'Marigold',
@@ -136,18 +106,6 @@ function createMeadowInteractions(scene: Phaser.Scene): readonly InteractionTarg
             variantId: 'practice',
             worldContext: { interactionId: 'interaction:rainbow-disc-practice' },
           }),
-      },
-    },
-    {
-      id: 'interaction:meadow-race-entrance',
-      label: 'Rainbow Run Race Hub',
-      actionLabel: 'Enter Race Hub',
-      position: hubApproach('rainbow-run-entrance'),
-      interactionRadius: 175,
-      priority: 25,
-      result: {
-        type: 'scene-transition',
-        sceneKey: 'RainbowRunEntryScene',
       },
     },
   ] satisfies readonly InteractionTarget[];

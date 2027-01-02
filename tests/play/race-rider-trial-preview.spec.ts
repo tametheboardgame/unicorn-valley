@@ -1,3 +1,4 @@
+import { tapWorldPoint } from '../support/starlightWorld';
 import { expect, type Page, test } from '@playwright/test';
 import { SUNRISE_SPRINT_UNLOCKED_FLAG } from '../../src/content/r3Quests';
 import { NOVA_TUTORIAL_RACE_ID, SUNRISE_SPRINT_RACE_ID } from '../../src/content/r3RaceIds';
@@ -26,7 +27,6 @@ import {
 import {
   WOODS_CUP_DOOR,
   WOODS_CUP_HUB_LOCATION_ID,
-  WOODS_CUP_HUB_TITLE,
   WOODS_CUP_LAYOUT,
 } from '../../src/game/world/WhisperingWoodsMap';
 import {
@@ -514,16 +514,7 @@ test.describe('Woods Cup on a tablet', () => {
     await waitForNamedObject(page, woods, 'woods-cup-door');
     const approach = WOODS_CUP_DOOR.returnPoint;
     await setArcadeSpritePosition(page, woods, 'world-player-unicorn', approach.x, approach.y);
-    await expect
-      .poll(
-        async () =>
-          (await getDiagnosticSnapshot(page)).scenes
-            .find(({ key }) => key === woods)
-            ?.objects.find(({ name, visible }) => name === 'exploration-tablet-hint' && visible)
-            ?.text,
-      )
-      .toBe(WOODS_CUP_HUB_TITLE);
-    await page.keyboard.press('KeyE', { delay: 90 });
+    await tapWorldPoint(page, woods, WOODS_CUP_DOOR.position, true);
 
     const openWoodsBoard = async () => {
       await waitForNamedObject(page, hub, 'world-player-unicorn');
