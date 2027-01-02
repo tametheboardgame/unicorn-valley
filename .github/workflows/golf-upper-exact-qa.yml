@@ -1,25 +1,13 @@
-name: Fifth exact canonical waymark contract and full static
+name: Fifth final exact podium replay
 on:
   push:
     branches: [agent/playthrough-golf-upper-qa-20270102]
 permissions:
   contents: read
 jobs:
-  static:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: d578a8f8246a14cb87c6ee5bf0faea5700e47fb5
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.23.2'
-          cache: npm
-      - run: npm ci
-      - run: npm run validate
   browser:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,4 +18,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test tests/play/r6.5-wp7-crystal-brook-depth.spec.ts --grep 'real movable micro-location|Echo opens the Grotto' --workers=1
+      - run: npx playwright test tests/play/podium-grand-final-preview.spec.ts --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fifth-exact-podium-replay
+          path: playtest-artifacts
