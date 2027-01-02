@@ -279,6 +279,7 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
   await interact(page, HUB, 'Sunny');
   await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:sunny');
   await assertSharedSpeechFrame(page);
+  await page.screenshot({ path: test.info().outputPath('sunny-native-shared.png') });
   const portrait = (await sceneObjects(page, HUB)).find(
     ({ name }) => name === 'dialogue-production-portrait-resident:sunny',
   );
@@ -290,6 +291,15 @@ test('Rainbow Run has its clubhouse, promenade and individually signed race entr
       (await sceneObjects(page, HUB)).some(({ text }) => text?.includes('jump a little before')),
     )
     .toBe(true);
+  await assertSharedSpeechFrame(page);
+  await page.keyboard.press('Enter', { delay: 120 });
+  const nova = RAINBOW_RUN_HUB_LAYOUT.nova;
+  await positionPlayer(page, HUB, nova.x, nova.y + 60);
+  await interact(page, HUB, 'Nova');
+  await waitForNamedObject(page, HUB, 'dialogue-production-portrait-nova');
+  await assertSharedSpeechFrame(page);
+  await page.screenshot({ path: test.info().outputPath('nova-native-shared.png') });
+  await page.keyboard.press('Escape', { delay: 120 });
 });
 
 test('H4.4A walks through the Meadow/Hub gateway in both directions', async ({ page }) => {
@@ -355,6 +365,7 @@ test('the Rainbow Run clubhouse has Daisy and a Cup display, and a Cup race exit
   await interact(page, HUB, 'Daisy');
   await waitForNamedObject(page, HUB, 'dialogue-production-portrait-resident:daisy');
   await assertSharedSpeechFrame(page);
+  await page.screenshot({ path: test.info().outputPath('daisy-native-shared.png') });
   await clickNamedObject(page, HUB, 'dialogue-production-choice-2');
   await expect
     .poll(async () =>
