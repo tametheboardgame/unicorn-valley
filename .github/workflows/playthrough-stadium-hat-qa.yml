@@ -1,0 +1,53 @@
+name: Exact stadium sign and Cinnamon hat visual audit
+on:
+  push:
+    branches: [agent/playthrough-stadium-hat-qa-20270102]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 6a1af025eec4bb8a5c725131902df85c0d9873f4
+      - run: test "$(git rev-parse HEAD)" = "6a1af025eec4bb8a5c725131902df85c0d9873f4"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck && npm run architecture:check
+      - run: npx vitest run src/game/world/GrandFinalLocation.test.ts src/game/racing/GrandFinalKart.test.ts
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [stadium, hat]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 6a1af025eec4bb8a5c725131902df85c0d9873f4
+      - run: test "$(git rev-parse HEAD)" = "6a1af025eec4bb8a5c725131902df85c0d9873f4"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Actual stadium route and start
+        if: matrix.package == 'stadium'
+        run: npx playwright test tests/play/playthrough-entrance-hat.spec.ts tests/play/progression-grand-final.spec.ts --grep 'PT48|qualified Grand Final gate starts' --timeout=90000 --workers=1
+      - name: Cinnamon actual world and portrait evidence
+        if: matrix.package == 'hat'
+        run: npx playwright test tests/play/playthrough-entrance-hat.spec.ts --grep PT01 --timeout=90000 --workers=1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-${{ matrix.package }}-evidence
+          path: playtest-artifacts
+          retention-days: 14
+          if-no-files-found: warn
