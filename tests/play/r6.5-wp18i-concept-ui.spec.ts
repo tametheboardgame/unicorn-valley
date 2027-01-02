@@ -1,4 +1,9 @@
 import { walkThroughDoor } from '../support/walkThroughDoor';
+import { MAPLE_CAKE_QUEST_ID } from '../../src/content/r6VillageContent';
+import { PICNIC_READY_FLAG, PICNIC_RAINBOW_FLAG } from '../../src/content/r4PicnicEvent';
+import { createDefaultSave } from '../../src/game/save/createDefaultSave';
+import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
+import { RAINBOW_MEADOW_LAYOUT } from '../../src/game/world/RainbowMeadowMap';
 import { mkdirSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 
@@ -80,6 +85,28 @@ async function seedIntroducedPip(page: Page): Promise<void> {
     localStorage.setItem('unicorn-valley.save', serialised);
     localStorage.setItem('unicorn-valley.save.schema.2', serialised);
   });
+}
+
+async function seedMeadowPicnic(page: Page): Promise<void> {
+  const save = createDefaultSave();
+  save.quests.byQuestId[MAPLE_CAKE_QUEST_ID] = {
+    status: 'completed',
+    currentStepId: null,
+    completedAt: new Date().toISOString(),
+  };
+  save.world.flags[PICNIC_READY_FLAG] = true;
+  save.world.flags[PICNIC_RAINBOW_FLAG] = true;
+  save.world.flags['flag:pip-intro-appeared'] = true;
+  save.world.flags['flag:pip-welcome-complete'] = true;
+  await page.addInitScript(
+    ({ key, value }) => {
+      localStorage.clear();
+      const serialised = JSON.stringify(value);
+      localStorage.setItem(key, serialised);
+      localStorage.setItem(`${key}.schema.${value.schemaVersion}`, serialised);
+    },
+    { key: SAVE_STORAGE_KEY, value: save },
+  );
 }
 
 async function waitForDiagnostics(page: Page): Promise<void> {
@@ -271,6 +298,7 @@ test.describe('R6.5-WP18I concept-grade tablet HUD', () => {
     page,
   }) => {
     test.setTimeout(90_000);
+    await seedMeadowPicnic(page);
     for (const viewport of TABLET_VIEWPORTS) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.goto('/?diagnostics=1');
@@ -290,10 +318,43 @@ test.describe('R6.5-WP18I concept-grade tablet HUD', () => {
         metrics.height,
       );
 
+      // Meadow's default arrival is the movement-only Sunbeam gateway, not a
+      // contextual action. Keep the blank panel hidden instead of manufacturing
+      // a button for a physical walk-through threshold.
+      const arrival = await getScene(page, 'RainbowMeadowScene');
+      const player = objectByName(arrival, WORLD_PLAYER_NAME);
+      expect(player.x).toBeCloseTo(RAINBOW_MEADOW_LAYOUT.sunbeamGateway.approach.x, 0);
+      expect(player.y).toBeCloseTo(RAINBOW_MEADOW_LAYOUT.sunbeamGateway.approach.y, 0);
+      expect(objectByName(arrival, 'exploration-tablet-hint-panel').visible).toBe(false);
+      expect(objectByName(arrival, 'exploration-interaction-prompt').visible).toBe(false);
+
+      // Exercise an actual explicit Talk target at every viewport. The canonical
+      // completed Maple/picnic fixture places Marigold at the fixed picnic hill.
+      const marigold = RAINBOW_MEADOW_LAYOUT.picnicHill.marigold;
+      await positionPlayer(page, 'RainbowMeadowScene', marigold.x - 190, marigold.y);
+      await page.keyboard.down('ArrowRight');
+      try {
+        await expect
+          .poll(async () => {
+            const world = await getScene(page, 'RainbowMeadowScene');
+            const hint = objectByName(world, 'exploration-tablet-hint');
+            const action = objectByName(world, 'exploration-interaction-prompt-label');
+            return {
+              hint: hint.visible ? hint.text : null,
+              action: action.visible ? action.text : null,
+              panel: objectByName(world, 'exploration-tablet-hint-panel').visible,
+            };
+          })
+          .toEqual({ hint: 'Marigold', action: 'Talk', panel: true });
+      } finally {
+        await page.keyboard.up('ArrowRight');
+      }
       const scene = await getScene(page, 'RainbowMeadowScene');
       for (const name of CORE_HUD_OBJECTS) {
         expect(objectByName(scene, name).visible, `${viewport.name}: ${name}`).toBe(true);
       }
+      expect(objectByName(scene, 'exploration-interaction-prompt').visible).toBe(true);
+      await captureEvidence(page, `wp18i-matrix-talk-${viewport.width}x${viewport.height}.png`);
     }
   });
 
