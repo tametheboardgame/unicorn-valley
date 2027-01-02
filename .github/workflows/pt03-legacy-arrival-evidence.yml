@@ -1,22 +1,33 @@
-name: PT03 sixth exact Grove gait clear lane
+name: PT03 exact remaining real region fixture routes
 on:
   push:
-    branches: [agent/pt03-sixth-grove-gait-qa-20270102]
+    branches: [agent/pt03-directional-hardcoded-fixtures-qa-20270102]
 jobs:
   native:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: sunbeam-and-cup
+            command: npx playwright test tests/play/r6.5-wp19h3.9-unified-interactions.spec.ts tests/play/cup-race-expansion.spec.ts --grep 'both village exits|WP12 exposes coherent'
+          - label: portrait-coral
+            command: npx playwright test tests/play/r6.5-wp16-portrait-modal-readability.spec.ts --grep 'portrait phone can read and complete Coral'
+          - label: coral-lumi-followups
+            command: npx playwright test tests/play/r6.5-wp13-cross-region-followups.spec.ts tests/play/r6.5-wp14-repeatable-activities.spec.ts --grep 'WP13 resumes|WP14 Coral beachcombing records'
+    name: ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c83bf55b3183199d9075433b4952735dfe794dec
+          ref: 4828d8d63dd297310a968b18650df473225ffac8
       - uses: actions/setup-node@v4
         with:
           node-version: '22.23.2'
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
-      - run: npx playwright test tests/play/r6-wp6.18c-click-navigation-facing.spec.ts --grep 'correct gait in Firefly Grove|walking and companion checks cover every walkable'
+      - run: ${{ matrix.command }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: actual-grove-gait-and-manifest
+          name: actual-directional-${{ matrix.label }}
           path: playtest-artifacts
