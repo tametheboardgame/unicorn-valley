@@ -157,6 +157,7 @@ export class StarlightArcadeScene extends Phaser.Scene {
         return { visitor, resident };
       });
       const pending = [...golfers];
+      const talkCounts = new Map<string, number>();
       // Match the established ground-floor loading policy. Do not paint
       // far-away unicorns until the camera approaches them.
       const loading = this.time.addEvent({
@@ -214,8 +215,12 @@ export class StarlightArcadeScene extends Phaser.Scene {
           priority: 18,
           result: {
             type: 'callback' as const,
-            activate: () =>
-              conversations.startShort(this, resident.id, resident.name, resident.talk.lines[0]),
+            activate: () => {
+              const count = talkCounts.get(resident.id) ?? 0;
+              const line = resident.talk.lines[count % resident.talk.lines.length];
+              talkCounts.set(resident.id, count + 1);
+              conversations.startShort(this, resident.id, resident.name, line);
+            },
           },
         })),
       ]);

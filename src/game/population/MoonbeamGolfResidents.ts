@@ -19,7 +19,10 @@ export const MOONBEAM_GOLF_RESIDENTS = [
       accessory: 'none',
     },
     talk: {
-      lines: ['A gentle putt is often better than a huge one. Try the Practice Green first!'],
+      lines: [
+        'A gentle putt is often better than a huge one. Try the Practice Green first!',
+        'If the shell is in your way, try banking a gentle shot off the top rail.',
+      ],
     },
   },
   {
@@ -38,7 +41,10 @@ export const MOONBEAM_GOLF_RESIDENTS = [
       accessory: 'flower',
     },
     talk: {
-      lines: ['The spring drums make the ball zoom! I like seeing how many it can bounce off.'],
+      lines: [
+        'The spring drums make the ball zoom! I like seeing how many it can bounce off.',
+        'On Star Bridge, aim for both wooden crossings so your ball stays dry.',
+      ],
     },
   },
   {
@@ -59,6 +65,7 @@ export const MOONBEAM_GOLF_RESIDENTS = [
     talk: {
       lines: [
         'Look for the matching portal letters on the last hole. The arrow shows which way the ball will come out.',
+        'The moving pearl on Tide Gate leaves a gap. Take your shot when it swings away.',
       ],
     },
   },

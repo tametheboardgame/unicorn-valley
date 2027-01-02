@@ -481,6 +481,14 @@ test.describe('Starlight Arcade touch play', () => {
           ?.objects.some((o) => o.name === 'dialogue-production-body' && o.visible) ?? false;
       if (await stillOpen()) await page.keyboard.press('KeyE', { delay: 120 });
       await expect.poll(stillOpen).toBe(false);
+      if (index === 0) {
+        await page.keyboard.press('KeyE', { delay: 120 });
+        const second = await visibleObject(page, arcade, 'dialogue-production-body');
+        expect(second?.text).toBe(resident.talk.lines[1]);
+        await page.keyboard.press('KeyE', { delay: 120 });
+        if (await stillOpen()) await page.keyboard.press('KeyE', { delay: 120 });
+        await expect.poll(stillOpen).toBe(false);
+      }
     }
     expect(await economy()).toEqual(before);
     const upper = STARLIGHT_ARCADE_STAIRS.upper;
