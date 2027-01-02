@@ -10,9 +10,30 @@ export const LOOKOUT_CHIME_CUES = [
   'lookout-chime-low',
   'lookout-chime-mid',
   'lookout-chime-high',
+  'lookout-chime-04',
+  'lookout-chime-05',
+  'lookout-chime-06',
+  'lookout-chime-07',
+  'lookout-chime-08',
+  'lookout-chime-09',
+  'lookout-chime-10',
 ] as const;
-export function lookoutChimeCue(ordinal: number): (typeof LOOKOUT_CHIME_CUES)[number] {
-  return LOOKOUT_CHIME_CUES[ordinal % LOOKOUT_CHIME_CUES.length];
+export type LookoutChimeCue = (typeof LOOKOUT_CHIME_CUES)[number];
+
+export function isLookoutChimeCue(cue: string): cue is LookoutChimeCue {
+  return LOOKOUT_CHIME_CUES.some((candidate) => candidate === cue);
+}
+
+/** Uniform random selection from the pool, excluding only the last chime. */
+export function lookoutChimeCue(
+  previous: LookoutChimeCue | null,
+  random: () => number = Math.random,
+): LookoutChimeCue {
+  const choices = LOOKOUT_CHIME_CUES.filter((cue) => cue !== previous);
+  return (
+    choices[Math.floor(random() * choices.length)] ??
+    (previous === LOOKOUT_CHIME_CUES[0] ? LOOKOUT_CHIME_CUES[1] : LOOKOUT_CHIME_CUES[0])
+  );
 }
 export const ENVIRONMENT_CUES = [
   'fountain-splash',

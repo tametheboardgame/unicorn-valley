@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { LOOKOUT_CHIME_CUES } from '../../src/game/audio/WorldSoundEffects';
 import { createDefaultSave } from '../../src/game/save/createDefaultSave';
 import { SAVE_STORAGE_KEY } from '../../src/game/save/saveSchema';
 import { AUDIO_CATALOGUE } from '../../src/generated/audioCatalogue';
@@ -171,7 +172,7 @@ test('fountain has a reachable secondary Splash action with its authored water s
   await expect.poll(() => count(page, pathFor('fountain-splash'))).toBe(before + 1);
 });
 
-test('Lookout bell, each of three chimes and the bridge crystal play their own authored cues on actual interactions', async ({
+test('Lookout bell, random ten-tone chimes and the bridge crystal play their own authored cues on actual interactions', async ({
   page,
 }) => {
   test.setTimeout(120_000);
@@ -202,8 +203,31 @@ test('Lookout bell, each of three chimes and the bridge crystal play their own a
   const lookout = 'WindmillLookoutScene';
   await startScene(page, lookout);
   await place(page, lookout, 325, 430);
-  for (const cue of ['lookout-chime-low', 'lookout-chime-mid', 'lookout-chime-high'])
-    await activated(lookout, 'interaction:windmill-chimes', 'Listen', cue);
+  const pool = LOOKOUT_CHIME_CUES.map(pathFor);
+  for (const cue of LOOKOUT_CHIME_CUES) expect(available(cue)).toBe(true);
+  await waitForNamedObject(page, lookout, 'interaction-direct-zone:interaction:windmill-chimes');
+  await expect
+    .poll(
+      async () =>
+        (await getDiagnosticSnapshot(page)).scenes
+          .find(({ key }) => key === lookout)
+          ?.objects.find(
+            ({ name, visible }) => name === 'exploration-interaction-prompt-label' && visible,
+          )?.text,
+    )
+    .toBe('Listen');
+  const plays = async () =>
+    (await readProbe(page)).played.filter((item) => pool.includes(item.path));
+  let previous: string | undefined;
+  for (let tap = 0; tap < 12; tap++) {
+    const before = (await plays()).length;
+    await page.keyboard.press('KeyE');
+    await expect.poll(async () => (await plays()).length, { timeout: 12_000 }).toBe(before + 1);
+    const latest = (await plays()).at(-1);
+    expect(latest?.path).not.toBe(previous);
+    expect(latest?.volume).toBeGreaterThan(0);
+    previous = latest?.path;
+  }
   const brook = 'CrystalBrookScene';
   await startScene(page, brook);
   await place(page, brook, 2440, 1170);

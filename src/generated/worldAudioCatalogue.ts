@@ -235,6 +235,34 @@ export const WORLD_AUDIO_CATALOGUE = [
     "path": "/audio/sfx/world/lookout-bell.mp3"
   },
   {
+    "id": "sfx:world/lookout-chime-04",
+    "path": "/audio/sfx/world/lookout-chime-04.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-chime-05",
+    "path": "/audio/sfx/world/lookout-chime-05.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-chime-06",
+    "path": "/audio/sfx/world/lookout-chime-06.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-chime-07",
+    "path": "/audio/sfx/world/lookout-chime-07.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-chime-08",
+    "path": "/audio/sfx/world/lookout-chime-08.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-chime-09",
+    "path": "/audio/sfx/world/lookout-chime-09.mp3"
+  },
+  {
+    "id": "sfx:world/lookout-chime-10",
+    "path": "/audio/sfx/world/lookout-chime-10.mp3"
+  },
+  {
     "id": "sfx:world/lookout-chime-high",
     "path": "/audio/sfx/world/lookout-chime-high.mp3"
   },

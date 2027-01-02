@@ -1,5 +1,6 @@
 import type { VerticalSliceSfx } from '../game/audio/VerticalSliceAudio';
-import { WORLD_AUDIO_CATALOGUE, type AudioCatalogueEntry } from '../generated/worldAudioCatalogue';
+import { LOOKOUT_CHIME_CUES } from '../game/audio/WorldSoundEffects';
+import { type AudioCatalogueEntry, WORLD_AUDIO_CATALOGUE } from '../generated/worldAudioCatalogue';
 import { ACTIVITY_SFX_CUES } from './activityAudioCues';
 
 export const MUSIC_CONTEXT_IDS = [
@@ -95,9 +96,7 @@ export const WORLD_SFX_CUES = [
   'playground-climb',
   'bench-sit',
   'lookout-bell',
-  'lookout-chime-low',
-  'lookout-chime-mid',
-  'lookout-chime-high',
+  ...LOOKOUT_CHIME_CUES,
   'brook-crystal-tap',
 ] as const satisfies readonly VerticalSliceSfx[];
 

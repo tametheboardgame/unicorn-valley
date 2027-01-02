@@ -1,8 +1,8 @@
-import { lookoutChimeCue } from '../audio/WorldSoundEffects';
-import type { AtmosphericTimeState } from '../atmosphere/AtmosphericTimeService';
 import type Phaser from 'phaser';
 import { isReducedMotionEnabled } from '../accessibility/AccessibilitySettings';
+import type { AtmosphericTimeState } from '../atmosphere/AtmosphericTimeService';
 import { getVerticalSliceAudio } from '../audio/VerticalSliceAudio';
+import { type LookoutChimeCue, lookoutChimeCue } from '../audio/WorldSoundEffects';
 import { cream, honey, type InteriorBrush, interiorPainting, timber } from './InteriorPainting';
 
 function meadow(p: InteriorBrush, time: AtmosphericTimeState) {
@@ -281,7 +281,7 @@ export function createLookoutArt(scene: Phaser.Scene, completed: boolean) {
       duration: 950,
       ease: 'Sine.InOut',
     });
-  let note = 0;
+  let previousChime: LookoutChimeCue | null = null;
   return {
     reveal: () => {
       trail.setVisible(true);
@@ -289,7 +289,8 @@ export function createLookoutArt(scene: Phaser.Scene, completed: boolean) {
         scene.tweens.add({ targets: trail, alpha: { from: 0, to: 1 }, duration: 600 });
     },
     ring: () => {
-      getVerticalSliceAudio().playSfx(lookoutChimeCue(note++));
+      previousChime = lookoutChimeCue(previousChime);
+      getVerticalSliceAudio().playSfx(previousChime);
       if (!isReducedMotionEnabled() && !scene.tweens.isTweening(chimes))
         scene.tweens.add({
           targets: chimes,

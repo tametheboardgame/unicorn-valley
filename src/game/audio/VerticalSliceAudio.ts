@@ -18,7 +18,7 @@ import {
 } from './AudioSettings';
 
 import { SemanticSfxCoalescer, type SfxOrigin } from './SemanticSfx';
-import { allocateAmbienceMix, AmbienceMixer } from './SpatialAmbience';
+import { AmbienceMixer, allocateAmbienceMix } from './SpatialAmbience';
 import { isSynthesizedSfx, raceFinishCue, SynthesizedEffects } from './SynthesizedSfx';
 import {
   type EnvironmentCue,
@@ -26,6 +26,8 @@ import {
   HoofPlayback,
   isEnvironmentCue,
   isHoofCue,
+  isLookoutChimeCue,
+  LOOKOUT_CHIME_CUES,
 } from './WorldSoundEffects';
 
 export type VerticalSliceSfx =
@@ -252,6 +254,13 @@ export class VerticalSliceAudio {
       if (asset) this.hoofPlayback.play(asset.path, this.hoofVolume());
       return;
     }
+    // Each new Lookout strike replaces the preceding ringing clip. Rapid taps
+    // must not layer multiple long tails or leave a previously queued tone.
+    const lookoutStrike = kind === 'lookout-bell' || isLookoutChimeCue(kind);
+    if (lookoutStrike) {
+      this.stopEffects('lookout-bell');
+      for (const cue of LOOKOUT_CHIME_CUES) this.stopEffects(cue);
+    }
     const generation = this.sfxGeneration;
     const stillAllowed = () => this.sfxGeneration === generation && this.sfxAllowed(kind);
     if (isSynthesizedSfx(kind)) {
@@ -272,6 +281,7 @@ export class VerticalSliceAudio {
     }
     void this.playAuthoredSfx(kind).then((played) => {
       if (!played && stillAllowed()) {
+        if (lookoutStrike) return; // Never substitute a generic beep for these authored rings.
         if (isEnvironmentCue(kind)) {
           this.playSfx('ui', origin);
           return;

@@ -1,8 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { availableWorldSfxBindings, resolveInteractionSfxCue } from '../../content/audioBindings';
 import { FootstepCadence } from './FootstepCadence';
-import { ENVIRONMENT_CUES, HOOF_CUES, HoofPlayback, lookoutChimeCue } from './WorldSoundEffects';
 import { worldFootstepSurface } from './WorldFootstepSurface';
+import {
+  ENVIRONMENT_CUES,
+  HOOF_CUES,
+  HoofPlayback,
+  LOOKOUT_CHIME_CUES,
+  lookoutChimeCue,
+} from './WorldSoundEffects';
 
 describe('actual world movement audio cadence and surfaces', () => {
   it('uses distance, rather than idle time or input, and has no catch-up burst', () => {
@@ -51,13 +57,17 @@ describe('actual world movement audio cadence and surfaces', () => {
     expect(worldFootstepSurface('RaceScene', { x: 640, y: 420 })).toBeNull();
   });
 
-  it('routes a sequence of three different Lookout chimes, including the third tap', () => {
-    expect([0, 1, 2, 3].map(lookoutChimeCue)).toEqual([
-      'lookout-chime-low',
-      'lookout-chime-mid',
-      'lookout-chime-high',
-      'lookout-chime-low',
-    ]);
+  it('makes all ten Lookout chimes reachable using uniform draws without immediate repeats', () => {
+    expect(LOOKOUT_CHIME_CUES).toHaveLength(10);
+    expect(new Set(LOOKOUT_CHIME_CUES).size).toBe(10);
+    for (const last of [null, ...LOOKOUT_CHIME_CUES]) {
+      const eligible = LOOKOUT_CHIME_CUES.filter((cue) => cue !== last);
+      const drawn = eligible.map((_, index) =>
+        lookoutChimeCue(last, () => (index + 0.5) / eligible.length),
+      );
+      expect(drawn).toEqual(eligible);
+      expect(drawn).not.toContain(last);
+    }
   });
 
   it('uses wet hooves in traversable Brook water and leaves bridges dry', () => {
