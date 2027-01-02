@@ -11,21 +11,35 @@ const phaserDist = dirname(createRequire(import.meta.url).resolve('phaser'));
 // loses fragments on some GPUs, especially when an atlas changes batch order.
 // Accept the nearest slot without reducing the texture count or splitting draws.
 // Remove this workaround when the pinned Arcade shader handles this upstream.
-const textureSlots = {
-  name: 'everhorn-phaser-texture-slots',
+const arcadeRenderer = {
+  name: 'everhorn-phaser-arcade-renderer',
   transform(source: string, id: string) {
     if (!id.endsWith('/phaser/dist/phaser-arcade-physics.js')) return null;
     const comparison = 'outTexDatum == float(INDEX)';
     if (!source.includes(comparison)) {
       throw new Error('Review the Phaser texture-slot workaround against the new Arcade shader.');
     }
-    return source.replace(comparison, 'abs(outTexDatum - float(INDEX)) < 0.5');
+    // Ask the browser about performance as part of Phaser.AUTO's existing
+    // one-pixel probe. Some devices expose software WebGL even though Canvas
+    // is much faster. Keep the same policy for the legacy context alias.
+    const probe =
+      "var ctx = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');";
+    const start = source.indexOf(probe);
+    if (start === -1 || start !== source.lastIndexOf(probe)) {
+      throw new Error('Review the WebGL capability probe against the new Phaser build.');
+    }
+    return source
+      .replace(comparison, 'abs(outTexDatum - float(INDEX)) < 0.5')
+      .replace(
+        probe,
+        "var options = { failIfMajorPerformanceCaveat: true }; var ctx = canvas.getContext('webgl', options) || canvas.getContext('experimental-webgl', options);",
+      );
   },
 };
 
 export default defineConfig({
-  plugins: [textureSlots],
-  optimizeDeps: { rolldownOptions: { plugins: [textureSlots] } },
+  plugins: [arcadeRenderer],
+  optimizeDeps: { rolldownOptions: { plugins: [arcadeRenderer] } },
   resolve: {
     alias: [
       {
