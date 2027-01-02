@@ -270,7 +270,7 @@ async function openBookFromRealHud(page: Page, portrait = false): Promise<void> 
   await openDiagnostics(page);
   // Diagnostic starts deliberately stop all active scenes unless explicitly retaining the HUD.
   // This is a normal exploration-world entry; click the real Book control, not a diagnostic launch.
-  await page.evaluate(() => {
+  await page.evaluate((usePortrait) => {
     const api = (
       window as typeof window & {
         __UNICORN_VALLEY_DIAGNOSTICS__?: {
@@ -279,17 +279,18 @@ async function openBookFromRealHud(page: Page, portrait = false): Promise<void> 
       }
     ).__UNICORN_VALLEY_DIAGNOSTICS__;
     api?.startScene(
-      'VillageInteriorScene',
-      { interiorId: 'bakery', returnScene: 'SunbeamVillageScene' },
+      usePortrait ? 'SunbeamVillageScene' : 'VillageInteriorScene',
+      usePortrait ? undefined : { interiorId: 'bakery', returnScene: 'SunbeamVillageScene' },
       true,
     );
-  });
-  await waitForNamedObject(page, 'VillageInteriorScene', 'village-interior:bakery:room-shell');
+  }, portrait);
   if (portrait) {
+    await waitForScene(page, 'SunbeamVillageScene');
     const dock = page.getByRole('navigation', { name: 'Adventure controls' });
     await expect(dock).toBeVisible();
     await dock.getByRole('button', { name: 'Book' }).tap();
   } else {
+    await waitForNamedObject(page, 'VillageInteriorScene', 'village-interior:bakery:room-shell');
     await waitForNamedObject(
       page,
       'ExplorationHudOverlayScene',
