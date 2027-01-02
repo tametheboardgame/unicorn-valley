@@ -341,7 +341,7 @@ test('Marigold and Nova dialogue keep accepted sizing and Meet Nova works when N
   expect(speaker?.text).toBe('Nova');
   expect(picnicNova).toBeTruthy();
 
-  await page.keyboard.press('KeyE');
+  await page.keyboard.press('2');
   await expect
     .poll(async () => {
       const scene = await sceneSnapshot(page, 'RainbowMeadowScene');
@@ -350,7 +350,7 @@ test('Marigold and Nova dialogue keep accepted sizing and Meet Nova works when N
           ?.text ?? ''
       );
     })
-    .toContain('Hold RIGHT or D');
+    .toContain('No rush');
   meadowAfterMeet = await sceneSnapshot(page, 'RainbowMeadowScene');
   expect(visiblePanelY(meadowAfterMeet)).toBe(ordinaryLinePanelY);
 

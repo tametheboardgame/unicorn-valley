@@ -10,6 +10,7 @@ import { buildCottageHomeView } from '../home/CottageHomeView';
 import { FriendVisitService } from '../home/FriendVisitService';
 import type { SaveRepository } from '../save/SaveRepository';
 import { SaveService } from '../save/SaveService';
+import { commitNovaRaceHub, NOVA_RACE_HUB_COMMITTED_FLAG } from '../story/NovaFirstRaceStory';
 import { CoreNpcPresenceService, NOVA_CHARACTER_ID } from './CoreNpcPresenceService';
 
 class MemorySaveRepository implements SaveRepository {
@@ -123,6 +124,16 @@ describe('CoreNpcPresenceService', () => {
     );
   });
 
+  it('keeps the accepted picnic invitation at the hub after a cold Continue', () => {
+    const { repository, saveService } = createSavedGame();
+    makePicnicReady(saveService);
+    commitNovaRaceHub(saveService);
+    expect(saveService.load()?.world.flags[NOVA_RACE_HUB_COMMITTED_FLAG]).toBe(true);
+    expect(
+      new CoreNpcPresenceService(new SaveService(repository)).resolve(NOVA_CHARACTER_ID)?.area,
+    ).toBe('rainbow-run-hub');
+  });
+
   it('keeps Marigold in Sunbeam until the picnic is actually ready', () => {
     const { saveService } = createSavedGame();
 
@@ -172,12 +183,12 @@ describe('CoreNpcPresenceService', () => {
     friendVisits.completeVisit(novaVisit);
 
     expect(new CoreNpcPresenceService(saveService).resolve(NOVA_CHARACTER_ID)?.area).toBe(
-      'picnic-hill',
+      'rainbow-run-hub',
     );
 
     const continuedSaveService = new SaveService(repository);
     expect(new CoreNpcPresenceService(continuedSaveService).resolve(NOVA_CHARACTER_ID)?.area).toBe(
-      'picnic-hill',
+      'rainbow-run-hub',
     );
   });
 

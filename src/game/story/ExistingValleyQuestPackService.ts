@@ -113,7 +113,7 @@ export class ExistingValleyQuestPackService {
       return {
         changed: true,
         message:
-          'Clover has doodled a route around the Pond, Picnic Hill and Windmill with one rule: no timing and no finish line. Nova will know how to start it. 🗺️',
+          'Clover has doodled a route around the Pond, Picnic Hill and Windmill with one rule: no timing and no finish line. Ask Nova at Rainbow Run Race Hub how to start it. If she is visiting your cottage, say hello there first. 🗺️',
       };
     }
 
@@ -139,7 +139,7 @@ export class ExistingValleyQuestPackService {
       picnic:
         'The route climbs Picnic Hill instead of cutting across it. From the top, the Meadow looks much bigger when nobody is counting seconds. 🧺✨',
       windmill:
-        'The last marker curls beneath Windmill Lookout and points back into the Meadow. No finish gate, just a route worth doing. Nova should hear how it went. 🌬️🚩',
+        'The last marker curls beneath Windmill Lookout and points back into the Meadow. No finish gate, just a route worth doing. Tell Nova at Rainbow Run Race Hub how it went. If she is visiting your cottage, say hello there first. 🌬️🚩',
     };
     return { changed, message: messages[landmark] };
   }
@@ -268,7 +268,7 @@ export class ExistingValleyQuestPackService {
     }
     const step = progress.currentStepId;
     if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 0)) {
-      return 'Clover’s card says to show the idea to Nova before following the markers.';
+      return 'Show Clover’s card to Nova at Rainbow Run Race Hub before following the markers. If she is visiting your cottage, say hello there first.';
     }
     if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 1)) {
       return 'The first untimed marker curls around Rainbow Pond.';
@@ -279,7 +279,7 @@ export class ExistingValleyQuestPackService {
     if (step === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, 3)) {
       return 'The last marker waits beneath Windmill Lookout.';
     }
-    return 'The route is complete. Nova is waiting to hear what you noticed.';
+    return 'The route is complete. Tell Nova at Rainbow Run Race Hub what you noticed. If she is visiting your cottage, say hello there first.';
   }
 
   private oddStoneHint(): string {

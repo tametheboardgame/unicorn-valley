@@ -17,6 +17,7 @@ import { SINGING_SHELL_ITEM_ID } from '../../content/r5CrystalBrook';
 import { RIPPLE_BROOK_QUEST_ID, RIPPLE_CHARACTER_ID } from '../../content/r5CrystalBrookStory';
 import { LUMI_CHARACTER_ID, LUMI_INTRO_RELATIONSHIP_FLAG } from '../../content/r5LumiWoodsStory';
 import { MAPLE_CAKE_QUEST_ID } from '../../content/r6VillageContent';
+import { NOVA_NO_FINISH_LINE_QUEST_ID } from '../../content/r6ExistingValleyQuestPack';
 import { dialogueVariantSetRegistry } from '../../content/registries';
 import { selectDialogueVariantSet } from '../dialogue/DialogueConditions';
 import { getWorldConversationPresenter } from '../dialogue/WorldConversationPresenter';
@@ -28,11 +29,16 @@ import { RelationshipService } from '../relationships/RelationshipService';
 import { getBrowserSaveService } from '../save/browserSaveService';
 import { getRippleStoryPhase } from './CrystalBrookStory';
 import {
+  commitNovaRaceHub,
   didWinNovaFirstRace,
   getNovaFirstRacePhase,
+  hasFinishedSunriseSprint,
   NOVA_CHARACTER_ID,
 } from './NovaFirstRaceStory';
 import { openNovaRaceDecision } from './NovaRaceDecision';
+import { isSunriseSprintUnlocked } from '../racing/RaceProgression';
+import { NOVA_STORY_COPY } from './NovaStoryCopy';
+import { getWorldFeedbackPresenter } from '../ui/WorldFeedbackPresenter';
 import { getPebbleStoryPhase } from './PebbleCollectionStory';
 import { getPipEggDialogueId, shouldAdvancePipEggQuestAfterConversation } from './PipEggArc';
 import {
@@ -198,6 +204,79 @@ export function startNovaConversation(scene: Phaser.Scene): void {
   new RelationshipService(save).markMet(NOVA_CHARACTER_ID);
   const quests = getBrowserQuestEngine();
   let progress = quests.getProgress(NOVA_FIRST_RACE_QUEST_ID);
+  if (scene.scene.key === 'RainbowMeadowScene') {
+    // A picnic invitation is a travel choice, never a race launch or an implicit quest start.
+    getWorldConversationPresenter().startChoice(
+      scene,
+      NOVA_CHARACTER_ID,
+      'Nova',
+      NOVA_STORY_COPY.picnicPrompt,
+      [
+        {
+          id: 'head-to-hub',
+          label: 'Meet at the race hub',
+          followUpMessage: NOVA_STORY_COPY.picnicYes,
+        },
+        { id: 'stay-picnic', label: 'Not just yet', followUpMessage: NOVA_STORY_COPY.picnicNo },
+      ],
+      {
+        onChoice: (choiceId) => {
+          if (choiceId !== 'head-to-hub') return;
+          try {
+            commitNovaRaceHub(save);
+          } catch {
+            getWorldFeedbackPresenter(scene).showGuidance(
+              'Could not save our race plan. Please try talking to Nova again.',
+            );
+          }
+        },
+      },
+    );
+    return;
+  }
+
+  // The normal race-hub conversation owns the tutorial. Even if the picnic
+  // is prepared later, an already-invited player keeps their race-host location.
+  commitNovaRaceHub(save);
+  const currentSave = save.load() ?? save.createNewGame();
+  if (isSunriseSprintUnlocked(currentSave)) {
+    const clover = quests.getProgress(NOVA_NO_FINISH_LINE_QUEST_ID);
+    if (clover.status === 'active') {
+      const step = [0, 1, 2, 3, 4].find(
+        (index) => clover.currentStepId === getQuestStepId(NOVA_NO_FINISH_LINE_QUEST_ID, index),
+      );
+      if (step !== undefined) {
+        const message = NOVA_STORY_COPY.clover[step];
+        getWorldConversationPresenter().startShort(scene, NOVA_CHARACTER_ID, 'Nova', message, {
+          onComplete: () => {
+            if (
+              (step === 0 || step === 4) &&
+              quests.getProgress(NOVA_NO_FINISH_LINE_QUEST_ID).currentStepId ===
+                clover.currentStepId
+            ) {
+              quests.notifyCharacterTalked(NOVA_CHARACTER_ID);
+            }
+          },
+        });
+        return;
+      }
+    }
+    if (hasFinishedSunriseSprint(currentSave)) {
+      getWorldConversationPresenter().startShort(
+        scene,
+        NOVA_CHARACTER_ID,
+        'Nova',
+        NOVA_STORY_COPY.sunriseComplete,
+      );
+      return;
+    }
+    // Legacy saves with an unlock flag but no explicit tutorial quest are still eligible.
+    start(scene, {
+      dialogueId: 'dialogue:nova-first-race-followup',
+      complete: () => openNovaRaceDecision(scene),
+    });
+    return;
+  }
   if (progress.status === 'not-started') progress = quests.startQuest(NOVA_FIRST_RACE_QUEST_ID);
   const phase = getNovaFirstRacePhase(progress);
   const dialogueId: DialogueId =
